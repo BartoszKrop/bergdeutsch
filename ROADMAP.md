@@ -45,24 +45,24 @@ Główne problemy (od najważniejszego):
 
 ### A. Fundament (najpierw, bo upraszcza wszystko dalej)
 
-- [ ] A1. Haki zamiast opakowań. W `core.js` dodaj `on(event,f)` i `emit(event,...args)`. Zdarzenia: `answer`, `track`, `rated`, `done`, `render:start`, `render:settings`, `route`. Przepisz `extra.js`, `streak.js`, `game.js`, `games.js` na `on(...)` zamiast podmieniania `ROUTES.start`, `done`, `track`, `rate`, `ROUTES.wiecej`, `updateChrome`. Gotowe: brak wzorca `const base…=ROUTES.` w `js/`.
-- [ ] A2. Jeden `route()` przy starcie. Nowy `js/boot.js` na końcu `index.html` wywołuje `route()`; usuń wywołania z końców innych plików. Gotowe: start renderuje się raz (licznik w teście).
-- [ ] A3. Testy w repo. Folder `tests/`, plik `tests/run.py` (Playwright): serwer, profil testowy przez `add_init_script`, przejście wszystkich tras z `ROUTES`, zbieranie `pageerror` i błędów konsoli, zrzuty do `tests/out/` (w `.gitignore`). Gotowe: wypisuje „OK”.
-- [ ] A4. Scenariusze testów: fiszki, tłumaczenie, test dnia, kontrakt, profile i PIN, każda gra. Wzoruj się na starych testach w `tests/legacy/` (ścieżki do repo i porty trzeba poprawić).
-- [ ] A5. Migracje danych. Pole `S.v` i funkcja `migrate(S)` w `core.js`; przenieś tam wszystkie rozsiane `S.x ??= …`. Gotowe: stary zapis bez `v` wczytuje się poprawnie (test na kopii).
-- [ ] A6. Test treści `tests/content.js`: duplikaty słówek i zdań, brak tłumaczeń, złe formaty linii, niezamknięte `[ ]` w przykładach.
-- [ ] A7. Podział `app.js` na pliki według ekranów (`js/views/start.js`, `words.js`, `translate.js`, `settings.js`). Bez zmian w działaniu.
+- [x] 2026-12-17 A1. Haki zamiast opakowań. W `core.js` dodaj `on(event,f)` i `emit(event,...args)`. Zdarzenia: `answer`, `track`, `rated`, `done`, `render:start`, `render:settings`, `route`. Przepisz `extra.js`, `streak.js`, `game.js`, `games.js` na `on(...)` zamiast podmieniania `ROUTES.start`, `done`, `track`, `rate`, `ROUTES.wiecej`, `updateChrome`. Gotowe: brak wzorca `const base…=ROUTES.` w `js/`.
+- [x] 2026-12-17 A2. Jeden `route()` przy starcie. Nowy `js/boot.js` na końcu `index.html` wywołuje `route()`; usuń wywołania z końców innych plików. Gotowe: start renderuje się raz (licznik w teście).
+- [x] 2026-12-17 A3. Testy w repo. Folder `tests/`, plik `tests/run.py` (Playwright): serwer, profil testowy przez `add_init_script`, przejście wszystkich tras z `ROUTES`, zbieranie `pageerror` i błędów konsoli, zrzuty do `tests/out/` (w `.gitignore`). Gotowe: wypisuje „OK”.
+- [x] 2026-12-17 A4. Scenariusze testów: fiszki, tłumaczenie, test dnia, kontrakt, profile i PIN, każda gra. Wzoruj się na starych testach w `tests/legacy/` (ścieżki do repo i porty trzeba poprawić).
+- [x] 2026-12-17 A5. Migracje danych. Pole `S.v` i funkcja `migrate(S)` w `core.js`; przenieś tam wszystkie rozsiane `S.x ??= …`. Gotowe: stary zapis bez `v` wczytuje się poprawnie (test na kopii).
+- [x] 2026-12-17 A6. Test treści `tests/content.js`: duplikaty słówek i zdań, brak tłumaczeń, złe formaty linii, niezamknięte `[ ]` w przykładach.
+- [x] 2026-12-17 A7. Podział `app.js` na pliki według ekranów (`js/views/start.js`, `words.js`, `translate.js`, `settings.js`). Bez zmian w działaniu.
 
 ### B. Prostota i nawigacja
 
-- [ ] B1. Nowy ekran startowy: pasek (seria, ranking, dziś x/cel), jedna karta „Dziś” z dużym przyciskiem Zaczynamy i jedną linią, co w sesji. Reszta niżej. Gotowe: karta mieści się bez przewijania na 390×844.
-- [ ] B2. Linia stanu pod kartą „Dziś”, jedna, według priorytetu: seria przepadnie (po 18:00) → test dnia czeka → kontrakt → rywal → prognoza zapominania.
-- [ ] B3. Rząd 3 kafli na starcie: Test dnia, Gry, Rozmówki. Resztę (kontrakt, wykres, statystyki, plan fazy) schowaj w zwijanej sekcji „Więcej”. Usuń duplikaty.
-- [ ] B4. Dolny pasek z 5 zakładkami: Start · Ucz się · Gry · Mów · Profil. „Ucz się”, „Mów”, „Profil” to ekrany z kaflami. Każda dotychczasowa trasa osiągalna w max. 2 stuknięciach.
-- [ ] B5. Na desktopie boczny pasek z pełną listą, na telefonie 5 zakładek.
-- [ ] B6. Ustawienie „długość sesji” (10/15/20/40 min), przycisk Zaczynamy go używa.
-- [ ] B7. „Kontynuuj”: jeśli sesja została przerwana, na starcie przycisk wraca do tego samego etapu (stan sesji w `sessionStorage`).
-- [ ] B8. Szukaj globalnie: ikona lupy w górnym pasku, wyniki ze słówek, zdań, rozmówek i slangu.
+- [x] 2026-12-17 B1. Nowy ekran startowy: pasek (seria, ranking, dziś x/cel), jedna karta „Dziś” z dużym przyciskiem Zaczynamy i jedną linią, co w sesji. Reszta niżej. Gotowe: karta mieści się bez przewijania na 390×844.
+- [x] 2026-12-17 B2. Linia stanu pod kartą „Dziś”, jedna, według priorytetu: seria przepadnie (po 18:00) → test dnia czeka → kontrakt → rywal → prognoza zapominania.
+- [x] 2026-12-17 B3. Rząd 3 kafli na starcie: Test dnia, Gry, Rozmówki. Resztę (kontrakt, wykres, statystyki, plan fazy) schowaj w zwijanej sekcji „Więcej”. Usuń duplikaty.
+- [x] 2026-12-17 B4. Dolny pasek z 5 zakładkami: Start · Ucz się · Gry · Mów · Profil. „Ucz się”, „Mów”, „Profil” to ekrany z kaflami. Każda dotychczasowa trasa osiągalna w max. 2 stuknięciach.
+- [x] 2026-12-17 B5. Na desktopie boczny pasek z pełną listą, na telefonie 5 zakładek.
+- [x] 2026-12-17 B6. Ustawienie „długość sesji” (10/15/20/40 min), przycisk Zaczynamy go używa.
+- [x] 2026-12-17 B7. „Kontynuuj”: jeśli sesja została przerwana, na starcie przycisk wraca do tego samego etapu (stan sesji w `sessionStorage`).
+- [x] 2026-12-17 B8. Szukaj globalnie: ikona lupy w górnym pasku, wyniki ze słówek, zdań, rozmówek i slangu.
 
 ### C. Ćwiczenia: jeden standard, szybkie i wygodne
 
@@ -226,4 +226,5 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 - Przypomnienie w kalendarzu.
 
 ## Odstępstwa
-(uzupełnia wykonawca)
+- B1–B3 i B6 oraz B4–B5 trafiły do wspólnych commitów, bo dotyczą tych samych plików.
+- Od 2026-12-17 są testy w `tests/`: `python3 tests/run.py` i `node tests/content.js`.
