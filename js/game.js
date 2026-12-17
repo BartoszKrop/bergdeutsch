@@ -81,13 +81,21 @@ function bindContract(){ $$('[data-ct]').forEach(b=>b.onclick=()=>{ const [days,
 function seeded(seed){ let h=2166136261; for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}
   return ()=>{ h=Math.imul(h^(h>>>15),2246822507); h=Math.imul(h^(h>>>13),3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; }
 function testSet(day){
-  const rnd=seeded('test:'+day), pool=WORDS.filter(w=>w.de&&w.pl), take=a=>a[Math.floor(rnd()*a.length)];
-  const qs=[]; while(qs.length<TESTN){ const w=take(pool); if(qs.some(q=>q.w===w)) continue;
-    const near=pool.filter(x=>x.deck===w.deck&&x.de!==w.de&&x.pl!==w.pl), opts=[w.de];
-    for(let i=0;i<60&&opts.length<4;i++){ const x=take(near); if(x&&!opts.includes(x.de)) opts.push(x.de); }
-    qs.push({w,opts:opts.map(o=>[rnd(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}); }
+  const rnd=seeded('test:'+day), pool=WORDS.filter(w=>w.de&&w.pl), nouns=pool.filter(w=>/^(der|die|das) /.test(w.de)), take=a=>a[Math.floor(rnd()*a.length)];
+  const mix=a=>a.map(o=>[rnd(),o]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const qs=[];
+  /* 4 rozpoznania, 4 rodzajniki, 2 wpisywane, 2 ze słuchu */
+  for(const kind of mix(['rec','rec','rec','rec','art','art','art','art','type','type','ear','ear'])){
+    const from=kind==='art'?nouns:kind==='type'?pool.filter(w=>w.de.length<22):pool;
+    let w; do{ w=take(from); }while(qs.some(q=>q.w===w));
+    const key=kind==='ear'?'pl':'de', near=pool.filter(x=>x.deck===w.deck&&x.de!==w.de&&x.pl!==w.pl), opts=[w[key]];
+    for(let i=0;i<60&&opts.length<4;i++){ const x=take(near); if(x&&!opts.includes(x[key])) opts.push(x[key]); }
+    const q={w,kind,right:kind==='art'?w.de.slice(0,3):w[key]};
+    q.opts=kind==='art'?['der','die','das']:kind==='type'?[]:mix(opts);
+    qs.push(q); }
   return qs;
 }
+const testNo=d=>Math.round((Date.parse(d)-Date.parse('2026-12-01'))/DAY)+1;
 /* oczekiwany wynik rośnie z rankingiem, więc coraz trudniej zyskać */
 const delta=(r,hits,fast)=>Math.round((hits+fast*.15-TESTN*Math.min(.92,Math.max(.3,(r-500)/700)))*6);
 const squares=a=>a.map(x=>x?'■':'□').join('');
@@ -104,31 +112,43 @@ ROUTES.test=()=>{
     let i=0; const t0=Date.now();
     const next=()=>{
       if(i>=TESTN) return testResult(d);
-      const q=qs[i], end=Date.now()+SEC*1000;
-      view.innerHTML=head('Test dnia',`${i+1} z ${TESTN}`)+`<div class="bar timer"><i id="tl"></i></div><div class="card center"><p class="prompt">${esc(q.w.pl)}</p><div class="opts">${q.opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+      const q=qs[i], sec=q.kind==='type'?SEC*2:SEC, end=Date.now()+sec*1000;
+      view.innerHTML=head('Test dnia',`${i+1} z ${TESTN}`)+`<div class="bar timer"><i id="tl"></i></div><div class="card center">${testPrompt(q)}</div>`;
+      if(q.kind==='ear') speak(q.w.de);
       const btns=$$('[data-o]');
-      const pickOpt=b=>{ if(btns[0].disabled) return; clearInterval(testTimer);
-        btns.forEach(x=>{x.disabled=true; if(x.dataset.o===q.w.de) x.classList.add('right');});
-        const ok=!!b&&b.dataset.o===q.w.de; if(b&&!ok) b.classList.add('wrong');
-        if(ok){ res.a[i]=1; if(end-Date.now()>SEC*600) res.fast++; }
+      let answeredQ=false;
+      const pickOpt=b=>{ if(answeredQ) return; answeredQ=true; clearInterval(testTimer);
+        btns.forEach(x=>{x.disabled=true; if(x.dataset.o===q.right) x.classList.add('right');});
+        let ok;
+        if(q.kind==='type'){ const t=$('#tt'); t.disabled=$('#tgo').disabled=true; ok=!!judge(t.value,[q.right]); if(!ok) $('#tres').textContent=q.right; }
+        else { ok=!!b&&b.dataset.o===q.right; if(b&&!ok) b.classList.add('wrong'); }
+        if(ok){ res.a[i]=1; if(end-Date.now()>sec*600) res.fast++; }
         emit('answer',ok); if(ok) track(1); else { addCustomStar(q.w); if(S.srs[q.w.id]) rate(q.w.id,0,true); }
         res.d=delta(before,res.a.filter(Boolean).length,res.fast); res.ms=Date.now()-t0; setRating(before+res.d); save(); i++;
         setTimeout(()=>{ if(location.hash==='#/test') next(); },ok?350:1200); };
       btns.forEach(b=>b.onclick=()=>pickOpt(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });
-      testTimer=setInterval(()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/SEC/10)+'%'; if(left<=0) pickOpt(null); },100);
+      if(q.kind==='type'){ const t=$('#tt'); t.focus(); $('#tgo').onclick=()=>pickOpt(t); t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();pickOpt(t);} }; }
+      testTimer=setInterval(()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/sec/10)+'%'; if(left<=0) pickOpt(null); },100);
     };
     next();
   };
 };
+function testPrompt(q){
+  const opts=`<div class="opts">${q.opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  if(q.kind==='art') return `<p class="prompt">___ ${esc(q.w.de.slice(4))}</p><p class="muted">${esc(q.w.pl)}</p>${opts}`;
+  if(q.kind==='ear') return `<p class="muted">Co słyszysz?</p>${say(q.w.de)}${opts}`;
+  if(q.kind==='type') return `<p class="prompt">${esc(q.w.pl)}</p><input id="tt" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Po niemiecku"><button class="btn primary" id="tgo">Sprawdź</button><p class="muted" id="tres"></p>`;
+  return `<p class="prompt">${esc(q.w.pl)}</p>${opts}`;
+}
 function addCustomStar(w){ w.starred=true; S.stars[w.id]=1; }
 Object.keys(S.stars||{}).forEach(id=>{ if(BY_ID[id]) BY_ID[id].starred=true; });
 function testResult(d){
   const t=S.tests[d], hits=t.a.filter(Boolean).length, qs=testSet(d);
   const others=PROFILES.filter(p=>p.id!==ME?.id).map(p=>{const o=readJSON(p.key,{}).tests?.[d]; return o?`${esc(p.name)}: ${o.a.filter(Boolean).length}/${TESTN}`:`${esc(p.name)}: jeszcze nie grał(a)`;});
-  view.innerHTML=head('Test dnia',plDate(d),'start')+`<div class="card center"><p class="rating">${S.tests[d].before+t.d} <em class="${t.d<0?'bad':'ok'}">${t.d>=0?'+':''}${t.d}</em></p><p><b>${hits}/${TESTN}</b></p><p class="squares">${squares(t.a)}</p>
+  view.innerHTML=head('Test dnia',`nr ${testNo(d)}, ${plDate(d)}`,'start')+`<div class="card center"><p class="rating">${S.tests[d].before+t.d} <em class="${t.d<0?'bad':'ok'}">${t.d>=0?'+':''}${t.d}</em></p><p><b>${hits}/${TESTN}</b></p><p class="squares">${squares(t.a)}</p>
     ${others.length?`<p class="muted">${others.join(' · ')}</p>`:''}<div class="row center"><button class="btn primary" id="share">Kopiuj wynik</button><a class="btn" href="#/start">Na start</a></div></div>
     <section class="card"><h2>Błędy</h2>${qs.filter((q,i)=>!t.a[i]).map(q=>`<p>${esc(q.w.pl)} — <b class="${gender(q.w.de)}">${esc(q.w.de)}</b> ${say(q.w.de)}</p>`).join('')||'<p>Brak.</p>'}<p class="muted">Jutro nowy zestaw. Błędne słówka trafiły do Twoich.</p></section>`;
-  $('#share').onclick=()=>navigator.clipboard?.writeText(`Bergdeutsch ${plDate(d)}: ${hits}/${TESTN}, ranking ${t.before+t.d}\n${squares(t.a)}`).then(()=>toast('Skopiowane'),()=>toast('Nie udało się skopiować'));
+  $('#share').onclick=()=>navigator.clipboard?.writeText(`Bergdeutsch test nr ${testNo(d)}, ${plDate(d)}: ${hits}/${TESTN}, ranking ${t.before+t.d}\n${squares(t.a)}`).then(()=>toast('Skopiowane'),()=>toast('Nie udało się skopiować'));
 }
 
 /* ---------- ranking profili ---------- */
@@ -166,7 +186,7 @@ ROUTES.sprint=()=>{
     let i=0, score=0, end=Date.now()+60000;
     const finish=()=>{ clearInterval(blitzTimer); blitzTimer=null; keys(null); const old=S.blitz||0, rec=score>old; if(rec) S.blitz=score; save();
       view.innerHTML=head('Sprint','','start')+`<div class="card center"><p class="rating">${score}</p><p>${rec?`Nowy rekord, +${score-old}.`:score===old?'Wyrównany rekord. Jeden więcej i jest Twój.':`Do rekordu: ${old-score+1}.`}</p><div class="row center"><button class="btn primary" id="again">Jeszcze raz</button><a class="btn" href="#/start">Na start</a></div></div>`;
-      $('#again').onclick=()=>{ ROUTES.sprint(); $('#go').click(); }; };
+      $('#again').onclick=()=>{ ROUTES.sprint(); $('#go').click(); }; emit('solo','sprint',score); };
     const next=()=>{
       const w=pool[i++%pool.length];
       const wrong=shuffle(allWords().filter(x=>x.pl&&x.deck===w.deck)).concat(shuffle(WORDS)).filter(x=>x.pl!==w.pl);

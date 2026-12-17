@@ -18,6 +18,7 @@
     sluchanie:['Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
     slabe:['Słabe punkty','M12 3l10 17H2zM12 10v4M12 17v.5'],
     szukaj:['Szukaj','M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5'],
+    tydzien:['Tydzień','M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'],
     wyniki:['Wyniki','M4 20V10M10 20V4M16 20v-7M22 20H2'],
     gry:['Gry','M7 8h10a4 4 0 014 4v3a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-3a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01'],
     liczby:['Liczby i ceny','M5 9h14M5 15h14M10 3L8 21M16 3l-2 18'],
@@ -36,7 +37,7 @@
       historia:'Semestr w odcinkach', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
-      wyniki:'Seria, ranking i wykresy', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
+      wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };
   const TABS=['start','ucz','mow','gry','profil'];
   const groupOf=id=>TABS.find(t=>GROUPS[t]?.items[id]) || id;

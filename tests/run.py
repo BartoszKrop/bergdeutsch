@@ -113,10 +113,13 @@ def test_dnia(new):
     app.go('test')
     app.click('#go')
     for i in range(12):
-        app.page.wait_for_function(f"document.querySelector('#view .ph p')?.textContent==='{i + 1} z 12' && !document.querySelector('[data-o]').disabled")
-        word = app.text('.prompt')
-        right = app.js(f"testSet(today()).find(q=>q.w.pl==={json.dumps(word)}).w.de")
-        app.page.locator(f'[data-o={json.dumps(right, ensure_ascii=False)}]').click()
+        app.page.wait_for_function(f"document.querySelector('#view .ph p')?.textContent==='{i + 1} z 12' && !!document.querySelector('[data-o]:not([disabled]), #tt:not([disabled])')")
+        q = app.js(f"(({{kind,right}})=>({{kind,right}}))(testSet(today())[{i}])")
+        if q['kind'] == 'type':
+            app.page.locator('#tt').fill(q['right'])
+            app.click('#tgo')
+        else:
+            app.page.locator(f'[data-o={json.dumps(q["right"], ensure_ascii=False)}]').click()
     app.page.wait_for_selector('#share')
     assert '12/12' in app.text()
     assert app.js('S.rating') > 800
@@ -259,7 +262,7 @@ def nawigacja(new):
     for tab in ['start', 'ucz', 'mow', 'gry', 'profil']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj'}
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa'}
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -403,6 +406,52 @@ def sluch_i_mowa(new):
         app.go('liczby'); assert app.page.locator('#ni').count()==1
     app.go('sluchanie'); app.click('#go'); app.click('#st')
     app.go('mowienie'); assert app.page.locator('#rec').count()==1
+
+@scenario
+def nowe_gry(new):
+    app = new()
+    app.go('gry')
+    for r in ('wyscig', 'liczby1v1', 'pary1v1', 'tabu', 'czolo', 'kategorie'):
+        app.go(r)
+        app.click('#pl button')
+        assert app.page.locator('#duel, #go, #stop').count(), r
+    app.go('wisielec')
+    for c in 'abcdefghijklmnopqrstuvwxyzäöüß':
+        b = app.page.locator(f'[data-c="{c}"]')
+        if b.count() and b.is_enabled():
+            b.click()
+    assert app.page.locator('#next, [data-a]').count()
+    app.go('skad')
+    assert app.page.locator('[data-o]').count() == 4
+    app.go('pary1v1')
+    app.click('#pl button')
+    ids = app.js("[...document.querySelectorAll('.s0 .pair[data-k=de]')].map(b=>b.dataset.id)")
+    for i in ids:
+        for k in ('de', 'pl'):
+            app.page.locator(f'.s0 .pair[data-k={k}][data-id={json.dumps(i, ensure_ascii=False)}]').dispatch_event('pointerdown')
+    app.page.wait_for_selector('#again')
+    assert app.js("JSON.parse(localStorage.getItem('bergdeutsch.matches')).at(-1).game") == 'pary1v1'
+    app.go('turniej')
+    app.click('#go')
+    app.js("emit('match',{game:'bomba',players:['A','B'],winner:'A'})")
+    app.go('turniej')
+    assert app.js('S.tour.points.A') == 1
+
+
+@scenario
+def nawyk(new):
+    app = new()
+    app.go('tydzien')
+    app.click('[data-g^="days"]')
+    assert app.js('S.nextGoal.type') == 'days'
+    app.js("S.nextGoal.week='2000-01-03'; save()")
+    app.go('start')
+    assert app.js('S.weekGoal.type') == 'days'
+    app.js("S.days[addDays(today(),-1)]=12; track(1)")
+    app.go('wyniki')
+    assert app.page.locator('.heat i').count() == 371
+    app.go('szansa')
+    assert app.page.locator('[data-o]').count() == 4
 
 def main():
     OUT.mkdir(exist_ok=True)

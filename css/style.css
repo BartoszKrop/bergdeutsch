@@ -91,6 +91,8 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 #combo{position:fixed;right:12px;bottom:84px;z-index:20;background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:99px;pointer-events:none}
 .pairs2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pairs2>div{display:flex;flex-direction:column;gap:8px}.pair{min-height:58px;padding:8px;overflow-wrap:anywhere}.pair:disabled{opacity:.35}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.trio .btn{padding:22px 0;font-size:1.2rem}
+.heat{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;overflow-x:auto;padding-bottom:6px}
+.heat i{border-radius:2px;background:var(--line)}.heat i.none{background:none}.heat .h1{background:color-mix(in srgb,var(--acc) 30%,var(--line))}.heat .h2{background:color-mix(in srgb,var(--acc) 55%,var(--line))}.heat .h3{background:color-mix(in srgb,var(--acc) 78%,var(--line))}.heat .h4{background:var(--acc)}
 #duel{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
 #duel .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px;text-align:center;min-height:0}#duel .s1{transform:rotate(180deg)}#duel .side.out{opacity:.45}
 #duel .quad{display:grid;grid-template-columns:1fr 1fr;gap:8px}#duel .quad .btn{min-height:62px}#duel>.mini{align-self:center}
@@ -137,3 +139,8 @@ body.typing #nav{visibility:hidden}
 .gapbtn.sel{border-style:solid;box-shadow:0 0 0 2px var(--acc)}.gapbtn.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.gapbtn.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .chips.bank button:disabled{opacity:.3}.chips button{min-height:40px}
 summary{cursor:pointer}details.card>*+*{margin-top:10px}
+.bricks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.built{min-height:1.6em}#duel .side.won{background:color-mix(in srgb,var(--ok) 18%,transparent)}
+#duel .pairs2 .pair{min-height:38px;padding:4px 6px;font-size:.85rem}#duel .pairs2,#duel .pairs2>div{gap:5px}
+#duel.hit{background:color-mix(in srgb,var(--ok) 22%,var(--bg))}#duel>.trio{padding:12px;grid-template-columns:1fr 1fr}
+.abc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.abc .btn{min-height:44px;padding:0}
+.cats{text-align:left;line-height:2}.counter{display:flex;align-items:center;gap:10px;margin-bottom:8px}.counter span{flex:1}.counter b{min-width:2ch;text-align:center}

@@ -131,29 +131,29 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 ### H. Wciąganie (dla dorosłych)
 
-- [ ] H1. Liga tygodniowa: Talstation, Mittelstation, Bergstation, Gipfel. Próg awansu względem własnej średniej z 4 tygodni; w poniedziałek awans lub spadek.
-- [ ] H2. „Do awansu brakuje X pkt” w linii stanu, w niedzielę wieczorem przypomnienie przy otwarciu.
-- [ ] H3. Podsumowanie tygodnia: w niedzielę ekran z liczbami tygodnia i różnicą do poprzedniego, wybór jednego celu na kolejny tydzień.
-- [ ] H4. Test dnia mieszany: 4 rozpoznania, 4 rodzajniki, 2 wpisywania, 2 ze słuchu. Numer testu w udostępnianym wyniku.
-- [ ] H5. Bilans meczów między profilami (Pojedynek, Łączenie) widoczny w Wynikach.
-- [ ] H6. Wyzwanie: wynik w Sprincie lub Przetrwaniu wysłany drugiemu profilowi, widoczny u niego na starcie.
-- [ ] H7. Prognoza: „przy obecnym tempie 500 słówek utrwalonych osiągniesz około 14.01”.
-- [ ] H8. Mapa cieplna roku (jak na GitHubie) w Wynikach.
-- [ ] H9. Rekordy osobiste z datą i powiadomieniem przy pobiciu („Najlepszy tydzień od 3 tygodni”).
-- [ ] H10. Tryb „ostatnia szansa”: po 21:00 bez celu przycisk startuje 5-minutową sesję dokładnie na brakującą liczbę odpowiedzi.
+- [ ] ~~H1.~~ (rezygnacja) Liga tygodniowa: Talstation, Mittelstation, Bergstation, Gipfel. Próg awansu względem własnej średniej z 4 tygodni; w poniedziałek awans lub spadek.
+- [ ] ~~H2.~~ (rezygnacja) „Do awansu brakuje X pkt” w linii stanu, w niedzielę wieczorem przypomnienie przy otwarciu.
+- [x] 2026-12-18 H3. Podsumowanie tygodnia: w niedzielę ekran z liczbami tygodnia i różnicą do poprzedniego, wybór jednego celu na kolejny tydzień.
+- [x] 2026-12-18 H4. Test dnia mieszany: 4 rozpoznania, 4 rodzajniki, 2 wpisywania, 2 ze słuchu. Numer testu w udostępnianym wyniku.
+- [x] 2026-12-18 H5. Bilans meczów między profilami (Pojedynek, Łączenie) widoczny w Wynikach.
+- [x] 2026-12-18 H6. Wyzwanie: wynik w Sprincie lub Przetrwaniu wysłany drugiemu profilowi, widoczny u niego na starcie.
+- [x] 2026-12-18 H7. Prognoza: „przy obecnym tempie 500 słówek utrwalonych osiągniesz około 14.01”.
+- [x] 2026-12-18 H8. Mapa cieplna roku (jak na GitHubie) w Wynikach.
+- [x] 2026-12-18 H9. Rekordy osobiste z datą i powiadomieniem przy pobiciu („Najlepszy tydzień od 3 tygodni”).
+- [x] 2026-12-18 H10. Tryb „ostatnia szansa”: po 21:00 bez celu przycisk startuje 5-minutową sesję dokładnie na brakującą liczbę odpowiedzi.
 
 ### I. Gry
 
-- [ ] I1. Wyścig zdań (1v1, podzielony ekran): te same klocki, kto pierwszy ułoży zdanie.
-- [ ] I2. Tabu po niemiecku (grupa): słowo i 3 zakazane, 60 s, punkty dla drużyn. Dane: 150 kart w `data/tabu.js`.
-- [ ] I3. Słowo na czole (grupa): telefon przy czole, przechylenie = zgadnięte lub pominięte (DeviceOrientation, zgoda na iOS).
-- [ ] I4. Liczby ze słuchu 1v1: kto pierwszy wybierze usłyszaną cenę lub godzinę.
-- [ ] I5. Wisielec na rodzajnikach i liczbie mnogiej (solo).
-- [ ] I6. Kategorie (grupa, jak „państwa-miasta”): litera + 5 kategorii po niemiecku, 90 s, wspólne sprawdzanie.
-- [ ] I7. Kto to powiedział: zdanie z dialogu, wybierz sytuację (sklep, lekarz, bar).
-- [ ] I8. Pary na czas w wersji 1v1 na podzielonym ekranie (każdy swoje 6 par).
-- [ ] I9. Turniej: kilka gier pod rząd, sumaryczna tabela dla grupy.
-- [ ] I10. Historia meczów i rekordy każdej gry w Wynikach.
+- [x] 2026-12-18 I1. Wyścig zdań (1v1, podzielony ekran): te same klocki, kto pierwszy ułoży zdanie.
+- [x] 2026-12-18 I2. Tabu po niemiecku (grupa): słowo i 3 zakazane, 60 s, punkty dla drużyn. Dane: 150 kart w `data/tabu.js`.
+- [x] 2026-12-18 I3. Słowo na czole (grupa): telefon przy czole, przechylenie = zgadnięte lub pominięte (DeviceOrientation, zgoda na iOS).
+- [x] 2026-12-18 I4. Liczby ze słuchu 1v1: kto pierwszy wybierze usłyszaną cenę lub godzinę.
+- [x] 2026-12-18 I5. Wisielec na rodzajnikach i liczbie mnogiej (solo).
+- [x] 2026-12-18 I6. Kategorie (grupa, jak „państwa-miasta”): litera + 5 kategorii po niemiecku, 90 s, wspólne sprawdzanie.
+- [x] 2026-12-18 I7. Kto to powiedział: zdanie z dialogu, wybierz sytuację (sklep, lekarz, bar).
+- [x] 2026-12-18 I8. Pary na czas w wersji 1v1 na podzielonym ekranie (każdy swoje 6 par).
+- [x] 2026-12-18 I9. Turniej: kilka gier pod rząd, sumaryczna tabela dla grupy.
+- [x] 2026-12-18 I10. Historia meczów i rekordy każdej gry w Wynikach.
 
 ### J. Wygląd i wrażenie
 
@@ -226,6 +226,8 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 - Przypomnienie w kalendarzu.
 
 ## Odstępstwa
+
+- H1, H2 (ligi tygodniowe i „brakuje do awansu”): pominięte na życzenie właściciela (2026-12-18). Z apki korzysta kilka osób, więc ligi nie mają sensu.
 - B1–B3 i B6 oraz B4–B5 trafiły do wspólnych commitów, bo dotyczą tych samych plików.
 - Od 2026-12-17 są testy w `tests/`: `python3 tests/run.py` i `node tests/content.js`.
 - E17: jest formularz na notatki; same sceny drugiego sezonu powstaną z notatek po przyjeździe.

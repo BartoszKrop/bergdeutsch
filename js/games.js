@@ -53,6 +53,7 @@ ROUTES.laczenie=()=>{
     };
     const end=()=>{
       results.sort((a,b)=>a.t-b.t);
+      if(players.length>1) emit('match',{game:'laczenie',players,winner:results[0].n});
       const solo=players.length===1, t=results[0].t, rec=solo&&(!S.bestMatch||t<S.bestMatch); if(rec){ S.bestMatch=t; save(); }
       view.innerHTML=gHead('Wynik')+`<div class="card center">${solo?`<p class="rating">${t.toFixed(1)} s</p><p>${rec?'Nowy rekord.':`Do rekordu zabrakło ${(t-S.bestMatch).toFixed(1)} s.`}</p>`
         :`<table class="board">${results.map((r,i)=>`<tr class="${i?'':'on'}"><td>${i+1}. ${esc(r.n)}</td><td>${r.t.toFixed(1)} s</td></tr>`).join('')}</table>`}
@@ -82,7 +83,7 @@ ROUTES.pojedynek=()=>{
         later(score[p]>=7?()=>win(p):round,1000);
       });
     };
-    const win=p=>{ box.innerHTML=`<div class="side center"><p class="rating">${esc(players[p])}</p><p>wygrywa ${score[p]}:${score[1-p]}</p><div class="row center"><button class="btn primary" id="again">Rewanż</button><button class="btn" id="dx">Wyjdź</button></div></div>`;
+    const win=p=>{ emit('match',{game:'pojedynek',players,winner:players[p]}); box.innerHTML=`<div class="side center"><p class="rating">${esc(players[p])}</p><p>wygrywa ${score[p]}:${score[1-p]}</p><div class="row center"><button class="btn primary" id="again">Rewanż</button><button class="btn" id="dx">Wyjdź</button></div></div>`;
       $('#dx').onclick=close; $('#again').onclick=()=>{ score[0]=score[1]=0; round(); }; };
     round();
   });
@@ -106,6 +107,7 @@ ROUTES.bomba=()=>{
     };
     const boom=()=>{ fuse=null; lives[turn]--; navigator.vibrate?.(400);
       const over=alive()<2;
+      if(over) emit('match',{game:'bomba',players,winner:players[lives.findIndex(x=>x>0)]});
       view.innerHTML=gHead('Bomba')+`<div class="card center boom"><p class="rating">Bum.</p><p>${esc(players[turn])} traci życie.</p><table class="board">${players.map((p,k)=>`<tr><td>${esc(p)}</td><td>${lives[k]||'odpada'}</td></tr>`).join('')}</table>
         ${over?`<h2>Wygrywa ${esc(players[lives.findIndex(x=>x>0)])}</h2>`:''}<button class="btn primary" id="go">${over?'Jeszcze raz':'Następna runda'}</button></div>`;
       $('#go').onclick=over?ROUTES.bomba:()=>{ if(!lives[turn]) nextPlayer(); arm(); };
@@ -133,7 +135,7 @@ ROUTES.przetrwanie=()=>{
     };
     const over=()=>{ keys(null); const old=S.bestSurvive||0; if(score>old){ S.bestSurvive=score; save(); }
       view.innerHTML=gHead('Przetrwanie')+`<div class="card center"><p class="rating">${score}</p><p>${score>old?'Nowy rekord.':`Do rekordu: ${old-score+1}.`}</p><button class="btn primary" id="again">Jeszcze raz</button></div>`;
-      $('#again').onclick=()=>{ ROUTES.przetrwanie(); $('#go').click(); }; };
+      $('#again').onclick=()=>{ ROUTES.przetrwanie(); $('#go').click(); }; emit('solo','przetrwanie',score); };
     next();
   };
 };
