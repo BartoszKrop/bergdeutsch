@@ -81,3 +81,15 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 .streak .week i{display:grid;place-items:center;width:32px;height:32px;margin-bottom:3px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mut) 35%,transparent);font-style:normal}
 .streak .week li.on i{background:var(--ok);border-color:var(--ok);color:#fff}.streak .week li.now i{border-color:var(--acc)}
 .streak.late{border:2px solid var(--bad)}.streak .row{margin-top:10px}
+.bar.climb{height:10px}.gain{font-size:1.6rem;font-weight:700;color:var(--warm);margin:10px 0 0}.btn.wide{width:100%}
+.missions{list-style:none;padding:0;margin:12px 0}.missions a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;color:var(--ink)}.missions li.on a{background:var(--okbg);border-color:var(--ok)}
+.shelter{margin-left:auto;font-style:normal}.rank li{display:list-item;margin-left:20px}.rank b{float:right}.rank li.on{color:var(--acc)}
+.peaklist{list-style:none;padding:0}.peaklist li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}.peaklist span{grid-column:1/-1}.peaklist li:not(.on){opacity:.5}.peaklist small,.peaklist em{color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.badges div{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 6px;opacity:.4;filter:grayscale(1)}.badges div.on{opacity:1;filter:none;border-color:var(--warm)}.badges i{font-size:1.8rem;font-style:normal}.badges small{color:var(--mut)}
+.modal{position:fixed;inset:0;z-index:40;background:#000a;display:grid;place-items:center;padding:20px;overflow:auto}.modal .card{max-width:380px;width:100%;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.confetti i{position:absolute;top:-12px;width:8px;height:12px;animation:fall linear forwards}
+.chipfly{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:50;pointer-events:none;background:var(--warm);color:#fff;font-weight:800;padding:6px 14px;border-radius:99px;white-space:nowrap;animation:fly 1.3s ease-out forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes fly{0%{opacity:0;margin-top:20px}15%{opacity:1;margin-top:0}75%{opacity:1}100%{opacity:0;margin-top:-40px}}
+.shake{animation:shake 1.6s ease-in-out infinite}@keyframes shake{0%,70%,100%{transform:none}75%,85%{transform:rotate(-2deg)}80%,90%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.shake,.modal .card{animation:none}}
+.missions li{margin:0}

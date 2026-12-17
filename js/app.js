@@ -102,7 +102,7 @@ const vFiszki=(src='due')=>{
     $('#flash').onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
     $$('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
   };
-  const grade=g=>{ rate(q[i].id,g); if(g===0 && q.length<total*2) q.push(q[i]); i++; shown=false; draw(); };
+  const grade=g=>{ answered(g>0); rate(q[i].id,g); if(g===0 && q.length<total*2) q.push(q[i]); i++; shown=false; draw(); };
   keys(e=>{ if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2')) grade(e.key==='1'?0:2); });
   draw();
 };
@@ -160,7 +160,7 @@ const vTlumacz=(set,dir)=>{
       ${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}
       ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}
       <div class="row">${exact?'<button class="btn primary" data-ok="1">Dalej</button>':'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button><button class="btn" id="askAI">Zapytaj Claude’a</button>'}</div>`;
-    $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok;
+    $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; answered(!!ok); gev('tr');
       S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
     const ai=$('#askAI'); if(ai) ai.onclick=()=>copy(`Sprawdź moje tłumaczenie i wytłumacz błędy (bez pogrubień).\nZdanie: ${s.pl}\nMoja wersja: ${val}\nWzorzec: ${best.m}`);
     $('[data-ok="1"]').focus();
@@ -169,7 +169,7 @@ const vTlumacz=(set,dir)=>{
     const used=fold(val).includes(fold(s.de[0].replace(/^(der|die|das|sich) /,'')));
     $('#res').innerHTML=`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p><p class="note">${used?'Słowo użyte. Resztę zdania oceń sam albo poproś Claude’a.':'Nie widzę tego słowa w Twoim zdaniu (może jest odmienione).'}</p>
       <div class="row"><button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiem</button><button class="btn" id="askAI">Zapytaj Claude’a</button></div>`;
-    $$('[data-ok]').forEach(b=>b.onclick=()=>{ pts+=+b.dataset.ok; track(1); i++; draw(); });
+    $$('[data-ok]').forEach(b=>b.onclick=()=>{ pts+=+b.dataset.ok; answered(!!+b.dataset.ok); gev('tr'); track(1); i++; draw(); });
     $('#askAI').onclick=()=>copy(`Sprawdź moje zdanie po niemiecku ze słowem "${s.de[0]}" i wytłumacz błędy (bez pogrubień).\nMoje zdanie: ${val}`);
   };
   draw();

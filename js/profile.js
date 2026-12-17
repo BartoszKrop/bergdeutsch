@@ -40,6 +40,8 @@ function showLogin(){
       const pb=box.querySelector('#pinbox');
       pb.innerHTML=`<form><input type="password" inputmode="numeric" placeholder="PIN dla: ${h(p.name)}" autocomplete="current-password"><button class="btn primary wide">Wejdź</button></form>`;
       const i=pb.querySelector('input'); i.focus();
+      pb.insertAdjacentHTML('beforeend','<button type="button" class="mini" id="forgot">Nie pamiętam PIN-u</button>');
+      pb.querySelector('#forgot').onclick=()=>{ if(!confirm('Usunąć PIN profilu „'+p.name+'”? Postępy zostają.')) return; p.pin=''; saveProfiles(); loginAs(p.id); };
       pb.querySelector('form').onsubmit=e=>{ e.preventDefault(); if(pinHash(i.value)===p.pin) loginAs(p.id); else { i.value=''; i.placeholder='Zły PIN, spróbuj jeszcze raz'; } };
     });
   };

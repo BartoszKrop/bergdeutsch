@@ -1,6 +1,6 @@
 // Przy zmianie plików podbij numer wersji.
-const V='bergdeutsch-v5';
-const FILES=['./','index.html','css/style.css','manifest.webmanifest','icons/icon-192.png','js/profile.js','js/core.js','js/app.js','js/more.js','js/plan.js','js/extra.js','js/streak.js','data/sentences2.js','data/dialogs2.js','data/practice.js',
+const V='bergdeutsch-v6';
+const FILES=['./','index.html','css/style.css','manifest.webmanifest','icons/icon-192.png','js/profile.js','js/core.js','js/app.js','js/more.js','js/plan.js','js/extra.js','js/streak.js','js/game.js','data/sentences2.js','data/dialogs2.js','data/practice.js',
 'data/vocab1.js','data/vocab2.js','data/vocab3.js','data/vocab4.js','data/vocab5.js','data/vocab6.js','data/vocab7.js','data/vocab8.js','data/sentences.js','data/dialogs.js','data/grammar.js','data/slang.js','data/swiss.js','data/common.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bergdeutsch-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

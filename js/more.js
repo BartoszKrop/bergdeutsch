@@ -6,7 +6,7 @@ function quizRun({title,back,items,render}){
     if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);
     view.innerHTML=head(title,`${i+1} z ${items.length}`,back)+'<div class="card" id="box"></div>';
     render($('#box'), items[i], (ok,info='')=>{
-      if(ok) pts++; track(1);
+      if(ok) pts++; answered(ok); track(1);
       $('#box').insertAdjacentHTML('beforeend',`<p class="verdict ${ok?'ok':'bad'}">${ok?'✓ Dobrze':'✗ Nie tym razem'}</p>${info}<button class="btn primary" id="next">Dalej</button>`);
       const n=$('#next'); n.onclick=()=>{i++;draw();}; n.focus();
     });
@@ -77,7 +77,7 @@ const EX={
     $$('[data-p]').forEach(b=>b.onclick=()=>{
       if(!sel){sel=b;b.classList.add('sel');return;}
       if(sel===b){b.classList.remove('sel');sel=null;return;}
-      if(sel.dataset.p===b.dataset.p){[sel,b].forEach(x=>{x.disabled=true;x.classList.add('right')}); left--; track(1);} else {miss++; [sel,b].forEach(x=>{x.classList.add('wrong'); setTimeout(()=>x.classList.remove('wrong'),500);});}
+      if(sel.dataset.p===b.dataset.p){[sel,b].forEach(x=>{x.disabled=true;x.classList.add('right')}); left--; answered(true); track(1);} else {miss++; answered(false); [sel,b].forEach(x=>{x.classList.add('wrong'); setTimeout(()=>x.classList.remove('wrong'),500);});}
       sel.classList.remove('sel'); sel=null;
       if(!left) setTimeout(()=>done('Gotowe',`Czas: ${Math.round((Date.now()-t0)/1000)} s, pomyłki: ${miss}.`,'cwicz'),600);
     });
@@ -130,7 +130,7 @@ const vDialogi=id=>{
     $$('[data-show]').forEach(b=>b.onclick=()=>{shown.add(+b.dataset.show);draw();});
     $('#all').onclick=()=>{ if(!('speechSynthesis'in window)) return; speechSynthesis.cancel(); d.lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l.de);u.lang='de-DE';u.rate=S.rate;u.pitch=l.who==='Du'?0.9:1.15;speechSynthesis.speak(u);}); };
     $('#stop').onclick=()=>speechSynthesis?.cancel();
-    $('#fin').onclick=()=>{track(5);toast('+5 punktów');SES?sessionNext():go('dialogi');};
+    $('#fin').onclick=()=>{gev('dlg');track(5);toast('+5 punktów');SES?sessionNext():go('dialogi');};
   };
   draw();
 };

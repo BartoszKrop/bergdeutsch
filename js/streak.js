@@ -5,9 +5,9 @@ const remindAt = () => S.remind || '19:00';
 
 function streakCard(){
   const n=S.days[today()]||0, ok=!!S.met[today()], run=streak(), left=Math.max(0,S.goal-n);
-  const late=!ok && new Date().getHours()>=18;
+  const late=!ok && run>0 && new Date().getHours()>=18;
   const week=[...Array(7)].map((_,i)=>{const d=new Date(); d.setDate(d.getDate()-6+i); const k=today(d);
-    return `<li class="${S.met[k]?'on':''} ${i===6?'now':''}"><i>${S.met[k]?'✓':''}</i>${DOW[d.getDay()]}</li>`;}).join('');
+    return `<li class="${S.met[k]?'on':''} ${i===6?'now':''}"><i>${S.frozen?.[k]?'⛺':S.met[k]?'✓':''}</i>${DOW[d.getDay()]}</li>`;}).join('');
   const msg = ok ? 'Dzisiaj zrobione. Do jutra!'
     : run ? `${late?'⚠️ Seria przepadnie o północy! ':''}Jeszcze ${left} odpowiedzi, żeby utrzymać serię.`
     : bestStreak() ? `Seria przerwana. Zrób dziś ${left} odpowiedzi i zacznij nową.`
