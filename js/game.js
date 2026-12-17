@@ -147,25 +147,6 @@ function chart(){
   const ys=ks.map(k=>v=S.hist[k]??v), lo=Math.min(...ys)-20, hi=Math.max(...ys)+20;
   return `<svg class="spark" viewBox="0 0 290 60" preserveAspectRatio="none" role="img" aria-label="ranking z 30 dni"><polyline points="${ys.map((y,i)=>`${i*10},${58-(y-lo)/(hi-lo)*56}`).join(' ')}"/></svg>`;
 }
-function panel(){
-  const d=today(), t=S.tests[d], head_=inHead(), loss=Math.max(0,head_-inHead(Date.now()+DAY));
-  const lastWeek=S.xpd[addDays(d,-7)]||0, now=S.xpd[d]||0;
-  return `<section class="card panel" id="panel">
-    <div class="kpis"><div><small>ranking</small><b>${S.rating}</b></div><div><small>w głowie</small><b>${head_}</b></div><div><small>dziś pkt</small><b>${now}</b></div></div>
-    ${chart()}
-    <p class="${loss?'bad':'muted'}">${loss?`Bez powtórek do jutra wyleci ok. ${loss} słówek.`:'Do jutra nic nie ucieka.'}</p>
-    ${lastWeek?`<p class="muted">${now>=lastWeek?`Lepiej niż tydzień temu (${lastWeek}).`:`Tydzień temu było ${lastWeek}. Brakuje ${lastWeek-now}.`}</p>`:''}
-    ${rivalLine()?`<p class="muted">${rivalLine()}</p>`:''}
-    <a class="btn primary wide" href="#/test">${t?`Test dnia: ${t.a.filter(Boolean).length}/${TESTN} (${t.d>=0?'+':''}${t.d})`:'Test dnia — jedna próba'}</a>
-    ${t?'':`<p class="muted center">Dzień bez testu: −${DECAY} do rankingu.</p>`}
-    <div class="row"><a class="btn" href="#/sprint">Sprint 60 s</a><a class="btn" href="#/wyniki">Wyniki</a></div></section>`;
-}
-on('before:start',()=>{ useShelter(); decay(); settle(); });
-on('render:start',()=>{
-  $('#view .hero').insertAdjacentHTML('afterend',panel());
-  $('#streakCard').insertAdjacentHTML('afterend',contractCard()); bindContract();
-  if(S.freeze) $('#streakCard .shead').insertAdjacentHTML('beforeend',`<em class="shelter">zamrożenia: ${S.freeze}</em>`);
-});
 ROUTES.wyniki=()=>{
   const tests=Object.keys(S.tests).sort().reverse(), best=Math.max(S.rating,...Object.values(S.hist));
   view.innerHTML=head('Wyniki','','start')+`<section class="card"><p class="rating">${S.rating}</p>${chart()}<p class="muted">30 dni. Szczyt: ${best}.</p></section>

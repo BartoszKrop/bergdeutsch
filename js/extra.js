@@ -13,18 +13,20 @@ function newQueue(n){
 }
 
 /* ====== prowadzona sesja ====== */
-let SES=null;
-function startSession(mins){
+const SES_KEY='bergdeutsch.ses';
+function planSteps(mins){
   const d=DLG[new Date().getDate()%DLG.length].id, ex=['szyk','rodzaj','luki','trenn','sluch','liczby'][new Date().getDay()%6];
   const steps=[];
   if(dueWords().length) steps.push(['fiszki/due','Powtórki']);
   steps.push(['fiszki/new','Nowe słówka']);
-  if(mins>=20) steps.push(['tlumacz/mix','Tłumaczenia']);
+  if(mins>=15) steps.push(['tlumacz/mix','Tłumaczenia']);
   steps.push([ex==='liczby'?'liczby':'cwicz/'+ex,'Ćwiczenie']);
   if(mins>=20) steps.push(['dialogi/'+d,'Dialog']);
   if(mins>=40) steps.push(['sym','Symulacja rozmowy'],['mowienie','Mówienie']);
-  SES={steps,i:0}; go(steps[0][0]);
+  return steps;
 }
+let SES=null;
+function startSession(mins){ SES={steps:planSteps(mins),i:0}; go(SES.steps[0][0]); }
 function sessionNext(){
   if(!SES) return go('start');
   SES.i++;
@@ -187,11 +189,7 @@ $('#nav a[data-id=slowka]').insertAdjacentHTML('beforebegin',EXTRA_NAV.slice(0,1
 $('#nav a[data-id=plan]').insertAdjacentHTML('beforebegin',EXTRA_NAV.slice(1).map(navLink).join(''));
 function navLink([id,n,d]){ return `<a href="#/${id}" data-id="${id}">${icon(d)}<span>${n}</span></a>`; }
 on('render:start',()=>{
-  $('#view .hero').insertAdjacentHTML('afterend',`<section class="card"><h2>Trening jednym przyciskiem</h2><p class="muted">Apka sama przeprowadzi Cię przez kolejne etapy.</p><div class="row">${[[10,'Szybki · 10 min'],[20,'Normalny · 20 min'],[40,'Na bogato · 40 min']].map(([m,n],i)=>`<button class="btn ${i===1?'primary':''}" data-ses="${m}">${n}</button>`).join('')}</div></section>`);
-  $('#view .stats').insertAdjacentHTML('beforebegin',`<div class="quick">${[['rozmowki','Rozmówki'],['liczby','Liczby i ceny'],['sluchanie','Słuchanie'],['mowienie','Mówienie'],['slabe','Słabe punkty'],['szukaj','Szukaj']].map(([h,n])=>`<a class="btn" href="#/${h}">${n}</a>`).join('')}</div>`);
-  $$('[data-ses]').forEach(b=>b.onclick=()=>startSession(+b.dataset.ses));
-  const last=S.lastBackup||0;
-  if(Object.keys(S.srs).length>50 && Date.now()-last>7*DAY) $('#view').insertAdjacentHTML('beforeend','<p class="note">Dawno nie było kopii postępów. <a href="#/wiecej">Pobierz ją w Ustawieniach.</a></p>');
+  if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) view.insertAdjacentHTML('beforeend','<p class="note">Dawno nie było kopii postępów. <a href="#/wiecej">Pobierz ją w Ustawieniach.</a></p>');
 });
 on('render:settings',()=>{
   view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn primary" id="out">Wyloguj / zmień osobę</button><button class="btn" id="delme">Usuń ten profil</button></div></section>`);

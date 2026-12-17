@@ -3,26 +3,6 @@
 const DOW=['nd','pn','wt','śr','cz','pt','so'];
 const remindAt = () => S.remind || '19:00';
 
-function streakCard(){
-  const n=S.days[today()]||0, ok=!!S.met[today()], run=streak(), left=Math.max(0,S.goal-n);
-  const late=!ok && run>0 && new Date().getHours()>=18;
-  const week=[...Array(7)].map((_,i)=>{const d=new Date(); d.setDate(d.getDate()-6+i); const k=today(d);
-    return `<li class="${S.met[k]?'on':''} ${i===6?'now':''}"><i>${S.frozen?.[k]?'–':S.met[k]?'✓':''}</i>${DOW[d.getDay()]}</li>`;}).join('');
-  const msg = ok ? 'Dzisiaj zrobione. Do jutra!'
-    : run ? `${late?'Seria przepadnie o północy! ':''}Jeszcze ${left} odpowiedzi, żeby utrzymać serię.`
-    : bestStreak() ? `Seria przerwana. Zrób dziś ${left} odpowiedzi i zacznij nową.`
-    : `Zrób dziś ${left} odpowiedzi i zacznij serię.`;
-  return `<section class="card streak ${ok?'done':late?'late':''}" id="streakCard">
-    <div class="shead"><b>${run}</b><span>dni z rzędu<small>rekord: ${bestStreak()}</small></span></div>
-    <ul class="week">${week}</ul><p>${msg}</p>
-    <div class="bar"><i style="width:${Math.min(100,n/S.goal*100)}%"></i></div>
-    <div class="row">${ok?'':'<button class="btn primary" data-go="10">Zrób teraz (10 min)</button>'}<a class="btn" href="#/wiecej">Przypomnienia</a></div></section>`;
-}
-on('render:start',()=>{
-  $('#view .hero').insertAdjacentHTML('afterend',streakCard());
-  const b=$('#streakCard [data-go]'); if(b) b.onclick=()=>startSession(10);
-});
-
 /* kalendarz działa też przy zamkniętej apce */
 const appUrl = () => location.origin+location.pathname;
 function calStart(){ const [h,m]=remindAt().split(':'); return today().replace(/-/g,'')+'T'+h+m+'00'; }

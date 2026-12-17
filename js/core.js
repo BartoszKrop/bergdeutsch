@@ -35,7 +35,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=1;
+const SAVE_V=2;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -57,6 +57,7 @@ function migrate(S){
       S.seeded=true;
     }
   }
+  if((S.v||0)<2) S.sesLen ??= 20;
   S.v=SAVE_V;
   return S;
 }

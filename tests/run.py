@@ -128,6 +128,7 @@ def test_dnia(new):
 def kontrakt(new):
     app = new()
     app.go('start')
+    app.click('.more > summary')
     app.click('[data-ct="3:15"]')
     assert app.js('S.contract.days') == 3 and app.js('S.contract.stake') == 15
     app.js("S.contract.from=addDays(today(),-4); settle()")
@@ -208,14 +209,26 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 1
+    assert app.js('S.v') == 2
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 1
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 2
+
+
+@scenario
+def start(new):
+    app = new()
+    box = app.page.locator('.today').bounding_box()
+    assert box['y'] + box['height'] < 844 - 70, 'karta Dziś nie mieści się nad paskiem'
+    assert app.page.locator('#status').count() == 1 and app.page.locator('.tiles3 a').count() == 3
+    app.go('wiecej')
+    app.page.select_option('#seslen', '10')
+    app.go('start')
+    assert 'ok. 10 min' in app.text('.today') and 'Dialog' not in app.text('.today')
 
 
 def main():
