@@ -163,8 +163,8 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 - [x] 2026-12-18 J4. Liczniki punktów „odliczają” do nowej wartości (300 ms), pasek celu wypełnia się płynnie, przy domknięciu krótki błysk akcentu.
 - [x] 2026-12-18 J5. Brak skoków układu przy przejściach; szkielety zamiast pustych ekranów.
 - [x] 2026-12-18 J6. Ikona apki i ekran powitalny PWA w wysokiej jakości (maskable icon), kolor paska systemowego zgodny z motywem.
-- [ ] J7. Dostępność: kontrast min. 4.5:1, widoczny focus, etykiety przycisków. Gotowe: Lighthouse Accessibility ≥ 95.
-- [ ] J8. Lighthouse Performance ≥ 90 na mobile; dane słówek ładowane leniwie, jeśli trzeba.
+- [x] 2026-12-18 J7. Dostępność: kontrast min. 4.5:1, widoczny focus, etykiety przycisków. Gotowe: Lighthouse Accessibility ≥ 95.
+- [x] 2026-12-18 J8. Lighthouse Performance ≥ 90 na mobile; dane słówek ładowane leniwie, jeśli trzeba.
 
 ### K. Treść (w tle, po trochu)
 
