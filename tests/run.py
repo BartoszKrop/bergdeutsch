@@ -80,6 +80,129 @@ def wszystkie_trasy(new):
     return app
 
 
+@scenario
+def fiszki(new):
+    app = new()
+    app.go('fiszki/new')
+    for _ in range(3):
+        app.page.keyboard.press(' ')
+        app.page.keyboard.press('2')
+    assert app.js('Object.keys(S.srs).length') == 3
+    assert app.js('S.days[today()]') == 3 and app.js('S.xp') == 3
+    app.page.reload()
+    app.page.wait_for_timeout(300)
+    assert app.js('Object.keys(S.srs).length') == 3, 'postęp nie przetrwał odświeżenia'
+    return app
+
+
+@scenario
+def tlumaczenie(new):
+    app = new()
+    app.go('tlumacz/mix')
+    model = app.js("SENT.find(s=>s.pl===document.querySelector('.prompt').textContent).de[0]")
+    app.page.fill('#ans', model)
+    app.click('#check')
+    assert 'Bezbłędnie' in app.text('#res')
+    app.click('[data-ok="1"]')
+    assert '2 z 8' in app.text()
+
+
+@scenario
+def test_dnia(new):
+    app = new()
+    app.go('test')
+    app.click('#go')
+    for i in range(12):
+        app.page.wait_for_function(f"document.querySelector('#view .ph p')?.textContent==='{i + 1} z 12' && !document.querySelector('[data-o]').disabled")
+        word = app.text('.prompt')
+        right = app.js(f"testSet(today()).find(q=>q.w.pl==={json.dumps(word)}).w.de")
+        app.page.locator(f'[data-o={json.dumps(right, ensure_ascii=False)}]').click()
+    app.page.wait_for_selector('#share')
+    assert '12/12' in app.text()
+    assert app.js('S.rating') > 800
+    app.go('test')
+    assert app.page.locator('#go').count() == 0, 'druga próba tego samego dnia'
+
+
+@scenario
+def kontrakt(new):
+    app = new()
+    app.go('start')
+    app.click('[data-ct="3:15"]')
+    assert app.js('S.contract.days') == 3 and app.js('S.contract.stake') == 15
+    app.js("S.contract.from=addDays(today(),-4); settle()")
+    assert app.js('S.contract.result') == 'lost' and app.js('S.rating') == 785
+
+
+@scenario
+def profile_i_pin(new):
+    app = new(login=False, profiles=[{'id': 't', 'name': 'Test', 'key': KEY}])
+    app.click('#login [data-u="t"]')
+    app.page.wait_for_function("typeof ME!=='undefined' && ME && ME.id==='t'")
+    app.page.evaluate("PROFILES[0].pin=pinHash('1234'); saveProfiles(); logout()")
+    app.page.wait_for_selector('#login [data-u="t"]')
+    app.click('#login [data-u="t"]')
+    app.page.fill('#pinbox input', '0000')
+    app.page.keyboard.press('Enter')
+    assert app.page.locator('#login').count() == 1
+    app.page.fill('#pinbox input', '1234')
+    app.page.keyboard.press('Enter')
+    app.page.wait_for_selector('#login', state='detached')
+
+
+@scenario
+def cwiczenia(new):
+    app = new()
+    for name in app.js('Object.keys(EX)'):
+        app.go('cwicz/' + name)
+        assert app.text().strip(), name
+    app.go('cwicz/rodzaj')
+    app.click('[data-o="der"]')
+    app.click('#next')
+    assert '2 z 12' in app.text()
+
+
+@scenario
+def gra_laczenie(new):
+    app = new()
+    app.go('laczenie')
+    app.page.fill('textarea[name=p]', 'Test')
+    app.click('#pl button')
+    for wid in app.js("[...document.querySelectorAll('.pair[data-k=de]')].map(b=>b.dataset.id)"):
+        app.click(f'.pair[data-k=de][data-id="{wid}"]')
+        app.click(f'.pair[data-k=pl][data-id="{wid}"]')
+    app.page.wait_for_selector('#again')
+    assert app.js('S.bestMatch') > 0
+
+
+@scenario
+def gra_pojedynek(new):
+    app = new()
+    app.go('pojedynek')
+    app.click('#pl button')
+    app.page.wait_for_selector('#duel .side')
+    word = app.text('#duel .s0 .prompt')
+    right = app.js(f"gWords().find(w=>w.de==={json.dumps(word)}).pl")
+    app.page.locator(f'#duel .s0 [data-o={json.dumps(right, ensure_ascii=False)}]').click()
+    app.page.wait_for_function("document.querySelector('#duel .s0 small')?.textContent.includes('1:0')")
+    app.go('start')
+    assert app.page.locator('#duel').count() == 0
+
+
+@scenario
+def gry_na_czas(new):
+    app = new()
+    app.go('bomba')
+    app.click('#pl button')
+    app.click('[data-a="der"]')
+    app.go('przetrwanie')
+    app.click('#go')
+    app.click('[data-a="die"]')
+    app.go('sprint')
+    app.click('#go')
+    app.click('[data-o]')
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()
