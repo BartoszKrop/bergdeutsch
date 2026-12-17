@@ -21,16 +21,16 @@ const DLG = DIALOGS.map(d => ({...d, lines:lines(d.text).map(([who,de,pl])=>({wh
 const SLANGS = lines(SLANG).map(([de,pl,ex,tag])=>({de,pl,ex,tag}));
 
 /* ---------- zapis postępów ---------- */
-const KEY='bergdeutsch.v1';
+const KEY=PKEY||'bergdeutsch.guest';
 const DEFAULT = {srs:{}, custom:[], days:{}, goal:30, rate:0.9, theme:'auto', checks:{}, gaps:[], mistakes:[]};
 let S;
 try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }
 catch(e) { S = structuredClone(DEFAULT); }
 let storageOk = true;
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
+function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
 
 /* Twoje braki z tłumaczeń z 9 grudnia: startowe "moje słówka" */
-if(!S.seeded){
+if(KEY===LEGACY_KEY && !S.seeded){
   [['irgendwohin','gdzieś (kierunek)','Wollen wir heute [irgendwohin] gehen?'],
    ['ehrlich gesagt','szczerze mówiąc','[Ehrlich gesagt] bin ich müde.'],
    ['mitnehmen','podwieźć','Soll ich dich [mitnehmen]?'],

@@ -29,7 +29,7 @@ const vStart=()=>{
     <svg class="peaks" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120L90 50l50 35 90-75 80 70 50-30 90 60 70-45 80 55z"/><path class="snow" d="M230 10l28 25-14-5-10 9-12-10-16 7z"/></svg>
     <div><small>${ph?'Faza: '+ph[2]:'Erasmus w Liechtensteinie'}</small>
     <h1>${left>0?`Jeszcze <b>${left}</b> dni`:'Viel Spaß in Liechtenstein!'}</h1>
-    <p>${left>0?'do 1 lutego. Hoi, Bartosz!':'Czas używać.'}</p></div>
+    <p>${left>0?`do 1 lutego. Hoi, ${esc(ME?.name||'')}!`:'Czas używać.'}</p></div>
   </section>
   <section class="card">
     <h2>Dzisiejsza sesja</h2>

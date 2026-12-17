@@ -113,7 +113,7 @@ auf keinen Fall|w żadnym razie|Auf keinen [Fall] fahre ich da runter.|Nie ma mo
 Ich bin dabei|wchodzę w to|Skifahren? Ich bin [dabei]!|Narty? Wchodzę w to!
 `);
 
-addDeck('fehler','Twoje pułapki (z tłumaczeń)','🎯',`
+addDeck('fehler','Typowe pułapki','🎯',`
 abwesend|nieobecny|Er war gestern [abwesend].|Był wczoraj nieobecny.
 der Unterricht|zajęcia, lekcje|Ich habe morgen früh [Unterricht].|Mam jutro rano zajęcia.
 unterrichten|uczyć kogoś|Sie [unterrichtet] Deutsch.|Ona uczy niemieckiego.

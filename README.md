@@ -2,6 +2,9 @@
 
 Aplikacja do nauki codziennego niemieckiego. Czysty HTML, CSS i JS, bez budowania i bez serwera.
 
+## Profile
+Przy starcie wybierasz profil (opcjonalny PIN). Każdy ma osobne postępy i słówka, ale tylko w obrębie jednego urządzenia. PIN to nie zabezpieczenie.
+
 ## GitHub Pages
 1. Załóż repozytorium, np. `bergdeutsch`.
 2. Add file → Upload files, przeciągnij CAŁĄ zawartość tego folderu (z podfolderami css, js, data, icons) i zrób commit. `index.html` ma leżeć w głównym katalogu.
