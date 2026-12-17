@@ -103,6 +103,19 @@ der Standort~Standorte|lokalizacja|Hier ist mein [Standort].|Tu jest moja lokali
 zurückrufen|oddzwonić|Ich [rufe] gleich [zurück].|Zaraz oddzwonię.
 die Post|poczta|Wo ist die nächste [Post]?|Gdzie najbliższa poczta?
 das Paket~Pakete|paczka|Mein [Paket] ist noch nicht da.|Mojej paczki jeszcze nie ma.
+die Gemeinde~Gemeinden|gmina|Melde dich bei der [Gemeinde] an.|Zamelduj się w gminie.
+die Anmeldebestätigung~Anmeldebestätigungen|potwierdzenie zameldowania|Ich brauche eine [Anmeldebestätigung].|Potrzebuję potwierdzenia zameldowania.
+der Mietbeginn|początek najmu|[Mietbeginn] ist der erste Februar.|Najem zaczyna się 1 lutego.
+die Kündigungsfrist~Kündigungsfristen|okres wypowiedzenia|Die [Kündigungsfrist] beträgt einen Monat.|Okres wypowiedzenia to miesiąc.
+die Haftpflichtversicherung~Haftpflichtversicherungen|ubezpieczenie OC|Hast du eine [Haftpflichtversicherung]?|Masz ubezpieczenie OC?
+die Vollmacht~Vollmachten|pełnomocnictwo|Mit einer [Vollmacht] geht das auch.|Z pełnomocnictwem też można.
+einreichen|złożyć (dokumenty)|Bitte [reichen] Sie das Formular ein.|Proszę złożyć formularz.
+nachreichen|donieść później|Ich kann das Foto [nachreichen].|Zdjęcie mogę donieść.
+beantragen|złożyć wniosek o|Ich möchte eine Karte [beantragen].|Chcę złożyć wniosek o kartę.
+die Kehrichtmarke~Kehrichtmarken|opłata (naklejka) na śmieci|Auf den Sack gehört eine [Kehrichtmarke].|Na worek trzeba nakleić opłatę.
+der Übergabeprotokoll~Übergabeprotokolle|protokół zdawczo-odbiorczy|Wir füllen das [Übergabeprotokoll] aus.|Wypełniamy protokół.
+der Einzahlungsschein~Einzahlungsscheine|druk wpłaty|Die Rechnung kommt mit [Einzahlungsschein].|Rachunek przychodzi z drukiem wpłaty.
+
 `);
 addDeck('cialo','Ubrania i ciało','🧥',`
 die Mütze~Mützen|czapka|Ohne [Mütze] wird dir kalt.|Bez czapki zmarzniesz.

@@ -84,7 +84,9 @@ function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
   emit('rated',id,g);
 }
 const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
-const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]);
+/* 300 słówek rdzeniowych: codzienne talie, idą jako pierwsze w nowych */
+['start','alltag','verben','zeit','rede','adj','essen','verkehr','dzien','zwroty','liczby','lokal'].flatMap(d=>WORDS.filter(w=>w.deck===d)).slice(0,300).forEach(w=>w.core=true);
+const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]).sort((a,b)=>!!b.core-!!a.core);
 const known = () => Object.entries(S.srs).filter(([id,c])=>!id.startsWith('s:') && c.ivl>=7).length;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
 function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();

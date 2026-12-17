@@ -24,6 +24,33 @@ die Kurve~Kurven|zakręt, skręt|Fahr lieber in großen [Kurven].|Lepiej jedź d
 bremsen|hamować|Ich kann noch nicht gut [bremsen].|Jeszcze słabo hamuję.
 frieren|marznąć|Ich [friere] an den Händen.|Marzną mi ręce.
 die Handschuhe~Handschuhe|rękawiczki|Wo sind meine [Handschuhe]?|Gdzie są moje rękawiczki?
+die Talabfahrt~Talabfahrten|zjazd do doliny|Die [Talabfahrt] ist heute gesperrt.|Zjazd do doliny jest dziś zamknięty.
+der Bügellift~Bügellifte|orczyk|Am [Bügellift] bin ich hingefallen.|Przewróciłem się na orczyku.
+die Tageskarte~Tageskarten|bilet całodniowy|Eine [Tageskarte] für Studenten, bitte.|Całodniowy studencki poproszę.
+der Sulzschnee|mokra breja|Nachmittags ist es nur noch [Sulzschnee].|Po południu to już sama breja.
+die Buckelpiste~Buckelpisten|trasa z muldami|Die [Buckelpiste] ist anstrengend.|Trasa z muldami męczy.
+abseits der Piste|poza trasą|Fahr nicht [abseits der Piste].|Nie jedź poza trasą.
+der Lawinenwarndienst|służba lawinowa|Der [Lawinenwarndienst] meldet Stufe drei.|Służba lawinowa podaje trójkę.
+das Lawinenverschüttetensuchgerät~Lawinenverschüttetensuchgeräte|detektor lawinowy|Nimm das [Lawinenverschüttetensuchgerät] mit.|Weź detektor lawinowy.
+die Kante~Kanten|krawędź|Die [Kanten] müssen geschliffen werden.|Krawędzie trzeba naostrzyć.
+wachsen|smarować (narty)|Ich lasse die Ski [wachsen].|Oddaję narty do smarowania.
+der Schneeschuh~Schneeschuhe|rakieta śnieżna|Mit [Schneeschuhen] geht es leichter.|W rakietach idzie się łatwiej.
+die Hüttenwartin~Hüttenwartinnen|gospodyni schroniska|Frag die [Hüttenwartin].|Zapytaj gospodynię schroniska.
+das Matratzenlager~Matratzenlager|nocleg zbiorowy|Wir schlafen im [Matratzenlager].|Śpimy na zbiorowej sali.
+die Halbpension|nocleg ze śniadaniem i kolacją|Die Hütte bietet [Halbpension].|Schronisko daje nocleg z dwoma posiłkami.
+einkehren|zajść coś zjeść|Lass uns oben [einkehren].|Zajdźmy na górze coś zjeść.
+die Gehzeit~Gehzeiten|czas przejścia|Die [Gehzeit] beträgt drei Stunden.|Przejście trwa trzy godziny.
+der Wetterumschwung~Wetterumschwünge|załamanie pogody|Mit einem [Wetterumschwung] muss man rechnen.|Trzeba się liczyć z załamaniem pogody.
+aufsteigen|podchodzić|Wir sind zwei Stunden [aufgestiegen].|Podchodziliśmy dwie godziny.
+der Gehweg zur Piste~Gehwege zur Piste|dojście na stok|Der [Gehweg zur Piste] ist vereist.|Dojście na stok jest oblodzone.
+der Skikeller~Skikeller|narciarnia|Stell die Ski in den [Skikeller].|Wstaw narty do narciarni.
+das Liftpersonal|obsługa wyciągu|Das [Liftpersonal] hilft dir.|Obsługa wyciągu ci pomoże.
+die Pistenkarte~Pistenkarten|mapa tras|Hast du eine [Pistenkarte]?|Masz mapę tras?
+anschnallen|zapiąć (narty)|Kurz die Ski [anschnallen] und los.|Tylko zapnę narty i ruszamy.
+die Wächte~Wächten|nawis śnieżny|Geh nicht auf die [Wächte].|Nie wchodź na nawis.
+die Scharte~Scharten|przełączka|Hinter der [Scharte] liegt der See.|Za przełączką jest jezioro.
+der Geröllhang~Geröllhänge|piarg|Vorsicht auf dem [Geröllhang].|Ostrożnie na piargu.
+trittsicher|pewnie stąpający|Du solltest [trittsicher] sein.|Trzeba pewnie stawiać kroki.
 `);
 
 addDeck('uni','Studia','🎓',`

@@ -68,3 +68,118 @@ Czy może pan mi to wysłać mailem?|Könnten Sie mir das per E-Mail schicken?|
 Muszę niestety przełożyć nasze spotkanie.|Ich muss unseren Termin leider verschieben.|verschieben
 Oddzwonię, jak tylko będę mógł.|Ich rufe zurück, sobald ich kann.|sobald + na końcu
 `);
+
+addSet('b2opinie','B2: opinie i argumenty',2,`
+Moim zdaniem to nie jest takie proste.|Meiner Meinung nach ist das nicht so einfach.##Ich finde, das ist nicht so einfach.|meiner Meinung nach + czasownik
+Z jednej strony to tanie, z drugiej niewygodne.|Einerseits ist es billig, andererseits unbequem.|einerseits, andererseits
+Zgadzam się z tobą tylko częściowo.|Ich stimme dir nur teilweise zu.|zustimmen + Dativ
+Nie byłbym tego taki pewien.|Da wäre ich mir nicht so sicher.|da wäre ich mir
+To zależy od tego, ile to kosztuje.|Das hängt davon ab, wie viel es kostet.|davon abhängen
+Uważam, że warto spróbować.|Ich glaube, dass es sich lohnt, es zu versuchen.##Ich finde, dass es einen Versuch wert ist.|sich lohnen, zu
+Przede wszystkim chodzi o czas.|Vor allem geht es um die Zeit.|es geht um
+Masz rację, ale zapominasz o jednej rzeczy.|Du hast recht, aber du vergisst eine Sache.|recht haben
+Nie ma sensu się o to kłócić.|Es hat keinen Sinn, darüber zu streiten.|keinen Sinn haben
+Im dłużej o tym myślę, tym mniej mi się to podoba.|Je länger ich darüber nachdenke, desto weniger gefällt es mir.|je, desto
+Szczerze mówiąc, jest mi to obojętne.|Ehrlich gesagt ist es mir egal.|egal + Dativ
+Właśnie o to mi chodzi.|Genau das meine ich.|meinen
+Nie tylko drogo, ale też daleko.|Es ist nicht nur teuer, sondern auch weit.|nicht nur, sondern auch
+W przeciwieństwie do ciebie wolę góry.|Im Gegensatz zu dir mag ich die Berge lieber.|im Gegensatz zu
+Mimo wszystko uważam to za dobry pomysł.|Trotzdem halte ich es für eine gute Idee.|halten für
+To przekonujący argument.|Das ist ein überzeugendes Argument.|Partizip I
+Nie mogę się zdecydować.|Ich kann mich nicht entscheiden.|sich entscheiden
+Co przemawia przeciwko temu?|Was spricht dagegen?|sprechen gegen
+Wyobrażałem to sobie inaczej.|Ich hatte es mir anders vorgestellt.|Plusquamperfekt
+Koniec końców każdy decyduje sam.|Letzten Endes entscheidet jeder selbst.|letzten Endes
+`);
+
+addSet('b2gdyby','B2: gdyby (Konjunktiv II)',2,`
+Gdybym miał więcej czasu, częściej chodziłbym w góry.|Wenn ich mehr Zeit hätte, würde ich öfter in die Berge gehen.|hätte, würde
+Na twoim miejscu zapytałbym prowadzącego.|An deiner Stelle würde ich den Dozenten fragen.|an deiner Stelle
+Gdybym to wiedział, przyszedłbym wcześniej.|Wenn ich das gewusst hätte, wäre ich früher gekommen.|przeszłość nierzeczywista
+Szkoda, że cię tu nie ma.|Schade, dass du nicht hier bist.##Ich wünschte, du wärst hier.|ich wünschte
+Mógłbyś mi to jeszcze raz wytłumaczyć?|Könntest du mir das noch einmal erklären?|könntest
+Powinienem był zarezerwować wcześniej.|Ich hätte früher reservieren sollen.|hätte + 2 bezokoliczniki
+Gdyby nie padało, poszlibyśmy na wycieczkę.|Wenn es nicht regnen würde, würden wir wandern gehen.|wenn, würde
+O mało nie spóźniłem się na autobus.|Ich hätte fast den Bus verpasst.|fast + hätte
+Byłoby świetnie, gdybyś mógł przyjść.|Es wäre toll, wenn du kommen könntest.|es wäre, wenn
+Zachowuje się, jakby wszystko wiedział.|Er tut so, als ob er alles wüsste.##Er tut so, als wüsste er alles.|als ob
+W razie czego zadzwoń.|Falls etwas wäre, ruf an.##Im Notfall ruf an.|falls
+Nigdy bym tego nie zrobił.|Das hätte ich nie getan.##Das würde ich nie tun.|hätte getan
+Chętnie bym został, ale muszę iść.|Ich würde gern bleiben, aber ich muss los.|würde gern
+Gdybyś miał wybór, gdzie byś mieszkał?|Wenn du die Wahl hättest, wo würdest du wohnen?|szyk
+Trzeba było mnie zapytać.|Du hättest mich fragen sollen.|hättest fragen sollen
+Mogło być gorzej.|Es hätte schlimmer sein können.|hätte sein können
+Czy miałby pan coś przeciwko, gdybym otworzył okno?|Hätten Sie etwas dagegen, wenn ich das Fenster öffne?|dagegen, wenn
+Gdybym był tobą, nie czekałbym.|Wenn ich du wäre, würde ich nicht warten.|wenn ich du wäre
+Wolałbym zapłacić kartą.|Ich würde lieber mit Karte zahlen.|lieber
+Żebym to ja wiedział!|Wenn ich das nur wüsste!|wenn nur
+`);
+
+addSet('b2studia','B2: studia i praca',2,`
+Im więcej ćwiczę, tym łatwiej mi mówić.|Je mehr ich übe, desto leichter fällt mir das Sprechen.|leichtfallen
+Zanim oddam pracę, muszę ją jeszcze sprawdzić.|Bevor ich die Arbeit abgebe, muss ich sie noch prüfen.|bevor
+Po tym, jak skończyłem licencjat, zacząłem magisterkę.|Nachdem ich den Bachelor abgeschlossen hatte, habe ich den Master begonnen.|nachdem + Plusquamperfekt
+Termin został przesunięty o tydzień.|Der Termin wurde um eine Woche verschoben.|strona bierna
+Tę pracę trzeba oddać do piątku.|Die Arbeit muss bis Freitag abgegeben werden.|bierna z modalnym
+Ubiegałem się o praktyki, ale nie dostałem odpowiedzi.|Ich habe mich um ein Praktikum beworben, aber keine Antwort bekommen.|sich bewerben um
+Zajmuję się głównie marketingiem.|Ich beschäftige mich hauptsächlich mit Marketing.|sich beschäftigen mit
+Zamiast się uczyć, oglądałem filmy.|Statt zu lernen, habe ich Videos geschaut.|statt zu
+Studiuję, żeby później pracować w turystyce.|Ich studiere, um später im Tourismus zu arbeiten.|um zu
+Wyniki będą ogłoszone za dwa tygodnie.|Die Ergebnisse werden in zwei Wochen bekannt gegeben.|werden + Partizip
+To przedmiot, który najbardziej mnie interesuje.|Das ist das Fach, das mich am meisten interessiert.|zdanie względne
+Pracowałem tam całe lato, nie biorąc urlopu.|Ich habe den ganzen Sommer dort gearbeitet, ohne Urlaub zu nehmen.|ohne zu
+Ze względu na chorobę nie mogłem przyjść.|Wegen einer Krankheit konnte ich nicht kommen.##Aufgrund einer Krankheit konnte ich nicht kommen.|wegen + Genitiv
+Mimo stresu egzamin poszedł dobrze.|Trotz des Stresses ist die Prüfung gut gelaufen.|trotz + Genitiv
+Profesor powiedział, że nie ma listy obecności.|Der Professor sagte, es gebe keine Anwesenheitsliste.##Der Professor hat gesagt, dass es keine Anwesenheitsliste gibt.|mowa zależna
+Nie zdążyłem przeczytać wszystkiego.|Ich habe es nicht geschafft, alles zu lesen.|schaffen, zu
+Jesteśmy odpowiedzialni za prezentację.|Wir sind für die Präsentation verantwortlich.|verantwortlich für
+Liczę na twoją pomoc.|Ich verlasse mich auf deine Hilfe.##Ich rechne mit deiner Hilfe.|sich verlassen auf
+Czym się różnią te dwa kursy?|Worin unterscheiden sich die beiden Kurse?|sich unterscheiden
+Przyzwyczaiłem się do wczesnego wstawania.|Ich habe mich daran gewöhnt, früh aufzustehen.|sich gewöhnen an
+`);
+
+addSet('b2relacje','B2: relacje i opowiadanie',2,`
+Dawno się nie widzieliśmy.|Wir haben uns lange nicht gesehen.|uns
+Nie obraź się, ale się z tym nie zgadzam.|Sei mir nicht böse, aber ich sehe das anders.|sei mir nicht böse
+Umówiliśmy się, że spotkamy się przed wejściem.|Wir haben ausgemacht, uns vor dem Eingang zu treffen.|ausmachen
+Ledwo dotarłem, zaczęło padać.|Kaum war ich angekommen, fing es an zu regnen.|kaum
+Okazało się, że autobus w ogóle nie jeździ.|Es stellte sich heraus, dass der Bus gar nicht fährt.|sich herausstellen
+W końcu poszliśmy pieszo.|Schließlich sind wir zu Fuß gegangen.|schließlich
+Nawet nie zauważyłem, która godzina.|Ich habe gar nicht gemerkt, wie spät es ist.|merken
+Cieszę się, że do nas dołączyłeś.|Schön, dass du dabei bist.##Ich freue mich, dass du mitgekommen bist.|dabei sein
+Zależy mi na tym, żebyśmy byli szczerzy.|Mir liegt daran, dass wir ehrlich sind.|daran liegen
+Przypomnij mi, żebym zadzwonił do mamy.|Erinnere mich daran, meine Mutter anzurufen.|erinnern an
+Przy okazji, masz może ładowarkę?|Übrigens, hast du vielleicht ein Ladegerät?|übrigens
+Nie chciałem ci przeszkadzać.|Ich wollte dich nicht stören.|stören
+To się zdarza każdemu.|Das kann jedem passieren.|Dativ
+Dałem się namówić.|Ich habe mich überreden lassen.|lassen
+Jak na pierwszy raz poszło ci świetnie.|Für das erste Mal hast du das super gemacht.|für
+Dzięki, że mnie podwiozłeś.|Danke, dass du mich mitgenommen hast.|mitnehmen
+Nie mam pojęcia, o czym mówisz.|Ich habe keine Ahnung, wovon du redest.|wovon
+Od kiedy tu mieszkam, śpię lepiej.|Seitdem ich hier wohne, schlafe ich besser.|seitdem
+Dopóki świeci słońce, zostańmy na zewnątrz.|Solange die Sonne scheint, bleiben wir draußen.|solange
+Tak czy inaczej, było warto.|Wie dem auch sei, es hat sich gelohnt.##So oder so, es hat sich gelohnt.|sich lohnen
+`);
+
+addSet('b2miejsce','B2: na miejscu',2,`
+Gdzie mogę przedłużyć pozwolenie na pobyt?|Wo kann ich die Aufenthaltsbewilligung verlängern lassen?|lassen
+Czy opłaty są wliczone w czynsz?|Sind die Nebenkosten in der Miete inbegriffen?|inbegriffen
+Chciałbym wypowiedzieć umowę na koniec czerwca.|Ich möchte den Vertrag auf Ende Juni kündigen.|auf Ende
+Rachunek został już opłacony.|Die Rechnung ist schon bezahlt worden.|Perfekt Passiv
+Bus, na który czekam, ma opóźnienie.|Der Bus, auf den ich warte, hat Verspätung.|auf den
+Odkąd spadł śnieg, droga na górę jest zamknięta.|Seit es geschneit hat, ist die Strasse nach oben gesperrt.|seit
+Czy dałoby się to załatwić jeszcze dzisiaj?|Ließe sich das noch heute erledigen?##Lässt sich das noch heute erledigen?|sich lassen
+Muszę oddać buty do naprawy.|Ich muss die Schuhe reparieren lassen.|reparieren lassen
+Uprzedzono nas przed lawinami.|Wir wurden vor Lawinen gewarnt.|warnen vor
+Proszę dać znać, gdy paczka dotrze.|Bitte geben Sie Bescheid, sobald das Paket angekommen ist.|sobald
+W niedziele sklepy są zamknięte.|Sonntags sind die Geschäfte geschlossen.|Zustandspassiv
+Nie wiedziałem, że trzeba kupić specjalne worki.|Ich wusste nicht, dass man spezielle Säcke kaufen muss.|dass
+Im wyżej, tym zimniej.|Je höher, desto kälter.|je, desto
+Czy ta zniżka obowiązuje też studentów z zagranicy?|Gilt die Ermässigung auch für ausländische Studierende?|gelten für
+Zgubiłem portfel, w którym była moja legitymacja.|Ich habe den Geldbeutel verloren, in dem mein Ausweis war.|in dem
+Gdyby były pytania, proszę napisać.|Bei Fragen schreiben Sie mir bitte.##Sollten Sie Fragen haben, schreiben Sie mir bitte.|sollten
+Z tego miejsca widać trzy kraje.|Von hier aus kann man drei Länder sehen.|von hier aus
+Trzeba się do tego przyzwyczaić.|Daran muss man sich gewöhnen.|daran
+Pogoda w górach potrafi się szybko zmienić.|Das Wetter in den Bergen kann schnell umschlagen.|umschlagen
+Jeszcze nigdy nie widziałem tylu gwiazd.|Ich habe noch nie so viele Sterne gesehen.|noch nie
+`);

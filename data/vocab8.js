@@ -257,3 +257,156 @@ nichts|nic|Das macht [nichts].|Nic nie szkodzi.
 überall|wszędzie|Hier liegt [überall] Schnee.|Tu wszędzie leży śnieg.
 nirgends|nigdzie|Ich finde es [nirgends].|Nigdzie tego nie mogę znaleźć.
 `);
+
+addDeck('kolok','Kolokacje: rzeczownik i czasownik','',`
+eine Entscheidung treffen|podjąć decyzję|eine Entscheidung [treffen]|podjąć decyzję
+eine Frage stellen|zadać pytanie|eine Frage [stellen]|zadać pytanie
+eine Antwort geben|udzielić odpowiedzi|eine Antwort [geben]|udzielić odpowiedzi
+eine Pause machen|zrobić przerwę|eine Pause [machen]|zrobić przerwę
+Sport treiben|uprawiać sport|Sport [treiben]|uprawiać sport
+einen Fehler machen|popełnić błąd|einen Fehler [machen]|popełnić błąd
+Bescheid geben|dać znać|Bescheid [geben]|dać znać
+in Frage kommen|wchodzić w grę|in Frage [kommen]|wchodzić w grę
+eine Rolle spielen|odgrywać rolę|eine Rolle [spielen]|odgrywać rolę
+Rücksicht nehmen|mieć wzgląd|Rücksicht [nehmen]|mieć wzgląd
+in Anspruch nehmen|skorzystać z|in Anspruch [nehmen]|skorzystać z
+zur Verfügung stehen|być do dyspozycji|zur Verfügung [stehen]|być do dyspozycji
+Kritik üben|krytykować|Kritik [üben]|krytykować
+einen Antrag stellen|złożyć wniosek|einen Antrag [stellen]|złożyć wniosek
+eine Prüfung ablegen|przystąpić do egzaminu|eine Prüfung [ablegen]|przystąpić do egzaminu
+eine Vorlesung halten|prowadzić wykład|eine Vorlesung [halten]|prowadzić wykład
+Notizen machen|robić notatki|Notizen [machen]|robić notatki
+Hausaufgaben erledigen|odrobić zadania|Hausaufgaben [erledigen]|odrobić zadania
+einen Termin vereinbaren|umówić termin|einen Termin [vereinbaren]|umówić termin
+einen Termin absagen|odwołać termin|einen Termin [absagen]|odwołać termin
+einen Vertrag abschließen|zawrzeć umowę|einen Vertrag [abschließen]|zawrzeć umowę
+einen Vertrag kündigen|wypowiedzieć umowę|einen Vertrag [kündigen]|wypowiedzieć umowę
+eine Rechnung begleichen|uregulować rachunek|eine Rechnung [begleichen]|uregulować rachunek
+Geld abheben|wypłacić pieniądze|Geld [abheben]|wypłacić pieniądze
+ein Konto eröffnen|otworzyć konto|ein Konto [eröffnen]|otworzyć konto
+eine Versicherung abschließen|wykupić ubezpieczenie|eine Versicherung [abschließen]|wykupić ubezpieczenie
+eine Wohnung mieten|wynająć mieszkanie|eine Wohnung [mieten]|wynająć mieszkanie
+Miete überweisen|przelać czynsz|Miete [überweisen]|przelać czynsz
+Wäsche waschen|robić pranie|Wäsche [waschen]|robić pranie
+den Müll trennen|segregować śmieci|den Müll [trennen]|segregować śmieci
+das Geschirr spülen|zmywać naczynia|das Geschirr [spülen]|zmywać naczynia
+den Tisch decken|nakryć do stołu|den Tisch [decken]|nakryć do stołu
+eine Mahlzeit zubereiten|przygotować posiłek|eine Mahlzeit [zubereiten]|przygotować posiłek
+Kaffee kochen|parzyć kawę|Kaffee [kochen]|parzyć kawę
+Einkäufe erledigen|zrobić zakupy|Einkäufe [erledigen]|zrobić zakupy
+Schlange stehen|stać w kolejce|Schlange [stehen]|stać w kolejce
+den Bus verpassen|spóźnić się na autobus|den Bus [verpassen]|spóźnić się na autobus
+den Zug erreichen|zdążyć na pociąg|den Zug [erreichen]|zdążyć na pociąg
+Ski laufen|jeździć na nartach|Ski [laufen]|jeździć na nartach
+eine Tour planen|planować wycieczkę|eine Tour [planen]|planować wycieczkę
+den Gipfel erreichen|zdobyć szczyt|den Gipfel [erreichen]|zdobyć szczyt
+ein Foto schießen|pstryknąć zdjęcie|ein Foto [schießen]|pstryknąć zdjęcie
+ein Video drehen|nakręcić film|ein Video [drehen]|nakręcić film
+eine Nachricht hinterlassen|zostawić wiadomość|eine Nachricht [hinterlassen]|zostawić wiadomość
+Kontakt aufnehmen|nawiązać kontakt|Kontakt [aufnehmen]|nawiązać kontakt
+in Kontakt bleiben|utrzymywać kontakt|in Kontakt [bleiben]|utrzymywać kontakt
+Freundschaft schließen|zaprzyjaźnić się|Freundschaft [schließen]|zaprzyjaźnić się
+ein Gespräch führen|prowadzić rozmowę|ein Gespräch [führen]|prowadzić rozmowę
+eine Meinung vertreten|reprezentować pogląd|eine Meinung [vertreten]|reprezentować pogląd
+Stellung nehmen|zająć stanowisko|Stellung [nehmen]|zająć stanowisko
+einen Vorschlag machen|zaproponować|einen Vorschlag [machen]|zaproponować
+Zustimmung finden|spotkać się z aprobatą|Zustimmung [finden]|spotkać się z aprobatą
+zum Ausdruck bringen|wyrazić|zum Ausdruck [bringen]|wyrazić
+in Betracht ziehen|wziąć pod uwagę|in Betracht [ziehen]|wziąć pod uwagę
+einen Beitrag leisten|wnieść wkład|einen Beitrag [leisten]|wnieść wkład
+Verantwortung tragen|ponosić odpowiedzialność|Verantwortung [tragen]|ponosić odpowiedzialność
+Erfahrungen sammeln|zbierać doświadczenia|Erfahrungen [sammeln]|zbierać doświadczenia
+Kenntnisse erwerben|zdobywać wiedzę|Kenntnisse [erwerben]|zdobywać wiedzę
+Fortschritte machen|robić postępy|Fortschritte [machen]|robić postępy
+sich Mühe geben|starać się|sich Mühe [geben]|starać się
+sein Bestes tun|dawać z siebie wszystko|sein Bestes [tun]|dawać z siebie wszystko
+Erfolg haben|odnieść sukces|Erfolg [haben]|odnieść sukces
+Pech haben|mieć pecha|Pech [haben]|mieć pecha
+Bescheid wissen|być zorientowanym|Bescheid [wissen]|być zorientowanym
+Angst einjagen|napędzić strachu|Angst [einjagen]|napędzić strachu
+in Ordnung bringen|doprowadzić do porządku|in Ordnung [bringen]|doprowadzić do porządku
+zu Ende gehen|dobiegać końca|zu Ende [gehen]|dobiegać końca
+in Gang setzen|uruchomić|in Gang [setzen]|uruchomić
+unter Druck stehen|być pod presją|unter Druck [stehen]|być pod presją
+Stress abbauen|rozładować stres|Stress [abbauen]|rozładować stres
+Sorgen machen|martwić (kogoś)|Sorgen [machen]|martwić (kogoś)
+eine Ausnahme machen|zrobić wyjątek|eine Ausnahme [machen]|zrobić wyjątek
+ein Versprechen halten|dotrzymać obietnicy|ein Versprechen [halten]|dotrzymać obietnicy
+sein Wort brechen|złamać słowo|sein Wort [brechen]|złamać słowo
+um Rat fragen|prosić o radę|um Rat [fragen]|prosić o radę
+Hilfe leisten|udzielić pomocy|Hilfe [leisten]|udzielić pomocy
+Erste Hilfe leisten|udzielić pierwszej pomocy|Erste Hilfe [leisten]|udzielić pierwszej pomocy
+einen Unfall bauen|spowodować wypadek|einen Unfall [bauen]|spowodować wypadek
+Anzeige erstatten|złożyć zawiadomienie|Anzeige [erstatten]|złożyć zawiadomienie
+eine Strafe zahlen|zapłacić karę|eine Strafe [zahlen]|zapłacić karę
+Gebühren erheben|pobierać opłaty|Gebühren [erheben]|pobierać opłaty
+eine Bestellung aufgeben|złożyć zamówienie|eine Bestellung [aufgeben]|złożyć zamówienie
+eine Lieferung erhalten|otrzymać dostawę|eine Lieferung [erhalten]|otrzymać dostawę
+ein Angebot unterbreiten|przedstawić ofertę|ein Angebot [unterbreiten]|przedstawić ofertę
+Rabatt gewähren|udzielić rabatu|Rabatt [gewähren]|udzielić rabatu
+eine Mängelrüge erteilen|złożyć reklamację|eine Mängelrüge [erteilen]|złożyć reklamację
+Ersatz liefern|dostarczyć zamiennik|Ersatz [liefern]|dostarczyć zamiennik
+Schaden verursachen|wyrządzić szkodę|Schaden [verursachen]|wyrządzić szkodę
+Kosten übernehmen|pokryć koszty|Kosten [übernehmen]|pokryć koszty
+Gewinn erzielen|osiągnąć zysk|Gewinn [erzielen]|osiągnąć zysk
+Verluste erleiden|ponieść straty|Verluste [erleiden]|ponieść straty
+Umsatz steigern|zwiększyć obroty|Umsatz [steigern]|zwiększyć obroty
+Stellen abbauen|redukować etaty|Stellen [abbauen]|redukować etaty
+Personal einstellen|zatrudniać personel|Personal [einstellen]|zatrudniać personel
+sich um eine Stelle bewerben|ubiegać się o pracę|sich um eine Stelle [bewerben]|ubiegać się o pracę
+ein Praktikum absolvieren|odbyć praktyki|ein Praktikum [absolvieren]|odbyć praktyki
+Überstunden leisten|pracować w nadgodzinach|Überstunden [leisten]|pracować w nadgodzinach
+Urlaub beantragen|wnioskować o urlop|Urlaub [beantragen]|wnioskować o urlop
+eine Sitzung leiten|prowadzić zebranie|eine Sitzung [leiten]|prowadzić zebranie
+ein Protokoll führen|protokołować|ein Protokoll [führen]|protokołować
+eine Präsentation halten|wygłosić prezentację|eine Präsentation [halten]|wygłosić prezentację
+Forschung betreiben|prowadzić badania|Forschung [betreiben]|prowadzić badania
+eine Studie durchführen|przeprowadzić badanie|eine Studie [durchführen]|przeprowadzić badanie
+Schlussfolgerungen ziehen|wyciągać wnioski|Schlussfolgerungen [ziehen]|wyciągać wnioski
+einen Vergleich anstellen|dokonać porównania|einen Vergleich [anstellen]|dokonać porównania
+Maßnahmen ergreifen|podjąć działania|Maßnahmen [ergreifen]|podjąć działania
+Einfluss ausüben|wywierać wpływ|Einfluss [ausüben]|wywierać wpływ
+Wert legen auf|przywiązywać wagę do|Wert [legen]|przywiązywać wagę do
+Abschied nehmen|pożegnać się|Abschied [nehmen]|pożegnać się
+Platz nehmen|zająć miejsce|Platz [nehmen]|zająć miejsce
+Anteil nehmen|okazywać współczucie|Anteil [nehmen]|okazywać współczucie
+Bezug nehmen|nawiązać do|Bezug [nehmen]|nawiązać do
+zur Kenntnis nehmen|przyjąć do wiadomości|zur Kenntnis [nehmen]|przyjąć do wiadomości
+in Kauf nehmen|godzić się na|in Kauf [nehmen]|godzić się na
+Schluss machen|skończyć, zerwać|Schluss [machen]|skończyć, zerwać
+Spaß machen|sprawiać frajdę|Spaß [machen]|sprawiać frajdę
+Recht haben|mieć rację|Recht [haben]|mieć rację
+Heimweh haben|tęsknić za domem|Heimweh [haben]|tęsknić za domem
+Feierabend machen|kończyć pracę|Feierabend [machen]|kończyć pracę
+blau machen|zrobić sobie wagary|blau [machen]|zrobić sobie wagary
+sich auf den Weg machen|ruszać w drogę|sich auf den Weg [machen]|ruszać w drogę
+eine Reise unternehmen|odbyć podróż|eine Reise [unternehmen]|odbyć podróż
+ein Zimmer reservieren|zarezerwować pokój|ein Zimmer [reservieren]|zarezerwować pokój
+die Koffer packen|pakować walizki|die Koffer [packen]|pakować walizki
+den Führerschein machen|robić prawo jazdy|den Führerschein [machen]|robić prawo jazdy
+Vorfahrt gewähren|ustąpić pierwszeństwa|Vorfahrt [gewähren]|ustąpić pierwszeństwa
+das Licht ausschalten|zgasić światło|das Licht [ausschalten]|zgasić światło
+den Akku aufladen|naładować baterię|den Akku [aufladen]|naładować baterię
+eine Datei speichern|zapisać plik|eine Datei [speichern]|zapisać plik
+ein Passwort eingeben|wpisać hasło|ein Passwort [eingeben]|wpisać hasło
+eine Frist einhalten|dotrzymać terminu|eine Frist [einhalten]|dotrzymać terminu
+eine Frist versäumen|przegapić termin|eine Frist [versäumen]|przegapić termin
+einen Kredit aufnehmen|wziąć kredyt|einen Kredit [aufnehmen]|wziąć kredyt
+Steuern zahlen|płacić podatki|Steuern [zahlen]|płacić podatki
+Trinkgeld geben|dać napiwek|Trinkgeld [geben]|dać napiwek
+eine Wette abschließen|założyć się|eine Wette [abschließen]|założyć się
+Nachhilfe geben|udzielać korepetycji|Nachhilfe [geben]|udzielać korepetycji
+einen Kurs belegen|zapisać się na kurs|einen Kurs [belegen]|zapisać się na kurs
+Vertrauen schenken|obdarzyć zaufaniem|Vertrauen [schenken]|obdarzyć zaufaniem
+Aufsehen erregen|wzbudzić sensację|Aufsehen [erregen]|wzbudzić sensację
+Widerstand leisten|stawiać opór|Widerstand [leisten]|stawiać opór
+Gebrauch machen von|zrobić użytek z|Gebrauch [machen]|zrobić użytek z
+in Erfüllung gehen|spełnić się|in Erfüllung [gehen]|spełnić się
+eine Rede halten|wygłosić mowę|Rede [halten]|wygłosić mowę
+ein Ziel verfolgen|dążyć do celu|Ziel [verfolgen]|dążyć do celu
+eine Lösung finden|znaleźć rozwiązanie|Lösung [finden]|znaleźć rozwiązanie
+Zeit verbringen|spędzać czas|Zeit [verbringen]|spędzać czas
+ein Problem lösen|rozwiązać problem|Problem [lösen]|rozwiązać problem
+Werbung machen|robić reklamę|Werbung [machen]|robić reklamę
+einen Eindruck hinterlassen|zrobić wrażenie|Eindruck [hinterlassen]|zrobić wrażenie
+`);

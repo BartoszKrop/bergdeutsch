@@ -126,5 +126,15 @@ window.DIALOG_Q = {
 "Dokąd chcecie wrócić?|Na parking w Steg|Na dworzec w Schaan|Do schroniska",
 "Którędy po moście?|W lewo wzdłuż potoku|W prawo pod górę|Prosto przez las",
 "Ile to potrwa?|Pół godziny|Dwie godziny|Kwadrans"
+],
+"coop": [
+"O jaką kartę pyta kasjerka?|O Supercard|O kartę studencką|O Cumulus",
+"W jakiej walucie jest reszta?|We frankach|W euro|W dowolnej",
+"Jak w końcu płacisz?|Kartą|Gotówką w euro|Telefonem"
+],
+"liemobil": [
+"Dokąd chcesz jechać?|Do Malbun|Do Schaan|Do Feldkirch",
+"Gdzie można załatwić bilet okresowy?|Online lub w okienku w Schaan|Tylko u kierowcy|W sekretariacie uczelni",
+"Co z nartami?|Do uchwytu z tyłu|Nie wolno ich brać|Trzeba dopłacić"
 ]
 };

@@ -1,5 +1,17 @@
 // Rozmówki: niemiecki|polski
 window.PHRASES = [
+['W Liechtensteinie',`
+Nehmen Sie auch Euro?|Przyjmujecie euro?
+Wo ist der nächste Coop oder die nächste Migros?|Gdzie jest najbliższy Coop albo Migros?
+Fährt der LIEmobil-Bus auch am Sonntag?|Czy autobus LIEmobil jeździ też w niedzielę?
+Wie komme ich nach Feldkirch?|Jak dojechać do Feldkirch?
+Muss ich in Sargans umsteigen?|Czy muszę się przesiąść w Sargans?
+Wo ist die Universität in Vaduz?|Gdzie w Vaduz jest uniwersytet?
+Ich wohne in Schaan.|Mieszkam w Schaan.
+Wie komme ich nach Malbun?|Jak dojechać do Malbun?
+Kostet das mehr mit ausländischer Karte?|Czy zagraniczną kartą wychodzi drożej?
+Wie viel ist das in Franken?|Ile to we frankach?
+`],
 ['Ratunek w rozmowie',`
 Sprechen Sie bitte etwas langsamer.|Proszę mówić trochę wolniej.
 Können Sie das bitte wiederholen?|Może pan powtórzyć?

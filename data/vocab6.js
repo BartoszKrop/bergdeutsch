@@ -76,6 +76,31 @@ die Werbung~Werbungen|reklama|Zu viel [Werbung].|Za dużo reklam.
 die Reichweite~Reichweiten|zasięg (w mediach, auta)|Die [Reichweite] ist gestiegen.|Zasięgi wzrosły.
 abstürzen|zawiesić się; spaść|Mein Laptop ist [abgestürzt].|Laptop mi się wysypał.
 das Update~Updates|aktualizacja|Das [Update] dauert noch.|Aktualizacja jeszcze potrwa.
+das Vorschaubild~Vorschaubilder|miniatura|Das [Vorschaubild] entscheidet viel.|Miniatura dużo decyduje.
+der Aufruf~Aufrufe|wyświetlenie|Das Video hat viele [Aufrufe].|Film ma dużo wyświetleń.
+veröffentlichen|opublikować|Wann willst du es [veröffentlichen]?|Kiedy chcesz to opublikować?
+verlinken|oznaczyć, podlinkować|Darf ich dich [verlinken]?|Mogę cię oznaczyć?
+die Einwilligung~Einwilligungen|zgoda|Ich brauche deine [Einwilligung].|Potrzebuję twojej zgody.
+die Bildrechte|prawa do wizerunku|Achte auf die [Bildrechte].|Uważaj na prawa do wizerunku.
+der Ton|dźwięk|Der [Ton] ist zu leise.|Dźwięk jest za cichy.
+das Windgeräusch~Windgeräusche|szum wiatru|Man hört nur [Windgeräusche].|Słychać tylko szum wiatru.
+die Belichtung|ekspozycja|Die [Belichtung] stimmt nicht.|Ekspozycja się nie zgadza.
+die Zeitlupe|zwolnione tempo|Den Sprung zeige ich in [Zeitlupe].|Skok pokażę w zwolnionym tempie.
+der Zeitraffer|timelapse|Ein [Zeitraffer] vom Sonnenaufgang.|Timelapse wschodu słońca.
+die Werbepartnerschaft~Werbepartnerschaften|współpraca reklamowa|Das ist eine [Werbepartnerschaft].|To współpraca reklamowa.
+der Drehort~Drehorte|miejsce zdjęć|Der [Drehort] ist ein Geheimtipp.|To mało znane miejsce na zdjęcia.
+der Geheimtipp~Geheimtipps|mało znane miejsce, perełka|Kennst du einen [Geheimtipp]?|Znasz jakąś perełkę?
+der Weitwinkel~Weitwinkel|szeroki kąt|Ich filme mit [Weitwinkel].|Filmuję szerokim kątem.
+die Perspektive~Perspektiven|ujęcie, perspektywa|Aus dieser [Perspektive] sieht es toll aus.|Z tej perspektywy wygląda świetnie.
+das Drehbuch~Drehbücher|scenariusz|Ich habe kein [Drehbuch].|Nie mam scenariusza.
+improvisieren|improwizować|Meistens [improvisiere] ich.|Zwykle improwizuję.
+die Sicherungskopie~Sicherungskopien|kopia zapasowa|Mach eine [Sicherungskopie].|Zrób kopię zapasową.
+beschädigt|uszkodzony|Die Datei ist [beschädigt].|Plik jest uszkodzony.
+der Zuschauer~Zuschauer|widz|Die [Zuschauer] wollen mehr Berge.|Widzowie chcą więcej gór.
+die Rückmeldung~Rückmeldungen|informacja zwrotna|Danke für die [Rückmeldung].|Dzięki za opinię.
+die Serie von Kurzvideos~Serien von Kurzvideos|seria krótkich filmów|Ich plane eine [Serie von Kurzvideos].|Planuję serię krótkich filmów.
+die Anmoderation~Anmoderationen|zapowiedź na początku filmu|Die [Anmoderation] ist kurz.|Wstęp jest krótki.
+die Tonspur~Tonspuren|ścieżka dźwiękowa|Die [Tonspur] fehlt.|Brakuje ścieżki dźwiękowej.
 `);
 addDeck('uni2','Uczelnia i Erasmus','📚',`
 die Universität~Universitäten|uniwersytet|Die [Universität] ist in Vaduz.|Uniwersytet jest w Vaduz.
@@ -111,6 +136,35 @@ der Bericht~Berichte|raport|Der [Bericht] ist fast fertig.|Raport jest prawie go
 die Zusammenfassung~Zusammenfassungen|streszczenie|Schickst du mir die [Zusammenfassung]?|Wyślesz mi streszczenie?
 das Praktikum~Praktika|praktyki|Im Sommer mache ich ein [Praktikum].|Latem robię praktyki.
 die Mensakarte~Mensakarten|karta stołówkowa|Lade die [Mensakarte] auf.|Doładuj kartę stołówkową.
+das Modul~Module|moduł|Das [Modul] zählt sechs ECTS.|Ten moduł ma sześć ECTS.
+die Anmeldefrist~Anmeldefristen|termin zapisów|Die [Anmeldefrist] endet am Freitag.|Termin zapisów mija w piątek.
+das Vorlesungsverzeichnis~Vorlesungsverzeichnisse|spis zajęć|Schau ins [Vorlesungsverzeichnis].|Zajrzyj do spisu zajęć.
+die Anwesenheitspflicht~Anwesenheitspflichten|obowiązek obecności|Gibt es [Anwesenheitspflicht]?|Czy obecność jest obowiązkowa?
+die Abgabefrist~Abgabefristen|termin oddania|Die [Abgabefrist] wurde verlängert.|Termin oddania przedłużono.
+die Klausur~Klausuren|egzamin pisemny|Die [Klausur] dauert neunzig Minuten.|Egzamin trwa 90 minut.
+die mündliche Prüfung~mündlichen Prüfungen|egzamin ustny|Die [mündliche Prüfung] ist am Montag.|Egzamin ustny jest w poniedziałek.
+der Notendurchschnitt~Notendurchschnitte|średnia ocen|Mein [Notendurchschnitt] ist gut.|Mam dobrą średnią.
+das Referat~Referate|referat|Ich halte morgen ein [Referat].|Jutro wygłaszam referat.
+die Gliederung~Gliederungen|konspekt, układ|Zuerst zeige ich die [Gliederung].|Najpierw pokażę konspekt.
+das Plagiat~Plagiate|plagiat|Das wäre ein [Plagiat].|To byłby plagiat.
+die Fallstudie~Fallstudien|studium przypadku|Wir bearbeiten eine [Fallstudie].|Opracowujemy studium przypadku.
+der Lehrstuhl~Lehrstühle|katedra|Sie arbeitet am [Lehrstuhl] für Finanzen.|Pracuje w katedrze finansów.
+die Betriebswirtschaftslehre|zarządzanie (kierunek)|Ich studiere [Betriebswirtschaftslehre].|Studiuję zarządzanie.
+das Anrechnungsformular~Anrechnungsformulare|formularz zaliczenia przedmiotów|Füll das [Anrechnungsformular] aus.|Wypełnij formularz zaliczenia.
+anrechnen|zaliczyć, uznać|Wird der Kurs zu Hause [angerechnet]?|Czy uznają ten kurs na uczelni w domu?
+belegen|uczęszczać na (przedmiot)|Ich [belege] drei Kurse.|Chodzę na trzy kursy.
+sich einschreiben|zapisać się (na studia)|Ich habe mich online [eingeschrieben].|Zapisałem się online.
+die Mitschrift~Mitschriften|notatki z zajęć|Kannst du mir deine [Mitschrift] schicken?|Możesz mi wysłać notatki?
+das Praxisprojekt~Praxisprojekte|projekt praktyczny|Das [Praxisprojekt] läuft mit einer Firma.|Projekt robimy z firmą.
+die Prüfungsordnung~Prüfungsordnungen|regulamin egzaminów|Das steht in der [Prüfungsordnung].|To jest w regulaminie egzaminów.
+die Nachprüfung~Nachprüfungen|poprawka|Die [Nachprüfung] ist im Juli.|Poprawka jest w lipcu.
+der Wahlkurs~Wahlkurse|przedmiot do wyboru|Ich wähle einen [Wahlkurs].|Wybieram przedmiot do wyboru.
+das Pflichtfach~Pflichtfächer|przedmiot obowiązkowy|Statistik ist ein [Pflichtfach].|Statystyka jest obowiązkowa.
+der Studienausweis~Studienausweise|legitymacja studencka|Zeig deinen [Studienausweis].|Pokaż legitymację.
+die Lernplattform~Lernplattformen|platforma e-learningowa|Die Folien sind auf der [Lernplattform].|Slajdy są na platformie.
+die Einführungswoche~Einführungswochen|tydzień adaptacyjny|In der [Einführungswoche] lernt man viele kennen.|W tygodniu adaptacyjnym poznaje się sporo osób.
+der Gastdozent~Gastdozenten|gościnny wykładowca|Heute spricht ein [Gastdozent].|Dziś mówi gościnny wykładowca.
+die Regelstudienzeit|planowy czas studiów|Die [Regelstudienzeit] ist sechs Semester.|Studia trwają planowo sześć semestrów.
 `);
 addDeck('praca','Praca dorywcza','💼',`
 die Arbeit~Arbeiten|praca|Ich muss zur [Arbeit].|Muszę iść do pracy.

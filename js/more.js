@@ -127,6 +127,15 @@ const EX={
         $('#copyS').onclick=()=>copy(`Oceń moje zdanie po niemiecku (słowa do użycia: ${ws.map(w=>w.de).join(', ')}). Popraw błędy i krótko wyjaśnij, bez pogrubień.\n${v}`); };
     }});
   }},
+  kolok:{n:'Kolokacje',d:'Który czasownik pasuje do rzeczownika',run:()=>{
+    const all=deckWords('kolok'), verb=w=>w.ex.match(/\[(.+?)\]/)[1], noun=w=>w.ex.replace(/\s*\[.+?\]/,'');
+    quizRun({title:'Kolokacje',back:'cwicz',items:shuffle(all).slice(0,10),render:(box,w,end)=>{
+      const right=verb(w), other=[...new Set(shuffle(all).map(verb))].filter(v=>v!==right).slice(0,3);
+      choice(box,`<p class="prompt">${esc(noun(w))} …</p><p class="muted">${esc(w.pl)}</p>`,[right,...other],right,end,()=>`<p class="model">${esc(w.de)}</p>`);
+    }}); }},
+  wstaw:{n:'Wypełniacze',d:'also, halt, doch: wstaw naturalnie',run:()=>{
+    quizRun({title:'Wypełniacze',back:'cwicz',items:shuffle(lines(FILLERS)).slice(0,10),render:(box,[q,right,a,b,pl],end)=>
+      choice(box,`<p class="prompt">${esc(q)}</p><p class="muted">${esc(pl)}</p>`,[right,a,b],right,end,()=>`<p class="model">${esc(q.replace('___',right))}</p>`)}); }},
   mowa:{n:'Wymowa',d:'powiedz zdanie do mikrofonu i zobacz, co zrozumiał',run:()=>{
     if(!SR) return done('Brak rozpoznawania mowy','Ta przeglądarka tego nie obsługuje. Spróbuj w Chrome albo Safari.','cwicz');
     quizRun({title:'Wymowa',back:'cwicz',items:shuffle(DLG.flatMap(d=>d.lines).filter(l=>l.who==='Du')).slice(0,6),render:(box,l,end)=>{

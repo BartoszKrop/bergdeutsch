@@ -168,17 +168,17 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 ### K. Treść (w tle, po trochu)
 
-- [ ] K1. Oznacz 300 słówek „rdzeniowych” (`core:true`), idą jako pierwsze w nowych.
-- [ ] K2. Dopisz realia Liechtensteinu do dialogów i rozmówek: CHF, Coop, Migros, LIEmobil, Malbun, Uni Liechtenstein, Vaduz, Schaan, Feldkirch.
-- [ ] K3. Talia „Uczelnia” (Vorlesung, Prüfung, Anmeldung, Semesterticket itd.), 80 słówek.
-- [ ] K4. Talia „Mieszkanie i administracja” (Gemeinde, Anmeldung, Aufenthaltsbewilligung, Nebenkosten), 80 słówek.
-- [ ] K5. Talia „Narty i góry” rozszerzona o język ze stoku i schronisk, 60 słówek.
-- [ ] K6. Talia „Media i internet” (do opowiadania o swoim kanale), 60 słówek.
-- [ ] K7. 100 nowych zdań do tłumaczeń poziomu B2 (opinie, hipotezy, Konjunktiv II w rozmowie).
-- [ ] K8. Schwiizerdütsch: 100 najczęstszych wyrażeń z wymową opisową; uczciwa notka, że głos TTS nie wymówi dialektu.
-- [ ] K9. Przycisk „zgłoś błąd” przy zdaniach: kopiuje zdanie z prośbą do Claude’a o sprawdzenie. Lista zgłoszonych w ustawieniach.
-- [ ] K10. Kolokacje: 150 par „czasownik + rzeczownik” (eine Entscheidung treffen) jako osobna talia i ćwiczenie łączenia.
-- [ ] K11. Wypełniacze rozmowy (also, halt, eben, genau, na ja) z przykładami użycia i ćwiczeniem „wstaw naturalnie”.
+- [x] 2026-12-18 K1. Oznacz 300 słówek „rdzeniowych” (`core:true`), idą jako pierwsze w nowych.
+- [x] 2026-12-18 K2. Dopisz realia Liechtensteinu do dialogów i rozmówek: CHF, Coop, Migros, LIEmobil, Malbun, Uni Liechtenstein, Vaduz, Schaan, Feldkirch.
+- [x] 2026-12-18 K3. Talia „Uczelnia” (Vorlesung, Prüfung, Anmeldung, Semesterticket itd.), 80 słówek.
+- [x] 2026-12-18 K4. Talia „Mieszkanie i administracja” (Gemeinde, Anmeldung, Aufenthaltsbewilligung, Nebenkosten), 80 słówek.
+- [x] 2026-12-18 K5. Talia „Narty i góry” rozszerzona o język ze stoku i schronisk, 60 słówek.
+- [x] 2026-12-18 K6. Talia „Media i internet” (do opowiadania o swoim kanale), 60 słówek.
+- [x] 2026-12-18 K7. 100 nowych zdań do tłumaczeń poziomu B2 (opinie, hipotezy, Konjunktiv II w rozmowie).
+- [x] 2026-12-18 K8. Schwiizerdütsch: 100 najczęstszych wyrażeń z wymową opisową; uczciwa notka, że głos TTS nie wymówi dialektu.
+- [x] 2026-12-18 K9. Przycisk „zgłoś błąd” przy zdaniach: kopiuje zdanie z prośbą do Claude’a o sprawdzenie. Lista zgłoszonych w ustawieniach.
+- [x] 2026-12-18 K10. Kolokacje: 150 par „czasownik + rzeczownik” (eine Entscheidung treffen) jako osobna talia i ćwiczenie łączenia.
+- [x] 2026-12-18 K11. Wypełniacze rozmowy (also, halt, eben, genau, na ja) z przykładami użycia i ćwiczeniem „wstaw naturalnie”.
 - [ ] K12. Przegląd całej treści przez osobny przebieg z prośbą o poprawki (partiami po 200 słówek), zmiany oznaczone w commitach.
 
 ### L. Życie na miejscu (przydatne od lutego)
@@ -229,6 +229,7 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 
 - Poza planem (życzenie właściciela 2026-12-18): zakładka „Gramatyka” z kompendium (`data/kompendium.js`) w dolnym menu oraz jaśniejszy wygląd. Motyw domyślny to teraz jasny; „jak w systemie” i „ciemny” są w ustawieniach.
 - J5: szkielety ekranów niepotrzebne, bo cała treść jest w plikach i rysuje się od razu.
+- K12 (przegląd całej treści osobnym przebiegiem): niezrobione. Nowa treść z sekcji K i kompendium też czeka na taki przegląd.
 
 - H1, H2 (ligi tygodniowe i „brakuje do awansu”): pominięte na życzenie właściciela (2026-12-18). Z apki korzysta kilka osób, więc ligi nie mają sensu.
 - B1–B3 i B6 oraz B4–B5 trafiły do wspólnych commitów, bo dotyczą tych samych plików.

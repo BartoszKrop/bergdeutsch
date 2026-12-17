@@ -397,7 +397,7 @@ def historia(new):
 def sluch_i_mowa(new):
     app = new()
     app.go('dyktando'); app.page.locator('#ti').fill('Ich'); app.click('#go'); assert app.page.locator('#fb').count()==1
-    app.go('rozumienie'); assert app.page.locator('a[href^="#/rozumienie/"]').count()==15
+    app.go('rozumienie'); assert app.page.locator('a[href^="#/rozumienie/"]').count()==17
     app.go('rozumienie/wg'); assert app.page.locator('[data-o]').count()==3
     for tab in ('wymowa','shadow','pytania'):
         app.go('wymowa/'+tab); assert app.page.locator('.seg button.on').count()==1
@@ -494,6 +494,17 @@ def na_miejscu(new):
     app.click('#ds')
     assert app.js('S.diary[today()]') == 'Heute war ich in Vaduz.'
     assert app.js('MISSIONS.trim().split("\\n").length') == 30
+
+@scenario
+def tresc_k(new):
+    app = new()
+    for ex in ('kolok', 'wstaw'):
+        app.go('cwicz/' + ex)
+        assert app.page.locator('[data-o]').count() >= 3, ex
+    assert app.js("WORDS.filter(w=>w.core).length") == 300
+    assert app.js("newWords().slice(0,300).every(w=>w.core)")
+    assert app.js("deckWords('kolok').length") >= 150
+    assert app.js("deckWords('kolok').every(w=>/\\[.+\\]/.test(w.ex))")
 
 def main():
     OUT.mkdir(exist_ok=True)

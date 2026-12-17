@@ -61,3 +61,24 @@ Wanderer|Links, immer am Bach entlang.|W lewo, cały czas wzdłuż potoku.
 Du|Wie lange brauchen wir ungefähr?|Ile nam to mniej więcej zajmie?
 Wanderer|Eine halbe Stunde. Beeilt euch, es wird bald dunkel.|Pół godziny. Pospieszcie się, zaraz będzie ciemno.
 `);
+
+addDlg('coop','Zakupy w Coopie w Vaduz','Kasa',`
+Kassiererin|Grüezi! Haben Sie die Supercard?|Dzień dobry! Ma pan kartę Supercard?
+Du|Nein, noch nicht. Lohnt sich das?|Jeszcze nie. Opłaca się?
+Kassiererin|Wenn Sie öfter kommen, schon. Sie ist gratis.|Jeśli często pan przychodzi, to tak. Jest darmowa.
+Du|Dann beim nächsten Mal. Kann ich in Euro zahlen?|To następnym razem. Mogę płacić w euro?
+Kassiererin|Ja, aber das Rückgeld gibt es in Franken.|Tak, ale resztę wydajemy we frankach.
+Du|Dann zahle ich lieber mit Karte.|To wolę kartą.
+Kassiererin|Sehr gern. Das macht achtzehn Franken dreissig.|Proszę bardzo. To będzie 18,30.
+Du|Danke, einen schönen Tag!|Dziękuję, miłego dnia!
+`);
+addDlg('liemobil','Autobus LIEmobil do Malbun','Przystanek w Vaduz',`
+Du|Entschuldigung, fährt hier der Bus nach Malbun?|Przepraszam, czy stąd jedzie autobus do Malbun?
+Fahrer|Ja, die Linie einundzwanzig. In zehn Minuten.|Tak, linia 21. Za dziesięć minut.
+Du|Gibt es ein Abo für Studierende?|Jest bilet okresowy dla studentów?
+Fahrer|Ja, das bekommen Sie online oder am Schalter in Schaan.|Tak, online albo w okienku w Schaan.
+Du|Und heute, was kostet eine Fahrt?|A dzisiaj, ile kosztuje przejazd?
+Fahrer|Am besten lösen Sie eine Tageskarte.|Najlepiej wziąć bilet dzienny.
+Du|Darf ich die Ski mitnehmen?|Mogę wziąć narty?
+Fahrer|Klar, hinten in den Skiträger.|Jasne, z tyłu do uchwytu na narty.
+`);
