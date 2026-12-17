@@ -102,7 +102,7 @@ def tlumaczenie(new):
     model = app.js("SENT.find(s=>s.pl===document.querySelector('.prompt').textContent).de[0]")
     app.page.fill('#ans', model)
     app.click('#check')
-    assert 'Bezbłędnie' in app.text('#res')
+    assert 'Dobrze' in app.text('#fb')
     app.click('[data-ok="1"]')
     assert '2 z 8' in app.text()
 
@@ -159,6 +159,7 @@ def cwiczenia(new):
         assert app.text().strip(), name
     app.go('cwicz/rodzaj')
     app.click('[data-o="der"]')
+    assert app.page.locator('#fb').count() == 1
     app.click('#next')
     assert '2 z 12' in app.text()
 
@@ -273,6 +274,29 @@ def szukaj(new):
     app.click('#find')
     app.page.fill('#q', 'Schlüssel')
     assert app.page.locator('#res li').count() > 0
+
+
+@scenario
+def standard_cwiczen(new):
+    app = new()
+    assert app.js("[judge('die Tür',['die Tür']), judge('die Tur',['die Tür']), judge('die Tuer',['die Tür']), judge('der Schlusel',['der Schlüssel'])]") == [True, 'almost', True, 'almost']
+    assert app.js("[judge('mit einem Auto',['mit einen Auto']), judge('die Tür',['der Tür']), judge('Ich komme morgan',['Ich komme morgen'])]") == [False, False, False]
+    app.go('fiszki/new')
+    app.page.keyboard.press(' ')
+    box = app.page.locator('#flash').bounding_box()
+    y = box['y'] + 20
+    app.page.mouse.move(box['x'] + 30, y)
+    app.page.mouse.down()
+    app.page.mouse.move(box['x'] + 200, y, steps=5)
+    app.page.mouse.up()
+    assert app.js('Object.keys(S.srs).length') == 1
+    app.click('#undo')
+    assert app.js('Object.keys(S.srs).length') == 0 and app.js('S.days[today()]') is None
+    app.go('cwicz/pisz')
+    app.page.locator('#ti').focus()
+    assert app.page.locator('#umlbar').is_visible()
+    app.click('#umlbar button')
+    assert app.page.input_value('#ti') == 'ä'
 
 
 def main():

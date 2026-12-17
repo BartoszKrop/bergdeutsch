@@ -66,16 +66,16 @@ Główne problemy (od najważniejszego):
 
 ### C. Ćwiczenia: jeden standard, szybkie i wygodne
 
-- [ ] C1. Wspólny komponent `exercise({prompt, input, check, explain})`. Panel po odpowiedzi zawsze taki sam: pasek koloru, poprawna wersja, Dalej na dole w zasięgu kciuka, Enter = Dalej. Najpierw przepnij na niego fiszki i luki.
-- [ ] C2. Przepnij na komponent: rodzajniki, pisanie, dyktando, rozdzielne.
-- [ ] C3. Przepnij tłumaczenia i symulacje.
-- [ ] C4. Cienki pasek postępu u góry każdego ćwiczenia, licznik ciągu poprawnych w rogu.
-- [ ] C5. Odpowiedzi w quizach na `pointerdown` (natychmiastowa reakcja), przyciski min. 48 px.
-- [ ] C6. Fiszki: przesunięcie palcem w prawo = Wiem, w lewo = Nie wiem, z kolorem narastającym podczas przesuwania.
-- [ ] C7. Przejścia między pytaniami (przesunięcie 150 ms), wyłączone przy `prefers-reduced-motion`.
-- [ ] C8. Cofnij ostatnią ocenę (mały przycisk przez 3 s po odpowiedzi w fiszkach).
-- [ ] C9. Klawiatura z umlautami jako pasek nad klawiaturą systemową we wszystkich polach wpisywania (już jest w tłumaczeniach; ujednolić).
-- [ ] C10. Tolerancja w wpisywaniu: brak umlautu lub ß→ss = „prawie”, literówka o 1 znak = „prawie”, liczone jako dobre, ale pokazane na żółto.
+- [x] 2026-12-17 C1. Wspólny komponent `exercise({prompt, input, check, explain})`. Panel po odpowiedzi zawsze taki sam: pasek koloru, poprawna wersja, Dalej na dole w zasięgu kciuka, Enter = Dalej. Najpierw przepnij na niego fiszki i luki.
+- [x] 2026-12-17 C2. Przepnij na komponent: rodzajniki, pisanie, dyktando, rozdzielne.
+- [x] 2026-12-17 C3. Przepnij tłumaczenia i symulacje.
+- [x] 2026-12-17 C4. Cienki pasek postępu u góry każdego ćwiczenia, licznik ciągu poprawnych w rogu.
+- [x] 2026-12-17 C5. Odpowiedzi w quizach na `pointerdown` (natychmiastowa reakcja), przyciski min. 48 px.
+- [x] 2026-12-17 C6. Fiszki: przesunięcie palcem w prawo = Wiem, w lewo = Nie wiem, z kolorem narastającym podczas przesuwania.
+- [x] 2026-12-17 C7. Przejścia między pytaniami (przesunięcie 150 ms), wyłączone przy `prefers-reduced-motion`.
+- [x] 2026-12-17 C8. Cofnij ostatnią ocenę (mały przycisk przez 3 s po odpowiedzi w fiszkach).
+- [x] 2026-12-17 C9. Klawiatura z umlautami jako pasek nad klawiaturą systemową we wszystkich polach wpisywania (już jest w tłumaczeniach; ujednolić).
+- [x] 2026-12-17 C10. Tolerancja w wpisywaniu: brak umlautu lub ß→ss = „prawie”, literówka o 1 znak = „prawie”, liczone jako dobre, ale pokazane na żółto.
 
 ### D. Produkcja: mniej klikania, więcej pisania i mówienia
 

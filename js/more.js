@@ -4,28 +4,30 @@ function quizRun({title,back,items,render}){
   let i=0,pts=0;
   const draw=()=>{
     if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);
-    view.innerHTML=head(title,`${i+1} z ${items.length}`,back)+'<div class="card" id="box"></div>';
-    render($('#box'), items[i], (ok,info='')=>{
-      if(ok) pts++; emit('answer',ok); track(1);
-      $('#box').insertAdjacentHTML('beforeend',`<p class="verdict ${ok?'ok':'bad'}">${ok?'✓ Dobrze':'✗ Nie tym razem'}</p>${info}<button class="btn primary" id="next">Dalej</button>`);
-      const n=$('#next'); n.onclick=()=>{i++;draw();}; n.focus();
+    view.innerHTML=head(title,`${i+1} z ${items.length}`,back)+progress(i,items.length)+'<div class="card slide" id="box"></div>';
+    let answeredOnce=false;
+    render($('#box'), items[i], (state,info='')=>{
+      if(answeredOnce) return; answeredOnce=true;
+      const ok=!!state; if(ok) pts++; emit('answer',ok); track(1);
+      panelFb({state, html:info, onNext:()=>{i++;draw();}});
     });
   };
   draw();
 }
 const choice=(box,html,opts,right,end,info)=>{
   box.innerHTML=html+`<div class="opts">${shuffle(opts).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-  $$('[data-o]',box).forEach(b=>b.onclick=()=>{
+  $$('[data-o]',box).forEach(b=>press(b,()=>{
+    if(b.disabled) return;
     $$('[data-o]',box).forEach(x=>{x.disabled=true; if(x.dataset.o===right) x.classList.add('right');});
     const ok=b.dataset.o===right; if(!ok) b.classList.add('wrong'); end(ok,info?info():'');
-  });
+  }));
 };
 const typed=(box,html,right,end,info)=>{
-  box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de">${umlauts()}<button class="btn primary" id="go">Sprawdź</button>`;
-  const t=$('#ti'); t.focus(); bindUml(t);
+  box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><button class="btn primary" id="go">Sprawdź</button>`;
+  const t=$('#ti'); t.focus();
   const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true;
-    const ok=right.some(r=>same(t.value,r)); end(ok, `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };
-  $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();run();} };
+    end(judge(t.value,right), `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };
+  $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} };
 };
 /* słowa do ćwiczeń: najpierw moje i te, które sprawiają kłopot */
 function pick(deck,filter,n){

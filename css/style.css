@@ -113,3 +113,21 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
   #nav b.side{display:block;font-size:.72rem;color:var(--mut);text-transform:uppercase;padding:10px 12px 2px}
 }
 .at-start .hud span{display:none}
+
+/* ćwiczenia */
+.btn{min-height:48px}.mini{min-height:36px}
+.progress{height:4px;background:var(--line);border-radius:4px;margin:-6px 0 12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--acc);transition:width .25s}
+#combo{position:fixed;top:64px;right:10px;left:auto;bottom:auto;transform:none;z-index:6}
+.fb{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:16px;padding:12px 14px;margin:12px 0;scroll-margin:70px 0 80px}
+.fb-ok{border-top-color:var(--ok)}.fb-bad{border-top-color:var(--bad)}.fb-almost{border-top-color:#d99a00}
+.fb .verdict{margin:0 0 4px}.fb-ok .verdict{color:var(--ok)}.fb-bad .verdict{color:var(--bad)}.fb-almost .verdict{color:#b07d00}
+/* przyciski zostają w zasięgu kciuka także przy długim wyjaśnieniu */
+.fb-row{position:sticky;bottom:72px;z-index:4;background:var(--card);display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}.fb-row .btn{flex:1 1 130px}
+#umlbar{position:fixed;left:0;right:0;z-index:20;display:flex;gap:4px;padding:4px;background:var(--card);border-top:1px solid var(--line)}#umlbar[hidden]{display:none}
+#umlbar button{flex:1;min-height:44px;font-size:1.1rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+body.typing #nav{visibility:hidden}
+@media(min-width:960px){.fb-row{bottom:12px}body.typing #nav{visibility:visible}#umlbar{left:220px}}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.slide{animation:slidein .15s ease-out}
+.flash{touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){.slide{animation:none}*{transition:none!important}}

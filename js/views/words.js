@@ -33,22 +33,51 @@ const vFiszki=(src='due')=>{
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;
+  let undo=null, undoT=null;
   const draw=()=>{
     if(i>=q.length) return done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+`
+    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+progress(i,q.length)+`
     <label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>
-    <div class="flash ${shown?'open':''}" id="flash" tabindex="0">
+    <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić (spacja)</p>'}
     </div>
-    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>1</small></button><button class="btn g2" data-g="2">✓ Wiem<small>2</small></button></div>`:''}`;
+    ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
+    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo</small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo</small></button></div>`:''}`;
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;draw();};
-    $('#flash').onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
-    $$('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+    const f=$('#flash');
+    f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
+    swipe(f,()=>shown,right=>grade(right?2:0));
+    $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
+    const u=$('#undo'); if(u) u.onclick=takeBack;
   };
-  const grade=g=>{ emit('answer',g>0); rate(q[i].id,g); if(g===0 && q.length<total*2) q.push(q[i]); i++; shown=false; draw(); };
+  const grade=g=>{
+    const w=q[i];
+    undo={state:snapshot(w.id), i, len:q.length};
+    clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
+    emit('answer',g>0); rate(w.id,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
+  const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; q.length=undo.len; undo=null; shown=true; updateChrome(); draw(); };
   keys(e=>{ if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2')) grade(e.key==='1'?0:2); });
   draw();
 };
+
+/* ---------- przesunięcie fiszki palcem ---------- */
+function swipe(el,ready,act){
+  let x0=null, dx=0;
+  el.onpointerdown=e=>{ if(!ready() || e.target.closest('button,.w')) return; x0=e.clientX; dx=0; el.setPointerCapture?.(e.pointerId); };
+  el.onpointermove=e=>{ if(x0===null) return; dx=e.clientX-x0; const a=Math.min(.35,Math.abs(dx)/300);
+    el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`; el.style.boxShadow=`inset 0 0 0 100vmax ${dx>0?`rgba(20,128,74,${a})`:`rgba(192,43,60,${a})`}`; };
+  el.onpointerup=el.onpointercancel=e=>{ if(x0===null) return; x0=null; el.style.transform=el.style.boxShadow=''; if(e.type==='pointerup'&&Math.abs(dx)>90) act(dx>0); };
+}
+
+/* ---------- cofnięcie oceny: stan sprzed odpowiedzi ---------- */
+function snapshot(id){
+  const d=today();
+  return {id, d, card:S.srs[id]?{...S.srs[id]}:null, n:S.days[d], met:S.met[d], xp:S.xp, xpd:S.xpd[d]};
+}
+function restore(x){
+  const put=(o,k,v)=>v===undefined||v===null?delete o[k]:o[k]=v;
+  put(S.srs,x.id,x.card); put(S.days,x.d,x.n); put(S.met,x.d,x.met); put(S.xpd,x.d,x.xpd); S.xp=x.xp; save();
+}

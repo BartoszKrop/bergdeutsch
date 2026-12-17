@@ -74,10 +74,10 @@ const vSim=id=>{
   quizRun({title:sim.title,back:'sym',items:sim.turns,render:(box,[q,opts],end)=>{
     box.innerHTML=`<p class="muted">Słyszysz:</p><p class="prompt">${tap(q)} ${say(q)}</p><div class="opts">${shuffle(opts.map((o,i)=>i)).map(i=>`<button class="btn" data-i="${i}">${esc(opts[i][0])}</button>`).join('')}</div>`;
     speak(q);
-    $$('[data-i]',box).forEach(b=>b.onclick=()=>{ const o=opts[+b.dataset.i], right=opts.find(x=>x[1]);
+    $$('[data-i]',box).forEach(b=>press(b,()=>{ if(b.disabled) return; const o=opts[+b.dataset.i], right=opts.find(x=>x[1]);
       $$('[data-i]',box).forEach(x=>{x.disabled=true; if(opts[+x.dataset.i][1]) x.classList.add('right');});
       if(o[1]){ if(++good===sim.turns.length){S.checks['sim:'+sim.id]=true;save();} } else b.classList.add('wrong');
-      end(!!o[1],`<p class="note">${esc(o[1]?right[2]:o[2])}</p>`); });
+      end(!!o[1],`<p class="note">${esc(o[1]?right[2]:o[2])}</p>`); }));
   }});
 };
 

@@ -1,0 +1,66 @@
+'use strict';
+/* ================= WSPÓLNY STANDARD ĆWICZEŃ ================= */
+
+/* ---------- ocena wpisanej odpowiedzi: true / 'almost' / false ---------- */
+const plain=s=>tokens(s).join(' ').toLowerCase();
+const spelled=s=>plain(s).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue');
+const bare_=s=>plain(s).replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss');
+/* literówka nie obejmuje rodzajników, zaimków ani końcówek: tam jedna litera to błąd gramatyczny */
+const GRAMMAR_WORDS=new Set('der die das den dem des ein eine einen einem einer eines kein keine keinen mein meine meinen dein deine sein seine ich du er sie es wir ihr mir dir mich dich ihm ihn uns euch bin bist ist sind seid war hat habe hast haben'.split(' '));
+function oneEdit(a,b){
+  if(Math.abs(a.length-b.length)>1) return false;
+  let i=0; while(i<a.length&&a[i]===b[i]) i++;
+  const swap=a.length===b.length && a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2);
+  return swap || a.slice(i+1)===b.slice(i+1) || a.slice(i)===b.slice(i+1) || a.slice(i+1)===b.slice(i);
+}
+function typo(a,b){
+  const x=a.split(' '), y=b.split(' ');
+  if(x.length!==y.length) return false;
+  const off=x.map((w,i)=>i).filter(i=>x[i]!==y[i]);
+  if(off.length!==1) return false;
+  const u=x[off[0]], m=y[off[0]];
+  if(m.length<5 || GRAMMAR_WORDS.has(m) || GRAMMAR_WORDS.has(u)) return false;
+  return oneEdit(u,m) && u.slice(-2)===m.slice(-2);
+}
+function judge(val, models){
+  if(models.some(m=>spelled(val)===spelled(m))) return true;
+  if(models.some(m=>bare_(val)===bare_(m) || typo(bare_(val),bare_(m)))) return 'almost';
+  return false;
+}
+
+/* ---------- panel po odpowiedzi: zawsze w tym samym miejscu ---------- */
+const VERDICTS={true:['ok','✓ Dobrze'], almost:['almost','≈ Prawie, zaliczone'], false:['bad','✗ Nie tym razem']};
+function panelFb({state, html='', buttons, onNext}){
+  $('#fb')?.remove();
+  const [cls,title]=VERDICTS[state]||['info',''];
+  view.insertAdjacentHTML('beforeend',`<div id="fb" class="fb fb-${cls}">${title?`<p class="verdict">${title}</p>`:''}<div class="fb-body">${html}</div><div class="fb-row">${buttons||'<button class="btn primary" id="next">Dalej</button>'}</div></div>`);
+  const n=$('#next'); if(n){ n.onclick=onNext; n.focus({preventScroll:true}); }
+  document.activeElement?.blur?.(); n?.focus({preventScroll:true});
+  $('#fb').scrollIntoView({block:'nearest'});
+  return $('#fb');
+}
+
+/* ---------- pasek postępu ---------- */
+const progress=(i,n)=>`<div class="progress" role="progressbar" aria-valuenow="${i}" aria-valuemax="${n}"><i style="width:${n?i/n*100:0}%"></i></div>`;
+
+/* ---------- reakcja od dotknięcia, klawiatura nadal działa ---------- */
+function press(el, f){
+  el.onpointerdown=e=>{ if(e.button) return; f(el); };
+  el.onclick=e=>{ if(e.detail===0) f(el); };
+}
+
+/* ---------- pasek z umlautami nad klawiaturą, dla wszystkich pól po niemiecku ---------- */
+(()=>{
+  const bar=document.createElement('div'); bar.id='umlbar'; bar.hidden=true;
+  bar.innerHTML=['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button" tabindex="-1">${c}</button>`).join('');
+  document.body.append(bar);
+  let field=null;
+  const place=()=>{ const v=window.visualViewport; bar.style.bottom=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; };
+  document.addEventListener('focusin',e=>{ const t=e.target;
+    if(t.matches('input[lang=de],textarea[lang=de]')){ field=t; bar.hidden=false; document.body.classList.add('typing'); place(); } });
+  document.addEventListener('focusout',e=>{ if(e.target===field){ bar.hidden=true; document.body.classList.remove('typing'); field=null; } });
+  bar.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'); if(!b||!field) return;
+    field.setRangeText(b.textContent,field.selectionStart,field.selectionEnd,'end'); field.dispatchEvent(new Event('input',{bubbles:true})); });
+  window.visualViewport?.addEventListener('resize',place);
+  on('route',()=>{ bar.hidden=true; document.body.classList.remove('typing'); });
+})();

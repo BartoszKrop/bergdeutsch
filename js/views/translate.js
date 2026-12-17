@@ -21,13 +21,12 @@ const vTlumacz=(set,dir)=>{
   const draw=()=>{
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz');
     const s=q[i];
-    view.innerHTML=head('Tłumaczenie',`${i+1} z ${q.length}`,'tlumacz')+`
-    <div class="card"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
+    view.innerHTML=head('Tłumaczenie',`${i+1} z ${q.length}`,'tlumacz')+progress(i,q.length)+`
+    <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
     <textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
-    ${s.back?'':umlauts()}
     <div class="row"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Powiedz</button>':''}</div>
     <div id="res"></div></div>`;
-    const a=$('#ans'); a.focus(); bindUml(a);
+    const a=$('#ans'); a.focus();
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};
     const m=$('#mic'); if(m) m.onclick=()=>listen(t=>a.value=t);
     a.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#check').click();} };
@@ -37,16 +36,16 @@ const vTlumacz=(set,dir)=>{
     $('#check').disabled=true;
     const gaps=[...val.matchAll(/\(([^)]+)\)/g)].map(m=>m[1].trim());
     if(s.free) return checkFree(s,val);
-    const best=closest(val,s.de), exact=!s.back && s.de.some(m=>same(val,m));
+    const best=closest(val,s.de), grade=s.back?null:judge(val,s.de), exact=grade===true;
     const sugg=gaps.map(g=>({g, w:allWords().find(w=>fold(w.pl).split(/[^a-ząćęłńóśźż]+/).includes(fold(g)))}));
     sugg.forEach(x=>{ if(x.w) addCustom(x.w.de,x.w.pl,x.w.ex.replace(/[\[\]]/g,'')); else addCustom('',x.g); });
-    $('#res').innerHTML=`
-      ${s.back?`<p><small>Wzorzec</small><br>${esc(s.de[0])}</p>`:exact?'<p class="verdict ok">✓ Bezbłędnie</p>':`<p><small>Twoje</small><br>${best.you||'—'}</p><p><small>Wzorzec (kliknij słowo, żeby je zapisać)</small><br>${best.good}</p>`}
+    panelFb({state: s.back?null:grade, html:`
+      ${s.back?`<p><small>Wzorzec</small><br>${esc(s.de[0])}</p>`:exact?'':`<p><small>Twoje</small><br>${best.you||'—'}</p><p><small>Wzorzec (kliknij słowo, żeby je zapisać)</small><br>${best.good}</p>`}
       ${s.back?'':`<p class="model">${tap(best.m)} ${say(best.m)}</p>`}
       ${s.de.length>1?`<details><summary>Inne poprawne wersje</summary>${s.de.filter(m=>m!==best.m).map(m=>`<p>${tap(m)}</p>`).join('')}</details>`:''}
       ${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}
-      ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}
-      <div class="row">${exact?'<button class="btn primary" data-ok="1">Dalej</button>':'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button><button class="btn" id="askAI">Zapytaj Claude’a</button>'}</div>`;
+      ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}`,
+      buttons:grade?'<button class="btn primary" data-ok="1">Dalej</button>':'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button><button class="btn" id="askAI">Zapytaj Claude’a</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; emit('answer',!!ok); gev('tr');
       S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
     const ai=$('#askAI'); if(ai) ai.onclick=()=>copy(`Sprawdź moje tłumaczenie i wytłumacz błędy (bez pogrubień).\nZdanie: ${s.pl}\nMoja wersja: ${val}\nWzorzec: ${best.m}`);
@@ -54,16 +53,14 @@ const vTlumacz=(set,dir)=>{
   };
   const checkFree=(s,val)=>{
     const used=fold(val).includes(fold(s.de[0].replace(/^(der|die|das|sich) /,'')));
-    $('#res').innerHTML=`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p><p class="note">${used?'Słowo użyte. Resztę zdania oceń sam albo poproś Claude’a.':'Nie widzę tego słowa w Twoim zdaniu (może jest odmienione).'}</p>
-      <div class="row"><button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiem</button><button class="btn" id="askAI">Zapytaj Claude’a</button></div>`;
+    panelFb({state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p><p class="note">${used?'Słowo użyte. Resztę zdania oceń sam albo poproś Claude’a.':'Nie widzę tego słowa w Twoim zdaniu (może jest odmienione).'}</p>`,
+      buttons:'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiem</button><button class="btn" id="askAI">Zapytaj Claude’a</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ pts+=+b.dataset.ok; emit('answer',!!+b.dataset.ok); gev('tr'); track(1); i++; draw(); });
     $('#askAI').onclick=()=>copy(`Sprawdź moje zdanie po niemiecku ze słowem "${s.de[0]}" i wytłumacz błędy (bez pogrubień).\nMoje zdanie: ${val}`);
   };
   draw();
 };
 const rank=s=>S.mistakes.includes(s.id)?0:1;
-const umlauts=()=>`<div class="uml">${['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button">${c}</button>`).join('')}</div>`;
-function bindUml(input){ $$('.uml button').forEach(b=>b.onclick=()=>{ input.setRangeText(b.textContent,input.selectionStart,input.selectionEnd,'end'); input.focus(); }); }
 function listen(cb){
   const r=new SR(); r.lang='de-DE'; toast('Słucham…');
   r.onresult=e=>cb(e.results[0][0].transcript); r.onerror=()=>toast('Mikrofon nie zadziałał.');
