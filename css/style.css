@@ -92,4 +92,4 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes fly{0%{opacity:0;margin-top:20px}15%{opacity:1;margin-top:0}75%{opacity:1}100%{opacity:0;margin-top:-40px}}
 .shake{animation:shake 1.6s ease-in-out infinite}@keyframes shake{0%,70%,100%{transform:none}75%,85%{transform:rotate(-2deg)}80%,90%{transform:rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.shake,.modal .card{animation:none}}
-.missions li{margin:0}
+.card ul.missions,.card ul.peaklist,.card ul.week{padding-left:0}
