@@ -47,6 +47,9 @@
       `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
   };
 
+  // lupa w górnym pasku
+  $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/szukaj" id="find" aria-label="Szukaj" title="Szukaj">${ITEMS.szukaj.svg}</a>`);
+
   const mark=()=>{
     const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];

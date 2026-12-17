@@ -104,6 +104,7 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 .more>summary{cursor:pointer;text-align:center;padding:10px;color:var(--mut);margin-bottom:10px}
 
 /* nawigacja: telefon = 5 zakładek, komputer = pełna lista w grupach */
+#find{display:flex;color:#fff;padding:6px}#find svg{width:22px;height:22px}.hud{align-items:center}
 #nav .side{display:none}#nav a.tab{flex:1 1 0;min-width:0;min-height:52px;justify-content:center;font-size:.75rem}
 .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.menu .card{margin:0}.menu svg{width:26px;height:26px;color:var(--acc);margin-bottom:6px}
 @media(min-width:960px){

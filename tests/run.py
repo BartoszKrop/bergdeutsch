@@ -267,6 +267,14 @@ def nawigacja(new):
     wide.page.screenshot(path=OUT / 'komputer.png')
 
 
+@scenario
+def szukaj(new):
+    app = new()
+    app.click('#find')
+    app.page.fill('#q', 'Schlüssel')
+    assert app.page.locator('#res li').count() > 0
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()
