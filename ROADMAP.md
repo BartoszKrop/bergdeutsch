@@ -228,3 +228,15 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 ## Odstępstwa
 - B1–B3 i B6 oraz B4–B5 trafiły do wspólnych commitów, bo dotyczą tych samych plików.
 - Od 2026-12-17 są testy w `tests/`: `python3 tests/run.py` i `node tests/content.js`.
+
+## O. Niemiecki biznesowy i egzaminy SGH
+
+- [x] 2026-12-18 O1. Zakładka „SGH i biznes”: licencjat i magisterka, struktura według zasad CNJO 2025/26.
+- [x] 2026-12-18 O2. Część pisemna: słuchanie, luki, streszczenie, pisma, próbny egzamin z zegarem.
+- [x] 2026-12-18 O3. Część ustna: autoprezentacja, 11 tematów, tekst prasowy, tłumaczenie.
+- [x] 2026-12-18 O4. Powtórka do magisterki: słówka, zdania z lukami, czasowniki, tabele, pisma, wczytywanie tekstów z pliku.
+- [ ] O5. Poprawki po szczegółach egzaminu od właściciela.
+- [ ] O6. Dłuższe teksty, jak na egzaminie (luki ok. 300–400 słów, artykuły ok. 500).
+
+Teksty prasowe z pliku powtórki nie są w repo (jest publiczne); wczytuje się je lokalnie w aplikacji.
+Nowe materiały: kolejne obiekty w `data/exam.js`.

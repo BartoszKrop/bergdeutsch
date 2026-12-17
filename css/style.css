@@ -131,3 +131,9 @@ body.typing #nav{visibility:hidden}
 .slide{animation:slidein .15s ease-out}
 .flash{touch-action:pan-y}
 @media(prefers-reduced-motion:reduce){.slide{animation:none}*{transition:none!important}}
+
+/* luki w dłuższym tekście */
+.gapbtn{font:inherit;min-width:44px;padding:2px 10px;border:1px dashed var(--acc);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.gapbtn.sel{border-style:solid;box-shadow:0 0 0 2px var(--acc)}.gapbtn.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.gapbtn.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.chips.bank button:disabled{opacity:.3}.chips button{min-height:40px}
+summary{cursor:pointer}details.card>*+*{margin-top:10px}

@@ -39,6 +39,14 @@ for (const d of DIALOGS) lines(d.text).forEach((f, i) => {
   if (f.length !== 3 || f.some(x => !x.trim())) errors.push(`dialog ${d.id}:${i + 1}: zły format: ${f.join('|')}`);
 });
 
+// egzaminy: 10 luk + 5 słów dodatkowych, bez powtórek w banku
+if (ctx.EXAM) for (const g of ctx.EXAM.gaps) {
+  const ans = [...g.text.matchAll(/\{([^}]+)\}/g)].map(m => m[1].split('|')[0]);
+  const bank = [...ans, ...g.extra];
+  if (ans.length !== 10 || g.extra.length !== 5) errors.push(`luki ${g.id}: ${ans.length} luk i ${g.extra.length} słów dodatkowych`);
+  if (new Set(bank).size !== bank.length) errors.push(`luki ${g.id}: powtórzone słowo w banku`);
+}
+
 errors.forEach(e => console.log(e));
 console.log(errors.length ? `Błędów: ${errors.length}` : 'OK');
 process.exit(errors.length ? 1 : 0);

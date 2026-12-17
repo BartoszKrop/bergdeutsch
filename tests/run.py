@@ -210,14 +210,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 2
+    assert app.js('S.v') == 3
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 2
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 3
 
 
 @scenario
@@ -333,6 +333,40 @@ def produkcja(new):
     assert n > 100, n
     assert app.js('VERB_LIST.length') >= 100 and app.js("VERB_LIST.every(v=>v.perf&&v.er)")
 
+
+@scenario
+def biznes(new):
+    app = new()
+    for lv in ('lic','mgr'):
+        for page in ('','sluch','luki','stresz','pisma','auto','tematy','proba')+(('prasa',) if lv=='lic' else ('tlum','slowka','zdania','czasowniki','tabele','teksty')):
+            app.go('biznes/'+lv+('/'+page if page else ''))
+            assert app.page.locator('#view h1').count()==1, (lv,page)
+            assert len(app.text('#view'))>60, (lv,page)
+    app.go('biznes/lic/luki/g1')
+    answers=app.js("EXAM.gaps[0].text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])")
+    for a in answers:
+        app.page.locator('.chips.bank button:not([disabled])', has_text=a).first.click()
+    app.click('#chk')
+    assert '10 z 10' in app.text('#res'), app.text('#res')
+    app.go('biznes/lic/pisma/maengel')
+    app.page.locator('#draft').fill('Sehr geehrte Damen und Herren, wir haben ein Problem.')
+    assert 'Słów: 9' in app.text('#count'), app.text('#count')
+    app.go('biznes/lic/pisma/maengel')
+    assert app.page.locator('#draft').input_value().startswith('Sehr')
+    app.click('#show'); app.page.locator('[data-c]').first.check(); app.click('#rate')
+    assert app.js("S.biz.ok['l:maengel'][0]")==1
+    app.go('biznes/mgr/pisma/mahnung_zahlung')
+    assert 'Mahnung' in app.text('#view')
+    app.go('biznes/mgr/teksty')
+    app.page.locator('#file').set_input_files(files=[{'name':'p.html','mimeType':'text/html','buffer':b'<script>window.LUECKENTEXTE = [{"title":"Test <b>","segments":[{"t":"Ich "},{"g":["bin"]},{"t":" hier."}]}];</script>'}])
+    app.page.wait_for_selector('a[href="#/biznes/mgr/teksty/0"]')
+    app.go('biznes/mgr/teksty/0')
+    app.click('.chips.bank button'); app.click('#chk')
+    assert '1 z 1' in app.text('#res')
+    app.go('biznes/lic/proba'); app.click('#go'); app.click('#end'); app.click('#sum')
+    assert 'z 50' in app.text('#score')
+    app.go('biznes/mgr/zdania'); assert app.page.locator('#ti').count()==1
+    app.go('slowka/mgr-rz'); assert app.page.locator('#view .words li').count()>50
 
 def main():
     OUT.mkdir(exist_ok=True)

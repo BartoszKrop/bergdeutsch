@@ -98,4 +98,6 @@ mieten|wynajmować|miete|mietest|mietet|hat gemietet
 schicken|wysyłać|schicke|schickst|schickt|hat geschickt
 warten|czekać|warte|wartest|wartet|hat gewartet
 zeigen|pokazywać|zeige|zeigst|zeigt|hat gezeigt
-heißen|nazywać się|heiße|heißt|heißt|hat geheißen`;
+heißen|nazywać się|heiße|heißt|heißt|hat geheißen
+fühlen|czuć|fühle|fühlst|fühlt|hat gefühlt
+tanzen|tańczyć|tanze|tanzt|tanzt|hat getanzt`;
