@@ -64,4 +64,3 @@ on('render:settings',()=>{
   $('#ics').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([icsText()],{type:'text/calendar'})); a.download='bergdeutsch-przypomnienie.ics'; a.click(); };
   const p=$('#perm'); if(p) p.onclick=()=>Notification.requestPermission().then(r=>{ toast(r==='granted'?'Włączone':'Przeglądarka nie pozwoliła'); route(); });
 });
-route(); remindTick();

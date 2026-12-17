@@ -40,6 +40,7 @@ function applyTheme(){ document.documentElement.dataset.theme = S.theme==='auto'
 const ROUTES={start:vStart,slowka:vSlowka,fiszki:vFiszki,tlumacz:vTlumacz,cwicz:vCwicz,dialogi:vDialogi,gramatyka:vGram,slang:vSlang,swiss:vSwiss,plan:vPlan,wiecej:vSet};
 function go(p){ if(location.hash==='#/'+p) route(); else location.hash='#/'+p; }
 function route(){
+  route.count=(route.count||0)+1;
   const [name='start',...args]=location.hash.slice(2).split('/').map(decodeURIComponent);
   keys(null); window.speechSynthesis?.cancel(); $('#pop').hidden=true;
   emit('route',name,args);
@@ -75,5 +76,5 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',route);
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
-applyTheme(); route();
+applyTheme();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -206,4 +206,3 @@ on('render:settings',()=>{
 new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
 on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });
 on('routed',(name)=>{ sessionBar(); $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===name.replace('fiszki','slowka'))); });
-route();
