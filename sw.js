@@ -1,0 +1,9 @@
+// Przy zmianie plików podbij numer wersji.
+const V='bergdeutsch-v2';
+const FILES=['./','index.html','css/style.css','manifest.webmanifest','icons/icon-192.png','js/core.js','js/app.js','js/more.js','js/plan.js',
+'data/vocab1.js','data/vocab2.js','data/vocab3.js','data/vocab4.js','data/vocab5.js','data/vocab6.js','data/vocab7.js','data/vocab8.js','data/sentences.js','data/dialogs.js','data/grammar.js','data/slang.js','data/swiss.js','data/common.js'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bergdeutsch-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+// najpierw sieć (świeża wersja po aktualizacji), bez sieci z pamięci
+self.addEventListener('fetch',e=>{ if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin)) return;
+  e.respondWith(fetch(e.request).then(r=>{ if(r.ok){const c=r.clone(); caches.open(V).then(x=>x.put(e.request,c));} return r; }).catch(()=>caches.match(e.request,{ignoreSearch:true}))); });

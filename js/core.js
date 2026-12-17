@@ -1,0 +1,141 @@
+'use strict';
+/* ---------- pomocnicze ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const today = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lines = t => t.trim().split('\n').map(l=>l.split('|'));
+
+/* ---------- treść ---------- */
+const WORDS = [], BY_ID = {};
+VOCAB.forEach(deck => lines(deck.text).forEach(([de,pl,ex,expl]) => {
+  const [head,plural] = de.split('~');
+  const w = {id:deck.id+':'+head, deck:deck.id, de:head, plural:plural||'', pl, ex:ex||'', expl:expl||''};
+  WORDS.push(w); BY_ID[w.id]=w;
+}));
+const SENT = [];
+SENTENCES.forEach(g => lines(g.text).forEach(([pl,de,hint]) =>
+  SENT.push({id:'s:'+pl, set:g.id, level:g.level, pl, de:de.split('##'), hint:hint||''})));
+const DLG = DIALOGS.map(d => ({...d, lines:lines(d.text).map(([who,de,pl])=>({who,de,pl}))}));
+const SLANGS = lines(SLANG).map(([de,pl,ex,tag])=>({de,pl,ex,tag}));
+
+/* ---------- zapis postępów ---------- */
+const KEY='bergdeutsch.v1';
+const DEFAULT = {srs:{}, custom:[], days:{}, goal:30, rate:0.9, theme:'auto', checks:{}, gaps:[], mistakes:[]};
+let S;
+try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }
+catch(e) { S = structuredClone(DEFAULT); }
+let storageOk = true;
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
+
+/* Twoje braki z tłumaczeń z 9 grudnia: startowe "moje słówka" */
+if(!S.seeded){
+  [['irgendwohin','gdzieś (kierunek)','Wollen wir heute [irgendwohin] gehen?'],
+   ['ehrlich gesagt','szczerze mówiąc','[Ehrlich gesagt] bin ich müde.'],
+   ['mitnehmen','podwieźć','Soll ich dich [mitnehmen]?'],
+   ['leiser machen','ściszyć','Kannst du die Musik [leiser machen]?'],
+   ['die Vorlesung','wykład','Die [Vorlesung] beginnt um zehn.'],
+   ['der Zeitplan','harmonogram','Der [Zeitplan] ist eng.'],
+   ['zu steil','za stromy','Die Piste ist mir [zu steil].']
+  ].forEach(([de,pl,ex])=>S.custom.push({id:'my:'+de, deck:'my', de, pl, ex, expl:'', plural:''}));
+  S.seeded=true; save();
+}
+S.custom.forEach(w=>BY_ID[w.id]=w);
+const allWords = () => WORDS.concat(S.custom);
+const DECKS = () => [{id:'my',name:'Moje słówka',icon:'⭐'}, ...VOCAB];
+const deckWords = id => id==='all' ? allWords() : allWords().filter(w=>w.deck===id || (id==='my' && w.starred));
+
+/* ---------- powtórki (uproszczone SM-2) ---------- */
+const DAY=864e5;
+function rate(id, g, quiet){ // 0 nie wiem, 1 trudne, 2 dobrze, 3 łatwe
+  const c = S.srs[id] || {ivl:0, ease:2.4, reps:0, lapses:0};
+  if(g===0){ c.ivl=0; c.lapses++; c.ease=Math.max(1.4,c.ease-0.2); c.due=Date.now()+6e5; }
+  else{
+    if(g===1){ c.ivl=Math.max(1,c.ivl*1.2); c.ease=Math.max(1.4,c.ease-0.1); }
+    if(g===2){ c.ivl=c.ivl<1?1:c.ivl<3?3:c.ivl*c.ease; }
+    if(g===3){ c.ivl=c.ivl<1?3:c.ivl*c.ease*1.35; c.ease+=0.1; }
+    c.ivl=Math.min(120,c.ivl); c.due=new Date().setHours(3,0,0,0)+Math.round(c.ivl)*DAY;
+  }
+  c.reps++; S.srs[id]=c; if(quiet) save(); else track(1);
+}
+const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
+const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]);
+const known = () => Object.values(S.srs).filter(c=>c.ivl>=7).length;
+function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; save(); if(window.updateChrome) updateChrome(); }
+function streak(){
+  let n=0; const d=new Date(); if(!S.days[today(d)]) d.setDate(d.getDate()-1);
+  while(S.days[today(d)]){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+
+/* ---------- mowa ---------- */
+let voices=[];
+if('speechSynthesis' in window){ const lv=()=>voices=speechSynthesis.getVoices(); lv(); speechSynthesis.onvoiceschanged=lv; }
+function speak(text, slow){
+  if(!('speechSynthesis' in window)) return toast('Ta przeglądarka nie czyta na głos.');
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/[\[\]]/g,''));
+  u.lang='de-DE'; u.rate= slow?0.65:S.rate;
+  const v=voices.find(v=>/de[-_]DE/.test(v.lang)&&/Google|Natural|Anna|Petra/.test(v.name)) || voices.find(v=>/^de/.test(v.lang));
+  if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+/* ---------- porównywanie odpowiedzi ---------- */
+const fold = s => s.toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss');
+const tokens = s => s.replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
+const same = (a,b) => fold(tokens(a).join(' '))===fold(tokens(b).join(' '));
+function diff(user, model){
+  const a=tokens(user), b=tokens(model), n=a.length, m=b.length;
+  const L=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
+    L[i][j]= fold(a[i])===fold(b[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
+  const you=[], good=[]; let i=0,j=0;
+  while(i<n||j<m){
+    if(i<n&&j<m&&fold(a[i])===fold(b[j])){ you.push(`<span class="ok">${esc(a[i])}</span>`); good.push(esc(b[j])); i++; j++; }
+    else if(j>=m || (i<n && L[i+1][j]>=L[i][j+1])){ you.push(`<span class="bad">${esc(a[i])}</span>`); i++; }
+    else { good.push(`<span class="miss">${esc(b[j])}</span>`); j++; }
+  }
+  return {you:you.join(' '), good:good.join(' '), score: m? L[0][0]/Math.max(m,n) : 0};
+}
+const closest = (user, models) => models.map(m=>({m,...diff(user,m)})).sort((x,y)=>y.score-x.score)[0];
+
+/* ---------- klikalne słowa i podręczny słownik ---------- */
+const MINI = Object.fromEntries(`ich=ja|du=ty|er=on|sie=ona, oni|es=ono, to|wir=my|ihr=wy|mich=mnie|dich=ciebie|mir=mi|dir=ci|uns=nam, nas|euch=wam, was|und=i|oder=lub|aber=ale|denn=bo; (partykuła)|weil=ponieważ|dass=że|wenn=jeśli, gdy|ob=czy|obwohl=chociaż|nicht=nie|kein=żaden|auch=też|noch=jeszcze|schon=już|nur=tylko|sehr=bardzo|zu=do; zbyt|in=w|im=w|an=przy, na|am=przy, na|auf=na|mit=z|ohne=bez|für=dla, na|von=od, z|vom=od, z|bei=u, przy|beim=przy, podczas|nach=po; do|aus=z|über=nad, o|unter=pod|vor=przed|um=o (godzinie); wokół|zum=do|zur=do|der=(rodzajnik męski)|die=(rodzajnik żeński / mn.)|das=(rodzajnik nijaki); to|ein=jeden (rodzajnik)|eine=jedna (rodzajnik)|einen=(biernik męski)|bin=jestem|bist=jesteś|ist=jest|sind=są, jesteśmy|seid=jesteście|war=byłem, był|habe=mam|hast=masz|hat=ma|haben=mieć|sein=być; jego|kann=mogę|kannst=możesz|muss=muszę|musst=musisz|will=chcę|willst=chcesz|soll=mam (powinienem)|möchte=chciałbym|würde=(tryb przypuszczający)|hätte=miałbym|wäre=byłbym|könnte=mógłbym|wie=jak|was=co|wo=gdzie|wann=kiedy|wer=kto|warum=dlaczego|heute=dziś|morgen=jutro; rano|gestern=wczoraj|hier=tutaj|da=tam, tu; bo|dort=tam|jetzt=teraz|gleich=zaraz|immer=zawsze|nie=nigdy|oft=często|bitte=proszę|danke=dziękuję|ja=tak; przecież|nein=nie|gut=dobry, dobrze|neu=nowy|alt=stary|viel=dużo|wenig=mało|mehr=więcej|alles=wszystko|etwas=coś, trochę|nichts=nic|jemand=ktoś|gehen=iść|gehe=idę|kommen=przychodzić|komme=przychodzę|machen=robić|mache=robię|sagen=mówić|sehen=widzieć|fahren=jechać|fahre=jadę|essen=jeść|trinken=pić|schlafen=spać|brauchen=potrzebować|brauche=potrzebuję|geben=dawać|gibt=daje; es gibt = jest|finden=znajdować|wissen=wiedzieć|weiß=wiem|klar=jasne|los=dalej, w drogę|gern=chętnie|dann=wtedy, potem|so=tak|mal=(łagodzi prośbę)|doch=przecież, jednak|bis=do|seit=od`.split('|').map(x=>x.split('=')));
+COMMON.split('|').forEach(x=>{const [k,v]=x.split('='); MINI[k] ??= v;});
+const INDEX = {};
+function indexWord(w){
+  const add=f=>{ if(f) INDEX[fold(f)] ??= w; };
+  const bare=w.de.replace(/^(der|die|das|sich) /,'');
+  add(bare); add(w.plural);
+  [...w.ex.matchAll(/\[([^\]]+)\]/g)].forEach(m=>{ if(!m[1].includes(' ') && !MINI[m[1].toLowerCase()]) add(m[1]); });
+}
+allWords().forEach(indexWord);
+const tap = text => esc(text).replace(/[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*/g, w=>`<span class="w" data-w="${w}">${w}</span>`)
+  .replace(/&<span class="w" data-w="(\w+)">\w+<\/span>;/g,'&$1;');
+function lookup(form){
+  const f=fold(form);
+  const stems=[f, f.replace(/(en|em|er|es|e|n|st|t|s)$/,''), f+'n', f+'en', f.replace(/(st|t|e)$/,'en')];
+  for(const s of stems) if(s.length>2 && INDEX[s]) return INDEX[s];
+  return null;
+}
+function addCustom(de, pl, ex=''){
+  de=de.trim(); pl=(pl||'').trim(); if(!de && !pl) return false;
+  if(de && allWords().some(w=>w.deck!=='my' && fold(w.de)===fold(de))){
+    const w=allWords().find(w=>fold(w.de)===fold(de)); w.starred=true;
+  }
+  const exists=S.custom.find(w=>fold(w.de)===fold(de||pl));
+  if(exists){ if(pl) exists.pl=pl; save(); return true; }
+  let e=ex.replace(/[\[\]]/g,'');
+  const i=e.toLowerCase().indexOf(de.toLowerCase());
+  if(de && i>=0) e=e.slice(0,i)+'['+e.slice(i,i+de.length)+']'+e.slice(i+de.length);
+  const w={id:'my:'+de, deck:'my', de, pl, ex:e, expl:'', plural:''};
+  S.custom.push(w); BY_ID[w.id]=w; indexWord(w); save(); return true;
+}
+
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),2600);
+}
