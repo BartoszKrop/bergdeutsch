@@ -112,3 +112,4 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
   #nav a.tab{flex:0 0 auto;min-height:0;justify-content:flex-start;font-size:.9rem}
   #nav b.side{display:block;font-size:.72rem;color:var(--mut);text-transform:uppercase;padding:10px 12px 2px}
 }
+.at-start .hud span{display:none}

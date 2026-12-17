@@ -58,3 +58,5 @@
   };
   on('routed',mark);
 })();
+/* na starcie seria i cel są już w pasku nad kartą "Dziś" */
+on('routed',name=>document.body.classList.toggle('at-start',(name||'start')==='start'));
