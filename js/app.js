@@ -83,7 +83,7 @@ function copy(text){ navigator.clipboard?.writeText(text).then(()=>toast('Skopio
 
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
-  let q = src==='due' ? shuffle(dueWords()) : src==='new' ? newWords().sort((a,b)=>(b.deck==='my')-(a.deck==='my')).slice(0,10)
+  let q = src==='due' ? shuffle(dueWords()) : src==='new' ? newQueue(S.newN||10)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;
@@ -161,7 +161,7 @@ const vTlumacz=(set,dir)=>{
       ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}
       <div class="row">${exact?'<button class="btn primary" data-ok="1">Dalej</button>':'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button><button class="btn" id="askAI">Zapytaj Claude’a</button>'}</div>`;
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok;
-      S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
+      S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
     const ai=$('#askAI'); if(ai) ai.onclick=()=>copy(`Sprawdź moje tłumaczenie i wytłumacz błędy (bez pogrubień).\nZdanie: ${s.pl}\nMoja wersja: ${val}\nWzorzec: ${best.m}`);
     $('[data-ok="1"]').focus();
   };

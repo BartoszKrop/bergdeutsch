@@ -41,7 +41,7 @@ function go(p){ if(location.hash==='#/'+p) route(); else location.hash='#/'+p; }
 function route(){
   const [name='start',...args]=location.hash.slice(2).split('/').map(decodeURIComponent);
   keys(null); window.speechSynthesis?.cancel(); $('#pop').hidden=true;
-  (ROUTES[name]||vStart)(...args);
+  (ROUTES[name]||ROUTES.start)(...args);
   const nav={fiszki:'slowka'}[name]||name||'start';
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===nav));
   $('#nav a.on')?.scrollIntoView({block:'nearest',inline:'center'});

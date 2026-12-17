@@ -44,7 +44,7 @@ if(!S.seeded){
 S.custom.forEach(w=>BY_ID[w.id]=w);
 const allWords = () => WORDS.concat(S.custom);
 const DECKS = () => [{id:'my',name:'Moje słówka',icon:'⭐'}, ...VOCAB];
-const deckWords = id => id==='all' ? allWords() : allWords().filter(w=>w.deck===id || (id==='my' && w.starred));
+const deckWords = id => id==='all' ? allWords() : id==='hard' ? allWords().filter(w=>S.srs[w.id]?.lapses>0) : allWords().filter(w=>w.deck===id || (id==='my' && w.starred));
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;
