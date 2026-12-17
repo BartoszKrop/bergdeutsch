@@ -299,6 +299,41 @@ def standard_cwiczen(new):
     assert app.page.input_value('#ti') == 'ä'
 
 
+@scenario
+def produkcja(new):
+    app = new()
+    wid = app.js("WORDS.find(w=>/^der /.test(w.de)).id")
+    app.js(f"S.srs[{json.dumps(wid)}]={{ivl:3,ease:2.4,reps:3,ok:3,stage:1,lapses:0,due:1}}; save()")
+    app.go('fiszki/due')
+    noun = app.js(f"BY_ID[{json.dumps(wid)}].de.slice(4)")
+    app.page.fill('#ti', 'die ' + noun)
+    app.click('#go')
+    assert 'Prawie' in app.text('#fb') and app.js(f"S.artq[{json.dumps(wid)}]") == 1
+    app.click('#next')
+    app.go('tlumacz/mix')
+    model = app.js("sentencePool().find(s=>s.pl===document.querySelector('.prompt').textContent).de[0]")
+    app.page.fill('#ans', model)
+    app.click('#check')
+    app.click('[data-ok="1"]')
+    assert app.js("Object.keys(S.srs).filter(k=>k.startsWith('s:')).length") == 1
+    assert app.js('wordCards().length') == 1
+    for name in ['odmiana', 'przypadki', 'zbuduj']:
+        app.go('cwicz/' + name)
+        assert app.text().strip()
+    app.js("S.srs={}; WORDS.slice(0,3).forEach(w=>rate(w.id,2,true)); ['x']")
+    app.go('start'); app.go('cwicz/zbuduj')
+    app.page.fill('#ti', app.js("WORDS.slice(0,3).map(w=>w.de).join(' ')"))
+    app.click('#go')
+    app.go('dialogi/wg')
+    app.click('[data-m=rev]')
+    app.page.locator('[data-line] input').first.fill('Genau, ich bin Bartosz.')
+    app.click('[data-cmp]')
+    assert 'Zgodność' in app.text('[data-line]')
+    n = app.js('caseNouns().length')
+    assert n > 100, n
+    assert app.js('VERB_LIST.length') >= 100 and app.js("VERB_LIST.every(v=>v.perf&&v.er)")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()
@@ -322,7 +357,8 @@ def main():
                 print('ok  ', f.__name__)
             except Exception as e:
                 failed += 1
-                print('BŁĄD', f.__name__, str(e).split('\n')[0])
+                import traceback; line=[x.lineno for x in traceback.extract_tb(e.__traceback__) if x.filename==__file__][-1]
+                print('BŁĄD', f.__name__, f'(linia {line})', str(e).split('\n')[0])
             for a in apps:
                 a.close()
         browser.close()

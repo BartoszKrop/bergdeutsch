@@ -79,15 +79,15 @@ Główne problemy (od najważniejszego):
 
 ### D. Produkcja: mniej klikania, więcej pisania i mówienia
 
-- [ ] D1. Etapy słówka w `S.srs[id].stage`: 0 rozpoznanie, 1 wpisywanie. Po 3 udanych rozpoznaniach słówko przechodzi do wpisywania.
-- [ ] D2. W trybie wpisywania rzeczownik wymaga rodzajnika; zły rodzajnik = „prawie” i słówko trafia do ćwiczenia rodzajników.
-- [ ] D3. W Wynikach: ile słówek umiesz czynnie (stage 1 z ivl ≥ 7).
-- [ ] D4. Powtórki zdań: `S.srs['s:'+id]` z tym samym algorytmem co słówka; tłumaczenia z błędami wracają w czasie.
-- [ ] D5. Z każdego przykładu w słówku powstaje zadanie „przetłumacz całe zdanie” w powtórkach zdań.
-- [ ] D6. „Zbuduj zdanie”: dostajesz 3 słówka z ostatnich dni i piszesz jedno zdanie z nimi; sprawdzenie obecności słów + przycisk „kopiuj do Claude’a do oceny”.
-- [ ] D7. Tryb odwrotny dla dialogów: widzisz polskie kwestie Twojej postaci, mówisz lub piszesz po niemiecku, porównanie z wzorcem.
-- [ ] D8. Konjugacja w locie: przy czasownikach krótkie zadanie „ich / du / er” w Präsens i Perfekt (dane: dopisać formy dla 100 najczęstszych czasowników w `data/verbs.js`).
-- [ ] D9. Przypadki w praktyce: zadania „mit dem / mit der …” na rzeczownikach z talii (wybór formy rodzajnika po przyimku).
+- [x] 2026-12-18 D1. Etapy słówka w `S.srs[id].stage`: 0 rozpoznanie, 1 wpisywanie. Po 3 udanych rozpoznaniach słówko przechodzi do wpisywania.
+- [x] 2026-12-18 D2. W trybie wpisywania rzeczownik wymaga rodzajnika; zły rodzajnik = „prawie” i słówko trafia do ćwiczenia rodzajników.
+- [x] 2026-12-18 D3. W Wynikach: ile słówek umiesz czynnie (stage 1 z ivl ≥ 7).
+- [x] 2026-12-18 D4. Powtórki zdań: `S.srs['s:'+id]` z tym samym algorytmem co słówka; tłumaczenia z błędami wracają w czasie.
+- [x] 2026-12-18 D5. Z każdego przykładu w słówku powstaje zadanie „przetłumacz całe zdanie” w powtórkach zdań.
+- [x] 2026-12-18 D6. „Zbuduj zdanie”: dostajesz 3 słówka z ostatnich dni i piszesz jedno zdanie z nimi; sprawdzenie obecności słów + przycisk „kopiuj do Claude’a do oceny”.
+- [x] 2026-12-18 D7. Tryb odwrotny dla dialogów: widzisz polskie kwestie Twojej postaci, mówisz lub piszesz po niemiecku, porównanie z wzorcem.
+- [x] 2026-12-18 D8. Konjugacja w locie: przy czasownikach krótkie zadanie „ich / du / er” w Präsens i Perfekt (dane: dopisać formy dla 100 najczęstszych czasowników w `data/verbs.js`).
+- [x] 2026-12-18 D9. Przypadki w praktyce: zadania „mit dem / mit der …” na rzeczownikach z talii (wybór formy rodzajnika po przyimku).
 
 ### E. Odcinki „Pierwszy semestr w Liechtensteinie”
 

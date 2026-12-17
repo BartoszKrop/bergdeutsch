@@ -32,7 +32,7 @@ const typed=(box,html,right,end,info)=>{
 /* słowa do ćwiczeń: najpierw moje i te, które sprawiają kłopot */
 function pick(deck,filter,n){
   const pool=deckWords(deck||'all').filter(w=>w.de&&w.pl&&filter(w));
-  const hard=w=>(w.deck==='my'||w.starred?2:0)+(S.srs[w.id]?.lapses?2:0)+(S.srs[w.id]?1:0)+Math.random()*3;
+  const hard=w=>(w.deck==='my'||w.starred?2:0)+(S.srs[w.id]?.lapses?2:0)+(S.artq?.[w.id]?4:0)+(S.srs[w.id]?1:0)+Math.random()*3;
   return pool.map(w=>[hard(w),w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
 }
 const EX={
@@ -62,7 +62,7 @@ const EX={
     const items=pick(deck,w=>/^(der|die|das) /.test(w.de),12);
     quizRun({title:'Rodzajniki',back:'cwicz',items,render:(box,w,end)=>{
       const [art,...r]=w.de.split(' ');
-      choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ if(!ok) rate(w.id,0,true); end(ok,`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
+      choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ if(!ok) rate(w.id,0,true); else if(S.artq) delete S.artq[w.id]; end(ok,`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
     }});
   }},
   sluch:{n:'Dyktando',d:'posłuchaj i zapisz, co słyszysz',run:()=>{
@@ -96,6 +96,37 @@ const EX={
       else typed(box,`<p class="prompt">${inf} <small>(${pl})</small></p><p>Perfekt: Ich …</p>`,[perf],end);
     }});
   }},
+  odmiana:{n:'Odmiana czasowników',d:'ich, du, er w teraźniejszym i Perfekt',run:()=>{
+    quizRun({title:'Odmiana',back:'cwicz',items:shuffle(VERB_LIST).slice(0,10),render:(box,v,end)=>{
+      const person=shuffle(['ich','du','er'])[0], perf=Math.random()<.5;
+      const right=perf?perfectFor(v,person):v[person];
+      typed(box,`<p class="prompt">${v.inf} <small>(${v.pl})</small></p><p>${perf?'Perfekt':'Präsens'}: <b>${person==='er'?'er/sie':person}</b> …</p>`,
+        [right,(person==='er'?'er':person)+' '+right],ok=>end(ok===true,ok===true?'':`<p>Poprawnie: <b>${person} ${right}</b></p>`));
+    }});
+  }},
+  przypadki:{n:'Przypadki po przyimkach',d:'mit dem, mit der, für den…',run:()=>{
+    const items=shuffle(caseNouns()).slice(0,12).map(w=>({w,prep:shuffle(PREPS)[0]}));
+    if(!items.length) return done('Za mało rzeczowników','Dodaj słówka z rodzajnikiem.','cwicz');
+    quizRun({title:'Przypadki',back:'cwicz',items,render:(box,{w,prep:[p,kase]},end)=>{
+      const [art,noun]=w.de.split(' '), right=CASE_ART[kase][art];
+      choice(box,`<p class="prompt">${p} ___ ${esc(noun)}</p><p class="muted">${esc(w.pl)} · ${art} ${esc(noun)}</p>`,['der','die','das','dem','den'],right,
+        ok=>end(ok,`<p><b>${p} ${right} ${esc(noun)}</b></p><p class="muted">${p} + ${kase==='dat'?'celownik (Dativ): der→dem, die→der, das→dem':'biernik (Akkusativ): der→den, die i das bez zmian'}</p>`));
+    }});
+  }},
+  zbuduj:{n:'Zbuduj zdanie',d:'jedno zdanie z trzema ostatnimi słówkami',run:()=>{
+    const recent=wordCards().filter(([id])=>BY_ID[id]?.de).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,12).map(([id])=>BY_ID[id]);
+    if(recent.length<3) return done('Najpierw fiszki','Potrzebne są co najmniej 3 przerobione słówka.','cwicz');
+    const ws=shuffle(recent).slice(0,3);
+    const stem=w=>fold(w.de.replace(/^(der|die|das|sich) /,'')).split(' ').pop().replace(/(en|n|e)$/,'');
+    quizRun({title:'Zbuduj zdanie',back:'cwicz',items:[ws],render:(box,ws,end)=>{
+      box.innerHTML=`<p class="prompt">${ws.map(w=>esc(w.de)).join(' · ')}</p><p class="muted">${ws.map(w=>esc(w.pl)).join(' · ')}</p>
+        <textarea id="ti" rows="3" lang="de" placeholder="Jedno zdanie z tymi słowami…"></textarea><button class="btn primary" id="go">Sprawdź</button>`;
+      $('#go').onclick=()=>{ const v=$('#ti').value.trim(); if(!v) return toast('Napisz zdanie.');
+        const missing=ws.filter(w=>!fold(v).includes(stem(w))); $('#go').disabled=true;
+        end(missing.length?false:true,`<p>${missing.length?'Nie widzę: <b>'+missing.map(w=>esc(w.de)).join(', ')+'</b> (mogą być mocno odmienione).':'Wszystkie trzy słowa są. Gramatykę sprawdź z Claude’em.'}</p><button class="btn" id="copyS">Kopiuj do Claude’a do oceny</button>`);
+        $('#copyS').onclick=()=>copy(`Oceń moje zdanie po niemiecku (słowa do użycia: ${ws.map(w=>w.de).join(', ')}). Popraw błędy i krótko wyjaśnij, bez pogrubień.\n${v}`); };
+    }});
+  }},
   mowa:{n:'Wymowa',d:'powiedz zdanie do mikrofonu i zobacz, co zrozumiał',run:()=>{
     if(!SR) return done('Brak rozpoznawania mowy','Ta przeglądarka tego nie obsługuje. Spróbuj w Chrome albo Safari.','cwicz');
     quizRun({title:'Wymowa',back:'cwicz',items:shuffle(DLG.flatMap(d=>d.lines).filter(l=>l.who==='Du')).slice(0,6),render:(box,l,end)=>{
@@ -121,14 +152,29 @@ const vDialogi=id=>{
   if(!d){ view.innerHTML=head('Dialogi','Sytuacje, które Cię czekają. Posłuchaj, a potem zagraj swoją rolę.')+
     `<div class="grid">${DLG.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where} · ${d.lines.length} kwestii`)).join('')}</div>`; return; }
   let mode='read', shown=new Set();
+  /* widzisz polskie kwestie swojej postaci, mówisz albo piszesz po niemiecku */
+  const reverse=()=>{
+    $('.chat').innerHTML=d.lines.map((l,i)=>l.who!=='Du'
+      ? `<div class="msg"><small>${esc(l.who)}</small><p>${tap(l.de)}</p>${say(l.de)}</div>`
+      : `<div class="msg me" data-line="${i}"><small>Ty</small><p class="muted">${esc(l.pl)}</p><input lang="de" autocapitalize="off" aria-label="Twoja kwestia po niemiecku">
+         <div class="row">${SR?'<button class="mini" data-mic>powiedz</button>':''}<button class="mini" data-cmp>porównaj</button></div><div class="res"></div></div>`).join('');
+    $('#all').hidden=$('#stop').hidden=true;
+    $$('.msg[data-line]').forEach(box=>{ const l=d.lines[+box.dataset.line], inp=$('input',box);
+      const cmp=()=>{ const r=diff(inp.value,l.de); $('.res',box).innerHTML=`<p>${inp.value.trim()?r.you:'—'}</p><p><small>Wzorzec</small> ${r.good} ${say(l.de)}</p><p class="muted">Zgodność ${Math.round(r.score*100)}%</p>`;
+        if(!box.dataset.done){ box.dataset.done=1; emit('answer',r.score>=.7); track(1); } };
+      $('[data-cmp]',box).onclick=cmp; inp.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();cmp();} };
+      const mic=$('[data-mic]',box); if(mic) mic.onclick=()=>listen(x=>{inp.value=x;cmp();});
+    });
+  };
   const draw=()=>{
     view.innerHTML=head(d.title,d.where,'dialogi')+`
-    <div class="seg">${[['read','Czytaj'],['role','Zagraj rolę'],['ear','Tylko słuchaj']].map(([m,n])=>`<button data-m="${m}" class="${mode===m?'on':''}">${n}</button>`).join('')}</div>
+    <div class="seg">${[['read','Czytaj'],['role','Zagraj rolę'],['ear','Tylko słuchaj'],['rev','Z pamięci']].map(([m,n])=>`<button data-m="${m}" class="${mode===m?'on':''}">${n}</button>`).join('')}</div>
     <div class="row"><button class="btn" id="all">▶ Cały dialog</button><button class="btn" id="stop">■ Stop</button></div>
     <div class="chat">${d.lines.map((l,i)=>{const hide=!shown.has(i)&&(mode==='ear'||mode==='role'&&l.who==='Du');
       return `<div class="msg ${l.who==='Du'?'me':''}"><small>${esc(l.who)}</small>${hide?`<p class="muted">${mode==='ear'?'(słuchaj)':esc(l.pl)+' — powiedz po niemiecku'}</p><button class="mini" data-show="${i}">pokaż</button>`:`<p>${tap(l.de)}</p><details><summary>po polsku</summary>${esc(l.pl)}</details>`}${say(l.de)}</div>`;}).join('')}</div>
     <button class="btn primary" id="fin">Zaliczone</button>`;
     $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;shown.clear();draw();});
+    if(mode==='rev') return reverse();
     $$('[data-show]').forEach(b=>b.onclick=()=>{shown.add(+b.dataset.show);draw();});
     $('#all').onclick=()=>{ if(!('speechSynthesis'in window)) return; speechSynthesis.cancel(); d.lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l.de);u.lang='de-DE';u.rate=S.rate;u.pitch=l.who==='Du'?0.9:1.15;speechSynthesis.speak(u);}); };
     $('#stop').onclick=()=>speechSynthesis?.cancel();

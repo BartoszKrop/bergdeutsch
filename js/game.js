@@ -48,7 +48,7 @@ function decay(){
 
 /* ---------- ile słówek siedzi w głowie (szacunek z powtórek) ---------- */
 function inHead(at=Date.now()){
-  return Math.round(Object.values(S.srs).reduce((sum,c)=>{
+  return Math.round(wordCards().reduce((sum,[,c])=>{
     if(!c.ivl) return sum+.3;
     const since=Math.max(0,(at-(c.due-c.ivl*DAY))/DAY);
     return sum+Math.pow(.9,since/c.ivl); },0));
@@ -151,7 +151,7 @@ ROUTES.wyniki=()=>{
   const tests=Object.keys(S.tests).sort().reverse(), best=Math.max(S.rating,...Object.values(S.hist));
   view.innerHTML=head('Wyniki','','start')+`<section class="card"><p class="rating">${S.rating}</p>${chart()}<p class="muted">30 dni. Szczyt: ${best}.</p></section>
   ${PROFILES.length>1?`<section class="card"><h2>Tabela</h2><table class="board"><tr><th>Kto</th><th>Ranking</th><th>Pkt, 7 dni</th></tr>${board().map(r=>`<tr class="${r.me?'on':''}"><td>${esc(r.name)}</td><td>${r.r}</td><td>${r.m}</td></tr>`).join('')}</table></section>`:''}
-  <section class="card"><h2>Rekordy</h2><table class="board">${[['Najdłuższa seria',bestStreak()+' dni'],['Najwięcej poprawnych z rzędu',S.st.bestCombo||0],['Sprint 60 s',S.blitz||0],['Najlepszy dzień',Math.max(0,...Object.values(S.xpd))+' pkt'],['Słówka utrwalone',known()]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></section>
+  <section class="card"><h2>Rekordy</h2><table class="board">${[['Najdłuższa seria',bestStreak()+' dni'],['Najwięcej poprawnych z rzędu',S.st.bestCombo||0],['Sprint 60 s',S.blitz||0],['Najlepszy dzień',Math.max(0,...Object.values(S.xpd))+' pkt'],['Słówka utrwalone',known()],['Słówka znane czynnie (piszesz je sam)',activeWords()]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></section>
   <section class="card"><h2>Testy</h2>${tests.map(k=>`<p>${plDate(k)} <span class="squares">${squares(S.tests[k].a)}</span> ${S.tests[k].d>=0?'+':''}${S.tests[k].d}</p>`).join('')||'<p class="muted">Jeszcze żadnego.</p>'}</section>`;
 };
 

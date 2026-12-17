@@ -3,14 +3,16 @@
 const vTlumacz=(set,dir)=>{
   if(!set){
     view.innerHTML=head('Tłumaczenia','Napisz po niemiecku. Brakuje Ci słowa? Wpisz je po polsku w nawiasie, np. „Ich gehe (gdzieś)”, a trafi do Twoich braków.')+
-    `<div class="grid">${tile('#/tlumacz/mix','Mieszanka dnia','8 zdań, najpierw te, które szły słabo')}
+    `<div class="grid">${tile('#/tlumacz/mix','Mieszanka dnia','8 zdań: powtórki, potknięcia i nowe')}
+    ${tile('#/tlumacz/due','Powtórki zdań', dueSentences().length?dueSentences().length+' czeka':'nic zaległego')}
     ${SENTENCES.map(g=>tile('#/tlumacz/'+g.id, g.name, `${SENT.filter(s=>s.set===g.id).length} zdań · poziom ${'▲'.repeat(g.level)}`)).join('')}
     ${tile('#/tlumacz/words','Z moich słówek','zdania zbudowane wokół Twoich braków')}
     ${tile('#/tlumacz/dlg/back','↩️ DE → PL','rozumienie: tłumacz na polski')}</div>`;
     return;
   }
   let q;
-  if(set==='mix') q=shuffle(SENT).sort((a,b)=>rank(a)-rank(b)).slice(0,8);
+  if(set==='mix') q=mixQueue(8);
+  else if(set==='due') q=dueSentences().slice(0,15);
   else if(set==='words') q=shuffle(allWords().filter(w=>w.de&&w.pl&&(w.deck==='my'||w.starred||S.srs[w.id]?.lapses))).slice(0,10)
       .map(w=>w.ex&&w.expl ? {id:'s:'+w.expl,pl:w.expl,de:[w.ex.replace(/[\[\]]/g,'')],hint:w.de}
         : {id:'f:'+w.id,pl:'Ułóż po niemiecku własne zdanie ze słowem: '+w.pl,de:[w.de],hint:w.ex?w.de+'. Przykład: '+w.ex.replace(/[\[\]]/g,''):w.de,free:true});
@@ -47,7 +49,7 @@ const vTlumacz=(set,dir)=>{
       ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}`,
       buttons:grade?'<button class="btn primary" data-ok="1">Dalej</button>':'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button><button class="btn" id="askAI">Zapytaj Claude’a</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; emit('answer',!!ok); gev('tr');
-      S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
+      if(!s.back) rate(s.id,ok?2:0,true); S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
     const ai=$('#askAI'); if(ai) ai.onclick=()=>copy(`Sprawdź moje tłumaczenie i wytłumacz błędy (bez pogrubień).\nZdanie: ${s.pl}\nMoja wersja: ${val}\nWzorzec: ${best.m}`);
     $('[data-ok="1"]').focus();
   };
@@ -60,7 +62,6 @@ const vTlumacz=(set,dir)=>{
   };
   draw();
 };
-const rank=s=>S.mistakes.includes(s.id)?0:1;
 function listen(cb){
   const r=new SR(); r.lang='de-DE'; toast('Słucham…');
   r.onresult=e=>cb(e.results[0][0].transcript); r.onerror=()=>toast('Mikrofon nie zadziałał.');

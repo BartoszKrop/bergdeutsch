@@ -81,7 +81,7 @@ function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
 }
 const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]);
-const known = () => Object.values(S.srs).filter(c=>c.ivl>=7).length;
+const known = () => Object.entries(S.srs).filter(([id,c])=>!id.startsWith('s:') && c.ivl>=7).length;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
 function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();
   if(just) toast('Cel dzienny zrobiony. Seria: '+streak()); emit('track',n,just); if(window.updateChrome) updateChrome(); }

@@ -49,7 +49,7 @@ const vStart=()=>{
       ${weekRow()}<a href="#/wiecej">Przypomnienia</a></section>
     ${contractCard()}
     <section class="stats">
-      <div class="card"><b>${Object.keys(S.srs).length}</b><span>słówek w obiegu</span></div>
+      <div class="card"><b>${wordCards().length}</b><span>słówek w obiegu</span></div>
       <div class="card"><b>${known()}</b><span>utrwalonych (7+ dni)</span></div>
       <div class="card"><b>${inHead()}</b><span>w głowie</span></div>
       <a class="card" href="#/slowka/my"><b>${S.custom.length}</b><span>moich słówek</span></a>

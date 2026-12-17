@@ -37,6 +37,7 @@ const vFiszki=(src='due')=>{
   const draw=()=>{
     if(i>=q.length) return done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
+    if(S.srs[w.id]?.stage===1) return write(w);
     view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+progress(i,q.length)+`
     <label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
@@ -53,13 +54,29 @@ const vFiszki=(src='due')=>{
     $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
     const u=$('#undo'); if(u) u.onclick=takeBack;
   };
+  const write=w=>{
+    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+progress(i,q.length)+`
+    <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
+    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div></div>`;
+    const t=$('#ti'); t.focus();
+    const check=val=>{
+      if($('#go').disabled) return; $('#go').disabled=$('#dunno').disabled=t.disabled=true;
+      const {state,article}=judgeWord(val,w);
+      if(article){ (S.artq ||= {})[w.id]=1; save(); }
+      emit('answer',!!state);
+      panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
+        onNext:()=>{ rate(w.id,state?2:0); if(!state && q.length<total*2) q.push(w); i++; shown=false; draw(); }});
+    };
+    $('#go').onclick=()=>check(t.value); $('#dunno').onclick=()=>check('');
+    t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); check(t.value); } };
+  };
   const grade=g=>{
     const w=q[i];
     undo={state:snapshot(w.id), i, len:q.length};
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
     emit('answer',g>0); rate(w.id,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; q.length=undo.len; undo=null; shown=true; updateChrome(); draw(); };
-  keys(e=>{ if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2')) grade(e.key==='1'?0:2); });
+  keys(e=>{ if($('#writebox')) return; if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2')) grade(e.key==='1'?0:2); });
   draw();
 };
 
