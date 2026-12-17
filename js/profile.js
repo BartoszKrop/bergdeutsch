@@ -33,7 +33,7 @@ function showLogin(){
     };
   };
   const list=()=>{
-    box.innerHTML=`<div class="card"><h1>Kto się uczy?</h1>${PROFILES.map(p=>`<button class="btn wide" data-u="${p.id}">${h(p.name)}${p.pin?' 🔒':''}</button>`).join('')}<div id="pinbox"></div><button class="btn wide" id="add">+ Nowy profil</button></div>`;
+    box.innerHTML=`<div class="card"><h1>Kto się uczy?</h1>${PROFILES.map(p=>`<button class="btn wide" data-u="${p.id}">${h(p.name)}${p.pin?' ':''}</button>`).join('')}<div id="pinbox"></div><button class="btn wide" id="add">+ Nowy profil</button></div>`;
     box.querySelector('#add').onclick=form;
     box.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{
       const p=PROFILES.find(x=>x.id===b.dataset.u); if(!p.pin) return loginAs(p.id);

@@ -28,7 +28,7 @@ function startSession(mins){
 function sessionNext(){
   if(!SES) return go('start');
   SES.i++;
-  if(SES.i>=SES.steps.length){ SES=null; view.innerHTML=head('Trening zrobiony','')+`<div class="card center"><div class="big">🏔️</div><p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><a class="btn primary" href="#/start">Na start</a></div>`; return; }
+  if(SES.i>=SES.steps.length){ SES=null; view.innerHTML=head('Trening zrobiony','')+`<div class="card center"><p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><a class="btn primary" href="#/start">Na start</a></div>`; return; }
   go(SES.steps[SES.i][0]);
 }
 const baseDone=done;
@@ -151,7 +151,7 @@ function numberTask(){
 }
 const vNumbers=()=>{
   quizRun({title:'Liczby ze słuchu',back:'start',items:[...Array(10)].map(numberTask),render:(box,x,end)=>{
-    box.innerHTML=`<p class="prompt">${x.label}</p><div class="row"><button class="btn" data-say="${esc(x.text)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(x.text)}" data-slow="1">🐢 Wolno</button></div><input id="ni" inputmode="text" autocomplete="off" placeholder="${x.hint}"><button class="btn primary" id="go">Sprawdź</button>`;
+    box.innerHTML=`<p class="prompt">${x.label}</p><div class="row"><button class="btn" data-say="${esc(x.text)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(x.text)}" data-slow="1">Wolno</button></div><input id="ni" inputmode="text" autocomplete="off" placeholder="${x.hint}"><button class="btn primary" id="go">Sprawdź</button>`;
     speak(x.text); const i=$('#ni'); i.focus();
     const norm=s=>s.trim().replace(',','.').replace(/\./g,':').replace(/[\s/]+/g,' ').replace(/^0/,'');
     const run=()=>{ if($('#go').disabled) return; $('#go').disabled=i.disabled=true; end(x.answers.some(a=>norm(a)===norm(i.value)),`<p>Poprawnie: <b>${esc(x.answers[0])}</b><br><span class="muted">${esc(x.text)}</span></p>`); };
@@ -167,7 +167,7 @@ const vWeak=()=>{
   view.innerHTML=head('Słabe punkty','Rzeczy, które Ci uciekają. Warto tu zajrzeć raz na kilka dni.')+`
   <section class="card"><h2>Trudne słówka (${hw.length})</h2>${hw.length?`<div class="row"><a class="btn primary" href="#/fiszki/hard">Fiszki</a><a class="btn" href="#/cwicz/pisz/hard">Pisanie</a><a class="btn" href="#/cwicz/luki/hard">Luki</a></div><ul class="words">${hw.slice(0,15).map(wordRow).join('')}</ul>`:'<p class="muted">Jeszcze nic. Pojawią się po pierwszych „Nie wiem”.</p>'}</section>
   <section class="card"><h2>Ostatnie potknięcia w tłumaczeniach</h2>${log.length?`<button class="btn" id="copylog">Skopiuj do analizy przez Claude’a</button>${log.slice(0,20).map(x=>`<div class="errlog"><p>${esc(x.pl)}</p><p class="bad">${esc(x.you||'—')}</p><p class="ok">${esc(x.de)}</p></div>`).join('')}`:'<p class="muted">Pusto.</p>'}</section>
-  <section class="card"><h2>Postęp w taliach</h2>${per.length?per.map(([d,k,n])=>`<a href="#/slowka/${d.id}">${d.icon} ${esc(d.name)}</a> <span class="muted">${k}/${n}</span><div class="bar"><i style="width:${k/n*100}%"></i></div>`).join(''):'<p class="muted">Zacznij od fiszek.</p>'}</section>`;
+  <section class="card"><h2>Postęp w taliach</h2>${per.length?per.map(([d,k,n])=>`<a href="#/slowka/${d.id}">${esc(d.name)}</a> <span class="muted">${k}/${n}</span><div class="bar"><i style="width:${k/n*100}%"></i></div>`).join(''):'<p class="muted">Zacznij od fiszek.</p>'}</section>`;
   const c=$('#copylog'); if(c) c.onclick=()=>copy('Przeanalizuj moje błędy w niemieckim, znajdź 3 powtarzające się wzorce i daj mi po 3 zdania do przećwiczenia każdego (bez pogrubień).\n\n'+log.slice(0,20).map(x=>`PL: ${x.pl}\nJa: ${x.you}\nWzorzec: ${x.de}`).join('\n\n'));
 };
 
@@ -192,7 +192,7 @@ const baseStart=ROUTES.start;
 ROUTES.start=()=>{
   baseStart();
   $('#view .hero').insertAdjacentHTML('afterend',`<section class="card"><h2>Trening jednym przyciskiem</h2><p class="muted">Apka sama przeprowadzi Cię przez kolejne etapy.</p><div class="row">${[[10,'Szybki · 10 min'],[20,'Normalny · 20 min'],[40,'Na bogato · 40 min']].map(([m,n],i)=>`<button class="btn ${i===1?'primary':''}" data-ses="${m}">${n}</button>`).join('')}</div></section>`);
-  $('#view .stats').insertAdjacentHTML('beforebegin',`<div class="quick">${[['rozmowki','🆘 Rozmówki'],['liczby','🔢 Liczby i ceny'],['sluchanie','🎧 Słuchanie'],['mowienie','🎙️ Mówienie'],['slabe','🎯 Słabe punkty'],['szukaj','🔍 Szukaj']].map(([h,n])=>`<a class="btn" href="#/${h}">${n}</a>`).join('')}</div>`);
+  $('#view .stats').insertAdjacentHTML('beforebegin',`<div class="quick">${[['rozmowki','Rozmówki'],['liczby','Liczby i ceny'],['sluchanie','Słuchanie'],['mowienie','Mówienie'],['slabe','Słabe punkty'],['szukaj','Szukaj']].map(([h,n])=>`<a class="btn" href="#/${h}">${n}</a>`).join('')}</div>`);
   $$('[data-ses]').forEach(b=>b.onclick=()=>startSession(+b.dataset.ses));
   const last=S.lastBackup||0;
   if(Object.keys(S.srs).length>50 && Date.now()-last>7*DAY) $('#view').insertAdjacentHTML('beforeend','<p class="note">Dawno nie było kopii postępów. <a href="#/wiecej">Pobierz ją w Ustawieniach.</a></p>');

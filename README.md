@@ -6,9 +6,9 @@ Aplikacja do nauki codziennego niemieckiego. Czysty HTML, CSS i JS, bez budowani
 
 Seria rośnie, gdy zrobisz cel dzienny (domyślnie 30 odpowiedzi, zmiana w Ustawieniach). Przypomnienia ustawisz w Ustawieniach: codzienne wydarzenie w kalendarzu albo powiadomienia z apki (gdy jest otwarta lub w tle).
 
-## Wyprawa i motywacja
+## Ranking i motywacja
 
-Każda odpowiedź to metry wspinaczki. Są szczyty z pocztówkami, kombo, trzy misje dziennie ze skrzynią, schroniska ratujące serię, odznaki, Lawina (quiz na czas) i ranking profili na tym urządzeniu.
+Ranking jak w szachach: test dnia (jedna próba, te same pytania dla obu profili) go podnosi lub obniża, dzień bez testu go zmniejsza. Do tego kontrakt na serię ze stawką, szacunek słówek w głowie, sprint na czas, rekordy i tabela profili.
 
 ## Profile
 Przy starcie wybierasz profil (opcjonalny PIN). Każdy ma osobne postępy i słówka, ale tylko w obrębie jednego urządzenia. PIN to nie zabezpieczenie.

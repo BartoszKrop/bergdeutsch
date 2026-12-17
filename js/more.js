@@ -34,14 +34,14 @@ function pick(deck,filter,n){
   return pool.map(w=>[hard(w),w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
 }
 const EX={
-  luki:{n:'✏️ Luki w zdaniach',d:'uzupełnij brakujące słowo w prawdziwym zdaniu',run:deck=>{
+  luki:{n:'Luki w zdaniach',d:'uzupełnij brakujące słowo w prawdziwym zdaniu',run:deck=>{
     const items=pick(deck,w=>/\[/.test(w.ex),10);
     quizRun({title:'Luki',back:'cwicz',items,render:(box,w,end)=>{
       const ans=[...w.ex.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]).join(' ');
       typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>`,[ans],end,()=>say(w.ex));
     }});
   }},
-  szyk:{n:'🧩 Szyk zdania',d:'ułóż zdanie z klocków, ćwiczy czasownik na końcu',run:()=>{
+  szyk:{n:'Szyk zdania',d:'ułóż zdanie z klocków, ćwiczy czasownik na końcu',run:()=>{
     const sub=/\b(weil|dass|wenn|ob|obwohl|bevor|um|falls)\b/i;
     const pool=shuffle([...SENT.map(s=>({pl:s.pl,de:s.de})),...GRAMMAR_SENT]);
     const items=[...pool.filter(s=>sub.test(s.de[0])).slice(0,5),...pool.filter(s=>!sub.test(s.de[0])&&tokens(s.de[0]).length>3).slice(0,3)];
@@ -56,21 +56,21 @@ const EX={
       draw();
     }});
   }},
-  rodzaj:{n:'🎨 der, die czy das',d:'rodzajniki, Twój drugi najczęstszy błąd',run:deck=>{
+  rodzaj:{n:'der, die czy das',d:'rodzajniki, Twój drugi najczęstszy błąd',run:deck=>{
     const items=pick(deck,w=>/^(der|die|das) /.test(w.de),12);
     quizRun({title:'Rodzajniki',back:'cwicz',items,render:(box,w,end)=>{
       const [art,...r]=w.de.split(' ');
       choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ if(!ok) rate(w.id,0,true); end(ok,`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
     }});
   }},
-  sluch:{n:'🎧 Dyktando',d:'posłuchaj i zapisz, co słyszysz',run:()=>{
+  sluch:{n:'Dyktando',d:'posłuchaj i zapisz, co słyszysz',run:()=>{
     const items=shuffle(DLG.flatMap(d=>d.lines).filter(l=>tokens(l.de).length<9)).slice(0,8);
     quizRun({title:'Dyktando',back:'cwicz',items,render:(box,l,end)=>{
-      typed(box,`<div class="row"><button class="btn" data-say="${esc(l.de)}">▶ Odtwórz</button><button class="btn" data-say="${esc(l.de)}" data-slow="1">🐢 Wolno</button></div>`,[l.de],end,()=>`<p class="muted">${esc(l.pl)}</p>`);
+      typed(box,`<div class="row"><button class="btn" data-say="${esc(l.de)}">▶ Odtwórz</button><button class="btn" data-say="${esc(l.de)}" data-slow="1">Wolno</button></div>`,[l.de],end,()=>`<p class="muted">${esc(l.pl)}</p>`);
       speak(l.de);
     }});
   }},
-  pary:{n:'🔗 Pary',d:'połącz słówka na czas',run:deck=>{
+  pary:{n:'Pary',d:'połącz słówka na czas',run:deck=>{
     const ws=pick(deck,w=>true,6); if(ws.length<2) return done('Za mało słówek','Dodaj więcej słówek do tej talii.','cwicz');
     view.innerHTML=head('Pary','Dotknij słowa po niemiecku i jego tłumaczenia.','cwicz')+`<div class="pairs">${shuffle([...ws.map(w=>[w.id,w.de]),...ws.map(w=>[w.id,w.pl])]).map(([id,t])=>`<button class="btn" data-p="${esc(id)}">${esc(t)}</button>`).join('')}</div>`;
     let sel=null,left=ws.length,miss=0; const t0=Date.now();
@@ -87,17 +87,17 @@ const EX={
       typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{rate(w.id,ok?2:0,true);end(ok,i);},()=>say(w.de));
     }});
   }},
-  trenn:{n:'✂️ Rozdzielne i Perfekt',d:'czasowniki, które się rozpadają i zmieniają w przeszłości',run:()=>{
+  trenn:{n:'Rozdzielne i Perfekt',d:'czasowniki, które się rozpadają i zmieniają w przeszłości',run:()=>{
     const items=shuffle(VERBS).slice(0,10);
     quizRun({title:'Czasowniki',back:'cwicz',items,render:(box,[inf,pl,pres,perf],end)=>{
       if(Math.random()<.5) typed(box,`<p class="prompt">${inf} <small>(${pl})</small></p><p>Czas teraźniejszy: Ich …</p>`,[pres],end);
       else typed(box,`<p class="prompt">${inf} <small>(${pl})</small></p><p>Perfekt: Ich …</p>`,[perf],end);
     }});
   }},
-  mowa:{n:'🗣️ Wymowa',d:'powiedz zdanie do mikrofonu i zobacz, co zrozumiał',run:()=>{
+  mowa:{n:'Wymowa',d:'powiedz zdanie do mikrofonu i zobacz, co zrozumiał',run:()=>{
     if(!SR) return done('Brak rozpoznawania mowy','Ta przeglądarka tego nie obsługuje. Spróbuj w Chrome albo Safari.','cwicz');
     quizRun({title:'Wymowa',back:'cwicz',items:shuffle(DLG.flatMap(d=>d.lines).filter(l=>l.who==='Du')).slice(0,6),render:(box,l,end)=>{
-      box.innerHTML=`<p class="prompt">${tap(l.de)} ${say(l.de)}</p><p class="muted">${esc(l.pl)}</p><div class="row"><button class="btn primary" id="rec">🎤 Mów</button><button class="btn" id="skip">Pomiń</button></div>`;
+      box.innerHTML=`<p class="prompt">${tap(l.de)} ${say(l.de)}</p><p class="muted">${esc(l.pl)}</p><div class="row"><button class="btn primary" id="rec">Mów</button><button class="btn" id="skip">Pomiń</button></div>`;
       $('#skip').onclick=()=>{ $('#skip').disabled=$('#rec').disabled=true; end(false); };
       $('#rec').onclick=()=>listen(t=>{ const r=diff(t,l.de); $('#skip').disabled=$('#rec').disabled=true;
         end(r.score>=.8,`<p><small>Usłyszane</small><br>${r.you}</p><p><small>Zgodność</small> ${Math.round(r.score*100)}%</p>`); });
@@ -161,7 +161,7 @@ const vSlang=()=>{
 /* ================= SZWAJCARSKI ================= */
 const vSwiss=()=>{
   const all=SWISS.groups.flatMap(g=>lines(g.text));
-  view.innerHTML=head('Schwiizerdütsch 🇨🇭🇱🇮','Dodatek, nie cel główny.')+`<div class="card prose"><p>${SWISS.intro}</p></div>
+  view.innerHTML=head('Schwiizerdütsch ','Dodatek, nie cel główny.')+`<div class="card prose"><p>${SWISS.intro}</p></div>
   <button class="btn primary" id="quiz">Quiz: co to znaczy?</button>
   <section class="card"><h2>Jak brzmi dialekt</h2><table>${SWISS.sound.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></section>
   ${SWISS.groups.map(g=>`<h2>${g.name}</h2><ul class="words">${lines(g.text).map(([a,b])=>`<li><div><span><b>${esc(a)}</b><br>${esc(b)}</span></div></li>`).join('')}</ul>`).join('')}

@@ -61,14 +61,14 @@ const vSlowka=(id)=>{
   `<div class="row"><a class="btn primary" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn" href="#/fiszki/new">Nowe słówka</a></div>
   <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
   <div class="grid">${DECKS().map(d=>{const ws=deckWords(d.id), k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
-    return tile('#/slowka/'+d.id, d.icon+' '+d.name, ws.length+' słówek', `<div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div>`);}).join('')}</div>`;
+    return tile('#/slowka/'+d.id, d.name, ws.length+' słówek', `<div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div>`);}).join('')}</div>`;
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
     $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie ma. Dodaj w „Moje słówka”.</li>';};
 };
 const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id);
-  view.innerHTML=head(d.icon+' '+d.name, ws.length+' słówek','slowka')+
+  view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
   `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div>`+
   (id==='my'?`<form class="card" id="add"><h2>Dodaj słówko</h2><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
    <details><summary>Wklej całą listę</summary><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
@@ -107,7 +107,7 @@ const vFiszki=(src='due')=>{
   draw();
 };
 function done(title,msg,back){
-  view.innerHTML=head(title,'')+`<div class="card center"><div class="big">🏔️</div><p>${msg}</p><div class="row center"><a class="btn primary" href="#/start">Na start</a><a class="btn" href="#/${back}">Więcej</a></div></div>`;
+  view.innerHTML=head(title,'')+`<div class="card center"><p>${msg}</p><div class="row center"><a class="btn primary" href="#/start">Na start</a><a class="btn" href="#/${back}">Więcej</a></div></div>`;
 }
 let keyH=null; function keys(h){ keyH=h; }
 document.addEventListener('keydown',e=>{ if(keyH && !/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName)) keyH(e); });
@@ -116,9 +116,9 @@ document.addEventListener('keydown',e=>{ if(keyH && !/INPUT|TEXTAREA|BUTTON|SELE
 const vTlumacz=(set,dir)=>{
   if(!set){
     view.innerHTML=head('Tłumaczenia','Napisz po niemiecku. Brakuje Ci słowa? Wpisz je po polsku w nawiasie, np. „Ich gehe (gdzieś)”, a trafi do Twoich braków.')+
-    `<div class="grid">${tile('#/tlumacz/mix','🔀 Mieszanka dnia','8 zdań, najpierw te, które szły słabo')}
+    `<div class="grid">${tile('#/tlumacz/mix','Mieszanka dnia','8 zdań, najpierw te, które szły słabo')}
     ${SENTENCES.map(g=>tile('#/tlumacz/'+g.id, g.name, `${SENT.filter(s=>s.set===g.id).length} zdań · poziom ${'▲'.repeat(g.level)}`)).join('')}
-    ${tile('#/tlumacz/words','⭐ Z moich słówek','zdania zbudowane wokół Twoich braków')}
+    ${tile('#/tlumacz/words','Z moich słówek','zdania zbudowane wokół Twoich braków')}
     ${tile('#/tlumacz/dlg/back','↩️ DE → PL','rozumienie: tłumacz na polski')}</div>`;
     return;
   }
@@ -138,7 +138,7 @@ const vTlumacz=(set,dir)=>{
     <div class="card"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
     <textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
     ${s.back?'':umlauts()}
-    <div class="row"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">🎤 Powiedz</button>':''}</div>
+    <div class="row"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Powiedz</button>':''}</div>
     <div id="res"></div></div>`;
     const a=$('#ans'); a.focus(); bindUml(a);
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};

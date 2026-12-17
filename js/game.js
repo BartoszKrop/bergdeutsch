@@ -1,194 +1,223 @@
 'use strict';
-/* ================= WYPRAWA: metry, szczyty, misje, odznaki, lawina ================= */
-const PEAKS=[ // próg w metrach wspinaczki (punktach), nazwa, prawdziwa wysokość, pocztówka
- [0,'Vaduz',455,'Grüezi!','Dzień dobry (uprzejmie)'],
- [60,'Triesenberg',884,'Hoi zäme!','Cześć wszystkim!'],
- [160,'Gaflei',1483,'En Guete!','Smacznego!'],
- [320,'Malbun',1600,'Merci vielmal','Wielkie dzięki'],
- [550,'Sareiserjoch',2000,'Znüni','drugie śniadanie (około dziewiątej)'],
- [850,'Drei Schwestern',2053,'Zmorge','śniadanie'],
- [1250,'Augstenberg',2359,'Velo','rower'],
- [1750,'Naafkopf',2570,'lässig','super, fajnie'],
- [2350,'Vorder Grauspitz',2599,'Es bitzeli','troszeczkę'],
- [3100,'Piz Buin',3312,'Chuchichäschtli','szafka kuchenna (test wymowy)'],
- [4100,'Eiger',3967,'Gell?','prawda? co nie?'],
- [5500,'Matterhorn',4478,'Uf Wiederluege','do widzenia'],
- [7500,'Dufourspitze',4634,'Mir händ’s gschafft!','Udało nam się!']];
-
-S.freeze ??= 1; S.frozen ||= {}; S.xpd ||= {}; S.st ||= {}; S.sound ??= true;
+/* ================= RANKING, TEST DNIA, KONTRAKT ================= */
+S.freeze ??= 1; S.frozen ||= {}; S.xpd ||= {}; S.st ||= {}; S.sound ??= false;
 if(S.xp===undefined) S.xp=Object.values(S.days).reduce((a,b)=>a+b,0);
-const peakIdx=(x=S.xp)=>PEAKS.reduce((a,p,i)=>x>=p[0]?i:a,0);
-const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+S.rating ??= 800; S.hist ||= {}; S.tests ||= {}; S.decayed ||= today();
+const START_RATING=800, DECAY=5, TESTN=12, SEC=10;
+const plDate=k=>k.slice(8)+'.'+k.slice(5,7);
+const addDays=(k,n)=>{const d=new Date(k+'T12:00'); d.setDate(d.getDate()+n); return today(d);};
+const setRating=v=>{ S.rating=Math.max(100,Math.round(v)); S.hist[today()]=S.rating; };
 
-/* ---------- efekty ---------- */
+/* ---------- dźwięk i wibracja (dyskretnie) ---------- */
 let actx;
-function beep(notes){ if(!S.sound) return; try{ actx ||= new (window.AudioContext||window.webkitAudioContext)(); actx.resume();
-  notes.forEach((f,i)=>{const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+i*.08;
-    o.frequency.value=f; g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.2);}); }catch(e){} }
+function beep(f){ if(!S.sound) return; try{ actx ||= new (window.AudioContext||window.webkitAudioContext)(); actx.resume();
+  const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime; o.frequency.value=f;
+  g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.001,t+.09); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.1); }catch(e){} }
 const buzz=p=>navigator.userActivation?.hasBeenActive!==false && navigator.vibrate?.(p);
-function confetti(n=60){ if(calm()) return; const box=document.createElement('div'); box.className='confetti';
-  box.innerHTML=[...Array(n)].map(()=>`<i style="left:${Math.random()*100}%;background:hsl(${Math.random()*360} 85% 60%);animation-delay:${Math.random()*.4}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');
-  document.body.append(box); setTimeout(()=>box.remove(),3000); }
-function chip(text){ const c=document.createElement('div'); c.className='chipfly'; c.textContent=text; c.style.top=`calc(24% + ${$$('.chipfly').length*42}px)`; document.body.append(c); setTimeout(()=>c.remove(),1300); }
-function modal(html){ $('.modal')?.remove(); const m=document.createElement('div'); m.className='modal'; m.innerHTML=`<div class="card center" role="dialog">${html}<button class="btn primary" data-close>Super</button></div>`;
-  document.body.append(m); $('[data-close]',m).onclick=()=>m.remove(); $('[data-close]',m).focus(); confetti(); beep([523,659,784,1047]); buzz([40,60,40]); }
 
-/* ---------- metry ---------- */
-function climb(n){
-  const before=peakIdx(); S.xp+=n; const d=today(); S.xpd[d]=(S.xpd[d]||0)+n; const after=peakIdx();
-  if(after>before){ const p=PEAKS[after]; modal(`<div class="big">🏔️</div><h2>Zdobyte: ${p[1]} (${p[2]} m n.p.m.)</h2><p class="muted">Nowa pocztówka</p><p class="model">${esc(p[3])} ${say(p[3])}</p><p>${esc(p[4])}</p>`); }
-  save();
-}
-const gameTrack=track;
-track=function(n){
-  const had=!!S.met[today()], h=new Date().getHours();
-  if(h>=22) S.st.night=1; if(h<8) S.st.early=1;
-  gameTrack(n); climb(n);
-  if(!had && S.met[today()]){ confetti(); beep([392,523,659,784]); buzz(80);
-    if(streak()%7===0 && S.freeze<2){ S.freeze++; chip('⛺ Nowe schronisko!'); save(); } }
-  updateChrome();
-};
-
-/* ---------- kombo i niespodzianki ---------- */
+/* ---------- punkty i ciąg poprawnych ---------- */
 let combo=0;
+function climb(n){ S.xp+=n; const d=today(); S.xpd[d]=(S.xpd[d]||0)+n; save(); }
+function showCombo(){ let e=$('#combo'); if(!e){ e=document.createElement('div'); e.id='combo'; document.body.append(e); }
+  e.hidden=combo<3; e.textContent=combo+' z rzędu'+(combo>=10?' · punkty ×2':''); }
 function answered(ok){
-  if(!ok){ combo=0; beep([180]); return; }
-  combo++; S.st.bestCombo=Math.max(S.st.bestCombo||0,combo);
-  const q=day(); q.correct++; q.combo=Math.max(q.combo,combo);
-  beep([520+Math.min(combo,12)*40]); buzz(15);
-  const bonus=combo>=10?2:combo>=5?1:0;
-  if(bonus) climb(bonus);
-  if(combo>=3) chip(`×${combo}${bonus?` · +${bonus} m`:''}`);
-  if(Math.random()<.05){ climb(15); setTimeout(()=>{chip('🚡 Kolejka górska! +15 m'); beep([660,880,1320]);},250); }
-  checkMissions();
+  combo=ok?combo+1:0; showCombo();
+  if(!ok){ beep(160); buzz(60); return; }
+  S.st.bestCombo=Math.max(S.st.bestCombo||0,combo); beep(440+Math.min(combo,12)*25); buzz(12);
+  if(combo>=10) climb(1); else save();
 }
+function gev(k){ S.st[k]=(S.st[k]||0)+1; save(); }
+const gameTrack=track;
+track=function(n){ const had=!!S.met[today()]; gameTrack(n); climb(n);
+  if(!had && S.met[today()] && streak()%7===0 && S.freeze<2){ S.freeze++; toast('Zarobione zamrożenie serii.'); save(); }
+  updateChrome(); };
 
-/* ---------- misje dnia ---------- */
-const MISSIONS={correct:['Daj 20 dobrych odpowiedzi',20,'fiszki/due'],newW:['Poznaj 8 nowych słówek',8,'fiszki/new'],tr:['Przetłumacz 6 zdań',6,'tlumacz/mix'],
-  dlg:['Zalicz 1 dialog',1,'dialogi'],combo:['Zrób kombo 8 z rzędu',8,'cwicz/rodzaj'],blitz:['Zagraj w Lawinę',1,'lawina']};
-function day(){
-  if(S.q?.d!==today()) S.q={d:today(),correct:0,newW:0,tr:0,dlg:0,combo:0,blitz:0,done:{},chest:false};
-  return S.q;
-}
-function todays(){ // te same trzy przez cały dzień, inne następnego
-  const n=Math.floor(Date.parse(today())/DAY), rest=['tr','dlg','combo','blitz'];
-  const a=rest[n%4], b=rest[(n+1+n%3)%4];
-  return [n%2?'correct':'newW', a, b===a?rest[(n+2)%4]:b];
-}
-function checkMissions(){
-  const q=day();
-  for(const k of todays()) if(!q.done[k] && q[k]>=MISSIONS[k][1]){ q.done[k]=1; climb(20); chip('✅ Misja zaliczona! +20 m'); }
-  save();
-}
-function gev(k){ const q=day(); q[k]++; S.st[k]=(S.st[k]||0)+1; checkMissions(); }
-const gameRate=rate;
-rate=function(id,g,quiet){ const fresh=!S.srs[id]; gameRate(id,g,quiet); if(fresh) gev('newW'); };
-
-function openChest(){
-  const q=day(); if(q.chest || !todays().every(k=>q.done[k])) return;
-  q.chest=true; S.st.chests=(S.st.chests||0)+1;
-  const r=Math.random(); let text;
-  if(r<.2 && S.freeze<2){ S.freeze++; text='<div class="big">⛺</div><h2>Schronisko!</h2><p>Uratuje serię, gdy opuścisz jeden dzień.</p>'; }
-  else { const m=r>.92?150:30+Math.floor(Math.random()*40); text=`<div class="big">${m>100?'💎':'🎁'}</div><h2>${m>100?'Jackpot! ':''}+${m} m</h2>`; climb(m); }
-  const s=SLANGS[Math.floor(Math.random()*SLANGS.length)];
-  save(); modal(text+`<p class="muted">W skrzyni jeszcze zwrot:</p><p class="model">${esc(s.de)} ${say(s.de)}</p><p>${esc(s.pl)}</p>`); route();
-}
-
-/* ---------- schronisko ratuje serię ---------- */
+/* ---------- zamrożenie serii ---------- */
 function useShelter(){
   const miss=[]; const d=new Date();
   for(let i=0;i<3;i++){ d.setDate(d.getDate()-1); const k=today(d); if(S.met[k]) break; miss.push(k); }
   if(!miss.length || miss.length>2 || miss.length>S.freeze) return;
-  d.setTime(Date.now()); d.setDate(d.getDate()-miss.length-1); if(!S.met[today(d)]) return;
-  miss.forEach(k=>{S.met[k]=1; S.frozen[k]=1;}); S.freeze-=miss.length; save(); toast('⛺ Schronisko uratowało Twoją serię!');
+  if(!S.met[addDays(today(),-miss.length-1)]) return;
+  miss.forEach(k=>{S.met[k]=1; S.frozen[k]=1;}); S.freeze-=miss.length; save(); toast('Zużyte zamrożenie serii: '+miss.length);
 }
 
-/* ---------- odznaki ---------- */
-const BADGES=[['👣','Pierwszy krok','zrób cel dzienny',()=>bestStreak()>=1],['🔥','Trzy dni','seria 3',()=>bestStreak()>=3],['📅','Tydzień','seria 7',()=>bestStreak()>=7],['🗓️','Dwa tygodnie','seria 14',()=>bestStreak()>=14],['👑','Miesiąc','seria 30',()=>bestStreak()>=30],
- ['🌱','Setka','100 słówek w obiegu',()=>Object.keys(S.srs).length>=100],['🌳','Pięćset','500 słówek w obiegu',()=>Object.keys(S.srs).length>=500],['🧠','Utrwalacz','50 słówek utrwalonych',()=>known()>=50],['🏛️','Skarbiec','250 utrwalonych',()=>known()>=250],
- ['⚡','Kombo 10','10 z rzędu',()=>(S.st.bestCombo||0)>=10],['🌪️','Kombo 25','25 z rzędu',()=>(S.st.bestCombo||0)>=25],['✍️','Tłumacz','100 zdań',()=>(S.st.tr||0)>=100],['🎭','Aktor','10 dialogów',()=>(S.st.dlg||0)>=10],
- ['❄️','Lawina 20','20 w Lawinie',()=>(S.blitz||0)>=20],['🎁','Poszukiwacz','7 otwartych skrzyń',()=>(S.st.chests||0)>=7],['🦉','Nocny marek','nauka po 22',()=>S.st.night],['🐓','Ranny ptak','nauka przed 8',()=>S.st.early]];
+/* ---------- ranking spada za dni bez testu ---------- */
+function decay(){
+  let k=addDays(S.decayed,1), lost=0;
+  while(k<today()){ if(!S.tests[k] && Object.keys(S.tests).length) lost+=DECAY; k=addDays(k,1); }
+  S.decayed=addDays(today(),-1)>S.decayed?addDays(today(),-1):S.decayed;
+  if(lost){ const before=S.rating; setRating(Math.max(START_RATING-200,S.rating-lost)); if(before>S.rating) toast(`Ranking −${before-S.rating} za dni bez testu.`); }
+  save();
+}
 
-/* ---------- ranking profili na tym urządzeniu ---------- */
-const weekXp=xpd=>[...Array(7)].reduce((sum,_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return sum+((xpd||{})[today(d)]||0);},0);
-const ranking=()=>PROFILES.map(p=>({name:p.name,me:p.id===ME?.id,m:weekXp(p.id===ME?.id?S.xpd:readJSON(p.key,{}).xpd)})).sort((a,b)=>b.m-a.m);
+/* ---------- ile słówek siedzi w głowie (szacunek z powtórek) ---------- */
+function inHead(at=Date.now()){
+  return Math.round(Object.values(S.srs).reduce((sum,c)=>{
+    if(!c.ivl) return sum+.3;
+    const since=Math.max(0,(at-(c.due-c.ivl*DAY))/DAY);
+    return sum+Math.pow(.9,since/c.ivl); },0));
+}
+
+/* ---------- kontrakt: stawiasz punkty rankingu ---------- */
+function settle(){
+  const c=S.contract; if(!c||c.result) return;
+  for(let i=0;i<c.days;i++){ const k=addDays(c.from,i);
+    if(k>today() || (k===today()&&!S.met[k])) return;
+    if(!S.met[k]){ c.result='lost'; setRating(S.rating-c.stake); save(); return; } }
+  c.result='won'; setRating(S.rating+c.stake); save();
+}
+function contractCard(){
+  const c=S.contract;
+  if(c && !c.result){
+    const n=[...Array(c.days)].map((_,i)=>S.met[addDays(c.from,i)]?1:0);
+    return `<section class="card"><h2>Kontrakt: ${c.days} dni, stawka ${c.stake}</h2><div class="pips">${n.map(x=>`<i class="${x?'on':''}"></i>`).join('')}</div>
+      <p class="muted">${n.filter(Boolean).length}/${c.days}. Jeden dzień bez celu i tracisz ${c.stake} punktów rankingu.</p></section>`;
+  }
+  return `<section class="card"><h2>Kontrakt</h2>${c?`<p class="${c.result==='won'?'ok':'bad'}">Ostatni: ${c.result==='won'?'+':'−'}${c.stake} (${c.days} dni)</p>`:''}
+    <p class="muted">Postaw punkty rankingu na to, że zrobisz cel każdego dnia.</p>
+    <div class="row">${[[3,15],[7,40],[14,100]].map(([d,s])=>`<button class="btn" data-ct="${d}:${s}">${d} dni · ±${s}</button>`).join('')}</div></section>`;
+}
+function bindContract(){ $$('[data-ct]').forEach(b=>b.onclick=()=>{ const [days,stake]=b.dataset.ct.split(':').map(Number);
+  if(!confirm(`Kontrakt na ${days} dni za ${stake} punktów. Nie da się go anulować. Wchodzisz?`)) return;
+  S.contract={from:S.met[today()]?addDays(today(),1):today(),days,stake}; save(); route(); }); }
+
+/* ---------- test dnia: jedna próba, te same pytania dla każdego ---------- */
+function seeded(seed){ let h=2166136261; for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}
+  return ()=>{ h=Math.imul(h^(h>>>15),2246822507); h=Math.imul(h^(h>>>13),3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; }
+function testSet(day){
+  const rnd=seeded('test:'+day), pool=WORDS.filter(w=>w.de&&w.pl), take=a=>a[Math.floor(rnd()*a.length)];
+  const qs=[]; while(qs.length<TESTN){ const w=take(pool); if(qs.some(q=>q.w===w)) continue;
+    const near=pool.filter(x=>x.deck===w.deck&&x.de!==w.de&&x.pl!==w.pl), opts=[w.de];
+    for(let i=0;i<60&&opts.length<4;i++){ const x=take(near); if(x&&!opts.includes(x.de)) opts.push(x.de); }
+    qs.push({w,opts:opts.map(o=>[rnd(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}); }
+  return qs;
+}
+/* oczekiwany wynik rośnie z rankingiem, więc coraz trudniej zyskać */
+const delta=(r,hits,fast)=>Math.round((hits+fast*.15-TESTN*Math.min(.92,Math.max(.3,(r-500)/700)))*6);
+const squares=a=>a.map(x=>x?'■':'□').join('');
+let testTimer=null;
+ROUTES.test=()=>{
+  clearInterval(testTimer);
+  const d=today(), t=S.tests[d];
+  if(t) return testResult(d);
+  view.innerHTML=head('Test dnia',`${TESTN} pytań, ${SEC} sekund na każde. Jedna próba dziennie.`,'start')+
+   `<div class="card center"><p class="rating">${S.rating}</p><p class="muted">Po starcie nie ma odwrotu: wyjście liczy się jako błędy.</p><button class="btn primary" id="go">Zaczynam</button></div>`;
+  $('#go').onclick=()=>{
+    const qs=testSet(d), before=S.rating, res=S.tests[d]={a:Array(TESTN).fill(0),fast:0,before,d:delta(before,0,0),ms:0};
+    setRating(before+res.d); save();
+    let i=0; const t0=Date.now();
+    const next=()=>{
+      if(i>=TESTN) return testResult(d);
+      const q=qs[i], end=Date.now()+SEC*1000;
+      view.innerHTML=head('Test dnia',`${i+1} z ${TESTN}`)+`<div class="bar timer"><i id="tl"></i></div><div class="card center"><p class="prompt">${esc(q.w.pl)}</p><div class="opts">${q.opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+      const btns=$$('[data-o]');
+      const pickOpt=b=>{ if(btns[0].disabled) return; clearInterval(testTimer);
+        btns.forEach(x=>{x.disabled=true; if(x.dataset.o===q.w.de) x.classList.add('right');});
+        const ok=!!b&&b.dataset.o===q.w.de; if(b&&!ok) b.classList.add('wrong');
+        if(ok){ res.a[i]=1; if(end-Date.now()>SEC*600) res.fast++; }
+        answered(ok); if(ok) track(1); else { addCustomStar(q.w); if(S.srs[q.w.id]) rate(q.w.id,0,true); }
+        res.d=delta(before,res.a.filter(Boolean).length,res.fast); res.ms=Date.now()-t0; setRating(before+res.d); save(); i++;
+        setTimeout(()=>{ if(location.hash==='#/test') next(); },ok?350:1200); };
+      btns.forEach(b=>b.onclick=()=>pickOpt(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });
+      testTimer=setInterval(()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/SEC/10)+'%'; if(left<=0) pickOpt(null); },100);
+    };
+    next();
+  };
+};
+function addCustomStar(w){ w.starred=true; S.stars||={}; S.stars[w.id]=1; }
+Object.keys(S.stars||{}).forEach(id=>{ if(BY_ID[id]) BY_ID[id].starred=true; });
+function testResult(d){
+  const t=S.tests[d], hits=t.a.filter(Boolean).length, qs=testSet(d);
+  const others=PROFILES.filter(p=>p.id!==ME?.id).map(p=>{const o=readJSON(p.key,{}).tests?.[d]; return o?`${esc(p.name)}: ${o.a.filter(Boolean).length}/${TESTN}`:`${esc(p.name)}: jeszcze nie grał(a)`;});
+  view.innerHTML=head('Test dnia',plDate(d),'start')+`<div class="card center"><p class="rating">${S.tests[d].before+t.d} <em class="${t.d<0?'bad':'ok'}">${t.d>=0?'+':''}${t.d}</em></p><p><b>${hits}/${TESTN}</b></p><p class="squares">${squares(t.a)}</p>
+    ${others.length?`<p class="muted">${others.join(' · ')}</p>`:''}<div class="row center"><button class="btn primary" id="share">Kopiuj wynik</button><a class="btn" href="#/start">Na start</a></div></div>
+    <section class="card"><h2>Błędy</h2>${qs.filter((q,i)=>!t.a[i]).map(q=>`<p>${esc(q.w.pl)} — <b class="${gender(q.w.de)}">${esc(q.w.de)}</b> ${say(q.w.de)}</p>`).join('')||'<p>Brak.</p>'}<p class="muted">Jutro nowy zestaw. Błędne słówka trafiły do Twoich.</p></section>`;
+  $('#share').onclick=()=>navigator.clipboard?.writeText(`Bergdeutsch ${plDate(d)}: ${hits}/${TESTN}, ranking ${t.before+t.d}\n${squares(t.a)}`).then(()=>toast('Skopiowane'),()=>toast('Nie udało się skopiować'));
+}
+
+/* ---------- ranking profili ---------- */
+const weekXp=xpd=>[...Array(7)].reduce((sum,_,i)=>sum+((xpd||{})[addDays(today(),-i)]||0),0);
+const board=()=>PROFILES.map(p=>{ const s=p.id===ME?.id?S:readJSON(p.key,{}); return {name:p.name,me:p.id===ME?.id,r:s.rating||START_RATING,m:weekXp(s.xpd)}; }).sort((a,b)=>b.r-a.r||b.m-a.m);
 function rivalLine(){
-  if(PROFILES.length<2) return '';
-  const r=ranking(), i=r.findIndex(x=>x.me); if(i<0) return '';
-  if(i===0) return r[0].m>r[1].m?`Prowadzisz w tym tygodniu: ${r[0].m-r[1].m} m przed ${esc(r[1].name)}.`:`Remis z ${esc(r[1].name)}.`;
-  return `${esc(r[i-1].name)} wyprzedza Cię o ${r[i-1].m-r[i].m} m w tym tygodniu.`;
+  const r=board(), i=r.findIndex(x=>x.me); if(r.length<2||i<0) return '';
+  if(i===0) return `${esc(r[1].name)} traci do Ciebie ${r[0].r-r[1].r}.`;
+  return `${esc(r[i-1].name)} jest przed Tobą o ${r[i-1].r-r[i].r}.`;
 }
 
 /* ---------- widoki ---------- */
-function peakBar(){
-  const i=peakIdx(), p=PEAKS[i], n=PEAKS[i+1];
-  return n?`<p><b>${p[1]}</b> → <b>${n[1]}</b>: jeszcze ${n[0]-S.xp} m</p><div class="bar climb"><i style="width:${(S.xp-p[0])/(n[0]-p[0])*100}%"></i></div>`
-          :`<p><b>Wszystkie szczyty zdobyte!</b> ${S.xp} m</p>`;
+function chart(){
+  const ks=[...Array(30)].map((_,i)=>addDays(today(),i-29)); let v=START_RATING;
+  const past=Object.keys(S.hist).filter(k=>k<ks[0]).sort(); if(past.length) v=S.hist[past.at(-1)];
+  const ys=ks.map(k=>v=S.hist[k]??v), lo=Math.min(...ys)-20, hi=Math.max(...ys)+20;
+  return `<svg class="spark" viewBox="0 0 290 60" preserveAspectRatio="none" role="img" aria-label="ranking z 30 dni"><polyline points="${ys.map((y,i)=>`${i*10},${58-(y-lo)/(hi-lo)*56}`).join(' ')}"/></svg>`;
 }
-function gameCard(){
-  const q=day(), ids=todays(), all=ids.every(k=>q.done[k]);
-  return `<section class="card" id="gameCard"><h2>Wyprawa</h2>${peakBar()}
-    <ul class="missions">${ids.map(k=>`<li class="${q.done[k]?'on':''}"><a href="#/${MISSIONS[k][2]}"><span>${q.done[k]?'✅':'⬜'} ${MISSIONS[k][0]}</span><small>${Math.min(q[k],MISSIONS[k][1])}/${MISSIONS[k][1]}</small></a></li>`).join('')}</ul>
-    ${q.chest?'<p class="muted">Skrzynia otwarta. Jutro nowe misje.</p>':all?'<button class="btn primary wide shake" id="chest">🎁 Otwórz skrzynię</button>':'<p class="muted">Zrób trzy misje, żeby otworzyć skrzynię.</p>'}
-    ${rivalLine()?`<p class="note">${rivalLine()}</p>`:''}
-    <div class="row"><a class="btn primary" href="#/lawina">❄️ Lawina (60 s)</a><a class="btn" href="#/wyprawa">Szczyty i odznaki</a></div></section>`;
+function panel(){
+  const d=today(), t=S.tests[d], head_=inHead(), loss=Math.max(0,head_-inHead(Date.now()+DAY));
+  const lastWeek=S.xpd[addDays(d,-7)]||0, now=S.xpd[d]||0;
+  return `<section class="card panel" id="panel">
+    <div class="kpis"><div><small>ranking</small><b>${S.rating}</b></div><div><small>w głowie</small><b>${head_}</b></div><div><small>dziś pkt</small><b>${now}</b></div></div>
+    ${chart()}
+    <p class="${loss?'bad':'muted'}">${loss?`Bez powtórek do jutra wyleci ok. ${loss} słówek.`:'Do jutra nic nie ucieka.'}</p>
+    ${lastWeek?`<p class="muted">${now>=lastWeek?`Lepiej niż tydzień temu (${lastWeek}).`:`Tydzień temu było ${lastWeek}. Brakuje ${lastWeek-now}.`}</p>`:''}
+    ${rivalLine()?`<p class="muted">${rivalLine()}</p>`:''}
+    <a class="btn primary wide" href="#/test">${t?`Test dnia: ${t.a.filter(Boolean).length}/${TESTN} (${t.d>=0?'+':''}${t.d})`:'Test dnia — jedna próba'}</a>
+    ${t?'':`<p class="muted center">Dzień bez testu: −${DECAY} do rankingu.</p>`}
+    <div class="row"><a class="btn" href="#/sprint">Sprint 60 s</a><a class="btn" href="#/wyniki">Wyniki</a></div></section>`;
 }
 const gameStart=ROUTES.start;
 ROUTES.start=()=>{
-  useShelter(); gameStart();
-  $('#streakCard').insertAdjacentHTML('afterend',gameCard());
-  if(S.freeze) $('#streakCard .shead').insertAdjacentHTML('beforeend',`<em class="shelter" title="schroniska ratują serię">${'⛺'.repeat(S.freeze)}</em>`);
-  const c=$('#chest'); if(c) c.onclick=openChest;
+  useShelter(); decay(); settle(); gameStart();
+  $('#view .hero').insertAdjacentHTML('afterend',panel());
+  $('#streakCard').insertAdjacentHTML('afterend',contractCard()); bindContract();
+  if(S.freeze) $('#streakCard .shead').insertAdjacentHTML('beforeend',`<em class="shelter">zamrożenia: ${S.freeze}</em>`);
 };
-ROUTES.wyprawa=()=>{
-  const i=peakIdx(), got=BADGES.filter(b=>b[3]()).length;
-  view.innerHTML=head('Wyprawa',`${S.xp} m wspinaczki. Metry to punkty za odpowiedzi.`,'start')+
-  `<section class="card">${peakBar()}<p class="muted">Schroniska: ${'⛺'.repeat(S.freeze)||'brak'} (dostajesz co 7 dni serii i czasem w skrzyni, maks. 2)</p></section>
-  ${PROFILES.length>1?`<section class="card"><h2>Ranking z 7 dni</h2><ol class="rank">${ranking().map(r=>`<li class="${r.me?'on':''}"><span>${esc(r.name)}</span><b>${r.m} m</b></li>`).join('')}</ol></section>`:''}
-  <section class="card"><h2>Szczyty</h2><ul class="peaklist">${PEAKS.map((p,k)=>`<li class="${k<=i?'on':''}"><b>${k<=i?'🏔️':'🔒'} ${p[1]}</b><small>${p[2]} m n.p.m.</small><span>${k<=i?`${esc(p[3])} ${say(p[3])} <em>${esc(p[4])}</em>`:`od ${p[0]} m`}</span></li>`).reverse().join('')}</ul></section>
-  <section class="card"><h2>Odznaki ${got}/${BADGES.length}</h2><div class="badges">${BADGES.map(b=>`<div class="${b[3]()?'on':''}"><i>${b[0]}</i><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div></section>`;
+ROUTES.wyniki=()=>{
+  const tests=Object.keys(S.tests).sort().reverse(), best=Math.max(S.rating,...Object.values(S.hist));
+  view.innerHTML=head('Wyniki','','start')+`<section class="card"><p class="rating">${S.rating}</p>${chart()}<p class="muted">30 dni. Szczyt: ${best}.</p></section>
+  ${PROFILES.length>1?`<section class="card"><h2>Tabela</h2><table class="board"><tr><th>Kto</th><th>Ranking</th><th>Pkt, 7 dni</th></tr>${board().map(r=>`<tr class="${r.me?'on':''}"><td>${esc(r.name)}</td><td>${r.r}</td><td>${r.m}</td></tr>`).join('')}</table></section>`:''}
+  <section class="card"><h2>Rekordy</h2><table class="board">${[['Najdłuższa seria',bestStreak()+' dni'],['Najwięcej poprawnych z rzędu',S.st.bestCombo||0],['Sprint 60 s',S.blitz||0],['Najlepszy dzień',Math.max(0,...Object.values(S.xpd))+' pkt'],['Słówka utrwalone',known()]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></section>
+  <section class="card"><h2>Testy</h2>${tests.map(k=>`<p>${plDate(k)} <span class="squares">${squares(S.tests[k].a)}</span> ${S.tests[k].d>=0?'+':''}${S.tests[k].d}</p>`).join('')||'<p class="muted">Jeszcze żadnego.</p>'}</section>`;
 };
 
-/* ---------- Lawina: 60 sekund ---------- */
+/* ---------- sprint 60 s ---------- */
 let blitzTimer=null;
-ROUTES.lawina=()=>{
+ROUTES.sprint=()=>{
   clearInterval(blitzTimer);
-  view.innerHTML=head('❄️ Lawina','60 sekund. Wybierz tłumaczenie. Błąd kosztuje 3 sekundy.','start')+`<div class="card center"><p>Rekord: <b>${S.blitz||0}</b></p><button class="btn primary" id="go">Start</button></div>`;
+  view.innerHTML=head('Sprint','60 sekund. Błąd kosztuje 3 sekundy.','start')+`<div class="card center"><p>Rekord: <b>${S.blitz||0}</b></p><button class="btn primary" id="go">Start</button></div>`;
   $('#go').onclick=()=>{
     const seen=allWords().filter(w=>S.srs[w.id]&&w.de&&w.pl);
     const pool=shuffle(seen.length>=30?seen:allWords().filter(w=>w.de&&w.pl));
     let i=0, score=0, end=Date.now()+60000;
-    const stop=()=>{ clearInterval(blitzTimer); keys(null); };
-    const finish=()=>{ stop(); const rec=score>(S.blitz||0); if(rec){S.blitz=score;} gev('blitz'); save();
-      view.innerHTML=head('❄️ Lawina','','start')+`<div class="card center"><div class="big">${rec?'🏆':'❄️'}</div><h2>${score}</h2><p>${rec?'Nowy rekord!':`Do rekordu zabrakło ${S.blitz-score+1}.`}</p><div class="row center"><button class="btn primary" id="again">Jeszcze raz</button><a class="btn" href="#/start">Na start</a></div></div>`;
-      $('#again').onclick=ROUTES.lawina; if(rec) confetti(); };
+    const finish=()=>{ clearInterval(blitzTimer); blitzTimer=null; keys(null); const old=S.blitz||0, rec=score>old; if(rec) S.blitz=score; save();
+      view.innerHTML=head('Sprint','','start')+`<div class="card center"><p class="rating">${score}</p><p>${rec?`Nowy rekord, +${score-old}.`:score===old?'Wyrównany rekord. Jeden więcej i jest Twój.':`Do rekordu: ${old-score+1}.`}</p><div class="row center"><button class="btn primary" id="again">Jeszcze raz</button><a class="btn" href="#/start">Na start</a></div></div>`;
+      $('#again').onclick=()=>{ ROUTES.sprint(); $('#go').click(); }; };
     const next=()=>{
       const w=pool[i++%pool.length];
-      const wrong=shuffle(allWords().filter(x=>x.pl&&x.pl!==w.pl&&x.deck===w.deck)).concat(shuffle(WORDS)).filter(x=>x.pl!==w.pl);
+      const wrong=shuffle(allWords().filter(x=>x.pl&&x.deck===w.deck)).concat(shuffle(WORDS)).filter(x=>x.pl!==w.pl);
       const opts=shuffle([w.pl,...[...new Set(wrong.map(x=>x.pl))].slice(0,3)]);
-      view.innerHTML=head('❄️ Lawina','','start')+`<div class="bar climb"><i id="tl"></i></div><div class="card center"><p class="muted" id="sc">Punkty: ${score}</p><p class="prompt ${gender(w.de)}">${esc(w.de)}</p><div class="opts">${opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+      view.innerHTML=head('Sprint','','start')+`<div class="bar timer"><i id="tl"></i></div><div class="card center"><p class="muted" id="sc">${score} · rekord ${S.blitz||0}</p><p class="prompt ${gender(w.de)}">${esc(w.de)}</p><div class="opts">${opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
       tick();
       const btns=$$('[data-o]');
       const pickOpt=b=>{ if(btns[0].disabled) return; btns.forEach(x=>{x.disabled=true; if(x.dataset.o===w.pl) x.classList.add('right');});
         const ok=b.dataset.o===w.pl; answered(ok);
         if(ok){ score++; track(1); } else { b.classList.add('wrong'); end-=3000; if(S.srs[w.id]) rate(w.id,0,true); }
-        setTimeout(()=>{ if(location.hash==='#/lawina' && blitzTimer) next(); },ok?220:900); };
-      btns.forEach(b=>b.onclick=()=>pickOpt(b));
-      keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });
+        setTimeout(()=>{ if(location.hash==='#/sprint' && blitzTimer) next(); },ok?200:900); };
+      btns.forEach(b=>b.onclick=()=>pickOpt(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });
     };
-    const tick=()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/600)+'%'; if(left<=0) finish(); };
+    const tick=()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/600)+'%'; if(left<=0&&blitzTimer) finish(); };
     blitzTimer=setInterval(tick,200); next();
   };
 };
-window.addEventListener('hashchange',()=>{ if(location.hash!=='#/lawina'){ clearInterval(blitzTimer); blitzTimer=null; } });
 
-/* po rundzie: ile zdobyte i jak blisko następny szczyt */
+/* po rundzie: co zyskane i ile do celu */
 let roundXp=S.xp;
-window.addEventListener('hashchange',()=>{ roundXp=S.xp; combo=0; });
+window.addEventListener('hashchange',()=>{ roundXp=S.xp; combo=0; showCombo();
+  if(location.hash!=='#/sprint'){ clearInterval(blitzTimer); blitzTimer=null; } if(location.hash!=='#/test') clearInterval(testTimer); });
 const gameDone=done;
 done=function(title,msg,back){
   gameDone(title,msg,back);
-  const card=$('#view .card'); if(card) card.insertAdjacentHTML('beforeend',`<p class="gain">+${S.xp-roundXp} m</p>${peakBar()}`);
+  const left=S.goal-(S.days[today()]||0), card=$('#view .card');
+  if(card) card.insertAdjacentHTML('beforeend',`<p class="gain">+${S.xp-roundXp} pkt</p><p class="muted">${left>0?`Do celu dziennego zostało ${left}.`:!S.tests[today()]?'Cel zrobiony. Test dnia wciąż czeka.':'Cel zrobiony.'}</p>`);
 };
 
 /* ustawienia: dźwięk i PIN */
@@ -202,8 +231,6 @@ ROUTES.wiecej=()=>{
   const del=$('#pindel'); if(del) del.onclick=()=>setPin('');
   $('#snd').onchange=e=>{ S.sound=e.target.checked; save(); };
 };
-const gameChrome=updateChrome;
-updateChrome=()=>{ gameChrome(); const p=PEAKS[peakIdx()]; $('.hud').title=`${S.xp} m · ${p[1]}`; };
-$('#nav a[data-id=start]').insertAdjacentHTML('afterend',navLink(['wyprawa','Wyprawa','M3 20L10 7l4 7 2-3 5 9z']));
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) useShelter(); });
+$('#nav a[data-id=start]').insertAdjacentHTML('afterend',navLink(['wyniki','Wyniki','M4 20V10M10 20V4M16 20v-7M22 20H2']));
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ useShelter(); decay(); settle(); } });
 route();

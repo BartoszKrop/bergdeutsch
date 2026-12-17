@@ -43,7 +43,7 @@ if(KEY===LEGACY_KEY && !S.seeded){
 }
 S.custom.forEach(w=>BY_ID[w.id]=w);
 const allWords = () => WORDS.concat(S.custom);
-const DECKS = () => [{id:'my',name:'Moje słówka',icon:'⭐'}, ...VOCAB];
+const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...VOCAB];
 const deckWords = id => id==='all' ? allWords() : id==='hard' ? allWords().filter(w=>S.srs[w.id]?.lapses>0) : allWords().filter(w=>w.deck===id || (id==='my' && w.starred));
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
@@ -65,7 +65,7 @@ S.met ||= {};
 for(const [d,n] of Object.entries(S.days)) if(n>=S.goal) S.met[d]=1;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
 function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();
-  if(just) toast('🔥 Cel na dziś zrobiony! Seria: '+streak()+' dni'); if(window.updateChrome) updateChrome(); }
+  if(just) toast('Cel dzienny zrobiony. Seria: '+streak()); if(window.updateChrome) updateChrome(); }
 function streak(){
   let n=0; const d=new Date(); if(!S.met[today(d)]) d.setDate(d.getDate()-1);
   while(S.met[today(d)]){ n++; d.setDate(d.getDate()-1); }

@@ -1,6 +1,6 @@
 // Rozmówki: niemiecki|polski
 window.PHRASES = [
-['🆘 Ratunek w rozmowie',`
+['Ratunek w rozmowie',`
 Sprechen Sie bitte etwas langsamer.|Proszę mówić trochę wolniej.
 Können Sie das bitte wiederholen?|Może pan powtórzyć?
 Entschuldigung, ich habe das nicht verstanden.|Przepraszam, nie zrozumiałem.
@@ -9,7 +9,7 @@ Können wir Hochdeutsch sprechen?|Możemy mówić w Hochdeutsch?
 Wie heißt das auf Deutsch?|Jak to się nazywa po niemiecku?
 Können Sie das aufschreiben?|Może pan to zapisać?
 Sprechen Sie Englisch?|Mówi pan po angielsku?`],
-['🔑 Pierwszy dzień',`
+['Pierwszy dzień',`
 Ich bin der neue Austauschstudent.|Jestem nowym studentem z wymiany.
 Wo bekomme ich den Schlüssel?|Gdzie dostanę klucz?
 Wie ist das WLAN-Passwort?|Jakie jest hasło do wifi?
@@ -18,14 +18,14 @@ Wo kann ich mein Auto parken?|Gdzie mogę zaparkować?
 Wie komme ich zur Universität?|Jak dojść na uniwersytet?
 Wann muss ich die Miete bezahlen?|Kiedy muszę zapłacić czynsz?
 Wohin kommt der Müll?|Gdzie wyrzuca się śmieci?`],
-['🚌 W drodze',`
+['W drodze',`
 Fährt dieser Bus nach Vaduz?|Czy ten autobus jedzie do Vaduz?
 Einmal hin und zurück, bitte.|Bilet w obie strony, proszę.
 Gibt es eine Ermäßigung für Studenten?|Jest zniżka studencka?
 Wo muss ich umsteigen?|Gdzie się przesiąść?
 Sagen Sie mir bitte, wann ich aussteigen muss.|Proszę powiedzieć, kiedy mam wysiąść.
 Einmal volltanken, bitte.|Do pełna, proszę.`],
-['🛒 Sklep i knajpa',`
+['Sklep i knajpa',`
 Ich hätte gern das hier.|Poproszę to.
 Was kostet das?|Ile to kosztuje?
 Kann ich mit Karte zahlen?|Mogę płacić kartą?
@@ -33,14 +33,14 @@ Ein Glas Leitungswasser, bitte.|Szklankę kranówki, proszę.
 Die Rechnung, bitte.|Rachunek proszę.
 Zum Mitnehmen, bitte.|Na wynos, proszę.
 Ich schaue mich nur um.|Tylko się rozglądam.`],
-['🎿 Stok i szlak',`
+['Stok i szlak',`
 Ist die Piste offen?|Czy trasa jest otwarta?
 Wie ist die Lawinenlage?|Jakie jest zagrożenie lawinowe?
 Ist hier noch frei?|Czy tu jeszcze wolne?
 Welchen Weg empfehlen Sie?|Którą drogę pan poleca?
 Wann fährt die letzte Gondel?|O której ostatnia gondola?
 Geht es euch gut?|Wszystko z wami dobrze?`],
-['🚑 Nagły wypadek',`
+['Nagły wypadek',`
 Ich brauche Hilfe!|Potrzebuję pomocy!
 Rufen Sie bitte einen Rettungswagen!|Proszę wezwać karetkę!
 Es gab einen Unfall.|Był wypadek.
