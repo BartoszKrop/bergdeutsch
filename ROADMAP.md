@@ -113,21 +113,21 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 ### F. Słuchanie
 
-- [ ] F1. Dyktando zdań: odtwarzane wolno i normalnie, wpisujesz, porównanie słowo po słowie.
-- [ ] F2. Tryb słuchawek: pętla polski → pauza → niemiecki ×2, Media Session API (sterowanie z ekranu blokady), działa przy wygaszonym ekranie; na iOS komunikat, jeśli przerywa.
-- [ ] F3. Wybór głosu niemieckiego z listy dostępnych (ustawienia), zapamiętany.
-- [ ] F4. Słuchanie dialogów z ukrytym tekstem i pytaniami „o czym była rozmowa” (3 pytania wielokrotnego wyboru na dialog).
-- [ ] F5. Liczby, godziny i ceny ze słuchu w szybkim tempie (już są liczby; dodać godziny „Viertel nach…”, daty, numery telefonów).
-- [ ] F6. Szybkość mowy rosnąca automatycznie, gdy odpowiedzi są dobre.
+- [x] 2026-12-18 F1. Dyktando zdań: odtwarzane wolno i normalnie, wpisujesz, porównanie słowo po słowie.
+- [x] 2026-12-18 F2. Tryb słuchawek: pętla polski → pauza → niemiecki ×2, Media Session API (sterowanie z ekranu blokady), działa przy wygaszonym ekranie; na iOS komunikat, jeśli przerywa.
+- [x] 2026-12-18 F3. Wybór głosu niemieckiego z listy dostępnych (ustawienia), zapamiętany.
+- [x] 2026-12-18 F4. Słuchanie dialogów z ukrytym tekstem i pytaniami „o czym była rozmowa” (3 pytania wielokrotnego wyboru na dialog).
+- [x] 2026-12-18 F5. Liczby, godziny i ceny ze słuchu w szybkim tempie (już są liczby; dodać godziny „Viertel nach…”, daty, numery telefonów).
+- [x] 2026-12-18 F6. Szybkość mowy rosnąca automatycznie, gdy odpowiedzi są dobre.
 
 ### G. Mówienie
 
-- [ ] G1. Ocena wymowy w procentach przez rozpoznawanie mowy i `diff`, niezrozumiane słowa na czerwono.
-- [ ] G2. Historia procentów wymowy w Wynikach.
-- [ ] G3. Monolog 60 s: temat dnia, nagranie, odsłuchanie, zapis w IndexedDB; porównanie z nagraniem sprzed tygodnia na ten sam temat.
-- [ ] G4. Shadowing: zdanie odtwarzane, potem Twoje nagranie, oba do odsłuchania jedno po drugim.
-- [ ] G5. Tryb „odpowiedz na pytanie”: apka zadaje pytanie głosem (np. „Was hast du am Wochenende gemacht?”), odpowiadasz głosem, transkrypcja + kopiuj do Claude’a do oceny.
-- [ ] G6. 50 pytań do small talku w `data/questions.js` (dla G5).
+- [x] 2026-12-18 G1. Ocena wymowy w procentach przez rozpoznawanie mowy i `diff`, niezrozumiane słowa na czerwono.
+- [x] 2026-12-18 G2. Historia procentów wymowy w Wynikach.
+- [x] 2026-12-18 G3. Monolog 60 s: temat dnia, nagranie, odsłuchanie, zapis w IndexedDB; porównanie z nagraniem sprzed tygodnia na ten sam temat.
+- [x] 2026-12-18 G4. Shadowing: zdanie odtwarzane, potem Twoje nagranie, oba do odsłuchania jedno po drugim.
+- [x] 2026-12-18 G5. Tryb „odpowiedz na pytanie”: apka zadaje pytanie głosem (np. „Was hast du am Wochenende gemacht?”), odpowiadasz głosem, transkrypcja + kopiuj do Claude’a do oceny.
+- [x] 2026-12-18 G6. 50 pytań do small talku w `data/questions.js` (dla G5).
 
 ### H. Wciąganie (dla dorosłych)
 

@@ -22,6 +22,9 @@
     gry:['Gry','M7 8h10a4 4 0 014 4v3a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-3a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01'],
     liczby:['Liczby i ceny','M5 9h14M5 15h14M10 3L8 21M16 3l-2 18'],
     biznes:['SGH i biznes','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],
+    dyktando:['Dyktando','M4 20h16M6 16l10-10 3 3-10 10H6z'],
+    rozumienie:['Rozumienie','M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.5'],
+    wymowa:['Wymowa','M8 9v6M12 5v14M16 8v8M4 11v2M20 11v2'],
     historia:['Historia','M6 3h12v18l-6-4-6 4z']
   }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
 
@@ -31,7 +34,7 @@
       slabe:'To, co szło źle', slang:'Jak mówią na co dzień', swiss:'Dialekt, żeby go rozpoznać'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
       historia:'Semestr w odcinkach', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
-      sluchanie:'Ćwicz ze słuchu', liczby:'Ceny i liczby ze słuchu'}},
+      sluchanie:'Tryb słuchawek', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };

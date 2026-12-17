@@ -210,14 +210,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 4
+    assert app.js('S.v') == 5
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 4
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 5
 
 
 @scenario
@@ -387,6 +387,22 @@ def historia(new):
     assert app.js("S.story.notes.length")==1
     app.js("S.story.done.s10='2026-01-01'; S.story.tone.s2=-1; S.story.tone.s9=-1; save()")
     app.go('historia/s11'); assert 'laut' in app.text('#view')
+
+@scenario
+def sluch_i_mowa(new):
+    app = new()
+    app.go('dyktando'); app.page.locator('#ti').fill('Ich'); app.click('#go'); assert app.page.locator('#fb').count()==1
+    app.go('rozumienie'); assert app.page.locator('a[href^="#/rozumienie/"]').count()==15
+    app.go('rozumienie/wg'); assert app.page.locator('[data-o]').count()==3
+    for tab in ('wymowa','shadow','pytania'):
+        app.go('wymowa/'+tab); assert app.page.locator('.seg button.on').count()==1
+    app.js("S.pron={'2026-12-01':[160,2]}; save()")
+    app.go('wyniki'); assert 'Wymowa' in app.text('#view') and '80' in app.text('#view')
+    app.go('wiecej'); assert app.page.locator('#voice').count()==1
+    for _ in range(3):
+        app.go('liczby'); assert app.page.locator('#ni').count()==1
+    app.go('sluchanie'); app.click('#go'); app.click('#st')
+    app.go('mowienie'); assert app.page.locator('#rec').count()==1
 
 def main():
     OUT.mkdir(exist_ok=True)

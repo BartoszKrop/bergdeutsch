@@ -61,6 +61,9 @@ for (const sc of ctx.STORY || []) {
   Object.keys(sc.nodes).filter(k => !seen.has(k)).forEach(k => errors.push(`scena ${sc.id}: węzeł ${k} nieosiągalny`));
 }
 
+for (const [id, qs] of Object.entries(ctx.DIALOG_Q || {}))
+  if (!DIALOGS.some(d => d.id === id) || qs.length !== 3 || qs.some(q => new Set(q.split('|')).size !== 4)) errors.push(`pytania do dialogu ${id}: zły format`);
+
 errors.forEach(e => console.log(e));
 console.log(errors.length ? `Błędów: ${errors.length}` : 'OK');
 process.exit(errors.length ? 1 : 0);

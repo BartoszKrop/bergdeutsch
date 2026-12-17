@@ -83,6 +83,19 @@ const vSim=id=>{
 
 /* ====== mówienie z nagrywaniem ====== */
 let rec=null, timer=null;
+/* nagrania monologów w IndexedDB: po jednym na temat i dzień */
+const takes=()=>new Promise((ok,no)=>{ const r=indexedDB.open('bergdeutsch-nagrania',1); r.onupgradeneeded=()=>r.result.createObjectStore('takes'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
+async function keepTake(topic,blob){
+  try{
+    const db=await takes(), prefix=KEY+'|'+topic+'|', store=()=>db.transaction('takes','readwrite').objectStore('takes');
+    const keys=await new Promise(ok=>{ const r=store().getAllKeys(IDBKeyRange.bound(prefix,prefix+'~')); r.onsuccess=()=>ok(r.result); });
+    const past=keys.filter(k=>k<prefix+today());
+    /* najlepiej sprzed co najmniej tygodnia, inaczej najstarsze */
+    const week=prefix+today(new Date(Date.now()-7*DAY)), old=past.filter(k=>k<=week).pop()||past[0];
+    store().put(blob,prefix+today());
+    if(old) store().get(old).onsuccess=e=>{ const el=$('#old'); if(el) el.innerHTML=`<p class="muted">Ten sam temat, ${old.slice(prefix.length)}:</p><audio controls src="${URL.createObjectURL(e.target.result)}"></audio>`; };
+  }catch(e){ toast('Nie udało się zapisać nagrania.'); }
+}
 function stopMedia(){ clearInterval(timer); if(rec&&rec.state!=='inactive') rec.stop(); rec=null; }
 const vTalk=()=>{
   const topics=lines(TOPICS); let t=topics[Math.floor(Math.random()*topics.length)], len=60;
@@ -106,7 +119,9 @@ const vTalk=()=>{
     if(stream&&window.MediaRecorder){
       rec=new MediaRecorder(stream); rec.ondataavailable=e=>chunks.push(e.data);
       rec.onstop=()=>{ stream.getTracks().forEach(x=>x.stop()); if(!out.isConnected) return;
-        out.innerHTML=`<audio controls src="${URL.createObjectURL(new Blob(chunks,{type:chunks[0]?.type}))}"></audio><p class="muted">Nagranie znika po wyjściu z ekranu.</p><button class="btn primary" id="ok">Zaliczone</button>`;
+        const blob=new Blob(chunks,{type:chunks[0]?.type});
+        out.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio><p class="muted">Zapisane na tym urządzeniu.</p><div id="old"></div><button class="btn primary" id="ok">Zaliczone</button>`;
+        keepTake(t[0],blob);
         $('#ok').onclick=()=>{track(5); SES?sessionNext():draw();}; };
       rec.start();
     }
@@ -120,9 +135,23 @@ const vTalk=()=>{
 
 /* ====== słuchanie bez patrzenia ====== */
 let play=null;
-function stopPlay(){ if(!play) return; clearTimeout(play.t); play.lock?.release?.().catch(()=>{}); play=null; window.speechSynthesis?.cancel(); }
+/* cichy dźwięk w pętli daje sterowanie z ekranu blokady (Media Session) */
+function silentAudio(){
+  const n=8000, b=new Uint8Array(44+n), v=new DataView(b.buffer), w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true); b.fill(128,44);
+  const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'}))); a.loop=true; return a;
+}
+function mediaControls(){
+  if(!('mediaSession' in navigator)) return null;
+  const a=silentAudio(); a.play().catch(()=>{});
+  navigator.mediaSession.metadata=new MediaMetadata({title:'Bergdeutsch: słuchanie',artist:'Polski, potem niemiecki'});
+  const set=(k,f)=>{ try{ navigator.mediaSession.setActionHandler(k,f); }catch(e){} };
+  set('play',()=>{ a.play(); window.speechSynthesis?.resume(); }); set('pause',()=>{ a.pause(); window.speechSynthesis?.pause(); }); set('stop',stopPlay);
+  return a;
+}
+function stopPlay(){ if(!play) return; play.audio?.pause(); clearTimeout(play.t); play.lock?.release?.().catch(()=>{}); play=null; window.speechSynthesis?.cancel(); }
 const vListen=()=>{
-  view.innerHTML=head('Słuchanie','Najpierw polski, pauza na Twoją odpowiedź, potem niemiecki dwa razy. Ekran musi zostać włączony.')+`
+  view.innerHTML=head('Słuchanie','Najpierw polski, pauza na Twoją odpowiedź, potem niemiecki dwa razy. Działa jako tryb słuchawek. Na części telefonów, zwłaszcza iPhonie, wygaszenie ekranu może przerwać czytanie.')+`
   <div class="card"><label>Co odtwarzać<select id="src"><option value="phr">Rozmówki</option><option value="my">Moje słówka</option><option value="hard">Trudne słówka</option><option value="sent">Zdania</option>${VOCAB.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>
   <label>Pauza na odpowiedź (s)<input type="range" id="gap" min="2" max="10" value="4"></label>
   <div class="row"><button class="btn primary" id="go">▶ Start</button><button class="btn" id="st">■ Stop</button></div></div><div class="card center" id="now"><p class="muted">Tu pojawi się to, czego słuchasz.</p></div>`;
@@ -131,7 +160,7 @@ const vListen=()=>{
   $('#go').onclick=async()=>{
     stopPlay(); if(!('speechSynthesis' in window)) return toast('Ta przeglądarka nie czyta na głos.');
     const q=shuffle(items($('#src').value)); if(!q.length) return toast('Ta lista jest pusta.');
-    const me=play={t:null,lock:null};
+    const me=play={t:null,lock:null,audio:mediaControls()};
     navigator.wakeLock?.request('screen').then(l=>{ if(play===me) me.lock=l; else l.release(); }).catch(()=>{});
     const talk=(text,lang,then)=>{ const u=new SpeechSynthesisUtterance(text); u.lang=lang; u.rate=lang==='de-DE'?S.rate:1; u.onend=()=>{ if(play===me) then(); }; u.onerror=u.onend; speechSynthesis.speak(u); };
     const wait=(ms,f)=>me.t=setTimeout(()=>{ if(play===me) f(); },ms);
@@ -145,12 +174,15 @@ const vListen=()=>{
 /* ====== liczby, ceny, godziny ====== */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function numberTask(){
-  const k=rnd(0,3);
+  const k=rnd(0,5);
   if(k===0){ const n=rnd(13,999); return {label:'Liczba',text:String(n),answers:[String(n)],hint:'wpisz cyframi'}; }
   if(k===1){ const f=rnd(1,95), r=[0,20,50,80,90][rnd(0,4)]; return {label:'Cena',text:`Das macht ${f} Franken${r?' '+r:''}.`,answers:[`${f}.${String(r).padStart(2,'0')}`,...(r?[]:[String(f)])],hint:'np. 12.50'}; }
   if(k===2){ const h=rnd(1,11), v=rnd(0,3), m=['halb','Viertel nach','Viertel vor','fünf vor halb'][v];
     const [hh,mm]=[[h,30],[h+1,15],[h,45],[h,25]][v];
     return {label:'Godzina',text:`Wir treffen uns um ${m} ${h+1===1?'eins':h+1}.`,answers:[`${hh}:${mm}`,`${hh+12}:${mm}`],hint:'np. 7:30'}; }
+  if(k===4){ const d=rnd(1,28), m=rnd(1,12), mon=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][m-1];
+    return {label:'Data',text:`Der Termin ist am ${d}. ${mon}.`,answers:[`${d}.${m}`,`${d}.${String(m).padStart(2,'0')}`],hint:'dzień.miesiąc, np. 3.11'}; }
+  if(k===5){ const n=[...Array(3)].map(()=>rnd(10,99)); return {label:'Numer telefonu',text:`Meine Nummer ist null sieben neun, ${n.join(', ')}.`,answers:['079'+n.join(''),'079 '+n.join(' ')],hint:'same cyfry'}; }
   const g=rnd(1,30), n=rnd(1,9); return {label:'Przystanek i linia',text:`Nehmen Sie die Linie ${g} von Gleis ${n}.`,answers:[`${g} ${n}`],hint:'linia i tor, np. 11 3'};
 }
 const vNumbers=()=>{

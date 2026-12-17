@@ -23,12 +23,16 @@ const vSet=()=>{
   `<section class="card"><label>Cel dzienny (odpowiedzi)<input type="number" id="goal" min="5" max="500" value="${S.goal}"></label>
   <label>Długość sesji<select id="seslen">${[10,15,20,40].map(m=>`<option value="${m}" ${S.sesLen===m?'selected':''}>${m} min</option>`).join('')}</select></label>
   <label>Tempo mowy <input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="${S.rate}"></label>
+  <label>Głos niemiecki <select id="voice"><option value="">Automatycznie</option>${voices.filter(v=>/^de/.test(v.lang)).map(v=>`<option value="${esc(v.name)}" ${v.name===S.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+  <label class="switch"><input type="checkbox" id="auto" ${S.autoRate?'checked':''}> <span>Przyspieszaj mowę, gdy dobrze idzie ze słuchu</span></label>
   <label>Motyw<select id="theme">${[['auto','jak w systemie'],['light','jasny'],['dark','ciemny']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
   <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
   $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
   $('#seslen').onchange=e=>{S.sesLen=+e.target.value;save();};
+  $('#voice').onchange=e=>{S.voice=e.target.value;save();speak('So klingt diese Stimme.');};
+  $('#auto').onchange=e=>{S.autoRate=e.target.checked;save();};
   $('#rate').onchange=e=>{S.rate=+e.target.value;save();speak('So klingt das jetzt.');};
   $('#theme').onchange=e=>{S.theme=e.target.value;save();applyTheme();};
   $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='bergdeutsch-'+today()+'.json';a.click();};

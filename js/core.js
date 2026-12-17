@@ -35,7 +35,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=4;
+const SAVE_V=5;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -60,6 +60,7 @@ function migrate(S){
   if((S.v||0)<2) S.sesLen ??= 20;
   if((S.v||0)<3) S.biz ??= {d:{},ok:{},intro:{}};
   if((S.v||0)<4) S.story ??= {done:{},tone:{},notes:[]};
+  if((S.v||0)<5){ S.pron ??= {}; S.voice ??= ''; S.autoRate ??= true; }
   S.v=SAVE_V;
   return S;
 }
@@ -102,12 +103,13 @@ function bestStreak(){
 /* ---------- mowa ---------- */
 let voices=[];
 if('speechSynthesis' in window){ const lv=()=>voices=speechSynthesis.getVoices(); lv(); speechSynthesis.onvoiceschanged=lv; }
+const germanVoice=()=>voices.find(v=>v.name===S.voice) || voices.find(v=>/de[-_]DE/.test(v.lang)&&/Google|Natural|Anna|Petra/.test(v.name)) || voices.find(v=>/^de/.test(v.lang));
 function speak(text, slow){
   if(!('speechSynthesis' in window)) return toast('Ta przeglądarka nie czyta na głos.');
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text.replace(/[\[\]]/g,''));
   u.lang='de-DE'; u.rate= slow?0.65:S.rate;
-  const v=voices.find(v=>/de[-_]DE/.test(v.lang)&&/Google|Natural|Anna|Petra/.test(v.name)) || voices.find(v=>/^de/.test(v.lang));
+  const v=germanVoice();
   if(v) u.voice=v;
   speechSynthesis.speak(u);
 }
