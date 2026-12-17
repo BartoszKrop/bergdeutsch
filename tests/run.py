@@ -472,6 +472,29 @@ def kompendium(new):
     app.go('gramatyka/ende')
     assert app.page.locator('#q').count() == 1
 
+@scenario
+def na_miejscu(new):
+    app = new()
+    app.go('namiejscu')
+    assert app.page.locator('[data-m]').count() == 3
+    app.go('namiejscu/zapiski')
+    app.page.locator('#hf [name=de]').fill('der Znüni')
+    app.page.locator('#hf [name=pl]').fill('drugie śniadanie')
+    app.click('#hf button')
+    assert app.js("S.custom.some(w=>w.de==='der Znüni') && S.heard.length===1")
+    ids = app.js('Object.keys(BEFORE)')
+    for i in ids:
+        app.go('namiejscu/przed/' + i)
+        assert app.page.locator('[data-big]').count() == 10, i
+    app.go('namiejscu/sciaga')
+    app.page.locator('[data-big]').first.click()
+    assert app.page.locator('.big-show').count() == 1
+    app.go('namiejscu/dziennik')
+    app.page.locator('#dt').fill('Heute war ich in Vaduz.')
+    app.click('#ds')
+    assert app.js('S.diary[today()]') == 'Heute war ich in Vaduz.'
+    assert app.js('MISSIONS.trim().split("\\n").length') == 30
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()

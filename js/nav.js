@@ -26,6 +26,7 @@
     dyktando:['Dyktando','M4 20h16M6 16l10-10 3 3-10 10H6z'],
     rozumienie:['Rozumienie','M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.5'],
     wymowa:['Wymowa','M8 9v6M12 5v14M16 8v8M4 11v2M20 11v2'],
+    namiejscu:['Na miejscu','M12 21s7-6.5 7-11.5a7 7 0 10-14 0C5 14.500 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z'],
     historia:['Historia','M6 3h12v18l-6-4-6 4z']
   }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
 
@@ -34,7 +35,7 @@
       biznes:'Egzaminy i pisma', slowka:'Fiszki i Twoje słówka', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne',
       slabe:'To, co szło źle', slang:'Jak mówią na co dzień', swiss:'Dialekt, żeby go rozpoznać'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
-      historia:'Semestr w odcinkach', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
+      historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}

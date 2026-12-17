@@ -183,11 +183,11 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 ### L. Życie na miejscu (przydatne od lutego)
 
-- [ ] L1. Misje z życia: 30 zadań („zamów kawę po niemiecku”, „zapytaj o drogę”, „pogadaj 5 min z sąsiadem”), 3 na tydzień, odhaczasz sam, punkty rankingu. Przed 1.02 widoczne jako zablokowane.
-- [ ] L2. Notatnik „usłyszałem dziś”: szybkie dodanie słowa lub zdania z kontekstem (gdzie, od kogo), od razu do moich słówek.
-- [ ] L3. Tryb „przed rozmową”: wybierasz sytuację (urząd, lekarz, Hauswart), dostajesz 10 zwrotów do przejrzenia w 2 minuty.
-- [ ] L4. Ściąga offline na ekranie blokady: najważniejsze zwroty jako duży tekst do pokazania rozmówcy (już jest „pokaż rozmówcy”; uporządkować w jedno miejsce).
-- [ ] L5. Dziennik: jedno zdanie dziennie po niemiecku o tym, co się wydarzyło, z przyciskiem do oceny przez Claude’a. Historia w Wynikach.
+- [x] 2026-12-18 L1. Misje z życia: 30 zadań („zamów kawę po niemiecku”, „zapytaj o drogę”, „pogadaj 5 min z sąsiadem”), 3 na tydzień, odhaczasz sam, punkty rankingu. Przed 1.02 widoczne jako zablokowane.
+- [x] 2026-12-18 L2. Notatnik „usłyszałem dziś”: szybkie dodanie słowa lub zdania z kontekstem (gdzie, od kogo), od razu do moich słówek.
+- [x] 2026-12-18 L3. Tryb „przed rozmową”: wybierasz sytuację (urząd, lekarz, Hauswart), dostajesz 10 zwrotów do przejrzenia w 2 minuty.
+- [x] 2026-12-18 L4. Ściąga offline na ekranie blokady: najważniejsze zwroty jako duży tekst do pokazania rozmówcy (już jest „pokaż rozmówcy”; uporządkować w jedno miejsce).
+- [x] 2026-12-18 L5. Dziennik: jedno zdanie dziennie po niemiecku o tym, co się wydarzyło, z przyciskiem do oceny przez Claude’a. Historia w Wynikach.
 
 ### M. Kopie i dane
 

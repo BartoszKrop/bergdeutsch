@@ -177,6 +177,8 @@ table th{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 .jump{display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s1) 0 var(--s3);scrollbar-width:none}.jump .mini{flex:0 0 auto;border-radius:99px;background:var(--card);padding:4px 14px}
 .komp section{scroll-margin-top:70px}.komp section+section{margin-top:var(--s5)}.komp h2{margin-top:0}
 .komp .ex small{display:block;color:var(--mut)}
+.seg a{flex:0 0 auto;color:var(--ink);font-size:.9rem;padding:7px 12px;border-radius:9px;white-space:nowrap}.seg a.on{background:var(--card);font-weight:700}
+.checks{list-style:none;padding:0!important}
 .row.between{justify-content:space-between}
 #goaltrack.flash{animation:flash .9s ease-out}
 @keyframes flash{30%{background:var(--warm);height:7px}}
