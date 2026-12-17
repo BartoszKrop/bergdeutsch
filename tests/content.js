@@ -47,6 +47,20 @@ if (ctx.EXAM) for (const g of ctx.EXAM.gaps) {
   if (new Set(bank).size !== bank.length) errors.push(`luki ${g.id}: powtórzone słowo w banku`);
 }
 
+// historia: każda ścieżka kończy się 'end', nie ma pętli ani martwych węzłów
+for (const sc of ctx.STORY || []) {
+  const seen = new Set();
+  const walk = (id, path) => {
+    const n = sc.nodes[id];
+    if (!n) return errors.push(`scena ${sc.id}: brak węzła ${id}`);
+    if (path.includes(id)) return errors.push(`scena ${sc.id}: pętla ${[...path, id].join('>')}`);
+    seen.add(id);
+    for (const o of n[3]) if (o.length !== 4) errors.push(`scena ${sc.id}/${id}: zła opcja`); else if (o[2] !== 'end') walk(o[2], [...path, id]);
+  };
+  (sc.pick ? [sc.pick.good, sc.pick.bad] : [sc.start]).forEach(s => walk(s, []));
+  Object.keys(sc.nodes).filter(k => !seen.has(k)).forEach(k => errors.push(`scena ${sc.id}: węzeł ${k} nieosiągalny`));
+}
+
 errors.forEach(e => console.log(e));
 console.log(errors.length ? `Błędów: ${errors.length}` : 'OK');
 process.exit(errors.length ? 1 : 0);

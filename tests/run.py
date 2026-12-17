@@ -210,14 +210,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 3
+    assert app.js('S.v') == 4
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 3
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 4
 
 
 @scenario
@@ -367,6 +367,26 @@ def biznes(new):
     assert 'z 50' in app.text('#score')
     app.go('biznes/mgr/zdania'); assert app.page.locator('#ti').count()==1
     app.go('slowka/mgr-rz'); assert app.page.locator('#view .words li').count()>50
+
+@scenario
+def historia(new):
+    app = new()
+    app.go('historia')
+    assert app.page.locator('a[href="#/historia/s1"]').count()==1 and app.page.locator('a[href="#/historia/s2"]').count()==0
+    app.go('historia/s1')
+    app.page.locator('#own').fill('Entschuldigung, wo darf ich parken?'); app.click('#send'); app.click('#go')
+    for _ in range(10):
+        if not app.page.locator('[data-o]').count(): break
+        app.click('[data-o]')
+    assert app.js("S.story.done.s1") and app.js("deckWords('story').length")==5
+    app.go('historia')
+    assert app.page.locator('a[href="#/historia/s2"]').count()==0
+    app.js("S.story.done.s1='2026-01-01'; S.met[today()]=1; save()")
+    app.go('historia/s2'); assert app.page.locator('[data-o]').count()==2
+    app.go('historia'); app.page.locator('#note textarea').fill('test'); app.click('#note button')
+    assert app.js("S.story.notes.length")==1
+    app.js("S.story.done.s10='2026-01-01'; S.story.tone.s2=-1; S.story.tone.s9=-1; save()")
+    app.go('historia/s11'); assert 'laut' in app.text('#view')
 
 def main():
     OUT.mkdir(exist_ok=True)

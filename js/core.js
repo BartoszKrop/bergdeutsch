@@ -35,7 +35,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=3;
+const SAVE_V=4;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -59,13 +59,14 @@ function migrate(S){
   }
   if((S.v||0)<2) S.sesLen ??= 20;
   if((S.v||0)<3) S.biz ??= {d:{},ok:{},intro:{}};
+  if((S.v||0)<4) S.story ??= {done:{},tone:{},notes:[]};
   S.v=SAVE_V;
   return S;
 }
 migrate(S); save();
 S.custom.forEach(w=>BY_ID[w.id]=w);
 const allWords = () => WORDS.concat(S.custom);
-const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...VOCAB];
+const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...(S.custom.some(w=>w.deck==='story')?[{id:'story',name:'Historia',icon:''}]:[]), ...VOCAB];
 const deckWords = id => id==='all' ? allWords() : id==='hard' ? allWords().filter(w=>S.srs[w.id]?.lapses>0) : allWords().filter(w=>w.deck===id || (id==='my' && w.starred));
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */

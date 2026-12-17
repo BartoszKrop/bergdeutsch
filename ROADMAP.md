@@ -93,23 +93,23 @@ Główne problemy (od najważniejszego):
 
 Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg i ton rozmowy, nie tylko punkty. Scena odblokowuje się po celu dziennym (jedna na dzień).
 
-- [ ] E1. Silnik scen: `data/story.js` z węzłami `{id, who, de, pl, opts:[{de, pl, next, tone}]}`, widok w `js/story.js`, zapis postępu i wyborów w `S.story`. Odpowiedź z listy albo własna (pisana lub mówiona, ocena przez `diff`).
-- [ ] E2. Test automatyczny przechodzący wszystkie gałęzie każdej sceny do końca.
-- [ ] E3. Scena 1: przyjazd, parking i pierwsza rozmowa z właścicielem mieszkania.
-- [ ] E4. Scena 2: klucze, umowa, co działa w mieszkaniu, śmieci (Abfallkalender).
-- [ ] E5. Scena 3: zakupy w Coop, kasa samoobsługowa, Cumulus/Supercard.
-- [ ] E6. Scena 4: uczelnia, rejestracja, legitymacja, plan zajęć.
-- [ ] E7. Scena 5: autobus LIEmobil, bilet, pytanie o przystanek.
-- [ ] E8. Scena 6: bar ze studentami, small talk, skąd jesteś, co studiujesz.
-- [ ] E9. Scena 7: lekarz lub apteka, objawy, ubezpieczenie.
-- [ ] E10. Scena 8: Malbun, karnet, wypożyczalnia, rozmowa na wyciągu.
-- [ ] E11. Scena 9: awaria w mieszkaniu, telefon do Hauswart.
-- [ ] E12. Scena 10: impreza, żarty, slang, umawianie się.
-- [ ] E13. Scena 11: sąsiad (konsekwencje wcześniejszych wyborów z sceny 2 i 9).
-- [ ] E14. Scena 12: koniec semestru, pożegnanie, plany.
-- [ ] E15. Słowa ze sceny trafiają do talii „Historia”, powtórki od następnego dnia.
-- [ ] E16. Mapa odcinków (ekran z listą scen, zrobione/zablokowane, skrót wyborów „sąsiad: przyjazny”).
-- [ ] E17. Drugi sezon: sceny z wybranych realnych sytuacji, które użytkownik wpisze po przyjeździe (zostaw formularz „co Cię dziś zaskoczyło w rozmowie”; dane do przyszłych scen).
+- [x] 2026-12-18 E1. Silnik scen: `data/story.js` z węzłami `{id, who, de, pl, opts:[{de, pl, next, tone}]}`, widok w `js/story.js`, zapis postępu i wyborów w `S.story`. Odpowiedź z listy albo własna (pisana lub mówiona, ocena przez `diff`).
+- [x] 2026-12-18 E2. Test automatyczny przechodzący wszystkie gałęzie każdej sceny do końca.
+- [x] 2026-12-18 E3. Scena 1: przyjazd, parking i pierwsza rozmowa z właścicielem mieszkania.
+- [x] 2026-12-18 E4. Scena 2: klucze, umowa, co działa w mieszkaniu, śmieci (Abfallkalender).
+- [x] 2026-12-18 E5. Scena 3: zakupy w Coop, kasa samoobsługowa, Cumulus/Supercard.
+- [x] 2026-12-18 E6. Scena 4: uczelnia, rejestracja, legitymacja, plan zajęć.
+- [x] 2026-12-18 E7. Scena 5: autobus LIEmobil, bilet, pytanie o przystanek.
+- [x] 2026-12-18 E8. Scena 6: bar ze studentami, small talk, skąd jesteś, co studiujesz.
+- [x] 2026-12-18 E9. Scena 7: lekarz lub apteka, objawy, ubezpieczenie.
+- [x] 2026-12-18 E10. Scena 8: Malbun, karnet, wypożyczalnia, rozmowa na wyciągu.
+- [x] 2026-12-18 E11. Scena 9: awaria w mieszkaniu, telefon do Hauswart.
+- [x] 2026-12-18 E12. Scena 10: impreza, żarty, slang, umawianie się.
+- [x] 2026-12-18 E13. Scena 11: sąsiad (konsekwencje wcześniejszych wyborów z sceny 2 i 9).
+- [x] 2026-12-18 E14. Scena 12: koniec semestru, pożegnanie, plany.
+- [x] 2026-12-18 E15. Słowa ze sceny trafiają do talii „Historia”, powtórki od następnego dnia.
+- [x] 2026-12-18 E16. Mapa odcinków (ekran z listą scen, zrobione/zablokowane, skrót wyborów „sąsiad: przyjazny”).
+- [x] 2026-12-18 E17. Drugi sezon: sceny z wybranych realnych sytuacji, które użytkownik wpisze po przyjeździe (zostaw formularz „co Cię dziś zaskoczyło w rozmowie”; dane do przyszłych scen).
 
 ### F. Słuchanie
 
@@ -228,6 +228,7 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 ## Odstępstwa
 - B1–B3 i B6 oraz B4–B5 trafiły do wspólnych commitów, bo dotyczą tych samych plików.
 - Od 2026-12-17 są testy w `tests/`: `python3 tests/run.py` i `node tests/content.js`.
+- E17: jest formularz na notatki; same sceny drugiego sezonu powstaną z notatek po przyjeździe.
 
 ## O. Niemiecki biznesowy i egzaminy SGH
 

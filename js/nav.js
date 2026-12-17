@@ -21,7 +21,8 @@
     wyniki:['Wyniki','M4 20V10M10 20V4M16 20v-7M22 20H2'],
     gry:['Gry','M7 8h10a4 4 0 014 4v3a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-3a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01'],
     liczby:['Liczby i ceny','M5 9h14M5 15h14M10 3L8 21M16 3l-2 18'],
-    biznes:['SGH i biznes','M4 8h16v11H4zM9 8V5h6v3M4 13h16']
+    biznes:['SGH i biznes','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],
+    historia:['Historia','M6 3h12v18l-6-4-6 4z']
   }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
 
   const GROUPS={
@@ -29,7 +30,7 @@
       biznes:'Egzaminy i pisma', slowka:'Fiszki i Twoje słówka', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne', gramatyka:'Zasady z przykładami',
       slabe:'To, co szło źle', slang:'Jak mówią na co dzień', swiss:'Dialekt, żeby go rozpoznać'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
-      rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
+      historia:'Semestr w odcinkach', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Ćwicz ze słuchu', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
