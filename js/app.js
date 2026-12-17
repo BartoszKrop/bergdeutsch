@@ -2,9 +2,16 @@
 const view = $('#view');
 const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
+function countTo(el,to,fmt){
+  const from=+el.dataset.v||0; el.dataset.v=to; cancelAnimationFrame(el.raf);
+  if(from===to || Math.abs(to-from)>200 || matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent=fmt(to); return; }
+  const t0=performance.now(), step=t=>{ const p=Math.min(1,(t-t0)/300); el.textContent=fmt(Math.round(from+(to-from)*p)); if(p<1) el.raf=requestAnimationFrame(step); };
+  el.raf=requestAnimationFrame(step);
+}
+on('track',(n,just)=>{ if(!just) return; const t=$('#goaltrack'); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
 window.updateChrome = () => {
   const n=S.days[today()]||0;
-  $('#streak').textContent=streak(); $('#todayN').textContent=n+'/'+S.goal;
+  $('#streak').textContent=streak(); countTo($('#todayN'),n,v=>v+'/'+S.goal);
   $('#goalbar').style.width=Math.min(100,n/S.goal*100)+'%';
 };
 const head=(t,sub,back)=>`<header class="ph">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>`;

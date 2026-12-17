@@ -27,7 +27,7 @@ const SLANGS = lines(SLANG).map(([de,pl,ex,tag])=>({de,pl,ex,tag}));
 
 /* ---------- zapis postępów ---------- */
 const KEY=PKEY||'bergdeutsch.guest';
-const DEFAULT = {srs:{}, custom:[], days:{}, goal:30, rate:0.9, theme:'auto', checks:{}, gaps:[], mistakes:[]};
+const DEFAULT = {srs:{}, custom:[], days:{}, goal:30, rate:0.9, theme:'light', checks:{}, gaps:[], mistakes:[]};
 let S;
 try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }
 catch(e) { S = structuredClone(DEFAULT); }
@@ -35,7 +35,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=5;
+const SAVE_V=6;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -61,6 +61,7 @@ function migrate(S){
   if((S.v||0)<3) S.biz ??= {d:{},ok:{},intro:{}};
   if((S.v||0)<4) S.story ??= {done:{},tone:{},notes:[]};
   if((S.v||0)<5){ S.pron ??= {}; S.voice ??= ''; S.autoRate ??= true; }
+  if((S.v||0)<6 && S.theme==='auto') S.theme='light';
   S.v=SAVE_V;
   return S;
 }

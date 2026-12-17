@@ -31,7 +31,7 @@
 
   const GROUPS={
     ucz:{name:'Ucz się', sub:'Słówka, zdania i zasady.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'), items:{
-      biznes:'Egzaminy i pisma', slowka:'Fiszki i Twoje słówka', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne', gramatyka:'Zasady z przykładami',
+      biznes:'Egzaminy i pisma', slowka:'Fiszki i Twoje słówka', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne',
       slabe:'To, co szło źle', slang:'Jak mówią na co dzień', swiss:'Dialekt, żeby go rozpoznać'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
       historia:'Semestr w odcinkach', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
@@ -39,7 +39,7 @@
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };
-  const TABS=['start','ucz','mow','gry','profil'];
+  const TABS=['start','ucz','mow','gry','gramatyka','profil'];
   const groupOf=id=>TABS.find(t=>GROUPS[t]?.items[id]) || id;
 
   const link=(id,cls,x=GROUPS[id]||ITEMS[id])=>`<a href="#/${id}" data-id="${id}" class="${cls}">${x.svg}<span>${x.name}</span></a>`;

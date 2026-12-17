@@ -157,12 +157,12 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 ### J. Wygląd i wrażenie
 
-- [ ] J1. Jedna skala odstępów (4/8/12/16/24) i typografii (3 rozmiary tekstu, 2 nagłówków) w zmiennych CSS; przepnij istniejące style.
-- [ ] J2. Kolory: granat i jeden pomarańczowy akcent, zielony i czerwony tylko do ocen. Sprawdź oba motywy.
-- [ ] J3. Nagłówki sekcji z cienką linią gór w SVG (jak w hero), żadnych postaci.
-- [ ] J4. Liczniki punktów „odliczają” do nowej wartości (300 ms), pasek celu wypełnia się płynnie, przy domknięciu krótki błysk akcentu.
-- [ ] J5. Brak skoków układu przy przejściach; szkielety zamiast pustych ekranów.
-- [ ] J6. Ikona apki i ekran powitalny PWA w wysokiej jakości (maskable icon), kolor paska systemowego zgodny z motywem.
+- [x] 2026-12-18 J1. Jedna skala odstępów (4/8/12/16/24) i typografii (3 rozmiary tekstu, 2 nagłówków) w zmiennych CSS; przepnij istniejące style.
+- [x] 2026-12-18 J2. Kolory: granat i jeden pomarańczowy akcent, zielony i czerwony tylko do ocen. Sprawdź oba motywy.
+- [x] 2026-12-18 J3. Nagłówki sekcji z cienką linią gór w SVG (jak w hero), żadnych postaci.
+- [x] 2026-12-18 J4. Liczniki punktów „odliczają” do nowej wartości (300 ms), pasek celu wypełnia się płynnie, przy domknięciu krótki błysk akcentu.
+- [x] 2026-12-18 J5. Brak skoków układu przy przejściach; szkielety zamiast pustych ekranów.
+- [x] 2026-12-18 J6. Ikona apki i ekran powitalny PWA w wysokiej jakości (maskable icon), kolor paska systemowego zgodny z motywem.
 - [ ] J7. Dostępność: kontrast min. 4.5:1, widoczny focus, etykiety przycisków. Gotowe: Lighthouse Accessibility ≥ 95.
 - [ ] J8. Lighthouse Performance ≥ 90 na mobile; dane słówek ładowane leniwie, jeśli trzeba.
 
@@ -226,6 +226,9 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 - Przypomnienie w kalendarzu.
 
 ## Odstępstwa
+
+- Poza planem (życzenie właściciela 2026-12-18): zakładka „Gramatyka” z kompendium (`data/kompendium.js`) w dolnym menu oraz jaśniejszy wygląd. Motyw domyślny to teraz jasny; „jak w systemie” i „ciemny” są w ustawieniach.
+- J5: szkielety ekranów niepotrzebne, bo cała treść jest w plikach i rysuje się od razu.
 
 - H1, H2 (ligi tygodniowe i „brakuje do awansu”): pominięte na życzenie właściciela (2026-12-18). Z apki korzysta kilka osób, więc ligi nie mają sensu.
 - B1–B3 i B6 oraz B4–B5 trafiły do wspólnych commitów, bo dotyczą tych samych plików.

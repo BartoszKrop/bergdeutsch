@@ -1,5 +1,6 @@
 'use strict';
-function applyTheme(){ document.documentElement.dataset.theme = S.theme==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : S.theme; }
+function applyTheme(){ document.documentElement.dataset.theme = S.theme==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : S.theme;
+  document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme==='dark' ? '#27323f' : '#ffffff'; }
 
 /* ================= ROUTER + słownik podręczny ================= */
 const ROUTES={start:vStart,slowka:vSlowka,fiszki:vFiszki,tlumacz:vTlumacz,cwicz:vCwicz,dialogi:vDialogi,gramatyka:vGram,slang:vSlang,swiss:vSwiss,plan:vPlan,wiecej:vSet};

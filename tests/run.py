@@ -213,14 +213,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 5
+    assert app.js('S.v') == 6
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 5
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 6
 
 
 @scenario
@@ -256,16 +256,18 @@ def kontynuuj(new):
 def nawigacja(new):
     app = new()
     visible = "[...document.querySelectorAll('#nav a')].filter(a=>a.offsetParent).map(a=>a.dataset.id)"
-    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry', 'profil']
+    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry', 'gramatyka', 'profil']
     # każda trasa w najwyżej 2 stuknięciach od dowolnego ekranu
     reach = set()
-    for tab in ['start', 'ucz', 'mow', 'gry', 'profil']:
+    for tab in ['start', 'ucz', 'mow', 'gry', 'gramatyka', 'profil']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
     missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa'}
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
+    app.go('gramatyka/zlozone')
+    assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['gramatyka']
     wide = new(width=1280, height=900)
     assert len(wide.js(visible)) >= 18
     wide.page.screenshot(path=OUT / 'komputer.png')
@@ -452,6 +454,23 @@ def nawyk(new):
     assert app.page.locator('.heat i').count() == 371
     app.go('szansa')
     assert app.page.locator('[data-o]').count() == 4
+
+@scenario
+def kompendium(new):
+    app = new()
+    app.go('gramatyka')
+    ids = app.js('CHAPTERS.map(c=>c.id)')
+    assert len(ids) >= 18 and len(set(ids)) == len(ids)
+    app.page.locator('#gq').fill('obwohl')
+    assert app.page.locator('#toc a').count() >= 1
+    for i in ids:
+        app.go('gramatyka/' + i)
+        assert app.page.locator('.komp section').count() >= 2, i
+        assert '**' not in app.text('#view') and 'undefined' not in app.text('#view'), i
+        for href in app.js("[...document.querySelectorAll('#view .row .btn')].map(a=>a.getAttribute('href'))"):
+            assert app.js(f"!!ROUTES[{json.dumps(href[2:].split('/')[0])}]"), (i, href)
+    app.go('gramatyka/ende')
+    assert app.page.locator('#q').count() == 1
 
 def main():
     OUT.mkdir(exist_ok=True)

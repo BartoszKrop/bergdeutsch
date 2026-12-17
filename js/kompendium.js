@@ -1,0 +1,58 @@
+'use strict';
+/* ================= KOMPENDIUM GRAMATYKI ================= */
+(()=>{
+const CH=KOMPENDIUM.split('\n=== ').slice(1).map(block=>{
+  const [first,...body]=block.split('\n'), [id,title,short,links]=first.split('|');
+  return {id,title,short,links:(links||'').split(';').filter(Boolean).map(l=>l.split('>')),body};
+});
+window.CHAPTERS=CH;
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const table=(cols,rows)=>`<div class="scroll" tabindex="0"><table><thead><tr>${cols.map(c=>`<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((_,i)=>`<td>${inline(r[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const cells=l=>l.slice(1).split('|').map(x=>x.trim());
+/* zwraca listę sekcji {title, html, text} */
+function sections(ch){
+  const out=[]; let cur=null, rows=[];
+  const sec=title=>out.push(cur={title,html:''});
+  const flush=()=>{ if(rows.length){ cur.html+=table(rows[0],rows.slice(1)); rows=[]; } };
+  for(const l of ch.body){
+    if(!l.trim()) continue;
+    if(l.startsWith('|')){ if(!cur) sec(''); rows.push(cells(l)); continue; }
+    flush();
+    if(l.startsWith('## ')) sec(l.slice(3));
+    else if(l.startsWith('@mgr ')){
+      const t=MGR.tables[l.slice(5).trim()]; if(!t) continue;
+      if(t.intro){ sec(''); cur.html+=`<p>${esc(t.intro)}</p>`; }
+      t.tables.forEach(x=>{ sec(x.name); cur.html+=(x.note?`<p class="muted">${esc(x.note)}</p>`:'')+table(x.columns,x.rows); });
+    } else {
+      if(!cur) sec('');
+      if(l.startsWith('> ')){ const [de,pl]=l.slice(2).split(' = '); const plain=de.replace(/\*\*/g,'');
+        cur.html+=`<div class="ex"><span lang="de">${inline(de)}</span> ${say(plain)}${pl?`<small>${inline(pl)}</small>`:''}</div>`; }
+      else if(l.startsWith('! ')) cur.html+=`<p class="note">${inline(l.slice(2))}</p>`;
+      else cur.html+=`<p>${inline(l)}</p>`;
+    }
+  }
+  flush();
+  return out;
+}
+const hay=ch=>fold([ch.title,ch.short,...ch.body].join(' ').replace(/[*|>#!]/g,' '));
+
+function index(){
+  view.innerHTML=head('Gramatyka','Całe zasady w jednym miejscu. Czytasz, a potem ćwiczysz.')+
+    `<input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
+    <section class="card"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
+  const draw=()=>{ const q=fold($('#gq').value.trim()); const hits=CH.filter(c=>!q||hay(c).includes(q));
+    $('#toc').innerHTML=hits.map(c=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a></li>`).join('')||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>'; };
+  $('#gq').oninput=draw; draw();
+}
+function chapter(ch){
+  const secs=sections(ch), i=CH.indexOf(ch), prev=CH[i-1], next=CH[i+1], named=secs.map((s,n)=>[s,n]).filter(([s])=>s.title);
+  view.innerHTML=head(ch.title,ch.short,'gramatyka')+
+    (named.length>2?`<nav class="jump" aria-label="Spis działu">${named.map(([s,n])=>`<button class="mini" data-j="${n}">${esc(s.title)}</button>`).join('')}</nav>`:'')+
+    `<article class="card prose komp">${secs.map((s,n)=>`<section id="s${n}">${s.title?`<h2>${esc(s.title)}</h2>`:''}${s.html}</section>`).join('')}</article>
+    ${ch.links.length?`<section class="card"><h2>Przećwicz</h2><div class="row">${ch.links.map(([n,r])=>`<a class="btn" href="#/${r}">${esc(n)}</a>`).join('')}</div></section>`:''}
+    <div class="row between">${prev?`<a class="btn" href="#/gramatyka/${prev.id}">Wstecz: ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#/gramatyka/${next.id}">Dalej: ${esc(next.title)}</a>`:''}</div>`;
+  $$('[data-j]').forEach(b=>b.onclick=()=>$('#s'+b.dataset.j).scrollIntoView({block:'start'}));
+}
+const lesson=ROUTES.gramatyka;
+ROUTES.gramatyka=id=>{ const ch=CH.find(c=>c.id===id); if(ch) return chapter(ch); if(GRAMMAR.some(g=>g.id===id)) return lesson(id); index(); };
+})();
