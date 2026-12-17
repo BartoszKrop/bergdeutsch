@@ -34,18 +34,33 @@ catch(e) { S = structuredClone(DEFAULT); }
 let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
 
-/* Twoje braki z tłumaczeń z 9 grudnia: startowe "moje słówka" */
-if(KEY===LEGACY_KEY && !S.seeded){
-  [['irgendwohin','gdzieś (kierunek)','Wollen wir heute [irgendwohin] gehen?'],
-   ['ehrlich gesagt','szczerze mówiąc','[Ehrlich gesagt] bin ich müde.'],
-   ['mitnehmen','podwieźć','Soll ich dich [mitnehmen]?'],
-   ['leiser machen','ściszyć','Kannst du die Musik [leiser machen]?'],
-   ['die Vorlesung','wykład','Die [Vorlesung] beginnt um zehn.'],
-   ['der Zeitplan','harmonogram','Der [Zeitplan] ist eng.'],
-   ['zu steil','za stromy','Die Piste ist mir [zu steil].']
-  ].forEach(([de,pl,ex])=>S.custom.push({id:'my:'+de, deck:'my', de, pl, ex, expl:'', plural:''}));
-  S.seeded=true; save();
+/* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
+const SAVE_V=1;
+function migrate(S){
+  if((S.v||0)<1){
+    /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
+    S.met ||= {};
+    for(const [d,n] of Object.entries(S.days)) if(n>=S.goal) S.met[d]=1;
+    S.freeze ??= 1; S.frozen ||= {}; S.xpd ||= {}; S.st ||= {}; S.stars ||= {}; S.sound ??= false;
+    S.xp ??= Object.values(S.days).reduce((a,b)=>a+b,0);
+    S.rating ??= 800; S.hist ||= {}; S.tests ||= {}; S.decayed ||= today();
+    /* Twoje braki z tłumaczeń z 9 grudnia: startowe "moje słówka" */
+    if(KEY===LEGACY_KEY && !S.seeded){
+      [['irgendwohin','gdzieś (kierunek)','Wollen wir heute [irgendwohin] gehen?'],
+       ['ehrlich gesagt','szczerze mówiąc','[Ehrlich gesagt] bin ich müde.'],
+       ['mitnehmen','podwieźć','Soll ich dich [mitnehmen]?'],
+       ['leiser machen','ściszyć','Kannst du die Musik [leiser machen]?'],
+       ['die Vorlesung','wykład','Die [Vorlesung] beginnt um zehn.'],
+       ['der Zeitplan','harmonogram','Der [Zeitplan] ist eng.'],
+       ['zu steil','za stromy','Die Piste ist mir [zu steil].']
+      ].forEach(([de,pl,ex])=>S.custom.push({id:'my:'+de, deck:'my', de, pl, ex, expl:'', plural:''}));
+      S.seeded=true;
+    }
+  }
+  S.v=SAVE_V;
+  return S;
 }
+migrate(S); save();
 S.custom.forEach(w=>BY_ID[w.id]=w);
 const allWords = () => WORDS.concat(S.custom);
 const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...VOCAB];
@@ -66,9 +81,6 @@ function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
 const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]);
 const known = () => Object.values(S.srs).filter(c=>c.ivl>=7).length;
-/* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
-S.met ||= {};
-for(const [d,n] of Object.entries(S.days)) if(n>=S.goal) S.met[d]=1;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
 function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();
   if(just) toast('Cel dzienny zrobiony. Seria: '+streak()); emit('track',n,just); if(window.updateChrome) updateChrome(); }

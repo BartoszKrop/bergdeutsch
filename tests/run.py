@@ -203,6 +203,21 @@ def gry_na_czas(new):
     app.click('[data-o]')
 
 
+@scenario
+def stary_zapis(new):
+    old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
+           'days': {'2026-12-01': 12, '2026-12-02': 3}}
+    app = new(save=old)
+    assert app.js('S.v') == 1
+    assert app.js('S.srs["start:x"].reps') == 3
+    assert app.js('Object.keys(S.met)') == ['2026-12-01']
+    assert app.js('S.xp') == 15 and app.js('S.rating') == 800
+    app.page.reload()
+    app.page.wait_for_timeout(300)
+    assert app.js('S.xp') == 15
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 1
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()

@@ -1,8 +1,5 @@
 'use strict';
 /* ================= RANKING, TEST DNIA, KONTRAKT ================= */
-S.freeze ??= 1; S.frozen ||= {}; S.xpd ||= {}; S.st ||= {}; S.sound ??= false;
-if(S.xp===undefined) S.xp=Object.values(S.days).reduce((a,b)=>a+b,0);
-S.rating ??= 800; S.hist ||= {}; S.tests ||= {}; S.decayed ||= today();
 const START_RATING=800, DECAY=5, TESTN=12, SEC=10;
 const plDate=k=>k.slice(8)+'.'+k.slice(5,7);
 const addDays=(k,n)=>{const d=new Date(k+'T12:00'); d.setDate(d.getDate()+n); return today(d);};
@@ -123,7 +120,7 @@ ROUTES.test=()=>{
     next();
   };
 };
-function addCustomStar(w){ w.starred=true; S.stars||={}; S.stars[w.id]=1; }
+function addCustomStar(w){ w.starred=true; S.stars[w.id]=1; }
 Object.keys(S.stars||{}).forEach(id=>{ if(BY_ID[id]) BY_ID[id].starred=true; });
 function testResult(d){
   const t=S.tests[d], hits=t.a.filter(Boolean).length, qs=testSet(d);
