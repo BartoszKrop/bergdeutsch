@@ -1,0 +1,229 @@
+# Bergdeutsch – plan rozwoju
+
+Długa lista małych zadań do robienia po kolei, bez pośpiechu. Każde zadanie mieści się w jednej sesji. Kolejność ma sens (wcześniejsze ułatwiają późniejsze), ale nic tu nie jest obowiązkowe: zadanie, które w praktyce okaże się zbędne, można pominąć z krótką notatką.
+
+## Jak tego używać
+
+Użytkownik wkleja do czatu (z repo podpiętym jako BartoszKrop/bergdeutsch):
+
+> Weź ROADMAP.md z repo bergdeutsch i zrób następne niezrobione zadanie (albo dwa, jeśli są małe). Przetestuj, odhacz w pliku, zrób commit i push.
+
+Wykonawca:
+1. Czyta sekcje 0 i „Zasady pracy”, potem bierze pierwsze zadanie z `[ ]`.
+2. Robi je, testuje, zmienia `[ ]` na `[x]` i dopisuje datę (np. `[x] 2026-12-20`).
+3. Jeśli zadanie jest za duże, dzieli je na mniejsze w tym pliku i robi pierwszą część.
+4. Na koniec pisze użytkownikowi 2–3 zdania: co się zmieniło i co sprawdzić na telefonie.
+
+Użytkownik: Polak, 22 lata, niemiecki ok. B1/B2, od 1 lutego 2027 Erasmus w Liechtensteinie. Cel: swobodna codzienna rozmowa z lokalnymi. Używa głównie telefonu (PWA na ekranie głównym). Nie znosi infantylności (konfetti, maskotki, emotki-nagrody). Chce mechanizmów, które realnie wciągają dorosłego: postęp widoczny w liczbach, strata, rywalizacja, szybkie pętle, ciekawość. Apka ma być też miejscem do szlifowania niemieckiego po przyjeździe, nie tylko przed.
+
+Zasada nadrzędna: każda zmiana ma albo skrócić drogę od otwarcia apki do nauki, albo zbliżyć naukę do prawdziwej rozmowy, albo dać powód, żeby wrócić jutro.
+
+---
+
+## 0. Stan obecny (grudzień 2026)
+
+- Statyczna PWA: `index.html` + skrypty bez modułów, wspólne zmienne globalne. Brak builda, brak serwera, GitHub Pages.
+- Kolejność skryptów: `data/*` → `js/profile.js` → `core.js` → `app.js` → `more.js` → `plan.js` → `extra.js` → `streak.js` → `game.js` → `games.js`.
+- Późniejsze pliki opakowują wcześniejsze (`const base=ROUTES.start; ROUTES.start=()=>{base(); ...}`, to samo dla `done`, `track`, `rate`, `ROUTES.wiecej`, `updateChrome`). Każdy plik na końcu woła `route()`. To działa, ale jest kruche i przy starcie renderuje widok kilka razy.
+- Treść: 1363 słówek (talie w `data/vocab1-8.js`), 139 zdań, 15 dialogów, rozmówki, symulacje, gramatyka, slang, Schwiizerdütsch.
+- Postępy: `localStorage` pod kluczem profilu (`PKEY`), obiekt `S`. Profile lokalne, PIN tylko jako bariera przed pomyłką.
+- Motywacja: seria z celem dziennym, ranking (test dnia, spadek za brak testu), kontrakt ze stawką, „w głowie”, gry (łączenie, pojedynek, bomba, przetrwanie, sprint).
+- Testy: stare skrypty Playwright w `tests/legacy/` (z twardymi ścieżkami, do uporządkowania w zadaniu A3).
+
+Główne problemy (od najważniejszego):
+1. Ekran startowy jest przeładowany: hero, panel rankingu, seria, kontrakt, trening, sesja, skróty, statystyki, wykres. Nie wiadomo, co kliknąć.
+2. Dolna nawigacja ma kilkanaście zakładek przewijanych w bok. Na telefonie widać 5.
+3. Każde ćwiczenie ma trochę inny wygląd informacji zwrotnej, inne przyciski „dalej”, inną obsługę klawiatury.
+4. Nauka jest głównie rozpoznawaniem (wybór z listy). Mało produkcji: pisania, mówienia, budowania zdań.
+5. Brak poczucia „historii”: nie ma powodu z ciekawości, żeby iść dalej.
+6. Kod łańcuchowo opakowany – każda kolejna funkcja zwiększa ryzyko.
+
+
+---
+
+## Zadania
+
+### A. Fundament (najpierw, bo upraszcza wszystko dalej)
+
+- [ ] A1. Haki zamiast opakowań. W `core.js` dodaj `on(event,f)` i `emit(event,...args)`. Zdarzenia: `answer`, `track`, `rated`, `done`, `render:start`, `render:settings`, `route`. Przepisz `extra.js`, `streak.js`, `game.js`, `games.js` na `on(...)` zamiast podmieniania `ROUTES.start`, `done`, `track`, `rate`, `ROUTES.wiecej`, `updateChrome`. Gotowe: brak wzorca `const base…=ROUTES.` w `js/`.
+- [ ] A2. Jeden `route()` przy starcie. Nowy `js/boot.js` na końcu `index.html` wywołuje `route()`; usuń wywołania z końców innych plików. Gotowe: start renderuje się raz (licznik w teście).
+- [ ] A3. Testy w repo. Folder `tests/`, plik `tests/run.py` (Playwright): serwer, profil testowy przez `add_init_script`, przejście wszystkich tras z `ROUTES`, zbieranie `pageerror` i błędów konsoli, zrzuty do `tests/out/` (w `.gitignore`). Gotowe: wypisuje „OK”.
+- [ ] A4. Scenariusze testów: fiszki, tłumaczenie, test dnia, kontrakt, profile i PIN, każda gra. Wzoruj się na starych testach w `tests/legacy/` (ścieżki do repo i porty trzeba poprawić).
+- [ ] A5. Migracje danych. Pole `S.v` i funkcja `migrate(S)` w `core.js`; przenieś tam wszystkie rozsiane `S.x ??= …`. Gotowe: stary zapis bez `v` wczytuje się poprawnie (test na kopii).
+- [ ] A6. Test treści `tests/content.js`: duplikaty słówek i zdań, brak tłumaczeń, złe formaty linii, niezamknięte `[ ]` w przykładach.
+- [ ] A7. Podział `app.js` na pliki według ekranów (`js/views/start.js`, `words.js`, `translate.js`, `settings.js`). Bez zmian w działaniu.
+
+### B. Prostota i nawigacja
+
+- [ ] B1. Nowy ekran startowy: pasek (seria, ranking, dziś x/cel), jedna karta „Dziś” z dużym przyciskiem Zaczynamy i jedną linią, co w sesji. Reszta niżej. Gotowe: karta mieści się bez przewijania na 390×844.
+- [ ] B2. Linia stanu pod kartą „Dziś”, jedna, według priorytetu: seria przepadnie (po 18:00) → test dnia czeka → kontrakt → rywal → prognoza zapominania.
+- [ ] B3. Rząd 3 kafli na starcie: Test dnia, Gry, Rozmówki. Resztę (kontrakt, wykres, statystyki, plan fazy) schowaj w zwijanej sekcji „Więcej”. Usuń duplikaty.
+- [ ] B4. Dolny pasek z 5 zakładkami: Start · Ucz się · Gry · Mów · Profil. „Ucz się”, „Mów”, „Profil” to ekrany z kaflami. Każda dotychczasowa trasa osiągalna w max. 2 stuknięciach.
+- [ ] B5. Na desktopie boczny pasek z pełną listą, na telefonie 5 zakładek.
+- [ ] B6. Ustawienie „długość sesji” (10/15/20/40 min), przycisk Zaczynamy go używa.
+- [ ] B7. „Kontynuuj”: jeśli sesja została przerwana, na starcie przycisk wraca do tego samego etapu (stan sesji w `sessionStorage`).
+- [ ] B8. Szukaj globalnie: ikona lupy w górnym pasku, wyniki ze słówek, zdań, rozmówek i slangu.
+
+### C. Ćwiczenia: jeden standard, szybkie i wygodne
+
+- [ ] C1. Wspólny komponent `exercise({prompt, input, check, explain})`. Panel po odpowiedzi zawsze taki sam: pasek koloru, poprawna wersja, Dalej na dole w zasięgu kciuka, Enter = Dalej. Najpierw przepnij na niego fiszki i luki.
+- [ ] C2. Przepnij na komponent: rodzajniki, pisanie, dyktando, rozdzielne.
+- [ ] C3. Przepnij tłumaczenia i symulacje.
+- [ ] C4. Cienki pasek postępu u góry każdego ćwiczenia, licznik ciągu poprawnych w rogu.
+- [ ] C5. Odpowiedzi w quizach na `pointerdown` (natychmiastowa reakcja), przyciski min. 48 px.
+- [ ] C6. Fiszki: przesunięcie palcem w prawo = Wiem, w lewo = Nie wiem, z kolorem narastającym podczas przesuwania.
+- [ ] C7. Przejścia między pytaniami (przesunięcie 150 ms), wyłączone przy `prefers-reduced-motion`.
+- [ ] C8. Cofnij ostatnią ocenę (mały przycisk przez 3 s po odpowiedzi w fiszkach).
+- [ ] C9. Klawiatura z umlautami jako pasek nad klawiaturą systemową we wszystkich polach wpisywania (już jest w tłumaczeniach; ujednolić).
+- [ ] C10. Tolerancja w wpisywaniu: brak umlautu lub ß→ss = „prawie”, literówka o 1 znak = „prawie”, liczone jako dobre, ale pokazane na żółto.
+
+### D. Produkcja: mniej klikania, więcej pisania i mówienia
+
+- [ ] D1. Etapy słówka w `S.srs[id].stage`: 0 rozpoznanie, 1 wpisywanie. Po 3 udanych rozpoznaniach słówko przechodzi do wpisywania.
+- [ ] D2. W trybie wpisywania rzeczownik wymaga rodzajnika; zły rodzajnik = „prawie” i słówko trafia do ćwiczenia rodzajników.
+- [ ] D3. W Wynikach: ile słówek umiesz czynnie (stage 1 z ivl ≥ 7).
+- [ ] D4. Powtórki zdań: `S.srs['s:'+id]` z tym samym algorytmem co słówka; tłumaczenia z błędami wracają w czasie.
+- [ ] D5. Z każdego przykładu w słówku powstaje zadanie „przetłumacz całe zdanie” w powtórkach zdań.
+- [ ] D6. „Zbuduj zdanie”: dostajesz 3 słówka z ostatnich dni i piszesz jedno zdanie z nimi; sprawdzenie obecności słów + przycisk „kopiuj do Claude’a do oceny”.
+- [ ] D7. Tryb odwrotny dla dialogów: widzisz polskie kwestie Twojej postaci, mówisz lub piszesz po niemiecku, porównanie z wzorcem.
+- [ ] D8. Konjugacja w locie: przy czasownikach krótkie zadanie „ich / du / er” w Präsens i Perfekt (dane: dopisać formy dla 100 najczęstszych czasowników w `data/verbs.js`).
+- [ ] D9. Przypadki w praktyce: zadania „mit dem / mit der …” na rzeczownikach z talii (wybór formy rodzajnika po przyimku).
+
+### E. Odcinki „Pierwszy semestr w Liechtensteinie”
+
+Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg i ton rozmowy, nie tylko punkty. Scena odblokowuje się po celu dziennym (jedna na dzień).
+
+- [ ] E1. Silnik scen: `data/story.js` z węzłami `{id, who, de, pl, opts:[{de, pl, next, tone}]}`, widok w `js/story.js`, zapis postępu i wyborów w `S.story`. Odpowiedź z listy albo własna (pisana lub mówiona, ocena przez `diff`).
+- [ ] E2. Test automatyczny przechodzący wszystkie gałęzie każdej sceny do końca.
+- [ ] E3. Scena 1: przyjazd, parking i pierwsza rozmowa z właścicielem mieszkania.
+- [ ] E4. Scena 2: klucze, umowa, co działa w mieszkaniu, śmieci (Abfallkalender).
+- [ ] E5. Scena 3: zakupy w Coop, kasa samoobsługowa, Cumulus/Supercard.
+- [ ] E6. Scena 4: uczelnia, rejestracja, legitymacja, plan zajęć.
+- [ ] E7. Scena 5: autobus LIEmobil, bilet, pytanie o przystanek.
+- [ ] E8. Scena 6: bar ze studentami, small talk, skąd jesteś, co studiujesz.
+- [ ] E9. Scena 7: lekarz lub apteka, objawy, ubezpieczenie.
+- [ ] E10. Scena 8: Malbun, karnet, wypożyczalnia, rozmowa na wyciągu.
+- [ ] E11. Scena 9: awaria w mieszkaniu, telefon do Hauswart.
+- [ ] E12. Scena 10: impreza, żarty, slang, umawianie się.
+- [ ] E13. Scena 11: sąsiad (konsekwencje wcześniejszych wyborów z sceny 2 i 9).
+- [ ] E14. Scena 12: koniec semestru, pożegnanie, plany.
+- [ ] E15. Słowa ze sceny trafiają do talii „Historia”, powtórki od następnego dnia.
+- [ ] E16. Mapa odcinków (ekran z listą scen, zrobione/zablokowane, skrót wyborów „sąsiad: przyjazny”).
+- [ ] E17. Drugi sezon: sceny z wybranych realnych sytuacji, które użytkownik wpisze po przyjeździe (zostaw formularz „co Cię dziś zaskoczyło w rozmowie”; dane do przyszłych scen).
+
+### F. Słuchanie
+
+- [ ] F1. Dyktando zdań: odtwarzane wolno i normalnie, wpisujesz, porównanie słowo po słowie.
+- [ ] F2. Tryb słuchawek: pętla polski → pauza → niemiecki ×2, Media Session API (sterowanie z ekranu blokady), działa przy wygaszonym ekranie; na iOS komunikat, jeśli przerywa.
+- [ ] F3. Wybór głosu niemieckiego z listy dostępnych (ustawienia), zapamiętany.
+- [ ] F4. Słuchanie dialogów z ukrytym tekstem i pytaniami „o czym była rozmowa” (3 pytania wielokrotnego wyboru na dialog).
+- [ ] F5. Liczby, godziny i ceny ze słuchu w szybkim tempie (już są liczby; dodać godziny „Viertel nach…”, daty, numery telefonów).
+- [ ] F6. Szybkość mowy rosnąca automatycznie, gdy odpowiedzi są dobre.
+
+### G. Mówienie
+
+- [ ] G1. Ocena wymowy w procentach przez rozpoznawanie mowy i `diff`, niezrozumiane słowa na czerwono.
+- [ ] G2. Historia procentów wymowy w Wynikach.
+- [ ] G3. Monolog 60 s: temat dnia, nagranie, odsłuchanie, zapis w IndexedDB; porównanie z nagraniem sprzed tygodnia na ten sam temat.
+- [ ] G4. Shadowing: zdanie odtwarzane, potem Twoje nagranie, oba do odsłuchania jedno po drugim.
+- [ ] G5. Tryb „odpowiedz na pytanie”: apka zadaje pytanie głosem (np. „Was hast du am Wochenende gemacht?”), odpowiadasz głosem, transkrypcja + kopiuj do Claude’a do oceny.
+- [ ] G6. 50 pytań do small talku w `data/questions.js` (dla G5).
+
+### H. Wciąganie (dla dorosłych)
+
+- [ ] H1. Liga tygodniowa: Talstation, Mittelstation, Bergstation, Gipfel. Próg awansu względem własnej średniej z 4 tygodni; w poniedziałek awans lub spadek.
+- [ ] H2. „Do awansu brakuje X pkt” w linii stanu, w niedzielę wieczorem przypomnienie przy otwarciu.
+- [ ] H3. Podsumowanie tygodnia: w niedzielę ekran z liczbami tygodnia i różnicą do poprzedniego, wybór jednego celu na kolejny tydzień.
+- [ ] H4. Test dnia mieszany: 4 rozpoznania, 4 rodzajniki, 2 wpisywania, 2 ze słuchu. Numer testu w udostępnianym wyniku.
+- [ ] H5. Bilans meczów między profilami (Pojedynek, Łączenie) widoczny w Wynikach.
+- [ ] H6. Wyzwanie: wynik w Sprincie lub Przetrwaniu wysłany drugiemu profilowi, widoczny u niego na starcie.
+- [ ] H7. Prognoza: „przy obecnym tempie 500 słówek utrwalonych osiągniesz około 14.01”.
+- [ ] H8. Mapa cieplna roku (jak na GitHubie) w Wynikach.
+- [ ] H9. Rekordy osobiste z datą i powiadomieniem przy pobiciu („Najlepszy tydzień od 3 tygodni”).
+- [ ] H10. Tryb „ostatnia szansa”: po 21:00 bez celu przycisk startuje 5-minutową sesję dokładnie na brakującą liczbę odpowiedzi.
+
+### I. Gry
+
+- [ ] I1. Wyścig zdań (1v1, podzielony ekran): te same klocki, kto pierwszy ułoży zdanie.
+- [ ] I2. Tabu po niemiecku (grupa): słowo i 3 zakazane, 60 s, punkty dla drużyn. Dane: 150 kart w `data/tabu.js`.
+- [ ] I3. Słowo na czole (grupa): telefon przy czole, przechylenie = zgadnięte lub pominięte (DeviceOrientation, zgoda na iOS).
+- [ ] I4. Liczby ze słuchu 1v1: kto pierwszy wybierze usłyszaną cenę lub godzinę.
+- [ ] I5. Wisielec na rodzajnikach i liczbie mnogiej (solo).
+- [ ] I6. Kategorie (grupa, jak „państwa-miasta”): litera + 5 kategorii po niemiecku, 90 s, wspólne sprawdzanie.
+- [ ] I7. Kto to powiedział: zdanie z dialogu, wybierz sytuację (sklep, lekarz, bar).
+- [ ] I8. Pary na czas w wersji 1v1 na podzielonym ekranie (każdy swoje 6 par).
+- [ ] I9. Turniej: kilka gier pod rząd, sumaryczna tabela dla grupy.
+- [ ] I10. Historia meczów i rekordy każdej gry w Wynikach.
+
+### J. Wygląd i wrażenie
+
+- [ ] J1. Jedna skala odstępów (4/8/12/16/24) i typografii (3 rozmiary tekstu, 2 nagłówków) w zmiennych CSS; przepnij istniejące style.
+- [ ] J2. Kolory: granat i jeden pomarańczowy akcent, zielony i czerwony tylko do ocen. Sprawdź oba motywy.
+- [ ] J3. Nagłówki sekcji z cienką linią gór w SVG (jak w hero), żadnych postaci.
+- [ ] J4. Liczniki punktów „odliczają” do nowej wartości (300 ms), pasek celu wypełnia się płynnie, przy domknięciu krótki błysk akcentu.
+- [ ] J5. Brak skoków układu przy przejściach; szkielety zamiast pustych ekranów.
+- [ ] J6. Ikona apki i ekran powitalny PWA w wysokiej jakości (maskable icon), kolor paska systemowego zgodny z motywem.
+- [ ] J7. Dostępność: kontrast min. 4.5:1, widoczny focus, etykiety przycisków. Gotowe: Lighthouse Accessibility ≥ 95.
+- [ ] J8. Lighthouse Performance ≥ 90 na mobile; dane słówek ładowane leniwie, jeśli trzeba.
+
+### K. Treść (w tle, po trochu)
+
+- [ ] K1. Oznacz 300 słówek „rdzeniowych” (`core:true`), idą jako pierwsze w nowych.
+- [ ] K2. Dopisz realia Liechtensteinu do dialogów i rozmówek: CHF, Coop, Migros, LIEmobil, Malbun, Uni Liechtenstein, Vaduz, Schaan, Feldkirch.
+- [ ] K3. Talia „Uczelnia” (Vorlesung, Prüfung, Anmeldung, Semesterticket itd.), 80 słówek.
+- [ ] K4. Talia „Mieszkanie i administracja” (Gemeinde, Anmeldung, Aufenthaltsbewilligung, Nebenkosten), 80 słówek.
+- [ ] K5. Talia „Narty i góry” rozszerzona o język ze stoku i schronisk, 60 słówek.
+- [ ] K6. Talia „Media i internet” (do opowiadania o swoim kanale), 60 słówek.
+- [ ] K7. 100 nowych zdań do tłumaczeń poziomu B2 (opinie, hipotezy, Konjunktiv II w rozmowie).
+- [ ] K8. Schwiizerdütsch: 100 najczęstszych wyrażeń z wymową opisową; uczciwa notka, że głos TTS nie wymówi dialektu.
+- [ ] K9. Przycisk „zgłoś błąd” przy zdaniach: kopiuje zdanie z prośbą do Claude’a o sprawdzenie. Lista zgłoszonych w ustawieniach.
+- [ ] K10. Kolokacje: 150 par „czasownik + rzeczownik” (eine Entscheidung treffen) jako osobna talia i ćwiczenie łączenia.
+- [ ] K11. Wypełniacze rozmowy (also, halt, eben, genau, na ja) z przykładami użycia i ćwiczeniem „wstaw naturalnie”.
+- [ ] K12. Przegląd całej treści przez osobny przebieg z prośbą o poprawki (partiami po 200 słówek), zmiany oznaczone w commitach.
+
+### L. Życie na miejscu (przydatne od lutego)
+
+- [ ] L1. Misje z życia: 30 zadań („zamów kawę po niemiecku”, „zapytaj o drogę”, „pogadaj 5 min z sąsiadem”), 3 na tydzień, odhaczasz sam, punkty rankingu. Przed 1.02 widoczne jako zablokowane.
+- [ ] L2. Notatnik „usłyszałem dziś”: szybkie dodanie słowa lub zdania z kontekstem (gdzie, od kogo), od razu do moich słówek.
+- [ ] L3. Tryb „przed rozmową”: wybierasz sytuację (urząd, lekarz, Hauswart), dostajesz 10 zwrotów do przejrzenia w 2 minuty.
+- [ ] L4. Ściąga offline na ekranie blokady: najważniejsze zwroty jako duży tekst do pokazania rozmówcy (już jest „pokaż rozmówcy”; uporządkować w jedno miejsce).
+- [ ] L5. Dziennik: jedno zdanie dziennie po niemiecku o tym, co się wydarzyło, z przyciskiem do oceny przez Claude’a. Historia w Wynikach.
+
+### M. Kopie i dane
+
+- [ ] M1. Automatyczna kopia: przypomnienie co tydzień z jednym przyciskiem „pobierz” (jest), plus import przez przeciągnięcie pliku.
+- [ ] M2. Kopia przez link: postępy skompresowane do tekstu (gzip + base64) do skopiowania i wklejenia na drugim urządzeniu.
+- [ ] M3. Eksport moich słówek do CSV (do Anki lub Quizletu).
+- [ ] M4. Statystyka miejsca w `localStorage` i ostrzeżenie przed zapełnieniem.
+
+### N. Chmura (tylko jeśli użytkownik założy projekt)
+
+Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania konfiguracji przez użytkownika. Bez tego wszystko ma działać lokalnie.
+
+- [ ] N1. Logowanie e-mailem i synchronizacja `S` między urządzeniami (pole `updatedAt`, ostatni zapis wygrywa).
+- [ ] N2. Pojedynek na dwóch telefonach: pokój z 4-cyfrowym kodem.
+- [ ] N3. Wspólna liga z innymi osobami z Erasmusa.
+- [ ] N4. Powiadomienia push o serii (FCM; iPhone tylko z apki dodanej do ekranu głównego).
+
+---
+
+## Zasady pracy dla wykonawcy
+
+1. Jedno zadanie = jeden commit z opisem po polsku. Push po każdym etapie.
+2. Przed commitem: `python3 tests/run.py` bez błędów. Nowa funkcja = nowy scenariusz testu.
+3. Każda zmiana plików: podbij `V` w `sw.js` i dopisz nowe pliki do `FILES`.
+4. Nie psuj zapisanych postępów: zmiana struktury `S` tylko przez `migrate`. Przetestuj na kopii starego zapisu.
+5. Bez nowych zależności i bez builda. Zwykły JS, działa z GitHub Pages i offline.
+6. Teksty w apce po polsku, krótko, bez emotek-nagród, bez wykrzyknikowego entuzjazmu.
+7. Po każdym etapie zrzuty ekranu 390×844 (jasny i ciemny motyw) i obejrzenie ich przed pushem.
+8. Jeśli coś w planie okaże się złym pomysłem w praktyce, zrób prostszą wersję i dopisz notatkę w sekcji „Odstępstwa” na dole.
+
+## Testy na telefonie (ręcznie, przez użytkownika)
+- Instalacja na ekranie głównym, działanie offline.
+- Wibracje, dźwięk, mikrofon, mowa niemiecka.
+- Pojedynek: dwa palce jednocześnie.
+- Słuchanie przy wygaszonym ekranie.
+- Przypomnienie w kalendarzu.
+
+## Odstępstwa
+(uzupełnia wykonawca)
