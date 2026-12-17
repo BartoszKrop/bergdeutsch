@@ -26,7 +26,7 @@ const vSet=()=>{
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
   <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
-  $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);save();updateChrome();};
+  $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
   $('#rate').onchange=e=>{S.rate=+e.target.value;save();speak('So klingt das jetzt.');};
   $('#theme').onchange=e=>{S.theme=e.target.value;save();applyTheme();};
   $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='bergdeutsch-'+today()+'.json';a.click();};

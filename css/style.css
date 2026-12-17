@@ -75,3 +75,9 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 .errlog{border-top:1px solid var(--line);padding:8px 0;font-size:.92rem}
 #login{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 #login .card{width:100%;max-width:360px;text-align:center}.btn.wide{display:block;width:100%;margin:8px 0}
+.grades{grid-template-columns:1fr 1fr}.grades .btn{padding:14px 4px;font-size:1rem}
+.streak .shead{display:flex;align-items:center;gap:12px}.streak .shead b{font-size:2.2rem;color:var(--warm,#ff8a4c)}.streak .shead small{display:block;color:var(--mut)}
+.streak .week{display:flex;justify-content:space-between;list-style:none;padding:0;margin:10px 0}.streak .week li{text-align:center;font-size:.75rem;color:var(--mut)}
+.streak .week i{display:grid;place-items:center;width:32px;height:32px;margin-bottom:3px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mut) 35%,transparent);font-style:normal}
+.streak .week li.on i{background:var(--ok);border-color:var(--ok);color:#fff}.streak .week li.now i{border-color:var(--acc)}
+.streak.late{border:2px solid var(--bad)}.streak .row{margin-top:10px}

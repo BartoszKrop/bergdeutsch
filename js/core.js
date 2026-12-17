@@ -48,13 +48,11 @@ const deckWords = id => id==='all' ? allWords() : id==='hard' ? allWords().filte
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;
-function rate(id, g, quiet){ // 0 nie wiem, 1 trudne, 2 dobrze, 3 łatwe
+function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
   const c = S.srs[id] || {ivl:0, ease:2.4, reps:0, lapses:0};
   if(g===0){ c.ivl=0; c.lapses++; c.ease=Math.max(1.4,c.ease-0.2); c.due=Date.now()+6e5; }
   else{
-    if(g===1){ c.ivl=Math.max(1,c.ivl*1.2); c.ease=Math.max(1.4,c.ease-0.1); }
-    if(g===2){ c.ivl=c.ivl<1?1:c.ivl<3?3:c.ivl*c.ease; }
-    if(g===3){ c.ivl=c.ivl<1?3:c.ivl*c.ease*1.35; c.ease+=0.1; }
+    c.ivl=c.ivl<1?1:c.ivl<3?3:c.ivl*c.ease;
     c.ivl=Math.min(120,c.ivl); c.due=new Date().setHours(3,0,0,0)+Math.round(c.ivl)*DAY;
   }
   c.reps++; S.srs[id]=c; if(quiet) save(); else track(1);
@@ -62,11 +60,22 @@ function rate(id, g, quiet){ // 0 nie wiem, 1 trudne, 2 dobrze, 3 łatwe
 const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]);
 const known = () => Object.values(S.srs).filter(c=>c.ivl>=7).length;
-function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; save(); if(window.updateChrome) updateChrome(); }
+/* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
+S.met ||= {};
+for(const [d,n] of Object.entries(S.days)) if(n>=S.goal) S.met[d]=1;
+function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
+function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();
+  if(just) toast('🔥 Cel na dziś zrobiony! Seria: '+streak()+' dni'); if(window.updateChrome) updateChrome(); }
 function streak(){
-  let n=0; const d=new Date(); if(!S.days[today(d)]) d.setDate(d.getDate()-1);
-  while(S.days[today(d)]){ n++; d.setDate(d.getDate()-1); }
+  let n=0; const d=new Date(); if(!S.met[today(d)]) d.setDate(d.getDate()-1);
+  while(S.met[today(d)]){ n++; d.setDate(d.getDate()-1); }
   return n;
+}
+
+function bestStreak(){
+  let best=0, run=0, prev=null;
+  for(const k of Object.keys(S.met).sort()){ const t=Date.parse(k); run = prev!==null && t-prev===DAY ? run+1 : 1; prev=t; best=Math.max(best,run); }
+  return best;
 }
 
 /* ---------- mowa ---------- */

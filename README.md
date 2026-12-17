@@ -2,6 +2,10 @@
 
 Aplikacja do nauki codziennego niemieckiego. Czysty HTML, CSS i JS, bez budowania i bez serwera.
 
+## Seria i przypomnienia
+
+Seria rośnie, gdy zrobisz cel dzienny (domyślnie 30 odpowiedzi, zmiana w Ustawieniach). Przypomnienia ustawisz w Ustawieniach: codzienne wydarzenie w kalendarzu albo powiadomienia z apki (gdy jest otwarta lub w tle).
+
 ## Profile
 Przy starcie wybierasz profil (opcjonalny PIN). Każdy ma osobne postępy i słówka, ale tylko w obrębie jednego urządzenia. PIN to nie zabezpieczenie.
 

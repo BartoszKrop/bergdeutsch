@@ -47,7 +47,7 @@ const vStart=()=>{
     <div class="card"><b>${known()}</b><span>utrwalonych (7+ dni)</span></div>
     <a class="card" href="#/slowka/my"><b>${gaps}</b><span>moich słówek</span></a>
   </section>
-  <section class="card"><h2>Ostatnie 14 dni</h2><div class="bars">${days.map(([d,n])=>`<div title="${today(d)}: ${n}"><i style="height:${Math.min(100,n/S.goal*100)}%" class="${n>=S.goal?'full':''}"></i><span>${d.getDate()}</span></div>`).join('')}</div></section>
+  <section class="card"><h2>Ostatnie 14 dni</h2><div class="bars">${days.map(([d,n])=>`<div title="${today(d)}: ${n}"><i style="height:${Math.min(100,n/S.goal*100)}%" class="${S.met[today(d)]?'full':''}"></i><span>${d.getDate()}</span></div>`).join('')}</div></section>
   ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
 };
 
@@ -97,13 +97,13 @@ const vFiszki=(src='due')=>{
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić (spacja)</p>'}
     </div>
-    ${shown?`<div class="grades">${['Nie wiem','Trudne','Dobrze','Łatwe'].map((n,g)=>`<button class="btn g${g}" data-g="${g}">${n}<small>${g+1}</small></button>`).join('')}</div>`:''}`;
+    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>1</small></button><button class="btn g2" data-g="2">✓ Wiem<small>2</small></button></div>`:''}`;
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;draw();};
     $('#flash').onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
     $$('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
   };
   const grade=g=>{ rate(q[i].id,g); if(g===0 && q.length<total*2) q.push(q[i]); i++; shown=false; draw(); };
-  keys(e=>{ if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&'1234'.includes(e.key)) grade(+e.key-1); });
+  keys(e=>{ if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2')) grade(e.key==='1'?0:2); });
   draw();
 };
 function done(title,msg,back){
