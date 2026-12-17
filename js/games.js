@@ -138,4 +138,3 @@ ROUTES.przetrwanie=()=>{
   };
 };
 
-$('#nav a[data-id=wyniki]').insertAdjacentHTML('beforebegin',navLink(['gry','Gry','M7 8h10a4 4 0 014 4v3a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-3a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01']));

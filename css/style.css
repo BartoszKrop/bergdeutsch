@@ -15,7 +15,7 @@ h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em}h2{font-size:1.08rem;m
 main{max-width:860px;margin:0 auto;padding:18px 14px 110px}
 @media(min-width:960px){
   #nav{top:56px;right:auto;width:220px;flex-direction:column;border:0;border-right:1px solid var(--line);padding:12px;gap:2px}
-  #nav a{flex:0 0 auto;flex-direction:row;gap:12px;font-size:.95rem;padding:10px 12px}
+  #nav a{flex:0 0 auto;flex-direction:row;gap:12px;font-size:.9rem;padding:7px 12px}
   main{margin-left:max(220px,calc(50vw - 430px + 80px));padding:28px 24px 60px}
 }
 .ph{margin-bottom:16px}.ph p{color:var(--mut)}.back{font-size:.85rem;display:inline-block;margin-bottom:6px}
@@ -102,3 +102,12 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 .status{display:block;text-align:center;margin:0 0 12px;color:var(--mut);font-size:.92rem}.status.bad{color:var(--bad);font-weight:700}a.status{color:var(--acc)}
 .tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.tiles3 .card{margin:0;padding:14px 8px;text-align:center}.tiles3 b,.tiles3 span{display:block}.tiles3 span{color:var(--mut);font-size:.75rem}
 .more>summary{cursor:pointer;text-align:center;padding:10px;color:var(--mut);margin-bottom:10px}
+
+/* nawigacja: telefon = 5 zakładek, komputer = pełna lista w grupach */
+#nav .side{display:none}#nav a.tab{flex:1 1 0;min-width:0;min-height:52px;justify-content:center;font-size:.75rem}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.menu .card{margin:0}.menu svg{width:26px;height:26px;color:var(--acc);margin-bottom:6px}
+@media(min-width:960px){
+  #nav{overflow-y:auto;bottom:0}#nav a.side{display:flex}#nav a.tab:not(.both){display:none}
+  #nav a.tab{flex:0 0 auto;min-height:0;justify-content:flex-start;font-size:.9rem}
+  #nav b.side{display:block;font-size:.72rem;color:var(--mut);text-transform:uppercase;padding:10px 12px 2px}
+}

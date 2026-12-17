@@ -186,12 +186,6 @@ const vSearch=()=>{
 
 /* ====== podpięcie do apki ====== */
 Object.assign(ROUTES,{rozmowki:vPhrases,sym:vSim,mowienie:vTalk,sluchanie:vListen,liczby:vNumbers,slabe:vWeak,szukaj:vSearch});
-const EXTRA_NAV=[['rozmowki','Rozmówki','M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],['sym','Symulacje','M8 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M17 8h5M17 12h5'],
- ['mowienie','Mówienie','M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3'],['sluchanie','Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
- ['slabe','Słabe punkty','M12 3l10 17H2zM12 10v4M12 17v.5'],['szukaj','Szukaj','M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5']];
-$('#nav a[data-id=slowka]').insertAdjacentHTML('beforebegin',EXTRA_NAV.slice(0,1).map(navLink).join(''));
-$('#nav a[data-id=plan]').insertAdjacentHTML('beforebegin',EXTRA_NAV.slice(1).map(navLink).join(''));
-function navLink([id,n,d]){ return `<a href="#/${id}" data-id="${id}">${icon(d)}<span>${n}</span></a>`; }
 on('render:start',()=>{
   if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) view.insertAdjacentHTML('beforeend','<p class="note">Dawno nie było kopii postępów. <a href="#/wiecej">Pobierz ją w Ustawieniach.</a></p>');
 });
@@ -207,4 +201,4 @@ on('render:settings',()=>{
 });
 new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
 on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });
-on('routed',(name)=>{ sessionBar(); $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===name.replace('fiszki','slowka'))); });
+on('routed',sessionBar);

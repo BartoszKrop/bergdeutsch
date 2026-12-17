@@ -203,5 +203,4 @@ on('render:settings',()=>{
   const del=$('#pindel'); if(del) del.onclick=()=>setPin('');
   $('#snd').onchange=e=>{ S.sound=e.target.checked; save(); };
 });
-$('#nav a[data-id=start]').insertAdjacentHTML('afterend',navLink(['wyniki','Wyniki','M4 20V10M10 20V4M16 20v-7M22 20H2']));
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ useShelter(); decay(); settle(); } });

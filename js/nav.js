@@ -1,0 +1,57 @@
+'use strict';
+/* ---------- nawigacja: 5 zakładek na telefonie, pełna lista w grupach na komputerze ---------- */
+(()=>{
+  const ITEMS={}; Object.entries({
+    start:['Start','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
+    slowka:['Słówka','M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm2 5h10M7 12h10M7 16h6'],
+    tlumacz:['Tłumaczenia','M3 5h10M8 3v2M11 5c-1 5-4 8-8 10M5 9c1 3 4 5 7 6M13 21l4-10 4 10M14.5 18h5'],
+    cwicz:['Ćwiczenia','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10'],
+    dialogi:['Dialogi','M4 4h16v12H9l-5 4z'],
+    gramatyka:['Gramatyka','M4 5c3-2 6-1 8 1 2-2 5-3 8-1v14c-3-2-6-1-8 1-2-2-5-3-8-1zM12 6v14'],
+    slang:['Slang','M13 2L4 14h7l-1 8 9-12h-7z'],
+    swiss:['Schwiizerdütsch','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'],
+    plan:['Plan i cele','M5 21V4h11l-1.5 4L16 12H5'],
+    wiecej:['Ustawienia','M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'],
+    rozmowki:['Rozmówki','M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],
+    sym:['Symulacje','M8 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M17 8h5M17 12h5'],
+    mowienie:['Mówienie','M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3'],
+    sluchanie:['Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
+    slabe:['Słabe punkty','M12 3l10 17H2zM12 10v4M12 17v.5'],
+    szukaj:['Szukaj','M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5'],
+    wyniki:['Wyniki','M4 20V10M10 20V4M16 20v-7M22 20H2'],
+    gry:['Gry','M7 8h10a4 4 0 014 4v3a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-3a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01'],
+    liczby:['Liczby i ceny','M5 9h14M5 15h14M10 3L8 21M16 3l-2 18']
+  }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
+
+  const GROUPS={
+    ucz:{name:'Ucz się', sub:'Słówka, zdania i zasady.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'), items:{
+      slowka:'Fiszki i Twoje słówka', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne', gramatyka:'Zasady z przykładami',
+      slabe:'To, co szło źle', slang:'Jak mówią na co dzień', swiss:'Dialekt, żeby go rozpoznać'}},
+    mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
+      rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
+      sluchanie:'Ćwicz ze słuchu', liczby:'Ceny i liczby ze słuchu'}},
+    profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
+      wyniki:'Seria, ranking i wykresy', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
+  };
+  const TABS=['start','ucz','mow','gry','profil'];
+  const groupOf=id=>TABS.find(t=>GROUPS[t]?.items[id]) || id;
+
+  const link=(id,cls,x=GROUPS[id]||ITEMS[id])=>`<a href="#/${id}" data-id="${id}" class="${cls}">${x.svg}<span>${x.name}</span></a>`;
+  // kolejność w DOM daje oba układy: zakładki grup widać tylko na telefonie, ich zawartość tylko na komputerze
+  $('#nav').innerHTML = TABS.map(t=>GROUPS[t]
+    ? link(t,'tab')+`<b class="side">${GROUPS[t].name}</b>`+Object.keys(GROUPS[t].items).map(id=>link(id,'side')).join('')
+    : link(t,'tab both')).join('');
+
+  for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
+    view.innerHTML=head(x.name,x.sub)+`<div class="menu">${Object.entries(x.items).map(([id,d])=>
+      `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
+  };
+
+  const mark=()=>{
+    const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry');
+    const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
+    const id=gameIds.includes(name)?'gry':name==='test'?'start':name;
+    $$('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?groupOf(id):id)));
+  };
+  on('routed',mark);
+})();

@@ -10,9 +10,6 @@ function route(){
   keys(null); window.speechSynthesis?.cancel(); $('#pop').hidden=true;
   emit('route',name,args);
   (ROUTES[name]||ROUTES.start)(...args);
-  const nav={fiszki:'slowka'}[name]||name||'start';
-  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===nav));
-  $('#nav a.on')?.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0); updateChrome();
   emit('routed',name,args);
 }

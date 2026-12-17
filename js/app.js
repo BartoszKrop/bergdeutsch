@@ -1,12 +1,6 @@
 'use strict';
 const view = $('#view');
-const NAV = [['start','Start','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['slowka','Słówka','M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm2 5h10M7 12h10M7 16h6'],
- ['tlumacz','Tłumaczenia','M3 5h10M8 3v2M11 5c-1 5-4 8-8 10M5 9c1 3 4 5 7 6M13 21l4-10 4 10M14.5 18h5'],['cwicz','Ćwiczenia','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10'],
- ['dialogi','Dialogi','M4 4h16v12H9l-5 4z'],['gramatyka','Gramatyka','M4 5c3-2 6-1 8 1 2-2 5-3 8-1v14c-3-2-6-1-8 1-2-2-5-3-8-1zM12 6v14'],
- ['slang','Slang','M13 2L4 14h7l-1 8 9-12h-7z'],['swiss','Schwiizerdütsch','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'],
- ['plan','Plan i cele','M5 21V4h11l-1.5 4L16 12H5'],['wiecej','Ustawienia','M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2']];
 const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-$('#nav').innerHTML = NAV.map(([id,n,d])=>`<a href="#/${id}" data-id="${id}">${icon(d)}<span>${n}</span></a>`).join('');
 
 window.updateChrome = () => {
   const n=S.days[today()]||0;

@@ -248,6 +248,25 @@ def kontynuuj(new):
     assert app.text('#start') == 'Zaczynamy'
 
 
+@scenario
+def nawigacja(new):
+    app = new()
+    visible = "[...document.querySelectorAll('#nav a')].filter(a=>a.offsetParent).map(a=>a.dataset.id)"
+    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry', 'profil']
+    # każda trasa w najwyżej 2 stuknięciach od dowolnego ekranu
+    reach = set()
+    for tab in ['start', 'ucz', 'mow', 'gry', 'profil']:
+        app.click(f'#nav a[data-id={tab}]')
+        reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj'}
+    assert not missing, missing
+    app.go('cwicz/szyk')
+    assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
+    wide = new(width=1280, height=900)
+    assert len(wide.js(visible)) >= 18
+    wide.page.screenshot(path=OUT / 'komputer.png')
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()
