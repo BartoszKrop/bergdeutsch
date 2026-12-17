@@ -34,9 +34,9 @@ const vStart=()=>{
   <section class="card today">
     <small>${left>0?`Jeszcze ${left} dni do Liechtensteinu`:'Viel Spaß in Liechtenstein!'}</small>
     <h1>Dziś</h1>
-    <p>${planSteps(S.sesLen).map(s=>s[1]).join(' · ')}</p>
-    <button class="btn primary big" id="start">Zaczynamy</button>
-    <p class="muted">ok. ${S.sesLen} min · <a href="#/wiecej">zmień</a></p>
+    <p>${SES?`Przerwane na etapie ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}`:planSteps(S.sesLen).map(s=>s[1]).join(' · ')}</p>
+    <button class="btn primary big" id="start">${SES?'Kontynuuj':'Zaczynamy'}</button>
+    <p class="muted">${SES?'<button class="mini" id="restart">zacznij od nowa</button>':`ok. ${S.sesLen} min · <a href="#/wiecej">zmień</a>`}</p>
   </section>
   <${st.href?`a href="${st.href}"`:'p'} class="status ${st.cls||''}" id="status">${st.raw?st.text:esc(st.text)}</${st.href?'a':'p'}>
   <nav class="tiles3" aria-label="Skróty">
@@ -60,7 +60,8 @@ const vStart=()=>{
   </details>
   ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
   $('.more').ontoggle=e=>moreOpen=e.target.open;
-  $('#start').onclick=()=>startSession(S.sesLen);
+  $('#start').onclick=()=>SES?resumeSession():startSession(S.sesLen);
+  if(SES) $('#restart').onclick=()=>startSession(S.sesLen);
   bindContract();
   emit('render:start');
 };

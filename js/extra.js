@@ -26,20 +26,24 @@ function planSteps(mins){
   return steps;
 }
 let SES=null;
-function startSession(mins){ SES={steps:planSteps(mins),i:0}; go(SES.steps[0][0]); }
+try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()) SES=x; }catch(e){}
+function keepSession(){ try{ SES?sessionStorage.setItem(SES_KEY,JSON.stringify(SES)):sessionStorage.removeItem(SES_KEY); }catch(e){} }
+function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0}; keepSession(); go(SES.steps[0][0]); }
+function resumeSession(){ go(SES.steps[SES.i][0]); }
+function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
   if(!SES) return go('start');
-  SES.i++;
-  if(SES.i>=SES.steps.length){ SES=null; view.innerHTML=head('Trening zrobiony','')+`<div class="card center"><p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><a class="btn primary" href="#/start">Na start</a></div>`; return; }
+  SES.i++; keepSession();
+  if(SES.i>=SES.steps.length){ endSession(); view.innerHTML=head('Trening zrobiony','')+`<div class="card center"><p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><a class="btn primary" href="#/start">Na start</a></div>`; return; }
   go(SES.steps[SES.i][0]);
 }
 on('done',()=>{
   if(SES){ $('#view .card .row').innerHTML='<button class="btn primary" id="snext">Następny etap →</button>'; $('#snext').onclick=sessionNext; }
 });
 function sessionBar(){
-  $('#sbar')?.remove(); if(!SES) return;
+  $('#sbar')?.remove(); if(!SES || !$('#view .ph')) return;
   view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span>Trening ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}</span><span><button class="mini" id="sskip">pomiń</button> <button class="mini" id="squit">zakończ</button></span></div>`);
-  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{SES=null;$('#sbar').remove();};
+  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{endSession();$('#sbar').remove();};
 }
 
 /* ====== rozmówki + tryb "pokaż rozmówcy" ====== */

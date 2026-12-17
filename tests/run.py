@@ -231,6 +231,23 @@ def start(new):
     assert 'ok. 10 min' in app.text('.today') and 'Dialog' not in app.text('.today')
 
 
+@scenario
+def kontynuuj(new):
+    app = new()
+    app.go('start')
+    app.click('#start')
+    app.click('#sskip')
+    app.page.reload()
+    app.page.wait_for_timeout(300)
+    app.go('start')
+    assert app.text('#start') == 'Kontynuuj' and '2/' in app.text('.today')
+    app.click('#start')
+    assert '2/' in app.text('#sbar')
+    app.click('#squit')
+    app.go('start')
+    assert app.text('#start') == 'Zaczynamy'
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()
