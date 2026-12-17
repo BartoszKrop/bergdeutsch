@@ -31,11 +31,9 @@ function sessionNext(){
   if(SES.i>=SES.steps.length){ SES=null; view.innerHTML=head('Trening zrobiony','')+`<div class="card center"><p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><a class="btn primary" href="#/start">Na start</a></div>`; return; }
   go(SES.steps[SES.i][0]);
 }
-const baseDone=done;
-done=function(title,msg,back){
-  baseDone(title,msg,back);
+on('done',()=>{
   if(SES){ $('#view .card .row').innerHTML='<button class="btn primary" id="snext">Następny etap →</button>'; $('#snext').onclick=sessionNext; }
-};
+});
 function sessionBar(){
   $('#sbar')?.remove(); if(!SES) return;
   view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span>Trening ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}</span><span><button class="mini" id="sskip">pomiń</button> <button class="mini" id="squit">zakończ</button></span></div>`);
@@ -188,18 +186,14 @@ const EXTRA_NAV=[['rozmowki','Rozmówki','M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],['sy
 $('#nav a[data-id=slowka]').insertAdjacentHTML('beforebegin',EXTRA_NAV.slice(0,1).map(navLink).join(''));
 $('#nav a[data-id=plan]').insertAdjacentHTML('beforebegin',EXTRA_NAV.slice(1).map(navLink).join(''));
 function navLink([id,n,d]){ return `<a href="#/${id}" data-id="${id}">${icon(d)}<span>${n}</span></a>`; }
-const baseStart=ROUTES.start;
-ROUTES.start=()=>{
-  baseStart();
+on('render:start',()=>{
   $('#view .hero').insertAdjacentHTML('afterend',`<section class="card"><h2>Trening jednym przyciskiem</h2><p class="muted">Apka sama przeprowadzi Cię przez kolejne etapy.</p><div class="row">${[[10,'Szybki · 10 min'],[20,'Normalny · 20 min'],[40,'Na bogato · 40 min']].map(([m,n],i)=>`<button class="btn ${i===1?'primary':''}" data-ses="${m}">${n}</button>`).join('')}</div></section>`);
   $('#view .stats').insertAdjacentHTML('beforebegin',`<div class="quick">${[['rozmowki','Rozmówki'],['liczby','Liczby i ceny'],['sluchanie','Słuchanie'],['mowienie','Mówienie'],['slabe','Słabe punkty'],['szukaj','Szukaj']].map(([h,n])=>`<a class="btn" href="#/${h}">${n}</a>`).join('')}</div>`);
   $$('[data-ses]').forEach(b=>b.onclick=()=>startSession(+b.dataset.ses));
   const last=S.lastBackup||0;
   if(Object.keys(S.srs).length>50 && Date.now()-last>7*DAY) $('#view').insertAdjacentHTML('beforeend','<p class="note">Dawno nie było kopii postępów. <a href="#/wiecej">Pobierz ją w Ustawieniach.</a></p>');
-};
-const baseSet=ROUTES.wiecej;
-ROUTES.wiecej=()=>{
-  baseSet();
+});
+on('render:settings',()=>{
   view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn primary" id="out">Wyloguj / zmień osobę</button><button class="btn" id="delme">Usuń ten profil</button></div></section>`);
   $('#out').onclick=logout;
   $('#delme').onclick=()=>{ if(!confirm('Usunąć profil „'+ME.name+'” razem z postępami?')) return; localStorage.removeItem(KEY); PROFILES=PROFILES.filter(p=>p.id!==ME.id); saveProfiles(); logout(); };
@@ -208,7 +202,8 @@ ROUTES.wiecej=()=>{
   $('#newN').onchange=e=>{S.newN=Math.min(50,Math.max(3,+e.target.value||10));save();};
   $('#focus').onchange=e=>{S.focus=e.target.value;save();};
   $('#exp').addEventListener('click',()=>{S.lastBackup=Date.now();save();});
-};
+});
 new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
-window.addEventListener('hashchange',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); sessionBar(); $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka'))); });
+on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });
+on('routed',(name)=>{ sessionBar(); $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===name.replace('fiszki','slowka'))); });
 route();

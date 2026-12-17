@@ -4,7 +4,7 @@ let gameTimers=[];
 const later=(f,ms)=>{ const t=setTimeout(f,ms); gameTimers.push(t); return t; };
 const every=(f,ms)=>{ const t=setInterval(f,ms); gameTimers.push(t); return t; };
 function stopGames(){ gameTimers.forEach(t=>{clearTimeout(t);clearInterval(t);}); gameTimers=[]; $('#duel')?.remove(); }
-window.addEventListener('hashchange',stopGames);
+on('route',stopGames);
 
 const gWords=()=>WORDS.filter(w=>w.de&&w.pl&&w.de.length<24&&w.pl.length<28);
 const NOUNS=()=>gWords().filter(w=>/^(der|die|das) /.test(w.de));
@@ -46,7 +46,7 @@ ROUTES.laczenie=()=>{
       $$('.pair').forEach(b=>b.onclick=()=>{
         if(!sel||sel.dataset.k===b.dataset.k){ sel?.classList.remove('sel'); sel=b; b.classList.add('sel'); return; }
         const a=sel; sel=null; a.classList.remove('sel');
-        if(a.dataset.id===b.dataset.id){ [a,b].forEach(x=>{x.disabled=true;x.classList.add('right');}); if(players.length===1){ answered(true); track(1); }
+        if(a.dataset.id===b.dataset.id){ [a,b].forEach(x=>{x.disabled=true;x.classList.add('right');}); if(players.length===1){ emit('answer',true); track(1); }
           if(!--left){ clearInterval(clock); results.push({n:players[turn],t:time()}); turn++; later(turn<players.length?ready:end,500); } }
         else { pen+=3; [a,b].forEach(x=>{x.classList.add('wrong'); later(()=>x.classList.remove('wrong'),350);}); }
       });
@@ -125,7 +125,7 @@ ROUTES.przetrwanie=()=>{
       view.innerHTML=gHead('Przetrwanie')+`<div class="bar timer"><i id="tl"></i></div><div class="card center"><p class="muted">${score} · życia: ${lives} · rekord ${S.bestSurvive||0}</p><p class="prompt">___ ${esc(bare(w))}</p><p class="muted">${esc(w.pl)}</p><div class="trio">${['der','die','das'].map(a=>`<button class="btn" data-a="${a}">${a}</button>`).join('')}</div></div>`;
       const btns=$$('[data-a]');
       const answer=b=>{ if(btns[0].disabled) return; clearInterval(tick); btns.forEach(x=>{x.disabled=true; if(x.dataset.a===artOf(w)) x.classList.add('right');});
-        const ok=!!b&&b.dataset.a===artOf(w); answered(ok);
+        const ok=!!b&&b.dataset.a===artOf(w); emit('answer',ok);
         if(ok){ score++; track(1); } else { lives--; b?.classList.add('wrong'); }
         later(lives?next:over,ok?250:1400); };
       btns.forEach(b=>b.onclick=()=>answer(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) answer(b); });
@@ -139,6 +139,5 @@ ROUTES.przetrwanie=()=>{
 };
 
 $('#nav a[data-id=wyniki]').insertAdjacentHTML('beforebegin',navLink(['gry','Gry','M7 8h10a4 4 0 014 4v3a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-3a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01']));
-const gamesStart=ROUTES.start;
-ROUTES.start=()=>{ gamesStart(); $('#panel .row').insertAdjacentHTML('afterbegin','<a class="btn" href="#/gry">Gry</a>'); $('#panel a[href="#/sprint"]').remove(); };
+on('render:start',()=>{ $('#panel .row').insertAdjacentHTML('afterbegin','<a class="btn" href="#/gry">Gry</a>'); $('#panel a[href="#/sprint"]').remove(); });
 route();

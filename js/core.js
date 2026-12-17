@@ -7,6 +7,11 @@ const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floo
 const today = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const lines = t => t.trim().split('\n').map(l=>l.split('|'));
 
+/* ---------- haki: pliki dopinają się do zdarzeń zamiast podmieniać funkcje ---------- */
+const HOOKS={};
+function on(event,f){ (HOOKS[event] ||= []).push(f); }
+function emit(event,...args){ (HOOKS[event]||[]).forEach(f=>f(...args)); }
+
 /* ---------- treść ---------- */
 const WORDS = [], BY_ID = {};
 VOCAB.forEach(deck => lines(deck.text).forEach(([de,pl,ex,expl]) => {
@@ -56,6 +61,7 @@ function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
     c.ivl=Math.min(120,c.ivl); c.due=new Date().setHours(3,0,0,0)+Math.round(c.ivl)*DAY;
   }
   c.reps++; S.srs[id]=c; if(quiet) save(); else track(1);
+  emit('rated',id,g);
 }
 const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]);
@@ -65,7 +71,7 @@ S.met ||= {};
 for(const [d,n] of Object.entries(S.days)) if(n>=S.goal) S.met[d]=1;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
 function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();
-  if(just) toast('Cel dzienny zrobiony. Seria: '+streak()); if(window.updateChrome) updateChrome(); }
+  if(just) toast('Cel dzienny zrobiony. Seria: '+streak()); emit('track',n,just); if(window.updateChrome) updateChrome(); }
 function streak(){
   let n=0; const d=new Date(); if(!S.met[today(d)]) d.setDate(d.getDate()-1);
   while(S.met[today(d)]){ n++; d.setDate(d.getDate()-1); }

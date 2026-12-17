@@ -18,12 +18,10 @@ function streakCard(){
     <div class="bar"><i style="width:${Math.min(100,n/S.goal*100)}%"></i></div>
     <div class="row">${ok?'':'<button class="btn primary" data-go="10">Zrób teraz (10 min)</button>'}<a class="btn" href="#/wiecej">Przypomnienia</a></div></section>`;
 }
-const streakStart=ROUTES.start;
-ROUTES.start=()=>{
-  streakStart();
+on('render:start',()=>{
   $('#view .hero').insertAdjacentHTML('afterend',streakCard());
   const b=$('#streakCard [data-go]'); if(b) b.onclick=()=>startSession(10);
-};
+});
 
 /* kalendarz działa też przy zamkniętej apce */
 const appUrl = () => location.origin+location.pathname;
@@ -54,9 +52,7 @@ function remindTick(){
 setInterval(remindTick,30000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) remindTick(); });
 
-const streakSet=ROUTES.wiecej;
-ROUTES.wiecej=()=>{
-  streakSet();
+on('render:settings',()=>{
   const perm=window.Notification?.permission;
   $('#goal').closest('.card').insertAdjacentHTML('afterend',`<section class="card"><h2>Przypomnienia o serii</h2>
     <p class="muted">Seria rośnie, gdy zrobisz cel dzienny. Dzień bez celu ją zeruje.</p>
@@ -67,5 +63,5 @@ ROUTES.wiecej=()=>{
   $('#remind').onchange=e=>{ S.remind=e.target.value||'19:00'; delete S.reminded; save(); $('#gcal').href=gcalUrl(); };
   $('#ics').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([icsText()],{type:'text/calendar'})); a.download='bergdeutsch-przypomnienie.ics'; a.click(); };
   const p=$('#perm'); if(p) p.onclick=()=>Notification.requestPermission().then(r=>{ toast(r==='granted'?'Włączone':'Przeglądarka nie pozwoliła'); route(); });
-};
+});
 route(); remindTick();

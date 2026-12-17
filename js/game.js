@@ -27,10 +27,9 @@ function answered(ok){
   if(combo>=10) climb(1); else save();
 }
 function gev(k){ S.st[k]=(S.st[k]||0)+1; save(); }
-const gameTrack=track;
-track=function(n){ const had=!!S.met[today()]; gameTrack(n); climb(n);
-  if(!had && S.met[today()] && streak()%7===0 && S.freeze<2){ S.freeze++; toast('Zarobione zamrożenie serii.'); save(); }
-  updateChrome(); };
+on('answer',answered);
+on('track',(n,just)=>{ climb(n);
+  if(just && streak()%7===0 && S.freeze<2){ S.freeze++; toast('Zarobione zamrożenie serii.'); save(); } });
 
 /* ---------- zamrożenie serii ---------- */
 function useShelter(){
@@ -115,7 +114,7 @@ ROUTES.test=()=>{
         btns.forEach(x=>{x.disabled=true; if(x.dataset.o===q.w.de) x.classList.add('right');});
         const ok=!!b&&b.dataset.o===q.w.de; if(b&&!ok) b.classList.add('wrong');
         if(ok){ res.a[i]=1; if(end-Date.now()>SEC*600) res.fast++; }
-        answered(ok); if(ok) track(1); else { addCustomStar(q.w); if(S.srs[q.w.id]) rate(q.w.id,0,true); }
+        emit('answer',ok); if(ok) track(1); else { addCustomStar(q.w); if(S.srs[q.w.id]) rate(q.w.id,0,true); }
         res.d=delta(before,res.a.filter(Boolean).length,res.fast); res.ms=Date.now()-t0; setRating(before+res.d); save(); i++;
         setTimeout(()=>{ if(location.hash==='#/test') next(); },ok?350:1200); };
       btns.forEach(b=>b.onclick=()=>pickOpt(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });
@@ -164,13 +163,12 @@ function panel(){
     ${t?'':`<p class="muted center">Dzień bez testu: −${DECAY} do rankingu.</p>`}
     <div class="row"><a class="btn" href="#/sprint">Sprint 60 s</a><a class="btn" href="#/wyniki">Wyniki</a></div></section>`;
 }
-const gameStart=ROUTES.start;
-ROUTES.start=()=>{
-  useShelter(); decay(); settle(); gameStart();
+on('before:start',()=>{ useShelter(); decay(); settle(); });
+on('render:start',()=>{
   $('#view .hero').insertAdjacentHTML('afterend',panel());
   $('#streakCard').insertAdjacentHTML('afterend',contractCard()); bindContract();
   if(S.freeze) $('#streakCard .shead').insertAdjacentHTML('beforeend',`<em class="shelter">zamrożenia: ${S.freeze}</em>`);
-};
+});
 ROUTES.wyniki=()=>{
   const tests=Object.keys(S.tests).sort().reverse(), best=Math.max(S.rating,...Object.values(S.hist));
   view.innerHTML=head('Wyniki','','start')+`<section class="card"><p class="rating">${S.rating}</p>${chart()}<p class="muted">30 dni. Szczyt: ${best}.</p></section>
@@ -199,7 +197,7 @@ ROUTES.sprint=()=>{
       tick();
       const btns=$$('[data-o]');
       const pickOpt=b=>{ if(btns[0].disabled) return; btns.forEach(x=>{x.disabled=true; if(x.dataset.o===w.pl) x.classList.add('right');});
-        const ok=b.dataset.o===w.pl; answered(ok);
+        const ok=b.dataset.o===w.pl; emit('answer',ok);
         if(ok){ score++; track(1); } else { b.classList.add('wrong'); end-=3000; if(S.srs[w.id]) rate(w.id,0,true); }
         setTimeout(()=>{ if(location.hash==='#/sprint' && blitzTimer) next(); },ok?200:900); };
       btns.forEach(b=>b.onclick=()=>pickOpt(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });
@@ -211,26 +209,22 @@ ROUTES.sprint=()=>{
 
 /* po rundzie: co zyskane i ile do celu */
 let roundXp=S.xp;
-window.addEventListener('hashchange',()=>{ roundXp=S.xp; combo=0; showCombo();
+on('route',()=>{ roundXp=S.xp; combo=0; showCombo();
   if(location.hash!=='#/sprint'){ clearInterval(blitzTimer); blitzTimer=null; } if(location.hash!=='#/test') clearInterval(testTimer); });
-const gameDone=done;
-done=function(title,msg,back){
-  gameDone(title,msg,back);
+on('done',()=>{
   const left=S.goal-(S.days[today()]||0), card=$('#view .card');
   if(card) card.insertAdjacentHTML('beforeend',`<p class="gain">+${S.xp-roundXp} pkt</p><p class="muted">${left>0?`Do celu dziennego zostało ${left}.`:!S.tests[today()]?'Cel zrobiony. Test dnia wciąż czeka.':'Cel zrobiony.'}</p>`);
-};
+});
 
 /* ustawienia: dźwięk i PIN */
-const gameSet=ROUTES.wiecej;
-ROUTES.wiecej=()=>{
-  gameSet();
+on('render:settings',()=>{
   view.querySelector('.ph').nextElementSibling.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="pinset">${ME?.pin?'Zmień PIN':'Ustaw PIN'}</button>${ME?.pin?'<button class="btn" id="pindel">Usuń PIN</button>':''}</div>
     <label class="switch"><input type="checkbox" id="snd" ${S.sound?'checked':''}> dźwięki</label>`);
   const setPin=v=>{ const p=PROFILES.find(x=>x.id===ME.id); p.pin=v?pinHash(v):''; ME.pin=p.pin; saveProfiles(); toast(v?'PIN zapisany':'PIN usunięty'); route(); };
   $('#pinset').onclick=()=>{ const v=prompt('Nowy PIN:'); if(v) setPin(v.slice(0,12)); };
   const del=$('#pindel'); if(del) del.onclick=()=>setPin('');
   $('#snd').onchange=e=>{ S.sound=e.target.checked; save(); };
-};
+});
 $('#nav a[data-id=start]').insertAdjacentHTML('afterend',navLink(['wyniki','Wyniki','M4 20V10M10 20V4M16 20v-7M22 20H2']));
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ useShelter(); decay(); settle(); } });
 route();

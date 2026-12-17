@@ -32,6 +32,7 @@ const vSet=()=>{
   $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='bergdeutsch-'+today()+'.json';a.click();};
   $('#imp').onchange=e=>e.target.files[0]?.text().then(t=>{try{const d=JSON.parse(t); if(!d.srs||!Array.isArray(d.custom)) throw 0; localStorage.setItem(KEY,t); location.reload();}catch(x){toast('To nie jest kopia z tej apki.');}});
   $('#reset').onclick=()=>{ if(confirm('Na pewno usunąć wszystkie postępy i własne słówka?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+  emit('render:settings');
 };
 function applyTheme(){ document.documentElement.dataset.theme = S.theme==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : S.theme; }
 
@@ -41,11 +42,13 @@ function go(p){ if(location.hash==='#/'+p) route(); else location.hash='#/'+p; }
 function route(){
   const [name='start',...args]=location.hash.slice(2).split('/').map(decodeURIComponent);
   keys(null); window.speechSynthesis?.cancel(); $('#pop').hidden=true;
+  emit('route',name,args);
   (ROUTES[name]||ROUTES.start)(...args);
   const nav={fiszki:'slowka'}[name]||name||'start';
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===nav));
   $('#nav a.on')?.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0); updateChrome();
+  emit('routed',name,args);
 }
 function popup(el){
   const form=el.dataset.w, hit=lookup(form), mini=MINI[form.toLowerCase()];
