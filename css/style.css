@@ -185,3 +185,41 @@ table th{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 @media(prefers-reduced-motion:reduce){#goaltrack.flash{animation:none}}
 
 .chip{border:1px solid var(--line,#8884);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}.at-start .hud .chip{display:inline-block}
+
+/* ===== wygląd: dopracowanie (oba tryby) ===== */
+body{background:linear-gradient(180deg,var(--sky2) 0,var(--bg) 340px) no-repeat var(--bg)}
+#top{background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);gap:10px}
+.logo{min-width:0;white-space:nowrap}.hud{align-items:center;gap:10px;white-space:nowrap;font-size:.85rem}
+.card{border-radius:20px;border-color:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px #1d30450a,0 6px 18px #1d30450a}
+.btn{border-radius:14px}.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc));box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 30%,transparent)}
+.btn.wide{display:block;width:100%;margin:12px 0}
+h1{font-weight:760}h2.sec{margin:22px 0 4px}
+.ph{margin-bottom:18px}.ph p{margin-top:4px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.menu .tile{margin:0;display:flex;flex-direction:column;gap:2px}
+.menu .tile svg{width:42px;height:42px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc);margin-bottom:8px}
+.tile:hover{box-shadow:0 8px 22px #1d304514}
+#nav a.on{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:650}
+.today,.hero{border-radius:24px}
+
+/* ===== tryb SGH: akademicki, granat i złoto ===== */
+body[data-mode=sgh]{--bg:#f6f3ea;--sky2:#ece6d6;--card:#fffdf8;--ink:#14243b;--mut:#5b6474;--line:#e3dccb;--acc:#17375f;--acc-ink:#fff;--warm:#a8801f;--shadow:0 1px 2px #14243b10}
+[data-theme=dark] body[data-mode=sgh]{--bg:#0e1828;--sky2:#14233a;--card:#172840;--ink:#f1ece0;--mut:#b3bccb;--line:#2a3b56;--acc:#e3c780;--acc-ink:#14243b;--warm:#e3c780}
+body[data-mode=sgh] h1,body[data-mode=sgh] h2,body[data-mode=sgh] .logo,body[data-mode=sgh] .shero h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:0}
+body[data-mode=sgh] #top{border-bottom:3px double var(--warm)}
+body[data-mode=sgh] .logo svg{fill:none;stroke:var(--warm);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body[data-mode=sgh] .logo{color:var(--acc)}
+body[data-mode=sgh] .card{border-radius:14px}
+body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(--warm) 20%,transparent)}
+.shero{position:relative;overflow:hidden;border-radius:18px;color:#fff;background:linear-gradient(160deg,#0d2040,#17375f 62%,#27508a);padding:24px 22px 70px;margin-bottom:16px;border-bottom:4px solid #c9a24a}
+.shero small{text-transform:uppercase;letter-spacing:.12em;color:#e3c780;font-size:.72rem}
+.shero h1{font-size:2.1rem;margin:4px 0 6px;overflow-wrap:anywhere}.shero p{opacity:.88;font-size:.95rem}
+.shero>div{position:relative;z-index:1}.shero .seg{background:#ffffff1f;margin-top:14px}.shero .seg button{color:#fff}.shero .seg button.on{background:#fffdf8;color:#14243b}
+.shero .cols{position:absolute;left:0;bottom:0;width:100%;height:58px;fill:#ffffff1c}
+.parts{display:grid;gap:12px;margin:14px 0}
+@media(min-width:720px){.parts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.ptile{position:relative;padding-left:22px;border-left:5px solid var(--warm)}
+.ptile h3{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;margin:2px 0 4px;color:var(--acc)}
+.pts{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--warm);border:1px solid var(--warm);border-radius:999px;padding:1px 9px}
+.logo svg{flex:0 0 28px}
+body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;clip-path:none;-webkit-mask:none;mask:none;border-radius:2px}

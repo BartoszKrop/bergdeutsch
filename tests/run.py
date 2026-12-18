@@ -263,7 +263,7 @@ def nawigacja(new):
     for tab in ['start', 'ucz', 'mow', 'gry', 'gramatyka', 'profil']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa'}
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'sghstart', 'ustna', 'pisemna', 'slucha'}
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -406,11 +406,22 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#login [data-m]')
     app.click('#login [data-m=sgh]')
     app.page.wait_for_selector('#view h1')
-    assert app.js("S.mode")=='sgh' and 'biznes' in app.js('location.hash')
-    assert app.page.locator('#nav a.tab[data-id=biznes]').count()==1
-    app.go('start'); assert app.page.locator('a[href="#/biznes/lic/sluch"]').count()>=1
+    assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
+    assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.text('.logo')
+    assert [app.page.locator(f'#nav a.tab[data-id={i}]').count() for i in ('ustna','pisemna','slucha')]==[1,1,1]
+    assert app.page.locator('#view a.ptile').count()==3
+    app.go('start'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
+    app.go('ustna'); assert app.page.locator('#view a.ptile').count()==3
+    app.click('#view a.ptile[href$="/auto"]'); app.page.wait_for_selector('#view h1')
+    app.click('#view a.back'); assert app.js('location.hash')=='#/ustna'
+    app.go('slucha'); assert app.page.locator('#view a.ptile[href$="/nagr"]').count()==1
+    app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==3
+    app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
+    app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
+    app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
     app.click('#modechip'); app.click('#login [data-m=ogolny]')
-    assert app.js("S.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=biznes]').count()==0
+    assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=ustna]').count()==0
+    assert 'Bergdeutsch' in app.text('.logo')
     app.page.reload(); app.page.wait_for_selector('#view h1')
     assert app.page.locator('#login').count()==0
 
