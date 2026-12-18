@@ -68,6 +68,16 @@ E.letters.push({id:'verzug', title:'Lieferverzug (przypomnienie o dostawie)',
 
 // Pytania do własnych nagrań (zapis na urządzeniu, w aplikacji: Słuchanie → Moje nagrania).
 // match: wzorzec nazwy pliku. Odpowiedzi (drugi element) są tylko tam, gdzie znam treść nagrania.
+E.recFiles=[
+{id:'b1',src:'audio/egzamin-sgh-1.mp3',title:'Egzamin SGH 1: Chiny, G20 w Szanghaju (2016)',preset:'china'},
+{id:'b2',src:'audio/egzamin-sgh-2.mp3',title:'Egzamin SGH 2: Nigeria i cena ropy (2016)',preset:'nigeria'},
+{id:'b3',src:'audio/egzamin-sgh-3.mp3',title:'Egzamin SGH 3: Wzrost w Niemczech (2016)',preset:'solider'},
+{id:'b4',src:'audio/egzamin-sgh-4.mp3',title:'Egzamin SGH 4: UE i Meksyk (2018)',preset:'allg'},
+{id:'b5',src:'audio/egzamin-sgh-5.mp3',title:'Egzamin SGH 5: Reformy UE (2018)',preset:'allg'},
+{id:'b6',src:'audio/egzamin-sgh-6.mp3',title:'Egzamin SGH 6: Włochy przed wyborami (2018)',preset:'allg'},
+{id:'b7',src:'audio/egzamin-sgh-7.mp3',title:'Materiał od lektorki: Junkfluencer (2021)',preset:'allg'}
+];
+E.recSource='Źródło nagrań: Deutschlandfunk, © Deutschlandradio. Materiał do własnej nauki, niekomercyjnie.';
 E.recQs=[
 {id:'solider', title:'Wzrost w Niemczech i na świecie (słaby przyszły rok)', match:/solider|wachstumskurs|maue/i, qs:[
  ['Warum hatte man in Deutschland und Europa mehr Wachstum erwartet, und wodurch ist die deutsche Lage gekennzeichnet?','Die Bedingungen waren günstig (niedrige Zinsen und Inflation, billige Rohstoffe und Energie, schwacher Euro). Trotzdem lieferte der Außenhandel im vierten Quartal keinen Beitrag mehr. Die Binnenkonjunktur läuft gut: Der Staat gibt mehr aus, und die Verbraucher profitieren von Rekordbeschäftigung. Industrieproduktion und Auslandsbestellungen gehen zurück, die Weltkonjunktur stottert. Die EU wuchs im vierten Quartal um 0,3 %.'],
