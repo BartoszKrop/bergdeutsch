@@ -166,27 +166,31 @@ function translView(lv,id){
   bindDraft('x:'+x.id,'Przetłumacz na niemiecki: '+x.pl); bindReveal('x:'+x.id);
 }
 
+/* pytania do nagrania: własne pytania z wzorem albo zestaw z E.recQs */
+const recQs=f=>f.qs||E.recQs.find(q=>q.id===f.preset).qs;
 /* ---------- próbny egzamin pisemny: cztery zadania, zegar 120 minut ---------- */
 function mockView(lv){
   const b=`biznes/${lv}`, one=a=>a[Math.floor(Math.random()*a.length)];
   view.innerHTML=head('Próbny egzamin pisemny','Cztery zadania, 120 minut, 50 punktów.',b)+
     '<div class="card center"><p>Przygotuj się na dwie godziny bez przerwy. Zadania zamknięte liczą się same, resztę oceniasz z listą kontrolną.</p><button class="btn primary" id="go">Zaczynam</button></div>';
   $('#go').onclick=()=>{
-    const h=one(E.listening), g=one(E.gaps), s=one(E.summaries), l=one(letters(lv)), task=one(l.tasks), end=Date.now()+120*6e4;
+    const rec=one(E.recFiles.filter(f=>recQs(f).every(q=>q[1]))), h={qs:recQs(rec)}, g=one(E.gaps), s=one(E.summaries), l=one(letters(lv)), task=one(l.tasks), end=Date.now()+120*6e4;
     const pts={h:0,g:0,s:0,l:0};
     view.innerHTML=head('Próbny egzamin','',b)+`<p class="clock center" id="clk"></p>
-      <div class="card"><h2>1. Słuchanie (10 pkt)</h2><div class="row"><button class="btn" id="play">▶ Odtwórz</button></div>${h.qs.map(([q],i)=>`<p>${esc(q)}</p><textarea lang="de" rows="2" aria-label="Pytanie ${i+1}"></textarea>`).join('')}</div>
+      <div class="card"><h2>1. Słuchanie (10 pkt)</h2><p class="muted">Nagranie z radia. Słuchasz dwa razy, bez przewijania.</p><div class="row"><button class="btn" id="play">▶ Odtwórz</button><span class="muted" id="plays">Odsłuchy: 0/2</span></div><audio id="aud" src="${rec.src}" preload="none" hidden></audio>${h.qs.map(([q],i)=>`<p>${esc(q)}</p><textarea lang="de" rows="2" aria-label="Pytanie ${i+1}"></textarea>`).join('')}</div>
       <div class="card"><h2>2. Luki (10 pkt)</h2><div id="gbox"></div></div>
       <div class="card"><h2>3. Streszczenie (20 pkt)</h2><p style="white-space:pre-line">${esc(s.pl)}</p><textarea lang="de" rows="10" aria-label="Streszczenie"></textarea></div>
       <div class="card"><h2>4. Pismo (10 pkt)</h2><p class="note">${esc(task)}</p><textarea lang="de" rows="10" aria-label="Pismo"></textarea></div>
       <button class="btn primary wide" id="end">Oddaję</button><div id="res"></div>`;
-    let plays=0; $('#play').onclick=()=>{ if(plays>=2) return toast('Na egzaminie tylko dwa odsłuchy.'); plays++; speakAll(h.text); };
+    let plays=0; const aud=$('#aud'), pb=$('#play');
+    pb.onclick=()=>{ if(plays>=2) return toast('Na egzaminie tylko dwa odsłuchy.'); plays++; $('#plays').textContent=`Odsłuchy: ${plays}/2`; pb.disabled=true; aud.currentTime=0; aud.play().catch(()=>{ plays--; $('#plays').textContent=`Odsłuchy: ${plays}/2`; pb.disabled=false; toast('Nie udało się odtworzyć nagrania.'); }); };
+    aud.onended=()=>{ pb.disabled=plays>=2; };
     let gapDone=false; gapText($('#gbox'),parseGap(g),(n)=>{ pts.g=n; gapDone=true; });
     const clock=()=>{ const c=$('#clk'); if(!c) return clearInterval(timer); const left=Math.max(0,Math.round((end-Date.now())/1000));
       c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); if(!left){ clearInterval(timer); toast('Czas minął.'); } };
     const timer=setInterval(clock,1000); clock();
     $('#end').onclick=()=>{
-      clearInterval(timer); speechSynthesis.cancel(); $('#end').hidden=true; const chk=$('#chk'); if(chk&&!gapDone) chk.click();
+      clearInterval(timer); $('#aud').pause(); $('#end').hidden=true; const chk=$('#chk'); if(chk&&!gapDone) chk.click();
       const self=(k,title,model,checks,max)=>`<div class="card"><h2>${title}</h2><p style="white-space:pre-line">${esc(model)}</p>${checks.map(c=>`<label class="check"><input type="checkbox" data-k="${k}" data-v="${max/checks.length}"><span>${esc(c)}</span></label>`).join('')}</div>`;
       $('#res').innerHTML=self('h','Słuchanie: odpowiedzi',h.qs.map(q=>q[1]).join('\n'),h.qs.map((q,i)=>'Dobrze na pytanie '+(i+1)),10)+
         self('s','Streszczenie: wzór',s.model,s.points,20)+self('l','Pismo: wzór',l.model,CHECKS,10)+'<button class="btn primary wide" id="sum">Policz wynik</button><p class="gain center" id="score"></p>';
