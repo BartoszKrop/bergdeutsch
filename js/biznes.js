@@ -47,10 +47,10 @@ function level(lv){
   let html=head(f.name,f.note,'biznes')+
     `<details class="card"><summary>Jak wygląda egzamin</summary>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details>`+
     `<a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a><h2>Część pisemna</h2>`+
-    grid(tile(`#/${b}/sluch`,'Słuchanie','Nagranie i pytania')+tile(`#/${b}/luki`,'Luki w tekście','10 luk, 15 słów')+
+    grid(tile(`#/${b}/sluch`,'Słuchanie','Nagranie i pytania')+tile(`#/${b}/nagr`,'Moje nagrania','Własne mp3 z odtwarzaczem')+tile(`#/${b}/luki`,'Luki w tekście','10 luk, 15 słów')+
       tile(`#/${b}/stresz`,'Streszczenie','Polski artykuł, niemiecki tekst')+tile(`#/${b}/pisma`,'Pisma','Wzory, zwroty i zadania'))+
     '<h2>Część ustna</h2>'+
-    grid(tile(`#/${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz')+tile(`#/${b}/tematy`,'Tematy i pytania','11 tematów gospodarczych')+
+    grid(tile(`#/${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz')+tile(`#/${b}/tematy`,'Tematy i pytania',E.topics.length+' tematów gospodarczych')+
       (lv==='lic'?tile(`#/${b}/prasa`,'Tekst prasowy','Przeczytaj i omów'):tile(`#/${b}/tlum`,'Tłumaczenie','Z polskiego, ok. 70 słów')));
   if(lv==='mgr') html+='<h2>Powtórka do magisterki</h2>'+
     grid(tile(`#/${b}/slowka`,'Słówka','Fiszki z przykładami')+tile(`#/${b}/zdania`,'Zdania z lukami',M.sentences.length+' zdań')+
@@ -239,7 +239,42 @@ function mgrTexts(id){
   }).catch(()=>toast('Nie znalazłem tekstów z lukami w tym pliku.')); };
 }
 
-const PAGES={luki:gapsView,sluch:listenView,stresz:summaryView,pisma:lettersView,auto:introView,tematy:topicsView,prasa:pressView,tlum:translView,proba:mockView,
+/* ---------- moje nagrania: pliki mp3 zostają tylko na tym urządzeniu (IndexedDB), bo repozytorium jest publiczne ---------- */
+const idb=()=>new Promise((ok,no)=>{ const r=indexedDB.open('bergdeutsch-audio',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('rec',{keyPath:'id',autoIncrement:true}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
+const idbDo=(mode,f)=>idb().then(db=>new Promise((ok,no)=>{ const t=db.transaction('rec',mode), q=f(t.objectStore('rec')); t.oncomplete=()=>ok(q&&q.result); t.onerror=()=>no(t.error); }));
+const presetFor=name=>(E.recQs.find(p=>p.match.test(name))||E.recQs[E.recQs.length-1]).id;
+async function recView(lv,id){
+  const b=`biznes/${lv}`;
+  let all; try{ all=await idbDo('readonly',s=>s.getAll()); }catch(e){ view.innerHTML=head('Moje nagrania','',b)+'<p class="note">Ta przeglądarka nie pozwala zapisać plików na urządzeniu.</p>'; return; }
+  const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,builtin:true}:all.find(r=>r.id===+id);
+  if(!x){
+    view.innerHTML=head('Moje nagrania','Nagrania egzaminacyjne oraz Twoje własne pliki mp3 (zostają tylko na tym urządzeniu).',b)+
+      `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
+      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),esc(E.recQs.find(p=>p.id===f.preset).title),badge('r:'+f.id))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title),badge('r:'+r.id))).join(''))+
+      '<p class="muted">'+esc(E.recSource)+'</p>';
+    $('#file').onchange=async e=>{ for(const f of e.target.files) await idbDo('readwrite',s=>s.add({name:f.name,blob:f,preset:presetFor(f.name)}));
+      toast('Dodano: '+e.target.files.length); recView(lv); };
+    return;
+  }
+  const p=E.recQs.find(q=>q.id===x.preset), url=x.builtin?x.src:URL.createObjectURL(x.blob), key='r:'+x.id;
+  view.innerHTML=head(esc(x.name.replace(/\.[^.]+$/,'')),'Na egzaminie słuchasz dwa razy i odpowiadasz pełnymi zdaniami.',b+'/nagr')+
+    `<div class="card"><audio controls src="${url}"></audio>
+      ${x.builtin?`<p class="muted">${esc(E.recSource)}</p>`:''}<label class="muted" ${x.builtin?'hidden':''}>Pytania: <select id="preset">${E.recQs.map(q=>`<option value="${q.id}" ${q.id===x.preset?'selected':''}>${esc(q.title)}</option>`).join('')}</select></label></div>`+
+    p.qs.map(([q,a],i)=>`<div class="card"><p><b>${i+1}. ${esc(q)}</b></p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}">${esc(B().d[key+':'+i]||'')}</textarea>
+      ${a?`<p class="model" data-a hidden>${esc(a)}</p><label class="check" data-a hidden><input type="checkbox" data-c><span>Moja odpowiedź ma to samo</span></label>`:''}</div>`).join('')+
+    (p.qs.some(q=>q[1])?'<button class="btn primary" id="show">Pokaż wzorcowe odpowiedzi</button> <button class="btn" id="rate" hidden>Zapisz wynik</button>'
+      :'<p class="muted">Dla tego nagrania nie mam wzoru. Po odsłuchaniu porównaj odpowiedzi ze swoimi notatkami albo wklej je do sprawdzenia.</p>')+
+    `<div class="row"><button class="btn" id="send">Skopiuj odpowiedzi do sprawdzenia</button>${x.builtin?'':'<button class="btn" id="del">Usuń nagranie</button>'}</div>`;
+  $$('[data-q]').forEach(t=>t.oninput=()=>{ B().d[key+':'+t.dataset.q]=t.value; save(); });
+  $('#preset').onchange=async e=>{ x.preset=e.target.value; await idbDo('readwrite',s=>s.put(x)); recView(lv,id); };
+  const sh=$('#show'); if(sh) sh.onclick=()=>{ $$('[data-a]').forEach(e=>e.hidden=false); sh.hidden=true; $('#rate').hidden=false; };
+  const rt=$('#rate'); if(rt) rt.onclick=()=>{ const n=$$('[data-c]').filter(c=>c.checked).length; mark(key,n,$$('[data-c]').length); track(p.qs.length); toast(`Zapisane: ${n}/${$$('[data-c]').length}`); };
+  $('#send').onclick=()=>copy('Sprawdź moje odpowiedzi do słuchania z egzaminu SGH. Popraw błędy i oceń.\n\n'+p.qs.map(([q],i)=>`${i+1}. ${q}\n${$$('[data-q]')[i].value}`).join('\n\n'));
+  const dl=$('#del'); if(dl) dl.onclick=async()=>{ if(!confirm('Usunąć to nagranie z urządzenia?')) return; await idbDo('readwrite',s=>s.delete(x.id)); location.hash='#/'+b+'/nagr'; };
+}
+
+const PAGES={nagr:recView,luki:gapsView,sluch:listenView,stresz:summaryView,pisma:lettersView,auto:introView,tematy:topicsView,prasa:pressView,tlum:translView,proba:mockView,
   slowka:mgrWords,zdania:mgrSentences,czasowniki:mgrVerbs,tabele:mgrTables,teksty:(lv,id)=>mgrTexts(id)};
 ROUTES.biznes=(lv,page,...rest)=>{
   if(!E.formats[lv]) return hub();

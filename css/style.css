@@ -183,3 +183,5 @@ table th{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 #goaltrack.flash{animation:flash .9s ease-out}
 @keyframes flash{30%{background:var(--warm);height:7px}}
 @media(prefers-reduced-motion:reduce){#goaltrack.flash{animation:none}}
+
+.chip{border:1px solid var(--line,#8884);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}.at-start .hud .chip{display:inline-block}

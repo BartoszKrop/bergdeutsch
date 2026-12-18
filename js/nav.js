@@ -40,14 +40,17 @@
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };
-  const TABS=['start','ucz','mow','gry','gramatyka','profil'];
-  const groupOf=id=>TABS.find(t=>GROUPS[t]?.items[id]) || id;
+  // tryb nauki: zakładki zależą od wyboru „Ogólny niemiecki” albo „SGH”
+  const TABS_BY={ogolny:['start','ucz','mow','gry','gramatyka','profil'], sgh:['start','biznes','ucz','mow','gry','profil']};
+  const tabs=()=>TABS_BY[S.mode==='sgh'?'sgh':'ogolny'];
+  const groupOf=id=>tabs().find(t=>GROUPS[t]?.items[id]) || id;
 
   const link=(id,cls,x=GROUPS[id]||ITEMS[id])=>`<a href="#/${id}" data-id="${id}" class="${cls}">${x.svg}<span>${x.name}</span></a>`;
   // kolejność w DOM daje oba układy: zakładki grup widać tylko na telefonie, ich zawartość tylko na komputerze
-  $('#nav').innerHTML = TABS.map(t=>GROUPS[t]
+  const buildNav=()=>{ $('#nav').innerHTML = tabs().map(t=>GROUPS[t]
     ? link(t,'tab')+`<b class="side">${GROUPS[t].name}</b>`+Object.keys(GROUPS[t].items).map(id=>link(id,'side')).join('')
-    : link(t,'tab both')).join('');
+    : link(t,'tab both')).join(''); };
+  buildNav();
 
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
     view.innerHTML=head(x.name,x.sub)+`<div class="menu">${Object.entries(x.items).map(([id,d])=>
@@ -64,6 +67,32 @@
     $$('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?groupOf(id):id)));
   };
   on('routed',mark);
+
+  /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */
+  const MODES={ogolny:'Ogólny',sgh:'SGH'};
+  const chip=()=>{ const c=$('#modechip'); if(c) c.textContent=MODES[S.mode]||'Tryb'; };
+  $('#top .hud').insertAdjacentHTML('afterbegin','<button id="modechip" class="chip" aria-label="Zmień tryb nauki"></button>');
+  function pickMode(first){
+    const box=document.createElement('div'); box.id='login'; document.body.append(box);
+    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Możesz to zmienić w każdej chwili przyciskiem u góry.</p>
+      <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Ogólny niemiecki<br><small>rozmowa, słówka, życie na miejscu</small></button>
+      <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">SGH<br><small>niemiecki biznesowy i egzamin</small></button>
+      ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}</div>`;
+    const done=m=>{ box.remove(); if(!m) return; S.mode=m; save(); buildNav(); chip(); mark();
+      location.hash=m==='sgh'?'#/biznes':'#/start'; route(); };
+    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>done(b.dataset.m));
+    const c=box.querySelector('#mclose'); if(c) c.onclick=()=>done(null);
+  }
+  $('#modechip').onclick=()=>pickMode(false);
+  chip(); mark();
+  if(ME && !S.mode) document.addEventListener('DOMContentLoaded',()=>pickMode(true));
+  window.pickMode=pickMode;
 })();
 /* na starcie seria i cel są już w pasku nad kartą "Dziś" */
 on('routed',name=>document.body.classList.toggle('at-start',(name||'start')==='start'));
+/* w trybie SGH start pokazuje skróty do egzaminu */
+on('render:start',()=>{
+  if(S.mode!=='sgh') return;
+  const t=$('.today'); if(!t) return;
+  t.insertAdjacentHTML('afterend',`<section class="card"><h2>SGH</h2><div class="row"><a class="btn primary" href="#/biznes/lic/sluch">Słuchanie</a><a class="btn" href="#/biznes/lic/luki">Luki</a><a class="btn" href="#/biznes/lic/pisma">Pisma</a><a class="btn" href="#/biznes/lic/tematy">Ustny</a><a class="btn" href="#/biznes/lic/proba">Próbny egzamin</a></div></section>`);
+});
