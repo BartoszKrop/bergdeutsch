@@ -65,10 +65,11 @@ const parseGap=g=>{ const gaps=[]; const parts=g.text.split(/\{([^}]+)\}/).map((
 const fromImport=t=>{ const gaps=[]; const parts=t.segments.map(s=>s.g?{gap:gaps.push(s.g)-1}:s.t); return {parts,gaps,bank:shuffle(gaps.map(x=>x[0]))}; };
 function gapText(box,{parts,gaps,bank},done){
   const val=gaps.map(()=>null); let cur=0, checked=false;
+  const setTop=()=>document.documentElement.style.setProperty('--toph',($('#top').offsetHeight-1)+'px'); setTop(); addEventListener('resize',setTop);
   const draw=()=>{
-    box.innerHTML=`<p style="white-space:pre-line;line-height:2.3">${parts.map(p=>typeof p==='string'?esc(p):
+    box.innerHTML=`${checked?'':`<div class="chips bank sticky">${bank.map((w,i)=>`<button data-w="${i}" ${val.includes(i)?'disabled':''}>${esc(w)}</button>`).join('')}</div>`}<p style="white-space:pre-line;line-height:2.3">${parts.map(p=>typeof p==='string'?esc(p):
       `<button class="gapbtn ${checked?(gaps[p.gap].includes(bank[val[p.gap]])?'right':'wrong'):p.gap===cur?'sel':''}" data-g="${p.gap}">${val[p.gap]===null?p.gap+1:esc(bank[val[p.gap]])}</button>${checked&&!gaps[p.gap].includes(bank[val[p.gap]])?` <b class="ok">${esc(gaps[p.gap][0])}</b>`:''}`).join('')}</p>
-      ${checked?'':`<div class="chips bank">${bank.map((w,i)=>`<button data-w="${i}" ${val.includes(i)?'disabled':''}>${esc(w)}</button>`).join('')}</div><button class="btn primary" id="chk">Sprawdź</button>`}`;
+      ${checked?'':'<button class="btn primary" id="chk">Sprawdź</button>'}`;
     $$('[data-g]',box).forEach(b=>b.onclick=()=>{ if(checked) return; const g=+b.dataset.g; val[g]=null; cur=g; draw(); });
     $$('[data-w]',box).forEach(b=>b.onclick=()=>{ val[cur]=+b.dataset.w; const nxt=val.findIndex(v=>v===null); if(nxt>=0) cur=nxt; draw(); });
     const c=$('#chk',box); if(c) c.onclick=()=>{ checked=true; const n=gaps.filter((g,i)=>g.includes(bank[val[i]])).length; draw(); track(gaps.length); emit('answer',n*2>=gaps.length); done(n,gaps.length); };

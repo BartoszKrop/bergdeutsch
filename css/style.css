@@ -225,3 +225,7 @@ body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(
 body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;clip-path:none;-webkit-mask:none;mask:none;border-radius:2px}
 @media(max-width:480px){body[data-mode=sgh] .logo{font-size:1rem;gap:6px}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}body[data-mode=sgh] .hud span[title="dni z rzędu"]{display:none}}
 .scheme{margin:8px 0 8px 20px}.scheme li{margin:4px 0}
+.chips.bank.sticky{position:sticky;top:var(--toph,64px);z-index:4;background:var(--card);padding:8px 4px;margin:0 -4px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px #0003;max-height:34vh;overflow:auto;gap:6px}
+.chips.bank.sticky button{min-height:36px;font-size:.92rem}
+.chips.bank.sticky{gap:5px;padding:6px 4px;max-height:26vh}
+.chips.bank.sticky button{min-height:30px;padding:2px 9px;font-size:.84rem;border-radius:10px}
