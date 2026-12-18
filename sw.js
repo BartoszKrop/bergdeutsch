@@ -1,5 +1,5 @@
 // Przy zmianie plików podbij numer wersji.
-const V='bergdeutsch-v27';
+const V='bergdeutsch-v28';
 const FILES=['./','index.html','css/style.css','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','js/profile.js','js/core.js','js/app.js','js/views/start.js','js/views/words.js','js/views/translate.js','js/views/settings.js','js/exercise.js','js/learn.js','js/more.js','js/plan.js','js/extra.js','js/streak.js','js/game.js','js/games.js','js/nav.js','js/boot.js','data/sentences2.js','data/dialogs2.js','data/practice.js',
 'data/vocab1.js','data/vocab2.js','data/vocab3.js','data/vocab4.js','data/vocab5.js','data/vocab6.js','data/vocab7.js','data/vocab8.js','data/sentences.js','data/dialogs.js','data/grammar.js','data/slang.js','data/swiss.js','data/common.js','data/verbs.js','data/mgr-vocab.js','data/mgr.js','data/exam.js','data/exam-plus.js','js/biznes.js','data/story.js','js/story.js','data/questions.js','data/kompendium.js','js/kompendium.js','data/tabu.js','data/misje.js','data/fill.js','js/local.js','js/games2.js','js/habit.js','js/audio.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
