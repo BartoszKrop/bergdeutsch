@@ -25,9 +25,10 @@ def serve():
 class App:
     """Świeża przeglądarka z profilem testowym; zbiera błędy strony i konsoli."""
 
-    def __init__(self, browser, url, save=None, login=True, width=390, height=844, scheme='light', profiles=PROFILE):
+    def __init__(self, browser, url, save=None, login=True, width=390, height=844, scheme='light', profiles=PROFILE, mode='ogolny'):
         self.url = url
         self.errors = []
+        if mode: save = dict(save or {}, mode=mode)
         self.ctx = browser.new_context(viewport={'width': width, 'height': height}, color_scheme=scheme,
                                        service_workers='block')
         init = f"""if(!sessionStorage.getItem('seeded')){{ sessionStorage.setItem('seeded','1');
@@ -213,14 +214,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 6
+    assert app.js('S.v') == 7
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 6
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 7
 
 
 @scenario
@@ -372,6 +373,43 @@ def biznes(new):
     assert 'z 50' in app.text('#score')
     app.go('biznes/mgr/zdania'); assert app.page.locator('#ti').count()==1
     app.go('slowka/mgr-rz'); assert app.page.locator('#view .words li').count()>50
+
+@scenario
+def biznes_nagrania(new):
+    app = new()
+    app.go('biznes/lic/nagr')
+    assert app.page.locator('#file').count()==1
+    app.page.locator('#file').set_input_files(files=[{'name':'MAG_2016_Solider.Wachstumskurs.mp3','mimeType':'audio/mpeg','buffer':b'ID3'+bytes(200)},{'name':'MAG_2016_Nigeria.mp3','mimeType':'audio/mpeg','buffer':b'ID3'+bytes(200)}])
+    app.page.wait_for_selector('#view a.tile[href^="#/biznes/lic/nagr/"]', timeout=5000)
+    assert app.page.locator('#view a.tile[href^="#/biznes/lic/nagr/"]').count()==2
+    app.page.locator('#view a.tile[href^="#/biznes/lic/nagr/"]').first.click()
+    app.page.wait_for_selector('audio')
+    assert app.page.locator('[data-q]').count()==3
+    app.page.locator('[data-q]').first.fill('Die Bedingungen waren günstig.')
+    app.click('#show'); app.page.locator('[data-c]').first.check(); app.click('#rate')
+    assert app.js("Object.keys(S.biz.ok).some(k=>k.startsWith('r:'))")
+    for t in ('knapp','tisch','sharing','pharma','junk','mixfall','kommunikation','grafik'):
+        app.go('biznes/lic/tematy/'+t); assert app.page.locator('#view h1').count()==1, t
+    for g in ('g7','g8'):
+        app.go('biznes/lic/luki/'+g)
+        for a in app.js("EXAM.gaps.find(x=>x.id=='%s').text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])"%g):
+            app.page.locator('.chips.bank button:not([disabled])').filter(has_text=__import__('re').compile('^'+a+'$')).first.click()
+        app.click('#chk'); assert '10 z 10' in app.text('#res'), (g, app.text('#res'))
+    app.go('biznes/lic/pisma/verzug'); assert 'Lieferverzug' in app.text('#view')
+
+@scenario
+def tryb_nauki(new):
+    app = new(mode='')
+    app.page.wait_for_selector('#login [data-m]')
+    app.click('#login [data-m=sgh]')
+    app.page.wait_for_selector('#view h1')
+    assert app.js("S.mode")=='sgh' and 'biznes' in app.js('location.hash')
+    assert app.page.locator('#nav a.tab[data-id=biznes]').count()==1
+    app.go('start'); assert app.page.locator('a[href="#/biznes/lic/sluch"]').count()>=1
+    app.click('#modechip'); app.click('#login [data-m=ogolny]')
+    assert app.js("S.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=biznes]').count()==0
+    app.page.reload(); app.page.wait_for_selector('#view h1')
+    assert app.page.locator('#login').count()==0
 
 @scenario
 def historia(new):

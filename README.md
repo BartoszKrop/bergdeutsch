@@ -10,6 +10,12 @@ Seria rośnie, gdy zrobisz cel dzienny (domyślnie 30 odpowiedzi, zmiana w Ustaw
 
 Ranking jak w szachach: test dnia (jedna próba, te same pytania dla obu profili) go podnosi lub obniża, dzień bez testu go zmniejsza. Do tego kontrakt na serię ze stawką, szacunek słówek w głowie, sprint na czas, rekordy i tabela profili.
 
+## Tryb nauki
+Po wejściu na profil wybierasz „Ogólny niemiecki” albo „SGH” (zapisuje się w profilu). Zmiana: przycisk u góry. Tryb zmienia zakładki i ekran startowy, a słówka i postępy są wspólne.
+
+## SGH: własne nagrania
+Słuchanie → Moje nagrania: dodajesz pliki mp3 z telefonu. Zostają w przeglądarce (IndexedDB), bo repozytorium jest publiczne. Do nagrań są pytania egzaminacyjne i miejsce na odpowiedzi.
+
 ## Gry
 
 Łączenie par (1–6 osób), pojedynek 1 na 1 na podzielonym ekranie, Bomba (2–8 osób), Przetrwanie i Sprint. Wszystko na jednym telefonie.

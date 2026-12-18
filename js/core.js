@@ -35,7 +35,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=6;
+const SAVE_V=7;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -62,6 +62,7 @@ function migrate(S){
   if((S.v||0)<4) S.story ??= {done:{},tone:{},notes:[]};
   if((S.v||0)<5){ S.pron ??= {}; S.voice ??= ''; S.autoRate ??= true; }
   if((S.v||0)<6 && S.theme==='auto') S.theme='light';
+  if((S.v||0)<7) S.mode ??= '';   // '' = jeszcze nie wybrano, 'ogolny' albo 'sgh'
   S.v=SAVE_V;
   return S;
 }
