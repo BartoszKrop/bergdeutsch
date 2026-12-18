@@ -229,3 +229,6 @@ body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;c
 .chips.bank.sticky button{min-height:36px;font-size:.92rem}
 .chips.bank.sticky{gap:5px;padding:6px 4px;max-height:26vh}
 .chips.bank.sticky button{min-height:30px;padding:2px 9px;font-size:.84rem;border-radius:10px}
+.qaw{display:grid;gap:10px}.qaw textarea{width:100%}
+.qaw .model{background:color-mix(in srgb,var(--warm,var(--acc)) 12%,transparent);border-radius:12px;padding:8px 12px}.qaw .model p{margin:2px 0 0}
+@media(min-width:720px){.qaw{grid-template-columns:1fr 1fr}}

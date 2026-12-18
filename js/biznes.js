@@ -258,23 +258,23 @@ const presetFor=name=>(E.recQs.find(p=>p.match.test(name))||E.recQs[E.recQs.leng
 async function recView(lv,id){
   const b=`biznes/${lv}`;
   let all; try{ all=await idbDo('readonly',s=>s.getAll()); }catch(e){ view.innerHTML=head('Moje nagrania','',b)+'<p class="note">Ta przeglądarka nie pozwala zapisać plików na urządzeniu.</p>'; return; }
-  const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,builtin:true}:all.find(r=>r.id===+id);
+  const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,qs:bi.qs,builtin:true}:all.find(r=>r.id===+id);
   if(!x){
     view.innerHTML=head('Moje nagrania','Nagrania egzaminacyjne oraz Twoje własne pliki mp3 (zostają tylko na tym urządzeniu).',b)+
       `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
-      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),esc(E.recQs.find(p=>p.id===f.preset).title),badge('r:'+f.id))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title),badge('r:'+r.id))).join(''))+
+      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),esc(f.qs?'3 pytania z wzorcowymi odpowiedziami':E.recQs.find(p=>p.id===f.preset).title),badge('r:'+f.id))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title),badge('r:'+r.id))).join(''))+
       '<p class="muted">'+esc(E.recSource)+'</p>';
     $('#file').onchange=async e=>{ for(const f of e.target.files) await idbDo('readwrite',s=>s.add({name:f.name,blob:f,preset:presetFor(f.name)}));
       toast('Dodano: '+e.target.files.length); recView(lv); };
     return;
   }
-  const p=E.recQs.find(q=>q.id===x.preset), url=x.builtin?x.src:URL.createObjectURL(x.blob), key='r:'+x.id;
+  const p=x.qs?{qs:x.qs}:E.recQs.find(q=>q.id===x.preset), url=x.builtin?x.src:URL.createObjectURL(x.blob), key='r:'+x.id;
   view.innerHTML=head(esc(x.name.replace(/\.[^.]+$/,'')),'Na egzaminie słuchasz dwa razy i odpowiadasz pełnymi zdaniami.',b+'/nagr')+
     `<div class="card"><audio controls src="${url}"></audio>
       ${x.builtin?`<p class="muted">${esc(E.recSource)}</p>`:''}<label class="muted" ${x.builtin?'hidden':''}>Pytania: <select id="preset">${E.recQs.map(q=>`<option value="${q.id}" ${q.id===x.preset?'selected':''}>${esc(q.title)}</option>`).join('')}</select></label></div>`+
-    p.qs.map(([q,a],i)=>`<div class="card"><p><b>${i+1}. ${esc(q)}</b></p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}">${esc(B().d[key+':'+i]||'')}</textarea>
-      ${a?`<p class="model" data-a hidden>${esc(a)}</p><label class="check" data-a hidden><input type="checkbox" data-c><span>Moja odpowiedź ma to samo</span></label>`:''}</div>`).join('')+
-    (p.qs.some(q=>q[1])?'<button class="btn primary" id="show">Pokaż wzorcowe odpowiedzi</button> <button class="btn" id="rate" hidden>Zapisz wynik</button>'
+    p.qs.map(([q,a],i)=>`<div class="card qacard"><p><b>${i+1}. ${esc(q)}</b></p><div class="qaw"><textarea lang="de" rows="5" data-q="${i}" aria-label="Odpowiedź ${i+1}">${esc(B().d[key+':'+i]||'')}</textarea>
+      ${a?`<div class="model" data-a hidden><small class="muted">Jak bym odpowiedział:</small><p>${esc(a)}</p></div>`:''}</div>${a?`<label class="check" data-a hidden><input type="checkbox" data-c><span>Moja odpowiedź ma to samo</span></label>`:''}</div>`).join('')+
+    (p.qs.some(q=>q[1])?'<button class="btn primary" id="show">Pokaż wzorcowe odpowiedzi (jak bym odpowiedział)</button> <button class="btn" id="rate" hidden>Zapisz wynik</button>'
       :'<p class="muted">Dla tego nagrania nie mam wzoru. Po odsłuchaniu porównaj odpowiedzi ze swoimi notatkami albo wklej je do sprawdzenia.</p>')+
     `<div class="row"><button class="btn" id="send">Skopiuj odpowiedzi do sprawdzenia</button>${x.builtin?'':'<button class="btn" id="del">Usuń nagranie</button>'}</div>`;
   $$('[data-q]').forEach(t=>t.oninput=()=>{ B().d[key+':'+t.dataset.q]=t.value; save(); });
@@ -286,7 +286,7 @@ async function recView(lv,id){
 }
 
 /* streszczenie = relacja z tekstu („autor informuje, wspomina, omawia”), a nie skrócona wersja */
-const scheme=()=>`<details class="card" open><summary><b>Jak streszczać: relacjonuj, nie skracaj</b></summary>
+const scheme=()=>`<details class="card"><summary><b>Jak streszczać: relacjonuj, nie skracaj</b></summary>
   <p class="muted">Nie przepisujesz tekstu w krótszej wersji. Piszesz po kolei, co autor mówi.</p>
   <ol class="scheme"><li><b>Wstęp:</b> Der Text, der von … geschrieben wurde, mit dem Titel „…“, auf der Seite … handelt von …</li>
   <li><b>Zunächst</b> informiert der Autor uns über …</li>
