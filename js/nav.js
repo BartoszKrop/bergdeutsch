@@ -78,7 +78,7 @@
   const LOGO0=$('.logo').innerHTML;
   function applyMode(){
     const sgh=S.mode==='sgh'; document.body.dataset.mode=sgh?'sgh':'ogolny';
-    const lg=$('.logo'); lg.innerHTML=sgh?icon('M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18')+'Wirtschaftsdeutsch':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
+    const lg=$('.logo'); lg.innerHTML=sgh?icon('M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18')+'<span class="lt">Wirtschaftsdeutsch</span>':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
     document.title=sgh?'Wirtschaftsdeutsch SGH':'Bergdeutsch';
   }
   window.applyMode=applyMode;
