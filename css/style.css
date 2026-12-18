@@ -224,3 +224,4 @@ body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(
 .logo svg{flex:0 0 28px}
 body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;clip-path:none;-webkit-mask:none;mask:none;border-radius:2px}
 @media(max-width:480px){body[data-mode=sgh] .logo{font-size:1rem;gap:6px}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}body[data-mode=sgh] .hud span[title="dni z rzędu"]{display:none}}
+.scheme{margin:8px 0 8px 20px}.scheme li{margin:4px 0}
