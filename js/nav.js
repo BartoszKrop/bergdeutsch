@@ -74,7 +74,7 @@
   on('routed',mark);
 
   /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */
-  const MODES={ogolny:'Ogólny',sgh:'SGH'};
+  const MODES={ogolny:'Codzienny',sgh:'Biznesowy'};
   const LOGO0=$('.logo').innerHTML;
   function applyMode(){
     const sgh=S.mode==='sgh'; document.body.dataset.mode=sgh?'sgh':'ogolny';
@@ -82,13 +82,13 @@
     document.title=sgh?'Wirtschaftsdeutsch SGH':'Bergdeutsch';
   }
   window.applyMode=applyMode;
-  const chip=()=>{ const c=$('#modechip'); if(c) c.textContent=MODES[S.mode]||'Tryb'; };
+  const chip=()=>{ const c=$('#modechip'); if(c) c.textContent=(MODES[S.mode]||'Tryb')+' ⇄'; };
   $('#top .hud').insertAdjacentHTML('afterbegin','<button id="modechip" class="chip" aria-label="Zmień tryb nauki"></button>');
   function pickMode(first){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
-    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Możesz to zmienić w każdej chwili przyciskiem u góry.</p>
-      <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Ogólny niemiecki<br><small>rozmowa, słówka, życie na miejscu</small></button>
-      <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">SGH<br><small>niemiecki biznesowy i egzamin</small></button>
+    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Zmienisz to w każdej chwili przyciskiem u góry (z ⇄) lub w Ustawieniach.</p>
+      <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Niemiecki codzienny<br><small>rozmowa, słówka, życie na miejscu</small></button>
+      <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">Niemiecki biznesowy (SGH)<br><small>egzamin z niemieckiego, Wirtschaftsdeutsch</small></button>
       ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}</div>`;
     const done=m=>{ box.remove(); if(!m) return; S.mode=m; save(); buildNav(); chip(); applyMode(); mark();
       location.hash=m==='sgh'?'#/sghstart':'#/start'; route(); };
@@ -96,6 +96,8 @@
     const c=box.querySelector('#mclose'); if(c) c.onclick=()=>done(null);
   }
   $('#modechip').onclick=()=>pickMode(false);
+  on('render:settings',()=>view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Tryb nauki</h2><p class="muted">Teraz: ${S.mode==='sgh'?'niemiecki biznesowy (SGH)':'niemiecki codzienny'}.</p><button class="btn primary" id="modebtn">Zmień tryb</button></section>`));
+  document.addEventListener('click',e=>{ if(e.target.id==='modebtn'||e.target.id==='modeback') pickMode(false); });
   chip(); applyMode(); mark();
   // w trybie SGH „Start” prowadzi do własnego startu
   on('route',name=>{ if(S.mode==='sgh' && (!name||name==='start')) location.replace('#/sghstart'); });
