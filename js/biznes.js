@@ -101,10 +101,10 @@ function listenView(lv,id){
 const sumTask=x=>`Streść po niemiecku ten artykuł (ok. 180 słów własnego tekstu): ${x.pl}`;
 function summaryView(lv,id){
   const b=`biznes/${lv}`, x=E.summaries.find(s=>s.id===id);
-  if(!x){ view.innerHTML=head('Streszczenie','Artykuły są krótsze niż na egzaminie (tam ok. 500 słów).',b)+grid(list(E.summaries,b+'/stresz','s:')); return; }
+  if(!x){ view.innerHTML=head('Streszczenie','Relacjonujesz, co pisze autor. Artykuły są krótsze niż na egzaminie (tam ok. 500 słów).',b)+grid(list(E.summaries,b+'/stresz','s:')); return; }
   view.innerHTML=head(esc(x.title),lv==='lic'?'Napisz ok. 180 słów po niemiecku.':'Napisz co najmniej 200 słów po niemiecku.',b+'/stresz')+
     `<div class="card"><p style="white-space:pre-line">${esc(x.pl)}</p></div>
-    <p class="muted">Przydatne: Der Artikel handelt von … · Zunächst wird berichtet, dass … · Außerdem … · Zum Schluss …</p>`+
+    ${scheme()}`+
     draftBox('s:'+x.id,'Twoje streszczenie')+reveal(x.model,x.points);
   bindDraft('s:'+x.id,sumTask(x)); bindReveal('s:'+x.id);
 }
@@ -151,9 +151,9 @@ function topicsView(lv,id){
 }
 function pressView(lv,id){
   const b=`biznes/${lv}`, x=E.listening.find(l=>l.id===id);
-  if(!x){ view.innerHTML=head('Tekst prasowy','Przeczytaj, streść własnymi słowami i powiedz, co o tym myślisz.',b)+grid(list(E.listening,b+'/prasa')); return; }
+  if(!x){ view.innerHTML=head('Tekst prasowy','Przeczytaj, zrelacjonuj, co pisze autor, i powiedz, co o tym myślisz.',b)+grid(list(E.listening,b+'/prasa')); return; }
   view.innerHTML=head(esc(x.title),'Najpierw przeczytaj, potem mów.',b+'/prasa')+`<div class="card"><p>${tap(x.text)}</p></div>
-    <p class="muted">Der Text handelt von … · Meiner Meinung nach … · Einerseits …, andererseits …</p>`+
+    ${scheme()}<p class="muted">Potem opinia: Meiner Meinung nach … · Einerseits …, andererseits …</p>`+
     oralBox('Worum geht es im Text und wie ist Ihre Meinung dazu?','p:'+x.id);
   bindDraft('p:'+x.id,'Omów ustnie tekst i wyraź opinię: '+x.text);
 }
@@ -284,6 +284,15 @@ async function recView(lv,id){
   const dl=$('#del'); if(dl) dl.onclick=async()=>{ if(!confirm('Usunąć to nagranie z urządzenia?')) return; await idbDo('readwrite',s=>s.delete(x.id)); location.hash='#/'+b+'/nagr'; };
 }
 
+/* streszczenie = relacja z tekstu („autor informuje, wspomina, omawia”), a nie skrócona wersja */
+const scheme=()=>`<details class="card" open><summary><b>Jak streszczać: relacjonuj, nie skracaj</b></summary>
+  <p class="muted">Nie przepisujesz tekstu w krótszej wersji. Piszesz po kolei, co autor mówi.</p>
+  <ol class="scheme"><li><b>Wstęp:</b> Der Text, der von … geschrieben wurde, mit dem Titel „…“, auf der Seite … handelt von …</li>
+  <li><b>Zunächst</b> informiert der Autor uns über …</li>
+  <li><b>Dann</b> bespricht der Autor … · <b>Außerdem</b> erwähnt er, dass …</li>
+  <li><b>Zum Schluss</b> werden wir informiert, dass …</li></ol>
+  <p class="muted">Czasowniki: informieren über · erwähnen · besprechen · beschreiben · nennen · betonen · hinweisen auf · zu dem Schluss kommen</p></details>`;
+
 /* ---------- tryb SGH: start i trzy części egzaminu ---------- */
 const sum=a=>a.reduce((n,[,p])=>n+p,0);
 const COLS='<svg class="cols" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14L180 1l180 13z"/>'+[26,76,126,176,226,276,326].map(x=>`<rect x="${x-9}" y="19" width="18" height="38" rx="2"/>`).join('')+'<rect x="0" y="57" width="360" height="7"/></svg>';
@@ -311,7 +320,7 @@ function sghPart(kind){
   const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
   const T={
     ustna:['Część ustna',`${sum(f.oral)} pkt. Autoprezentacja, omówienie tekstu i temat z programu.`,
-      lv==='lic'?[[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz',f.oral[0][1]],[`${b}/prasa`,'Tekst prasowy','Przeczytaj niemiecki tekst, streść go i omów',f.oral[1][1]],[`${b}/tematy`,'Temat z programu',E.topics.length+' tematów gospodarczych, na egzaminie losujesz jeden z dwóch',f.oral[2][1]]]
+      lv==='lic'?[[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz',f.oral[0][1]],[`${b}/prasa`,'Tekst prasowy','Przeczytaj niemiecki tekst, zrelacjonuj go i omów',f.oral[1][1]],[`${b}/tematy`,'Temat z programu',E.topics.length+' tematów gospodarczych, na egzaminie losujesz jeden z dwóch',f.oral[2][1]]]
       :[[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz',f.oral[0][1]],[`${b}/tematy`,'Pytania problemowe',E.topics.length+' tematów gospodarczych',f.oral[1][1]],[`${b}/tlum`,'Tłumaczenie','Z polskiego, ok. 120 słów',f.oral[2][1]]]],
     pisemna:['Część pisemna',`${sum(f.written.slice(1))} pkt. Luki, streszczenie i pismo.`,
       [[`${b}/luki`,'Luki w tekście','10 luk, 15 słów do wyboru',f.written[1][1]],[`${b}/stresz`,'Streszczenie','Polski artykuł, niemiecki tekst',f.written[2][1]],[`${b}/pisma`,'Pisma','Anfrage, Mängelrüge, Angebot i odpowiedzi',f.written[3][1]]]],
