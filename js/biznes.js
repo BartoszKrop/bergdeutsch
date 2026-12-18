@@ -201,6 +201,16 @@ function mgrWords(){
   view.innerHTML=head('Słówka do magisterki','Te same fiszki i powtórki co w reszcie aplikacji.','biznes/mgr')+
     grid(VOCAB.filter(d=>d.id.startsWith('mgr-')).map(d=>tile('#/slowka/'+d.id,esc(d.name.replace('Mgr: ','')),deckWords(d.id).length+' słówek')).join(''));
 }
+/* słówka z tematów ustnych: ta sama lista, co w kartach tematów, w jednym miejscu */
+function topicWords(lv,id){
+  const b=`biznes/${lv}`;
+  view.innerHTML=head('Słówka z tematów','Wszystkie słówka z tematów ustnych. Stuknij głośnik, żeby usłyszeć.',S.mode==='sgh'?'sghstart':b)+
+    '<input id="q" class="search" placeholder="Szukaj…" aria-label="Szukaj słówka">'+
+    E.topics.filter(t=>t.words&&t.words.length).map(t=>`<section class="card tw" data-t="${esc(fold(t.title+' '+t.words.map(w=>w.join(' ')).join(' ')))}"><h2>${esc(t.title)}</h2>
+      <ul class="words">${t.words.map(([de,pl])=>`<li><div><b>${esc(de)}</b><small>${esc(pl)}</small></div><button class="icon say" data-s="${esc(de.replace(/^(der|die|das) /,''))}" aria-label="Posłuchaj">${icon('M5 9v6h4l5 4V5L9 9zM17 8a5 5 0 010 8')}</button></li>`).join('')}</ul></section>`).join('');
+  $$('.say').forEach(x=>x.onclick=()=>speakAll(x.dataset.s));
+  $('#q').oninput=e=>{ const q=fold(e.target.value); $$('.tw').forEach(c=>c.hidden=!!q&&!c.dataset.t.includes(q)); };
+}
 function mgrSentences(){
   const items=shuffle(M.sentences).slice(0,10);
   quizRun({title:'Zdania z lukami',back:'biznes/mgr',items,render:(box,s,end)=>{
@@ -274,9 +284,55 @@ async function recView(lv,id){
   const dl=$('#del'); if(dl) dl.onclick=async()=>{ if(!confirm('Usunąć to nagranie z urządzenia?')) return; await idbDo('readwrite',s=>s.delete(x.id)); location.hash='#/'+b+'/nagr'; };
 }
 
-const PAGES={nagr:recView,luki:gapsView,sluch:listenView,stresz:summaryView,pisma:lettersView,auto:introView,tematy:topicsView,prasa:pressView,tlum:translView,proba:mockView,
+/* ---------- tryb SGH: start i trzy części egzaminu ---------- */
+const sum=a=>a.reduce((n,[,p])=>n+p,0);
+const COLS='<svg class="cols" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14L180 1l180 13z"/>'+[26,76,126,176,226,276,326].map(x=>`<rect x="${x-9}" y="19" width="18" height="38" rx="2"/>`).join('')+'<rect x="0" y="57" width="360" height="7"/></svg>';
+const sghLv=()=>E.formats[S.sghLv]?S.sghLv:'lic';
+const ptile=(href,t,d,pts)=>`<a class="card tile ptile" href="${href}"><span class="pts">${pts} pkt</span><h3>${t}</h3><p>${d}</p></a>`;
+function sghHome(){
+  const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
+  const table=(t,rows)=>`<h2>${t}</h2><table><tbody>${rows.map(([n,p])=>`<tr><td>${esc(n)}</td><td>${p} pkt</td></tr>`).join('')}</tbody></table>`;
+  const parts=[['ustna','Część ustna',sum(f.oral),lv==='lic'?'Autoprezentacja · tekst prasowy · temat':'Autoprezentacja · pytanie problemowe · tłumaczenie'],
+    ['pisemna','Część pisemna',sum(f.written.slice(1)),'Luki · streszczenie · pismo'],
+    ['slucha','Słuchanie',f.written[0][1],'Nagranie i pytania, nagrania z egzaminów']];
+  view.innerHTML=`<section class="shero"><div><small>SGH · egzamin końcowy z niemieckiego</small><h1>Wirtschaftsdeutsch</h1><p>${esc(f.note)}</p>
+    <div class="seg" id="lvseg"><button data-lv="lic" class="${lv==='lic'?'on':''}">Licencjat</button><button data-lv="mgr" class="${lv==='mgr'?'on':''}">Magisterka</button></div></div>${COLS}</section>
+    <div class="parts">${parts.map(([r,t,pts,d])=>ptile('#/'+r,t,esc(d),pts)).join('')}</div>
+    <a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a>
+    <h2 class="sec">Powtórka</h2>`+
+    grid(tile('#/slowka','Słówka','Ta sama baza co w ogólnym niemieckim')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+(lv==='mgr'?
+      tile(`#/${b}/slowka`,'Słówka magisterskie','Fiszki z przykładami')+tile(`#/${b}/zdania`,'Zdania z lukami',M.sentences.length+' zdań')+
+      tile(`#/${b}/czasowniki`,'Czasowniki','Odmiana i rekcja')+tile(`#/${b}/tabele`,'Tabele','Gramatyka w pigułce')+
+      tile(`#/${b}/teksty`,'Teksty z pliku','Wczytaj własne teksty z lukami'):''))+
+    `<details class="card"><summary>Jak wygląda egzamin</summary>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details>`;
+  $$('#lvseg button').forEach(x=>x.onclick=()=>{ S.sghLv=x.dataset.lv; save(); sghHome(); });
+}
+function sghPart(kind){
+  const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
+  const T={
+    ustna:['Część ustna',`${sum(f.oral)} pkt. Autoprezentacja, omówienie tekstu i temat z programu.`,
+      lv==='lic'?[[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz',f.oral[0][1]],[`${b}/prasa`,'Tekst prasowy','Przeczytaj niemiecki tekst, streść go i omów',f.oral[1][1]],[`${b}/tematy`,'Temat z programu',E.topics.length+' tematów gospodarczych, na egzaminie losujesz jeden z dwóch',f.oral[2][1]]]
+      :[[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz',f.oral[0][1]],[`${b}/tematy`,'Pytania problemowe',E.topics.length+' tematów gospodarczych',f.oral[1][1]],[`${b}/tlum`,'Tłumaczenie','Z polskiego, ok. 120 słów',f.oral[2][1]]]],
+    pisemna:['Część pisemna',`${sum(f.written.slice(1))} pkt. Luki, streszczenie i pismo.`,
+      [[`${b}/luki`,'Luki w tekście','10 luk, 15 słów do wyboru',f.written[1][1]],[`${b}/stresz`,'Streszczenie','Polski artykuł, niemiecki tekst',f.written[2][1]],[`${b}/pisma`,'Pisma','Anfrage, Mängelrüge, Angebot i odpowiedzi',f.written[3][1]]]],
+    slucha:['Słuchanie',`${f.written[0][1]} pkt. Jedno nagranie z radia i pytania.`,
+      [[`${b}/sluch`,'Zadania ze słuchania','Nagranie i pytania',f.written[0][1]],[`${b}/nagr`,'Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami oraz Twoje własne mp3',f.written[0][1]]]]
+  }[kind];
+  view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="parts">${T[2].map(([h,t,d,p])=>ptile('#/'+h,t,d,p)).join('')}</div>`+
+    (kind==='pisemna'?`<a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a>`:'');
+}
+ROUTES.sghstart=sghHome; ROUTES.ustna=()=>sghPart('ustna'); ROUTES.pisemna=()=>sghPart('pisemna'); ROUTES.slucha=()=>sghPart('slucha');
+/* „wróć” z podstrony egzaminu prowadzi do właściwej części, nie do starego spisu */
+const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a.back');
+  if(!a||S.mode!=='sgh'||!/^#\/biznes\/(lic|mgr)$/.test(a.getAttribute('href'))) return;
+  e.preventDefault(); location.hash='#/'+(PART_OF[location.hash.split('/')[3]]||'pisemna'); },true);
+
+const PAGES={slownik:topicWords,nagr:recView,luki:gapsView,sluch:listenView,stresz:summaryView,pisma:lettersView,auto:introView,tematy:topicsView,prasa:pressView,tlum:translView,proba:mockView,
   slowka:mgrWords,zdania:mgrSentences,czasowniki:mgrVerbs,tabele:mgrTables,teksty:(lv,id)=>mgrTexts(id)};
 ROUTES.biznes=(lv,page,...rest)=>{
+  if(S.mode==='sgh' && (!E.formats[lv]||!PAGES[page])){ if(E.formats[lv]) S.sghLv=lv; return location.replace('#/sghstart'); }
   if(!E.formats[lv]) return hub();
   if(!PAGES[page]) return level(lv);
   PAGES[page](lv,...rest);

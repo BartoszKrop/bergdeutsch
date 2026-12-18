@@ -27,6 +27,10 @@
     rozumienie:['Rozumienie','M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.5'],
     wymowa:['Wymowa','M8 9v6M12 5v14M16 8v8M4 11v2M20 11v2'],
     namiejscu:['Na miejscu','M12 21s7-6.5 7-11.5a7 7 0 10-14 0C5 14.500 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z'],
+    sghstart:['Start','M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],
+    ustna:['Ustna','M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3'],
+    pisemna:['Pisemna','M4 20h16M6 16l10-10 3 3-10 10H6z'],
+    slucha:['Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
     historia:['Historia','M6 3h12v18l-6-4-6 4z']
   }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
 
@@ -41,7 +45,7 @@
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };
   // tryb nauki: zakładki zależą od wyboru „Ogólny niemiecki” albo „SGH”
-  const TABS_BY={ogolny:['start','ucz','mow','gry','gramatyka','profil'], sgh:['start','biznes','ucz','mow','gry','profil']};
+  const TABS_BY={ogolny:['start','ucz','mow','gry','gramatyka','profil'], sgh:['sghstart','ustna','pisemna','slucha','ucz','profil']};
   const tabs=()=>TABS_BY[S.mode==='sgh'?'sgh':'ogolny'];
   const groupOf=id=>tabs().find(t=>GROUPS[t]?.items[id]) || id;
 
@@ -63,13 +67,21 @@
   const mark=()=>{
     const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
-    const id=gameIds.includes(name)?'gry':name==='test'?'start':name;
+    const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
+    const id=gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name;
     $$('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?groupOf(id):id)));
   };
   on('routed',mark);
 
   /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */
   const MODES={ogolny:'Ogólny',sgh:'SGH'};
+  const LOGO0=$('.logo').innerHTML;
+  function applyMode(){
+    const sgh=S.mode==='sgh'; document.body.dataset.mode=sgh?'sgh':'ogolny';
+    const lg=$('.logo'); lg.innerHTML=sgh?icon('M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18')+'Wirtschaftsdeutsch':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
+    document.title=sgh?'Wirtschaftsdeutsch SGH':'Bergdeutsch';
+  }
+  window.applyMode=applyMode;
   const chip=()=>{ const c=$('#modechip'); if(c) c.textContent=MODES[S.mode]||'Tryb'; };
   $('#top .hud').insertAdjacentHTML('afterbegin','<button id="modechip" class="chip" aria-label="Zmień tryb nauki"></button>');
   function pickMode(first){
@@ -78,21 +90,17 @@
       <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Ogólny niemiecki<br><small>rozmowa, słówka, życie na miejscu</small></button>
       <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">SGH<br><small>niemiecki biznesowy i egzamin</small></button>
       ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}</div>`;
-    const done=m=>{ box.remove(); if(!m) return; S.mode=m; save(); buildNav(); chip(); mark();
-      location.hash=m==='sgh'?'#/biznes':'#/start'; route(); };
+    const done=m=>{ box.remove(); if(!m) return; S.mode=m; save(); buildNav(); chip(); applyMode(); mark();
+      location.hash=m==='sgh'?'#/sghstart':'#/start'; route(); };
     box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>done(b.dataset.m));
     const c=box.querySelector('#mclose'); if(c) c.onclick=()=>done(null);
   }
   $('#modechip').onclick=()=>pickMode(false);
-  chip(); mark();
+  chip(); applyMode(); mark();
+  // w trybie SGH „Start” prowadzi do własnego startu
+  on('route',name=>{ if(S.mode==='sgh' && (!name||name==='start')) location.replace('#/sghstart'); });
   if(ME && !S.mode) document.addEventListener('DOMContentLoaded',()=>pickMode(true));
   window.pickMode=pickMode;
 })();
 /* na starcie seria i cel są już w pasku nad kartą "Dziś" */
 on('routed',name=>document.body.classList.toggle('at-start',(name||'start')==='start'));
-/* w trybie SGH start pokazuje skróty do egzaminu */
-on('render:start',()=>{
-  if(S.mode!=='sgh') return;
-  const t=$('.today'); if(!t) return;
-  t.insertAdjacentHTML('afterend',`<section class="card"><h2>SGH</h2><div class="row"><a class="btn primary" href="#/biznes/lic/sluch">Słuchanie</a><a class="btn" href="#/biznes/lic/luki">Luki</a><a class="btn" href="#/biznes/lic/pisma">Pisma</a><a class="btn" href="#/biznes/lic/tematy">Ustny</a><a class="btn" href="#/biznes/lic/proba">Próbny egzamin</a></div></section>`);
-});
