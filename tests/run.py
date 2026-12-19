@@ -465,6 +465,57 @@ def import_materialow(new):
 
 
 @scenario
+def import_z_worda(new):
+    # format jak z Gemini wklejony z Worda: tytuł bez „#”, brak pustych linii, zbłąkany wiersz tabeli, kilka bloków pod rząd
+    app = new()
+    app.go('import')
+    box = lambda k: app.page.locator('[data-k="%s"]' % k)
+    box('dialogs').locator('textarea').fill('Pierwszy | Urząd\nDu|Grüezi!|Dzień dobry!\n|---|w Vaduz. Ma pan umowę?\nSB|Guten Tag.|Dzień dobry.\nDrugi | Sklep\nDu|Hallo.|Cześć.\nVerkäufer|Grüezi.|Dzień dobry.')
+    box('dialogs').locator('[data-add]').click()
+    assert app.js("DLG.filter(d=>d.title==='Pierwszy'&&d.lines.length===2).length")==1 and app.js("DLG.filter(d=>d.title==='Drugi'&&d.lines.length===2).length")==1
+    box('listenOwn').locator('textarea').fill('Tekst A\nDer Zug fährt ab.\nFrage: Was? | Antwort: Der Zug.\nFrage: Wann? | Antwort: Jetzt.\nTekst B\nEs regnet stark.\nFrage: Wie ist das Wetter? | Antwort: Regen.')
+    box('listenOwn').locator('[data-add]').click()
+    assert app.js("EXAM.listening.filter(l=>l.own&&['Tekst A','Tekst B'].includes(l.title)).length")==2
+
+
+@scenario
+def import_docx(new):
+    app = new()
+    app.go('import')
+    app.page.set_input_files('#docf', __import__('os').path.join(__import__('os').path.dirname(__file__),'fixtures','gem-partie-1-10.docx'))
+    app.page.wait_for_function("document.querySelector('#docr')&&document.querySelector('#docr').textContent.startsWith('Wczytano:')", timeout=8000)
+    assert app.js("S.bank.length")==222 and app.js("S.custom.length")==85 and app.js("S.dialogs.length")==11 and app.js("S.questions.length")==46 and app.js("S.listenOwn.length")==10
+
+
+@scenario
+def synchronizacja_repo(new):
+    import base64, json as _json
+    app = new()
+    puts = []
+    remote = {'bank': [], 'dialogs': [], 'questions': [{'de': 'Wie alt bist du?', 'pl': 'Ile masz lat?'}], 'listenOwn': [], 'words': [{'de': 'die Zwischenwand', 'pl': 'przepierzenie', 'ex': 'Die Zwischenwand ist dünn.'}]}
+    def handler(route):
+        req = route.request
+        if req.method == 'GET':
+            route.fulfill(json={'sha': 'abc', 'content': base64.b64encode(_json.dumps(remote).encode()).decode()})
+        else:
+            puts.append(_json.loads(req.post_data)); route.fulfill(json={'content': {}})
+    app.page.route('https://api.github.com/**', handler)
+    app.page.evaluate("localStorage.setItem('bergdeutsch.ghtoken','test-token')")
+    app.page.reload(); app.page.wait_for_timeout(800)
+    # pobranie: pytanie i słówko z repozytorium są widoczne
+    assert app.js("allQuestions().some(q=>q[0]==='Wie alt bist du?')")
+    assert app.js("allWords().some(w=>w.de==='die Zwischenwand')")
+    # zapis: import dialogu wysyła plik do repozytorium
+    app.go('import')
+    box = app.page.locator('[data-k="dialogs"]')
+    box.locator('textarea').fill('# Sync dialog | Test\nLena|Hoi!|Cześć!\nDu|Hoi, wie geht es dir?|Cześć, jak się masz?')
+    box.locator('[data-add]').click()
+    app.page.wait_for_timeout(2500)
+    assert puts and 'Sync dialog' in base64.b64decode(puts[-1]['content']).decode()
+    assert 'Wie alt bist du?' in base64.b64decode(puts[-1]['content']).decode()
+
+
+@scenario
 def tlumacz(new):
     app = new()
     app.go('start')

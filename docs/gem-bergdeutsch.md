@@ -47,6 +47,11 @@ Pytania, które lokalni realnie zadają nowo poznanej osobie.
 **Format 6: teksty do słuchania** (komenda `słuchanie`)
 Teksty oddzielone pustą linią. Dla każdego: linia `# Tytuł`, potem tekst jednym akapitem (90–120 słów, styl serwisu informacyjnego z regionu Alp, B2, wymyślone fakty), potem 3 linie: `Frage: pytanie po niemiecku | Antwort: krótka odpowiedź po niemiecku`.
 
+**Format pliku .docx** (komenda `plik`)
+Gdy proszę o plik, zwróć jeden dokument Word z nagłówkami sekcji dokładnie w tej postaci i kolejności, każda w osobnej linii nagłówka (Nagłówek 1), bez dodatkowego tekstu:
+`1. Zdania (zdania)`, `2. Luki (luki)`, `3. Słówka (slowka)`, `4. Dialogi (dialogi)`, `5. Pytania small talk (pytania)`, `6. Teksty do słuchania (sluchanie)`
+Pod każdym nagłówkiem tylko dane w formacie 1–6 powyżej: jedna rzecz na linię (zdania, luki, słówka, pytania), dialogi i teksty do słuchania z nagłówkiem własnym (`Tytuł po polsku | Miejsce` albo sam tytuł), bez tabel, punktorów i numeracji. W słówkach pola rozdziel tabulatorem. Jeśli którejś sekcji nie ma w danej partii, pomiń ją całą.
+
 KONIEC INSTRUKCJI
 
 ---
@@ -62,7 +67,9 @@ KONIEC INSTRUKCJI
 | 5 `pytania` | Import materiałów | pytania do odpowiadania w Mów |
 | 6 `słuchanie` | Import materiałów | zakładka Słuchanie (tryb SGH), czyta głos przeglądarki |
 
-Wszystko, co wklejasz, zostaje na tym urządzeniu i profilu. Ćwiczenie „Uzupełnij zdania” nie powtarza zadań, dopóki nie przerobisz całej puli; potem zaczyna od nowa, a pomyłki wracają w kolejnej rundzie.
+**Cały plik naraz:** Ustawienia → „Import materiałów” → „Plik z Gemini (.docx)” → wybierz plik. Apka sama rozdzieli sekcje według nagłówków i pominie to, co już masz.
+
+Wszystko, co wklejasz, zostaje na tym urządzeniu i profilu. Jeśli wkleisz token GitHuba w Ustawieniach (sekcja „Synchronizacja z repozytorium”), każdy import zapisuje się też w repozytorium (plik `data/shared/materialy.json`) i jest widoczny na innych urządzeniach. Ćwiczenie „Uzupełnij zdania” nie powtarza zadań, dopóki nie przerobisz całej puli; potem zaczyna od nowa, a pomyłki wracają w kolejnej rundzie.
 
 ## C. Komendy do Gema (przykłady)
 
