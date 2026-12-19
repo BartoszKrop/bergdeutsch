@@ -12,10 +12,8 @@ const badge=key=>{ const r=B().ok[key]; return r?`<span class="muted">Ostatnio: 
 const lab=x=>x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
 const list=(items,base,key)=>items.map(x=>tile(`#/${base}/${x.id}`,esc(x.title),lab(x)+(x.d||''),key?badge(key+x.id):'')).join('');
 const grid=html=>`<div class="grid">${html}</div>`;
-const speakAll=(text,slow)=>{ if(!('speechSynthesis' in window)) return toast('Ta przeglądarka nie czyta na głos.');
-  speechSynthesis.cancel();
-  (text.match(/[^.!?]+[.!?]*/g)||[text]).forEach(s=>{ const u=new SpeechSynthesisUtterance(s.trim()); u.lang='de-DE'; u.rate=slow?0.7:S.rate;
-    const v=germanVoice(); if(v) u.voice=v; speechSynthesis.speak(u); }); };
+const speakAll=(text,slow)=>{ const k=vnorm(text); if(typeof VOICE_HASH!=='undefined'&&VOICE_HASH.has(vhash(k))) return speak(k,slow);
+  speakSeq(text.match(/[^.!?]+[.!?]*/g)||[text],slow); };
 
 /* pole na dłuższy tekst: zapisuje szkic, liczy słowa, pozwala wkleić do sprawdzenia */
 const draftBox=(key,label)=>`<textarea id="draft" lang="de" rows="10" aria-label="${label}" placeholder="${label}">${esc(B().d[key]||'')}</textarea>
@@ -97,7 +95,7 @@ function listenView(lv,id){
       <label class="check" data-a hidden><input type="checkbox" data-c><span>Moja odpowiedź ma to samo</span></label></div>`).join('')+
     '<button class="btn primary" id="show">Sprawdź odpowiedzi</button> <button class="btn" id="rate" hidden>Zapisz wynik</button>';
   if(x.audio){ const a=$('#aud'); $('#slow').onclick=()=>{ a.playbackRate=0.8; a.play(); }; $('#norm').onclick=()=>{ a.playbackRate=1; a.play(); }; }
-  else { $('#play').onclick=()=>speakAll(x.text); $('#slow').onclick=()=>speakAll(x.text,true); $('#stop').onclick=()=>speechSynthesis.cancel(); }
+  else { $('#play').onclick=()=>speakAll(x.text); $('#slow').onclick=()=>speakAll(x.text,true); $('#stop').onclick=()=>stopSpeak(); }
   $('#show').onclick=()=>{ $$('[data-a]').forEach(e=>e.hidden=false); $('#show').hidden=true; $('#rate').hidden=false; };
   $('#rate').onclick=()=>{ const n=$$('[data-c]').filter(c=>c.checked).length; mark('h:'+x.id,n,x.qs.length); track(x.qs.length); toast(`Zapisane: ${n}/${x.qs.length}`); };
 }

@@ -185,8 +185,8 @@ const vDialogi=id=>{
     $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;shown.clear();draw();});
     if(mode==='rev') return reverse();
     $$('[data-show]').forEach(b=>b.onclick=()=>{shown.add(+b.dataset.show);draw();});
-    $('#all').onclick=()=>{ if(!('speechSynthesis'in window)) return; speechSynthesis.cancel(); d.lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l.de);u.lang='de-DE';u.rate=S.rate;u.pitch=l.who==='Du'?0.9:1.15;speechSynthesis.speak(u);}); };
-    $('#stop').onclick=()=>speechSynthesis?.cancel();
+    $('#all').onclick=()=>speakSeq(d.lines);
+    $('#stop').onclick=()=>stopSpeak();
     $('#fin').onclick=()=>{gev('dlg');track(5);toast('+5 punktów');SES?sessionNext():go('dialogi');};
   };
   draw();

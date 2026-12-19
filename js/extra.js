@@ -149,7 +149,7 @@ function mediaControls(){
   set('play',()=>{ a.play(); window.speechSynthesis?.resume(); }); set('pause',()=>{ a.pause(); window.speechSynthesis?.pause(); }); set('stop',stopPlay);
   return a;
 }
-function stopPlay(){ if(!play) return; play.audio?.pause(); clearTimeout(play.t); play.lock?.release?.().catch(()=>{}); play=null; window.speechSynthesis?.cancel(); }
+function stopPlay(){ if(!play) return; play.audio?.pause(); clearTimeout(play.t); play.lock?.release?.().catch(()=>{}); play=null; stopSpeak(); }
 const vListen=()=>{
   view.innerHTML=head('Słuchanie','Najpierw polski, pauza na Twoją odpowiedź, potem niemiecki dwa razy. Działa jako tryb słuchawek. Na części telefonów, zwłaszcza iPhonie, wygaszenie ekranu może przerwać czytanie.')+`
   <div class="card"><label>Co odtwarzać<select id="src"><option value="phr">Rozmówki</option><option value="my">Moje słówka</option><option value="hard">Trudne słówka</option><option value="sent">Zdania</option>${VOCAB.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>
@@ -158,11 +158,11 @@ const vListen=()=>{
   const items=v=> v==='phr'?PHRASES.flatMap(([,t])=>lines(t)) : v==='sent'?SENT.map(s=>[s.de[0],s.pl]) : deckWords(v).filter(w=>w.de&&w.pl).map(w=>[w.de,w.pl]);
   $('#st').onclick=()=>stopPlay();
   $('#go').onclick=async()=>{
-    stopPlay(); if(!('speechSynthesis' in window)) return toast('Ta przeglądarka nie czyta na głos.');
+    stopPlay(); stopSpeak();
     const q=shuffle(items($('#src').value)); if(!q.length) return toast('Ta lista jest pusta.');
     const me=play={t:null,lock:null,audio:mediaControls()};
     navigator.wakeLock?.request('screen').then(l=>{ if(play===me) me.lock=l; else l.release(); }).catch(()=>{});
-    const talk=(text,lang,then)=>{ const u=new SpeechSynthesisUtterance(text); u.lang=lang; u.rate=lang==='de-DE'?S.rate:1; u.onend=()=>{ if(play===me) then(); }; u.onerror=u.onend; speechSynthesis.speak(u); };
+    const talk=(text,lang,then)=>say1(text,false,()=>{ if(play===me) then(); },lang);
     const wait=(ms,f)=>me.t=setTimeout(()=>{ if(play===me) f(); },ms);
     const next=i=>{ if(!$('#now')) return stopPlay(); const [de,pl]=q[i%q.length];
       $('#now').innerHTML=`<p class="prompt">${esc(pl)}</p><p class="model muted">…</p>`;
