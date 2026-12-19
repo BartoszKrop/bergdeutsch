@@ -414,7 +414,7 @@ def materialy_wygenerowane(new):
         app.click('#chk'); assert '10 z 10' in app.text('#res'), g
     # słuchanie z nagraniem neuronowym, bez syntezatora
     app.go('biznes/lic/sluch/h6')
-    app.page.wait_for_selector('audio[src="audio/gen-h6.mp3"]')
+    app.page.wait_for_selector('audio[src^="audio/gen-h6.mp3"]')
     assert app.page.locator('#norm').count() == 1 and app.page.locator('#play').count() == 0
     # streszczenie i tekst prasowy
     app.go('biznes/lic/stresz/s6'); assert 'Wygenerowane' in app.text('#view') and app.page.locator('#draft').count() == 1
