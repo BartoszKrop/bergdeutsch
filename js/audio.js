@@ -61,7 +61,7 @@ function speaking(tab='wymowa'){
     return;
   }
   if(tab==='pytania'){
-    const [q,pl]=one(lines(QUESTIONS));
+    const [q,pl]=one(allQuestions());
     frame(`<p class="prompt">${esc(q)} ${say(q)}</p><p class="muted">${esc(pl)}</p><textarea id="ans" lang="de" rows="4" aria-label="Twoja odpowiedź"></textarea>
       <div class="row">${SR?'<button class="btn primary" id="mic">Odpowiedz głosem</button>':''}<button class="btn" id="send">Skopiuj do oceny</button><button class="btn" id="next">Następne</button></div>`);
     speak(q); $('#next').onclick=()=>speaking(tab);

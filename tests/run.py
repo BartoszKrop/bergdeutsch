@@ -287,7 +287,7 @@ def nawigacja(new):
     for tab in ['start', 'ucz', 'mow', 'gry']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes'}  # biznes: tylko w trybie SGH
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes'}  # biznes: tylko w trybie SGH
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -430,11 +430,38 @@ def cwiczenie_zdania(new):
         app.page.locator('#cwo button[data-o="%s"]' % ans).click()
         app.page.wait_for_selector('#fb.fb-ok'); assert app.js("document.querySelectorAll('#cwfull .pa').length") >= 1
         assert 'Zrobione: 1 z 1' in app.text('#view') or True
+    # brak powtórek: po odpowiedzi to samo zadanie nie wraca w tej rundzie
+    app.go('gramatyka/cwicz'); app.page.wait_for_selector('#cwo button')
+    k = app.js("vhash(CW.cur.s.de)+CW.cur.kind+CW.cur.start")
+    app.page.locator('#cwo button[data-o="%s"]' % app.js("CW.cur.ans.toLowerCase()")).click(); app.page.wait_for_selector('#fb.fb-ok')
+    assert k in app.js("S.cwSeen")
+    # własne luki z opcjami
+    app.go('gramatyka/cwicz'); app.js("document.querySelector('details.card').open=true")
+    app.page.fill('#bk', 'Gestern {war/bin/habe} ich mit meinen Freunden im Kino.;Wczoraj byłem z przyjaciółmi w kinie.'); app.click('#bkgo')
+    app.page.locator('#cwm [data-m="free"]').click(); app.page.wait_for_selector('#cwo button')
+    assert app.js("CW.cur.kind") == 'free' and app.js("document.querySelectorAll('#cwo button').length") == 3
+    app.page.locator('#cwo button[data-o="war"]').click(); app.page.wait_for_selector('#fb.fb-ok')
+    assert 'Gestern war ich' in app.text('#cwfull')
     # własne zdania trafiają do puli
     app.go('gramatyka/cwicz'); n = app.js("CW.cands.length")
     app.js("document.querySelector('details.card').open=true")
     app.page.fill('#bk', 'Ich sehe den kleinen Hund im Garten.;Widzę małego psa w ogrodzie.'); app.click('#bkgo')
     app.page.wait_for_selector('#cwo button'); assert app.js("CW.cands.length") > n
+
+
+@scenario
+def import_materialow(new):
+    app = new()
+    app.go('import')
+    box = lambda k: app.page.locator('[data-k="%s"]' % k)
+    box('dialogs').locator('textarea').fill('# Test dialog | Test\nLena|Hoi, wie geht es dir?|Cześć, jak się masz?\nDu|Gut, danke.|Dobrze, dzięki.')
+    box('dialogs').locator('[data-add]').click()
+    box('questions').locator('textarea').fill('Was machst du am Wochenende?;Co robisz w weekend?')
+    box('questions').locator('[data-add]').click()
+    box('listenOwn').locator('textarea').fill('# Neuer Bus\nDer Bus fährt jetzt jede Stunde nach Vaduz.\nFrage: Wie oft fährt er? | Antwort: Jede Stunde.')
+    box('listenOwn').locator('[data-add]').click()
+    assert app.js("DLG.some(d=>d.title==='Test dialog')") and app.js("allQuestions().some(q=>q[0].startsWith('Was machst'))") and app.js("EXAM.listening.some(l=>l.own)")
+    app.go('dialogi'); assert 'Test dialog' in app.text('#view')
 
 
 @scenario
