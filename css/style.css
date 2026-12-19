@@ -255,3 +255,10 @@ table.gt{font-size:.82rem}table.gt td,table.gt th{padding:5px 4px}table.gt td:fi
 .c-nom{background:var(--c-nom)}.c-akk{background:var(--c-akk)}.c-dat{background:var(--c-dat)}.c-gen{background:var(--c-gen)}
 td.c-nom,td.c-akk,td.c-dat,td.c-gen{border-radius:0;color:var(--ink)}
 .legend p{margin:4px 0}
+
+/* tłumacz na zaznaczenie */
+#trchip{position:fixed;z-index:12;padding:8px 14px;box-shadow:0 6px 20px #0004}
+#tr{position:fixed;z-index:13;left:10px;right:10px;bottom:76px;max-width:420px;margin:auto;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:16px;box-shadow:0 18px 50px #0006}
+#tr .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mut);font-size:1.6rem;cursor:pointer}
+#tr .de{font-weight:700;margin:0 24px 6px 0}#tr .pl{margin:0 0 10px}
+.case{padding:0 .3em;border-radius:5px;font-size:.92em}
