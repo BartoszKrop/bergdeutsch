@@ -1,0 +1,67 @@
+'use strict';
+/* Ćwiczenie „Uzupełnij zdania”: bierze zdania, które już są w apce (przykłady słówek, dialogi, zdania do tłumaczenia,
+   własna baza), i robi w nich dziury w rodzajniku albo w końcówce przymiotnika. Nic nie jest wymyślane przez AI. */
+(()=>{
+  const DEF=['der','die','das','den','dem','des'];
+  const ARTRX=/\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein|keine|keinen|keinem|keiner|keines|mein|meine|meinen|meinem|meiner|meines|dein|deine|deinen|deinem|deiner)((?:\s+[a-zäöüß]{3,}(?:e|en|er|es|em)){0,2})\s+([A-ZÄÖÜ][A-Za-zäöüßÄÖÜ-]+)/g;
+  const clean=t=>t.replace(/[\[\]]/g,'').replace(/\s+/g,' ').trim();
+  function parseBank(txt){ return String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [de,pl]=l.split(/\s*[|\t;=]\s*/); return de&&{de:clean(de),pl:(pl||'').trim()}; }).filter(Boolean); }
+  const own=()=>Array.isArray(S.bank)?S.bank:[];
+  function bank(){
+    const out=[], seen=new Set(), add=(de,pl)=>{ de=clean(de||''); if(de.length<12||seen.has(de)) return; seen.add(de); out.push({de,pl:pl||''}); };
+    WORDS.forEach(w=>w.ex&&add(w.ex,w.expl));
+    (S.custom||[]).forEach(w=>w.ex&&add(w.ex,w.expl));
+    DLG.forEach(d=>d.lines.forEach(l=>add(l.de,l.pl)));
+    SENT.forEach(s=>s.de.forEach(x=>add(x,s.pl)));
+    parseBank(typeof BANK!=='undefined'?BANK:'').forEach(x=>add(x.de,x.pl));
+    own().forEach(x=>add(x.de,x.pl));
+    return out;
+  }
+  const family=w=>{ const l=w.toLowerCase();
+    if(DEF.includes(l)) return DEF;
+    const m=/^(ein|kein|mein|dein)(e|en|em|er|es)?$/.exec(l); if(!m) return null;
+    return ['','e','en','em','er','es'].map(e=>m[1]+e); };
+  const ENDS=['e','en','er','es','em'];
+  function candidates(s){
+    const out=[]; let m; ARTRX.lastIndex=0;
+    while((m=ARTRX.exec(s.de))){
+      const g=window.nounClass&&window.nounClass(m[3]); if(!g) continue;
+      const art=m[1], fam=family(art); const start=m.index;
+      if(fam) out.push({kind:'art',s,start,end:start+art.length,ans:art,opts:fam,g});
+      const adjs=[...m[2].matchAll(/[a-zäöüß]{3,}(e|en|er|es|em)\b/g)];
+      if(adjs.length===1){ const a=adjs[0], from=start+art.length+a.index; out.push({kind:'end',s,start:from+a[0].length-a[1].length,end:from+a[0].length,ans:a[1],opts:ENDS,g}); }
+    }
+    return out;
+  }
+  let CW=window.CW={mode:'mix',cands:null,cur:null,done:0,ok:0};
+  function pool(){ if(!CW.cands){ CW.cands=[]; bank().forEach(s=>CW.cands.push(...candidates(s))); } return CW.cands; }
+  function pick(){ const c=pool().filter(x=>CW.mode==='mix'||x.kind===CW.mode); return c.length?c[Math.floor(Math.random()*c.length)]:null; }
+  const cap=(w,up)=>up?w[0].toUpperCase()+w.slice(1):w;
+  function render(){
+    const c=CW.cur=pick(); const n=pool().length;
+    view.innerHTML=head('Uzupełnij zdania','Brakuje rodzajnika albo końcówki przymiotnika.','gramatyka')+
+      `<div class="seg" id="cwm">${[['mix','Oba'],['art','Rodzajnik'],['end','Końcówka']].map(([k,t])=>`<button data-m="${k}" class="${CW.mode===k?'on':''}">${t}</button>`).join('')}</div>`+
+      (c?`<div class="card" id="cwq"></div><p class="muted center">Zrobione: ${CW.ok} z ${CW.done}</p>`:`<div class="card"><p>Brak zdań do tego trybu. Dodaj własne zdania poniżej.</p></div>`)+
+      `<details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie.</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
+    $$('#cwm [data-m]').forEach(b=>b.onclick=()=>{ CW.mode=b.dataset.m; render(); });
+    $('#bkgo').onclick=()=>{ const add=parseBank($('#bk').value); if(!add.length) return toast('Nic nie dodano.'); S.bank=[...own(),...add]; save(); CW.cands=null; toast('Dodano zdań: '+add.length); render(); };
+    if(c) question(c);
+  }
+  function question(c){
+    const t=c.s.de, up=/[A-ZÄÖÜ]/.test(t[c.start]);
+    const gap=c.kind==='art'?'<span class="gap">____</span>':'<span class="gap">__</span>';
+    const html=esc(t.slice(0,c.start))+gap+esc(t.slice(c.end));
+    const ans=c.ans.toLowerCase(), opts=c.opts.map(o=>o.toLowerCase());
+    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:cap(o,up&&c.kind==='art'))}</button>`).join('')}</div>`;
+    $$('#cwo button').forEach(b=>press(b,()=>{
+      if($('#fb')) return; const good=b.dataset.o===ans; CW.done++; if(good){ CW.ok++; track(1); }
+      $$('#cwo button').forEach(x=>{ x.disabled=true; if(x.dataset.o===ans) x.classList.add('right'); });
+      if(!good) b.classList.add('wrong');
+      panelFb({state:good,html:'<p class="model" id="cwfull" lang="de"></p>',buttons:'<button class="btn primary" id="next">Dalej</button>',onNext:render});
+      const m=$('#cwfull'); m.textContent=t; window.paintColors&&window.paintColors(m);
+      speak(t);
+    }));
+  }
+  const prev=ROUTES.gramatyka;
+  ROUTES.gramatyka=(id,...a)=>id==='cwicz'?render():prev(id,...a);
+})();

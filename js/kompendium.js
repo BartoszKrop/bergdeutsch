@@ -44,7 +44,7 @@ const hay=ch=>fold([ch.title,ch.short,...ch.body].join(' ').replace(/[*|>#!]/g,'
 
 function index(){
   view.innerHTML=head('Gramatyka','Całe zasady w jednym miejscu. Czytasz, a potem ćwiczysz.')+
-    `<input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
+    `<a class="btn primary block" href="#/gramatyka/cwicz">Ćwicz: uzupełnij zdania</a><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
     <section class="card"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
   const draw=()=>{ const q=fold($('#gq').value.trim()); const hits=CH.filter(c=>!q||hay(c).includes(q));
     $('#toc').innerHTML=hits.map(c=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a></li>`).join('')||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>'; };

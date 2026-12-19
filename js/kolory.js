@@ -50,5 +50,7 @@
         if(k==='adj') adj(word,c,f); else if(k==='case'){ const e=span(c,word); e.className=c+' case pa'; f.append(e); } else f.append(span(c,word)); p=b; });
       f.append(t.slice(p)); n.replaceWith(f); });
   }
-  on('routed',()=>{ if(/^#\/(gramatyka|biznes\/[^/]+\/tabele)/.test(location.hash)) paint(view); });
+  window.nounClass=n=>{ if(!NOUN) build(); return NOUN[n]||guess(n); };
+  window.paintColors=el=>paint(el);
+  on('routed',()=>{ if(/^#\/(gramatyka|biznes\/[^/]+\/tabele)/.test(location.hash)&&!/\/cwicz/.test(location.hash)) paint(view); });
 })();
