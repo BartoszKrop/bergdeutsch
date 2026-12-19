@@ -262,3 +262,8 @@ td.c-nom,td.c-akk,td.c-dat,td.c-gen{border-radius:0;color:var(--ink)}
 #tr .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mut);font-size:1.6rem;cursor:pointer}
 #tr .de{font-weight:700;margin:0 24px 6px 0}#tr .pl{margin:0 0 10px}
 .case{padding:0 .3em;border-radius:5px;font-size:.92em}
+
+/* tabele: zwykły tekst, kolorem tylko to, co się zmienia (rodzajnik, końcówka) */
+table.gt td.g-m,table.gt td.g-f,table.gt td.g-n,table.gt td.g-p{color:inherit}
+table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-n b{color:var(--n)}table.gt td.g-p b{color:var(--warm)}
+.pa.g-m,.pa.g-f,.pa.g-n,.pa.g-p{font-weight:700}
