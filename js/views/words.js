@@ -17,11 +17,14 @@ const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id);
   view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div>`+
+  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div><div class="row"><button class="btn" id="qz">Kopiuj do Quizleta</button></div>`+
   (id==='my'?`<form class="card" id="add"><h2>Dodaj słówko</h2><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
-   <details><summary>Wklej całą listę</summary><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
+   <details><summary>Wklej listę (też z Quizleta)</summary><p class="muted">Quizlet: zestaw → ⋯ → Eksportuj → Kopiuj tekst. Wklej tutaj, może być w linii tabulator, „=”, „;” lub „ - ” między niemieckim a polskim.</p><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
   `<ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Kliknij dowolne niemieckie słowo w apce, żeby je tu dodać.</li>'}</ul>`;
+  $('#qz').onclick=()=>{ const t=ws.filter(w=>w.de&&w.pl).map(w=>w.de+'\t'+w.pl).join('\n');
+    if(!t) return toast('Ta talia jest pusta.');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Skopiowane. W Quizlecie: Utwórz → Importuj i wklej.'),()=>prompt('Skopiuj:',t)); };
   const f=$('#add'); if(f){ f.onsubmit=e=>{e.preventDefault(); if(addCustom(f.de.value,f.pl.value,f.ex.value)){toast('Dodane');vDeck(id);}};
     $('#bulkGo').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const [a,b]=l.split(/\s*[=;\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&addCustom(a,b)) n++;}); toast('Dodano: '+n); vDeck(id);};
     const a=$('#ask'); if(a) a.onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+S.custom.filter(w=>!w.de||!w.pl).map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));

@@ -47,6 +47,13 @@ if (ctx.EXAM) for (const g of ctx.EXAM.gaps) {
   if (new Set(bank).size !== bank.length) errors.push(`luki ${g.id}: powtórzone słowo w banku`);
 }
 
+// słuchanie: plik audio istnieje; teksty prasowe mają tekst i pytania
+if (ctx.EXAM) {
+  for (const l of ctx.EXAM.listening) if (l.audio && !fs.existsSync(path.join(dir, '..', l.audio))) errors.push(`słuchanie ${l.id}: brak pliku ${l.audio}`);
+  for (const l of ctx.EXAM.listening) if (l.qs.length !== 3) errors.push(`słuchanie ${l.id}: ${l.qs.length} pytań zamiast 3`);
+  for (const p of ctx.EXAM.press || []) if (!p.text || !p.ask || p.ask.length < 2) errors.push(`prasa ${p.id}: brak tekstu lub pytań`);
+}
+
 // historia: każda ścieżka kończy się 'end', nie ma pętli ani martwych węzłów
 for (const sc of ctx.STORY || []) {
   const seen = new Set();
