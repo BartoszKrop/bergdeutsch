@@ -465,6 +465,34 @@ def import_materialow(new):
 
 
 @scenario
+def synchronizacja_repo(new):
+    import base64, json as _json
+    app = new()
+    puts = []
+    remote = {'bank': [], 'dialogs': [], 'questions': [{'de': 'Wie alt bist du?', 'pl': 'Ile masz lat?'}], 'listenOwn': [], 'words': [{'de': 'die Zwischenwand', 'pl': 'przepierzenie', 'ex': 'Die Zwischenwand ist dünn.'}]}
+    def handler(route):
+        req = route.request
+        if req.method == 'GET':
+            route.fulfill(json={'sha': 'abc', 'content': base64.b64encode(_json.dumps(remote).encode()).decode()})
+        else:
+            puts.append(_json.loads(req.post_data)); route.fulfill(json={'content': {}})
+    app.page.route('https://api.github.com/**', handler)
+    app.page.evaluate("localStorage.setItem('bergdeutsch.ghtoken','test-token')")
+    app.page.reload(); app.page.wait_for_timeout(800)
+    # pobranie: pytanie i słówko z repozytorium są widoczne
+    assert app.js("allQuestions().some(q=>q[0]==='Wie alt bist du?')")
+    assert app.js("allWords().some(w=>w.de==='die Zwischenwand')")
+    # zapis: import dialogu wysyła plik do repozytorium
+    app.go('import')
+    box = app.page.locator('[data-k="dialogs"]')
+    box.locator('textarea').fill('# Sync dialog | Test\nLena|Hoi!|Cześć!\nDu|Hoi, wie geht es dir?|Cześć, jak się masz?')
+    box.locator('[data-add]').click()
+    app.page.wait_for_timeout(2500)
+    assert puts and 'Sync dialog' in base64.b64decode(puts[-1]['content']).decode()
+    assert 'Wie alt bist du?' in base64.b64decode(puts[-1]['content']).decode()
+
+
+@scenario
 def tlumacz(new):
     app = new()
     app.go('start')

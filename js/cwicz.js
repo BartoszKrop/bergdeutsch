@@ -6,7 +6,8 @@
   const ARTRX=/\b(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein|keine|keinen|keinem|keiner|keines|mein|meine|meinen|meinem|meiner|meines|dein|deine|deinen|deinem|deiner)((?:\s+[a-zäöüß]{3,}(?:e|en|er|es|em)){0,2})\s+([A-ZÄÖÜ][A-Za-zäöüßÄÖÜ-]+)/g;
   const clean=t=>t.replace(/[\[\]]/g,'').replace(/\s+/g,' ').trim();
   function parseBank(txt){ return String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [de,pl]=l.split(/\s*[|\t;=]\s*/); return de&&{de:clean(de),pl:(pl||'').trim()}; }).filter(Boolean); }
-  const own=()=>Array.isArray(S.bank)?S.bank:[];
+  const loc=()=>Array.isArray(S.bank)?S.bank:[];
+  const own=()=>{ const l=loc(), have=new Set(l.map(x=>x.de)); return [...l,...sharedArr('bank').filter(x=>!have.has(x.de))]; };
   function bank(){
     const out=[], seen=new Set(), add=(de,pl)=>{ de=clean(de||''); if(de.length<12||seen.has(de)) return; seen.add(de); out.push({de,pl:pl||''}); };
     WORDS.forEach(w=>w.ex&&add(w.ex,w.expl));
@@ -58,7 +59,7 @@
       (c?`<div class="card" id="cwq"></div><p class="muted center">Dziś: ${CW.ok} z ${CW.done} · ${progressLine()}</p>`:`<div class="card"><p>Brak zdań do tego trybu. Dodaj własne zdania poniżej.</p></div>`)+
       `<p class="center"><a href="#/import">Import dialogów, pytań i tekstów</a></p><details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie. Luka z własnymi opcjami: <code>Gestern {war/bin/habe} ich im Kino.</code> (pierwsza opcja jest poprawna).</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
     $$('#cwm [data-m]').forEach(b=>b.onclick=()=>{ CW.mode=b.dataset.m; render(); });
-    $('#bkgo').onclick=()=>{ const add=parseBank($('#bk').value); if(!add.length) return toast('Nic nie dodano.'); S.bank=[...own(),...add]; save(); CW.cands=null; toast('Dodano zdań: '+add.length); render(); };
+    $('#bkgo').onclick=()=>{ const add=parseBank($('#bk').value); if(!add.length) return toast('Nic nie dodano.'); S.bank=[...loc(),...add]; save(); syncPush&&syncPush(); CW.cands=null; toast('Dodano zdań: '+add.length); render(); };
     if(c) question(c);
   }
   function question(c){
@@ -76,6 +77,7 @@
       speak(t);
     }));
   }
+  onShared(()=>{ CW.cands=null; });
   const prev=ROUTES.gramatyka;
   ROUTES.gramatyka=(id,...a)=>id==='cwicz'?render():prev(id,...a);
 })();

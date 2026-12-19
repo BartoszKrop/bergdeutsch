@@ -15,13 +15,15 @@
       const qs=[], text=[]; b.forEach(l=>{ const m=/^(?:Frage|Pytanie)\s*:\s*(.+?)\s*\|\s*(?:Antwort|Odpowiedź)\s*:\s*(.+)$/i.exec(l); if(m) qs.push([m[1],m[2]]); else text.push(l); });
       return text.length&&qs.length?{id:'u:'+vhash(title+text[0]),title,text:text.join(' '),qs,own:true}:null; }).filter(Boolean); }
   /* wczytanie zapisanych materiałów do globalnych list, żeby widziały je istniejące widoki */
-  const arr=k=>Array.isArray(S[k])?S[k]:[];
+  const loc=k=>Array.isArray(S[k])?S[k]:[];
+  const idOf=x=>x.id||x.de;
+  const arr=k=>{ const l=loc(k), have=new Set(l.map(idOf)); return [...l,...sharedArr(k).filter(x=>!have.has(idOf(x)))]; };
   function load(){
     arr('dialogs').forEach(d=>{ if(!DLG.some(x=>x.id===d.id)) DLG.push({...d,text:''}); });
     arr('listenOwn').forEach(x=>{ if(!EXAM.listening.some(l=>l.id===x.id)) EXAM.listening.push(x); });
   }
   window.allQuestions=()=>[...lines(QUESTIONS),...arr('questions').map(q=>[q.de,q.pl])];
-  load();
+  load(); onShared(()=>{ load(); });
   const KINDS=[
     {k:'dialogs',name:'Dialogi',parse:parseDialogs,key:d=>d.id,
      hint:'Najpierw linia z tytułem (zaczyna się od #, opcjonalnie „| miejsce”), potem kwestie „Mówiący|niemiecki|polski”, dialogi oddziel pustą linią.',
@@ -38,15 +40,16 @@
       `<section class="card"><h2>Słówka i zdania</h2><p class="muted">Słówka: Moje słówka → „Wklej listę”. Zdania i luki z opcjami: <a href="#/gramatyka/cwicz">Gramatyka → Ćwicz</a> → „Baza zdań”.</p></section>`+
       KINDS.map(K=>`<section class="card" data-k="${K.k}"><h2>${K.name} <small class="muted">(własnych: ${arr(K.k).length})</small></h2><p class="muted">${K.hint}</p>
         <textarea rows="5" lang="de" aria-label="${K.name}" placeholder="${esc(K.ph)}"></textarea>
-        <div class="row"><button class="btn primary" data-add>Dodaj</button>${arr(K.k).length?'<button class="btn" data-clear>Usuń własne</button>':''}</div>
+        <div class="row"><button class="btn primary" data-add>Dodaj</button>${arr(K.k).length?'<button class="btn" data-clear>Usuń z tego urządzenia</button>':''}</div>
         <p class="muted">Gdzie się pojawi: ${K.where}.</p></section>`).join('');
     KINDS.forEach(K=>{ const box=$(`[data-k="${K.k}"]`);
       $('[data-add]',box).onclick=()=>{ const items=K.parse($('textarea',box).value); if(!items.length) return toast('Nie rozpoznałem formatu. Sprawdź opis wyżej.');
-        const have=new Set(arr(K.k).map(K.key)); const fresh=items.filter(x=>!have.has(K.key(x))); S[K.k]=[...arr(K.k),...fresh]; save(); load(); toast('Dodano: '+fresh.length+(fresh.length<items.length?' (reszta już była)':'')); page(); };
+        const have=new Set(arr(K.k).map(K.key)); const fresh=items.filter(x=>!have.has(K.key(x))); S[K.k]=[...loc(K.k),...fresh]; save(); load(); syncPush&&syncPush(); toast('Dodano: '+fresh.length+(fresh.length<items.length?' (reszta już była)':'')); page(); };
       const c=$('[data-clear]',box); if(c) c.onclick=()=>{ if(!confirm('Usunąć wszystkie własne: '+K.name.toLowerCase()+'?')) return;
         if(K.k==='dialogs'){ const ids=new Set(arr('dialogs').map(d=>d.id)); for(let i=DLG.length-1;i>=0;i--) if(ids.has(DLG[i].id)) DLG.splice(i,1); }
         if(K.k==='listenOwn'){ for(let i=EXAM.listening.length-1;i>=0;i--) if(EXAM.listening[i].own) EXAM.listening.splice(i,1); }
         S[K.k]=[]; save(); page(); }; });
+    const st=document.createElement('p'); st.className='muted center'; st.innerHTML=hasToken()?'Synchronizacja z repozytorium: włączona. <button class="btn" id="snow">Synchronizuj teraz</button>':'Synchronizacja z repozytorium: wyłączona (token w Ustawieniach).'; view.append(st); const sn=$('#snow'); if(sn) sn.onclick=()=>syncNow();
   }
   ROUTES.import=page;
   on('render:settings',()=>{ $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend','<section class="card"><h2>Import materiałów</h2><p class="muted">Dialogi, pytania i teksty do słuchania od Gemini.</p><a class="btn" href="#/import">Otwórz import</a></section>'); });

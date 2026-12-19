@@ -62,7 +62,7 @@ KONIEC INSTRUKCJI
 | 5 `pytania` | Import materiałów | pytania do odpowiadania w Mów |
 | 6 `słuchanie` | Import materiałów | zakładka Słuchanie (tryb SGH), czyta głos przeglądarki |
 
-Wszystko, co wklejasz, zostaje na tym urządzeniu i profilu. Ćwiczenie „Uzupełnij zdania” nie powtarza zadań, dopóki nie przerobisz całej puli; potem zaczyna od nowa, a pomyłki wracają w kolejnej rundzie.
+Wszystko, co wklejasz, zostaje na tym urządzeniu i profilu. Jeśli wkleisz token GitHuba w Ustawieniach (sekcja „Synchronizacja z repozytorium”), każdy import zapisuje się też w repozytorium (plik `data/shared/materialy.json`) i jest widoczny na innych urządzeniach. Ćwiczenie „Uzupełnij zdania” nie powtarza zadań, dopóki nie przerobisz całej puli; potem zaczyna od nowa, a pomyłki wracają w kolejnej rundzie.
 
 ## C. Komendy do Gema (przykłady)
 
