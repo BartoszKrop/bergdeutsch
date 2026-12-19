@@ -140,6 +140,27 @@ def kontrakt(new):
 
 
 @scenario
+def zapamietane_logowanie(new):
+    app = new(login=False)
+    app.click('#login [data-u="t"]')
+    app.page.wait_for_function("typeof ME!=='undefined' && ME && ME.id==='t'")
+    # „zamknięcie apki”: sessionStorage znika, localStorage zostaje
+    with app.page.expect_navigation():
+        app.page.evaluate("sessionStorage.clear(); location.reload()")
+    app.page.wait_for_function("typeof ME!=='undefined' && ME && ME.id==='t'")
+    assert app.page.locator('#login').count() == 0, 'ekran logowania mimo zapamiętanego profilu'
+    # wylogowanie czyści zapamiętanie
+    with app.page.expect_navigation():
+        app.page.evaluate("logout()")
+    app.page.wait_for_selector('#login [data-u="t"]')
+    assert app.page.evaluate("localStorage.getItem('bergdeutsch.last')") is None
+    # po restarcie dalej ekran wyboru
+    with app.page.expect_navigation():
+        app.page.evaluate("sessionStorage.clear(); location.reload()")
+    app.page.wait_for_selector('#login [data-u="t"]')
+
+
+@scenario
 def profile_i_pin(new):
     app = new(login=False, profiles=[{'id': 't', 'name': 'Test', 'key': KEY}])
     app.click('#login [data-u="t"]')
@@ -373,6 +394,38 @@ def biznes(new):
     assert 'z 50' in app.text('#score')
     app.go('biznes/mgr/zdania'); assert app.page.locator('#ti').count()==1
     app.go('slowka/mgr-rz'); assert app.page.locator('#view .words li').count()>50
+
+@scenario
+def materialy_wygenerowane(new):
+    app = new()
+    # luki: każdy nowy tekst da się rozwiązać; etykieta pochodzenia widoczna
+    app.go('biznes/lic/luki')
+    assert 'Wygenerowane' in app.text('#view')
+    for g in ('g9', 'g12', 'g18'):
+        app.go('biznes/lic/luki/' + g)
+        for a in app.js("EXAM.gaps.find(x=>x.id=='%s').text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])" % g):
+            app.page.locator('.chips.bank button:not([disabled])').filter(has_text=__import__('re').compile('^' + a + '$')).first.click()
+        app.click('#chk'); assert '10 z 10' in app.text('#res'), g
+    # słuchanie z nagraniem neuronowym, bez syntezatora
+    app.go('biznes/lic/sluch/h6')
+    app.page.wait_for_selector('audio[src="audio/gen-h6.mp3"]')
+    assert app.page.locator('#norm').count() == 1 and app.page.locator('#play').count() == 0
+    # streszczenie i tekst prasowy
+    app.go('biznes/lic/stresz/s6'); assert 'Wygenerowane' in app.text('#view') and app.page.locator('#draft').count() == 1
+    app.go('biznes/lic/prasa'); assert app.page.locator('#view a.tile[href$="/prasa/p1"]').count() == 1
+    app.go('biznes/lic/prasa/p1'); assert 'Pytania komisji' in app.text('#view')
+    app.go('biznes/lic/nagr'); assert 'Z materiałów' in app.text('#view')
+    # gramatyka: kolorowe tabele i nowa lekcja
+    app.go('gramatyka/adj'); assert app.page.locator('table.gt td.g-m').count() >= 6
+    app.go('gramatyka/trenn'); assert 'um … zu' in app.text('#view') and 'ohne … zu' in app.text('#view')
+    # Quizlet: przycisk eksportu w talii i import wklejoną listą z tabulatorami
+    app.go('slowka/my')
+    assert app.page.locator('#qz').count() == 1
+    app.page.locator('details summary').first.click()
+    app.page.locator('#bulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
+    app.click('#bulkGo')
+    assert app.js("S.custom.filter(w=>w.de==='der Tisch'&&w.pl==='stół').length") == 1
+
 
 @scenario
 def biznes_nagrania(new):

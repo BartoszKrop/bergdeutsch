@@ -8,7 +8,9 @@ const B=()=>(S.biz ||= {d:{},ok:{},intro:{}});
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const mark=(key,pts,max)=>{ B().ok[key]=[pts,max]; save(); };
 const badge=key=>{ const r=B().ok[key]; return r?`<span class="muted">Ostatnio: ${r[0]}/${r[1]}</span>`:''; };
-const list=(items,base,key)=>items.map(x=>tile(`#/${base}/${x.id}`,esc(x.title),x.d||'',key?badge(key+x.id):'')).join('');
+/* skąd jest materiał: z prawdziwych materiałów czy wygenerowany na ich wzór */
+const lab=x=>x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
+const list=(items,base,key)=>items.map(x=>tile(`#/${base}/${x.id}`,esc(x.title),lab(x)+(x.d||''),key?badge(key+x.id):'')).join('');
 const grid=html=>`<div class="grid">${html}</div>`;
 const speakAll=(text,slow)=>{ if(!('speechSynthesis' in window)) return toast('Ta przeglądarka nie czyta na głos.');
   speechSynthesis.cancel();
@@ -79,7 +81,7 @@ function gapText(box,{parts,gaps,bank},done){
 function gapsView(lv,id){
   const b=`biznes/${lv}`, g=E.gaps.find(x=>x.id===id);
   if(!g){ view.innerHTML=head('Luki w tekście','Na egzaminie tekst jest dłuższy (ok. 300–400 słów).',b)+grid(list(E.gaps,b+'/luki','g:')); return; }
-  view.innerHTML=head(esc(g.title),'Dotknij słowa, żeby wpisać je w zaznaczoną lukę.',b+'/luki')+'<div class="card" id="gbox"></div><div id="res"></div>';
+  view.innerHTML=head(esc(g.title),lab(g)+'Dotknij słowa, żeby wpisać je w zaznaczoną lukę.',b+'/luki')+'<div class="card" id="gbox"></div><div id="res"></div>';
   gapText($('#gbox'),parseGap(g),(n,m)=>{ mark('g:'+g.id,n,m); $('#res').innerHTML=`<p class="note">Wynik: ${n} z ${m}.</p>`; });
 }
 
@@ -87,13 +89,15 @@ function gapsView(lv,id){
 function listenView(lv,id){
   const b=`biznes/${lv}`, x=E.listening.find(l=>l.id===id);
   if(!x){ view.innerHTML=head('Słuchanie','Posłuchaj, potem odpowiedz po niemiecku.',b)+grid(list(E.listening,b+'/sluch','h:')); return; }
-  view.innerHTML=head(esc(x.title),'Na egzaminie odpowiadasz pełnymi zdaniami.',b+'/sluch')+
-    `<div class="card"><div class="row"><button class="btn primary" id="play">▶ Odtwórz</button><button class="btn" id="slow">Wolno</button><button class="btn" id="stop">Stop</button></div>
+  view.innerHTML=head(esc(x.title),lab(x)+'Na egzaminie odpowiadasz pełnymi zdaniami.',b+'/sluch')+
+    `<div class="card">${x.audio?`<audio id="aud" controls preload="none" src="${x.audio}"></audio><div class="row"><button class="btn" id="slow">Wolniej (×0,8)</button><button class="btn" id="norm">Normalnie</button></div>`
+      :'<div class="row"><button class="btn primary" id="play">▶ Odtwórz</button><button class="btn" id="slow">Wolno</button><button class="btn" id="stop">Stop</button></div>'}
     <details><summary>Pokaż tekst nagrania</summary><p>${tap(x.text)}</p></details></div>`+
     x.qs.map(([q,a],i)=>`<div class="card"><p><b>${i+1}. ${esc(q)}</b></p><textarea lang="de" rows="2" aria-label="Odpowiedź ${i+1}"></textarea><p class="model" data-a hidden>${esc(a)}</p>
       <label class="check" data-a hidden><input type="checkbox" data-c><span>Moja odpowiedź ma to samo</span></label></div>`).join('')+
     '<button class="btn primary" id="show">Sprawdź odpowiedzi</button> <button class="btn" id="rate" hidden>Zapisz wynik</button>';
-  $('#play').onclick=()=>speakAll(x.text); $('#slow').onclick=()=>speakAll(x.text,true); $('#stop').onclick=()=>speechSynthesis.cancel();
+  if(x.audio){ const a=$('#aud'); $('#slow').onclick=()=>{ a.playbackRate=0.8; a.play(); }; $('#norm').onclick=()=>{ a.playbackRate=1; a.play(); }; }
+  else { $('#play').onclick=()=>speakAll(x.text); $('#slow').onclick=()=>speakAll(x.text,true); $('#stop').onclick=()=>speechSynthesis.cancel(); }
   $('#show').onclick=()=>{ $$('[data-a]').forEach(e=>e.hidden=false); $('#show').hidden=true; $('#rate').hidden=false; };
   $('#rate').onclick=()=>{ const n=$$('[data-c]').filter(c=>c.checked).length; mark('h:'+x.id,n,x.qs.length); track(x.qs.length); toast(`Zapisane: ${n}/${x.qs.length}`); };
 }
@@ -103,7 +107,7 @@ const sumTask=x=>`Streść po niemiecku ten artykuł (ok. 180 słów własnego t
 function summaryView(lv,id){
   const b=`biznes/${lv}`, x=E.summaries.find(s=>s.id===id);
   if(!x){ view.innerHTML=head('Streszczenie','Relacjonujesz, co pisze autor. Artykuły są krótsze niż na egzaminie (tam ok. 500 słów).',b)+grid(list(E.summaries,b+'/stresz','s:')); return; }
-  view.innerHTML=head(esc(x.title),lv==='lic'?'Napisz ok. 180 słów po niemiecku.':'Napisz co najmniej 200 słów po niemiecku.',b+'/stresz')+
+  view.innerHTML=head(esc(x.title),lab(x)+(lv==='lic'?'Napisz ok. 180 słów po niemiecku.':'Napisz co najmniej 200 słów po niemiecku.'),b+'/stresz')+
     `<div class="card"><p style="white-space:pre-line">${esc(x.pl)}</p></div>
     ${scheme()}`+
     draftBox('s:'+x.id,'Twoje streszczenie')+reveal(x.model,x.points);
@@ -151,9 +155,10 @@ function topicsView(lv,id){
   bindDraft('t:'+t.id,'Odpowiedź ustna na pytanie: '+q); bindReveal('t:'+t.id);
 }
 function pressView(lv,id){
-  const b=`biznes/${lv}`, x=E.listening.find(l=>l.id===id);
-  if(!x){ view.innerHTML=head('Tekst prasowy','Przeczytaj, zrelacjonuj, co pisze autor, i powiedz, co o tym myślisz.',b)+grid(list(E.listening,b+'/prasa')); return; }
-  view.innerHTML=head(esc(x.title),'Najpierw przeczytaj, potem mów.',b+'/prasa')+`<div class="card"><p>${tap(x.text)}</p></div>
+  const b=`biznes/${lv}`, all=[...E.press,...E.listening], x=all.find(l=>l.id===id);
+  if(!x){ view.innerHTML=head('Tekst prasowy','Przeczytaj, zrelacjonuj, co pisze autor, i powiedz, co o tym myślisz.',b)+grid(list(all,b+'/prasa')); return; }
+  view.innerHTML=head(esc(x.title),lab(x)+'Najpierw przeczytaj, potem mów.',b+'/prasa')+`<div class="card"><p>${tap(x.text)}</p></div>
+    ${x.ask?`<div class="card"><h2>Pytania komisji</h2><ul>${x.ask.map(q=>`<li>${esc(q)} ${say(q)}</li>`).join('')}</ul></div>`:''}
     ${scheme()}<p class="muted">Potem opinia: Meiner Meinung nach … · Einerseits …, andererseits …</p>`+
     oralBox('Worum geht es im Text und wie ist Ihre Meinung dazu?','p:'+x.id);
   bindDraft('p:'+x.id,'Omów ustnie tekst i wyraź opinię: '+x.text);
@@ -266,7 +271,7 @@ async function recView(lv,id){
   if(!x){
     view.innerHTML=head('Moje nagrania','Nagrania egzaminacyjne oraz Twoje własne pliki mp3 (zostają tylko na tym urządzeniu).',b)+
       `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
-      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),esc(f.qs?'3 pytania z wzorcowymi odpowiedziami':E.recQs.find(p=>p.id===f.preset).title),badge('r:'+f.id))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title),badge('r:'+r.id))).join(''))+
+      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),'<em class="tag real">Z materiałów</em> '+esc(f.qs?'3 pytania z wzorcowymi odpowiedziami':E.recQs.find(p=>p.id===f.preset).title),badge('r:'+f.id))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title),badge('r:'+r.id))).join(''))+
       '<p class="muted">'+esc(E.recSource)+'</p>';
     $('#file').onchange=async e=>{ for(const f of e.target.files) await idbDo('readwrite',s=>s.add({name:f.name,blob:f,preset:presetFor(f.name)}));
       toast('Dodano: '+e.target.files.length); recView(lv); };

@@ -4,13 +4,16 @@
 const LEGACY_KEY='bergdeutsch.v1';
 const readJSON=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))??d; }catch(e){ return d; } };
 let PROFILES=readJSON('bergdeutsch.profiles',[]);
-let currentId=null; try{ currentId=sessionStorage.getItem('bergdeutsch.user'); }catch(e){}
+/* kto się uczy: zapamiętany na urządzeniu (localStorage), więc po zamknięciu apki nie trzeba się znów wybierać.
+   Zmiana osoby: Ustawienia → Wyloguj. */
+const LAST_KEY='bergdeutsch.last';
+let currentId=null; try{ currentId=sessionStorage.getItem('bergdeutsch.user')||localStorage.getItem(LAST_KEY); }catch(e){}
 const ME=PROFILES.find(p=>p.id===currentId)||null;
 const PKEY=ME?ME.key:null;
 const pinHash=s=>{ let h=2166136261; for(const c of 'bd:'+s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return (h>>>0).toString(36); };
 const saveProfiles=()=>localStorage.setItem('bergdeutsch.profiles',JSON.stringify(PROFILES));
-function loginAs(id){ sessionStorage.setItem('bergdeutsch.user',id); location.hash='#/start'; location.reload(); }
-function logout(){ sessionStorage.removeItem('bergdeutsch.user'); location.hash='#/start'; location.reload(); }
+function loginAs(id){ sessionStorage.setItem('bergdeutsch.user',id); try{ localStorage.setItem(LAST_KEY,id); }catch(e){} location.hash='#/start'; location.reload(); }
+function logout(){ sessionStorage.removeItem('bergdeutsch.user'); try{ localStorage.removeItem(LAST_KEY); }catch(e){} location.hash='#/start'; location.reload(); }
 
 function showLogin(){
   const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -193,7 +193,7 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 - [ ] M1. Automatyczna kopia: przypomnienie co tydzień z jednym przyciskiem „pobierz” (jest), plus import przez przeciągnięcie pliku.
 - [ ] M2. Kopia przez link: postępy skompresowane do tekstu (gzip + base64) do skopiowania i wklejenia na drugim urządzeniu.
-- [ ] M3. Eksport moich słówek do CSV (do Anki lub Quizletu).
+- [x] 2026-12-19 M3. Eksport moich słówek do CSV (do Anki lub Quizletu).
 - [ ] M4. Statystyka miejsca w `localStorage` i ostrzeżenie przed zapełnieniem.
 
 ### N. Chmura (tylko jeśli użytkownik założy projekt)
