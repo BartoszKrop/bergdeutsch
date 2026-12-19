@@ -314,8 +314,7 @@ function sghHome(){
   const parts=[['ustna','Część ustna',sum(f.oral),lv==='lic'?'Autoprezentacja · tekst prasowy · temat':'Autoprezentacja · pytanie problemowe · tłumaczenie'],
     ['pisemna','Część pisemna',sum(f.written.slice(1)),'Luki · streszczenie · pismo'],
     ['slucha','Słuchanie',f.written[0][1],'Nagranie i pytania, nagrania z egzaminów']];
-  view.innerHTML=`<section class="shero"><div><small>SGH · egzamin końcowy z niemieckiego</small><h1>Wirtschaftsdeutsch</h1><p>${esc(f.note)}</p>
-    <div class="seg" id="lvseg"><button data-lv="lic" class="${lv==='lic'?'on':''}">Licencjat</button><button data-lv="mgr" class="${lv==='mgr'?'on':''}">Magisterka</button></div></div>${COLS}</section>
+  view.innerHTML=`<section class="shero"><div><small>SGH · egzamin końcowy · ${lv==='mgr'?'magisterka':'licencjat'}</small><h1>Wirtschaftsdeutsch</h1><p>${esc(f.note)}</p></div>${COLS}</section>
     <div class="parts">${parts.map(([r,t,pts,d])=>ptile('#/'+r,t,esc(d),pts)).join('')}</div>
     <a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a>
     <h2 class="sec">Powtórka</h2>`+
@@ -324,7 +323,6 @@ function sghHome(){
       tile(`#/${b}/czasowniki`,'Czasowniki','Odmiana i rekcja')+tile(`#/${b}/tabele`,'Tabele','Gramatyka w pigułce')+
       tile(`#/${b}/teksty`,'Teksty z pliku','Wczytaj własne teksty z lukami'):''))+
     `<details class="card"><summary>Jak wygląda egzamin</summary>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details><button class="btn wide" id="modeback">Wróć do niemieckiego codziennego</button>`;
-  $$('#lvseg button').forEach(x=>x.onclick=()=>{ S.sghLv=x.dataset.lv; save(); sghHome(); });
 }
 function sghPart(kind){
   const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
