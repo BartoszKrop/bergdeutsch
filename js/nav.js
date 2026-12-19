@@ -45,7 +45,7 @@
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };
   // tryb nauki: zakładki zależą od wyboru „Ogólny niemiecki” albo „SGH”
-  const TABS_BY={ogolny:['start','ucz','mow','gry','profil'], sgh:['sghstart','gramatyka','ucz','profil']};
+  const TABS_BY={ogolny:['start','ucz','mow','gry'], sgh:['sghstart','ustna','pisemna','slucha','gramatyka','ucz']};
   const tabs=()=>TABS_BY[S.mode==='sgh'?'sgh':'ogolny'];
   const groupOf=id=>tabs().includes(id)?id:tabs().find(t=>GROUPS[t]?.items[id]) || id;
   // pozycja, która w tym trybie jest osobną zakładką, nie powtarza się w grupie
@@ -55,7 +55,8 @@
   // kolejność w DOM daje oba układy: zakładki grup widać tylko na telefonie, ich zawartość tylko na komputerze
   const buildNav=()=>{ $('#nav').innerHTML = tabs().map(t=>GROUPS[t]
     ? link(t,'tab')+`<b class="side">${GROUPS[t].name}</b>`+itemsOf(t).map(([id])=>link(id,'side')).join('')
-    : link(t,'tab both')).join(''); };
+    : link(t,'tab both')).join('')
+    + `<b class="side">${GROUPS.profil.name}</b>`+Object.keys(GROUPS.profil.items).map(id=>link(id,'side')).join(''); };
   buildNav();
 
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
@@ -63,15 +64,17 @@
       `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
   };
 
+  // profil: kółko z pierwszą literą imienia w prawym górnym rogu
+  $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/profil" id="avatar" aria-label="Profil: ${esc(ME?.name||'')}" title="Profil">${esc((ME?.name||'?').trim().charAt(0).toUpperCase())}</a>`);
   // lupa w górnym pasku
   $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/szukaj" id="find" aria-label="Szukaj" title="Szukaj">${ITEMS.szukaj.svg}</a>`);
 
   const mark=()=>{
     const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
-    const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
-    const SGHP=['ustna','pisemna','slucha','biznes'];
-    const id=S.mode==='sgh'&&SGHP.includes(name)?'sghstart':gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name;
+    const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
+    const id=gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name;
+    $('#avatar')?.classList.toggle('on',id==='profil'||!!GROUPS.profil.items[id]);
     $$('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?groupOf(id):id)));
   };
   on('routed',mark);

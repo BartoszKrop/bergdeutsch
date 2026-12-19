@@ -278,10 +278,13 @@ def kontynuuj(new):
 def nawigacja(new):
     app = new()
     visible = "[...document.querySelectorAll('#nav a')].filter(a=>a.offsetParent).map(a=>a.dataset.id)"
-    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry', 'profil']
+    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry']
     # każda trasa w najwyżej 2 stuknięciach od dowolnego ekranu
     reach = set()
-    for tab in ['start', 'ucz', 'mow', 'gry', 'profil']:
+    app.click('#avatar')
+    assert app.js("location.hash") == '#/profil'
+    reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {'profil'}
+    for tab in ['start', 'ucz', 'mow', 'gry']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
     missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes'}  # biznes: tylko w trybie SGH
@@ -465,7 +468,7 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
     assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.text('.logo')
-    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','gramatyka','ucz','profil']
+    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','ustna','pisemna','slucha','gramatyka','ucz']
     assert app.page.locator('#lvseg').count()==0
     assert app.page.locator('#view a.ptile').count()==3
     app.go('start'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
