@@ -410,6 +410,13 @@ def kolory_gramatyki(new):
 
 
 @scenario
+def kolory_tabele_mgr(new):
+    app = new()
+    app.go('biznes/mgr/tabele')
+    assert app.js("document.querySelectorAll('#view table.gt .pa.g-m').length") >= 5
+
+
+@scenario
 def tlumacz(new):
     app = new()
     app.go('start')
