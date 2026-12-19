@@ -23,7 +23,11 @@
     return ['','e','en','em','er','es'].map(e=>m[1]+e); };
   const ENDS=['e','en','er','es','em'];
   function candidates(s){
-    const out=[]; let m; ARTRX.lastIndex=0;
+    const out=[]; let m;
+    /* własne luki: „Gestern {war/bin/habe} ich im Kino.” (pierwsze = poprawne, reszta = złe opcje) */
+    const br=/\{([^}]+)\}/.exec(s.de);
+    if(br){ const o=br[1].split('/').map(x=>x.trim()).filter(Boolean); if(o.length>=2) out.push({kind:'free',s,start:br.index,end:br.index+br[0].length,ans:o[0],opts:o}); return out; }
+    ARTRX.lastIndex=0;
     while((m=ARTRX.exec(s.de))){
       const g=window.nounClass&&window.nounClass(m[3]); if(!g) continue;
       const art=m[1], fam=family(art); const start=m.index;
@@ -40,19 +44,19 @@
   function render(){
     const c=CW.cur=pick(); const n=pool().length;
     view.innerHTML=head('Uzupełnij zdania','Brakuje rodzajnika albo końcówki przymiotnika.','gramatyka')+
-      `<div class="seg" id="cwm">${[['mix','Oba'],['art','Rodzajnik'],['end','Końcówka']].map(([k,t])=>`<button data-m="${k}" class="${CW.mode===k?'on':''}">${t}</button>`).join('')}</div>`+
+      `<div class="seg" id="cwm">${[['mix','Wszystko'],['art','Rodzajnik'],['end','Końcówka'],['free','Własne luki']].map(([k,t])=>`<button data-m="${k}" class="${CW.mode===k?'on':''}">${t}</button>`).join('')}</div>`+
       (c?`<div class="card" id="cwq"></div><p class="muted center">Zrobione: ${CW.ok} z ${CW.done}</p>`:`<div class="card"><p>Brak zdań do tego trybu. Dodaj własne zdania poniżej.</p></div>`)+
-      `<details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie.</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
+      `<details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie. Luka z własnymi opcjami: <code>Gestern {war/bin/habe} ich im Kino.</code> (pierwsza opcja jest poprawna).</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
     $$('#cwm [data-m]').forEach(b=>b.onclick=()=>{ CW.mode=b.dataset.m; render(); });
     $('#bkgo').onclick=()=>{ const add=parseBank($('#bk').value); if(!add.length) return toast('Nic nie dodano.'); S.bank=[...own(),...add]; save(); CW.cands=null; toast('Dodano zdań: '+add.length); render(); };
     if(c) question(c);
   }
   function question(c){
-    const t=c.s.de, up=/[A-ZÄÖÜ]/.test(t[c.start]);
-    const gap=c.kind==='art'?'<span class="gap">____</span>':'<span class="gap">__</span>';
-    const html=esc(t.slice(0,c.start))+gap+esc(t.slice(c.end));
-    const ans=c.ans.toLowerCase(), opts=c.opts.map(o=>o.toLowerCase());
-    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:cap(o,up&&c.kind==='art'))}</button>`).join('')}</div>`;
+    const t=c.kind==='free'?c.s.de.replace(/\{([^}\/]+)[^}]*\}/,'$1'):c.s.de, up=c.kind==='art'&&/[A-ZÄÖÜ]/.test(t[c.start]);
+    const gap=c.kind==='art'||c.kind==='free'?'<span class="gap">____</span>':'<span class="gap">__</span>';
+    const html=c.kind==='free'?esc(c.s.de.slice(0,c.start))+gap+esc(c.s.de.slice(c.end)):esc(t.slice(0,c.start))+gap+esc(t.slice(c.end));
+    const ans=c.kind==='free'?c.ans:c.ans.toLowerCase(), opts=c.kind==='free'?c.opts:c.opts.map(o=>o.toLowerCase());
+    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`;
     $$('#cwo button').forEach(b=>press(b,()=>{
       if($('#fb')) return; const good=b.dataset.o===ans; CW.done++; if(good){ CW.ok++; track(1); }
       $$('#cwo button').forEach(x=>{ x.disabled=true; if(x.dataset.o===ans) x.classList.add('right'); });

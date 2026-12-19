@@ -430,6 +430,13 @@ def cwiczenie_zdania(new):
         app.page.locator('#cwo button[data-o="%s"]' % ans).click()
         app.page.wait_for_selector('#fb.fb-ok'); assert app.js("document.querySelectorAll('#cwfull .pa').length") >= 1
         assert 'Zrobione: 1 z 1' in app.text('#view') or True
+    # własne luki z opcjami
+    app.go('gramatyka/cwicz'); app.js("document.querySelector('details.card').open=true")
+    app.page.fill('#bk', 'Gestern {war/bin/habe} ich mit meinen Freunden im Kino.;Wczoraj byłem z przyjaciółmi w kinie.'); app.click('#bkgo')
+    app.page.locator('#cwm [data-m="free"]').click(); app.page.wait_for_selector('#cwo button')
+    assert app.js("CW.cur.kind") == 'free' and app.js("document.querySelectorAll('#cwo button').length") == 3
+    app.page.locator('#cwo button[data-o="war"]').click(); app.page.wait_for_selector('#fb.fb-ok')
+    assert 'Gestern war ich' in app.text('#cwfull')
     # własne zdania trafiają do puli
     app.go('gramatyka/cwicz'); n = app.js("CW.cands.length")
     app.js("document.querySelector('details.card').open=true")
