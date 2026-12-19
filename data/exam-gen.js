@@ -84,5 +84,5 @@ E.press=[
 ];
 
 /* nagrania neuronowym głosem (tools/gen_audio.py): płynniejsze niż syntezator przeglądarki */
-E.listening.forEach(x=>{ x.audio='audio/gen-'+x.id+'.mp3'; });
+E.listening.forEach(x=>{ x.audio='audio/gen-'+x.id+'.mp3?v=2'; });
 })();

@@ -402,6 +402,27 @@ def biznes(new):
     app.go('slowka/mgr-rz'); assert app.page.locator('#view .words li').count()>50
 
 @scenario
+def kolory_gramatyki(new):
+    app = new()
+    for ch, n in (('przyimki', 10), ('rekcja', 10), ('rzeczownik', 10)):
+        app.go('gramatyka/' + ch)
+        assert app.js("document.querySelectorAll('#view .g-m,#view .g-f,#view .g-n,#view .g-p,#view .c-akk,#view .c-dat').length") >= n, ch
+
+
+@scenario
+def tlumacz(new):
+    app = new()
+    app.go('start')
+    # zaznaczenie znanego słowa w tekście → chip „Tłumacz” → tłumaczenie z własnych słówek (bez sieci)
+    w = app.js("(()=>{const w=WORDS.find(w=>w.pl&&/^[a-zäöüß]+$/i.test(w.de)&&!w.de.includes(' '));return [w.de,w.pl]})()")
+    app.js("(()=>{const p=document.createElement('p');p.id='tt';p.textContent='Ich sage %s heute.';$('#view').appendChild(p);const r=document.createRange();const n=p.firstChild;const i=n.data.indexOf('%s');r.setStart(n,i);r.setEnd(n,i+%d);const s=getSelection();s.removeAllRanges();s.addRange(r);})()" % (w[0], w[0], len(w[0])))
+    app.page.wait_for_selector('#trchip')
+    app.click('#trchip')
+    app.page.wait_for_selector('#tr .pl b')
+    assert w[1] in app.text('#tr')
+
+
+@scenario
 def materialy_wygenerowane(new):
     app = new()
     # luki: każdy nowy tekst da się rozwiązać; etykieta pochodzenia widoczna
@@ -414,7 +435,7 @@ def materialy_wygenerowane(new):
         app.click('#chk'); assert '10 z 10' in app.text('#res'), g
     # słuchanie z nagraniem neuronowym, bez syntezatora
     app.go('biznes/lic/sluch/h6')
-    app.page.wait_for_selector('audio[src="audio/gen-h6.mp3"]')
+    app.page.wait_for_selector('audio[src^="audio/gen-h6.mp3"]')
     assert app.page.locator('#norm').count() == 1 and app.page.locator('#play').count() == 0
     # streszczenie i tekst prasowy
     app.go('biznes/lic/stresz/s6'); assert 'Wygenerowane' in app.text('#view') and app.page.locator('#draft').count() == 1

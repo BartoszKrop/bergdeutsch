@@ -26,7 +26,7 @@ const vDeck=id=>{
     if(!t) return toast('Ta talia jest pusta.');
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Skopiowane. W Quizlecie: Utwórz → Importuj i wklej.'),()=>prompt('Skopiuj:',t)); };
   const f=$('#add'); if(f){ f.onsubmit=e=>{e.preventDefault(); if(addCustom(f.de.value,f.pl.value,f.ex.value)){toast('Dodane');vDeck(id);}};
-    $('#bulkGo').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const [a,b]=l.split(/\s*[=;\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&addCustom(a,b)) n++;}); toast('Dodano: '+n); vDeck(id);};
+    $('#bulkGo').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const [a,b,c]=l.split(/\s*[=;\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&addCustom(a,b,c||'')) n++;}); toast('Dodano: '+n); vDeck(id);};
     const a=$('#ask'); if(a) a.onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+S.custom.filter(w=>!w.de||!w.pl).map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));
   }
 };

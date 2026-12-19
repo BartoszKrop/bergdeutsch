@@ -49,7 +49,7 @@ if (ctx.EXAM) for (const g of ctx.EXAM.gaps) {
 
 // słuchanie: plik audio istnieje; teksty prasowe mają tekst i pytania
 if (ctx.EXAM) {
-  for (const l of ctx.EXAM.listening) if (l.audio && !fs.existsSync(path.join(dir, '..', l.audio))) errors.push(`słuchanie ${l.id}: brak pliku ${l.audio}`);
+  for (const l of ctx.EXAM.listening) if (l.audio && !fs.existsSync(path.join(dir, '..', l.audio.split('?')[0]))) errors.push(`słuchanie ${l.id}: brak pliku ${l.audio}`);
   for (const l of ctx.EXAM.listening) if (l.qs.length !== 3) errors.push(`słuchanie ${l.id}: ${l.qs.length} pytań zamiast 3`);
   for (const p of ctx.EXAM.press || []) if (!p.text || !p.ask || p.ask.length < 2) errors.push(`prasa ${p.id}: brak tekstu lub pytań`);
 }
