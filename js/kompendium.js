@@ -7,7 +7,13 @@ const CH=KOMPENDIUM.split('\n=== ').slice(1).map(block=>{
 });
 window.CHAPTERS=CH;
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-const table=(cols,rows)=>`<div class="scroll" tabindex="0"><table><thead><tr>${cols.map(c=>`<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((_,i)=>`<td>${inline(r[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+/* kolory: kolumna rodzaju (m/f/n/mn.) barwi tekst, nazwa przypadku barwi tło */
+const colG=h=>{ const t=h.trim().toLowerCase();
+  return /^(maskulinum|m|der)\b/.test(t)?'g-m':/^(femininum|f|die)\b/.test(t)?'g-f':/^(neutrum|n|das)\b/.test(t)?'g-n':/^(plural|pl|mn)\b/.test(t)?'g-p':''; };
+const colC=h=>{ const t=h.trim().toLowerCase(); return /^nom(inativ)?\b/.test(t)?'c-nom':/^akk(usativ)?\b/.test(t)?'c-akk':/^dat(iv)?\b/.test(t)?'c-dat':/^gen(itiv)?\b/.test(t)?'c-gen':''; };
+const table=(cols,rows)=>{ const cg=cols.map(colG);
+  const cell=(x,i)=>`<td class="${cg[i]} ${i===0?colC(x||''):''}">${inline(x||'')}</td>`;
+  return `<div class="scroll" tabindex="0"><table class="gt"><thead><tr>${cols.map((c,i)=>`<th scope="col" class="${cg[i]} ${colC(c)}">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((_,i)=>cell(r[i],i)).join('')}</tr>`).join('')}</tbody></table></div>`; };
 const cells=l=>l.slice(1).split('|').map(x=>x.trim());
 /* zwraca listę sekcji {title, html, text} */
 function sections(ch){
@@ -38,7 +44,7 @@ const hay=ch=>fold([ch.title,ch.short,...ch.body].join(' ').replace(/[*|>#!]/g,'
 
 function index(){
   view.innerHTML=head('Gramatyka','Całe zasady w jednym miejscu. Czytasz, a potem ćwiczysz.')+
-    `<input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
+    GRAM_LEGEND+`<input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
     <section class="card"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
   const draw=()=>{ const q=fold($('#gq').value.trim()); const hits=CH.filter(c=>!q||hay(c).includes(q));
     $('#toc').innerHTML=hits.map(c=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a></li>`).join('')||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>'; };
