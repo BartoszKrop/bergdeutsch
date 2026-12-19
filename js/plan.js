@@ -8,7 +8,7 @@ function go(p){ if(location.hash==='#/'+p) route(); else location.hash='#/'+p; }
 function route(){
   route.count=(route.count||0)+1;
   const [name='start',...args]=location.hash.slice(2).split('/').map(decodeURIComponent);
-  keys(null); window.speechSynthesis?.cancel(); $('#pop').hidden=true;
+  keys(null); stopSpeak(); $('#pop').hidden=true;
   emit('route',name,args);
   (ROUTES[name]||ROUTES.start)(...args);
   window.scrollTo(0,0); updateChrome();

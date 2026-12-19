@@ -74,3 +74,6 @@ for (const [id, qs] of Object.entries(ctx.DIALOG_Q || {}))
 errors.forEach(e => console.log(e));
 console.log(errors.length ? `Błędów: ${errors.length}` : 'OK');
 process.exit(errors.length ? 1 : 0);
+/* nagrania z audio/v: każdy wpis ze spisu ma plik */
+{ const fs=require('fs'); const t=fs.readFileSync('data/voices.js','utf8'); const m=t.match(/Set\('([^']*)'/); const names=m[1].split(' ').filter(Boolean);
+  const missing=names.filter(n=>!fs.existsSync('audio/v/'+n+'.mp3')); if(missing.length||names.length<1000){ console.log('BŁĄD: spis nagrań', missing.length, names.length); process.exitCode=1; } }

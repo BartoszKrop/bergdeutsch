@@ -17,8 +17,7 @@ function dictation(){
 }
 
 /* ---------- rozumienie dialogu bez tekstu ---------- */
-function readAloud(lines_,){ if(!('speechSynthesis' in window)) return toast('Ta przeglądarka nie czyta na głos.');
-  speechSynthesis.cancel(); lines_.forEach(l=>{ const u=new SpeechSynthesisUtterance(l.de); u.lang='de-DE'; u.rate=S.rate; u.pitch=l.who==='Du'?0.9:1.15; const v=germanVoice(); if(v) u.voice=v; speechSynthesis.speak(u); }); }
+function readAloud(lines_){ speakSeq(lines_); }
 function comprehension(id){
   const d=DLG.find(x=>x.id===id);
   if(!d||!DIALOG_Q[id]){
@@ -56,7 +55,7 @@ function speaking(tab='wymowa'){
     $('#rec').onclick=async()=>{ const b=$('#rec'); if(recorder) return stopRec();
       try{ await record(blob=>{ if(!b.isConnected) return; b.textContent='● Nagraj';
         const url=URL.createObjectURL(blob); $('#out').innerHTML=`<audio controls src="${url}"></audio><button class="btn" id="both">▶ Wzór, potem ja</button>`;
-        $('#both').onclick=()=>{ const u=new SpeechSynthesisUtterance(de); u.lang='de-DE'; u.rate=S.rate; u.onend=()=>new Audio(url).play(); speechSynthesis.cancel(); speechSynthesis.speak(u); };
+        $('#both').onclick=()=>{ stopSpeak(); say1(de,false,()=>new Audio(url).play()); };
         track(1); }); b.textContent='■ Stop'; }
       catch(e){ $('#out').innerHTML='<p class="note">Brak dostępu do mikrofonu.</p>'; } };
     return;
