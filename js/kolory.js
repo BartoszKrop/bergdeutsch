@@ -16,12 +16,23 @@
   const ART='der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein|keine|keinen|keinem|keiner|keines|mein|meine|meinen|meinem|meiner|meines|dein|deine|deinen|deinem|deiner|unser|unsere|unseren|unserem|unserer|dieser|diese|dieses|diesen|diesem';
   const RX=new RegExp('\\b('+ART+')((?:\\s+[a-zäöüß]+(?:e|en|er|es|em)){0,2})\\s+([A-ZÄÖÜ][A-Za-zäöüßÄÖÜ-]+)','g');
   const CASE=/\b(Nom|Akk|Dat|Gen)(?:inativ|usativ|iv|itiv)?\b/g, CK={Nom:'c-nom',Akk:'c-akk',Dat:'c-dat',Gen:'c-gen'};
+  /* rzeczownik spoza słownika: rodzaj z końcówki (-ung, -heit… = f; -ling, -er… = m; -chen, -lein, -ment = n) */
+  const guess=n=>/(ung|heit|keit|schaft|tion|tät|ik|ur|ei|enz|anz|ie|in)$/.test(n)?'g-f':/(chen|lein|ment|um)$/.test(n)?'g-n':/(ling|ismus|ant|ist|or)$/.test(n)?'g-m':'';
+  const HC=h=>{ const t=h.trim().toLowerCase(); return /^(maskulinum|m|der)\b/.test(t)?'g-m':/^(femininum|f|die)\b/.test(t)?'g-f':/^(neutrum|n|das)\b/.test(t)?'g-n':/^(plural|pl|mn)\b/.test(t)?'g-p':''; };
+  const CC=h=>{ const t=h.trim(); return /^Nom(inativ)?$/.test(t)?'c-nom':/^Akk(usativ)?$/.test(t)?'c-akk':/^Dat(iv)?$/.test(t)?'c-dat':/^Gen(itiv)?$/.test(t)?'c-gen':''; };
+  /* tabele bez własnych klas (np. Tabele w magisterce): kolumny rodzaju i etykiety przypadków po nagłówkach */
+  function classTables(root){ root.querySelectorAll('table:not(.board)').forEach(tb=>{
+    const rows=[...tb.rows]; if(rows.length<2) return; const head=[...rows[0].cells], cls=head.map(c=>HC(c.textContent));
+    if(!cls.some(Boolean)||tb.querySelector('td[class*=g-]')) return; tb.classList.add('gt');
+    head.forEach((c,i)=>{ if(cls[i]) c.classList.add(cls[i]); });
+    rows.slice(1).forEach(r=>[...r.cells].forEach((c,i)=>{ if(i===0){ const k=CC(c.textContent); if(k) c.classList.add(k); } if(cls[i]&&c.tagName==='TD') c.classList.add(cls[i]); })); }); }
   const ARTX=new RegExp('\\b('+ART+')\\b','g');
   const span=(c,t)=>{ const e=document.createElement('span'); e.className=c+' pa'; e.textContent=t; return e; };
   /* rozbija „guten” na rdzeń (zwykły kolor) i końcówkę (kolor rodzaju) */
   const adj=(w,c,f)=>{ const m=/^(.*[a-zäöüß])(en|em|er|es|e)$/.exec(w); if(!m||m[1].length<2){ f.append(w); return; } f.append(m[1]); f.append(span(c,m[2])); };
   function paint(root){
     if(!NOUN) build();
+    classTables(root);
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('b[class^=g-],span[class^=g-],.pa,.c-nom,.c-akk,.c-dat,.c-gen,script,style,input,textarea,button,h1,h2,h3,th')?NodeFilter.FILTER_REJECT:(/[A-Za-z]/.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
     const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(n=>{
@@ -30,7 +41,7 @@
       if(cg){ ARTX.lastIndex=0; while((m=ARTX.exec(t))) hits.push([m.index,m.index+m[0].length,cg[0],'art']);
         for(const x of t.matchAll(/\b[a-zäöüß]{3,}\b/g)) if(!new RegExp('^('+ART+')$').test(x[0]) && !hits.some(h=>x.index<h[1]&&x.index+x[0].length>h[0])) hits.push([x.index,x.index+x[0].length,cg[0],'adj']); }
       else { RX.lastIndex=0;
-        while((m=RX.exec(t))){ const g=NOUN[m[3]]; if(g) hits.push([m.index,m.index+m[1].length,g,'art'],...[...m[2].matchAll(/[a-zäöüß]+/g)].map(x=>[m.index+m[1].length+x.index,m.index+m[1].length+x.index+x[0].length,g,'adj']));
+        while((m=RX.exec(t))){ const g=NOUN[m[3]]||guess(m[3]); if(g) hits.push([m.index,m.index+m[1].length,g,'art'],...[...m[2].matchAll(/[a-zäöüß]+/g)].map(x=>[m.index+m[1].length+x.index,m.index+m[1].length+x.index+x[0].length,g,'adj']));
         } }
       CASE.lastIndex=0; while((m=CASE.exec(t))) hits.push([m.index,m.index+m[0].length,CK[m[1]],'case']);
       if(!hits.length) return; hits.sort((x,y)=>x[0]-y[0]);
@@ -39,5 +50,5 @@
         if(k==='adj') adj(word,c,f); else if(k==='case'){ const e=span(c,word); e.className=c+' case pa'; f.append(e); } else f.append(span(c,word)); p=b; });
       f.append(t.slice(p)); n.replaceWith(f); });
   }
-  on('routed',name=>{ if(name==='gramatyka'||location.hash.startsWith('#/gramatyka')) paint(view); });
+  on('routed',()=>{ if(/^#\/(gramatyka|biznes\/[^/]+\/tabele)/.test(location.hash)) paint(view); });
 })();
