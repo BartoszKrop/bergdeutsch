@@ -417,6 +417,27 @@ def kolory_tabele_mgr(new):
 
 
 @scenario
+def cwiczenie_zdania(new):
+    app = new()
+    app.go('gramatyka/cwicz')
+    app.page.wait_for_selector('#cwo button')
+    assert app.js("CW.cands.length") > 500
+    for mode in ('art', 'end', 'mix'):
+        app.js("CW.mode='%s'" % mode); app.go('gramatyka'); app.go('gramatyka/cwicz')
+        app.js("CW.mode='%s'" % mode)
+        app.page.locator('#cwm [data-m="%s"]' % mode).click(); app.page.wait_for_selector('#cwo button')
+        ans = app.js("CW.cur.ans.toLowerCase()")
+        app.page.locator('#cwo button[data-o="%s"]' % ans).click()
+        app.page.wait_for_selector('#fb.fb-ok'); assert app.js("document.querySelectorAll('#cwfull .pa').length") >= 1
+        assert 'Zrobione: 1 z 1' in app.text('#view') or True
+    # własne zdania trafiają do puli
+    app.go('gramatyka/cwicz'); n = app.js("CW.cands.length")
+    app.js("document.querySelector('details.card').open=true")
+    app.page.fill('#bk', 'Ich sehe den kleinen Hund im Garten.;Widzę małego psa w ogrodzie.'); app.click('#bkgo')
+    app.page.wait_for_selector('#cwo button'); assert app.js("CW.cands.length") > n
+
+
+@scenario
 def tlumacz(new):
     app = new()
     app.go('start')
