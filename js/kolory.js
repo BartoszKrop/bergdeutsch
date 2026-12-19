@@ -33,7 +33,7 @@
   function paint(root){
     if(!NOUN) build();
     classTables(root);
-    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('b[class^=g-],span[class^=g-],.pa,.c-nom,.c-akk,.c-dat,.c-gen,script,style,input,textarea,button,h1,h2,h3,th')?NodeFilter.FILTER_REJECT:(/[A-Za-z]/.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.toc,a,b[class^=g-],span[class^=g-],.pa,.c-nom,.c-akk,.c-dat,.c-gen,script,style,input,textarea,button,h1,h2,h3,th')?NodeFilter.FILTER_REJECT:(/[A-Za-z]/.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
     const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(n=>{
       const t=n.data, cell=n.parentElement.closest('td[class*=g-]'), cg=cell&&/g-[mfnp]/.exec(cell.className);
