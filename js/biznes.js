@@ -9,7 +9,7 @@ const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const mark=(key,pts,max)=>{ B().ok[key]=[pts,max]; save(); };
 const badge=key=>{ const r=B().ok[key]; return r?`<span class="muted">Ostatnio: ${r[0]}/${r[1]}</span>`:''; };
 /* skąd jest materiał: z prawdziwych materiałów czy wygenerowany na ich wzór */
-const lab=x=>x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
+const lab=x=>x&&x.own?'<em class="tag real">Własne</em> ':x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
 const list=(items,base,key)=>items.map(x=>tile(`#/${base}/${x.id}`,esc(x.title),lab(x)+(x.d||''),key?badge(key+x.id):'')).join('');
 const grid=html=>`<div class="grid">${html}</div>`;
 const speakAll=(text,slow)=>{ const k=vnorm(text); if(typeof VOICE_HASH!=='undefined'&&VOICE_HASH.has(vhash(k))) return speak(k,slow);

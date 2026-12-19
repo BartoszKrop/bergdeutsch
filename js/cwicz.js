@@ -37,16 +37,26 @@
     }
     return out;
   }
-  let CW=window.CW={mode:'mix',cands:null,cur:null,done:0,ok:0};
+  let CW=window.CW={mode:'mix',cands:null,cur:null,done:0,ok:0,skip:new Set()};
   function pool(){ if(!CW.cands){ CW.cands=[]; bank().forEach(s=>CW.cands.push(...candidates(s))); } return CW.cands; }
-  function pick(){ const c=pool().filter(x=>CW.mode==='mix'||x.kind===CW.mode); return c.length?c[Math.floor(Math.random()*c.length)]:null; }
+  const key=c=>vhash(c.s.de)+c.kind+c.start;
+  const seenSet=()=>new Set(Array.isArray(S.cwSeen)?S.cwSeen:[]);
+  const inMode=c=>CW.mode==='mix'||c.kind===CW.mode;
+  /* nie powtarza zadań, dopóki nie przerobisz całej puli; potem zaczyna od nowa. Pomyłki wracają w kolejnej rundzie. */
+  function pick(){
+    const all=pool().filter(inMode); if(!all.length) return null;
+    const seen=seenSet(); let fresh=all.filter(c=>!seen.has(key(c))&&!CW.skip.has(key(c)));
+    if(!fresh.length){ S.cwSeen=(S.cwSeen||[]).filter(k=>!all.some(c=>key(c)===k)); CW.skip=new Set(); save(); CW.round=(CW.round||0)+1; if(CW.done) toast('Przerobione wszystko. Zaczynamy od nowa.'); fresh=all; }
+    return fresh[Math.floor(Math.random()*fresh.length)];
+  }
+  function progressLine(){ const all=pool().filter(inMode), seen=seenSet(); return `Nowe: ${all.filter(c=>!seen.has(key(c))).length} z ${all.length}`; }
   const cap=(w,up)=>up?w[0].toUpperCase()+w.slice(1):w;
   function render(){
     const c=CW.cur=pick(); const n=pool().length;
     view.innerHTML=head('Uzupełnij zdania','Brakuje rodzajnika albo końcówki przymiotnika.','gramatyka')+
       `<div class="seg" id="cwm">${[['mix','Wszystko'],['art','Rodzajnik'],['end','Końcówka'],['free','Własne luki']].map(([k,t])=>`<button data-m="${k}" class="${CW.mode===k?'on':''}">${t}</button>`).join('')}</div>`+
-      (c?`<div class="card" id="cwq"></div><p class="muted center">Zrobione: ${CW.ok} z ${CW.done}</p>`:`<div class="card"><p>Brak zdań do tego trybu. Dodaj własne zdania poniżej.</p></div>`)+
-      `<details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie. Luka z własnymi opcjami: <code>Gestern {war/bin/habe} ich im Kino.</code> (pierwsza opcja jest poprawna).</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
+      (c?`<div class="card" id="cwq"></div><p class="muted center">Dziś: ${CW.ok} z ${CW.done} · ${progressLine()}</p>`:`<div class="card"><p>Brak zdań do tego trybu. Dodaj własne zdania poniżej.</p></div>`)+
+      `<p class="center"><a href="#/import">Import dialogów, pytań i tekstów</a></p><details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie. Luka z własnymi opcjami: <code>Gestern {war/bin/habe} ich im Kino.</code> (pierwsza opcja jest poprawna).</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
     $$('#cwm [data-m]').forEach(b=>b.onclick=()=>{ CW.mode=b.dataset.m; render(); });
     $('#bkgo').onclick=()=>{ const add=parseBank($('#bk').value); if(!add.length) return toast('Nic nie dodano.'); S.bank=[...own(),...add]; save(); CW.cands=null; toast('Dodano zdań: '+add.length); render(); };
     if(c) question(c);
@@ -58,7 +68,7 @@
     const ans=c.kind==='free'?c.ans:c.ans.toLowerCase(), opts=c.kind==='free'?c.opts:c.opts.map(o=>o.toLowerCase());
     $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`;
     $$('#cwo button').forEach(b=>press(b,()=>{
-      if($('#fb')) return; const good=b.dataset.o===ans; CW.done++; if(good){ CW.ok++; track(1); }
+      if($('#fb')) return; const good=b.dataset.o===ans; CW.done++; if(good){ CW.ok++; track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
       $$('#cwo button').forEach(x=>{ x.disabled=true; if(x.dataset.o===ans) x.classList.add('right'); });
       if(!good) b.classList.add('wrong');
       panelFb({state:good,html:'<p class="model" id="cwfull" lang="de"></p>',buttons:'<button class="btn primary" id="next">Dalej</button>',onNext:render});
