@@ -278,18 +278,21 @@ def kontynuuj(new):
 def nawigacja(new):
     app = new()
     visible = "[...document.querySelectorAll('#nav a')].filter(a=>a.offsetParent).map(a=>a.dataset.id)"
-    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry', 'gramatyka', 'profil']
+    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry', 'profil']
     # każda trasa w najwyżej 2 stuknięciach od dowolnego ekranu
     reach = set()
-    for tab in ['start', 'ucz', 'mow', 'gry', 'gramatyka', 'profil']:
+    for tab in ['start', 'ucz', 'mow', 'gry', 'profil']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'sghstart', 'ustna', 'pisemna', 'slucha'}
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes'}  # biznes: tylko w trybie SGH
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
     app.go('gramatyka/zlozone')
-    assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['gramatyka']
+    assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
+    app.click('#nav a[data-id=ucz]')
+    items = app.js("[...document.querySelectorAll('#view .menu a')].map(a=>a.getAttribute('href'))")
+    assert items[0] == '#/gramatyka' and '#/biznes' not in items, items
     wide = new(width=1280, height=900)
     assert len(wide.js(visible)) >= 18
     wide.page.screenshot(path=OUT / 'komputer.png')
@@ -458,10 +461,12 @@ def tryb_nauki(new):
     app = new(mode='')
     app.page.wait_for_selector('#login [data-m]')
     app.click('#login [data-m=sgh]')
+    app.page.wait_for_selector('#login [data-lv]'); app.click('#login [data-lv=lic]')
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
     assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.text('.logo')
-    assert [app.page.locator(f'#nav a.tab[data-id={i}]').count() for i in ('ustna','pisemna','slucha')]==[1,1,1]
+    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','gramatyka','ucz','profil']
+    assert app.page.locator('#lvseg').count()==0
     assert app.page.locator('#view a.ptile').count()==3
     app.go('start'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
     app.go('ustna'); assert app.page.locator('#view a.ptile').count()==3
@@ -470,11 +475,11 @@ def tryb_nauki(new):
     app.go('slucha'); assert app.page.locator('#view a.ptile[href$="/nagr"]').count()==1
     app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==3
     app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
-    app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
+    app.go('wiecej'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
     app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
     assert '⇄' in app.text('#modechip')
     app.go('sghstart'); app.click('#modeback'); app.click('#login [data-m=ogolny]')
-    assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=ustna]').count()==0
+    assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=gramatyka]').count()==0
     assert 'Bergdeutsch' in app.text('.logo')
     app.page.reload(); app.page.wait_for_selector('#view h1')
     assert app.page.locator('#login').count()==0

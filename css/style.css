@@ -242,3 +242,6 @@ table.gt td b{text-decoration:underline;text-underline-offset:3px;font-weight:80
 .tag.gen{color:var(--mut)}.tag.real{color:var(--ok);border-color:var(--ok)}
 .ex small{display:block;color:var(--mut)}
 table.gt{font-size:.82rem}table.gt td,table.gt th{padding:5px 4px}table.gt td:first-child,table.gt th:first-child{width:2.2em;font-size:.75rem;color:var(--mut)}
+
+/* start SGH: oddech między sekcjami */
+.parts{margin-bottom:var(--s4,20px)}.sec{margin-top:28px}.sec+.grid{margin-bottom:24px}.shero~details.card{margin-top:24px}
