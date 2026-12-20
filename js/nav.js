@@ -8,8 +8,7 @@
     cwicz:['Ćwiczenia','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10'],
     dialogi:['Dialogi','M4 4h16v12H9l-5 4z'],
     gramatyka:['Gramatyka','M4 5c3-2 6-1 8 1 2-2 5-3 8-1v14c-3-2-6-1-8 1-2-2-5-3-8-1zM12 6v14'],
-    slang:['Slang','M13 2L4 14h7l-1 8 9-12h-7z'],
-    swiss:['Schwiizerdütsch','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'],
+    regio:['Slang i dialekty','M13 2L4 14h7l-1 8 9-12h-7z'],
     plan:['Plan i cele','M5 21V4h11l-1.5 4L16 12H5'],
     wiecej:['Ustawienia','M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'],
     rozmowki:['Rozmówki','M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],
@@ -38,7 +37,7 @@
   const GROUPS={
     ucz:{name:'Ucz się', sub:'Słówka, zdania i zasady.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'), items:{
       gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', dodaj:'Wpisz słówko, Enter, następne', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne',
-      slabe:'To, co szło źle', slang:'Jak mówią na co dzień', swiss:'Dialekt, żeby go rozpoznać'}},
+      slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
       historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
