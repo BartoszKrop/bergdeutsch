@@ -67,15 +67,19 @@
     const gap=c.kind==='art'||c.kind==='free'?'<span class="gap">____</span>':'<span class="gap">__</span>';
     const html=c.kind==='free'?esc(c.s.de.slice(0,c.start))+gap+esc(c.s.de.slice(c.end)):esc(t.slice(0,c.start))+gap+esc(t.slice(c.end));
     const ans=c.kind==='free'?c.ans:c.ans.toLowerCase(), opts=c.kind==='free'?c.opts:c.opts.map(o=>o.toLowerCase());
-    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`;
-    $$('#cwo button').forEach(b=>press(b,()=>{
-      if($('#fb')) return; const good=b.dataset.o===ans; CW.done++; if(good){ CW.ok++; track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
+    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}${S.hard?`<div class="row"><input id="cwin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące"><button class="btn primary" id="cwgo">Sprawdź</button></div>`:`<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`}`;
+    dsw($('#cwq'),()=>question(c));
+    const hardGo=()=>{ const inp=$('#cwin'); if(!inp||inp.disabled) return; inp.disabled=true; $('#cwgo').disabled=true; handle({dataset:{o:inp.value.trim().toLowerCase().replace(/^-/,'')},classList:inp.classList,fake:1}); };
+    if(S.hard){ $('#cwgo').onclick=hardGo; $('#cwin').onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();hardGo();} }; $('#cwin').focus(); }
+    const handle=b=>{
+      if($('#fb')) return; const good=b.dataset.o===(b.fake?ans.toLowerCase():ans); CW.done++; if(good){ CW.ok++; track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
       $$('#cwo button').forEach(x=>{ x.disabled=true; if(x.dataset.o===ans) x.classList.add('right'); });
       if(!good) b.classList.add('wrong');
       panelFb({state:good,html:'<p class="model" id="cwfull" lang="de"></p>',buttons:'<button class="btn primary" id="next">Dalej</button>',onNext:render});
       const m=$('#cwfull'); m.textContent=t; window.paintColors&&window.paintColors(m);
       speak(t);
-    }));
+    };
+    $$('#cwo button').forEach(b=>press(b,()=>handle(b)));
   }
   onShared(()=>{ CW.cands=null; });
   const prev=ROUTES.gramatyka;
