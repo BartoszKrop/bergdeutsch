@@ -113,11 +113,13 @@ const vhash=t=>{ let x=0x811c9dc5; for(let i=0;i<t.length;i++){ x^=t.charCodeAt(
 const vnorm=t=>String(t).replace(/[\[\]]/g,'').replace(/\s+/g,' ').trim();
 let SPK={tok:0,audio:null};
 function stopSpeak(){ SPK.tok++; if(SPK.audio){ SPK.audio.pause(); SPK.audio=null; } if('speechSynthesis' in window) speechSynthesis.cancel(); }
+/* pojedyncze słówko (do 2 wyrazów, bez znaku końca zdania) czyta zawsze głos przeglądarki, nagrania są tylko dla zdań */
+const isWord=t=>t.split(' ').length<=2&&!/[.!?]/.test(t);
 /* czyta jedno zdanie; onend wywoła się po zakończeniu (także przy błędzie) */
 function say1(text, slow, onend, lang){
   const my=SPK.tok, t=vnorm(text), end=()=>{ if(SPK.tok===my&&onend) onend(); };
   if(!lang||lang==='de-DE'){
-    if(typeof VOICE_HASH!=='undefined' && VOICE_HASH.has(vhash(t))){
+    if(typeof VOICE_HASH!=='undefined' && !isWord(t) && VOICE_HASH.has(vhash(t))){
       const a=new Audio('audio/v/'+vhash(t)+'.mp3'); SPK.audio=a;
       a.playbackRate=slow?0.75:Math.min(1,S.rate+0.1); a.onended=end;
       a.onerror=()=>{ if(SPK.tok===my) tts(t,slow,end,lang); };
