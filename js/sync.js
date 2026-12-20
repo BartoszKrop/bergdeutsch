@@ -6,13 +6,15 @@
 (()=>{
   const TK='bergdeutsch.ghtoken', REPO='BartoszKrop/bergdeutsch', PATH='data/shared/materialy.json';
   const token=()=>localStorage.getItem(TK)||'';
-  const KEYS={bank:x=>x.de,dialogs:x=>x.id,questions:x=>x.de,listenOwn:x=>x.id,words:x=>fold(x.de)};
-  window.SHARED={bank:[],dialogs:[],questions:[],listenOwn:[],words:[]};
+  const KEYS={bank:x=>x.de,dialogs:x=>x.id,questions:x=>x.de,listenOwn:x=>x.id,words:x=>fold(x.de),reports:x=>x.id};
+  window.SHARED={bank:[],dialogs:[],questions:[],listenOwn:[],words:[],reports:[]};
   window.sharedArr=k=>Array.isArray(SHARED[k])?SHARED[k]:[];
   const HOOKS_=[]; window.onShared=f=>HOOKS_.push(f);
-  const union=(a,b,k)=>{ const m=new Map(); [...a,...b].forEach(x=>{ if(x&&!m.has(k(x))) m.set(k(x),x); }); return [...m.values()]; };
-  const local=()=>({bank:S.bank||[],dialogs:S.dialogs||[],questions:S.questions||[],listenOwn:S.listenOwn||[],
-    words:(S.custom||[]).filter(w=>w.deck==='my'&&w.de).map(w=>({de:w.de,pl:w.pl||'',ex:(w.ex||'').replace(/[\[\]]/g,'')}))});
+  /* zwykle wygrywa wpis z repozytorium; wyjątek: decyzja admina (zatwierdzone słówko, zamknięte zgłoszenie) wygrywa z otwartym */
+  const settled=x=>x.st?x.st!=='open':!x.u;
+  const union=(a,b,k)=>{ const m=new Map(); [...a,...b].forEach(x=>{ if(!x) return; const o=m.get(k(x)); if(!o||(!settled(o)&&settled(x))) m.set(k(x),x); }); return [...m.values()]; };
+  const local=()=>({bank:S.bank||[],dialogs:S.dialogs||[],questions:S.questions||[],listenOwn:S.listenOwn||[],reports:S.reports||[],
+    words:(S.custom||[]).filter(w=>w.deck==='my'&&w.de).map(w=>{ const o={de:w.de,pl:w.pl||'',ex:(w.ex||'').replace(/[\[\]]/g,'')}; if(w.u) o.u=1; if(w.x) o.x=1; return o; })});
   const b64e=s=>{ const u=new TextEncoder().encode(s); let b=''; for(let i=0;i<u.length;i+=8192) b+=String.fromCharCode(...u.subarray(i,i+8192)); return btoa(b); };
   const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
   async function gh(method,body){
@@ -28,7 +30,14 @@
   }
   function apply(data){
     Object.keys(KEYS).forEach(k=>{ SHARED[k]=union(sharedArr(k),Array.isArray(data[k])?data[k]:[],KEYS[k]); });
-    sharedArr('words').forEach(w=>{ if(w.de&&!allWords().some(x=>fold(x.de)===fold(w.de))) addCustom(w.de,w.pl,w.ex||''); });
+    /* poprawka z repozytorium: wpis z polem „was” (stara pisownia) albo bez flagi u podmienia słówko do weryfikacji */
+    sharedArr('words').forEach(w=>{ if(!w.de) return;
+      if(w.x){ const i=S.custom.findIndex(x=>fold(x.de)===fold(w.de)); if(i>=0){ S.custom.splice(i,1); save(); } return; }
+      const old=w.was&&S.custom.find(x=>fold(x.de)===fold(w.was)), cur=S.custom.find(x=>fold(x.de)===fold(w.de));
+      if(old&&old!==cur){ old.de=w.de; old.pl=w.pl||old.pl; old.id='my:'+w.de; delete old.u; if(w.ex) old.ex=w.ex; BY_ID[old.id]=old; save(); return; }
+      if(cur){ if(cur.u&&!w.u){ if(w.pl) cur.pl=w.pl; delete cur.u; save(); } return; }
+      if(!allWords().some(x=>fold(x.de)===fold(w.de))){ addCustom(w.de,w.pl,w.ex||''); if(w.u){ const n=S.custom.find(x=>fold(x.de)===fold(w.de)); if(n) n.u=1; } } });
+    sharedArr('reports').forEach(r=>{ const l=(S.reports||[]).find(x=>x.id===r.id); if(l&&l.st!==r.st){ l.st=r.st; save(); } });
     HOOKS_.forEach(f=>f());
   }
   async function pull(){ try{ const {data}=await remote(); apply(data); return true; }catch(e){ return false; } }

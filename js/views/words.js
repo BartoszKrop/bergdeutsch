@@ -1,7 +1,7 @@
 'use strict';
 /* ================= SŁÓWKA ================= */
 const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${esc(w.de||'(uzupełnij)')}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<br>${esc(w.pl||'(brak tłumaczenia)')}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>
- ${w.deck==='my'?`<span class="acts"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button></span>`:`<button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button>`}</li>`;
+ ${w.deck==='my'?`<span class="acts"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
 const vSlowka=(id)=>{
   if(id) return vDeck(id);
@@ -18,7 +18,7 @@ const vDeck=id=>{
   const ws=deckWords(id);
   view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
   `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div><div class="row"><button class="btn" id="qz">Kopiuj do Quizleta</button></div>`+
-  (id==='my'?`<form class="card" id="add"><h2>Dodaj słówko</h2><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
+  (id==='my'?`<form class="card" id="add"><h2>Dodaj słówko</h2><a class="btn primary block" href="#/dodaj">Szybkie dodawanie: wpisz i Enter</a><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
    <details><summary>Wklej listę (też z Quizleta)</summary><p class="muted">Quizlet: zestaw → ⋯ → Eksportuj → Kopiuj tekst. Wklej tutaj, może być w linii tabulator, „=”, „;” lub „ - ” między niemieckim a polskim.</p><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
   `<ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Kliknij dowolne niemieckie słowo w apce, żeby je tu dodać.</li>'}</ul>`;

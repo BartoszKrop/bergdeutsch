@@ -278,24 +278,24 @@ def kontynuuj(new):
 def nawigacja(new):
     app = new()
     visible = "[...document.querySelectorAll('#nav a')].filter(a=>a.offsetParent).map(a=>a.dataset.id)"
-    assert app.js(visible) == ['start', 'ucz', 'mow', 'gry']
+    assert app.js(visible) == ['start', 'ucz', 'gramatyka', 'mow', 'gry']
     # każda trasa w najwyżej 2 stuknięciach od dowolnego ekranu
     reach = set()
     app.click('#avatar')
     assert app.js("location.hash") == '#/profil'
     reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {'profil'}
-    for tab in ['start', 'ucz', 'mow', 'gry']:
+    for tab in ['start', 'ucz', 'gramatyka', 'mow', 'gry']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes'}  # biznes: tylko w trybie SGH
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia'}  # biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
     app.go('gramatyka/zlozone')
-    assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
+    assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['gramatyka']
     app.click('#nav a[data-id=ucz]')
     items = app.js("[...document.querySelectorAll('#view .menu a')].map(a=>a.getAttribute('href'))")
-    assert items[0] == '#/gramatyka' and '#/biznes' not in items, items
+    assert '#/slowka' in items and '#/dodaj' in items and '#/biznes' not in items, items
     wide = new(width=1280, height=900)
     assert len(wide.js(visible)) >= 18
     wide.page.screenshot(path=OUT / 'komputer.png')
@@ -609,7 +609,7 @@ def tryb_nauki(new):
     app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
     assert '⇄' in app.text('#modechip')
     app.go('sghstart'); app.click('#modeback'); app.click('#login [data-m=ogolny]')
-    assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=gramatyka]').count()==0
+    assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=gramatyka]').count()==1
     assert 'Bergdeutsch' in app.text('.logo')
     app.page.reload(); app.page.wait_for_selector('#view h1')
     assert app.page.locator('#login').count()==0

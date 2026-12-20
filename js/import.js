@@ -65,15 +65,16 @@
     txt.replace(/\r/g,'').split('\n').forEach(l=>{ const h=/^\s*\d+\.\s.*\((zdania|luki|slowka|dialogi|pytania|sluchanie)\)\s*$/.exec(l); if(h){ cur=h[1]; out[cur]=[]; } else if(cur) out[cur].push(l); });
     Object.keys(out).forEach(k=>out[k]=out[k].join('\n')); return out; }
   function applyDoc(sec){
-    const rep=[]; const add=(k,items,key)=>{ const have=new Set(arr(k).map(key)); const fresh=items.filter(x=>!have.has(key(x))); S[k]=[...loc(k),...fresh]; return fresh.length; };
+    const rep=[]; const fmt=(n,t)=>n+' nowych'+(t>n?', '+(t-n)+(n===0&&t>1?' – wszystkie już były w apce (duplikaty)':' już było (duplikaty)'):'');
+    const add=(k,items,key)=>{ const have=new Set(arr(k).map(key)); const fresh=items.filter(x=>!have.has(key(x))); S[k]=[...loc(k),...fresh]; return fresh.length; };
     const bank=[...(sec.zdania||'').split('\n'),...(sec.luki||'').split('\n')].map(l=>l.trim()).filter(l=>l&&!junk(l)).map(l=>{ const [de,pl]=l.split(/\s*[;\t]\s*/); return de&&{de:de.trim(),pl:(pl||'').trim()}; }).filter(Boolean);
-    if(bank.length) rep.push('zdania i luki: '+add('bank',bank,x=>x.de)+' z '+bank.length);
-    if(sec.slowka){ let n=0,t=0; sec.slowka.split('\n').forEach(l=>{ if(!l.trim()||junk(l)) return; t++; const [a,b,c]=l.split(/\s*[=;|\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&addCustom(a,b,c||'')) n++; }); rep.push('słówka: '+n+' z '+t); }
-    KINDS.forEach(K=>{ const code={dialogs:'dialogi',questions:'pytania',listenOwn:'sluchanie'}[K.k]; if(!sec[code]) return; const it=K.parse(sec[code]); if(it.length) rep.push(K.name.toLowerCase()+': '+add(K.k,it,K.key)+' z '+it.length); });
+    if(bank.length) rep.push('zdania i luki: znalazłem '+bank.length+', '+fmt(add('bank',bank,x=>x.de),bank.length));
+    if(sec.slowka){ let n=0,t=0; sec.slowka.split('\n').forEach(l=>{ if(!l.trim()||junk(l)) return; t++; const [a,b,c]=l.split(/\s*[=;|\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&addCustom(a,b,c||'')) n++; }); rep.push('słówka: znalazłem '+t+', '+fmt(n,t)); }
+    KINDS.forEach(K=>{ const code={dialogs:'dialogi',questions:'pytania',listenOwn:'sluchanie'}[K.k]; if(!sec[code]) return; const it=K.parse(sec[code]); if(it.length) rep.push(K.name.toLowerCase()+': znalazłem '+it.length+', '+fmt(add(K.k,it,K.key),it.length)); });
     save(); load(); syncPush&&syncPush(); return rep; }
   function page(){
     view.innerHTML=head('Import materiałów','Wklej to, co przygotował Gemini. Zostaje na tym urządzeniu.','wiecej')+
-      `<section class="card"><h2>Plik z Gemini (.docx)</h2><p class="muted">Wybierz cały plik. Apka sama rozdzieli zdania, luki, słówka, dialogi, pytania i teksty do słuchania. Powtórki są pomijane.</p><input type="file" id="docf" accept=".docx" aria-label="Plik docx"><p class="muted" id="docr"></p></section>`+
+      `<section class="card"><h2>Plik z Gemini (.docx)</h2><p class="muted">Wybierz cały plik. Apka sama rozdzieli zdania, luki, słówka, dialogi, pytania i teksty do słuchania. Powtórki (identyczne zdania) są pomijane.</p><p id="cnt"><strong>Już zaimportowano:</strong> zdania i luki ${arr('bank').length} · słówka ${loc('custom').length} · dialogi ${arr('dialogs').length} · pytania ${arr('questions').length} · teksty do słuchania ${arr('listenOwn').length}</p><input type="file" id="docf" accept=".docx" aria-label="Plik docx"><p class="muted" id="docr"></p></section>`+
       KINDS.map(K=>`<section class="card" data-k="${K.k}"><h2>${K.name} <small class="muted">(własnych: ${arr(K.k).length})</small></h2><p class="muted">${K.hint}</p>
         <textarea rows="5" lang="de" aria-label="${K.name}" placeholder="${esc(K.ph)}"></textarea>
         <div class="row"><button class="btn primary" data-add>Dodaj</button>${arr(K.k).length?'<button class="btn" data-clear>Usuń z tego urządzenia</button>':''}</div>
