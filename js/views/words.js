@@ -53,7 +53,7 @@ const vFiszki=(src='due')=>{
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;draw();};
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
-    swipe(f,()=>shown,right=>grade(right?2:0));
+    swipe(f,()=>true,right=>grade(right?2:0));
     $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
     const u=$('#undo'); if(u) u.onclick=takeBack;
   };

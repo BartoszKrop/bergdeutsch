@@ -63,16 +63,31 @@ function level(lv){
 const parseGap=g=>{ const gaps=[]; const parts=g.text.split(/\{([^}]+)\}/).map((p,i)=>i%2?{gap:gaps.push(p.split('|'))-1}:p);
   return {parts,gaps,bank:shuffle([...gaps.map(x=>x[0]),...g.extra])}; };
 const fromImport=t=>{ const gaps=[]; const parts=t.segments.map(s=>s.g?{gap:gaps.push(s.g)-1}:s.t); return {parts,gaps,bank:shuffle(gaps.map(x=>x[0]))}; };
+/* forma podstawowa słowa z banku: bierzemy ją ze słownika (INDEX); jeśli jej nie znamy, zostaje forma z tekstu */
+const lem=a=>{ if(!/^[A-Za-zÄÖÜäöüß]{4,}$/.test(a)||/^[a-zäöüß]+en$/.test(a)) return a; const f=fold(a), c=[]; let m;
+  if((m=/^(.*?)ge(.{2,})t$/i.exec(a))) c.push(m[1]+m[2].replace(/e$/,'')+'en',m[1]+m[2]+'en');
+  c.push(a.replace(/(en|em|er|es|e)$/,''),a.replace(/(en|n|e|s)$/,''),a.replace(/(en|n)$/,'')+'e',a.replace(/(e|st|t|en)$/,'')+'en');
+  for(const x of c){ if(!x||fold(x)===f) continue; const h=INDEX[fold(x)]; if(h){ const b=h.de.replace(/^(der|die|das|sich) /,''); if(!/\s/.test(b)&&/^[A-ZÄÖÜ]/.test(b)===/^[A-ZÄÖÜ]/.test(a)) return b; } }
+  return a; };
+window.gapLem=lem;
 function gapText(box,{parts,gaps,bank},done){
-  const val=gaps.map(()=>null); let cur=0, checked=false;
+  const val=gaps.map(()=>null), ed=gaps.map(()=>null); let cur=0, checked=false, editing=null;
+  /* w banku jest forma podstawowa; wstawiona i nieodmieniona świeci na żółto, dotknięcie luki pozwala ją poprawić */
+  const disp=i=>lem(bank[i]), txt=g=>ed[g]??disp(val[g]), okg=g=>val[g]!==null&&gaps[g].some(a=>a.toLowerCase()===txt(g).trim().toLowerCase());
   const setTop=()=>document.documentElement.style.setProperty('--toph',($('#top').offsetHeight-1)+'px'); setTop(); addEventListener('resize',setTop);
   const draw=()=>{
-    box.innerHTML=`${checked?'':`<div class="chips bank sticky">${bank.map((w,i)=>`<button data-w="${i}" ${val.includes(i)?'disabled':''}>${esc(w)}</button>`).join('')}</div>`}<p style="white-space:pre-line;line-height:2.3">${parts.map(p=>typeof p==='string'?esc(p):
-      `<button class="gapbtn ${checked?(gaps[p.gap].includes(bank[val[p.gap]])?'right':'wrong'):p.gap===cur?'sel':''}" data-g="${p.gap}">${val[p.gap]===null?p.gap+1:esc(bank[val[p.gap]])}</button>${checked&&!gaps[p.gap].includes(bank[val[p.gap]])?` <b class="ok">${esc(gaps[p.gap][0])}</b>`:''}`).join('')}</p>
+    const yellow=g=>!checked&&val[g]!==null&&ed[g]===null&&!okg(g);
+    box.innerHTML=`${checked?'':`<div class="chips bank sticky">${bank.map((w,i)=>`<button data-w="${i}" data-ans="${esc(bank[i])}" ${val.includes(i)?'disabled':''}>${esc(disp(i))}</button>`).join('')}</div>`}<p style="white-space:pre-line;line-height:2.3">${parts.map(p=>typeof p==='string'?esc(p):
+      p.gap===editing?`<input class="gapin" id="gin" value="${esc(txt(p.gap))}" size="${Math.max(6,txt(p.gap).length+1)}" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" aria-label="odmień słowo">`:
+      `<button class="gapbtn ${checked?(okg(p.gap)?'right':'wrong'):yellow(p.gap)?'unfl':p.gap===cur?'sel':''}" data-g="${p.gap}" ${yellow(p.gap)?'title="nieodmienione: dotknij i odmień"':''}>${val[p.gap]===null?p.gap+1:esc(txt(p.gap))}</button>${checked&&!okg(p.gap)?` <b class="ok">${esc(gaps[p.gap][0])}</b>`:''}`).join('')}</p>
+      ${!checked&&gaps.some((_,g)=>yellow(g))?'<p class="muted"><small>Żółte słowo jest w formie podstawowej. Dotknij go i wpisz właściwą formę.</small></p>':''}
       ${checked?'':'<button class="btn primary" id="chk">Sprawdź</button>'}`;
-    $$('[data-g]',box).forEach(b=>b.onclick=()=>{ if(checked) return; const g=+b.dataset.g; val[g]=null; cur=g; draw(); });
-    $$('[data-w]',box).forEach(b=>b.onclick=()=>{ val[cur]=+b.dataset.w; const nxt=val.findIndex(v=>v===null); if(nxt>=0) cur=nxt; draw(); });
-    const c=$('#chk',box); if(c) c.onclick=()=>{ checked=true; const n=gaps.filter((g,i)=>g.includes(bank[val[i]])).length; draw(); track(gaps.length); emit('answer',n*2>=gaps.length); done(n,gaps.length); };
+    $$('[data-g]',box).forEach(b=>b.onclick=()=>{ if(checked) return; const g=+b.dataset.g; cur=g; if(val[g]!==null) editing=g; draw(); });
+    const gi=$('#gin',box); if(gi){ gi.focus(); gi.select();
+      const commit=()=>{ if(editing===null) return; const g=editing, v=gi.value.trim(); editing=null; if(!v){ val[g]=null; ed[g]=null; } else ed[g]=v===disp(val[g])?null:v; draw(); };
+      gi.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); commit(); } }; gi.onblur=commit; }
+    $$('[data-w]',box).forEach(b=>b.onclick=()=>{ val[cur]=+b.dataset.w; ed[cur]=null; const nxt=val.findIndex(v=>v===null); if(nxt>=0) cur=nxt; draw(); });
+    const c=$('#chk',box); if(c) c.onclick=()=>{ checked=true; const n=gaps.filter((g,i)=>okg(i)).length; draw(); track(gaps.length); emit('answer',n*2>=gaps.length); done(n,gaps.length); };
   };
   draw();
 }

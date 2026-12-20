@@ -274,6 +274,17 @@ def kontynuuj(new):
     assert app.text('#start') == 'Zaczynamy'
 
 
+def fill_gaps(app, answers):
+    """wstawia słowa z banku w kolejności luk i odmienia te na żółto (w banku jest forma podstawowa)"""
+    import json as _j
+    for a in answers:
+        app.js("(a=>[...document.querySelectorAll('.chips.bank button:not([disabled])')].find(x=>x.dataset.ans===a).click())(%s)" % _j.dumps(a))
+    for i, a in enumerate(answers):
+        b = app.page.locator('.gapbtn.unfl[data-g="%d"]' % i)
+        if b.count():
+            b.click(); app.page.fill('#gin', a); app.page.keyboard.press('Enter')
+
+
 @scenario
 def nawigacja(new):
     app = new()
@@ -377,8 +388,7 @@ def biznes(new):
             assert len(app.text('#view'))>60, (lv,page)
     app.go('biznes/lic/luki/g1')
     answers=app.js("EXAM.gaps[0].text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])")
-    for a in answers:
-        app.page.locator('.chips.bank button:not([disabled])', has_text=a).first.click()
+    fill_gaps(app, answers)
     app.click('#chk')
     assert '10 z 10' in app.text('#res'), app.text('#res')
     app.go('biznes/lic/pisma/maengel')
@@ -536,8 +546,7 @@ def materialy_wygenerowane(new):
     assert 'Wygenerowane' in app.text('#view')
     for g in ('g9', 'g12', 'g18'):
         app.go('biznes/lic/luki/' + g)
-        for a in app.js("EXAM.gaps.find(x=>x.id=='%s').text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])" % g):
-            app.page.locator('.chips.bank button:not([disabled])').filter(has_text=__import__('re').compile('^' + a + '$')).first.click()
+        fill_gaps(app, app.js("EXAM.gaps.find(x=>x.id=='%s').text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])" % g))
         app.click('#chk'); assert '10 z 10' in app.text('#res'), g
     # słuchanie z nagraniem neuronowym, bez syntezatora
     app.go('biznes/lic/sluch/h6')
@@ -581,8 +590,7 @@ def biznes_nagrania(new):
         app.go('biznes/lic/tematy/'+t); assert app.page.locator('#view h1').count()==1, t
     for g in ('g7','g8'):
         app.go('biznes/lic/luki/'+g)
-        for a in app.js("EXAM.gaps.find(x=>x.id=='%s').text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])"%g):
-            app.page.locator('.chips.bank button:not([disabled])').filter(has_text=__import__('re').compile('^'+a+'$')).first.click()
+        fill_gaps(app, app.js("EXAM.gaps.find(x=>x.id=='%s').text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])" % g))
         app.click('#chk'); assert '10 z 10' in app.text('#res'), (g, app.text('#res'))
     app.go('biznes/lic/pisma/verzug'); assert 'Lieferverzug' in app.text('#view')
 
