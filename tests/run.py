@@ -460,6 +460,22 @@ def cwiczenie_zdania(new):
 
 
 @scenario
+def tryb_trudnosci(new):
+    app = new()
+    app.go('gramatyka/cwicz'); app.page.wait_for_selector('#cwo button')
+    assert app.js("document.querySelectorAll('.dsw [data-h]').length") == 2
+    app.page.locator('.dsw [data-h="1"]').click(); app.page.wait_for_selector('#cwin')
+    assert app.js("!!S.hard") and app.js("document.querySelectorAll('#cwo button').length") == 0
+    ans = app.js("CW.cur.kind==='free'?CW.cur.ans:CW.cur.ans.toLowerCase()")
+    app.page.fill('#cwin', ans); app.page.keyboard.press('Enter'); app.page.wait_for_selector('#fb.fb-ok')
+    # szyk zdania: w trybie trudnym pole tekstowe zamiast klocków
+    app.go('cwicz'); app.js("EX.szyk.run()"); app.page.wait_for_selector('#ti')
+    assert app.js("document.querySelectorAll('[data-b]').length") == 0
+    app.page.locator('.dsw [data-h="0"]').click(); app.page.wait_for_selector('[data-b]')
+    assert not app.js("!!S.hard")
+
+
+@scenario
 def import_materialow(new):
     app = new()
     app.go('import')
