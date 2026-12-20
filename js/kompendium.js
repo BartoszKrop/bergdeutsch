@@ -9,7 +9,7 @@ window.CHAPTERS=CH;
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 /* kolory: kolumna rodzaju (m/f/n/mn.) barwi tekst, nazwa przypadku barwi tło */
 const colG=h=>{ const t=h.trim().toLowerCase();
-  return /^(maskulinum|m|der)\b/.test(t)?'g-m':/^(femininum|f|die)\b/.test(t)?'g-f':/^(neutrum|n|das)\b/.test(t)?'g-n':/^(plural|pl|mn)\b/.test(t)?'g-p':''; };
+  return /^(maskulinum|m|der)(?![a-zäöüßA-ZÄÖÜ])/.test(t)?'g-m':/^(femininum|f|die)(?![a-zäöüßA-ZÄÖÜ])/.test(t)?'g-f':/^(neutrum|n|das)(?![a-zäöüßA-ZÄÖÜ])/.test(t)?'g-n':/^(plural|pl|mn)(?![a-zäöüßA-ZÄÖÜ])/.test(t)?'g-p':''; };
 const colC=h=>{ const t=h.trim().toLowerCase(); return /^nom(inativ)?\b/.test(t)?'c-nom':/^akk(usativ)?\b/.test(t)?'c-akk':/^dat(iv)?\b/.test(t)?'c-dat':/^gen(itiv)?\b/.test(t)?'c-gen':''; };
 const table=(cols,rows)=>{ const cg=cols.map(colG);
   const cell=(x,i)=>`<td class="${cg[i]} ${i===0?colC(x||''):''}">${inline(x||'')}</td>`;
@@ -40,6 +40,7 @@ function sections(ch){
   flush();
   return out;
 }
+window.chapterSections=sections;
 const hay=ch=>fold([ch.title,ch.short,...ch.body].join(' ').replace(/[*|>#!]/g,' '));
 
 function index(){

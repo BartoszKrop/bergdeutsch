@@ -1,0 +1,46 @@
+'use strict';
+/* Dotknięcie niemieckiego słowa w tekście: raz = znaczenie, dwa razy (albo przytrzymanie na telefonie) = dodanie do nowych słówek
+   i znaczenie. Słowa spoza słownika dostają tłumaczenie maszynowe i flagę „do weryfikacji”. Działa na słowach z klasą .w
+   oraz w każdym elemencie z lang="de" (przykłady w gramatyce, zdania, dialogi). */
+(()=>{
+  let last={f:'',t:0}, lp=0, timer=null;
+  const wordAt=(x,y)=>{
+    const pos=document.caretPositionFromPoint?document.caretPositionFromPoint(x,y):null;
+    let node,off; if(pos){ node=pos.offsetNode; off=pos.offset; } else if(document.caretRangeFromPoint){ const r=document.caretRangeFromPoint(x,y); if(!r) return null; node=r.startContainer; off=r.startOffset; } else return null;
+    if(!node||node.nodeType!==3) return null;
+    const box=node.parentElement.closest('[lang=de]'); if(!box||box.closest('button,a,input,textarea,select,[data-say],#pop,#tr,#trchip,h1,h2,h3')) return null;
+    const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT); let base=0, n; while((n=w.nextNode())){ if(n===node) break; base+=n.data.length; }
+    const txt=box.textContent, i=base+off, L='A-Za-zÄÖÜäöüß'; let a=i, b=i;
+    while(a>0&&new RegExp('['+L+'-]').test(txt[a-1])) a--; while(b<txt.length&&new RegExp('['+L+'-]').test(txt[b])) b++;
+    const form=txt.slice(a,b).replace(/^-+|-+$/g,''); if(form.length<2) return null;
+    const s=Math.max(txt.lastIndexOf('. ',a),txt.lastIndexOf('? ',a),txt.lastIndexOf('! ',a))+1, e=txt.slice(b).search(/[.!?](\s|$)/);
+    return {form,sentence:txt.slice(s,e<0?txt.length:b+e+1).trim().slice(0,200)};
+  };
+  async function open(form,sentence,add){
+    const hit=lookup(form), mini=(typeof MINI!=='undefined')&&MINI[form.toLowerCase()];
+    const p=$('#pop'); p.hidden=false;
+    const base=hit?hit.de:form;
+    p.innerHTML=`<button class="x" aria-label="Zamknij">×</button><h3>${esc(form)} ${say(form)}</h3><p id="pm" class="muted">Tłumaczę…</p><p id="pn"></p>
+      <div class="row"><button class="btn primary" id="padd">★ Dodaj do nowych słówek</button><a class="btn" target="_blank" rel="noopener" href="https://de.pons.com/%C3%BCbersetzung/deutsch-polnisch/${encodeURIComponent(form)}">PONS</a></div>
+      <p class="muted"><small>Dotknięcie pokazuje znaczenie. Dwa razy albo przytrzymanie od razu dodaje słowo.</small></p>`;
+    $('.x',p).onclick=()=>p.hidden=true;
+    let pl=hit?hit.pl:(mini||''), src=hit?'ze słownika':'';
+    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${hit?gender(hit.de):''}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; };
+    const doAdd=()=>{ const r=quickAdd(base,pl,sentence); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do nowych słówek (do weryfikacji).'; toast(r.dup?'Już masz to słówko':'Dodane'); };
+    $('#padd').onclick=doAdd;
+    if(pl) shown(); else { const m=await wordMeaning(form); pl=m.pl; src=m.src; if(!p.hidden&&$('#pm')) shown(); }
+    if(add) doAdd();
+  }
+  /* podmiana okna po dotknięciu słowa z plan.js: jedno dotknięcie = znaczenie, drugie w ciągu 0,4 s = dodanie */
+  const tapWord=(form,sentence)=>{ if(performance.now()-lp<900) return; const now=performance.now(), twice=last.f===form.toLowerCase()&&now-last.t<400; last={f:form.toLowerCase(),t:now}; open(form,sentence,twice); };
+  window.popup=el=>tapWord(el.dataset.w,el.closest('p,small,li')?.textContent.trim().slice(0,200)||'');
+  document.addEventListener('click',e=>{ if(e.target.closest('.w,button,a,input,textarea,select,[data-say],#pop,#tr,#trchip')) return; if(getSelection()&&String(getSelection()).trim()) return;
+    const h=wordAt(e.clientX,e.clientY); if(h) tapWord(h.form,h.sentence); });
+  /* przytrzymanie (telefon): dodaje od razu */
+  document.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'||e.button) return; clearTimeout(timer);
+    const el=e.target.closest('.w'); const h=el?{form:el.dataset.w,sentence:el.closest('p,small,li')?.textContent.trim().slice(0,200)||''}:wordAt(e.clientX,e.clientY);
+    if(!h||e.target.closest('button,a,input,textarea,select,#pop')) return;
+    timer=setTimeout(()=>{ lp=performance.now(); open(h.form,h.sentence,true); },550); });
+  ['pointerup','pointercancel','pointermove','scroll'].forEach(t=>document.addEventListener(t,()=>clearTimeout(timer),{passive:true}));
+  document.addEventListener('contextmenu',e=>{ if(e.target.closest('.w,[lang=de]')&&e.pointerType==='touch') e.preventDefault(); });
+})();
