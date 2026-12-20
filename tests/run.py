@@ -298,7 +298,7 @@ def nawigacja(new):
     for tab in ['start', 'ucz', 'gramatyka', 'mow', 'gry']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia'}  # biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -473,6 +473,27 @@ def tryb_trudnosci(new):
     assert app.js("document.querySelectorAll('[data-b]').length") == 0
     app.page.locator('.dsw [data-h="0"]').click(); app.page.wait_for_selector('[data-b]')
     assert not app.js("!!S.hard")
+
+
+@scenario
+def slang_dialekty(new):
+    app = new()
+    app.go('regio'); app.page.wait_for_selector('.tile')
+    assert app.js("document.querySelectorAll('.tile').length") == 3
+    assert app.js("['s','a','ch'].every(t=>REGIO_ALL.filter(e=>e.t===t).length>=100)")
+    for t in ('s', 'a', 'ch'):
+        app.go('regio/' + t); app.page.wait_for_selector('.words li')
+        assert app.js("document.querySelectorAll('#cats [data-c]').length") >= 4
+    # stare adresy kierują do nowego działu
+    app.go('slang'); app.page.wait_for_selector('.words li'); assert app.js("location.hash") == '#/regio/s'
+    # zadania: każdy rodzaj daje coś do kliknięcia albo wpisania, w obu trybach
+    for kind in ('mean', 'rev', 'gap', 'szyk', 'std', 'art', 'listen'):
+        for hard in ('false', 'true'):
+            app.js("S.hard=%s;save()" % hard)
+            app.go('regio/a/cwicz'); app.page.wait_for_selector('#go')
+            app.page.locator('#kinds [data-k="%s"]' % kind).click(); app.page.click('#go')
+            app.page.wait_for_selector('#box button, #box input')
+    app.js("S.hard=false;save()")
 
 
 @scenario
