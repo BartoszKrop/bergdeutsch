@@ -36,7 +36,7 @@ JS = r"""const vm=require('vm'),fs=require('fs');const c={};c.window=c;vm.create
 for(const f of fs.readdirSync('data').sort((a,b)=>(a==='exam.js'?-2:a==='exam-plus.js'?-1:0)-(b==='exam.js'?-2:b==='exam-plus.js'?-1:0))) if(f.endsWith('.js')&&f!=='voices.js') try{vm.runInContext(fs.readFileSync('data/'+f,'utf8'),c)}catch(e){}
 const L=t=>t.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>s.split('|'));
 const out=[];const add=(t,kind,voice)=>{ if(t&&t.trim()) out.push({t,kind,voice}); };
-for(const k of c.VOCAB) for(const [de,pl,ex] of L(k.text)){ add(de.split('~')[0],'w'); add(ex,'w'); }
+for(const k of c.VOCAB) for(const [de,pl,ex] of L(k.text)){ add(ex,'w'); }
 c.DIALOGS.forEach((d,i)=>{ for(const [who,t] of L(d.text)) add(t,'d',who+'#'+i); });
 for(const g of c.SENTENCES) for(const [pl,de] of L(g.text)) (de||'').split('##').forEach(x=>add(x,'w'));
 for(const [de,pl,ex] of L(c.SLANG)){ add(de,'w'); add(ex,'w'); }
