@@ -18,18 +18,19 @@
   });
   const all=()=>{ const m=new Map(); [...sharedArr('reports'),...rep()].forEach(r=>{ const o=m.get(r.id); if(!o||(o.st==='open'&&r.st!=='open')) m.set(r.id,r); }); return [...m.values()]; };
   const pendingWords=()=>{ const m=new Map(); [...sharedArr('words'),...S.custom.filter(w=>w.deck==='my')].forEach(w=>{ if(w.u&&!w.x&&!m.has(fold(w.de))) m.set(fold(w.de),w); }); return [...m.values()]; };
+  /* kolejka: jedna rzecz na ekranie, dwa duże przyciski (jak „Wiem / Nie wiem” w fiszkach), przesunięcie palcem też działa */
   function page(){
     if(!isAdmin()){ view.innerHTML=head('Zgłoszenia','Ta strona jest tylko dla admina (profil „Bartek”).','wiecej'); return; }
-    const rs=all().filter(r=>r.st==='open'), pw=pendingWords();
-    view.innerHTML=head('Zgłoszenia i słówka do weryfikacji',`Otwarte zgłoszenia: ${rs.length}, słówka do zatwierdzenia: ${pw.length}.`,'wiecej')+
-      `<section class="card"><h2>Zgłoszone błędy</h2><ul class="words">${rs.map(r=>`<li><div><span><b lang="de">${esc(r.de)}</b> = ${esc(r.pl||'(brak)')}<br>${r.fixDe||r.fixPl?`poprawka: <b>${esc(r.fixDe||r.de)}</b> = ${esc(r.fixPl||r.pl)}`:esc(r.note)}<small class="muted">${esc(r.by)} · ${esc(r.d)}</small></span></div>
-        <span class="acts"><button class="mini" data-ok="${esc(r.id)}">akceptuj</button><button class="mini" data-no="${esc(r.id)}">odrzuć</button></span></li>`).join('')||'<li class="muted">Brak otwartych zgłoszeń.</li>'}</ul></section>
-      <section class="card"><h2>Dodane szybko, do zatwierdzenia</h2><ul class="words">${pw.map(w=>`<li><div><span><b lang="de">${esc(w.de)}</b> = ${esc(w.pl||'(brak)')}</span></div>
-        <span class="acts"><button class="mini" data-wok="${esc(w.de)}">zatwierdź</button><button class="mini" data-wno="${esc(w.de)}">odrzuć</button></span></li>`).join('')||'<li class="muted">Nic nie czeka.</li>'}</ul></section>`;
-    $$('[data-ok]').forEach(b=>b.onclick=()=>decide(b.dataset.ok,'accepted'));
-    $$('[data-no]').forEach(b=>b.onclick=()=>decide(b.dataset.no,'rejected'));
-    $$('[data-wok]').forEach(b=>b.onclick=()=>word(b.dataset.wok,true));
-    $$('[data-wno]').forEach(b=>b.onclick=()=>word(b.dataset.wno,false));
+    const q=[...all().filter(r=>r.st==='open').map(r=>({t:'r',r})),...pendingWords().map(w=>({t:'w',w}))], it=q[0];
+    if(!it){ view.innerHTML=head('Zgłoszenia','Nic nie czeka na decyzję.','wiecej')+'<p class="note">Wszystko zatwierdzone.</p>'; return; }
+    const body=it.t==='r'
+      ?`<p class="muted">Zgłoszony błąd w słówku</p><h2 lang="de">${esc(it.r.de)} = ${esc(it.r.pl||'(brak)')}</h2><p>${it.r.fixDe||it.r.fixPl?`Propozycja: <b lang="de">${esc(it.r.fixDe||it.r.de)}</b> = ${esc(it.r.fixPl||it.r.pl)}`:esc(it.r.note)}</p><p class="muted"><small>${esc(it.r.by)} · ${esc(it.r.d)}</small></p>`
+      :`<p class="muted">Nowe słówko do zatwierdzenia</p><h2 lang="de">${esc(it.w.de)}</h2><p>${esc(it.w.pl||'(brak tłumaczenia)')}</p>`;
+    view.innerHTML=head('Zatwierdzanie',`Zostało: ${q.length}`,'wiecej')+`<div class="card" id="rv" style="touch-action:pan-y">${body}</div>
+      <div class="grades"><button class="btn g0" id="rno">✗ Odrzuć<small>przesuń w lewo</small></button><button class="btn g2" id="rok">✓ Zatwierdź<small>przesuń w prawo</small></button></div>`;
+    const yes=()=>it.t==='r'?decide(it.r.id,'accepted'):word(it.w.de,true), no=()=>it.t==='r'?decide(it.r.id,'rejected'):word(it.w.de,false);
+    $('#rok').onclick=yes; $('#rno').onclick=no;
+    let x0=null; const rv=$('#rv'); rv.ontouchstart=e=>{ x0=e.touches[0].clientX; }; rv.ontouchend=e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(dx>90) yes(); else if(dx<-90) no(); };
   }
   /* decyzja o zgłoszeniu; przy akceptacji poprawka od razu trafia do słówka własnego (wbudowane słówka poprawiam w plikach z danymi) */
   function decide(id,st){

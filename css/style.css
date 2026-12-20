@@ -285,3 +285,5 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
   .pdfdoc .scroll{overflow:visible}
 }
 .opts .btn:disabled{opacity:1}
+.gapbtn.unfl{background:#fff3a3;border:1px solid #e0b400;color:#5a4500}
+.gapin{font:inherit;padding:2px 8px;border:2px solid var(--acc);border-radius:8px;background:var(--bg);color:var(--ink);max-width:60vw}

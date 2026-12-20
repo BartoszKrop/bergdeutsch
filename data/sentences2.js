@@ -11,7 +11,7 @@ Możemy się złożyć na zakupy?|Können wir beim Einkaufen zusammenlegen?|zusa
 Zapraszam znajomych w sobotę, pasuje ci?|Ich lade am Samstag Freunde ein, passt dir das?|einladen
 `);
 addSet('food','Jedzenie i knajpa',1,`
-Mamy rezerwację na nazwisko Krop.|Wir haben auf den Namen Krop reserviert.|auf den Namen
+Mamy rezerwację na nazwisko Meier.|Wir haben auf den Namen Meier reserviert.|auf den Namen
 Czy ten stolik jest wolny?|Ist dieser Tisch frei?|der Tisch
 Co możecie polecić?|Was können Sie empfehlen?##Was könnt ihr empfehlen?|
 Wezmę to samo.|Ich nehme das Gleiche.|
