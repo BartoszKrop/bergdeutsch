@@ -42,7 +42,9 @@ on('done',()=>{
 });
 function sessionBar(){
   $('#sbar')?.remove(); if(!SES || !$('#view .ph')) return;
-  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span>Trening ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}</span><span><button class="mini" id="sskip">pomiń</button> <button class="mini" id="squit">zakończ</button></span></div>`);
+  const seg=h=>h.replace(/^#?\/?/,'').split('/')[0], away=seg(location.hash)!==seg(SES.steps[SES.i][0]);
+  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span>Trening ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}</span><span>${away?'<button class="mini" id="sback">wróć</button> ':''}<button class="mini" id="sskip">pomiń</button> <button class="mini" id="squit">zakończ</button></span></div>`);
+  if(away) $('#sback').onclick=resumeSession;
   $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{endSession();$('#sbar').remove();};
 }
 
