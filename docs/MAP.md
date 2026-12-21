@@ -1,0 +1,55 @@
+# Mapa kodu Bergdeutsch
+
+Czysty HTML + CSS + JS, bez budowania. Hostowane z gałęzi `main` na GitHub Pages (merge = publikacja).
+Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważniejszych miejscach. Zamiast czytać całe pliki, szukaj po znaczniku albo po nazwie funkcji z tabeli poniżej.
+
+## Jak to działa
+- `index.html` ładuje skrypty po kolei (kolejność ma znaczenie), `js/boot.js` na końcu robi pierwszy render.
+- Trasy (`#/nazwa/arg1/arg2`) → `ROUTES` w `js/plan.js`; wiele plików dopisuje własne `ROUTES.xxx=` (grep `ROUTES\.` i `Object.assign(ROUTES`). Ostatnie przypisanie wygrywa (np. `gramatyka` jest nadpisywane w kompendium, cwicz, zestaw).
+- Stan profilu: globalne `S` (`js/core.js`, `save()`), localStorage `bergdeutsch.<profil>`. Profile: `js/profile.js`.
+- Widoki piszą HTML do `view.innerHTML`, pomocniki: `$`, `$$`, `esc`, `head()`, `tile()`, `say()`, `tap()` (`js/app.js`, `js/core.js`).
+- Dane (słówka, zdania, dialogi, gramatyka) leżą w `data/*.js` jako teksty z separatorem `|` (słówka: `de|pl|przykład`). Wczytują się jako globalne zmienne.
+- Service worker `sw.js`: lista `FILES` + numer wersji `V`. Przy każdej zmianie plików podbij `V`, a nowy plik dopisz do `FILES` i do `index.html`.
+
+## Gdzie czego szukać
+| Co | Plik / znacznik |
+|---|---|
+| Router, tabela tras | `js/plan.js` `@@ROUTER` |
+| Stan, zapis, SRS (`rate`, `dueWords`, `allWords`) | `js/core.js` `@@STATE` |
+| Mowa (głos przeglądarki + nagrania `audio/v`) | `js/core.js` `@@SPEECH` (`say1`, `speak`, `isWord`) |
+| Porównanie odpowiedzi (tokeny, diff) | `js/core.js` `@@DIFF`, `js/exercise.js` `@@JUDGE` |
+| Panel wyniku „Dobrze / Nie tym razem” | `js/exercise.js` `@@FEEDBACK-PANEL` |
+| Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
+| Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
+| Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
+| Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |
+| Start (ekran główny) | `js/views/start.js` |
+| Ustawienia, plan i cele | `js/views/settings.js` |
+| Trening dnia (pasek 2/4, pomiń/wróć/zakończ) | `js/extra.js` `@@SESSION` |
+| Ćwiczenia z wyborem odpowiedzi | `js/more.js` `@@QUIZ-RUNNER`, `@@CHOICE` |
+| Uzupełnij zdania (luki) | `js/cwicz.js` |
+| Dyktando, rozumienie, wymowa | `js/audio.js` |
+| Niemiecki biznesowy, egzaminy SGH | `js/biznes.js`, dane `data/exam*.js`, `data/mgr*.js` |
+| Gramatyka: kompendium, kolory, zestawy | `js/kompendium.js`, `js/kolory.js`, `js/zestaw.js` |
+| Slang, austriacki, szwajcarski | `js/regio.js`, `data/regio-*.js` |
+| Gry (pary, pojedynek, bomba, tabu...) | `js/games.js`, `js/games2.js`, `js/game.js` (ranking, test dnia) |
+| Nawyki, seria, przypomnienia | `js/habit.js`, `js/streak.js` |
+| Dodawanie / import własnych słówek | `js/dodaj.js`, `js/import.js`, `js/sync.js` (zapis do GitHub) |
+| Tłumacz na zaznaczenie, dotknięcie słowa | `js/translate.js`, `js/slowo.js` |
+| Nawigacja, zakładki | `js/nav.js` |
+| Zgłaszanie błędów, admin | `js/zgloszenia.js` |
+| Odcinki (historia) | `js/story.js` |
+| Na miejscu, misje | `js/local.js` |
+| Nagrania neuronowe zdań | `audio/v/*.mp3`, spis `data/voices.js`, generator `tools/gen_voices.py` |
+
+## CSS (`css/style.css`, jeden plik)
+Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przyciski, fiszka, pasek treningu, panel wyniku, tryb Biznesowy (`body[data-mode=sgh]`). Nowsze reguły nadpisują starsze, więc przy zmianie wyglądu sprawdź też koniec pliku (`@@CSS-BUTTON-OVERRIDE`). Uwaga: `color-mix()` w starszych przeglądarkach unieważnia całą deklarację; ważne style daj z zapasowym kolorem albo w `@supports`.
+
+## Pułapki, na które już trafiono
+- Klasa `.flash` to styl fiszki; nie używaj jej do animacji innych elementów (pasek celu ma `goalflash`).
+- Nazwy tras `gramatyka`, `gry` są definiowane w kilku plikach; sprawdź, który ładuje się ostatni.
+- Przyciski `.btn.primary` muszą mieć tło także bez `color-mix`.
+
+## Testy i wdrożenie
+- Testy: `python3 tests/run.py` (Playwright + Chromium). Znane, stare niepowodzenia: `cwiczenie_zdania` (timeout) i `import_docx`.
+- Przepływ: gałąź → commit → push → PR przez `gh api repos/BartoszKrop/bergdeutsch/pulls` (GraphQL jest zablokowane, `gh pr create` nie zadziała) → merge.

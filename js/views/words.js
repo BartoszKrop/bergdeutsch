@@ -30,6 +30,7 @@ const vDeck=id=>{
     const a=$('#ask'); if(a) a.onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+S.custom.filter(w=>!w.de||!w.pl).map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));
   }
 };
+// @@FLASHCARDS: vFiszki, ocena Wiem / Nie wiem (przesunięcie, 1/2, ←/→), tryb pisania
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
   let q = src==='due' ? shuffle(dueWords()) : src==='new' ? newQueue(S.newN||10)
@@ -49,7 +50,7 @@ const vFiszki=(src='due')=>{
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić (spacja)</p>'}
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
-    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo</small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo</small></button></div>`:''}`;
+    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo lub ←</small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo lub →</small></button></div>`:''}`;
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;draw();};
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
@@ -79,7 +80,7 @@ const vFiszki=(src='due')=>{
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
     emit('answer',g>0); rate(w.id,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; q.length=undo.len; undo=null; shown=true; updateChrome(); draw(); };
-  keys(e=>{ if($('#writebox')) return; if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2')) grade(e.key==='1'?0:2); });
+  keys(e=>{ if($('#writebox')) return; if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
   draw();
 };
 
