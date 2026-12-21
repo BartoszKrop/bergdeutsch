@@ -40,6 +40,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |
 | Odcinki (historia) | `js/story.js` |
 | Na miejscu, misje | `js/local.js` |
+| Talie słówek (dodawanie: `addDeck(id,nazwa,ikona,tekst)` w `data/vocab*.js`, nowy plik dopisz do `index.html` i `sw.js`) | `data/vocab1-9.js` (np. `vocab9.js` = Rekcja czasowników) |
 | Nagrania neuronowe zdań | `audio/v/*.mp3`, spis `data/voices.js`, generator `tools/gen_voices.py` |
 
 ## CSS (`css/style.css`, jeden plik)
@@ -53,3 +54,6 @@ Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przycisk
 ## Testy i wdrożenie
 - Testy: `python3 tests/run.py` (Playwright + Chromium). Znane, stare niepowodzenia: `cwiczenie_zdania` (timeout) i `import_docx`.
 - Przepływ: gałąź → commit → push → PR przez `gh api repos/BartoszKrop/bergdeutsch/pulls` (GraphQL jest zablokowane, `gh pr create` nie zadziała) → merge.
+
+- `python3 tools/where.py [fragment]` wypisuje wszystkie znaczniki `@@` oraz działy i nagłówki kompendium z numerami linii (np. `where.py quiz`, `where.py wo(r)`). Zacznij od tego zamiast czytać cały plik, potem otwórz tylko wskazany zakres (`sed -n 100,140p`).
+- Teksty gramatyki są w `data/kompendium.js` (znaczniki w pierwszej linii pliku); dział zaczyna się od `=== id|...`, podrozdział od `## `.

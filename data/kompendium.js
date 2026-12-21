@@ -107,6 +107,9 @@ Część męskich rzeczowników dostaje -(e)n we wszystkich przypadkach poza Nom
 > Ich schreibe Herr**n** Meier. = Piszę do pana Meiera.
 ## Złożenia
 Rodzaj i liczbę ma ostatni człon: die Prüfung + das Amt = **das** Prüfungsamt. Często z łącznikiem -s-, -n- lub -es-.
+> der Winter + die Jacke = die Winterjacke (kurtka zimowa)
+> die Arbeit + der Platz = der Arbeitsplatz (miejsce pracy, z -s-)
+! Łącznik na ucho: po -ung, -heit, -keit, -schaft, -ion zwykle jest -s-. Nie ma reguły na wszystko, więc nowe złożenie ucz się razem z łącznikiem.
 === przypadki|Przypadki i rodzajniki|Nominativ, Akkusativ, Dativ, Genitiv|Lekcja: przypadki>gramatyka/kasus;Tabele>biznes/mgr/tabele
 ## Po co który
 | Przypadek | Pytanie | Rola
@@ -138,10 +141,42 @@ W mowie często zastępuje go „von” + Dativ: das Auto von meinem Bruder. W p
 | einer, eine, eins | jeden z | końcówki jak der, die, das
 | jeder / alle | każdy / wszyscy | alle tylko w liczbie mnogiej
 ## Pytające
-wer (Nom.), wen (Akk.), wem (Dat.), wessen (Gen.), was, welcher (który), was für ein (jaki).
-## wo(r)- i da(r)-
-O rzeczach z przyimkiem: womit?, worauf?, darüber, damit. O ludziach: mit wem?, auf wen?
-> **Worauf** wartest du? Ich warte **darauf**, dass es schneit. = Na co czekasz? Na śnieg.
+| Pytanie | Po polsku | Przykład
+| wer? | kto? (Nom.) | Wer kommt mit?
+| wen? | kogo? (Akk.) | Wen siehst du?
+| wem? | komu? (Dat.) | Wem hilfst du?
+| wessen? | czyj? (Gen.) | Wessen Handy ist das?
+| was? | co? | Was machst du?
+| welcher? | który (z kilku) | Welchen Zug nimmst du?
+| was für ein? | jaki (rodzaj) | Was für ein Wetter!
+! Z przyimkiem: o osobę **przyimek + wen/wem** (Mit wem?), o rzecz **wo(r)-** (Womit?).
+## wo(r)- i da(r)-: po co to jest
+Czasownik z przyimkiem (warten auf, sich freuen über, denken an) ma swój przyimek na stałe. Gdy chodzi o **rzecz lub sytuację**, nie mówisz „auf es” ani „auf was”, tylko sklejasz przyimek z **da-** (odpowiedź, „na to”) albo **wo-** (pytanie, „na co”).
+| Przyimek | Pytanie (wo-) | Odpowiedź (da-) | Po polsku
+| auf | worauf? | darauf | na co? / na to
+| an | woran? | daran | o co? / o tym, przy tym
+| über | worüber? | darüber | o czym? / o tym
+| um | worum? | darum | o co? / o to
+| für | wofür? | dafür | po co, za co? / za to
+| mit | womit? | damit | czym? / tym
+| von | wovon? | davon | o czym? / o tym
+| nach | wonach? | danach | o co? / o to
+| zu | wozu? | dazu | po co? / do tego
+| vor | wovor? | davor | czego? / tego (bać się)
+! Zasada tylko jedna: gdy przyimek zaczyna się od samogłoski (auf, an, über, um), między wo/da i przyimek wchodzi **r**: wor-auf, dar-an. Przed spółgłoską bez r: wo-mit, da-für.
+## wo(r)- i da(r)-: rzecz czy osoba
+| | Rzecz, sytuacja | Osoba
+| Pytanie | Worauf wartest du? | Auf wen wartest du?
+| Odpowiedź | Ich warte darauf. | Ich warte auf ihn.
+! Z **osobami** wo- i da- nie działa nigdy. Zawsze przyimek + wen (Akk.) lub wem (Dat.): Mit wem sprichst du? Über wen lachen sie? Przypadek zależy od czasownika, patrz dział „Rekcja czasowników”.
+> **Worauf** wartest du? Ich warte **darauf**, dass es schneit. = Na co czekasz? Czekam na to, aż spadnie śnieg.
+> **Womit** fährst du nach Malbun? **Damit** (mit dem Auto). = Czym jedziesz do Malbun? Tym (autem).
+> Ich freue mich **darauf**, dich zu sehen. = Cieszę się na to, że cię zobaczę.
+## da(r)- jako zapowiedź zdania z „dass”
+Polski mówi „czekam, aż…”, niemiecki rozbija to na dwie części: **da(r)-** w zdaniu głównym i „dass” (albo „zu” + bezokolicznik) po przecinku. Samo „da” zostaje wtedy bez tłumaczenia.
+> Ich warte **darauf**, dass der Bus kommt. = Czekam, aż przyjedzie autobus.
+> Ich denke **daran**, nach Wien zu fahren. = Myślę o tym, żeby pojechać do Wiednia.
+! Gdy po czasowniku jest zwykły rzeczownik, da- znika: Ich warte **auf** den Bus.
 === przymiotnik|Przymiotnik|Końcówki i stopniowanie|Lekcja: końcówki>gramatyka/adj;Tabele>biznes/mgr/tabele
 @mgr adjektivdeklination
 ## Stopniowanie
@@ -176,8 +211,15 @@ Nierozdzielne: be-, emp-, ent-, er-, ge-, miss-, ver-, zer-.
 > Ich **stehe** um sieben **auf**. = Wstaję o siódmej.
 > …, weil ich um sieben **aufstehe**. = …bo wstaję o siódmej.
 ## Zwrotne
+| | Akkusativ | Dativ
+| ich | mich | mir
+| du | dich | dir
+| er, sie, es, man | sich | sich
+| wir | uns | uns
+| ihr | euch | euch
+| sie, Sie | sich | sich
 > Ich freue **mich**. Ich wasche **mir** die Hände. = Cieszę się. Myję (sobie) ręce.
-! Gdy jest drugie dopełnienie w Akkusativ, „się” przechodzi w Dativ.
+! Gdy w zdaniu jest drugie dopełnienie w Akkusativ (die Hände), „się” przechodzi w Dativ: mir. W trzeciej osobie forma jest zawsze „sich”.
 === przeszlosc|Przeszłość i przyszłość|Perfekt, Präteritum, Plusquamperfekt, Futur|Lekcja: Perfekt>gramatyka/perfekt;Czasowniki>biznes/mgr/czasowniki
 ## Perfekt: domyślny czas w rozmowie
 haben lub sein + Partizip II na końcu.
@@ -252,7 +294,9 @@ hätte lub wäre + Partizip II.
 | z modalnym | Die Ware muss geliefert werden.
 ! Sprawca: **von** + Dativ (osoba), **durch** + Akkusativ (przyczyna, pośrednik).
 ## Zustandspassiv: jaki jest stan
-sein + Partizip II: Das Geschäft **ist** geschlossen.
+sein + Partizip II opisuje wynik czynności, nie samą czynność.
+> Das Geschäft **wird** geschlossen. = Sklep jest właśnie zamykany (proces).
+> Das Geschäft **ist** geschlossen. = Sklep jest zamknięty (stan).
 ## Zamienniki
 | Konstrukcja | Znaczenie
 | man + czynna | Man liefert die Ware.
@@ -360,7 +404,14 @@ nie (nigdy), niemand (nikt), nichts (nic), nirgends (nigdzie), noch nicht (jeszc
 | eigentlich | „właściwie” | Was machst du eigentlich?
 | wohl | przypuszczenie | Er ist wohl krank.
 ## hin i her
-**her** w stronę mówiącego, **hin** od mówiącego: Komm her. Geh hin. Potocznie: rein, raus, rauf, runter.
+**her** to ruch w stronę mówiącego, **hin** od mówiącego: Komm her! = Chodź tu. Geh hin! = Idź tam.
+| Od mówiącego | Do mówiącego | Po polsku
+| hinein, rein | herein | do środka
+| hinaus, raus | heraus | na zewnątrz
+| hinauf, rauf | herauf | w górę
+| hinunter, runter | herunter | w dół
+> Kommen Sie **herein**! = Proszę wejść (do mnie). / Ich gehe **rein**. = Wchodzę do środka.
+! W mowie ucinasz pierwszą część: rein, raus, rauf, runter. Kierunek wynika wtedy z kontekstu.
 === styl|Styl urzędowy i biznesowy|Nominalstil, stałe połączenia, pisma|Egzaminy i pisma>biznes/lic/pisma
 ## Nominalstil
 | Czasownikowo | Rzeczownikowo

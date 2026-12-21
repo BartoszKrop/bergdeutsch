@@ -117,7 +117,7 @@ ROUTES.szansa=()=>{
   const all=allWords().filter(w=>w.de&&w.pl), seen=shuffle(all.filter(w=>S.srs[w.id]));
   const items=[...seen,...shuffle(all.filter(w=>!S.srs[w.id]))].slice(0,left);
   quizRun({title:'Ostatnia szansa',back:'start',items,render:(box,w,end)=>{
-    const wrong=shuffle(all.filter(x=>x.deck===w.deck&&x.pl!==w.pl)).concat(shuffle(all)).filter(x=>x.pl!==w.pl);
+    const wrong=preferPos(w,shuffle(all.filter(x=>x.deck===w.deck&&x.pl!==w.pl)).concat(shuffle(all)).filter(x=>x.pl!==w.pl));
     choice(box,`<p class="prompt ${gender(w.de)}">${esc(w.de)}</p>`,[w.pl,...[...new Set(wrong.map(x=>x.pl))].slice(0,3)],w.pl,end);
   }});
 };
