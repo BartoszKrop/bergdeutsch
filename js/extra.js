@@ -12,6 +12,7 @@ function newQueue(n){
   return out;
 }
 
+// @@SESSION: Trening dnia: planSteps, startSession, sessionBar (wróć / pomiń / zakończ)
 /* ====== prowadzona sesja ====== */
 const SES_KEY='bergdeutsch.ses';
 function planSteps(mins){

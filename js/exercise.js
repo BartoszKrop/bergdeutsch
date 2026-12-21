@@ -22,18 +22,21 @@ function typo(a,b){
   if(m.length<5 || GRAMMAR_WORDS.has(m) || GRAMMAR_WORDS.has(u)) return false;
   return oneEdit(u,m) && u.slice(-2)===m.slice(-2);
 }
+// @@JUDGE: ocena odpowiedzi (true / almost / false)
 function judge(val, models){
   if(models.some(m=>spelled(val)===spelled(m))) return true;
   if(models.some(m=>bare_(val)===bare_(m) || typo(bare_(val),bare_(m)))) return 'almost';
   return false;
 }
 
+// @@FEEDBACK-PANEL: panelFb() = panel Dobrze / Nie tym razem; opcja into:"#sel" wstawia go do karty zamiast na dół
 /* ---------- panel po odpowiedzi: zawsze w tym samym miejscu ---------- */
 const VERDICTS={true:['ok','✓ Dobrze'], almost:['almost','≈ Prawie, zaliczone'], false:['bad','✗ Nie tym razem']};
-function panelFb({state, html='', buttons, onNext}){
+function panelFb({state, html='', buttons, onNext, into}){
   $('#fb')?.remove();
-  const [cls,title]=VERDICTS[state]||['info',''];
-  view.insertAdjacentHTML('beforeend',`<div id="fb" class="fb fb-${cls}">${title?`<p class="verdict">${title}</p>`:''}<div class="fb-body">${html}</div><div class="fb-row">${buttons||'<button class="btn primary" id="next">Dalej</button>'}</div></div>`);
+  const [cls,title]=VERDICTS[state]||['info',''], host=into&&$(into);
+  if(host) host.innerHTML='';   /* into: wynik zastępuje pole wpisywania w tej samej karcie */
+  (host||view).insertAdjacentHTML('beforeend',`<div id="fb" class="fb fb-${cls}${host?' fb-inline':''}">${title?`<p class="verdict">${title}</p>`:''}<div class="fb-body">${html}</div><div class="fb-row">${buttons||'<button class="btn primary" id="next">Dalej</button>'}</div></div>`);
   const n=$('#next'); if(n){ n.onclick=onNext; n.focus({preventScroll:true}); }
   document.activeElement?.blur?.(); n?.focus({preventScroll:true});
   $('#fb').scrollIntoView({block:'nearest'});

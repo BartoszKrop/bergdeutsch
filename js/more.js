@@ -1,5 +1,6 @@
 'use strict';
 /* ================= ĆWICZENIA ================= */
+// @@QUIZ-RUNNER: quizRun() = wspólna pętla ćwiczeń z pytaniami
 function quizRun({title,back,items,render}){
   let i=0,pts=0;
   const draw=()=>{
@@ -19,6 +20,7 @@ window.dsw=(host,redo,where='afterbegin')=>{
   host.insertAdjacentHTML(where,`<div class="seg dsw" role="group" aria-label="Poziom trudności"><button data-h="0" class="${S.hard?'':'on'}" title="Wybierasz z opcji albo układasz z klocków">Prościej</button><button data-h="1" class="${S.hard?'on':''}" title="Wpisujesz samodzielnie">Trudniej</button></div>`);
   host.querySelectorAll('.dsw [data-h]').forEach(b=>b.onclick=()=>{ const h=b.dataset.h==='1'; if(!!S.hard===h) return; S.hard=h; save(); redo(); });
 };
+// @@CHOICE: choice() = pytanie z przyciskami odpowiedzi (.opts)
 const choice=(box,html,opts,right,end,info)=>{
   if(S.hard){ typed(box,html,[right],end,info); dsw(box,()=>choice(box,html,opts,right,end,info)); return; }
   box.innerHTML=html+`<div class="opts">${shuffle(opts).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;

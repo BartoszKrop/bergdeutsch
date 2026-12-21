@@ -1,5 +1,6 @@
 'use strict';
 /* ================= TŁUMACZENIA ================= */
+// @@TRANSLATE-VIEW: ekran Tłumaczenia (Sprawdź, Podpowiedź, Odpowiedz, wynik w karcie #inp)
 const vTlumacz=(set,dir)=>{
   if(!set){
     view.innerHTML=head('Tłumaczenia','Napisz po niemiecku. Brakuje Ci słowa? Wpisz je po polsku w nawiasie, np. „Ich gehe (gdzieś)”, a trafi do Twoich braków.')+
@@ -25,9 +26,9 @@ const vTlumacz=(set,dir)=>{
     const s=q[i];
     view.innerHTML=head('Tłumaczenie',`${i+1} z ${q.length}`,'tlumacz')+progress(i,q.length)+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
-    <textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
+    <div id="inp"><textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
     <div class="row"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
-    <div id="res"></div></div>`;
+    <div id="res"></div></div></div>`;
     const a=$('#ans'); a.focus();
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};
     const m=$('#mic'); if(m) m.onclick=()=>listen(t=>a.value=t);
@@ -41,8 +42,8 @@ const vTlumacz=(set,dir)=>{
     const best=closest(val,s.de), grade=s.back?null:judge(val,s.de), exact=grade===true;
     const sugg=gaps.map(g=>({g, w:allWords().find(w=>fold(w.pl).split(/[^a-ząćęłńóśźż]+/).includes(fold(g)))}));
     sugg.forEach(x=>{ if(x.w) addCustom(x.w.de,x.w.pl,x.w.ex.replace(/[\[\]]/g,'')); else addCustom('',x.g); });
-    panelFb({state: s.back?null:grade, html:`
-      ${s.back||exact?'':`<p><small>Twoje</small><br>${best.you||'—'}</p><p><small>Wzorzec (kliknij słowo, żeby je zapisać)</small><br>${best.good} ${say(best.m)}</p>`}
+    panelFb({into:'#inp', state: s.back?null:grade, html:`
+      ${s.back?`<p><small>Twoje</small><br>${esc(val)}</p>`:''}${s.back||exact?'':`<p><small>Twoje</small><br>${best.you||'—'}</p><p><small>Wzorzec (kliknij słowo, żeby je zapisać)</small><br>${best.good} ${say(best.m)}</p>`}
       ${s.back||exact?`<p class="model">${s.back?'<small>Wzorzec</small><br>':''}${tap(best.m)} ${say(best.m)}</p>`:''}
       ${s.de.length>1?`<details><summary>Inne poprawne wersje</summary>${s.de.filter(m=>m!==best.m).map(m=>`<p>${tap(m)}</p>`).join('')}</details>`:''}
       ${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}
@@ -54,7 +55,7 @@ const vTlumacz=(set,dir)=>{
   };
   const checkFree=(s,val)=>{
     const used=fold(val).includes(fold(s.de[0].replace(/^(der|die|das|sich) /,'')));
-    panelFb({state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p><p class="note">${used?'Słowo użyte. Resztę zdania oceń sam albo poproś Claude’a.':'Nie widzę tego słowa w Twoim zdaniu (może jest odmienione).'}</p>`,
+    panelFb({into:'#inp', state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p><p class="note">${used?'Słowo użyte. Resztę zdania oceń sam.':'Nie widzę tego słowa w Twoim zdaniu (może jest odmienione).'}</p>`,
       buttons:'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiem</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ pts+=+b.dataset.ok; emit('answer',!!+b.dataset.ok); gev('tr'); track(1); i++; draw(); });
   };

@@ -28,6 +28,7 @@ const SLANGS = lines(SLANG).map(([de,pl,ex,tag])=>({de,pl,ex,tag}));
 /* ---------- zapis postępów ---------- */
 const KEY=PKEY||'bergdeutsch.guest';
 const DEFAULT = {srs:{}, custom:[], days:{}, goal:30, rate:0.9, theme:'light', checks:{}, gaps:[], mistakes:[]};
+// @@STATE: S = stan profilu (srs, days, goal, mode...), save() zapisuje do localStorage
 let S;
 try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }
 catch(e) { S = structuredClone(DEFAULT); }
@@ -104,6 +105,7 @@ function bestStreak(){
   return best;
 }
 
+// @@SPEECH: say1/speak/tts; nagrania audio/v tylko dla zdań, słówka czyta głos przeglądarki (isWord)
 /* ---------- mowa ---------- */
 let voices=[];
 if('speechSynthesis' in window){ const lv=()=>voices=speechSynthesis.getVoices(); lv(); speechSynthesis.onvoiceschanged=lv; }
@@ -145,6 +147,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const fold = s => s.toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss');
 const tokens = s => s.replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
 const same = (a,b) => fold(tokens(a).join(' '))===fold(tokens(b).join(' '));
+// @@DIFF: porównanie odpowiedzi z wzorcem (tokens, fold, diff, closest)
 function diff(user, model){
   const a=tokens(user), b=tokens(model), n=a.length, m=b.length;
   const L=Array.from({length:n+1},()=>Array(m+1).fill(0));
