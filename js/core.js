@@ -147,6 +147,13 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const fold = s => s.toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss');
 const tokens = s => s.replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
 const same = (a,b) => fold(tokens(a).join(' '))===fold(tokens(b).join(' '));
+// @@POS: gruba część mowy hasła (n rzeczownik, v czasownik, o reszta); fałszywe odpowiedzi mają być z tego samego rodzaju
+const posOf=de=>{ const t=String(de).replace(/[\[\]]/g,'').trim(), f=t.replace(/^sich /,'').split(/[ \/]/)[0];
+  if(/^(der|die|das) /.test(t)) return 'n';
+  if(/^sich /.test(t)||/^[a-zäöüß]+(en|ln|rn)$/.test(f)) return 'v';
+  return /^[A-ZÄÖÜ]/.test(t)?'n':'o'; };
+/* lista kandydatów: najpierw ta sama część mowy co słówko w (kolejność w obrębie grup bez zmian) */
+const preferPos=(w,a)=>{ const p=posOf(w.de); return [...a.filter(x=>posOf(x.de)===p),...a.filter(x=>posOf(x.de)!==p)]; };
 // @@DIFF: porównanie odpowiedzi z wzorcem (tokens, fold, diff, closest)
 function diff(user, model){
   const a=tokens(user), b=tokens(model), n=a.length, m=b.length;

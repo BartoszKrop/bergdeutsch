@@ -88,7 +88,7 @@ function testSet(day){
   for(const kind of mix(['rec','rec','rec','rec','art','art','art','art','type','type','ear','ear'])){
     const from=kind==='art'?nouns:kind==='type'?pool.filter(w=>w.de.length<22):pool;
     let w; do{ w=take(from); }while(qs.some(q=>q.w===w));
-    const key=kind==='ear'?'pl':'de', near=pool.filter(x=>x.deck===w.deck&&x.de!==w.de&&x.pl!==w.pl), opts=[w[key]];
+    const key=kind==='ear'?'pl':'de', near0=pool.filter(x=>x.deck===w.deck&&x.de!==w.de&&x.pl!==w.pl), near1=near0.filter(x=>posOf(x.de)===posOf(w.de)), near=near1.length>=3?near1:near0, opts=[w[key]];
     for(let i=0;i<60&&opts.length<4;i++){ const x=take(near); if(x&&!opts.includes(x[key])) opts.push(x[key]); }
     const q={w,kind,right:kind==='art'?w.de.slice(0,3):w[key]};
     q.opts=kind==='art'?['der','die','das']:kind==='type'?[]:mix(opts);
@@ -189,7 +189,7 @@ ROUTES.sprint=()=>{
       $('#again').onclick=()=>{ ROUTES.sprint(); $('#go').click(); }; emit('solo','sprint',score); };
     const next=()=>{
       const w=pool[i++%pool.length];
-      const wrong=shuffle(allWords().filter(x=>x.pl&&x.deck===w.deck)).concat(shuffle(WORDS)).filter(x=>x.pl!==w.pl);
+      const wrong=preferPos(w,shuffle(allWords().filter(x=>x.pl&&x.deck===w.deck)).concat(shuffle(WORDS)).filter(x=>x.pl!==w.pl));
       const opts=shuffle([w.pl,...[...new Set(wrong.map(x=>x.pl))].slice(0,3)]);
       view.innerHTML=head('Sprint','','start')+`<div class="bar timer"><i id="tl"></i></div><div class="card center"><p class="muted" id="sc">${score} · rekord ${S.blitz||0}</p><p class="prompt ${gender(w.de)}">${esc(w.de)}</p><div class="opts">${opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
       tick();

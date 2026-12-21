@@ -2,7 +2,7 @@
 // W lukach: {poprawna} lub {poprawna|druga poprawna}. Dopisywanie materiałów = kolejny obiekt w tablicy.
 window.EXAM = {
 formats:{
-  lic:{name:'Licencjat', note:'Niemiecki jako drugi język. Część pisemna 120 min, razem 100 pkt, próg 60.',
+  lic:{name:'Licencjat', note:'Niemiecki jako drugi język (Język II, po IV semestrze). Poziom B1 (3,0–3,5), B1+ (4,0), B2 (4,5), B2+ (5,0 przy 91–97 pkt), C1 (5,0 przy 98–100 pkt). Część pisemna 120 min (30 min słuchanie, 90 min reszta), razem 100 pkt, próg 60.',
     written:[['Słuchanie (ok. 3 min), pytania',10],['Luki: ok. 300 słów, 10 luk, 15 słów do wyboru',10],['Streszczenie polskiego artykułu (ok. 500 słów), ok. 180 słów po niemiecku',20],['List urzędowy lub handlowy na podstawie danych po polsku',10]],
     oral:[['Autoprezentacja',10],['Omówienie przeczytanego tekstu prasowego',20],['Jeden z dwóch wylosowanych tematów z programu',20]]},
   mgr:{name:'Magisterka', note:'Wariant dla języków innych niż angielski. Część pisemna 120 min, razem 100 pkt, próg 60.',
