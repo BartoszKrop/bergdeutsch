@@ -282,7 +282,7 @@ async function recView(lv,id){
   let all; try{ all=await idbDo('readonly',s=>s.getAll()); }catch(e){ view.innerHTML=head('Moje nagrania','',b)+'<p class="note">Ta przeglądarka nie pozwala zapisać plików na urządzeniu.</p>'; return; }
   const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,qs:bi.qs,builtin:true}:all.find(r=>r.id===+id);
   if(!x){
-    view.innerHTML=head('Moje nagrania','Nagrania egzaminacyjne oraz Twoje własne pliki mp3 (zostają tylko na tym urządzeniu).',b)+
+    view.innerHTML=head('Moje nagrania','Nagrania od lektorki oraz Twoje własne pliki mp3 (zostają tylko na tym urządzeniu).',b)+
       `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
       grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),'<em class="tag real">Z materiałów</em> '+esc(f.qs?'3 pytania z wzorcowymi odpowiedziami':E.recQs.find(p=>p.id===f.preset).title),badge('r:'+f.id))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title),badge('r:'+r.id))).join(''))+
       '<p class="muted">'+esc(E.recSource)+'</p>';
@@ -327,7 +327,7 @@ function sghHome(){
   const parts=[['ustna','Część ustna',sum(f.oral),lv==='lic'?'Autoprezentacja · tekst prasowy · temat':'Autoprezentacja · pytanie problemowe · tłumaczenie'],
     ['pisemna','Część pisemna',sum(f.written.slice(1)),'Luki · streszczenie · pismo'],
     ['slucha','Słuchanie',f.written[0][1],'Nagranie i pytania, nagrania z egzaminów']];
-  view.innerHTML=`<section class="shero"><div><small>SGH · egzamin końcowy · ${lv==='mgr'?'magisterka':'licencjat'}</small><h1>Wirtschaftsdeutsch</h1><p>${esc(f.note)}</p></div>${COLS}</section>
+  view.innerHTML=`<section class="shero"><div><h1>Wirtschaftsdeutsch</h1><p>${esc(f.note)}</p></div>${COLS}</section>
     <div class="parts">${parts.map(([r,t,pts,d])=>ptile('#/'+r,t,esc(d),pts)).join('')}</div>
     <a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a>
     <h2 class="sec">Powtórka</h2>`+

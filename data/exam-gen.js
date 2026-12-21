@@ -1,6 +1,6 @@
 // Materiały ćwiczeniowe NAPISANE PRZEZ CLAUDE na wzór egzaminu SGH (luki, streszczenia, słuchanie, teksty prasowe).
 // To NIE są teksty od lektorki ani z prawdziwych egzaminów. Aplikacja oznacza je jako „Wygenerowane”.
-// Prawdziwe materiały (np. nagrania egzaminacyjne w E.recFiles) mają znacznik „Z materiałów”.
+// Prawdziwe materiały (np. nagrania od lektorki w E.recFiles) mają znacznik „Z materiałów”.
 // Luki: {poprawna} lub {poprawna|druga poprawna}; 10 luk i 5 słów dodatkowych, bez powtórek w banku.
 (()=>{
 const E=window.EXAM;
