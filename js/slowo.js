@@ -19,16 +19,20 @@
   async function open(form,sentence,add){
     const hit=lookup(form), mini=(typeof MINI!=='undefined')&&MINI[form.toLowerCase()];
     const p=$('#pop'); p.hidden=false;
-    const base=hit?hit.de:form;
+    let base=hit?hit.de:form, dnote='';
     p.innerHTML=`<button class="x" aria-label="Zamknij">×</button><h3>${esc(form)} ${say(form)}</h3><p id="pm" class="muted">Tłumaczę…</p><p id="pn"></p>
       <div class="row"><button class="btn primary" id="padd">★ Dodaj do nowych słówek</button><a class="btn" target="_blank" rel="noopener" href="https://de.pons.com/%C3%BCbersetzung/deutsch-polnisch/${encodeURIComponent(form)}">PONS</a></div>
       <p class="muted"><small>Dotknięcie pokazuje znaczenie. Dwa razy albo przytrzymanie od razu dodaje słowo.</small></p>`;
     $('.x',p).onclick=()=>p.hidden=true;
     let pl=hit?hit.pl:(mini||''), src=hit?'ze słownika':'';
-    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${hit?gender(hit.de):''}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; };
+    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; };
     const doAdd=()=>{ const r=quickAdd(base,pl,sentence); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do nowych słówek (do weryfikacji).'; toast(r.dup?'Już masz to słówko':'Dodane'); };
     $('#padd').onclick=doAdd;
     if(pl) shown(); else { const m=await wordMeaning(form); pl=m.pl; src=m.src; if(!p.hidden&&$('#pm')) shown(); }
+    if(!hit&&!p.hidden){ const d=await dictCheck(form);
+      if(d.state==='ok'&&d.art){ base=d.art+' '+d.title; dnote=' · rodzajnik ze słownika'; } else if(d.state==='ok'){ base=d.title; }
+      else if(d.state==='none'){ dnote=' · nie znalazłem takiego słowa w słowniku'+(d.suggest?' (czy chodziło o: '+d.suggest+'?)':''); }
+      if(!p.hidden&&$('#pm')&&pl) shown(); }
     if(add) doAdd();
   }
   /* podmiana okna po dotknięciu słowa z plan.js: jedno dotknięcie = znaczenie, drugie w ciągu 0,4 s = dodanie */

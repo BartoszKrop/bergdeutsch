@@ -32,7 +32,11 @@
     if(!tr){ p.textContent='Brak tłumaczenia (sprawdź internet).'; return; }
     p.classList.remove('muted'); p.innerHTML=''; const b=document.createElement('b'); b.textContent=tr; p.appendChild(b);
     const s=document.createElement('small'); s.className='muted'; s.textContent=' · '+src; p.appendChild(s);
-    if(t.split(/\s+/).length<=4){ const add=$('#tradd',panel); add.hidden=false; add.onclick=()=>{ addCustom(t,tr,ctx); toast('Dodano do Moich słówek'); add.disabled=true; }; }
+    let word=t;
+    if(!/\s/.test(t) && typeof dictCheck==='function'){ const d=await dictCheck(t); if(!panel||$('.de',panel).textContent!==t) return;
+      if(d.state==='ok'){ word=d.art?d.art+' '+d.title:d.title; $('.de',panel).textContent=word; s.textContent+=d.art?' · rodzajnik ze słownika':''; }
+      else if(d.state==='none') s.textContent+=' · nie znalazłem takiego słowa w słowniku'+(d.suggest?' (czy chodziło o: '+d.suggest+'?)':''); }
+    if(t.split(/\s+/).length<=4){ const add=$('#tradd',panel); add.hidden=false; add.onclick=()=>{ addCustom(word,tr,ctx); toast('Dodano do Moich słówek'); add.disabled=true; }; }
   }
   document.addEventListener('selectionchange',()=>{
     clearTimeout(document._trt); document._trt=setTimeout(()=>{

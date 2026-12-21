@@ -35,6 +35,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Gry (pary, pojedynek, bomba, tabu...) | `js/games.js`, `js/games2.js`, `js/game.js` (ranking, test dnia) |
 | Nawyki, seria, przypomnienia | `js/habit.js`, `js/streak.js` |
 | Dodawanie / import własnych słówek | `js/dodaj.js`, `js/import.js`, `js/sync.js` (zapis do GitHub) |
+| Sprawdzanie słowa i rodzajnik (Wiktionary) | `js/slownik.js` `@@DICT` (`dictCheck`), użycie w `js/dodaj.js`, `js/slowo.js`, `js/translate.js` |
 | Tłumacz na zaznaczenie, dotknięcie słowa | `js/translate.js`, `js/slowo.js` |
 | Nawigacja, zakładki | `js/nav.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |
