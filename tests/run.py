@@ -576,6 +576,29 @@ def tlumacz(new):
 
 
 @scenario
+def slownik_rodzajnik(new):
+    app = new()
+    def wikt(route):
+        u = route.request.url
+        if 'list=search' in u:
+            route.fulfill(json={'query': {'searchinfo': {'suggestion': 'Haus'}}})
+        elif 'titles=haus%7CHaus' in u or 'titles=Haus%7Chaus' in u:
+            txt = '== Haus ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{n}} ===\n'
+            route.fulfill(json={'query': {'pages': [{'title': 'Haus', 'revisions': [{'slots': {'main': {'content': txt}}}]}, {'title': 'haus', 'missing': True}]}})
+        else:
+            route.fulfill(json={'query': {'pages': [{'title': 'Hous', 'missing': True}, {'title': 'hous', 'missing': True}]}})
+    app.page.route('https://de.wiktionary.org/**', wikt)
+    app.page.route('https://api.mymemory.translated.net/**', lambda r: r.fulfill(json={'responseData': {'translatedText': 'dom'}}))
+    app.go('dodaj')
+    app.page.fill('#dde', 'haus'); app.page.keyboard.press('Enter')
+    app.page.wait_for_function("document.querySelector('#dlist').textContent.includes('das Haus')")
+    assert app.js("S.custom.some(w=>w.de==='das Haus'&&w.id==='my:das Haus')")
+    assert 'dodany rodzajnik' in app.text('#dlist')
+    app.page.fill('#dde', 'Hous'); app.page.keyboard.press('Enter')
+    app.page.wait_for_selector('[data-fix="Haus"]')
+
+
+@scenario
 def materialy_wygenerowane(new):
     app = new()
     # luki: każdy nowy tekst da się rozwiązać; etykieta pochodzenia widoczna
