@@ -76,11 +76,15 @@ function press(el, f){
   document.body.append(bar);
   let field=null;
   const place=()=>{ const v=window.visualViewport, kb=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; bar.style.bottom=kb; document.documentElement.style.setProperty('--kb',kb); };
+  const chowaj=()=>{ bar.hidden=true; document.body.classList.remove('typing'); field=null; pilnuj.disconnect(); };
+  /* zablokowane po „Sprawdź” albo usunięte pole nie zawsze wysyła focusout, więc pilnujemy go osobno */
+  const pilnuj=new MutationObserver(()=>{ if(field&&(field.disabled||!field.isConnected)) chowaj(); });
   document.addEventListener('focusin',e=>{ const t=e.target;
-    if(t.matches('input[lang=de],textarea[lang=de]')){ field=t; bar.hidden=false; document.body.classList.add('typing'); place(); } });
-  document.addEventListener('focusout',e=>{ if(e.target===field){ bar.hidden=true; document.body.classList.remove('typing'); field=null; } });
+    if(t.matches('input[lang=de],textarea[lang=de]')){ field=t; bar.hidden=!!window.KLAW?.wlasna; document.body.classList.add('typing'); place();
+      pilnuj.disconnect(); pilnuj.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']}); } });
+  document.addEventListener('focusout',e=>{ if(e.target===field) chowaj(); });
   bar.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'); if(!b||!field) return;
     field.setRangeText(b.textContent,field.selectionStart,field.selectionEnd,'end'); field.dispatchEvent(new Event('input',{bubbles:true})); });
   window.visualViewport?.addEventListener('resize',place); window.visualViewport?.addEventListener('scroll',place);
-  on('route',()=>{ bar.hidden=true; document.body.classList.remove('typing'); });
+  on('route',chowaj);
 })();

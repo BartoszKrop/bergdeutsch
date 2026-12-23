@@ -53,12 +53,34 @@ const vDeck=id=>{
 const vFiszki=(src='due')=>{
   const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
   const extra=Array.isArray(src), missed=[]; /* extra: „powtórz te” po sesji, bez zmiany terminów powtórek */
-  const mark=(w,g)=>{ if(!g&&!missed.includes(w)) missed.push(w); extra?track(1):rate(w.id,g); };
+  /* do postępu liczy się pierwsza odpowiedź. Powtórka po rundzie jej nie poprawia: pomyłka zostaje zapisana,
+     dobra powtórka tylko odkłada słówko na jutro, zła albo pominięta zostawia je w dzisiejszych powtórkach */
+  const mark=(w,g)=>{
+    if(!g){ if(!missed.includes(w)) missed.push(w); if(!zle.includes(w)) zle.push(w); }
+    if(!extra&&!powt) return rate(w.id,g);
+    const c=S.srs[w.id]; if(powt&&c&&c.ivl===0){ c.due=g?new Date().setHours(3,0,0,0)+DAY:Date.now()+6e5; c.t=Date.now(); }
+    track(1);
+  };
   let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
         : freeMode() ? shuffle(deckWords(src).filter(w=>w.de&&w.pl)).slice(0,20)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
-  let i=0, shown=false, rev=S.rev??true, total=q.length;
+  /* @@FLASH-ROUNDS: rundy po RUNDA kart; po rundzie pytanie, czy powtórzyć nieumiane (losowo, ostatnia karta nie wychodzi pierwsza) */
+  const RUNDA=10, total=q.length; let reszta=q.slice(RUNDA), zle=[], powt=false; q=q.slice(0,RUNDA);
+  let i=0, shown=false, rev=S.rev??true;
+  const ustaw=(karty,p)=>{ q=karty; powt=p; zle=[]; i=0; shown=false; said=''; undo=null; draw(); };
+  const powtorz=()=>{ const ost=q[q.length-1], k=shuffle(zle);
+    if(k.length>1&&k[0]===ost){ const j=1+Math.floor(Math.random()*(k.length-1)); [k[0],k[j]]=[k[j],k[0]]; }
+    ustaw(k,true); };
+  const dalej=()=>reszta.length?ustaw(reszta.splice(0,RUNDA),false):koniec();
+  const pytaj=()=>{
+    const n=zle.length, dal=Math.min(RUNDA,reszta.length); stopSpeak();
+    view.innerHTML=head(powt?'Koniec powtórki':'Koniec rundy','','slowka')+`<section class="card center" id="runda"><p class="prompt">Do powtórki: ${n} z ${q.length}</p>
+      <p class="muted">Powtórzyć je teraz? Będą w losowej kolejności. I tak są już zapisane jako nieumiane.</p>
+      <button class="btn primary wide" id="rpow">Powtórz ${n===1?'to słówko':'te '+n}</button><button class="btn wide" id="rdal">${dal?`Pomiń, następne ${dal}`:'Pomiń i zakończ'}</button>
+      ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}</section>`;
+    $('#rpow').onclick=powtorz; $('#rdal').onclick=dalej; const u=$('#undo'); if(u) u.onclick=takeBack;
+  };
   let undo=null, undoT=null;
   /* @@FLASHCARDS-AUDIO: czytanie na głos przy nowej karcie (przód) i po odwróceniu (tył), żeby dało się uczyć bez patrzenia */
   let said='';
@@ -68,15 +90,16 @@ const vFiszki=(src='due')=>{
     const de=rev===shown; /* rev: przód po polsku, tył po niemiecku */
     stopSpeak(); say1(de?w.de:w.pl.replace(/\([^)]*\)/g,' '),false,null,de?'de-DE':'pl-PL');
   };
-  const draw=()=>{
-    if(i>=q.length){
+  const koniec=()=>{
       if(!total) return done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
       done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',{missed,retry:()=>vFiszki([...missed])});
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
       const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
-      $('#more').onclick=()=>vFiszki('due'); return;
-    }
+      $('#more').onclick=()=>vFiszki('due');
+  };
+  const draw=()=>{
+    if(i>=q.length) return zle.length?pytaj():dalej();
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     if(!extra&&S.srs[w.id]?.stage===1) return write(w);
     view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label> <label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> czytaj na głos</label>`)+`
@@ -107,18 +130,18 @@ const vFiszki=(src='due')=>{
       if(article){ (S.artq ||= {})[w.id]=1; save(); }
       emit('answer',!!state);
       panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
-        onNext:()=>{ mark(w,state?2:0); if(!state && q.length<total*2) q.push(w); i++; shown=false; draw(); }});
+        onNext:()=>{ undo=null; mark(w,state?2:0); i++; shown=false; draw(); }});
     };
     $('#go').onclick=()=>check(t.value); $('#dunno').onclick=()=>check('');
     t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); check(t.value); } };
   };
   const grade=g=>{
     const w=q[i];
-    undo={state:snapshot(w.id), i, len:q.length};
+    undo={state:snapshot(w.id), i, zle:[...zle], missed:[...missed]};
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
-    emit('answer',g>0); mark(w,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
-  const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; q.length=undo.len; undo=null; shown=true; updateChrome(); draw(); };
-  keys(e=>{ if($('#writebox')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown){shown=true;draw();} else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
+    emit('answer',g>0); mark(w,g); i++; shown=false; draw(); };
+  const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
+  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown){shown=true;draw();} else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
   draw();
 };
 

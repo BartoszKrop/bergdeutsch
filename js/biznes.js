@@ -354,7 +354,7 @@ function sghPart(kind){
     pisemna:['Część pisemna','Każde wejście to inny, losowy przykład.',
       [r('luki','Luki w tekście','10 luk, 15 słów do wyboru'),r('stresz','Streszczenie','Polski artykuł, niemiecki tekst'),r('pisma','Pisma','Anfrage, Mängelrüge, Angebot i odpowiedzi'),[`${b}/proba`,'Próbny egzamin','Całość na czas, jeśli masz ochotę']]],
     slucha:['Słuchanie','Każde wejście to inny, losowy przykład.',
-      [r('sluch','Zadania ze słuchania','Nagranie i pytania'),r('nagr','Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami'),[`${b}/nagr`,'Moje nagrania','Wszystkie nagrania i Twoje własne mp3']]]
+      [r('sluch','Zadania ze słuchania','Nagranie i pytania'),r('nagr','Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami'),[`${b}/nagr`,'Moje nagrania','Wszystkie nagrania i Twoje własne mp3'],['radio','Radio','Nowe audycje Deutschlandfunk']]]
   }[kind];
   view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="list">${T[2].map(([h,t,d])=>ptile('#/'+h,t,d)).join('')}</div>`;
 }
