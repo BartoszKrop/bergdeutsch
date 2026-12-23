@@ -31,12 +31,13 @@
     pisemna:['Pisemna','M4 20h16M6 16l10-10 3 3-10 10H6z'],
     slucha:['Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
     dodaj:['Dodaj słówka','M12 5v14M5 12h14'],
+    artykuly:['Artykuły','M5 4h14v16H5zM8 8h8M8 12h8M8 16h5'],
     historia:['Historia','M6 3h12v18l-6-4-6 4z']
   }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
 
   const GROUPS={
     ucz:{name:'Ucz się', sub:'Słówka, zdania i zasady.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'), items:{
-      gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', dodaj:'Wpisz słówko, Enter, następne', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne',
+      gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', dodaj:'Wpisz słówko, Enter, następne', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne', artykuly:'Czytanie, słuchanie i pytania',
       slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg,
       parts:[['Rozmowa',['historia','namiejscu','rozmowki','dialogi','sym']],['Słuchanie',['sluchanie','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{

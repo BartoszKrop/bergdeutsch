@@ -507,3 +507,6 @@ body:has(#view .ph.exh) .fb{border:0;border-radius:0;background:none;padding:4px
 #snack{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;max-width:460px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--card);border-radius:14px;padding:4px 6px 4px 16px}
 #snack button{font:inherit;font-weight:700;color:inherit;background:none;border:0;min-height:48px;padding:0 14px;text-decoration:underline;cursor:pointer}
 .dgr>.list{margin-top:6px}.dgr>summary{display:flex;align-items:center;gap:8px;min-height:44px}.dgr>summary small{margin-left:auto;color:var(--mut)}
+/* @@CSS-ARTICLES */
+.artt{font-size:1.15rem;line-height:1.75;padding:4px 6px}.artt p+p{margin-top:.9em}.artr .btn{flex:1 1 40%;padding-left:8px;padding-right:8px}
+@media(min-width:600px){.artr .btn{flex:0 1 auto;padding-left:16px;padding-right:16px}}
