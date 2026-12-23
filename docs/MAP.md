@@ -51,6 +51,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Sprawdzanie słowa i rodzajnik (Wiktionary) | `js/slownik.js` `@@DICT` (`dictCheck`), użycie w `js/dodaj.js`, `js/slowo.js`, `js/translate.js` |
 | Tłumacz na zaznaczenie, dotknięcie słowa | `js/translate.js`, `js/slowo.js` |
 | Postęp na kilku urządzeniach (Supabase) | `js/chmura.js` `@@CLOUD` (łączenie stanów `polacz`, wysyłka `sync`), logowanie w `js/profile.js`, schemat bazy `docs/supabase.sql` |
+| Ekran powitalny, wybór profilu | `js/profile.js` `@@WELCOME` (`hej()`), style `@@CSS-WELCOME`; używa go też wybór trybu w `js/nav.js` |
 | Nawigacja, zakładki | `js/nav.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |
 | Odcinki (historia) | `js/story.js` |

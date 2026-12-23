@@ -71,8 +71,27 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px soli
 .big-show{position:fixed;inset:0;z-index:30;background:var(--card);display:grid;place-items:center;padding:24px;text-align:center}.bs-de{font-size:clamp(2rem,8vw,3.6rem);font-weight:750;line-height:1.2;margin-bottom:16px}
 details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums}audio{width:100%;margin:10px 0}
 .errlog{border-top:1px solid var(--line);padding:8px 0;font-size:.92rem}
-#login{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
-#login .card{width:100%;max-width:360px;text-align:center}
+/* @@CSS-WELCOME: ekran powitalny, wybór profilu i trybu */
+#login{position:fixed;inset:0;z-index:40;background:var(--card);overflow:auto;display:flex}
+.hej{display:flex;flex-direction:column;width:100%;min-height:100%;margin:auto}
+.hej-gora{position:relative;flex:1 0 calc(330px + env(safe-area-inset-top));background:linear-gradient(var(--sky1),var(--sky2))}
+.hej-gora svg{position:absolute;inset:0;width:100%;height:100%}
+.hej-gora .slonce{fill:#ff8a4c}.hej-gora .g1{fill:var(--ridge);opacity:.55}.hej-gora .g2{fill:var(--peak)}.hej-gora .snieg{fill:#fff}.hej-gora .g3{fill:var(--acc)}
+.hej-gora .krzyz{stroke:var(--ink);stroke-width:2;stroke-linecap:round}.hej-gora .szlak{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 8;opacity:.9}
+[data-theme=dark] .hej-gora .g3{fill:var(--ridge)}[data-theme=dark] .hej-gora .snieg{fill:#dbe7ef}
+.hej-logo{position:absolute;left:24px;right:24px;top:calc(28px + env(safe-area-inset-top));display:grid;gap:2px}
+.hej-logo strong{font-size:2.1rem;line-height:1.1;letter-spacing:-.03em}
+.hej-dol{position:relative;flex:0 0 auto;margin-top:-24px;padding:28px 24px calc(28px + env(safe-area-inset-bottom));background:var(--card);border-radius:26px 26px 0 0}
+.hej-dol h1{font-size:1.5rem;margin-bottom:6px}.hej-dol .muted{margin-bottom:10px}
+.hej-dol input{padding:14px 16px;margin:6px 0;border-radius:14px}
+.hej-link{font:inherit;font-weight:600;color:var(--acc);background:none;border:0;min-height:44px;padding:4px 2px;cursor:pointer;display:block}.hej-link.srodek{margin:0 auto;padding:4px 16px}
+.osoby{display:grid;margin:4px 0 8px}
+.osoby button{font:inherit;font-size:1.08rem;font-weight:600;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:11px 2px;min-height:64px;text-align:left;cursor:pointer}
+.osoby button:last-child{border:0}.osoby span{flex:1;overflow-wrap:anywhere}
+.osoby i{font-style:normal;font-weight:700;flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink)}
+.osoby i.plus{background:var(--bg);color:var(--acc);font-size:1.4rem;font-weight:500}
+.osoby svg{width:22px;height:22px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linejoin:round}
+@media(min-width:600px){#login{background:var(--bg);padding:24px}.hej{width:420px;min-height:0;border-radius:26px;overflow:hidden;border:1px solid var(--line)}.hej-gora{flex:0 0 350px}}
 .grades{grid-template-columns:1fr 1fr}.grades .btn{padding:14px 4px;font-size:1rem}
 
 .gain{font-size:1.4rem;font-weight:700;color:var(--acc);margin:10px 0 0}
