@@ -30,3 +30,6 @@ Tło strony to `--card` (w biznesowym `--bg`), a `--bg` jest dla pól, kafelków
 
 ## Liczby
 Wyniki to duże liczby z małym podpisem (`.nums`), bez tabel z ramkami. Wykres tylko wtedy, gdy ma co pokazać, inaczej jedno zdanie.
+
+## Komputer (`@@CSS-DESKTOP`, od 960 px)
+Reguły są w jednym bloku na końcu `css/style.css` i nie dotykają telefonu. Menu po lewej: działy, a pod otwartym działem jego strony. Nagłówek na całą szerokość, treść w kolumnie `--w` (1000 px, zadania i artykuły 760 px), listy i działy to zwykłe wiersze w dwóch kolumnach, bez ramek i kafelków (życzenie właściciela). Start: plan po lewej, obraz wypełnia prawą stronę okna. W zadaniu przyciski stoją pod odpowiedzią; cyfry 1–9 wybierają odpowiedź, Enter przechodzi dalej.

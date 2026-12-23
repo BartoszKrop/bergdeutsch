@@ -54,11 +54,9 @@
   const itemsOf=g=>Object.entries(GROUPS[g].items).filter(([id])=>!tabs().includes(id)&&!(S.mode==='sgh'&&['wyniki','tydzien','plan','artykuly'].includes(id)));
 
   const link=(id,cls,x=GROUPS[id]||ITEMS[id])=>`<a href="#/${id}" data-id="${id}" class="${cls}">${x.svg}<span>${x.name}</span></a>`;
-  // kolejność w DOM daje oba układy: zakładki grup widać tylko na telefonie, ich zawartość tylko na komputerze
-  const buildNav=()=>{ $('#nav').innerHTML = tabs().map(t=>GROUPS[t]
-    ? link(t,'tab')+`<b class="side">${GROUPS[t].name}</b>`+itemsOf(t).map(([id])=>link(id,'side')).join('')
-    : link(t,'tab both')).join('')
-    + `<b class="side">${GROUPS.profil.name}</b>`+itemsOf('profil').map(([id])=>link(id,'side')).join(''); };
+  // telefon: same zakładki; komputer: zakładki, a pod otwartą zakładką zawartość jej działu (.side.open, ustawia mark), na końcu Profil
+  const boczne=g=>itemsOf(g).map(([id])=>link(id,'side').replace('<a ',`<a data-g="${g}" `)).join('');
+  const buildNav=()=>{ $('#nav').innerHTML = tabs().map(t=>link(t,GROUPS[t]?'tab':'tab both')+(GROUPS[t]?boczne(t):'')).join('')+link('profil','tab desk')+boczne('profil'); };
   buildNav();
 
   const menu=list=>`<div class="menu">${list.map(([id,d])=>
@@ -82,7 +80,8 @@
     const id=gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name;
     document.body.dataset.sec=S.mode==='sgh'?'sgh':groupOf(id); /* kolor ikon działu, @@CSS-ICONS */
     $('#avatar')?.classList.toggle('on',id==='profil'||!!GROUPS.profil.items[id]);
-    $$('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?groupOf(id):id)));
+    const dz=id==='profil'||GROUPS.profil.items[id]?'profil':groupOf(id);
+    $$('#nav a').forEach(a=>{ a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?dz:id)); if(a.dataset.g) a.classList.toggle('open',a.dataset.g===dz); });
   };
   on('routed',mark);
 

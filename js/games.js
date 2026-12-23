@@ -23,7 +23,7 @@ function setup(title,sub,min,max,start){
 
 ROUTES.gry=()=>{
   stopGames();
-  view.innerHTML=head('Gry','Solo albo przeciwko komuś, na jednym telefonie.')+`<div class="list">
+  view.innerHTML=head('Gry','Solo albo przeciwko komuś, na jednym urządzeniu.')+`<div class="list">
     ${tile('#/laczenie','Łączenie par','Kto szybciej połączy. 1–6 osób, na zmianę.',`<p class="muted">Rekord solo: ${S.bestMatch?S.bestMatch.toFixed(1)+' s':'brak'}</p>`)}
     ${tile('#/pojedynek','Pojedynek','1 na 1, ekran podzielony na pół. Pierwszy bierze punkt.')}
     ${tile('#/bomba','Bomba','2–8 osób. der, die czy das, zanim wybuchnie.')}
