@@ -1,26 +1,34 @@
 'use strict';
-/* @@RADIO: najnowsze audycje Deutschlandfunk. Przeglądarka sama pobiera publiczny kanał RSS, a dźwięk leci prosto z ich serwera;
-   niczego nie kopiujemy do repozytorium. Gdy kanał nie odpowie, zostaje link do strony stacji. */
+/* @@RADIO: najnowsze audycje Deutschlandfunk. Listę odcinków daje publiczne API katalogu Apple Podcasts (kanał RSS stacji
+   nie wpuszcza innych stron), a dźwięk leci prosto z serwera stacji; niczego nie kopiujemy do repozytorium.
+   Gdy lista się nie wczyta, zostaje link do strony stacji. */
 (()=>{
   const DLF='https://www.deutschlandfunk.de/';
+  /* ap: numer audycji w Apple Podcasts */
   const KANALY=[
-    {id:'leicht',n:'Nachrichtenleicht',o:'Wiadomości prostym językiem, czytane powoli. Od poniedziałku do piątku.',rss:DLF+'podcast-nachrichtenleicht-der-wochenrueckblick-in-einfacher-sprache-100.xml',www:'https://www.nachrichtenleicht.de/'},
-    {id:'tag',n:'Der Tag',o:'Najważniejsze tematy dnia, normalne tempo.',rss:DLF+'podcast-104.xml',www:DLF+'podcast-104.html'},
-    {id:'tlo',n:'Hintergrund',o:'Dłuższe analizy polityki i gospodarki. Najtrudniejsze.',rss:DLF+'hintergrund-102.xml',www:DLF+'hintergrund-102.html'}];
+    {id:'leicht',n:'Nachrichtenleicht',o:'Wiadomości prostym językiem, czytane powoli. Od poniedziałku do piątku.',ap:1456279684,www:'https://www.nachrichtenleicht.de/'},
+    {id:'tag',n:'Der Tag',o:'Najważniejsze tematy dnia, normalne tempo.',ap:1288506235,www:DLF+'podcast-104.html'},
+    {id:'wirtschaft',n:'Wirtschaft am Mittag',o:'Gospodarka, firmy i giełda. Dobre do egzaminu z biznesowego.',ap:433615403,www:DLF},
+    {id:'tlo',n:'Hintergrund',o:'Dłuższe analizy polityki i gospodarki. Najtrudniejsze.',ap:88277837,www:DLF+'hintergrund-102.html'}];
   const ILE=20, MEM={}, https=u=>{ try{ const x=new URL(u); if(x.protocol==='http:') x.protocol='https:'; return x.protocol==='https:'?x.href:''; }catch(e){ return ''; } };
   const goly=h=>(new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim();
-  const minuty=t=>{ if(!t) return ''; const s=t.split(':').reduce((a,b)=>a*60+(+b||0),0); return s?Math.max(1,Math.round(s/60))+' min':''; };
-  function czytaj(xml){
-    const d=new DOMParser().parseFromString(xml,'text/xml'); if(d.querySelector('parsererror')) throw new Error('xml');
-    const t=(it,n)=>it.getElementsByTagName(n)[0]?.textContent.trim()||'';
-    return [...d.getElementsByTagName('item')].map(it=>{ const kiedy=new Date(t(it,'pubDate'));
-      return {src:https(it.getElementsByTagName('enclosure')[0]?.getAttribute('url')||''),t:goly(t(it,'title')),o:goly(t(it,'description')||t(it,'itunes:summary')),min:minuty(t(it,'itunes:duration')),d:isNaN(kiedy)?'':kiedy.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}),id:t(it,'guid')||t(it,'title')}; })
-      .filter(x=>x.src&&x.t).slice(0,ILE);
+  function czytaj(j){
+    return (j?.results||[]).filter(x=>x.kind==='podcast-episode').map(x=>{ const d=new Date(x.releaseDate);
+      return {src:https(x.episodeUrl),t:goly(x.trackName),o:goly(x.description||x.shortDescription),min:x.trackTimeMillis?Math.max(1,Math.round(x.trackTimeMillis/6e4))+' min':'',kiedy:+d||0,d:isNaN(d)?'':d.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}),id:x.episodeGuid||x.trackId||x.trackName}; })
+      .filter(x=>x.src&&x.t).sort((a,b)=>b.kiedy-a.kiedy).slice(0,ILE);
   }
+  /* API odpowiada skryptem (JSONP), więc uruchamiamy go w odizolowanej ramce bez dostępu do apki; wraca sam tekst JSON */
+  const katalog=ap=>new Promise((ok,nie)=>{
+    const f=document.createElement('iframe'); f.hidden=true; f.setAttribute('sandbox','allow-scripts');
+    const koniec=(g,v)=>{ clearTimeout(t); removeEventListener('message',sluchaj); f.remove(); g(v); };
+    const sluchaj=e=>{ if(e.source!==f.contentWindow) return; try{ koniec(ok,JSON.parse(e.data)); }catch(x){ koniec(nie,x); } };
+    const t=setTimeout(()=>koniec(nie,new Error('czas')),15000); addEventListener('message',sluchaj);
+    f.srcdoc=`<script>function cb(x){parent.postMessage(JSON.stringify(x),'*')}function zle(){parent.postMessage('blad','*')}<\/script><script src="https://itunes.apple.com/lookup?id=${ap}&country=DE&media=podcast&entity=podcastEpisode&limit=${ILE}&callback=cb" onerror="zle()"><\/script>`;
+    document.body.append(f);
+  });
   async function pobierz(k){
     if(MEM[k.id]&&Date.now()-MEM[k.id].kiedy<6e5) return MEM[k.id].l;
-    const r=await fetch(k.rss,{signal:AbortSignal.timeout?.(15000)}); if(!r.ok) throw new Error(r.status);
-    const l=czytaj(await r.text()); if(!l.length) throw new Error('pusto');
+    const l=czytaj(await katalog(k.ap)); if(!l.length) throw new Error('pusto');
     MEM[k.id]={kiedy:Date.now(),l}; return l;
   }
   const zrodlo='<p class="muted">Źródło: Deutschlandfunk, © Deutschlandradio. Potrzebny internet.</p>', tyl=()=>S.mode==='sgh'?'slucha':'mow';
