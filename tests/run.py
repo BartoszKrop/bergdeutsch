@@ -109,6 +109,19 @@ def tlumaczenie(new):
 
 
 @scenario
+def blad_i_enter(new):
+    app = new()
+    app.go('tlumacz/mix')
+    app.page.fill('#ans', 'zupelnie zle')
+    app.page.keyboard.press('Enter')
+    assert app.js("document.activeElement.dataset.ok") == '0', 'po błędzie fokus na „Muszę powtórzyć”'
+    assert app.js("document.querySelector('#fb .btn.primary').dataset.ok") == '0'
+    app.page.keyboard.press('Enter')
+    assert app.js('S.mistakes.length') == 1, 'błąd + Enter ma zapisać błąd'
+    return app
+
+
+@scenario
 def test_dnia(new):
     app = new()
     app.go('test')
@@ -662,7 +675,7 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#login [data-lv]'); app.click('#login [data-lv=lic]')
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
-    assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.text('.logo')
+    assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.js("document.querySelector('.logo').textContent")
     assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','ustna','pisemna','slucha','gramatyka','ucz']
     assert app.page.locator('#lvseg').count()==0
     assert app.page.locator('#view a.ptile').count()==3
