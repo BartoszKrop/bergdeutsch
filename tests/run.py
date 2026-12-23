@@ -25,8 +25,9 @@ def serve():
 # zastępcza lista audycji radia: testy nie łączą się z katalogiem; drugi odcinek ma zły adres i ma odpaść
 RADIO = 'cb(' + json.dumps({'results': [
     {'kind': 'podcast', 'trackName': 'Nachrichtenleicht'},
-    {'kind': 'podcast-episode', 'trackName': 'Nachrichten vom 22.12.2026', 'description': 'Guten Tag. Das sind die Nachrichten.', 'releaseDate': '2026-12-22T18:00:00Z', 'trackTimeMillis': 280000, 'episodeUrl': 'http://example.org/a.mp3', 'episodeGuid': 'a1'},
-    {'kind': 'podcast-episode', 'trackName': 'zly', 'releaseDate': '2026-12-23T18:00:00Z', 'episodeUrl': 'javascript:alert(1)'}]}) + ')'
+    {'kind': 'podcast-episode', 'trackName': 'Nachrichten vom 22.12.2026', 'description': 'Guten Tag. Das sind die Nachrichten.', 'releaseDate': '2026-12-22T18:00:00Z', 'trackTimeMillis': 200000, 'episodeUrl': 'http://example.org/a.mp3', 'episodeGuid': 'a1'},
+    {'kind': 'podcast-episode', 'trackName': 'zly', 'releaseDate': '2026-12-23T18:00:00Z', 'trackTimeMillis': 200000, 'episodeUrl': 'javascript:alert(1)'},
+    {'kind': 'podcast-episode', 'trackName': 'za długie', 'trackTimeMillis': 241000, 'episodeUrl': 'https://example.org/b.mp3'}, {'kind': 'podcast-episode', 'trackName': 'za krótkie', 'trackTimeMillis': 119000, 'episodeUrl': 'https://example.org/c.mp3'}]}) + ')'
 
 
 class App:
@@ -1009,7 +1010,7 @@ def tryb_nauki(new):
     app.go('ustna'); assert app.page.locator('#view a.ptile').count()==3
     app.click('#view a.ptile[href$="/auto"]'); app.page.wait_for_selector('#view h1')
     app.click('#view a.back'); assert app.js('location.hash')=='#/ustna'
-    app.go('slucha'); assert app.page.locator('#view a.ptile[href$="/nagr"]').count()==1
+    app.go('slucha'); assert app.page.locator('#view a.ptile[href$="/nagr"]').count()==1 and app.page.locator('#view a.ptile[href*="/nagr/"]').count()==0
     app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==4
     app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
     app.go('wiecej'); app.click('.sgroup[data-s=nauka]>summary'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
@@ -1448,7 +1449,9 @@ def cale_zdanie(new):
     app.page.fill('#ti', zdanie); app.click('#go')
     assert 'Dobrze' in app.text('#fb')
     # ćwiczenie z samym wpisywaniem: jedno słowo / całe zdanie
-    app.go('cwicz/luki')
+    for _ in range(15):  # przy krótkim haśle („Freundschaft schließen”) nie ma „Całego zdania”, wtedy losujemy dalej
+        app.go('start'); app.go('cwicz/luki')
+        if app.page.locator('#box .dsw').count(): break
     assert app.page.locator('#box .dsw [data-h]').count() == 2 and app.page.locator('textarea#ti').count() == 1
     app.click('#box .dsw [data-h="1"]'); assert app.page.locator('input#ti').count() == 1 and app.js("!S.full")
     app.click('#box .dsw [data-h="2"]'); app.page.fill('#ti', 'xyz'); app.click('#go'); assert 'Nie tym razem' in app.text('#fb')
@@ -1507,12 +1510,12 @@ def klawiatura_i_radio(new):
     app.go('start'); app.page.locator('#klawinfo a').click(); app.page.wait_for_selector('#kmam'); app.click('#kmam')
     app.page.wait_for_timeout(100); assert app.page.locator('#klawinfo').count() == 0
     app.go('cwicz/pisz'); app.page.locator('#ti').focus(); assert not app.page.locator('#umlbar').is_visible()
-    app.go('radio'); app.page.wait_for_selector('#view a.tile'); assert app.page.locator('#view a.tile').count() == 1 and '5 min' in app.text('#view a.tile')
+    app.go('radio'); app.page.wait_for_selector('#view a.tile'); assert app.page.locator('#view a.tile').count() == 1 and '3:20 min' in app.text('#view a.tile')
     app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra'); assert app.page.get_attribute('#ra', 'src').startswith('https://')
     app.click('#wol'); assert app.js("document.querySelector('#ra').playbackRate") == .8
     app.click('#ok'); app.page.wait_for_selector('#view a.tile'); assert 'odsłuchane' in app.text('#view a.tile')
     app.page.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body='zle()', content_type='text/javascript'))
-    app.go('radio/tag'); app.page.wait_for_selector('#znow')
+    app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/prasa'); app.page.wait_for_selector('#znow')
 
 
 if __name__ == '__main__':
