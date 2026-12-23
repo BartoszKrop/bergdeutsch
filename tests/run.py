@@ -313,18 +313,35 @@ def start(new):
 
 
 @scenario
+def naglowek_cwiczen(new):
+    app = new()
+    for mode in ('ogolny', 'sgh'):
+        app.js("S.mode='%s';save()" % mode)
+        for r in ('slowka/start/fiszki', 'slowka/new', 'tlumacz/mix', 'cwicz/rodzaj', 'cwicz/luki', 'gramatyka/cwicz'):
+            app.go('start'); app.go(r)
+            if not app.page.locator('.ph.exh').count(): continue
+            assert app.page.locator('.ph.exh .back').count() == 1 and app.page.locator('.ph.exh .progress').count() == 1, r
+            assert app.page.locator('.ph.exh').bounding_box()['height'] <= 60, r
+    app.go('tlumacz/mix')
+    app.page.wait_for_selector('#check')
+    box = app.page.locator('#check').bounding_box()
+    assert box['y'] > 844 - 160 and box['width'] > 340, box
+
+
+@scenario
 def kontynuuj(new):
     app = new()
     app.go('start')
     app.click('#start')
+    if app.page.locator('.exmenu').count(): app.click('.exmenu>summary')
     app.click('#sskip')
     app.page.reload()
     app.page.wait_for_timeout(300)
     app.go('start')
     assert app.text('#start') == 'Kontynuuj' and '2/' in app.text('.today')
     app.click('#start')
+    app.click('.exmenu>summary' if app.page.locator('.exmenu').count() else '#sbar .menu-more>summary')
     assert '2/' in app.text('#sbar')
-    app.click('#sbar .menu-more>summary')
     app.click('#squit')
     app.go('start')
     assert app.text('#start') == 'Zaczynamy'

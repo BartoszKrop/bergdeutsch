@@ -42,12 +42,20 @@ on('done',()=>{
   if(SES){ $('#view .card .row').innerHTML='<button class="btn primary" id="snext">Następny etap →</button>'; $('#snext').onclick=sessionNext; }
 });
 function sessionBar(){
-  $('#sbar')?.remove(); if(!SES || !$('#view .ph')) return;
+  $('#sbar')?.remove(); $('#view .exstep')?.remove(); if(!SES || !$('#view .ph')) return;
   const seg=h=>h.replace(/^#?\/?/,'').split('/')[0], away=seg(location.hash)!==seg(SES.steps[SES.i][0]);
-  /* jedna linia także przy 320 px: nazwa etapu, „pomiń”, reszta pod „…” */
+  const ex=$('#view .ph.exh'), n=SES.steps.length;
+  if(ex){ /* w ćwiczeniu z serią nie ma drugiego paska: trening siedzi w menu „…” nagłówka */
+    if(!$('.exmenu',ex)) $('.exrow',ex).insertAdjacentHTML('beforeend',exMenu(''));
+    $('.exmenu>summary',ex).insertAdjacentHTML('afterbegin',`<span class="exstep">${SES.i+1}/${n}</span>`);
+    $('.exmenu>div',ex).insertAdjacentHTML('afterbegin',`<div id="sbar" class="smenu"><small>Trening ${SES.i+1}/${n}: ${SES.steps[SES.i][1]}</small>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="sskip">pomiń etap</button><button class="mini" id="squit">zakończ trening</button></div>`);
+  } else {
+    /* jedna linia także przy 320 px: nazwa etapu, „pomiń”, reszta pod „…” */
   view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span class="sname">${SES.i+1}/${SES.steps.length} ${SES.steps[SES.i][1]}</span><button class="mini" id="sskip">pomiń</button><details class="menu-more"><summary class="mini" aria-label="Więcej opcji treningu">…</summary><div>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="squit">zakończ trening</button></div></details></div>`);
+  }
   if(away) $('#sback').onclick=resumeSession;
-  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{endSession();$('#sbar').remove();};
+  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
+    const m=$('#view .exmenu'); if(m&&!$('div',m).children.length) m.remove(); };
 }
 
 /* ====== rozmówki + tryb "pokaż rozmówcy" ====== */

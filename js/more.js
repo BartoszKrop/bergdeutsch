@@ -5,7 +5,7 @@ function quizRun({title,back,items,render}){
   let i=0,pts=0;
   const draw=()=>{
     if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);
-    view.innerHTML=head(title,`${i+1} z ${items.length}`,back)+progress(i,items.length)+'<div class="card slide" id="box"></div>';
+    view.innerHTML=exHead(title,back,i,items.length)+'<div class="card slide" id="box"></div>';
     let answeredOnce=false;
     render($('#box'), items[i], (state,info='')=>{
       if(answeredOnce) return; answeredOnce=true;
@@ -31,7 +31,7 @@ const choice=(box,html,opts,right,end,info)=>{
   }));
 };
 const typed=(box,html,right,end,info)=>{
-  box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><button class="btn primary" id="go">Sprawdź</button>`;
+  box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
   const t=$('#ti'); t.focus();
   const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true;
     end(judge(t.value,right), `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };

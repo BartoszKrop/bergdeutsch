@@ -42,8 +42,7 @@ const vFiszki=(src='due')=>{
     if(i>=q.length) return done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     if(S.srs[w.id]?.stage===1) return write(w);
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+progress(i,q.length)+`
-    <label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>
+    view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>`)+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
@@ -59,9 +58,9 @@ const vFiszki=(src='due')=>{
     const u=$('#undo'); if(u) u.onclick=takeBack;
   };
   const write=w=>{
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+progress(i,q.length)+`
+    view.innerHTML=exHead('Fiszki','slowka',i,q.length)+`
     <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
-    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div></div>`;
+    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div></div>`;
     const t=$('#ti'); t.focus();
     const check=val=>{
       if($('#go').disabled) return; $('#go').disabled=$('#dunno').disabled=t.disabled=true;

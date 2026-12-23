@@ -36,6 +36,7 @@ function panelFb({state, html='', buttons, onNext, into}){
   $('#fb')?.remove();
   const [cls,title]=VERDICTS[state]||['info',''], host=into&&$(into);
   if(host) host.innerHTML='';   /* into: wynik zastępuje pole wpisywania w tej samej karcie */
+  $$('#view .exact').forEach(x=>x.remove());
   (host||view).insertAdjacentHTML('beforeend',`<div id="fb" class="fb fb-${cls}${host?' fb-inline':''}">${title?`<p class="verdict">${title}</p>`:''}<div class="fb-body">${html}</div><div class="fb-row">${buttons||'<button class="btn primary" id="next">Dalej</button>'}</div></div>`);
   const n=$('#next'); if(n){ n.onclick=onNext; n.focus({preventScroll:true}); }
   document.activeElement?.blur?.(); n?.focus({preventScroll:true});
@@ -45,6 +46,10 @@ function panelFb({state, html='', buttons, onNext, into}){
 
 /* ---------- pasek postępu ---------- */
 const progress=(i,n)=>`<div class="progress" role="progressbar" aria-valuenow="${i}" aria-valuemax="${n}"><i style="width:${n?i/n*100:0}%"></i></div>`;
+
+// @@EX-HEADER: exHead() = jeden wiersz w ćwiczeniach z serią: wróć, pasek postępu, „3 z 10”, menu „…” (do niego trafia też trening)
+const exMenu=body=>`<details class="menu-more exmenu"><summary class="mini" aria-label="Więcej opcji">…</summary><div>${body}</div></details>`;
+const exHead=(title,back,i,n,menu='')=>`<header class="ph exh"><h1 class="sr">${title}</h1><div class="exrow"><a class="back" href="#/${back}">← wróć</a>${progress(i,n)}<span class="cnt">${i+1} z ${n}</span>${menu?exMenu(menu):''}</div></header>`;
 
 /* ---------- reakcja od dotknięcia, klawiatura nadal działa ---------- */
 function press(el, f){
@@ -58,12 +63,12 @@ function press(el, f){
   bar.innerHTML=['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button" tabindex="-1">${c}</button>`).join('');
   document.body.append(bar);
   let field=null;
-  const place=()=>{ const v=window.visualViewport; bar.style.bottom=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; };
+  const place=()=>{ const v=window.visualViewport, kb=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; bar.style.bottom=kb; document.documentElement.style.setProperty('--kb',kb); };
   document.addEventListener('focusin',e=>{ const t=e.target;
     if(t.matches('input[lang=de],textarea[lang=de]')){ field=t; bar.hidden=false; document.body.classList.add('typing'); place(); } });
   document.addEventListener('focusout',e=>{ if(e.target===field){ bar.hidden=true; document.body.classList.remove('typing'); field=null; } });
   bar.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'); if(!b||!field) return;
     field.setRangeText(b.textContent,field.selectionStart,field.selectionEnd,'end'); field.dispatchEvent(new Event('input',{bubbles:true})); });
-  window.visualViewport?.addEventListener('resize',place);
+  window.visualViewport?.addEventListener('resize',place); window.visualViewport?.addEventListener('scroll',place);
   on('route',()=>{ bar.hidden=true; document.body.classList.remove('typing'); });
 })();

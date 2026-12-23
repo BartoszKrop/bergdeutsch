@@ -24,10 +24,10 @@ const vTlumacz=(set,dir)=>{
   const draw=()=>{
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz');
     const s=q[i];
-    view.innerHTML=head('Tłumaczenie',`${i+1} z ${q.length}`,'tlumacz')+progress(i,q.length)+`
+    view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length)+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
     <div id="inp"><textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
-    <div class="row"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
+    <div class="row exact"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
     <div id="res"></div></div></div>`;
     const a=$('#ans'); a.focus();
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};

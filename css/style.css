@@ -324,3 +324,28 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 .kbd{display:none}@media(hover:hover){.kbd{display:inline}}
 .report{margin-top:28px}.linklike{font:inherit;font-size:.8rem;border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
 .row>.menu-more{margin-left:auto}
+
+/* @@CSS-EXERCISE: zwarty nagłówek ćwiczeń (.ph.exh) i przyciski przy dolnej krawędzi (.exact, .fb-row, .grades) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ph.exh{margin-bottom:12px}
+.exrow{display:flex;align-items:center;gap:8px}
+.ph.exh .back{flex:0 0 auto;margin:0;padding-right:4px;white-space:nowrap}
+.exrow .progress{flex:1;min-width:30px;height:6px;margin:0}
+.exrow .cnt{font-size:.9rem;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.exmenu>summary{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.exstep{font-size:.75rem;color:var(--mut)}
+.smenu{display:grid;gap:8px}
+.exmenu .switch{margin:0;min-height:44px}
+@keyframes fadein{from{opacity:0}}
+body:has(#view .ph.exh) main{padding-bottom:230px}
+body:has(#view .ph.exh) main .slide{animation-name:fadein} /* bez transform: inaczej przyciski fixed skaczą */
+body:has(#view .ph.exh) main .prompt{font-size:1.5rem;line-height:1.45}
+body:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){position:fixed;left:0;right:0;bottom:max(calc(61px + env(safe-area-inset-bottom)),var(--kb,0px));z-index:6;margin:0;padding:8px 14px;background:var(--bg);border-top:1px solid var(--line)}
+body:has(#view .ph.exh) main :is(.exact,.fb-row){display:flex;flex-wrap:wrap;gap:8px}
+body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn{flex:1 1 130px;margin:0}
+body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn.primary{order:2;flex-basis:100%;min-height:50px}
+body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:calc(var(--kb,0px) + 53px)}
+@media(min-width:960px){
+  body:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){left:220px;bottom:0;padding-left:max(24px,calc(50% - 400px));padding-right:max(24px,calc(50% - 400px))}
+  body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:53px}
+}
