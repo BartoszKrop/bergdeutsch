@@ -5,6 +5,7 @@ const L=id=>window.EXAM.letters.find(l=>l.id===id);
 const add=(id,o)=>Object.assign(L(id),o);
 
 add('anfrage',{
+src:'Bęzy',
 info:[
  'Zapytanie zwykle otwiera kontakt handlowy. Wysyłasz je do kilku firm, żeby porównać ceny oraz warunki dostawy i płatności, a potem wybrać najkorzystniejszą ofertę.',
  'Jest niewiążące (unverbindlich): nie zobowiązuje do zamówienia.',
@@ -80,6 +81,7 @@ drill:[['Zwracamy się do Państwa firmy i prosimy o szczegółową ofertę.','W
 });
 
 add('maengel',{
+src:'Bęzy',
 info:[
  'Kupujący sprawdza towar od razu po odbiorze i zgłasza wady niezwłocznie (unverzüglich). Między firmami to obowiązek z §377 HGB: kto się spóźni, może stracić prawo do reklamacji.',
  'Inne nazwy: Reklamation, Beanstandung, Beschwerde.',
@@ -156,6 +158,7 @@ drill:[['Dostarczony towar należy sprawdzić natychmiast po otrzymaniu.','Die g
 });
 
 add('reklantwort',{
+src:'Bęzy',
 info:[
  'Dostawca sprawdza reklamację i ją uznaje (Anerkennung) albo odrzuca (Zurückweisung).',
  'Kroki: nawiązanie i wyrazy ubolewania → wynik kontroli → zgoda na propozycję klienta albo kontrpropozycja (Gegenvorschlag) → przy słusznej reklamacji przeprosiny → nadzieja na dalszą współpracę.',
