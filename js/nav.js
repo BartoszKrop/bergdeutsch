@@ -26,7 +26,7 @@
     rozumienie:['Rozumienie','M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.5'],
     wymowa:['Wymowa','M8 9v6M12 5v14M16 8v8M4 11v2M20 11v2'],
     namiejscu:['Na miejscu','M12 21s7-6.5 7-11.5a7 7 0 10-14 0C5 14.500 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z'],
-    sghstart:['Start','M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],
+    sghstart:['Start','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],
     ustna:['Ustna','M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3'],
     pisemna:['Pisemna','M4 20h16M6 16l10-10 3 3-10 10H6z'],
     slucha:['Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
@@ -51,7 +51,7 @@
   const tabs=()=>TABS_BY[S.mode==='sgh'?'sgh':'ogolny'];
   const groupOf=id=>tabs().includes(id)?id:tabs().find(t=>GROUPS[t]?.items[id]) || id;
   // pozycja, która w tym trybie jest osobną zakładką, nie powtarza się w grupie
-  const itemsOf=g=>Object.entries(GROUPS[g].items).filter(([id])=>!tabs().includes(id)&&!(S.mode==='sgh'&&['wyniki','tydzien','plan'].includes(id)));
+  const itemsOf=g=>Object.entries(GROUPS[g].items).filter(([id])=>!tabs().includes(id)&&!(S.mode==='sgh'&&['wyniki','tydzien','plan','artykuly'].includes(id)));
 
   const link=(id,cls,x=GROUPS[id]||ITEMS[id])=>`<a href="#/${id}" data-id="${id}" class="${cls}">${x.svg}<span>${x.name}</span></a>`;
   // kolejność w DOM daje oba układy: zakładki grup widać tylko na telefonie, ich zawartość tylko na komputerze
@@ -114,7 +114,7 @@
   const LOGO0=$('.logo').innerHTML.replace(/(<\/svg>)\s*Bergdeutsch/,'$1<span class="lt">Bergdeutsch</span>');
   function applyMode(){
     const sgh=S.mode==='sgh'; document.body.dataset.mode=sgh?'sgh':'ogolny'; applyTheme();
-    const lg=$('.logo'); lg.innerHTML=sgh?icon('M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18')+'<span class="lt">Wirtschaftsdeutsch</span>':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
+    const lg=$('.logo'); lg.innerHTML=sgh?icon('M4 11l8-7 8 7v9h-5v-6H9v6H4z')+'<span class="lt">Wirtschaftsdeutsch</span>':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
     document.title=sgh?'Wirtschaftsdeutsch SGH':'Bergdeutsch';
   }
   window.applyMode=applyMode;

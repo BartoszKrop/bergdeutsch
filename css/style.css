@@ -1,8 +1,6 @@
 /* @@CSS-FONTS: kroje w repozytorium (działają offline, licencja OFL w fonts/OFL.txt) */
 @font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
 @font-face{font-family:Figtree;src:url(../fonts/figtree-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:Spectral;src:url(../fonts/spectral.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Spectral;src:url(../fonts/spectral-ext.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0100-02BA}
 /* @@CSS-THEME-VARS: kolory i zmienne (jasny / ciemny motyw na dole pliku w [data-theme=dark]) */
 :root{--c-nom:#e3e9ef;--c-akk:#fbe6b5;--c-dat:#e6d8f6;--c-gen:#ecdccb;--bg:#f3f8fb;--card:#fff;--ink:#1d3045;--mut:#56697e;--line:#dbe7ef;--acc:#1666a8;--acc-ink:#fff;--warm:#bc4c0a;--ok:#137347;--okbg:#e2f4ea;--bad:#b9273a;--badbg:#fcebed;--m:#1666a8;--f:#b32862;--n:#137347;--shadow:0 1px 3px #1d304512;--sky1:#c4e1f6;--sky2:#eef7fd;--ridge:#9fc3df;--peak:#6f9cc0;--r:18px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px}
 [data-theme=dark]{--c-nom:#3a4655;--c-akk:#5c4b1c;--c-dat:#47375f;--c-gen:#54443a;--bg:#1c2531;--card:#27323f;--ink:#eef3f8;--mut:#b6c2d0;--line:#3a4858;--acc:#8fc7f6;--acc-ink:#10202f;--warm:#ffa06a;--ok:#74dcaa;--okbg:#1f4033;--bad:#ff9aa5;--badbg:#4a2a33;--m:#8fc7f6;--f:#ff9ec9;--n:#80ddb2;--shadow:none;--sky1:#31506b;--sky2:#27323f;--ridge:#40607c;--peak:#557c9c}
@@ -203,16 +201,10 @@ h1{font-weight:760}h2.sec{margin:22px 0 4px}
 #nav a.on{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:650}
 
 /* ===== tryb SGH: akademicki, granat i złoto ===== */
-/* @@CSS-MODE-SGH: tryb Biznesowy (granat + złoto), reguły body[data-mode=sgh] */
-body[data-mode=sgh]{--bg:#eef1f7;--sky1:#10254a;--sky2:#17335f;--card:#fff;--ink:#10254a;--mut:#54627c;--line:#dfe4ee;--acc:#17375f;--acc-ink:#fff;--warm:#84600f;--gold:#e0b04c;--shadow:none}
-[data-theme=dark] body[data-mode=sgh]{--bg:#0f1e36;--sky1:#0c1a33;--sky2:#10233f;--card:#172840;--ink:#f1ece0;--mut:#b3bccb;--line:#2a3b56;--acc:#e3c780;--acc-ink:#14243b;--warm:#e3c780;--gold:#e0b04c}
-body[data-mode=sgh] h1,body[data-mode=sgh] h2,body[data-mode=sgh] .logo{font-family:Spectral,Georgia,serif;letter-spacing:0}
-body[data-mode=sgh] .logo svg{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(--warm) 20%,transparent)}
+
 
 @media(min-width:720px){.parts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 .ptile{position:relative}
-body[data-mode=sgh] .ptile h3{font-family:Spectral,Georgia,serif;font-size:1.15rem;color:var(--acc)}
 .pts{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--warm);border:1px solid var(--warm);border-radius:999px;padding:1px 9px}
 .logo svg{flex:0 0 28px}
 @media(max-width:480px){body[data-mode=sgh] .logo{font-size:.92rem;gap:5px}body[data-mode=sgh] .hud{gap:8px}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}}
@@ -440,22 +432,17 @@ body[data-mode=sgh] .hud>span,body[data-mode=sgh] #goaltrack{display:none}
 /* Randka: dłuższe odpowiedzi jedna pod drugą */
 .opts.odp{grid-template-columns:1fr}.opts.odp .btn{text-align:left;white-space:normal}
 
-/* @@CSS-SWIT: wspólny wygląd „Świt” (codzienny) i „Świątynia” (biznesowy): niebo u góry, treść na białym arkuszu */
+/* @@CSS-SWIT: wspólny wygląd „Świt” (codzienny): niebo u góry, treść na białym arkuszu */
 :root{--gran:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 64' preserveAspectRatio='none'%3E%3Cpath d='M0 34l60-22 44 14 66-26 52 24 58-20 50 18 60-18v60H0z' fill='%239fc3df'/%3E%3Cpath d='M0 48l54-14 60 8 72-20 64 14 66-18 74 16v30H0z' fill='%231666a8'/%3E%3C/svg%3E")}
 [data-theme=dark]{--gran:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 64' preserveAspectRatio='none'%3E%3Cpath d='M0 34l60-22 44 14 66-26 52 24 58-20 50 18 60-18v60H0z' fill='%2340607c'/%3E%3Cpath d='M0 48l54-14 60 8 72-20 64 14 66-18 74 16v30H0z' fill='%23557c9c'/%3E%3C/svg%3E")}
-body[data-mode=sgh]{--gran:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 64' preserveAspectRatio='none'%3E%3Cpath d='M0 8h390v7H0zM19 19h22v5H19zM75 19h22v5H75zM131 19h22v5h-22zM187 19h22v5h-22zM243 19h22v5h-22zM299 19h22v5h-22zM355 19h22v5h-22zM22 24h16v40H22zM78 24h16v40H78zM134 24h16v40h-16zM190 24h16v40h-16zM246 24h16v40h-16zM302 24h16v40h-16zM358 24h16v40h-16z' fill='%23e0b04c' fill-opacity='.55'/%3E%3C/svg%3E")}
 .ph:not(.exh){position:relative;margin:-18px -14px 6px;padding:12px 20px 76px;background:linear-gradient(var(--sky1),var(--sky2))}
 .ph:empty{display:none}
 .ph:not(.exh)::before{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--gran) center/100% 100% no-repeat}
 .ph::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:23px;background:var(--card);border-radius:22px 22px 0 0}
 .ph>*{position:relative;z-index:1}.ph:not(.exh) p{color:var(--ink)}
 .sbar{margin:-18px -14px 18px;padding:4px 14px;background:var(--sky1)}
-body[data-mode=sgh] :is(#top,.ph,.sbar){color:#fff}body[data-mode=sgh] .ph:not(.exh) p{color:#d8dfea}body[data-mode=sgh] .ph .back,body[data-mode=sgh] #find{color:#fff}
-body[data-mode=sgh] .logo{color:#fff}body[data-mode=sgh] #avatar{background-color:var(--gold);color:#10254a}
-body[data-mode=sgh] #nav a.on{color:var(--warm);background:none}#nav a.on{background:none}
-/* przyciski: w biznesowym główny jest złoty */
+#nav a.on{background:none}
 .btn{border-radius:16px}.btn.primary{font-weight:700}
-body[data-mode=sgh] .btn.primary{background:var(--gold);border-color:var(--gold);color:#10254a}
 /* start i ukończenie */
 .today{margin:-18px -14px 0;padding:0;border:0;border-radius:0;background:none}
 .today .hero{position:relative;height:226px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
@@ -470,15 +457,12 @@ body[data-mode=sgh] .btn.primary{background:var(--gold);border-color:var(--gold)
 .krzyz{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 :is(.hills,.droga) :is(.todo,.walked){fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 :is(.hills,.droga) .todo{stroke:#fff;stroke-width:3;stroke-dasharray:.1 8}.hills .walked{stroke:#bc4c0a;stroke-width:4}.hills .tu{fill:#bc4c0a;stroke:#fff;stroke-width:3}
-.cols .s0{fill:#1f4076}.cols .s1{fill:#f3e3bd}.cols .s2{fill:#cfae6c}.cols .s3{fill:#e0b04c}
-.today.title{margin-bottom:14px}.today.title .hero{height:270px}.today.title h1{position:relative;z-index:1;padding:2px 20px 0;font-size:2.1rem;color:#fff}.today.title .hero>svg{top:40px;height:calc(100% - 40px)}
 .fin .arkusz{text-align:center;padding-bottom:16px}.fin{margin-bottom:14px}
 /* ćwiczenia: droga zamiast paska, zadanie wprost na arkuszu */
 .ph.exh{position:relative;margin:-18px -14px 6px;padding:calc(4px + env(safe-area-inset-top)) 16px 62px;background:var(--sky1)}
 .droga{position:absolute!important;z-index:0!important;left:0;right:0;bottom:12px;width:100%;height:72px} /* ta sama wysokość z klawiaturą i bez: inaczej przyciski uciekają spod palca */
 .droga .walked{stroke:#ff8a4c;stroke-width:4}.droga .todo{stroke-width:3}.droga .tu0,.droga .tu{fill:none;stroke:#fff;stroke-width:20;stroke-linecap:round;vector-effect:non-scaling-stroke}.droga .tu{stroke:#bc4c0a;stroke-width:13}
 .droga .flagp{stroke:var(--ink);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}.droga .flagf{fill:#bc4c0a}
-body[data-mode=sgh] .droga path{fill:#3b5688}body[data-mode=sgh] .droga path.ok{fill:var(--gold)}
 .exrow .progress{opacity:0}.exrow .cnt{color:inherit;font-weight:700;font-size:1rem}
 @media(max-width:959px){body:has(#view .ph.exh) #top{display:none}}
 body:has(#view .ph.exh) main>.card:not(.flash){border:0;background:none;padding:2px 6px}
@@ -510,3 +494,16 @@ body:has(#view .ph.exh) .fb{border:0;border-radius:0;background:none;padding:4px
 /* @@CSS-ARTICLES */
 .artt{font-size:1.15rem;line-height:1.75;padding:4px 6px}.artt p+p{margin-top:.9em}.artr .btn{flex:1 1 40%;padding-left:8px;padding-right:8px}
 @media(min-width:600px){.artr .btn{flex:0 1 auto;padding-left:16px;padding-right:16px}}
+/* @@CSS-MODE-SGH: tryb Biznesowy: jasnoszare tło, białe karty, granat; bez obrazków i ozdób */
+body[data-mode=sgh]{--bg:#f2f4f7;--sky1:#f2f4f7;--sky2:#f2f4f7;--card:#fff;--ink:#1c2733;--mut:#5a6572;--line:#dfe3e9;--acc:#23486f;--acc-ink:#fff;--warm:#23486f;--shadow:none;background:var(--bg)}
+[data-theme=dark] body[data-mode=sgh]{--bg:#161d26;--sky1:#161d26;--sky2:#161d26;--card:#212b37;--ink:#eef2f6;--mut:#b2bdc9;--line:#364353;--acc:#a3c8ee;--acc-ink:#14212f;--warm:#a3c8ee}
+body[data-mode=sgh] .logo svg{fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body[data-mode=sgh] #avatar{background-color:var(--acc);color:var(--acc-ink)}
+body[data-mode=sgh] .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+body[data-mode=sgh] .ph{background:none}body[data-mode=sgh] .ph:not(.exh){padding:8px 20px 16px}body[data-mode=sgh] .ph:not(.exh) p{color:var(--mut)}body[data-mode=sgh] .ph h1{font-size:1.5rem}
+body[data-mode=sgh] .ph::before,body[data-mode=sgh] .ph::after{display:none}body[data-mode=sgh] .ph.exh{padding-bottom:12px}body[data-mode=sgh] .exrow .progress{opacity:1}
+body[data-mode=sgh] :is(.list,.words,table){background:var(--card)}body[data-mode=sgh] main>:is(input,textarea),body[data-mode=sgh] .ph.exh~.card :is(input,textarea){background:var(--card)}
+body[data-mode=sgh] .fin .arkusz{margin-top:0;background:none}
+body[data-mode=sgh] :is(.menu .tile,.tiles3 .tile,.card.lead){background:var(--card);border:1px solid var(--line)}
+body[data-mode=sgh] .dform input{background:var(--card)}
+body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%,var(--bg))}body[data-mode=sgh] .exrow .progress i{background:var(--acc)}

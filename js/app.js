@@ -35,7 +35,7 @@ function done(title,msg,back,opts){
   emit('done',title,msg,back,true);
   if(missed.length) emit('missed',missed);
 }
-const finish=(title,body,row)=>`<header class="ph"></header><section class="card today fin"><div class="hero">${scene()}</div><div class="arkusz"><h1>${title}</h1>${body}${row}</div></section>`;
+const finish=(title,body,row)=>`<header class="ph"></header><section class="card today fin">${S.mode==='sgh'?'':`<div class="hero">${scene()}</div>`}<div class="arkusz"><h1>${title}</h1>${body}${row}</div></section>`;
 const missedList=(list,retry)=>list.length?`<section class="card missed"><h2>Do poprawy: ${list.length}</h2><ul class="words">${list.map(x=>`<li><div>${x.mute?'':say(x.de)}<span><b class="${gender(x.de)}">${esc(x.de)}</b>${x.pl?`<br>${esc(x.pl)}`:''}</span></div></li>`).join('')}</ul>${retry?`<button class="btn wide" id="retry">Powtórz te ${list.length===1?'jedno':list.length}</button>`:''}</section>`:'';
 /* co pokazać na liście błędów: z danych pytania, a gdy się nie da, to pytanie i dobra odpowiedź z ekranu (bez głośnika) */
 function missOf(x,box){
