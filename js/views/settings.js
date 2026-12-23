@@ -47,6 +47,7 @@ const vSet=()=>{
   <label>Rozmiar tekstu<select id="tsize">${[['n','normalny'],['w','większy'],['d','duży']].map(([v,n])=>`<option value="${v}" ${(S.textSize||'n')===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
   <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div><p class="muted" id="persist">${persistText()}</p></section>
+  <section class="card prose"><h2>Niemiecka klawiatura</h2><p><a href="#/klawiatura">Jak dodać ją w telefonie i ukryć pasek z umlautami</a></p></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
   $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
   const odl=()=>{ const d=$('#tripd').value, n=$('#tripn').value.trim(); if(d===S.trip?.d) S.trip={...S.trip,n}; else S.trip=d?{n,d,f:today()}:null; save(); };

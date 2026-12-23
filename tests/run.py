@@ -22,6 +22,10 @@ def serve():
     return f'http://127.0.0.1:{srv.server_address[1]}/'
 
 
+# zastępczy kanał RSS radia: testy nie łączą się z prawdziwą stacją; drugi wpis ma zły adres i ma odpaść
+RSS = '''<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><item><title>Nachrichten vom 22.12.2026</title><description>Guten Tag. Das sind die Nachrichten.</description><pubDate>Tue, 22 Dec 2026 19:00:00 +0100</pubDate><itunes:duration>04:40</itunes:duration><enclosure url="http://www.deutschlandfunk.de/a.mp3"/></item><item><title>zly</title><enclosure url="javascript:alert(1)"/></item></channel></rss>'''
+
+
 class App:
     """Świeża przeglądarka z profilem testowym; zbiera błędy strony i konsoli."""
 
@@ -36,6 +40,7 @@ class App:
           {f"sessionStorage.setItem('bergdeutsch.user','{profiles[0]['id']}');" if login else ''}
           {f"localStorage.setItem('{KEY}',{json.dumps(json.dumps(save))});" if save is not None else ''} }}"""
         self.ctx.add_init_script(init)
+        self.ctx.route('https://www.deutschlandfunk.de/**', lambda r: r.fulfill(status=200, body=RSS, headers={'access-control-allow-origin': '*', 'content-type': 'application/rss+xml'}))
         self.page = self.ctx.new_page()
         self.page.on('pageerror', lambda e: self.errors.append(str(e)))
         self.page.on('console', lambda m: m.type == 'error' and self.errors.append(m.text))
@@ -348,8 +353,8 @@ def ukonczenie(new):
     app.go('fiszki/new')
     for i in range(10):
         app.page.keyboard.press(' '); app.page.keyboard.press('1' if i < 2 else '2')
-    for _ in range(2):
-        app.page.keyboard.press(' '); app.page.keyboard.press('2')
+    assert 'Do powtórki: 2 z 10' in app.text('#runda')
+    app.click('#rdal')
     assert app.page.locator('.missed li').count() == 2 and app.page.locator('.missed [data-say]').count() == 2
     assert app.page.locator('.fin .gain').count() == 1
     before = app.js('JSON.stringify(S.srs)')
@@ -443,7 +448,7 @@ def mow_grupy(new):
     app = new()
     app.go('mow')
     assert app.js("[...document.querySelectorAll('#view .menuh')].map(x=>x.textContent)") == ['Rozmowa', 'Słuchanie', 'Wymowa']
-    assert app.page.locator('#view .menu a.tile').count() == 11
+    assert app.page.locator('#view .menu a.tile').count() == 12
     app.go('cwicz')
     assert 'Dyktando' not in app.text('#view') and 'Wymowa' not in app.text('#view')
     for old, newr in (('cwicz/sluch', '#/dyktando'), ('cwicz/mowa', '#/wymowa')):
@@ -458,16 +463,17 @@ def porcje_powtorek(new):
            "S.srs[WORDS[3].id].lapses=4; save()")
     assert app.js("duePortion().some(w=>w.id===WORDS[3].id)") and app.js("duePortion().length") == 20
     app.go('fiszki/due')
-    assert '1 z 20' in app.text('#view')
+    assert '1 z 10' in app.text('#view')
     for _ in range(40):
         if app.page.locator('#more').count(): break
+        if app.page.locator('#runda').count(): app.click('#rdal'); continue
         if app.page.locator('#ti').count():
             app.click('#dunno'); app.click('#next')
         else:
             app.page.keyboard.press('ArrowUp'); app.page.keyboard.press('2')
     assert app.text('#more') == 'Jeszcze 20 (zostało 70)', app.text('#view')
     app.click('#more')
-    assert '1 z 20' in app.text('#view')
+    assert '1 z 10' in app.text('#view')
     app.js("S.dueN=0"); assert app.js("duePortion().length") == 70
     app.js("S.dueN=10; startSession(20)")
     assert app.js("SES.fewNew") is True
@@ -518,7 +524,7 @@ def nawigacja(new):
     for tab in ['start', 'ucz', 'gramatyka', 'mow', 'gry']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -1460,6 +1466,48 @@ def ulubione_i_odmiana(new):
     app.go('gramatyka/przymiotnik'); app.click('a[href="#/gramatyka/przymiotnik/trening"]')
     app.click('#go'); app.page.locator('#box [data-o]').first.click(); assert 'końcówka' in app.text('#view') or app.page.locator('#fb').count() == 1
 
+
+
+@scenario
+def rundy_fiszek(new):
+    app = new(); app.js("WORDS.slice(0,20).forEach((w,i)=>S.srs[w.id]={ivl:3,ease:2.4,reps:1,lapses:0,due:Date.now()-1000*i}); save()")
+    app.go('fiszki/due'); assert '1 z 10' in app.text('.cnt')
+    def karta(g): app.page.keyboard.press(' '); app.page.keyboard.press(g)
+    front = lambda: app.text('#flash .front')
+    zle = []
+    for i in range(10):
+        if i >= 6: zle.append(front())
+        karta('1' if i >= 6 else '2')
+    assert 'Do powtórki: 4 z 10' in app.text('#runda') and 'następne 10' in app.text('#rdal')
+    assert app.js("Object.values(S.srs).filter(c=>c.lapses===1).length") == 4
+    app.click('#rpow'); drugie = []
+    for i in range(4): drugie.append(front()); karta('1' if i == 3 else '2')
+    assert sorted(drugie) == sorted(zle) and drugie[0] != zle[-1]
+    # dobra powtórka nie kasuje pomyłki: słówko czeka do jutra; zła wraca jeszcze dziś
+    c = app.js("Object.values(S.srs).filter(c=>c.lapses).map(c=>[c.lapses,c.ivl])")
+    assert len(c) == 4 and all(x == [1, 0] for x in c), c
+    assert app.js("Object.values(S.srs).filter(c=>c.lapses&&c.due<Date.now()+6.1e5&&c.due>Date.now()+5e5).length") == 1
+    assert 'Do powtórki: 1 z 4' in app.text('#runda')
+    app.click('#undo'); app.page.keyboard.press('1'); app.click('#rdal'); assert '1 z 10' in app.text('.cnt')
+    for _ in range(10): karta('2')
+    assert 'Od razu dobrze: 16 z 20' in app.text('#view') and app.js("hardWords().length") == 4
+
+
+@scenario
+def klawiatura_i_radio(new):
+    app = new(); app.go('start'); assert app.page.locator('#klawinfo').count() == 0
+    app.go('cwicz/pisz'); app.page.locator('#ti').focus(); assert app.page.locator('#umlbar').is_visible()
+    app.page.fill('#ti', 'x'); app.click('#go'); app.page.wait_for_timeout(50); assert not app.page.locator('#umlbar').is_visible()
+    app.js("Object.defineProperty(KLAW,'telefon',{get:()=>true}); Object.defineProperty(KLAW,'wlasna',{get:()=>KLAW.get()==='mam'})")
+    app.go('start'); app.page.locator('#klawinfo a').click(); app.page.wait_for_selector('#kmam'); app.click('#kmam')
+    app.page.wait_for_timeout(100); assert app.page.locator('#klawinfo').count() == 0
+    app.go('cwicz/pisz'); app.page.locator('#ti').focus(); assert not app.page.locator('#umlbar').is_visible()
+    app.go('radio'); app.page.wait_for_selector('#view a.tile'); assert app.page.locator('#view a.tile').count() == 1 and '5 min' in app.text('#view a.tile')
+    app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra'); assert app.page.get_attribute('#ra', 'src').startswith('https://')
+    app.click('#wol'); assert app.js("document.querySelector('#ra').playbackRate") == .8
+    app.click('#ok'); app.page.wait_for_selector('#view a.tile'); assert 'odsłuchane' in app.text('#view a.tile')
+    app.page.route('https://www.deutschlandfunk.de/**', lambda r: r.fulfill(status=200, body='nie xml', headers={'access-control-allow-origin': '*'}))
+    app.go('radio/tag'); app.page.wait_for_selector('#znow')
 
 
 if __name__ == '__main__':
