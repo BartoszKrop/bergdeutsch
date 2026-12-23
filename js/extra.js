@@ -223,7 +223,9 @@ const vSearch=()=>{
 /* ====== podpięcie do apki ====== */
 Object.assign(ROUTES,{rozmowki:vPhrases,sym:vSim,mowienie:vTalk,sluchanie:vListen,liczby:vNumbers,slabe:vWeak,szukaj:vSearch});
 on('render:start',()=>{
-  if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) view.insertAdjacentHTML('beforeend','<p class="note">Dawno nie było kopii postępów. <a href="#/wiecej">Pobierz ją w Ustawieniach.</a></p>');
+  if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) {
+    view.insertAdjacentHTML('beforeend','<button class="btn wide" id="bknow">Pobierz kopię</button>');
+    $('#bknow').onclick=e=>{ downloadBackup(); e.target.remove(); toast('Kopia zapisana w pobranych plikach.'); }; }
 });
 on('render:settings',()=>{
   view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn primary" id="out">Wyloguj / zmień osobę</button><button class="btn" id="delme">Usuń ten profil</button></div></section>`);
@@ -233,7 +235,6 @@ on('render:settings',()=>{
   <label>Na czym się skupić<select id="focus"><option value="">automatycznie (najpierw najprzydatniejsze)</option>${VOCAB.map(d=>`<option value="${d.id}" ${S.focus===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label></section>`);
   $('#newN').onchange=e=>{S.newN=Math.min(50,Math.max(3,+e.target.value||10));save();};
   $('#focus').onchange=e=>{S.focus=e.target.value;save();};
-  $('#exp').addEventListener('click',()=>{S.lastBackup=Date.now();save();});
 });
 new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
 on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });

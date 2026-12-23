@@ -137,6 +137,19 @@ def wroc_wszedzie(new):
 
 
 @scenario
+def kopia_i_ochrona(new):
+    srs = {f'start:x{i}': {'ivl': 1, 'ease': 2.4, 'reps': 1, 'lapses': 0, 'due': 9e12} for i in range(60)}
+    app = new(save={'v': 7, 'srs': srs, 'days': {}, 'met': {}, 'custom': [], 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 0, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'lastBackup': 1})
+    app.go('start')
+    with app.page.expect_download():
+        app.click('#bknow')
+    assert app.js('S.lastBackup') > 1 and app.page.locator('#bknow').count() == 0
+    app.go('wiecej'); app.page.wait_for_timeout(200)
+    assert app.js("document.querySelector('#persist').textContent.length") > 20
+    return app
+
+
+@scenario
 def test_dnia(new):
     app = new()
     app.go('test')

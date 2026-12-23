@@ -22,6 +22,18 @@ const vPlan=()=>{
   $$('[data-c]').forEach(c=>c.onchange=()=>{S.checks[c.dataset.c]=c.checked;save();});
 };
 
+/* ================= KOPIA I OCHRONA POSTĘPÓW ================= */
+function downloadBackup(){
+  S.lastBackup=Date.now(); save();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})); a.download='bergdeutsch-'+today()+'.json'; a.click();
+}
+/* prosimy przeglądarkę, żeby nie kasowała danych apki; wynik pokazują Ustawienia */
+let persisted=null;
+const askPersist=navigator.storage?.persist ? navigator.storage.persist().then(x=>persisted=x).catch(()=>persisted=false) : null;
+const persistText=()=>!askPersist?'Ta przeglądarka nie pozwala chronić danych przed skasowaniem. Rób kopie.'
+  :persisted===null?'Sprawdzam ochronę danych…'
+  :persisted?'Ochrona danych włączona: przeglądarka sama nie skasuje postępów.':'Przeglądarka może skasować dane, gdy zabraknie miejsca. Dodanie apki do ekranu głównego pomaga. Rób też kopie.';
+
 /* ================= USTAWIENIA ================= */
 const vSet=()=>{
   view.innerHTML=head('Ustawienia','Postępy są zapisane tylko w tej przeglądarce. Rób czasem kopię.')+
@@ -32,7 +44,7 @@ const vSet=()=>{
   <label class="switch"><input type="checkbox" id="auto" ${S.autoRate?'checked':''}> <span>Przyspieszaj mowę, gdy dobrze idzie ze słuchu</span></label>
   <label>Motyw<select id="theme">${[['auto','jak w systemie'],['light','jasny'],['dark','ciemny']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
-  <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div></section>
+  <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div><p class="muted" id="persist">${persistText()}</p></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
   $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
   $('#seslen').onchange=e=>{S.sesLen=+e.target.value;save();};
@@ -40,7 +52,8 @@ const vSet=()=>{
   $('#auto').onchange=e=>{S.autoRate=e.target.checked;save();};
   $('#rate').onchange=e=>{S.rate=+e.target.value;save();speak('So klingt das jetzt.');};
   $('#theme').onchange=e=>{S.theme=e.target.value;save();applyTheme();};
-  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='bergdeutsch-'+today()+'.json';a.click();};
+  $('#exp').onclick=downloadBackup;
+  askPersist?.then(()=>{ const el=$('#persist'); if(el) el.textContent=persistText(); });
   $('#imp').onchange=e=>e.target.files[0]?.text().then(t=>{try{const d=JSON.parse(t); if(!d.srs||!Array.isArray(d.custom)) throw 0; localStorage.setItem(KEY,t); location.reload();}catch(x){toast('To nie jest kopia z tej apki.');}});
   $('#reset').onclick=()=>{ if(confirm('Na pewno usunąć wszystkie postępy i własne słówka?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
   emit('render:settings');
