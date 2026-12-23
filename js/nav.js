@@ -123,16 +123,16 @@
     $('#modechip').onclick=()=>pickMode(false); };
   function pickLevel(then){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
-    box.innerHTML=`<div class="card"><h1>Który egzamin?</h1><p class="muted">Ustawisz to raz. Zmiana: Ustawienia → Tryb nauki.</p>
-      <button class="btn wide" data-lv="lic">Licencjat</button><button class="btn wide" data-lv="mgr">Magisterka</button></div>`;
+    box.innerHTML=hej('Który egzamin?','Ustawisz to raz. Zmiana: Ustawienia → Tryb nauki.',`
+      <button class="btn wide" data-lv="lic">Licencjat</button><button class="btn wide" data-lv="mgr">Magisterka</button>`);
     box.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{ S.sghLv=b.dataset.lv; save(); box.remove(); then(); });
   }
   function pickMode(first){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
-    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Zmienisz to w każdej chwili w Profilu lub w Ustawieniach.</p>
+    box.innerHTML=hej('Czego się uczysz?','Zmienisz to w każdej chwili w Profilu lub w Ustawieniach.',`
       <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Niemiecki codzienny<br><small>rozmowa, słówka, życie na miejscu</small></button>
       <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">Niemiecki biznesowy (SGH)<br><small>egzamin z niemieckiego, Wirtschaftsdeutsch</small></button>
-      ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}</div>`;
+      ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}`);
     const fin=m=>{ S.mode=m; save(); buildNav(); applyMode(); mark();
       location.hash=m==='sgh'?'#/sghstart':'#/start'; route(); };
     const done=m=>{ box.remove(); if(!m) return; if(m==='sgh'&&!S.sghLv) pickLevel(()=>fin(m)); else fin(m); };
