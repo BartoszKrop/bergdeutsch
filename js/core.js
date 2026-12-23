@@ -36,7 +36,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } emit('save'); }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=7;
+const SAVE_V=8;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -64,6 +64,8 @@ function migrate(S){
   if((S.v||0)<5){ S.pron ??= {}; S.voice ??= ''; S.autoRate ??= true; }
   if((S.v||0)<6 && S.theme==='auto') S.theme='light';
   if((S.v||0)<7) S.mode ??= '';   // '' = jeszcze nie wybrano, 'ogolny' albo 'sgh'
+  /* wcześniej każdy profil miał odliczanie do Liechtensteinu; zostaje tam, gdzie już było, nowe profile zaczynają bez */
+  if((S.v||0)<8&&S.v) S.trip ??= {n:'do Liechtensteinu',m:'w Liechtensteinie',f:'2026-12-04',d:'2027-02-01',e:'2027-06-30'};
   S.v=SAVE_V;
   return S;
 }

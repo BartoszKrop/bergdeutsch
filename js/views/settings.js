@@ -36,8 +36,9 @@ const persistText=()=>!askPersist?'Ta przeglądarka nie pozwala chronić danych 
 
 /* ================= USTAWIENIA ================= */
 const vSet=()=>{
-  view.innerHTML=head('Ustawienia','Postępy są zapisane tylko w tej przeglądarce. Rób czasem kopię.')+
+  view.innerHTML=head('Ustawienia',CHMURA.kod?'Postępy zapisują się też w chmurze.':'Postępy są zapisane tylko w tej przeglądarce. Rób czasem kopię.')+
   `<section class="card"><label>Cel dzienny (odpowiedzi)<input type="number" id="goal" min="5" max="500" value="${S.goal}"></label>
+  <label>Odliczanie do daty (na starcie)<input type="date" id="tripd" value="${esc(S.trip?.d||'')}"></label><label>Do czego<input id="tripn" maxlength="28" placeholder="np. do egzaminu" value="${esc(S.trip?.n||'')}"></label>
   <label>Długość sesji<select id="seslen">${[10,15,20,40].map(m=>`<option value="${m}" ${S.sesLen===m?'selected':''}>${m} min</option>`).join('')}</select></label>
   <label>Tempo mowy <input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="${S.rate}"></label>
   <label>Głos niemiecki <select id="voice"><option value="">Automatycznie</option>${voices.filter(v=>/^de/.test(v.lang)).map(v=>`<option value="${esc(v.name)}" ${v.name===S.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
@@ -48,6 +49,8 @@ const vSet=()=>{
   <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div><p class="muted" id="persist">${persistText()}</p></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
   $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
+  const odl=()=>{ const d=$('#tripd').value, n=$('#tripn').value.trim(); if(d===S.trip?.d) S.trip={...S.trip,n}; else S.trip=d?{n,d,f:today()}:null; save(); };
+  $('#tripd').onchange=$('#tripn').onchange=odl;
   $('#seslen').onchange=e=>{S.sesLen=+e.target.value;save();};
   $('#voice').onchange=e=>{S.voice=e.target.value;save();speak('So klingt diese Stimme.');};
   $('#auto').onchange=e=>{S.autoRate=e.target.checked;save();};
@@ -82,7 +85,7 @@ function groupSettings(){
   const where=new Map(), put=(k,...els)=>els.forEach(el=>el&&!where.has(el)&&where.set(el,k));
   put('wyglad',label('#theme'),label('#tsize'));
   put('dzwiek',label('#rate'),label('#voice'),label('#auto'),label('#snd'),$v('[data-say^="Grüezi"]'));
-  put('nauka',label('#goal'),label('#seslen'),card('#modebtn'),card('#newN'),card('#remind'),card('a[href="#/import"]'));
+  put('nauka',label('#goal'),label('#tripd'),label('#tripn'),label('#seslen'),card('#modebtn'),card('#newN'),card('#remind'),card('a[href="#/import"]'));
   put('kopia',$v('#chmura'),card('#imp'),card('#ghtk'));
   put('profil',card('#out'));
   const foot=document.createElement('div'); foot.className='row center sfoot';

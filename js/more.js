@@ -21,20 +21,45 @@ window.dsw=(host,redo,where='afterbegin')=>{
   host.insertAdjacentHTML(where,`<div class="seg dsw" role="group" aria-label="Poziom trudności"><button data-h="0" class="${S.hard?'':'on'}" title="Wybierasz z opcji albo układasz z klocków">Prościej</button><button data-h="1" class="${S.hard?'on':''}" title="Wpisujesz samodzielnie">Trudniej</button></div>`);
   host.querySelectorAll('.dsw [data-h]').forEach(b=>b.onclick=()=>{ const h=b.dataset.h==='1'; if(!!S.hard===h) return; S.hard=h; save(); redo(); });
 };
+/* @@FILL: po odpowiedzi luka ___ w pytaniu wypełnia się dobrą formą, a cała grupa z rodzajnikiem dostaje tło przypadku.
+   Przypadek tylko wtedy, gdy jest pewny: stały przyimek albo jednoznaczna forma (dem, einem, einen) */
+const PRZYIM={dat:'aus|bei|mit|nach|seit|von|zu|gegenüber|außer|beim|vom|zum|zur|im|am',akk:'für|durch|gegen|ohne|um|bis'};
+function przypadek(przed,grupa){
+  const p=/([A-Za-zÄÖÜäöüß]+)\s*$/.exec(przed)?.[1]?.toLowerCase()||'', a=grupa.trim().split(/\s+/)[0].toLowerCase();
+  if(/^(beim|vom|zum|zur|im|am|dem|(k|m|d|s)?einem|ihrem|unserem|diesem|jedem)$/.test(a)) return 'c-dat';
+  if(/^(einen|ins|ans)$/.test(a)) return 'c-akk';
+  if(new RegExp('^('+PRZYIM.dat+')$').test(p)) return 'c-dat';
+  if(new RegExp('^('+PRZYIM.akk+')$').test(p)) return 'c-akk';
+  return '';
+}
+const GRUPA=/(?:[A-Za-zäöü]*(?:der|die|das|den|dem|des|ein(?:e[nmrs]?)?|ihr(?:e[nmrs]?)?|unser(?:e[nmrs]?)?|diese[nmrs]?|jede[nmrs]?)|beim|vom|zum|zur|im|am|ins|ans)(?:\s+[a-zäöüß]+){0,2}\s+[A-ZÄÖÜ][a-zäöüß]+/g;
+function wypelnij(box,right){
+  const q=$('.prompt',box); if(!q||!right) return;
+  const w=document.createTreeWalker(q,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())&&!/_{2,}/.test(n.data));
+  if(!n) return;
+  const m=/_{2,}/.exec(n.data), t=n.data.replace(/_{2,}/,right), od=m.index, dd=od+right.length;
+  const wst=document.createElement('span'); wst.className='wst'+({der:' g-m',die:' g-f',das:' g-n'}[right]&&od===0&&/^\S+\s+\S+$/.test(t.trim())?{der:' g-m',die:' g-f',das:' g-n'}[right]:''); wst.textContent=right;
+  const g=[...t.matchAll(GRUPA)].find(x=>x.index<=od&&x.index+x[0].length>=dd), c=g&&od+dd>right.length&&przypadek(t.slice(0,g.index),g[0]);
+  const f=document.createDocumentFragment();
+  if(c){ const s=document.createElement('span'); s.className='grupa '+c; s.append(t.slice(g.index,od),wst,t.slice(dd,g.index+g[0].length)); f.append(t.slice(0,g.index),s,t.slice(g.index+g[0].length)); }
+  else f.append(t.slice(0,od),wst,t.slice(dd));
+  n.replaceWith(f);
+}
 // @@CHOICE: choice() = pytanie z przyciskami odpowiedzi (.opts)
 const choice=(box,html,opts,right,end,info)=>{
   if(S.hard){ typed(box,html,[right],end,info); dsw(box,()=>choice(box,html,opts,right,end,info)); return; }
-  box.innerHTML=html+`<div class="opts">${shuffle(opts).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  const rodz=opts.every(o=>/^(der|die|das)$/.test(o)), krotkie=opts.every(o=>o.length<=13);
+  box.innerHTML=html+`<div class="opts ${rodz?'rodz':krotkie?'kr':''}">${(rodz?['der','die','das'].filter(o=>opts.includes(o)):shuffle(opts)).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   $$('[data-o]',box).forEach(b=>press(b,()=>{
     if(b.disabled) return;
     $$('[data-o]',box).forEach(x=>{x.disabled=true; if(x.dataset.o===right) x.classList.add('right');});
-    const ok=b.dataset.o===right; if(!ok) b.classList.add('wrong'); end(ok,info?info():'');
+    const ok=b.dataset.o===right; if(!ok) b.classList.add('wrong'); wypelnij(box,right); end(ok,info?info():'');
   }));
 };
 const typed=(box,html,right,end,info)=>{
   box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
   const t=$('#ti'); t.focus();
-  const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true;
+  const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
     end(judge(t.value,right), `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} };
 };

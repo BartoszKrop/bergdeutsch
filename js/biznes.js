@@ -333,7 +333,7 @@ function sghHome(){
     ['pisemna','Część pisemna','Luki · streszczenie · pismo'],
     ['slucha','Słuchanie','Nagranie i pytania, nagrania z egzaminów']];
   /* sam tytuł i spis: bez planu, celu i serii */
-  view.innerHTML=`<section class="card today title"><h1>${esc(f.name)}</h1>${scene()}</section>
+  view.innerHTML=`<section class="today title"><div class="hero"><h1>${esc(f.name)}</h1>${scene()}</div></section>
     <div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}</div>
     <h2 class="sec">Słówka i reszta</h2>`+
     grid(tile(`#/${b}/losuj`,'Losowe ćwiczenie','Dowolna część, za każdym razem coś innego')+tile('#/slowka','Słówka biznesowe','Fiszki i powtórki')+tile('#/gramatyka','Gramatyka','Zasady i zadania do każdego działu')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+(lv==='mgr'?

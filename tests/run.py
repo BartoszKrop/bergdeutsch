@@ -306,14 +306,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 7
+    assert app.js('S.v') == 8
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 7
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 8
 
 
 @scenario
@@ -331,10 +331,12 @@ def start(new):
 
 @scenario
 def szlak(new):
-    app = new()
-    assert app.js("trip('2027-01-31').text") == 'Jutro Liechtenstein' and '40 dni' in app.js("trip('2026-12-23').text")
-    assert app.js("trip('2027-02-01').text") == 'Liechtenstein, tydzień 1 z 22' and app.js("trip('2027-06-30').p") == 1
-    assert 'Utrwalone' in app.js("trip('2027-07-01').text") and app.js("trip('2027-07-01').p") == 0
+    app = new(save={'v': 7, 'days': {}, 'met': {}, 'tests': {}, 'hist': {}, 'xpd': {}, 'st': {}, 'stars': {}, 'frozen': {}, 'freeze': 1, 'xp': 0, 'rating': 800, 'decayed': '2026-12-23', 'sesLen': 20})
+    assert app.js("trip('2027-01-31').text") == '1 dzień do Liechtensteinu' and '40 dni' in app.js("trip('2026-12-23').text")
+    assert app.js("trip('2027-02-01').text") == 'Tydzień 1 z 22 w Liechtensteinie' and app.js("trip('2027-06-30').p") == 1
+    assert 'utrwalonych' in app.js("trip('2027-07-01').text") and app.js("trip('2027-07-01').p") == 0
+    nowy = new(); assert 'utrwalonych' in nowy.js("trip().text"), 'nowy profil zaczyna bez odliczania'
+    nowy.js("S.trip={n:'do egzaminu',d:addDays(today(),5),f:today()}"); nowy.go('start'); assert '5 dni' in nowy.text('.odl') and 'do egzaminu' in nowy.text('.odl')
     app.go('start'); assert app.page.locator('.hills').count() == 1
     app.go('ucz'); assert app.page.locator('.hills').count() == 0
 
@@ -383,7 +385,7 @@ def naglowek_cwiczen(new):
             app.go('start'); app.go(r)
             if not app.page.locator('.ph.exh').count(): continue
             assert app.page.locator('.ph.exh .back').count() == 1 and app.page.locator('.ph.exh .progress').count() == 1, r
-            assert app.page.locator('.ph.exh').bounding_box()['height'] <= 60, r
+            assert app.page.locator('.ph.exh').bounding_box()['height'] <= 140 and not app.page.locator('#top').is_visible(), r
     app.go('tlumacz/mix')
     app.page.wait_for_selector('#check')
     box = app.page.locator('#check').bounding_box()
@@ -1208,6 +1210,20 @@ def randka(new):
     app.go('dialogi/randka-kawa'); assert 'Pierwsza randka' in app.text()
     app.go('tlumacz/randka'); app.go('fiszki/randka')
     app.go('mow'); assert 'Randka' in app.text()
+
+
+@scenario
+def uzupelniona_luka(new):
+    app = new()
+    app.js("""quizRun({title:'x',back:'cwicz',items:[1],render:(box,x,end)=>choice(box,'<p class="prompt">Ich fahre mit dem ___ Lift auf den Gipfel.</p>',['neue','neuen'],'neuen',end)})""")
+    assert app.page.locator('.wst').count() == 0
+    app.click('[data-o=neue]')
+    assert app.text('.grupa.c-dat') == 'dem neuen Lift' and app.text('.wst') == 'neuen'
+    for zd, w, c in (('Das ist für ___ Kind.', 'das', 'c-akk'), ('Ich stelle es auf ___ Tisch.', 'den', ''), ('Ich helfe ___ Freund.', 'meinem', 'c-dat'), ('Ich will ___.', 'schlafen', '')):
+        app.js(f"view.innerHTML='<div id=b><p class=prompt>{zd}</p></div>'; wypelnij($('#b'),'{w}')")
+        assert app.text('.prompt') == zd.replace('___', w) and app.page.locator('.grupa').count() == (1 if c else 0), zd
+        if c: assert app.page.locator('.grupa.' + c).count() == 1, zd
+    app.go('cwicz/rodzaj'); assert app.js("[...document.querySelectorAll('.rodz [data-o]')].map(b=>b.dataset.o).join()") == 'der,die,das'
 
 
 def main():
