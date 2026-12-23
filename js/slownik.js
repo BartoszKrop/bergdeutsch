@@ -9,6 +9,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
 (()=>{
   const ART={m:'der',f:'die',n:'das'}, FORMY=/^(Deklinierte Form|Konjugierte Form|Partizip II?|Komparativ|Superlativ|Erweiterter Infinitiv)$/;
   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1), dol=s=>s.charAt(0).toLowerCase()+s.slice(1);
+  const CZAS=new Set('lieben leeren kühlen süßen stillen reifen lauten gleichen heilen trüben faulen wachen lichten dichten spitzen schlichten runden weiten lahmen freien grünen kranken engen'.split(' '));
   const cache=new Map(), strony=new Map(), polskie=new Map();
   async function get(host,q){
     const c=new AbortController(), t=setTimeout(()=>c.abort(),8000);
@@ -26,7 +27,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
       const formy=new Set([...b.matchAll(/^\|\s*(?:Nominativ|Genitiv|Dativ|Akkusativ|Präsens|Präteritum|Partizip|Konjunktiv|Imperativ|Positiv|Komparativ|Superlativ)[^=\n]*=\s*(.+?)\s*$/gm)].map(m=>low(m[1])));
       const g=[...new Set([...h.matchAll(/\{\{([mfn])\}\}/g)].map(x=>x[1]))], gt=(/^\|\s*Genus(?: 1)?\s*=\s*([mfn0])/m.exec(b)||[])[1];
       const pl=[]; for(const m of b.matchAll(/^\*+\s*\{\{pl\}\}:\s*(.+)$/gm)){ const a=[...m[1].matchAll(/\{\{Ü\|pl\|([^}]*)\}\}( się)?/g)].map(x=>(x[1].split('|').filter(Boolean).pop()||'')+(x[2]||'')).filter(Boolean); if(a.length) pl.push(a); }
-      return [{pos:poss.find(p=>!FORMY.test(p))||poss[0], forma:poss.every(p=>FORMY.test(p)), g:g.length?g:gt&&gt!=='0'?[gt]:[], baza:baza.trim(), formy, plural:ok(pole('Nominativ Plural')), tylkoMn:gt==='0'||/\{\{Pl\.?\}\}/.test(h)||(!g.length&&!ok(pole('Nominativ Singular'))&&!!ok(pole('Nominativ Plural'))),
+      return [{pos:poss.find(p=>!FORMY.test(p))||poss[0], forma:poss.every(p=>FORMY.test(p)), g:g.length?g:gt&&gt!=='0'?[gt]:[], baza:baza.trim(), formy, plural:ok(pole('Nominativ Plural')), jakPrzym:/adjektivische Deklination/.test(h), tylkoMn:gt==='0'||/\{\{Pl\.?\}\}/.test(h)||(!g.length&&!ok(pole('Nominativ Singular'))&&!!ok(pole('Nominativ Plural'))),
         waga:(b.match(/\{\{Üt?\|/g)||[]).length, pl:[...new Set([...(pl[0]||[]).slice(0,2),...(pl[1]||[]).slice(0,1)])].slice(0,3).join(', ')}];
     });
   }
@@ -66,11 +67,12 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     return d[a.length][b.length];
   }
   const rzecz=e=>/^Substantiv/.test(e.pos)||e.tylkoMn, artOf=e=>e.tylkoMn?'die':ART[e.g[0]]||'';
-  const pelne=e=>rzecz(e)&&artOf(e)?artOf(e)+' '+e.tytul:e.tytul;
+  const nazwa=e=>e.jakPrzym&&/^(m|n)$/.test(e.g[0])?e.tytul.replace(/e[rs]$/,'e'):e.tytul;
+  const pelne=e=>rzecz(e)&&artOf(e)?artOf(e)+' '+nazwa(e):e.tytul;
   const OPIS={Verb:'czasownik',Adjektiv:'przymiotnik',Adverb:'przysłówek',Substantiv:'rzeczownik'};
   async function wynik(e,note='',alts=[]){
     let pl=await poPolsku(e.tytul,e.pos), src='słownik'; if(!pl) pl=e.pl; if(!pl) src='';
-    return {state:'ok',de:pelne(e),title:e.tytul,art:rzecz(e)?artOf(e):'',alt:e.tylkoMn?[]:e.g.slice(1).map(x=>ART[x]),pos:e.pos,plural:rzecz(e)&&!e.tylkoMn&&e.plural!==e.tytul?e.plural:'',pl,src,note,u:!pl,alts};
+    return {state:'ok',de:pelne(e),title:rzecz(e)?nazwa(e):e.tytul,art:rzecz(e)?artOf(e):'',alt:e.tylkoMn?[]:e.g.slice(1).map(x=>ART[x]),pos:e.pos,plural:rzecz(e)&&!e.tylkoMn&&e.plural!==e.tytul?e.plural:'',pl,src,note,u:!pl,alts};
   }
   /* możliwe formy podstawowe, gdy odmienionej formy nie ma w słowniku */
   const beUml=s=>s.replace(/äu/g,'au').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u');
@@ -100,9 +102,9 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     const najw=a=>[...a].sort((x,y)=>(kol.indexOf(x.tytul)-kol.indexOf(y.tytul))||y.waga-x.waga);
     let glowne=najw(duze?[...hasl.filter(e=>rzecz(e)&&artOf(e)),...hasl.filter(e=>!(rzecz(e)&&artOf(e)))]:hasl)[0];
     if(duze){ const n=hasl.find(e=>e.tytul===C&&rzecz(e)&&artOf(e)); if(n) glowne=n; }
-    const bz=[...bazy].sort((x,y)=>y.waga-x.waga).filter(e=>!am||rzecz(e)||!bazy.some(rzecz)), b0=bz.find(e=>duze===rzecz(e))||bz[0];
-    /* „schönen”: rzadki czasownik i odmieniony przymiotnik; wygrywa słowo wyraźnie ważniejsze */
-    const wolBaze=b0&&(!glowne||(glowne.tytul!==kol[0]&&!duze&&form.some(f=>f.tytul===kol[0]))||(b0.waga>glowne.waga*2&&!glowne.tylkoMn&&low(b0.tytul)!==low(glowne.tytul)));
+    const bz=[...bazy].sort((x,y)=>(y.pos==='Adjektiv')-(x.pos==='Adjektiv')||y.waga-x.waga).filter(e=>!am||rzecz(e)||!bazy.some(rzecz)), b0=bz.find(e=>duze===rzecz(e))||bz[0];
+    /* „schönen”: rzadki czasownik czy odmieniony przymiotnik? Przymiotnik, chyba że czasownik jest częsty (CZAS); drugie słowo i tak jest pod ręką */
+    const wolBaze=b0&&(!glowne||(glowne.tytul!==kol[0]&&!duze&&form.some(f=>f.tytul===kol[0]))||(glowne.pos==='Verb'&&b0.pos==='Adjektiv'&&!CZAS.has(low(glowne.tytul))));
     const wybr=wolBaze?b0:glowne;
     if(wybr){
       const inne=[]; [glowne,b0,...hasl,...bz].forEach(e=>{ if(e&&pelne(e)!==pelne(wybr)&&!inne.some(x=>pelne(x)===pelne(e))) inne.push(e); });
