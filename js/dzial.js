@@ -1,6 +1,6 @@
 'use strict';
 /* @@CHAPTER-DRILL: powtórka na końcu każdego działu gramatyki (#/gramatyka/<dział>/powtorka[/typ]).
-   Zdania: data/zdania-gram.js, data/zdania-gram2.js i przykłady z kompendium; przekształcenia: GRAMTRANS.
+   Zdania: data/zdania-gram.js, data/zdania-gram2.js, data/zdania-gram3.js i przykłady z kompendium; przekształcenia: GRAMTRANS.
    Z jednego zdania powstaje kilka typów zadań; kolejność jest losowa, a ostatnio widziane zdania wracają dopiero po reszcie. */
 (()=>{
   const CH=window.CHAPTERS, N=10, strip=s=>s.replace(/\*\*/g,'');

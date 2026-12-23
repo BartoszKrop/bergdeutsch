@@ -41,7 +41,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Niemiecki biznesowy, egzaminy SGH | `js/biznes.js`, dane `data/exam*.js`, `data/mgr*.js` |
 | Losowanie przykładów w trybie Biznesowym | `js/biznes.js` `@@BIZ-RANDOM` (adres `biznes/lic/losuj`, `biznes/lic/luki/losuj`) |
 | Tryb Biznesowy bez celu, serii i punktów | `js/core.js` `@@FREE-MODE` |
-| Powtórka na końcu działu gramatyki (5 typów zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js` (`GRAMSENT`, `GRAMTRANS`) |
+| Powtórka na końcu działu gramatyki (5 typów zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js`, `zdania-gram3.js` (`GRAMSENT`, `GRAMTRANS`) |
 | Stosy słówek: codzienne, biznesowe, razem | `js/core.js` `@@PILES`, `data/biznes-talia.js` |
 | Gramatyka: kompendium, kolory, zestawy | `js/kompendium.js`, `js/kolory.js`, `js/zestaw.js` |
 | Slang, austriacki, szwajcarski | `js/regio.js`, `data/regio-*.js` |
@@ -52,6 +52,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Tłumacz na zaznaczenie, dotknięcie słowa | `js/translate.js`, `js/slowo.js` |
 | Postęp na kilku urządzeniach (Supabase) | `js/chmura.js` `@@CLOUD` (łączenie stanów `polacz`, wysyłka `sync`), logowanie w `js/profile.js`, schemat bazy `docs/supabase.sql` |
 | Ekran powitalny, wybór profilu | `js/profile.js` `@@WELCOME` (`hej()`), style `@@CSS-WELCOME`; używa go też wybór trybu w `js/nav.js` |
+| Randka | `js/randka.js` `@@DATE`, treść w `data/randka.js` (talie, dialogi, zwroty, odpowiedzi) |
 | Nawigacja, zakładki | `js/nav.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |
 | Odcinki (historia) | `js/story.js` |
