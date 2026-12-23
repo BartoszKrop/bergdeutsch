@@ -329,6 +329,20 @@ def naglowek_cwiczen(new):
 
 
 @scenario
+def wzorzec_po_bledzie(new):
+    app = new()
+    d = lambda u, m: app.js("diff(%r,%r)" % (u, m))
+    r = d('Ich sehe ein Hund', 'Ich sehe einen kleinen Hund.')
+    assert 'class="fix">en<' in r['good'] and 'class="miss">kleinen<' in r['good'] and 'Brakuje: kleinen' in r['notes'] and r['good'].endswith('.')
+    r = d('Ich heute gehe ins Kino', 'Ich gehe heute ins Kino.')
+    assert 'class="ord"' in r['good'] and 'Zły szyk' in r['notes']
+    r = d('Ich bin', 'Wo kann ich die Bewilligung verlängern?')
+    assert r['far'] and '<span' not in r['good'] and not r['notes']
+    app.go('tlumacz/mix'); app.page.fill('#ans', 'xyz'); app.click('#check')
+    assert 'Poprawnie:' in app.text('#fb') and 'Twoja odpowiedź' in app.text('#fb')
+
+
+@scenario
 def kontynuuj(new):
     app = new()
     app.go('start')

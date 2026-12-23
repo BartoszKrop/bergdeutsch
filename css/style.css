@@ -349,3 +349,10 @@ body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:calc(var(
   body:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){left:220px;bottom:0;padding-left:max(24px,calc(50% - 400px));padding-right:max(24px,calc(50% - 400px))}
   body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:53px}
 }
+
+/* @@CSS-DIFF: wzorzec po błędzie (brak słowa, zły szyk, zła końcówka) */
+.model span.miss{font-weight:700}
+.model span.ord{border-bottom:2px dashed var(--warm)}
+.model span.fix{color:var(--bad);font-weight:700;text-decoration:underline}
+.why{font-size:.9rem;color:var(--mut)}
+.you{font-size:.9rem;color:var(--mut)}.you small{display:block}

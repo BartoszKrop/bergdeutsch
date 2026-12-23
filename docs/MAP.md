@@ -19,6 +19,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Mowa (głos przeglądarki + nagrania `audio/v`) | `js/core.js` `@@SPEECH` (`say1`, `speak`, `isWord`) |
 | Porównanie odpowiedzi (tokeny, diff) | `js/core.js` `@@DIFF`, `js/exercise.js` `@@JUDGE` |
 | Panel wyniku „Dobrze / Nie tym razem” | `js/exercise.js` `@@FEEDBACK-PANEL` |
+| Wzorzec po błędzie (brak słowa, szyk, końcówka) | `js/core.js` `@@DIFF`, `js/exercise.js` `modelHTML`, `css/style.css` `@@CSS-DIFF` |
 | Zwarty nagłówek ćwiczeń (wróć, pasek, „3 z 10”, menu „…”) | `js/exercise.js` `@@EX-HEADER`, `css/style.css` `@@CSS-EXERCISE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
 | Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |

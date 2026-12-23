@@ -44,6 +44,10 @@ function panelFb({state, html='', buttons, onNext, into}){
   return $('#fb');
 }
 
+/* ---------- wzorzec po błędzie: najpierw czysty model z głośnikiem, pod nim mniejszą czcionką odpowiedź ---------- */
+const modelHTML=(r,val,m)=>(r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${r.good} ${say(m)}</p>${r.notes?`<p class="why">${r.notes}</p>`:''}`)+
+  `<p class="you"><small>Twoja odpowiedź</small>${val.trim()?r.you:'—'}</p>`;
+
 /* ---------- pasek postępu ---------- */
 const progress=(i,n)=>`<div class="progress" role="progressbar" aria-valuenow="${i}" aria-valuemax="${n}"><i style="width:${n?i/n*100:0}%"></i></div>`;
 

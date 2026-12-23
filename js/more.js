@@ -179,7 +179,7 @@ const vDialogi=id=>{
          <div class="row">${SR?'<button class="mini" data-mic>powiedz</button>':''}<button class="mini" data-cmp>porównaj</button></div><div class="res"></div></div>`).join('');
     $('#all').hidden=$('#stop').hidden=true;
     $$('.msg[data-line]').forEach(box=>{ const l=d.lines[+box.dataset.line], inp=$('input',box);
-      const cmp=()=>{ const r=diff(inp.value,l.de); $('.res',box).innerHTML=`<p>${inp.value.trim()?r.you:'—'}</p><p><small>Wzorzec</small> ${r.good} ${say(l.de)}</p><p class="muted">Zgodność ${Math.round(r.score*100)}%</p>`;
+      const cmp=()=>{ const r=diff(inp.value,l.de); $('.res',box).innerHTML=`${modelHTML(r,inp.value,l.de)}<p class="muted">Zgodność ${Math.round(r.score*100)}%</p>`;
         if(!box.dataset.done){ box.dataset.done=1; emit('answer',r.score>=.7); track(1); } };
       $('[data-cmp]',box).onclick=cmp; inp.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();cmp();} };
       const mic=$('[data-mic]',box); if(mic) mic.onclick=()=>listen(x=>{inp.value=x;cmp();});
