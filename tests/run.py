@@ -643,6 +643,7 @@ def biznes(new):
     app.click('#show'); app.page.locator('[data-c]').first.check(); assert app.page.locator('#rate').count()==0
     for pismo in ('anfrage','maengel','reklantwort'):
         app.go('biznes/lic/pisma/'+pismo)
+        assert 'Na podstawie Bęzy' in app.text('#view') and 'Wygenerowane' not in app.text('#view'), pismo+': zła etykieta'
         for nazwa in ('Informacje','Zwroty','Słówka','Przykłady','Przetłumacz'): assert nazwa in app.text('#view'), pismo+': brak '+nazwa
         app.js("document.querySelectorAll('#view details').forEach(d=>d.open=true)")
         assert app.js('document.documentElement.scrollWidth') <= 390, 'poziome przewijanie: '+pismo

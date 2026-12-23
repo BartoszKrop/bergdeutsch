@@ -11,7 +11,7 @@ const dom=lv=>lv==='og'?'artykuly':`biznes/${lv}`, wroc=(lv,k)=>lv==='og'?'artyk
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const mark=(key,pts,max)=>{ B().ok[key]=[pts,max]; save(); };
 /* skąd jest materiał: z prawdziwych materiałów czy wygenerowany na ich wzór */
-const lab=x=>x&&x.og?'':x&&x.own?'<em class="tag real">Własne</em> ':x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
+const lab=x=>x&&x.og?'':x&&x.own?'<em class="tag real">Własne</em> ':x&&x.real?'<em class="tag real">Z materiałów</em> ':x&&x.src?`<em class="tag gen">Na podstawie ${x.src}</em> `:'<em class="tag gen">Wygenerowane</em> ';
 const list=(items,base)=>shuffle(items).map(x=>tile(`#/${base}/${x.id}`,esc(x.title),lab(x)+(x.d||''))).join('');
 // @@BIZ-RANDOM: losowanie bez powtórek: worek z id na każdy rodzaj, nowy dopiero po wyczerpaniu starego
 const POOL={luki:lv=>dla(lv,'gaps'),sluch:lv=>dla(lv,'listening'),nagr:()=>E.recFiles,stresz:lv=>dla(lv,'summaries'),pisma:lv=>letters(lv),tematy:()=>E.topics,prasa:lv=>[...dla(lv,'press'),...dla(lv,'listening')],tlum:lv=>dla(lv,'translations')};
@@ -144,7 +144,7 @@ function lettersView(lv,id,n){
   const b=`biznes/${lv}`, l=letters(lv).find(x=>x.id===id);
   if(!l){ view.innerHTML=head('Pisma','Wzór, zwroty i zadania do każdego typu.',b)+grid(list(letters(lv),b+'/pisma')); return; }
   const k=Math.min(+n||0,l.tasks.length-1), key=`l:${l.id}:${k}`;
-  view.innerHTML=head(esc(l.title),l.context?esc(l.context):'',b+'/pisma')+
+  view.innerHTML=head(esc(l.title),(l.src?lab(l):'')+(l.context?esc(l.context):''),b+'/pisma')+
     (l.info?`<details class="card"><summary>Informacje</summary><ul style="padding-left:20px">${l.info.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:'')+
     `<details class="card"><summary>Budowa pisma</summary><ol style="padding-left:20px">${l.structure.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
     <details class="card"><summary>Zwroty (${l.phrases.filter(x=>x[1]).length})</summary><ul class="words">${l.phrases.map(([de,pl])=>pl?`<li><div><div><b>${esc(de)}</b><small>${esc(pl)}</small></div></div></li>`:`<li class="phgroup"><h2>${esc(de)}</h2></li>`).join('')}</ul></details>
