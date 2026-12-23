@@ -306,14 +306,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 8
+    assert app.js('S.v') == 9
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 8
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 9
 
 
 @scenario
@@ -786,9 +786,9 @@ def synchronizacja_repo(new):
     app.page.route('https://api.github.com/**', handler)
     app.page.evaluate("localStorage.setItem('bergdeutsch.ghtoken','test-token')")
     app.page.reload(); app.page.wait_for_timeout(800)
-    # pobranie: pytanie i słówko z repozytorium są widoczne
+    # pobranie: pytanie z repozytorium jest widoczne, a cudze słówko nie trafia do „Moich”
     assert app.js("allQuestions().some(q=>q[0]==='Wie alt bist du?')")
-    assert app.js("allWords().some(w=>w.de==='die Zwischenwand')")
+    assert not app.js("allWords().some(w=>w.de==='die Zwischenwand')")
     # zapis: import dialogu wysyła plik do repozytorium
     app.go('import')
     box = app.page.locator('[data-k="dialogs"]')
@@ -1377,6 +1377,44 @@ def main():
         browser.close()
     print('OK' if not failed else f'Nieudane: {failed}')
     sys.exit(1 if failed else 0)
+
+
+@scenario
+def wlasne_i_foldery(new):
+    # nowy profil ma puste „Moje”; dawne wspólne słówka są w taliach
+    app = new(); app.page.wait_for_timeout(600)
+    assert app.js("S.custom.length") == 0 and app.js("deckWords('verkehr').some(w=>w.de==='das Velo')")
+    # stary zapis: wspólne wracają do talii razem z postępem, własne zostają
+    old = new(save={'v': 8, 'mode': 'ogolny', 'days': {}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 0, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'custom': [
+        {'id': 'my:das Velo (CH)', 'deck': 'my', 'de': 'das Velo (CH)', 'pl': 'rower', 'ex': ''},
+        {'id': 'my:der Zauberstab', 'deck': 'my', 'de': 'der Zauberstab', 'pl': 'różdżka', 'ex': ''}],
+        'srs': {'my:das Velo (CH)': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}})
+    assert old.js("[S.custom.map(w=>w.de), Object.keys(S.srs)]") == [['der Zauberstab'], ['verkehr:das Velo']]
+    # folder: nowy folder, słówka dodane przy nim trafiają do niego, osobna talia
+    app.go('dodaj'); app.js("window.prompt=()=>'HP'")
+    app.click('#dfold [data-nowy]')
+    app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
+    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.page.locator('#dsep').select_option('tab'); app.click('#dgo')
+    f = app.js("S.folders[0].id")
+    assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['der Besen']
+    app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1
+    app.go('slowka'); assert app.page.locator(f'a.deck[href="#/slowka/f:{f}"]').count() == 1
+    app.js(f"removeFolder('{f}')"); assert app.js("[S.folders.length, S.custom.length, !!S.custom[0].f]") == [0, 1, False]
+
+
+@scenario
+def ulubione_i_odmiana(new):
+    app = new(); app.go('gramatyka')
+    assert app.page.locator('.toc.fav a[href="#/gramatyka/przymiotnik"]').count() == 1
+    app.click('#toc [data-fav="szyk"]'); assert app.page.locator('.toc.fav li').count() == 2
+    app.click('.toc.fav [data-fav="przymiotnik"]'); assert app.js("S.gFav") == ['szyk']
+    # końcówki zgodne z tabelami
+    zle = app.js("""(()=>{ const ex=[['nom','ein',0,'er'],['akk','der',0,'en'],['nom','der',0,'e'],['dat','bez',0,'em'],['nom','bez',2,'es'],['gen','bez',1,'er'],['nom','ein',3,'en'],['nom','bez',3,'e']];
+      return ex.filter(([c,d,g,e])=>adjDrill.END[d][c][g]!==e); })()""")
+    assert zle == [] and app.js("Array.from({length:2000},()=>adjDrill.make()).every(x=>x&&x.forma&&!/undefined| {2}/.test(x.przed+x.forma+x.po))")
+    app.go('gramatyka/przymiotnik'); app.click('a[href="#/gramatyka/przymiotnik/trening"]')
+    app.click('#go'); app.page.locator('#box [data-o]').first.click(); assert 'końcówka' in app.text('#view') or app.page.locator('#fb').count() == 1
+
 
 
 if __name__ == '__main__':

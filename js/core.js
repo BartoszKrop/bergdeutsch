@@ -27,7 +27,7 @@ const SLANGS = lines(SLANG).map(([de,pl,ex,tag])=>({de,pl,ex,tag}));
 
 /* ---------- zapis postępów ---------- */
 const KEY=PKEY||'bergdeutsch.guest';
-const DEFAULT = {srs:{}, custom:[], days:{}, goal:30, rate:0.9, theme:'light', checks:{}, gaps:[], mistakes:[]};
+const DEFAULT = {srs:{}, custom:[], folders:[], days:{}, goal:30, rate:0.9, theme:'light', checks:{}, gaps:[], mistakes:[]};
 // @@STATE: S = stan profilu (srs, days, goal, mode...), save() zapisuje do localStorage
 let S;
 try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }
@@ -36,7 +36,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } emit('save'); }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=8;
+const SAVE_V=9;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -45,18 +45,6 @@ function migrate(S){
     S.freeze ??= 1; S.frozen ||= {}; S.xpd ||= {}; S.st ||= {}; S.stars ||= {}; S.sound ??= false;
     S.xp ??= Object.values(S.days).reduce((a,b)=>a+b,0);
     S.rating ??= 800; S.hist ||= {}; S.tests ||= {}; S.decayed ||= today();
-    /* Twoje braki z tłumaczeń z 9 grudnia: startowe "moje słówka" */
-    if(KEY===LEGACY_KEY && !S.seeded){
-      [['irgendwohin','gdzieś (kierunek)','Wollen wir heute [irgendwohin] gehen?'],
-       ['ehrlich gesagt','szczerze mówiąc','[Ehrlich gesagt] bin ich müde.'],
-       ['mitnehmen','podwieźć','Soll ich dich [mitnehmen]?'],
-       ['leiser machen','ściszyć','Kannst du die Musik [leiser machen]?'],
-       ['die Vorlesung','wykład','Die [Vorlesung] beginnt um zehn.'],
-       ['der Zeitplan','harmonogram','Der [Zeitplan] ist eng.'],
-       ['zu steil','za stromy','Die Piste ist mir [zu steil].']
-      ].forEach(([de,pl,ex])=>S.custom.push({id:'my:'+de, deck:'my', de, pl, ex, expl:'', plural:''}));
-      S.seeded=true;
-    }
   }
   if((S.v||0)<2) S.sesLen ??= 20;
   if((S.v||0)<3) S.biz ??= {d:{},ok:{},intro:{}};
@@ -66,8 +54,21 @@ function migrate(S){
   if((S.v||0)<7) S.mode ??= '';   // '' = jeszcze nie wybrano, 'ogolny' albo 'sgh'
   /* wcześniej każdy profil miał odliczanie do Liechtensteinu; zostaje tam, gdzie już było, nowe profile zaczynają bez */
   if((S.v||0)<8&&S.v) S.trip ??= {n:'do Liechtensteinu',m:'w Liechtensteinie',f:'2026-12-04',d:'2027-02-01',e:'2027-06-30'};
+  if((S.v||0)<9) zabierzWspolne(S);
+  S.folders ||= [];
   S.v=SAVE_V;
   return S;
+}
+/* v9: słówka, które apka sama dopisała z dawnej wspólnej bazy, wracają do talii (razem z postępem). „Moje” to tylko własne. */
+function zabierzWspolne(S){
+  const dawne=new Set((window.DAWNE_WSPOLNE||[]).map(x=>x.toLowerCase()));
+  const goleDe=x=>x.toLowerCase().replace(' (ch)','').replace('sich erkunden','sich erkundigen');
+  const talie=new Map(WORDS.map(w=>[w.de.toLowerCase(),w.id]));
+  S.custom=(S.custom||[]).filter(w=>{
+    const id=w.deck==='my'&&!w.b&&!w.u&&!w.f&&dawne.has(String(w.de).toLowerCase())&&talie.get(goleDe(w.de)); if(!id) return true;
+    ['srs','stars','artq'].forEach(k=>{ if(S[k]?.[w.id]!==undefined){ S[k][id]??=S[k][w.id]; delete S[k][w.id]; } });
+    return false;
+  });
 }
 migrate(S); save();
 S.custom.forEach(w=>BY_ID[w.id]=w);
@@ -82,8 +83,8 @@ const inPile = (w,p=pile()) => p==='all'||w.b===2||isBiz(w)===(p==='biz'); /* b:
 const setPile = p => { (S.pile ||= {})[S.mode==='sgh'?'sgh':'ogolny']=p; save(); };
 const pileSeg = () => `<div class="seg pile" role="group" aria-label="Które słówka">${Object.entries(PILES).map(([k,n])=>`<button data-pile="${k}" class="${pile()===k?'on':''}" aria-pressed="${pile()===k}">${n}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{ const b=e.target.closest?.('[data-pile]'); if(b){ setPile(b.dataset.pile); route(); } });
-const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...(S.custom.some(w=>w.deck==='story')?[{id:'story',name:'Historia',icon:''}]:[]), ...VOCAB];
-const deckWords = id => id==='all' ? allWords().filter(w=>inPile(w)) : id==='hard' ? allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0) : id==='my' ? allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred)) : allWords().filter(w=>w.deck===id);
+const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...S.folders.map(f=>({id:'f:'+f.id,name:f.n,icon:''})), ...cudze().map(c=>({id:'p:'+c.id,name:'Słówka: '+c.name,icon:''})), ...(S.custom.some(w=>w.deck==='story')?[{id:'story',name:'Historia',icon:''}]:[]), ...VOCAB];
+const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(2)) : id.startsWith('p:') ? cudzeSlowka(id.slice(2)) : id==='all' ? allWords().filter(w=>inPile(w)) : id==='hard' ? allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0) : id==='my' ? allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred)) : allWords().filter(w=>w.deck===id);
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;

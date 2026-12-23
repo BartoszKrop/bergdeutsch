@@ -43,12 +43,20 @@ function sections(ch){
 window.chapterSections=sections;
 const hay=ch=>fold([ch.title,ch.short,...ch.body].join(' ').replace(/[*|>#!]/g,' '));
 
+/* @@GRAM-FAV: ulubione działy (S.gFav) stoją na górze; na start odmiana przymiotników */
+const ulubione=()=>(S.gFav||['przymiotnik']).filter(id=>CH.some(c=>c.id===id));
+const przelacz=id=>{ const f=ulubione(); S.gFav=f.includes(id)?f.filter(x=>x!==id):[...f,id]; save(); };
+const gwiazdka=(c,on)=>`<button class="gstar ${on?'on':''}" data-fav="${c.id}" aria-pressed="${on}" aria-label="Ulubione: ${esc(c.title)}" title="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${on?'★':'☆'}</button>`;
+const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a>${on?`<a class="mini gcw" href="#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`:''}${gwiazdka(c,on)}</li>`;
 function index(){
   view.innerHTML=head('Gramatyka','Całe zasady w jednym miejscu. Czytasz, a potem ćwiczysz.')+
+    '<div id="ulub"></div>'+
     `<a class="btn primary block" href="#/gramatyka/cwicz">Ćwicz: uzupełnij zdania</a><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
     <section class="card"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
-  const draw=()=>{ const q=fold($('#gq').value.trim()); const hits=CH.filter(c=>!q||hay(c).includes(q));
-    $('#toc').innerHTML=hits.map(c=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a></li>`).join('')||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>'; };
+  const draw=()=>{ const q=fold($('#gq').value.trim()), f=ulubione(), hits=CH.filter(c=>q?hay(c).includes(q):!f.includes(c.id));
+    $('#ulub').innerHTML=!q&&f.length?`<h2 class="deckh">Ulubione</h2><ul class="toc fav">${CH.filter(c=>f.includes(c.id)).map(c=>wiersz(c,true)).join('')}</ul>`:'';
+    $('#toc').innerHTML=hits.map(c=>wiersz(c,f.includes(c.id))).join('')||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>';
+    $$('[data-fav]').forEach(b=>b.onclick=()=>{ przelacz(b.dataset.fav); draw(); }); };
   $('#gq').oninput=draw; draw();
 }
 function chapter(ch){
@@ -58,6 +66,8 @@ function chapter(ch){
     `<article class="card prose komp">${secs.map((s,n)=>`<section id="s${n}">${s.title?`<h2>${esc(s.title)}</h2>`:''}${s.html}</section>`).join('')}</article>
     ${ch.links.length?`<section class="card"><h2>Przećwicz</h2><div class="row">${ch.links.map(([n,r])=>`<a class="btn" href="#/${r}">${esc(n)}</a>`).join('')}</div></section>`:''}
     <div class="row between">${prev?`<a class="btn" href="#/gramatyka/${prev.id}">Wstecz: ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#/gramatyka/${next.id}">Dalej: ${esc(next.title)}</a>`:''}</div>`;
+  const star=()=>{ const on=ulubione().includes(ch.id); $('.ph .gstar')?.remove(); $('.ph h1').insertAdjacentHTML('beforeend',gwiazdka(ch,on)); $('.ph .gstar').onclick=()=>{ przelacz(ch.id); star(); }; };
+  star();
   $$('[data-j]').forEach(b=>b.onclick=()=>$('#s'+b.dataset.j).scrollIntoView({block:'start'}));
 }
 const lesson=ROUTES.gramatyka;

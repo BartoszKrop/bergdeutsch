@@ -177,7 +177,7 @@ Polski mówi „czekam, aż…”, niemiecki rozbija to na dwie części: **da(r
 > Ich warte **darauf**, dass der Bus kommt. = Czekam, aż przyjedzie autobus.
 > Ich denke **daran**, nach Wien zu fahren. = Myślę o tym, żeby pojechać do Wiednia.
 ! Gdy po czasowniku jest zwykły rzeczownik, da- znika: Ich warte **auf** den Bus.
-=== przymiotnik|Przymiotnik|Końcówki i stopniowanie|Lekcja: końcówki>gramatyka/adj;Tabele>biznes/mgr/tabele
+=== przymiotnik|Odmiana przymiotników|Końcówki i stopniowanie|Lekcja: końcówki>gramatyka/adj;Tabele>biznes/mgr/tabele
 @mgr adjektivdeklination
 ## Stopniowanie
 | Stopień równy | Wyższy | Najwyższy
