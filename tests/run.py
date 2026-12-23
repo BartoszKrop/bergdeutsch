@@ -122,6 +122,21 @@ def blad_i_enter(new):
 
 
 @scenario
+def wroc_wszedzie(new):
+    for mode in ('ogolny','sgh'):
+        app = new(mode=mode)
+        tabs = app.js("[...document.querySelectorAll('#nav a.tab')].map(a=>a.dataset.id)")
+        for name in app.js('Object.keys(ROUTES)'):
+            if name in tabs or (mode=='ogolny' and name=='start') or (mode=='sgh' and name=='start'): continue
+            app.go(name)
+            if app.js("location.hash.slice(2).split('/')[0]") in tabs: continue
+            if not app.page.locator('#view .ph').count(): continue
+            assert app.page.locator('#view .ph .back').count() == 1, (mode, name)
+        app.go('dialogi'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/mow'
+        app.go('slowka'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/ucz'
+
+
+@scenario
 def test_dnia(new):
     app = new()
     app.go('test')

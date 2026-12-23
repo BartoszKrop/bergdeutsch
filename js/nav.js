@@ -79,6 +79,28 @@
   };
   on('routed',mark);
 
+  /* „wróć” na każdym ekranie poza zakładkami dolnego paska; prowadzi do działu, w którym ekran leży */
+  const home=()=>S.mode==='sgh'?'sghstart':'start';
+  const GAME_PAGES=['laczenie','pojedynek','bomba','przetrwanie','sprint','wyscig','tabu','czolo','liczby1v1','kategorie','pary1v1','wisielec','turniej','kto'];
+  function parentOf(name){
+    const g=Object.keys(GROUPS).find(g=>name in GROUPS[g].items);
+    if(g) return g;
+    if(GAME_PAGES.includes(name)) return 'gry';
+    if(name==='fiszki') return 'slowka';
+    return home();
+  }
+  function ensureBack(){
+    const [name='start',...args]=location.hash.slice(2).split('/');
+    const n=name||'start';
+    if(tabs().includes(n)||(n==='start'&&S.mode!=='sgh')||(n==='biznes'&&args.length)) return;
+    const ph=view.querySelector('.ph'); if(!ph) return;
+    const to=args.length?n:parentOf(n), a=ph.querySelector('.back');
+    if(!a) ph.insertAdjacentHTML('afterbegin',`<a class="back" href="#/${to}">← wróć</a>`);
+    else if(!args.length && a.getAttribute('href')==='#/start') a.setAttribute('href','#/'+to);
+  }
+  on('routed',ensureBack);
+  new MutationObserver(ensureBack).observe(view,{childList:true});
+
   /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */
   const MODES={ogolny:'Codzienny',sgh:'Biznesowy'};
   const LOGO0=$('.logo').innerHTML.replace(/(<\/svg>)\s*Bergdeutsch/,'$1<span class="lt">Bergdeutsch</span>');
