@@ -351,15 +351,15 @@ function sghHome(){
       tile(`#/${b}/teksty`,'Teksty z pliku','Wczytaj własne teksty z lukami'):''))+
     `<details class="card"><summary>Jak wygląda egzamin</summary><p>${esc(f.note)}</p>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details><button class="btn wide" id="modeback">Wróć do niemieckiego codziennego</button>`;
 }
-/* rodzaj z pulą przykładów otwiera od razu losowy; pełna lista jest pod „wróć” i „Wszystkie” */
+/* kategoria otwiera listę przykładów; losowanie jest przyciskiem na tej liście, nigdy od razu po wejściu */
 function sghPart(kind){
-  const lv=sghLv(), b=`biznes/${lv}`, r=(k,t,d)=>[`${b}/${k}/losuj`,t,d];
+  const lv=sghLv(), b=`biznes/${lv}`, r=(k,t,d)=>[`${b}/${k}`,t,d];
   const T={
-    ustna:['Część ustna','Każde wejście to inny, losowy przykład.',
+    ustna:['Część ustna','Wybierz rodzaj, potem konkretny przykład.',
       [[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz'],...(lv==='lic'?[r('prasa','Tekst prasowy','Przeczytaj, zrelacjonuj i omów')]:[]),r('tematy',lv==='lic'?'Temat z programu':'Pytanie problemowe',E.topics.length+' tematów gospodarczych'),...(lv==='mgr'?[r('tlum','Tłumaczenie','Z polskiego na niemiecki')]:[])]],
-    pisemna:['Część pisemna','Każde wejście to inny, losowy przykład.',
+    pisemna:['Część pisemna','Wybierz rodzaj, potem konkretny przykład.',
       [r('luki','Luki w tekście','10 luk, 15 słów do wyboru'),r('stresz','Streszczenie','Polski artykuł, niemiecki tekst'),r('pisma','Pisma','Anfrage, Mängelrüge, Angebot i odpowiedzi'),[`${b}/proba`,'Próbny egzamin','Całość na czas, jeśli masz ochotę']]],
-    slucha:['Słuchanie','Każde wejście to inny, losowy przykład.',
+    slucha:['Słuchanie','Wybierz rodzaj, potem konkretny przykład.',
       [r('sluch','Zadania ze słuchania','Nagranie i pytania'),[`${b}/nagr`,'Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami i Twoje własne mp3'],['radio','Radio','Krótkie audycje Deutschlandfunk']]]
   }[kind];
   view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="list">${T[2].map(([h,t,d])=>ptile('#/'+h,t,d)).join('')}</div>`;
