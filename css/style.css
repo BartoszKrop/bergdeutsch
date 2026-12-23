@@ -302,3 +302,7 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 /* telefon: w górnym pasku sama ikona, seria, cel dnia, profil i lupa */
 @media(max-width:480px){.logo .lt{display:none}#top{padding-left:12px;padding-right:12px}.hud{gap:8px}}
 @media(max-width:360px){#nav{padding-left:2px;padding-right:2px}body[data-mode=sgh] #nav a.tab{font-size:.62rem;padding-left:0;padding-right:0;letter-spacing:-.02em}}
+/* @@CSS-SPACING: odstępy między sąsiednimi kontrolkami w ćwiczeniach */
+.btn.block{display:block;margin-bottom:12px}
+#view input+.btn,#view textarea+.btn,#view .row+.btn{margin-top:12px}
+#view .btn.block+input[type=search]{margin-bottom:4px}
