@@ -137,7 +137,7 @@
   on('routed',()=>{
     const h=location.hash, m=/^#\/gramatyka\/([a-z0-9]+)$/.exec(h), ch=m&&CH.find(c=>c.id===m[1]);
     if(ch) decorate(ch);
-    if(h==='#/gramatyka') view.querySelector('.btn.primary.block')?.insertAdjacentHTML('beforebegin','<a class="btn block" href="#/gramatyka/zestaw">Mój zestaw: powtórka, zadania, PDF</a>');
+    if(h==='#/gramatyka') view.querySelector('.gbar')?.insertAdjacentHTML('beforeend','<a class="gsm" href="#/gramatyka/zestaw" title="Powtórka, zadania, PDF">Mój zestaw</a>');
     if(/^#\/(gramatyka|biznes)/.test(h)) boldEndings(view);
   });
 })();

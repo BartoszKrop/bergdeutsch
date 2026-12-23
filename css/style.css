@@ -577,3 +577,16 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
 .gstar{background:none;border:0;min-width:44px;min-height:44px;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;vertical-align:middle}.gstar.on{color:#e0a100}
 .toc .gcw{display:inline-flex;align-items:center;min-height:36px;width:auto;flex:none;border-bottom:1px solid var(--line)}
 .card.lead .foldery+h2{margin-top:6px}
+/* @@CSS-GRAM: gramatyka bez ramek i kafelków, małe przyciski, „Ćwicz” w nagłówku działu */
+.card.komp,.card.gplain,article.komp~.card,article.komp~.card.lead{border:0;background:none;padding-left:0;padding-right:0}
+.card.komp,.card.gplain{padding-top:0;padding-bottom:0}
+body[data-mode=sgh] article.komp~.card.lead{background:none;border:0}
+.card.zset{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0;margin:0}
+.card.zset:last-of-type{margin-bottom:14px}
+.gbar{display:flex;align-items:center;gap:8px;margin:0 0 4px}.gbar h2{flex:1;min-width:0;margin:0}
+.gsm,.gcta{position:relative;display:inline-flex;align-items:center;flex:none;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
+.gsm::after,.gcta::after{content:"";position:absolute;inset:-6px -2px}
+.gsm{min-height:32px;padding:0 12px;font-size:.8rem;border:1px solid var(--line);color:var(--ink);background:var(--card)}.gsm.main{border-color:var(--acc);color:var(--acc)}
+.gcta{min-height:36px;padding:0 18px;font-size:.92rem;border:2px solid var(--acc);color:var(--acc);background:var(--card)}
+.gline{display:flex;align-items:center;gap:8px}.ph .gline p{flex:1;min-width:0;margin:0}.gline:not(:has(p)){margin-top:6px}
+@media(max-width:959px){#ulub .toc,#toc{border:0;border-radius:0;background:none}#ulub .toc a:first-child,#toc a:first-child{padding-left:0}#toc li.muted{padding-left:0}}
