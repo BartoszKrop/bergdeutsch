@@ -803,7 +803,7 @@ def materialy_wygenerowane(new):
     # Quizlet: przycisk eksportu w talii i import wklejoną listą z tabulatorami
     app.go('slowka/my')
     assert app.page.locator('#qz').count() == 1
-    app.page.locator('details summary').first.click()
+    app.page.locator('details summary', has_text='Wklej listę').click()
     app.page.locator('#bulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
     app.click('#bulkGo')
     assert app.js("S.custom.filter(w=>w.de==='der Tisch'&&w.pl==='stół').length") == 1
