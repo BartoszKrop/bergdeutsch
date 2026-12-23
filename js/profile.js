@@ -32,10 +32,10 @@ function showLogin(){
   const box=document.createElement('div'); box.id='login'; document.body.append(box);
   const form=()=>{
     const dawne=!PROFILES.length&&localStorage.getItem(LEGACY_KEY);
-    box.innerHTML=hej(PROFILES.length||CHMURA.znane.length?'Nowy profil':'Jak masz na imię?',dawne?'Dotychczasowe postępy z tej przeglądarki przejdą na ten profil.':'',`
+    box.innerHTML=hej(PROFILES.length||CHMURA.znane.length?'Nowy profil':'Jak masz na imię?',[dawne?'Dotychczasowe postępy z tej przeglądarki przejdą na ten profil.':'',CHMURA.kod||CHMURA.auto?'Profile są wspólne dla osób korzystających z tej strony.':''].filter(Boolean).join(' '),`
       <input name="n" placeholder="Imię" aria-label="Imię" maxlength="24" required autocomplete="off">
       <button type="button" class="hej-link" id="zpin">Dodaj PIN</button><input name="p" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN" maxlength="12" autocomplete="new-password" hidden>
-      <p class="note" id="err" role="status" hidden></p><button class="btn primary wide">Zaczynam</button>${PROFILES.length||CHMURA.znane.length?'<button type="button" class="hej-link srodek" id="back">Wróć</button>':CHMURA.kod?'':'<button type="button" class="hej-link srodek" id="kod">Mam wspólny kod</button>'}`,'form');
+      <p class="note" id="err" role="status" hidden></p><button class="btn primary wide">Zaczynam</button>${PROFILES.length||CHMURA.znane.length?'<button type="button" class="hej-link srodek" id="back">Wróć</button>':CHMURA.kod||CHMURA.auto?'':'<button type="button" class="hej-link srodek" id="kod">Mam wspólny kod</button>'}`,'form');
     box.querySelector('#zpin').onclick=e=>{ e.target.remove(); const p=box.querySelector('[name=p]'); p.hidden=false; p.focus(); };
     const f=box.querySelector('form');
     const wr=box.querySelector('#back'), kb=box.querySelector('#kod'); if(wr) wr.onclick=()=>pokaz(); if(kb) kb.onclick=()=>kodForm();
@@ -60,7 +60,7 @@ function showLogin(){
   };
   const list=()=>{
     const obce=CHMURA.kod?CHMURA.znane.filter(c=>!PROFILES.some(p=>p.id===c.id)):[], wszyscy=[...PROFILES,...obce];
-    box.innerHTML=hej('Kto się uczy?','',`<div class="osoby">${wszyscy.map(p=>`<button data-u="${h(p.id)}"><i aria-hidden="true">${h([...p.name][0].toUpperCase())}</i><span>${h(p.name)}</span>${p.pin?'<svg viewBox="0 0 24 24" role="img" aria-label="z PIN-em"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"/></svg>':''}</button>`).join('')}<button id="add"><i class="plus" aria-hidden="true">+</i><span>Nowy profil</span></button></div><div id="pinbox"></div><p class="note" id="err" role="status" hidden></p>${CHMURA.kod?'':'<button type="button" class="hej-link srodek" id="kod">Mam wspólny kod</button>'}`);
+    box.innerHTML=hej('Kto się uczy?','',`<div class="osoby">${wszyscy.map(p=>`<button data-u="${h(p.id)}"><i aria-hidden="true">${h([...p.name][0].toUpperCase())}</i><span>${h(p.name)}</span>${p.pin?'<svg viewBox="0 0 24 24" role="img" aria-label="z PIN-em"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"/></svg>':''}</button>`).join('')}<button id="add"><i class="plus" aria-hidden="true">+</i><span>Nowy profil</span></button></div><div id="pinbox"></div><p class="note" id="err" role="status" hidden></p>${CHMURA.kod||CHMURA.auto?'':'<button type="button" class="hej-link srodek" id="kod">Mam wspólny kod</button>'}`);
     box.querySelector('#add').onclick=form;
     const k=box.querySelector('#kod'); if(k) k.onclick=kodForm;
     const wejdz=async p=>{
@@ -85,5 +85,6 @@ function showLogin(){
   const zLinku=CHMURA.wezKod();
   if(zLinku&&zLinku!==CHMURA.kod) CHMURA.dolacz(zLinku).then(pokaz,e=>{ const x=box.querySelector('#err'); if(x){ x.hidden=false; x.textContent=CHMURA.tekst(e); } });
   else if(CHMURA.kod) CHMURA.lista().then(odswiez,()=>{});
+  else if(CHMURA.auto) CHMURA.polaczAuto().then(odswiez,()=>{});
 }
 if(!ME) document.addEventListener('DOMContentLoaded',showLogin);

@@ -41,6 +41,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Niemiecki biznesowy, egzaminy SGH | `js/biznes.js`, dane `data/exam*.js`, `data/mgr*.js` |
 | Losowanie przykładów w trybie Biznesowym | `js/biznes.js` `@@BIZ-RANDOM` (adres `biznes/lic/losuj`, `biznes/lic/luki/losuj`) |
 | Tryb Biznesowy bez celu, serii i punktów | `js/core.js` `@@FREE-MODE` |
+| Kod ustawiany sam każdemu na opublikowanej stronie (tymczasowo) | `js/chmura.js` `@@AUTO-KOD` |
 | Foldery fiszek i słówka innych profili (talie `f:` i `p:`) | `js/foldery.js` `@@FOLDERS`; chipsy w `js/dodaj.js`, listy w `js/views/words.js` |
 | Dawne wspólne słówka (dopisane do talii, migracja v9 w `js/core.js`) | `data/dodatkowe.js` |
 | Ulubione działy gramatyki (gwiazdka) | `js/kompendium.js` `@@GRAM-FAV` |

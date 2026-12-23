@@ -12,6 +12,10 @@ const CHMURA=(()=>{
   let M=readJSON(MK,{}), stan='', wisi=null, trwa=null, timer=null, ruszone=false;
   M.rev ||= {};
   const zapiszM=()=>localStorage.setItem(MK,JSON.stringify(M));
+  /* @@AUTO-KOD: na razie (garstka znajomych) kto wejdzie na stronę apki, łączy się tym kodem sam; '' wyłącza.
+     Tylko na opublikowanej stronie (testy i podgląd lokalny nie dotykają bazy). „Odłącz” zapamiętuje M.off. */
+  const AUTO=location.hostname.endsWith('.github.io')?'123':(window.AUTO_KOD||'');
+  const auto=()=>!!AUTO&&!M.kod&&!M.off;
   const link=/^#kod=(.+)$/.exec(location.hash); let kodZLinku='';
   if(link){ try{ kodZLinku=decodeURIComponent(link[1]); }catch(e){} history.replaceState(null,'','#/start'); }
   addEventListener('pointerdown',()=>ruszone=true,true); addEventListener('keydown',()=>ruszone=true,true);
@@ -138,7 +142,7 @@ const CHMURA=(()=>{
   }
   /* pierwsze połączenie urządzenia: profile o tym samym imieniu łączą się w jeden, reszta trafia do chmury */
   async function dolacz(kod){
-    kod=kod.trim(); await rpc('lista',{},kod); M.kod=kod; const l=await lista();
+    kod=kod.trim(); await rpc('lista',{},kod); M.kod=kod; delete M.off; const l=await lista();
     for(const p of PROFILES){
       if(l.some(c=>c.id===p.id)) continue;
       const c=l.find(c=>c.name.toLowerCase()===p.name.toLowerCase()&&!PROFILES.some(x=>x.id===c.id));
@@ -159,7 +163,7 @@ const CHMURA=(()=>{
   }
   const pin=p=>M.kod&&!p.lokalny?rpc('pin',{profil:p.id,pin_:p.pin||''}).catch(()=>{}):Promise.resolve();
   const usun=async p=>{ if(M.kod&&M.rev[p.id]&&!p.lokalny) await rpc('usun',{profil:p.id}); delete M.rev[p.id]; zapiszM(); localStorage.removeItem(BK(p.id)); };
-  const odlacz=()=>{ PROFILES.forEach(p=>localStorage.removeItem(BK(p.id))); M={rev:{}}; zapiszM(); };
+  const odlacz=()=>{ PROFILES.forEach(p=>localStorage.removeItem(BK(p.id))); M={rev:{},off:1}; zapiszM(); };
   const tekst=e=>TXT[e?.k]||'Nie udało się. Spróbuj jeszcze raz.';
 
   /* słówka innych profili (bez tych z PIN-em), do nauki w osobnych taliach; kopia zostaje na urządzeniu */
@@ -187,11 +191,12 @@ const CHMURA=(()=>{
   }
   async function start(){
     on('render:settings',karta); on('save',poZapisie);
-    if(!ME) return;
+    if(!ME) return; /* bez profilu łączy się ekran logowania (js/profile.js) */
+    if(auto()&&!kodZLinku) await dolacz(AUTO).catch(()=>{});
     if(kodZLinku&&kodZLinku!==M.kod){ const k=kodZLinku; kodZLinku=''; try{ await dolacz(k); location.reload(); }catch(e){ toast(tekst(e)); } return; }
     document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'||timer) sync(); });
     addEventListener('online',()=>sync());
     if(await sync(true)) lista().catch(()=>{});
   }
-  return {start,sync,pobierzCudze,lista,dolacz,wejdz,pin,usun,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
+  return {start,sync,pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,usun,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
 })();
