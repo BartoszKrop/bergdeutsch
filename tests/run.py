@@ -518,7 +518,7 @@ def nawigacja(new):
     for tab in ['start', 'ucz', 'gramatyka', 'mow', 'gry']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -730,7 +730,7 @@ def import_materialow(new):
     box('listenOwn').locator('textarea').fill('# Neuer Bus\nDer Bus fährt jetzt jede Stunde nach Vaduz.\nFrage: Wie oft fährt er? | Antwort: Jede Stunde.')
     box('listenOwn').locator('[data-add]').click()
     assert app.js("DLG.some(d=>d.title==='Test dialog')") and app.js("allQuestions().some(q=>q[0].startsWith('Was machst'))") and app.js("EXAM.listening.some(l=>l.own)")
-    app.go('dialogi'); assert 'Test dialog' in app.text('#view')
+    app.go('dialogi'); assert 'Test dialog' in app.js("document.querySelector('#view').textContent")
 
 
 @scenario

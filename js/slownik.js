@@ -157,6 +157,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     const c=removeCustom(w); po();
     snack('Usunięte: '+(w.de||w.pl),'Cofnij',()=>{ S.custom.push(w); BY_ID[w.id]=w; if(c) S.srs[w.id]=c; if(S.gone) delete S.gone[low(w.de)]; save(); po(); });
   }
+  on('route',()=>$('#snack')?.remove());
   let st=null;
   function snack(txt,btn,f){ $('#snack')?.remove(); clearTimeout(st); document.body.insertAdjacentHTML('beforeend',`<div id="snack" role="status"><span>${esc(txt)}</span><button>${esc(btn)}</button></div>`);
     $('#snack button').onclick=()=>{ $('#snack').remove(); f(); }; st=setTimeout(()=>$('#snack')?.remove(),7000); }
