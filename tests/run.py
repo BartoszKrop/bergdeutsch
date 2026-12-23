@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Testy apki: python3 tests/run.py (wymaga Playwright z Chromium)."""
-import functools, http.server, json, pathlib, sys, threading
+import datetime, functools, http.server, json, pathlib, sys, threading
 
 from playwright.sync_api import sync_playwright
 
@@ -22,8 +22,11 @@ def serve():
     return f'http://127.0.0.1:{srv.server_address[1]}/'
 
 
-# zastępczy kanał RSS radia: testy nie łączą się z prawdziwą stacją; drugi wpis ma zły adres i ma odpaść
-RSS = '''<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><item><title>Nachrichten vom 22.12.2026</title><description>Guten Tag. Das sind die Nachrichten.</description><pubDate>Tue, 22 Dec 2026 19:00:00 +0100</pubDate><itunes:duration>04:40</itunes:duration><enclosure url="http://www.deutschlandfunk.de/a.mp3"/></item><item><title>zly</title><enclosure url="javascript:alert(1)"/></item></channel></rss>'''
+# zastępcza lista audycji radia: testy nie łączą się z katalogiem; drugi odcinek ma zły adres i ma odpaść
+RADIO = 'cb(' + json.dumps({'results': [
+    {'kind': 'podcast', 'trackName': 'Nachrichtenleicht'},
+    {'kind': 'podcast-episode', 'trackName': 'Nachrichten vom 22.12.2026', 'description': 'Guten Tag. Das sind die Nachrichten.', 'releaseDate': '2026-12-22T18:00:00Z', 'trackTimeMillis': 280000, 'episodeUrl': 'http://example.org/a.mp3', 'episodeGuid': 'a1'},
+    {'kind': 'podcast-episode', 'trackName': 'zly', 'releaseDate': '2026-12-23T18:00:00Z', 'episodeUrl': 'javascript:alert(1)'}]}) + ')'
 
 
 class App:
@@ -34,15 +37,17 @@ class App:
         self.errors = []
         if mode: save = dict(save or {}, mode=mode)
         self.ctx = browser.new_context(viewport={'width': width, 'height': height}, color_scheme=scheme,
-                                       service_workers='block')
+                                       service_workers='block',
+                                       # po 21 start pokazuje „Ostatnią szansę”; późnym wieczorem testy biorą strefę z wcześniejszą godziną
+                                       timezone_id='America/New_York' if datetime.datetime.now().hour >= 20 else None)
         init = f"""if(!sessionStorage.getItem('seeded')){{ sessionStorage.setItem('seeded','1');
           localStorage.setItem('bergdeutsch.profiles',{json.dumps(json.dumps(profiles))});
           {f"sessionStorage.setItem('bergdeutsch.user','{profiles[0]['id']}');" if login else ''}
           {f"localStorage.setItem('{KEY}',{json.dumps(json.dumps(save))});" if save is not None else ''} }}"""
         self.ctx.add_init_script(init)
-        self.ctx.route('https://www.deutschlandfunk.de/**', lambda r: r.fulfill(status=200, body=RSS, headers={'access-control-allow-origin': '*', 'content-type': 'application/rss+xml'}))
+        self.ctx.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body=RADIO, content_type='text/javascript'))
         self.page = self.ctx.new_page()
-        self.page.on('pageerror', lambda e: self.errors.append(str(e)))
+        self.page.on('pageerror', lambda e: 'sandboxed' not in str(e) and self.errors.append(str(e)))  # skrypt startowy testów nie działa w ramce radia
         self.page.on('console', lambda m: m.type == 'error' and self.errors.append(m.text))
         self.page.on('dialog', lambda d: d.accept())
         self.page.goto(url)
@@ -1506,7 +1511,7 @@ def klawiatura_i_radio(new):
     app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra'); assert app.page.get_attribute('#ra', 'src').startswith('https://')
     app.click('#wol'); assert app.js("document.querySelector('#ra').playbackRate") == .8
     app.click('#ok'); app.page.wait_for_selector('#view a.tile'); assert 'odsłuchane' in app.text('#view a.tile')
-    app.page.route('https://www.deutschlandfunk.de/**', lambda r: r.fulfill(status=200, body='nie xml', headers={'access-control-allow-origin': '*'}))
+    app.page.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body='zle()', content_type='text/javascript'))
     app.go('radio/tag'); app.page.wait_for_selector('#znow')
 
 
