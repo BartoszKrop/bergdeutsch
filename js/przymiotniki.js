@@ -100,8 +100,9 @@
         const full=x.przed+x.forma+x.po, info=()=>`<p class="muted">${why(x)}</p><p class="model" lang="de">${esc(full)} ${say(full)}</p>`;
         const draw=()=>{
           if(S.hard){
-            typed(box,`<p class="prompt" lang="de">${esc(x.przed)}___${esc(x.po)}</p><p class="muted">Wpisz przymiotnik „${x.adj}” w dobrej formie.<br>${esc(x.pl)}</p>`,[x.forma],end,info);
+            typed(box,`<p class="prompt" lang="de">${esc(x.przed)}___${esc(x.po)}</p><p class="muted">Wpisz przymiotnik „${x.adj}” w dobrej formie.<br>${esc(x.pl)}</p>`,[x.forma],end,info,{wsk:`Przymiotnik „${x.adj}”. ${x.pl}`});
           } else {
+            box.setAttribute('data-cale','');
             box.innerHTML=`<p class="prompt" lang="de">${esc(x.przed)}${esc(x.stem)}___${esc(x.po)}</p><p class="muted">${esc(x.pl)}</p><div class="opts kr">${ENDS.map(e=>`<button class="btn" data-o="${e}">-${e}</button>`).join('')}</div>`;
             $$('[data-o]',box).forEach(b=>press(b,()=>{ if(b.disabled) return; $$('[data-o]',box).forEach(z=>{ z.disabled=true; if(z.dataset.o===x.end) z.classList.add('right'); });
               const ok=b.dataset.o===x.end; if(!ok) b.classList.add('wrong'); $('.prompt',box).textContent=full; end(ok,info()); }));

@@ -68,6 +68,11 @@
     const gap=c.kind==='art'||c.kind==='free'?'<span class="gap">____</span>':'<span class="gap">__</span>';
     const html=c.kind==='free'?esc(c.s.de.slice(0,c.start))+gap+esc(c.s.de.slice(c.end)):esc(t.slice(0,c.start))+gap+esc(t.slice(c.end));
     const ans=c.kind==='free'?c.ans:c.ans.toLowerCase(), opts=c.kind==='free'?c.opts:c.opts.map(o=>o.toLowerCase());
+    const z=zdanieZLuki(`<p class="prompt">${html}</p>`,ans), host=$('#cwq'); host.toggleAttribute('data-cale',!!z);
+    if(z&&S.full) return caleZdanie(host,z,c.s.pl,(ok,fb)=>{
+      if($('#fb')) return; CW.done++; if(ok){ CW.ok++; track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
+      panelFb({state:ok,html:fb,buttons:'<button class="btn primary" id="next">Dalej</button>',onNext:render});
+    },null,()=>question(c));
     $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}${S.hard?`<div class="row"><input id="cwin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące"></div><div class="row exact"><button class="btn primary" id="cwgo">Sprawdź</button></div>`:`<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`}`;
     dsw($('#cwq'),()=>question(c));
     const hardGo=()=>{ const inp=$('#cwin'); if(!inp||inp.disabled) return; inp.disabled=true; $('#cwgo').disabled=true; handle({dataset:{o:inp.value.trim().toLowerCase().replace(/^-/,'')},classList:inp.classList,fake:1}); };

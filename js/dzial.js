@@ -19,9 +19,9 @@
   const wordsOf=x=>strip(x.de).split(/\s+/);
   const TYPES={
     wybor:{n:'Wybierz',from:id=>sents(id).filter(x=>x.bad.length>1),q:(box,x,end)=>{ const t=target(x);
-      choice(box,`<p class="prompt">${esc(gap(x,'___'))}</p><p class="muted">${esc(x.pl)}</p>`,[t,...x.bad.slice(0,3)],t,end); }},
+      choice(box,`<p class="prompt">${esc(gap(x,'___'))}</p><p class="muted">${esc(x.pl)}</p>`,[t,...x.bad.slice(0,3)],t,end,null,x.pl); }},
     wpisz:{n:'Wpisz',from:id=>sents(id).filter(x=>!target(x).includes(' ')),q:(box,x,end)=>{ const t=target(x);
-      typed(box,`<p class="prompt">${esc(gap(x,'___'))}</p><p class="muted">${esc(x.pl)}</p>`,[t],r=>end(r===true,r===true?'':`<p>Poprawnie: <b>${esc(t)}</b></p>`)); }},
+      typed(box,`<p class="prompt">${esc(gap(x,'___'))}</p><p class="muted">${esc(x.pl)}</p>`,[t],(r,i)=>box._miss?end(r,i):end(r===true,r===true?'':`<p>Poprawnie: <b>${esc(t)}</b></p>`),null,x.pl); }},
     uloz:{n:'Ułóż',from:id=>sents(id).filter(x=>{ const n=wordsOf(x).length; return n>=4&&n<=11&&!/—/.test(x.de); }),q:(box,x,end)=>{
       const full=strip(x.de), ws=full.split(/\s+/); let left=shuffle(ws.map((w,i)=>({w,i}))), line=[];
       const draw=()=>{ box.innerHTML=`<p class="muted">Ułóż zdanie</p><p class="prompt">${esc(x.pl)}</p><div class="chips line">${line.map(c=>`<button data-r="${c.i}">${esc(c.w)}</button>`).join('')}</div><div class="chips">${left.map(c=>`<button data-a="${c.i}">${esc(c.w)}</button>`).join('')}</div><div class="row exact"><button class="btn primary" id="go" ${left.length?'disabled':''}>Sprawdź</button></div>`;

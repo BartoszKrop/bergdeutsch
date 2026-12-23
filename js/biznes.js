@@ -247,7 +247,7 @@ function topicWords(lv,id){
 function mgrSentences(){
   const items=shuffle(M.sentences).slice(0,10);
   quizRun({title:'Zdania z lukami',back:'biznes/mgr',items,render:(box,s,end)=>{
-    typed(box,`<p class="prompt">${esc(s.a)}<span class="gap">_____</span>${esc(s.b)}</p><p class="muted">${esc(s.pl)}</p>`,s.ok,end);
+    typed(box,`<p class="prompt">${esc(s.a)}<span class="gap">_____</span>${esc(s.b)}</p><p class="muted">${esc(s.pl)}</p>`,s.ok,end,null,s.pl);
   }});
 }
 function mgrVerbs(){
