@@ -3,13 +3,23 @@
 const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${esc(w.de||'(uzupełnij)')}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<br>${esc(w.pl||'(brak tłumaczenia)')}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>
  ${w.deck==='my'?`<span class="acts own"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
+// @@DECK-LIST: ekran Słówka: Powtórki, Nowe, Moje, Szukaj, „W trakcie”, potem zwinięte grupy (pole talii `grupa`)
+const DECK_GROUPS=[['zycie','życie codzienne'],['gory','góry i podróże'],['studia','studia'],['zwroty','wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
+const openGroups=new Set();
+const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
+  return `<a class="deck" href="#/slowka/${d.id}"><span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
 const vSlowka=(id)=>{
   if(id) return vDeck(id);
+  const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));
+  const decks=DECKS().filter(d=>d.id!=='my').map(d=>[d,by[d.id]||[]]);
+  const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
   view.innerHTML=head('Słówka','Fiszki z powtórkami rozłożonymi w czasie. Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn" href="#/fiszki/new">Nowe słówka</a></div>
-  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
-  <div class="grid">${DECKS().map(d=>{const ws=deckWords(d.id), k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
-    return tile('#/slowka/'+d.id, d.name, ws.length+' słówek', `<div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div>`);}).join('')}</div>`;
+  `<div class="row decktop"><a class="btn primary" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn" href="#/fiszki/new">Nowe</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div>
+  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`+
+  (busy.length?`<h2 class="deckh">W trakcie</h2><div class="card decks">${busy.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:'')+
+  DECK_GROUPS.map(([g,name])=>{ const list=decks.filter(([d])=>(d.grupa||'')===g);
+    return list.length?`<details class="card deckgroup" data-g="${g}" ${openGroups.has(g)?'open':''}><summary>${name} <small>${list.length}</small></summary><div class="decks">${list.map(([d,ws])=>deckRow(d,ws)).join('')}</div></details>`:''; }).join('');
+  $$('.deckgroup').forEach(x=>x.ontoggle=()=>x.open?openGroups.add(x.dataset.g):openGroups.delete(x.dataset.g));
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
     $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie ma. Dodaj w „Moje słówka”.</li>';};
 };

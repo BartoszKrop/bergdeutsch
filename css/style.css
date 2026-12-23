@@ -356,3 +356,18 @@ body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:calc(var(
 .model span.fix{color:var(--bad);font-weight:700;text-decoration:underline}
 .why{font-size:.9rem;color:var(--mut)}
 .you{font-size:.9rem;color:var(--mut)}.you small{display:block}
+
+/* @@CSS-DECKS: lista talii na ekranie Słówka */
+.decktop .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}
+.deckh{margin:16px 0 8px}
+.decks{display:grid}
+.card.decks{padding-top:4px;padding-bottom:4px}
+.deck{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;min-height:52px;padding:8px 0;color:var(--ink);border-top:1px solid var(--line)}
+.deck:first-child{border-top:0}
+.deck small{color:var(--mut);font-variant-numeric:tabular-nums}
+.deck .bar{grid-column:1/-1;margin:0}
+.card.deckgroup{margin-bottom:8px;padding-top:6px;padding-bottom:6px}
+.deckgroup>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:650;cursor:pointer}
+.deckgroup>summary small{color:var(--mut);font-weight:400}
+.deckgroup>summary::after{content:"▸";margin-left:8px;color:var(--mut)}.deckgroup>summary small{margin-left:auto}
+.deckgroup[open]>summary::after{content:"▾"}

@@ -24,7 +24,7 @@ mindestens|co najmniej|Rechne mit [mindestens] einer Stunde.|Licz co najmniej go
 höchstens|co najwyżej|Ich bleibe [höchstens] zwei Tage.|Zostanę najwyżej dwa dni.
 doppelt|podwójnie|Das ist [doppelt] so teuer.|To dwa razy droższe.
 einmal pro Woche|raz w tygodniu|Ich putze [einmal pro Woche].|Sprzątam raz w tygodniu.
-`);
+`,'zycie');
 addDeck('rzeczy','Rzeczy, które nosisz i gubisz','🎒',`
 das Ding~Dinge|rzecz|Was ist das für ein [Ding]?|Co to za rzecz?
 das Zeug|rzeczy, graty|Nimm dein [Zeug] mit.|Zabierz swoje graty.
@@ -50,7 +50,7 @@ das Heft~Hefte|zeszyt|Mein [Heft] ist voll.|Zeszyt mi się skończył.
 das Papier~Papiere|papier; dokument|Hast du ein Blatt [Papier]?|Masz kartkę?
 die Schachtel~Schachteln|pudełko|In der [Schachtel] sind Fotos.|W pudełku są zdjęcia.
 der Sack~Säcke|worek|Bring den [Sack] raus.|Wynieś worek.
-`);
+`,'zycie');
 addDeck('spoleczne','Świat dookoła','🌍',`
 das Land~Länder|kraj; wieś (nie miasto)|Aus welchem [Land] kommst du?|Z jakiego kraju jesteś?
 die Sprache~Sprachen|język|Welche [Sprachen] sprichst du?|Jakimi językami mówisz?
@@ -80,7 +80,7 @@ das Ziel~Ziele|cel|Mein [Ziel] ist flüssiges Deutsch.|Moim celem jest płynny n
 der Spaß|zabawa, frajda|Das macht [Spaß].|To sprawia frajdę.
 das Erlebnis~Erlebnisse|przeżycie|Das war ein tolles [Erlebnis].|To było świetne przeżycie.
 die Überraschung~Überraschungen|niespodzianka|Was für eine [Überraschung]!|Co za niespodzianka!
-`);
+`,'zycie');
 addDeck('sport','Sport i aktywności','🚴',`
 der Sport|sport|Machst du [Sport]?|Uprawiasz sport?
 das Fahrrad~Fahrräder|rower|Ich leihe mir ein [Fahrrad].|Wypożyczę rower.
@@ -104,7 +104,7 @@ zelten|biwakować|Darf man hier [zelten]?|Czy można tu biwakować?
 grillen|grillować|Am See kann man [grillen].|Nad jeziorem można grillować.
 das Lagerfeuer~Lagerfeuer|ognisko|Wir sitzen am [Lagerfeuer].|Siedzimy przy ognisku.
 angeln|łowić ryby|Mein Opa geht gern [angeln].|Mój dziadek lubi łowić ryby.
-`);
+`,'gory');
 addDeck('zwierzeta','Zwierzęta i rośliny','🐄',`
 das Tier~Tiere|zwierzę|Hast du ein [Tier]?|Masz jakieś zwierzę?
 der Hund~Hunde|pies|Der [Hund] ist lieb.|Pies jest łagodny.
@@ -128,7 +128,7 @@ die Blume~Blumen|kwiat|Die [Blumen] blühen.|Kwiaty kwitną.
 die Tanne~Tannen|jodła|Die [Tanne] ist voller Schnee.|Jodła jest cała w śniegu.
 das Gras|trawa|Wir sitzen im [Gras].|Siedzimy w trawie.
 das Blatt~Blätter|liść; kartka|Die [Blätter] fallen.|Liście spadają.
-`);
+`,'zycie');
 addDeck('potoczne2','Potoczne czasowniki i wyrażenia','😎',`
 pennen|kimać|Ich habe bis mittags [gepennt].|Kimałem do południa.
 futtern|wsuwać (jeść)|Wir haben Chips [gefuttert].|Wsuwaliśmy chipsy.
@@ -145,7 +145,7 @@ die Nase voll haben|mieć dość|Ich [habe die Nase voll].|Mam dość.
 Schnauze voll|mieć po dziurki w nosie (mocne)|Ich hab die [Schnauze voll].|Mam tego po dziurki.
 auf der Leitung stehen|wolno kojarzyć|Heute [stehe] ich [auf der Leitung].|Dziś wolno kojarzę.
 Pi mal Daumen|na oko|[Pi mal Daumen] zwanzig Leute.|Na oko dwadzieścia osób.
-`);
+`,'zwroty');
 addDeck('szwaj2','Słowa z Alp w standardowym niemieckim','🇨🇭',`
 die Znünipause~Znünipausen|przerwa na drugie śniadanie|Um neun ist [Znünipause].|O dziewiątej jest przerwa śniadaniowa.
 der Rahm|śmietana (CH)|Mit [Rahm], bitte.|Ze śmietaną, proszę.
@@ -159,7 +159,7 @@ der Estrich~Estriche|strych (CH)|Die Kisten sind im [Estrich].|Kartony są na st
 das Lavabo~Lavabos|umywalka (CH)|Das [Lavabo] ist verstopft.|Umywalka jest zatkana.
 die Unterführung~Unterführungen|przejście podziemne|Nimm die [Unterführung].|Idź przejściem podziemnym.
 der Abwart~Abwarte|dozorca (CH)|Frag den [Abwart].|Zapytaj dozorcę.
-`);
+`,'gory');
 addDeck('rozmowa2','Tematy do pogadania','🎙️',`
 das Hobby~Hobbys|hobby|Was sind deine [Hobbys]?|Jakie masz hobby?
 der Traum~Träume|marzenie; sen|Das ist mein [Traum].|To moje marzenie.
@@ -185,7 +185,7 @@ die Gesellschaft~Gesellschaften|społeczeństwo; towarzystwo|Danke für die [Ges
 die Religion~Religionen|religia|Welche [Religion] ist hier verbreitet?|Jaka religia jest tu powszechna?
 die Gesundheit|zdrowie|[Gesundheit] ist das Wichtigste.|Zdrowie jest najważniejsze.
 die Ernährung|odżywianie|Ich achte auf meine [Ernährung].|Zwracam uwagę na to, co jem.
-`);
+`,'zwroty');
 addDeck('adj3','Opinie i oceny','👍',`
 toll|świetny|Das ist ja [toll]!|To świetnie!
 klasse|super|Du warst [klasse].|Byłeś super.
@@ -237,7 +237,7 @@ rechtzeitig|na czas|Wir sind [rechtzeitig] da.|Będziemy na czas.
 gleichzeitig|jednocześnie|Alle reden [gleichzeitig].|Wszyscy mówią jednocześnie.
 damals|wtedy (dawno)|[Damals] war alles anders.|Wtedy wszystko było inne.
 früher oder später|prędzej czy później|[Früher oder später] klappt es.|Prędzej czy później się uda.
-`);
+`,'zycie');
 addDeck('pytania','Pytania i zaimki','❓',`
 wieso|czemu|[Wieso] denn das?|A to czemu?
 weshalb|z jakiego powodu|[Weshalb] fragst du?|Dlaczego pytasz?
@@ -256,7 +256,7 @@ etwas|coś|Willst du [etwas] trinken?|Chcesz coś do picia?
 nichts|nic|Das macht [nichts].|Nic nie szkodzi.
 überall|wszędzie|Hier liegt [überall] Schnee.|Tu wszędzie leży śnieg.
 nirgends|nigdzie|Ich finde es [nirgends].|Nigdzie tego nie mogę znaleźć.
-`);
+`,'zwroty');
 
 addDeck('kolok','Kolokacje: rzeczownik i czasownik','',`
 eine Entscheidung treffen|podjąć decyzję|eine Entscheidung [treffen]|podjąć decyzję

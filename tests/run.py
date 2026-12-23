@@ -317,7 +317,7 @@ def naglowek_cwiczen(new):
     app = new()
     for mode in ('ogolny', 'sgh'):
         app.js("S.mode='%s';save()" % mode)
-        for r in ('slowka/start/fiszki', 'slowka/new', 'tlumacz/mix', 'cwicz/rodzaj', 'cwicz/luki', 'gramatyka/cwicz'):
+        for r in ('fiszki/start', 'fiszki/new', 'tlumacz/mix', 'cwicz/rodzaj', 'cwicz/luki', 'gramatyka/cwicz'):
             app.go('start'); app.go(r)
             if not app.page.locator('.ph.exh').count(): continue
             assert app.page.locator('.ph.exh .back').count() == 1 and app.page.locator('.ph.exh .progress').count() == 1, r
@@ -340,6 +340,21 @@ def wzorzec_po_bledzie(new):
     assert r['far'] and '<span' not in r['good'] and not r['notes']
     app.go('tlumacz/mix'); app.page.fill('#ans', 'xyz'); app.click('#check')
     assert 'Poprawnie:' in app.text('#fb') and 'Twoja odpowiedź' in app.text('#fb')
+
+
+@scenario
+def slowka_grupy(new):
+    app = new()
+    app.go('slowka')
+    assert app.page.locator('.deckgroup').count() == 6 and app.page.locator('.deckgroup[open]').count() == 0
+    assert app.page.locator('.decktop a[href="#/slowka/my"]').count() == 1 and 'W trakcie' not in app.text('#view')
+    # cała lista mieści się na mniej niż dwóch ekranach
+    assert app.js('document.documentElement.scrollHeight') < 844 * 1.5
+    app.click('.deckgroup[data-g=gory] summary'); app.click('.deckgroup[data-g=gory] a.deck[href="#/slowka/berge"]')
+    app.js("S.srs[deckWords('berge')[0].id]={ivl:1,due:0,reps:1};save()")
+    app.go('slowka')
+    assert 'W trakcie' in app.text('#view') and app.page.locator('.deckgroup[data-g=gory][open]').count() == 1
+    assert app.js("DECKS().filter(d=>d.id!=='my'&&!d.grupa).length") < 12
 
 
 @scenario

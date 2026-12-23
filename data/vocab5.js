@@ -52,7 +52,7 @@ der Mietvertrag~Mietverträge|umowa najmu|Ich unterschreibe den [Mietvertrag].|P
 kündigen|wypowiedzieć umowę|Wann muss ich [kündigen]?|Kiedy muszę wypowiedzieć?
 die Hausordnung~Hausordnungen|regulamin domu|Lies dir die [Hausordnung] durch.|Przeczytaj regulamin.
 die Ruhezeit~Ruhezeiten|cisza nocna|Ab zehn ist [Ruhezeit].|Od dziesiątej jest cisza nocna.
-`);
+`,'zycie');
 addDeck('dzien','Codzienna rutyna','⏰',`
 aufwachen|budzić się|Ich [wache] früh [auf].|Budzę się wcześnie.
 wecken|budzić kogoś|Kannst du mich um sechs [wecken]?|Obudzisz mnie o szóstej?
@@ -84,7 +84,7 @@ die To-do-Liste~To-do-Listen|lista zadań|Meine [To-do-Liste] ist lang.|Moja lis
 schaffen wir|damy radę|Das [schaffen wir] schon.|Damy radę.
 verschieben|przełożyć|Können wir das [verschieben]?|Możemy to przełożyć?
 sich verspäten|spóźnić się|Ich [verspäte] mich um zehn Minuten.|Spóźnię się dziesięć minut.
-`);
+`,'zycie');
 addDeck('transport2','Samochód i podróże','🚗',`
 das Auto~Autos|samochód|Ich komme mit dem [Auto].|Przyjadę samochodem.
 der Führerschein~Führerscheine|prawo jazdy|Hast du den [Führerschein] dabei?|Masz przy sobie prawo jazdy?
@@ -130,7 +130,7 @@ die Unterkunft~Unterkünfte|nocleg|Hast du schon eine [Unterkunft]?|Masz już no
 buchen|rezerwować|Ich habe das Zimmer [gebucht].|Zarezerwowałem pokój.
 stornieren|anulować|Kann ich kostenlos [stornieren]?|Mogę anulować za darmo?
 die Sehenswürdigkeit~Sehenswürdigkeiten|atrakcja turystyczna|Die [Sehenswürdigkeit] lohnt sich.|Ta atrakcja jest warta zobaczenia.
-`);
+`,'gory');
 addDeck('miasto','Miasto i orientacja','🏙️',`
 die Stadt~Städte|miasto|Die [Stadt] ist klein.|Miasto jest małe.
 das Dorf~Dörfer|wieś|Ich wohne in einem [Dorf].|Mieszkam we wsi.
@@ -159,7 +159,7 @@ entlang|wzdłuż|Geh den Fluss [entlang].|Idź wzdłuż rzeki.
 vorbei|obok, mijając; po wszystkim|Du gehst an der Kirche [vorbei].|Przechodzisz obok kościoła.
 der Stadtplan~Stadtpläne|plan miasta|Hast du einen [Stadtplan]?|Masz plan miasta?
 sich auskennen|orientować się|Ich [kenne] mich hier nicht [aus].|Nie znam się na okolicy.
-`);
+`,'gory');
 addDeck('natura','Przyroda i teren','🌲',`
 der Berg~Berge|góra|Der [Berg] ist 2500 Meter hoch.|Góra ma 2500 metrów.
 das Tal~Täler|dolina|Im [Tal] liegt Nebel.|W dolinie leży mgła.
@@ -196,4 +196,4 @@ die Tierwelt|fauna|Die [Tierwelt] ist geschützt.|Zwierzęta są pod ochroną.
 der Steinbock~Steinböcke|koziorożec|Da oben steht ein [Steinbock].|Tam wyżej stoi koziorożec.
 das Murmeltier~Murmeltiere|świstak|Hörst du das [Murmeltier]?|Słyszysz świstaka?
 die Gämse~Gämsen|kozica|Eine [Gämse] läuft über den Hang.|Kozica biegnie po zboczu.
-`);
+`,'gory');

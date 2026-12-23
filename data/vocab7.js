@@ -91,7 +91,7 @@ scheitern|ponieść porażkę|Es ist am Geld [gescheitert].|Rozbiło się o pien
 sich lohnen|opłacać się|Der Umweg hat sich [gelohnt].|Nadłożenie drogi się opłaciło.
 vorhaben|mieć w planach|Was [hast] du heute [vor]?|Co dziś planujesz?
 ausprobieren|wypróbować|Das will ich [ausprobieren].|Chcę to wypróbować.
-`);
+`,'zwroty');
 addDeck('adj2','Przymiotniki: opisy rzeczy','🎨',`
 groß|duży, wysoki|Das Zimmer ist [groß].|Pokój jest duży.
 klein|mały|Die Küche ist [klein].|Kuchnia jest mała.
@@ -189,7 +189,7 @@ zum Glück|na szczęście|[Zum Glück] hatte ich Handschuhe.|Na szczęście mia�
 aus Versehen|niechcący|Das war [aus Versehen].|To było niechcący.
 absichtlich|celowo|Ich habe das nicht [absichtlich] gemacht.|Nie zrobiłem tego celowo.
 umsonst gewartet|czekać na próżno|Wir haben [umsonst gewartet].|Czekaliśmy na próżno.
-`);
+`,'zwroty');
 addDeck('zwroty','Zwroty, które ratują rozmowę','🛟',`
 Wie bitte?|słucham? nie dosłyszałem|[Wie bitte]? Es ist so laut.|Słucham? Jest tak głośno.
 Noch mal, bitte|jeszcze raz proszę|[Noch mal, bitte], langsamer.|Jeszcze raz, wolniej.
@@ -222,4 +222,4 @@ Ich drücke dir die Daumen|trzymam kciuki|Morgen Prüfung? [Ich drücke dir die 
 Lange nicht gesehen|kopę lat|Hey, [lange nicht gesehen]!|Hej, kopę lat!
 Wie läuft's?|jak leci?|Na, [wie läuft's]?|No i jak leci?
 Nicht schlecht|nieźle|Selbst gemacht? [Nicht schlecht]!|Sam zrobiłeś? Nieźle!
-`);
+`,'zwroty');

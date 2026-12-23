@@ -81,7 +81,7 @@ glatt|śliski (lód)|Vorsicht, die Straße ist [glatt].|Uwaga, ślisko na drodze
 der Föhn~Föhne|fen (wiatr); suszarka|Heute haben wir [Föhn].|Dziś wieje fen.
 das Gewitter~Gewitter|burza|Am Nachmittag kommt ein [Gewitter].|Po południu przyjdzie burza.
 die Kälte|zimno|Die [Kälte] macht mir nichts.|Zimno mi nie przeszkadza.
-`);
+`,'zycie');
 addDeck('urzad','Urząd, bank, telefon, internet','🏛️',`
 das Amt~Ämter|urząd|Ich muss aufs [Amt].|Muszę iść do urzędu.
 die Anmeldung~Anmeldungen|meldunek, rejestracja|Wo ist die [Anmeldung]?|Gdzie jest rejestracja?
@@ -116,7 +116,7 @@ die Kehrichtmarke~Kehrichtmarken|opłata (naklejka) na śmieci|Auf den Sack geh�
 der Übergabeprotokoll~Übergabeprotokolle|protokół zdawczo-odbiorczy|Wir füllen das [Übergabeprotokoll] aus.|Wypełniamy protokół.
 der Einzahlungsschein~Einzahlungsscheine|druk wpłaty|Die Rechnung kommt mit [Einzahlungsschein].|Rachunek przychodzi z drukiem wpłaty.
 
-`);
+`,'zycie');
 addDeck('cialo','Ubrania i ciało','🧥',`
 die Mütze~Mützen|czapka|Ohne [Mütze] wird dir kalt.|Bez czapki zmarzniesz.
 der Schal~Schals|szalik|Ich habe meinen [Schal] liegen lassen.|Zostawiłem gdzieś szalik.
@@ -133,4 +133,4 @@ der Hals~Hälse|gardło, szyja|Mein [Hals] kratzt.|Drapie mnie w gardle.
 der Bauch~Bäuche|brzuch|Mir tut der [Bauch] weh.|Boli mnie brzuch.
 die Schulter~Schultern|ramię, bark|Ich bin auf die [Schulter] gefallen.|Upadłem na bark.
 der Muskelkater|zakwasy|Ich habe voll [Muskelkater].|Mam straszne zakwasy.
-`);
+`,'zycie');

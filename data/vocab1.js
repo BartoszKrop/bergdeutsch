@@ -1,6 +1,7 @@
 // Format linii: niemiecki~liczba mnoga|polski|przykład z [luką]|tłumaczenie przykładu
 window.VOCAB = window.VOCAB || [];
-const addDeck = (id, name, icon, text) => VOCAB.push({id, name, icon, text});
+// grupa: zycie, gory, studia, zwroty, sgh (ekran Słówka); talia bez grupy trafia do „Inne”
+const addDeck = (id, name, icon, text, grupa) => VOCAB.push({id, name, icon, text, grupa});
 
 addDeck('start','Poznawanie i small talk','👋',`
 sich vorstellen|przedstawić się|Darf ich mich kurz [vorstellen]?|Mogę się krótko przedstawić?
@@ -28,7 +29,7 @@ sowieso|i tak, tak czy siak|Ich fahre [sowieso] in die Richtung.|I tak jadę w t
 irgendwo|gdzieś (miejsce)|Ich habe dich [irgendwo] schon gesehen.|Gdzieś cię już widziałem.
 irgendwohin|dokądś, gdzieś (kierunek)|Wollen wir heute [irgendwohin] gehen?|Pójdziemy dziś gdzieś?
 ziemlich|dość, całkiem|Das ist [ziemlich] cool.|To całkiem fajne.
-`);
+`,'zycie');
 
 addDeck('alltag','Dom i codzienność','🏠',`
 die Wohngemeinschaft~Wohngemeinschaften|mieszkanie studenckie (WG)|Ich wohne in einer [Wohngemeinschaft].|Mieszkam w mieszkaniu współdzielonym.
@@ -58,7 +59,7 @@ aufstehen|wstawać|Ich [stehe] um sieben [auf].|Wstaję o siódmej.
 verschlafen|zaspać|Sorry, ich habe [verschlafen].|Sorry, zaspałem.
 sich beeilen|spieszyć się|Wir müssen uns [beeilen].|Musimy się spieszyć.
 erledigen|załatwić|Ich muss noch etwas [erledigen].|Muszę jeszcze coś załatwić.
-`);
+`,'zycie');
 
 addDeck('essen','Sklep, kawiarnia, jedzenie','🛒',`
 einkaufen|robić zakupy|Ich gehe schnell [einkaufen].|Skoczę na zakupy.
@@ -87,7 +88,7 @@ das Pfand|kaucja za butelkę|Auf der Flasche ist [Pfand].|Na butelce jest kaucja
 die Mensa~Mensen|stołówka uczelniana|Gehen wir in die [Mensa]?|Idziemy na stołówkę?
 ausverkauft|wyprzedany|Die Tickets sind [ausverkauft].|Bilety są wyprzedane.
 anstehen|stać w kolejce|Wir müssen kurz [anstehen].|Musimy chwilę postać.
-`);
+`,'zycie');
 
 addDeck('verkehr','Transport i droga','🚌',`
 die Haltestelle~Haltestellen|przystanek|Wo ist die nächste [Haltestelle]?|Gdzie najbliższy przystanek?
@@ -115,7 +116,7 @@ mitnehmen|podwieźć, zabrać ze sobą|Soll ich dich [mitnehmen]?|Podwieźć ci�
 abholen|odebrać|Ich [hole] dich um acht [ab].|Odbiorę cię o ósmej.
 die Grenze~Grenzen|granica|Die [Grenze] ist ganz nah.|Granica jest całkiem blisko.
 der Ausweis~Ausweise|dowód, legitymacja|Hast du deinen [Ausweis] dabei?|Masz przy sobie dowód?
-`);
+`,'gory');
 
 addDeck('berge','Góry i wędrówki','⛰️',`
 der Gipfel~Gipfel|szczyt|In einer Stunde sind wir am [Gipfel].|Za godzinę będziemy na szczycie.
@@ -143,4 +144,4 @@ sich verlaufen|zgubić drogę|Ich glaube, wir haben uns [verlaufen].|Chyba się 
 die Seilbahn~Seilbahnen|kolejka linowa|Wir nehmen die [Seilbahn] nach oben.|Wjedziemy kolejką na górę.
 oben|na górze|Wir treffen uns [oben].|Spotkamy się na górze.
 unten|na dole|Ich warte [unten] auf dich.|Poczekam na ciebie na dole.
-`);
+`,'gory');

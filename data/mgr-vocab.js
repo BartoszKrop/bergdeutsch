@@ -86,7 +86,7 @@ die Verpackung~Verpackungen|opakowanie|Die [Verpackung] wurde umweltfreundlicher
 die Reklamation~Reklamationen|reklamacja|Die [Reklamation] wurde innerhalb von zwei Tagen bearbeitet.|Reklamacja została obsłużona w ciągu dwóch dni.
 die Garantie~Garantien|gwarancja|Das Produkt hat eine zweijährige [Garantie].|Produkt ma dwuletnią gwarancję.
 die Übernahme~Übernahmen|przejęcie (firmy)|Die [Übernahme] des Unternehmens wurde genehmigt.|Przejęcie firmy zostało zatwierdzone.
-die Fusion~Fusionen|fuzja|Die [Fusion] der beiden Firmen schafft einen großen Konzern.|Fuzja dwóch firm tworzy duży koncern.`);
+die Fusion~Fusionen|fuzja|Die [Fusion] der beiden Firmen schafft einen großen Konzern.|Fuzja dwóch firm tworzy duży koncern.`,'sgh');
 addDeck('mgr-cz','Mgr: czasowniki','',`
 gründen|założyć (firmę)|Sie hat ihre eigene Firma gegründet.|Założyła swoją własną firmę.
 leiten|kierować / prowadzić (dział, projekt)|Er [leitet] die Abteilung seit drei Jahren.|Kieruje tym działem od trzech lat.
@@ -168,7 +168,7 @@ verlagern|przenosić (produkcję, działalność)|Der Konzern hat seinen Sitz na
 sich beschleunigen|przyspieszać (proces, tendencja)|Der Rückgang der Verkaufszahlen hat sich [beschleunigt].|Spadek liczby sprzedaży przyspieszył.
 sich verlangsamen|zwalniać / spowalniać się (proces, tempo)|Das Wirtschaftswachstum hat sich deutlich [verlangsamt].|Wzrost gospodarczy znacznie zwolnił.
 einbrechen|gwałtownie spadać / zapadać się (kursy, sprzedaż)|Die Aktienkurse sind nach der Meldung eingebrochen.|Kursy akcji gwałtownie spadły po tej informacji.
-sich erholen|odżywać / regenerować się (gospodarka, rynek)|Die Wirtschaft hat sich nach der Krise schnell [erholt].|Gospodarka szybko odżyła po kryzysie.`);
+sich erholen|odżywać / regenerować się (gospodarka, rynek)|Die Wirtschaft hat sich nach der Krise schnell [erholt].|Gospodarka szybko odżyła po kryzysie.`,'sgh');
 addDeck('mgr-pr','Mgr: przymiotniki i przysłówki','',`
 wirtschaftlich|gospodarczy / ekonomiczny|Die [wirtschaftliche] Lage des Landes hat sich verbessert.|Sytuacja gospodarcza kraju się poprawiła.
 rentabel|rentowny / opłacalny|Das Geschäft ist trotz hoher Kosten [rentabel].|Biznes jest rentowny mimo wysokich kosztów.
@@ -209,7 +209,7 @@ strategisch|strategiczny|Das ist eine [strategisch] wichtige Entscheidung.|To st
 betroffen|dotyczący / poszkodowany (przez sytuację)|Mehrere Abteilungen sind von der Umstrukturierung [betroffen].|Restrukturyzacja dotyczy kilku działów.
 unrentabel|nierentowny|Die Filiale wurde geschlossen, weil sie [unrentabel] war.|Filia została zamknięta, bo była nierentowna.
 börsennotiert|notowany na giełdzie|Das Unternehmen ist [börsennotiert].|Firma jest notowana na giełdzie.
-krisensicher|odporny na kryzys|Diese Branche gilt als relativ [krisensicher].|Ta branża jest uważana za relatywnie odporną na kryzys.`);
+krisensicher|odporny na kryzys|Diese Branche gilt als relativ [krisensicher].|Ta branża jest uważana za relatywnie odporną na kryzys.`,'sgh');
 addDeck('mgr-la','Mgr: łączniki i partykuły','',`
 trotzdem|mimo to / jednak (przysłówek, Position 1, potem czasownik)|Es regnete stark. [Trotzdem] sind wir spazieren gegangen.|Padało mocno. Mimo to poszliśmy na spacer.
 allerdings|jednakże / co prawda (przysłówek, elastyczna pozycja)|Das Restaurant ist gut. [Allerdings] ist es etwas teuer.|Restauracja jest dobra. Jednakże jest trochę droga.
@@ -263,7 +263,7 @@ sowieso|i tak / w każdym razie (potoczne, jak ohnehin)|Das hätte ich [sowieso]
 eigentlich|właściwie / w zasadzie|[Eigentlich] wollte ich heute zu Hause bleiben.|Właściwie chciałem dziś zostać w domu.
 durchaus|całkiem / zupełnie (potwierdzenie, mocniejsze niż 'ja')|Das ist [durchaus] möglich.|To jest całkiem możliwe.
 keineswegs|w żadnym wypadku / żadną miarą|Das war [keineswegs] meine Absicht.|To w żadnym wypadku nie było moim zamiarem.
-bekanntlich|jak wiadomo|[Bekanntlich] ist Übung der beste Weg, eine Sprache zu lernen.|Jak wiadomo, praktyka jest najlepszym sposobem na nauczenie się języka.`);
+bekanntlich|jak wiadomo|[Bekanntlich] ist Übung der beste Weg, eine Sprache zu lernen.|Jak wiadomo, praktyka jest najlepszym sposobem na nauczenie się języka.`,'sgh');
 addDeck('mgr-gr','Mgr: gramatyka','',`
 der gute Film (Nominativ, mocna/słaba deklinacja po der)|po rodzajniku określonym (der/die/das) przymiotnik ma końcówkę słabą: -e (Nom. Sg.) lub -en (pozostałe przypadki)|Der [gute] Film läuft heute im Kino.|Dobry film jest dziś grany w kinie.
 ein guter Film (Nominativ, mocna deklinacja po ein)|po rodzajniku nieokreślonym w Nom. Mask./Neutr. przymiotnik bierze końcówkę mocną: -er / -es, ponieważ rodzajnik jej nie ma|Das ist ein [guter] Film.|To jest dobry film.
@@ -311,4 +311,4 @@ Nominalisierung (substantywizacja czasowników/przymiotników)|czasownik w formi
 indirekte Rede mit Konjunktiv I|mowa zależna w stylu formalnym (gazety, raporty) — Konjunktiv I: er/sie + temat czasownika + e|Der Minister sagte, die Lage sei ernst.|Minister powiedział, że sytuacja jest poważna.
 zweiteilige Verben (trennbare Verben) — Satzklammer|czasowniki rozdzielnie złożone: prefiks idzie na koniec zdania głównego w Präsens/Präteritum|Ich rufe dich heute Abend an.|Zadzwonię do ciebie dziś wieczorem.
 Wortstellung — Verb an Position 2 im Hauptsatz|w zdaniu głównym czasownik odmieniony zawsze na 2. miejscu, niezależnie od tego, co stoi na początku|Gestern habe ich meinen Freund getroffen.|Wczoraj spotkałem mojego przyjaciela.
-Wortstellung — Verb am Ende im Nebensatz|w zdaniu podrzędnym (po weil, dass, wenn, obwohl itd.) czasownik odmieniony idzie na koniec|Ich bleibe zu Hause, weil ich mich nicht gut fühle.|Zostaję w domu, bo nie czuję się dobrze.`);
+Wortstellung — Verb am Ende im Nebensatz|w zdaniu podrzędnym (po weil, dass, wenn, obwohl itd.) czasownik odmieniony idzie na koniec|Ich bleibe zu Hause, weil ich mich nicht gut fühle.|Zostaję w domu, bo nie czuję się dobrze.`,'sgh');

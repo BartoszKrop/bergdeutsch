@@ -34,7 +34,7 @@ gratulieren|gratulować|Ich [gratuliere] dir!|Gratuluję ci!
 die Hochzeit~Hochzeiten|ślub, wesele|Im Sommer ist eine [Hochzeit].|Latem jest wesele.
 der Gast~Gäste|gość|Heute Abend haben wir [Gäste].|Dziś wieczorem mamy gości.
 der Gastgeber~Gastgeber|gospodarz|Der [Gastgeber] war sehr herzlich.|Gospodarz był bardzo serdeczny.
-`);
+`,'zycie');
 addDeck('uczucia','Uczucia i charakter','💛',`
 glücklich|szczęśliwy|Ich bin gerade richtig [glücklich].|Jestem teraz naprawdę szczęśliwy.
 traurig|smutny|Warum bist du so [traurig]?|Czemu jesteś taki smutny?
@@ -72,7 +72,7 @@ die Laune~Launen|humor, nastrój|Du hast heute gute [Laune].|Masz dziś dobry hu
 sich wohlfühlen|czuć się dobrze|Ich [fühle] mich hier [wohl].|Dobrze się tu czuję.
 sich langweilen|nudzić się|Ich [langweile] mich nie.|Nigdy się nie nudzę.
 sich aufregen|denerwować się, wzburzać|[Reg] dich nicht [auf].|Nie nakręcaj się.
-`);
+`,'zycie');
 addDeck('kuchnia','Kuchnia i gotowanie','🍳',`
 kochen|gotować|Wollen wir zusammen [kochen]?|Ugotujemy coś razem?
 backen|piec (ciasto)|Ich will einen Kuchen [backen].|Chcę upiec ciasto.
@@ -110,7 +110,7 @@ die Kartoffel~Kartoffeln|ziemniak|Die [Kartoffeln] sind fertig.|Ziemniaki są go
 der Abfalleimer~Abfalleimer|kosz na śmieci|Der [Abfalleimer] ist voll.|Kosz jest pełny.
 anbrennen|przypalić się|Das Essen ist [angebrannt].|Jedzenie się przypaliło.
 auftauen|rozmrażać|Ich muss das Fleisch [auftauen].|Muszę rozmrozić mięso.
-`);
+`,'zycie');
 addDeck('spozywcze','Produkty i smaki','🥑',`
 das Obst|owoce|Ich esse viel [Obst].|Jem dużo owoców.
 der Apfel~Äpfel|jabłko|Willst du einen [Apfel]?|Chcesz jabłko?
@@ -149,7 +149,7 @@ bitter|gorzki|Der Kaffee schmeckt [bitter].|Kawa jest gorzka.
 vegetarisch|wegetariański|Gibt es auch etwas [Vegetarisches]?|Jest też coś wegetariańskiego?
 abgelaufen|przeterminowany|Die Milch ist [abgelaufen].|Mleko jest przeterminowane.
 schmecken|smakować|Wie [schmeckt] es dir?|Jak ci smakuje?
-`);
+`,'zycie');
 addDeck('lokal','Restauracja i bar','🍽️',`
 reservieren|rezerwować|Ich möchte einen Tisch [reservieren].|Chcę zarezerwować stolik.
 der Tisch~Tische|stół, stolik|Ein [Tisch] für vier Personen.|Stolik dla czterech osób.
@@ -171,7 +171,7 @@ auswählen|wybierać|Du darfst [auswählen].|Ty wybierasz.
 die Portion~Portionen|porcja|Die [Portion] ist riesig.|Porcja jest ogromna.
 die Allergie~Allergien|alergia|Ich habe eine [Allergie] gegen Nüsse.|Mam alergię na orzechy.
 enthalten|zawierać|Ist da Alkohol [enthalten]?|Czy to zawiera alkohol?
-`);
+`,'zycie');
 addDeck('zakupy','Zakupy i pieniądze','💳',`
 das Geld|pieniądze|Ich habe kein [Geld] dabei.|Nie mam przy sobie pieniędzy.
 der Franken~Franken|frank|Das kostet fünf [Franken].|To kosztuje pięć franków.
@@ -203,4 +203,4 @@ umsonst|za darmo; na próżno|Der Eintritt ist [umsonst].|Wstęp jest darmowy.
 kostenlos|bezpłatny|Das WLAN ist [kostenlos].|Wifi jest bezpłatne.
 die Gebühr~Gebühren|opłata|Fällt eine [Gebühr] an?|Czy jest jakaś opłata?
 der Betrag~Beträge|kwota|Der [Betrag] stimmt nicht.|Kwota się nie zgadza.
-`);
+`,'zycie');
