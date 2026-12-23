@@ -421,6 +421,9 @@ body{--sec:var(--mut)}
 .wbars em{position:absolute;left:0;right:0;border-top:1px dashed var(--mut)}.wbars em small{position:absolute;right:0;bottom:2px;font-style:normal;font-size:.72rem;color:var(--mut)}
 .wdays{display:flex;gap:10px;text-align:center;font-size:.8rem;color:var(--mut);margin-top:6px}.wdays span{flex:1}.wdays b{display:block;color:var(--ink)}.wdays .now{color:var(--acc)}
 .fin{padding-bottom:150px}.fin .ph,.ph:empty{margin:0}.fin h1{margin-bottom:6px}.missed h2{margin-bottom:2px}
+/* swobodny tryb: bez serii, celu i paska postępu dnia */
+body[data-mode=sgh] .hud>span,body[data-mode=sgh] #goaltrack{display:none}
+.nextrow .btn{flex:1 1 140px}
 /* karta „Dziś” i ukończenie w trybie Biznesowym: ten sam układ, granat, złoto i kolumny zamiast górek */
 .today>.cols{position:absolute;left:0;bottom:0;z-index:0;width:100%;height:84px;fill:#ffffff1c}
 body[data-mode=sgh] .today{--ink:#fffdf8;--mut:#d8dfea;--card:#ffffff14;--line:#ffffff40;background:linear-gradient(160deg,#0d2040,#17375f 62%,#27508a);color:var(--ink);padding-bottom:104px;border-bottom:4px solid #c9a24a}

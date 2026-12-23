@@ -95,7 +95,9 @@ const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]).sort((a,b)=>!!b.core-!!a.core);
 const known = () => Object.entries(S.srs).filter(([id,c])=>!id.startsWith('s:') && c.ivl>=7).length;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
-function track(n){ const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();
+/* @@FREE-MODE: w trybie Biznesowym ćwiczy się swobodnie: nic nie liczy się do celu, serii, punktów ani rankingu */
+const freeMode=()=>S.mode==='sgh';
+function track(n){ if(freeMode()) return save(); const d=today(); S.days[d]=(S.days[d]||0)+n; const just=markGoal(); save();
   if(just) toast('Cel dzienny zrobiony. Seria: '+streak()); emit('track',n,just); if(window.updateChrome) updateChrome(); }
 function streak(){
   let n=0; const d=new Date(); if(!S.met[today(d)]) d.setDate(d.getDate()-1);

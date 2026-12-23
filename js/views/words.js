@@ -48,6 +48,7 @@ const vFiszki=(src='due')=>{
   const extra=Array.isArray(src), missed=[]; /* extra: „powtórz te” po sesji, bez zmiany terminów powtórek */
   const mark=(w,g)=>{ if(!g&&!missed.includes(w)) missed.push(w); extra?track(1):rate(w.id,g); };
   let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
+        : freeMode() ? shuffle(deckWords(src).filter(w=>w.de&&w.pl)).slice(0,20)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;

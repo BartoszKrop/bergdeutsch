@@ -50,21 +50,21 @@
   const tabs=()=>TABS_BY[S.mode==='sgh'?'sgh':'ogolny'];
   const groupOf=id=>tabs().includes(id)?id:tabs().find(t=>GROUPS[t]?.items[id]) || id;
   // pozycja, która w tym trybie jest osobną zakładką, nie powtarza się w grupie
-  const itemsOf=g=>Object.entries(GROUPS[g].items).filter(([id])=>!tabs().includes(id));
+  const itemsOf=g=>Object.entries(GROUPS[g].items).filter(([id])=>!tabs().includes(id)&&!(S.mode==='sgh'&&['wyniki','tydzien','plan'].includes(id)));
 
   const link=(id,cls,x=GROUPS[id]||ITEMS[id])=>`<a href="#/${id}" data-id="${id}" class="${cls}">${x.svg}<span>${x.name}</span></a>`;
   // kolejność w DOM daje oba układy: zakładki grup widać tylko na telefonie, ich zawartość tylko na komputerze
   const buildNav=()=>{ $('#nav').innerHTML = tabs().map(t=>GROUPS[t]
     ? link(t,'tab')+`<b class="side">${GROUPS[t].name}</b>`+itemsOf(t).map(([id])=>link(id,'side')).join('')
     : link(t,'tab both')).join('')
-    + `<b class="side">${GROUPS.profil.name}</b>`+Object.keys(GROUPS.profil.items).map(id=>link(id,'side')).join(''); };
+    + `<b class="side">${GROUPS.profil.name}</b>`+itemsOf('profil').map(([id])=>link(id,'side')).join(''); };
   buildNav();
 
   const menu=list=>`<div class="menu">${list.map(([id,d])=>
     `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
     const all=itemsOf(g);
-    view.innerHTML=head(x.name,x.sub)+(x.parts
+    view.innerHTML=head(x.name,g==='profil'&&S.mode==='sgh'?'Tryb nauki i ustawienia.':x.sub)+(x.parts
       ? x.parts.map(([name,ids])=>`<h2 class="menuh">${name}</h2>`+menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))).join('')
       : menu(all));
   };
