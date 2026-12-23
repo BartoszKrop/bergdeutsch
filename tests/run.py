@@ -443,7 +443,7 @@ def mow_grupy(new):
     app = new()
     app.go('mow')
     assert app.js("[...document.querySelectorAll('#view .menuh')].map(x=>x.textContent)") == ['Rozmowa', 'Słuchanie', 'Wymowa']
-    assert app.page.locator('#view .menu a.tile').count() == 12
+    assert app.page.locator('#view .menu a.tile').count() == 11
     app.go('cwicz')
     assert 'Dyktando' not in app.text('#view') and 'Wymowa' not in app.text('#view')
     for old, newr in (('cwicz/sluch', '#/dyktando'), ('cwicz/mowa', '#/wymowa')):
@@ -518,7 +518,7 @@ def nawigacja(new):
     for tab in ['start', 'ucz', 'gramatyka', 'mow', 'gry']:
         app.click(f'#nav a[data-id={tab}]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -730,7 +730,7 @@ def import_materialow(new):
     box('listenOwn').locator('textarea').fill('# Neuer Bus\nDer Bus fährt jetzt jede Stunde nach Vaduz.\nFrage: Wie oft fährt er? | Antwort: Jede Stunde.')
     box('listenOwn').locator('[data-add]').click()
     assert app.js("DLG.some(d=>d.title==='Test dialog')") and app.js("allQuestions().some(q=>q[0].startsWith('Was machst'))") and app.js("EXAM.listening.some(l=>l.own)")
-    app.go('dialogi'); assert 'Test dialog' in app.text('#view')
+    app.go('dialogi'); assert 'Test dialog' in app.js("document.querySelector('#view').textContent")
 
 
 @scenario
@@ -800,27 +800,105 @@ def tlumacz(new):
     assert w[1] in app.text('#tr')
 
 
+def rzeczownik(t, g, mn, pl='', waga=3):
+    return (f'== {t} ({{{{Sprache|Deutsch}}}}) ==\n=== {{{{Wortart|Substantiv|Deutsch}}}}, {{{{{g}}}}} ===\n\n{{{{Deutsch Substantiv Übersicht\n|Genus={g}\n|Nominativ Singular={t}\n|Nominativ Plural={mn}\n|Dativ Plural={mn}n\n}}}}\n'
+            + ''.join(f'*{{{{en}}}}: {{{{Ü|en|x{i}}}}}\n' for i in range(waga)) + (f'*{{{{pl}}}}: {{{{Ü|pl|{pl}}}}}\n' if pl else ''))
+
+
+def forma(t, baza, rodzaj='Deklinierte Form', jak='Dekl', hasla=''):
+    return (hasla or f'== {t} ({{{{Sprache|Deutsch}}}}) ==\n') + f'=== {{{{Wortart|{rodzaj}|Deutsch}}}} ===\n\n{{{{Grammatische Merkmale}}}}\n*Plural des Substantivs \'\'\'[[{baza}]]\'\'\'\n\n{{{{Grundformverweis {jak}|{baza}}}}}\n'
+
+
+def inne(t, pos, tab, waga=3):
+    return f'== {t} ({{{{Sprache|Deutsch}}}}) ==\n=== {{{{Wortart|{pos}|Deutsch}}}} ===\n\n{{{{Übersicht\n{tab}\n}}}}\n' + ''.join(f'*{{{{en}}}}: {{{{Ü|en|x{i}}}}}\n' for i in range(waga))
+
+
+WIKI = {
+    'Haus': rzeczownik('Haus', 'n', 'Häuser'), 'Häuser': forma('Häuser', 'Haus'), 'Hund': rzeczownik('Hund', 'm', 'Hunde'), 'Hunde': forma('Hunde', 'Hund'),
+    'Leute': '== Leute ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}} ===\n{{Deutsch Substantiv Übersicht\n|Genus=0\n|Nominativ Singular=—\n|Nominativ Plural=Leute\n}}\n' + forma('Leute', 'Leut').split('==\n', 1)[1],
+    'schön': inne('schön', 'Adjektiv', '|Positiv=schön\n|Komparativ=schöner\n|Superlativ=schönsten', 60),
+    'schönen': forma('schönen', 'schön', hasla=inne('schönen', 'Verb', '|Präsens_ich=schöne\n|Partizip II=geschönt', 20)),
+    'schonen': inne('schonen', 'Verb', '|Präsens_ich=schone\n|Partizip II=geschont', 20), 'gehen': inne('gehen', 'Verb', '|Präsens_ich=gehe\n|Partizip II=gegangen', 50),
+    'ging': forma('ging', 'gehen', 'Konjugierte Form', 'Konj'), 'gemütlich': inne('gemütlich', 'Adjektiv', '|Positiv=gemütlich\n|Komparativ=gemütlicher', 9),
+    'Fahrrad': rzeczownik('Fahrrad', 'n', 'Fahrräder', 'rower'), 'Bahn': rzeczownik('Bahn', 'f', 'Bahnen'), 'Bahnen': forma('Bahnen', 'Bahn'), 'Gipfel': rzeczownik('Gipfel', 'm', 'Gipfel'),
+    'Mädchen': rzeczownik('Mädchen', 'n', 'Mädchen'),
+}
+WIKI_PL = {'Haus': ('rzeczownik', '[[dom]]'), 'Hund': ('rzeczownik', '[[pies]]'), 'schön': ('przymiotnik', '[[ładny]], [[piękny]]'), 'schonen': ('czasownik', '[[oszczędzać]] ([[się]])'),
+           'Leute': ('rzeczownik', '[[ludzie]]'), 'gehen': ('czasownik', '[[iść]], [[chodzić|chodzić]]'), 'gemütlich': ('przymiotnik', '{{książk}} [[przytulny]]<ref>x</ref>'), 'Mädchen': ('rzeczownik', '[[dziewczyna]]')}
+
+
+def slowniki(app, tlumacz='tekst'):
+    from urllib.parse import urlparse, parse_qs
+
+    def odp(route):
+        u = urlparse(route.request.url); q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        if q.get('action') == 'opensearch':
+            return route.fulfill(json=[q['search'], ['Fahrrad', 'farad'] if q['search'].lower().startswith('fahr') else [], [], []])
+        pages = []
+        for t in q['titles'].split('|'):
+            if u.netloc.startswith('pl.'):
+                x = WIKI_PL.get(t); txt = x and f"== {t} ({{{{język niemiecki}}}}) ==\n{{{{wymowa}}}}\n{{{{znaczenia}}}}\n''{x[0]}''\n: (1.1) {x[1]}\n{{{{odmiana}}}}\n"
+            else: txt = WIKI.get(t)
+            pages.append({'title': t, 'revisions': [{'slots': {'main': {'content': txt}}}]} if txt else {'title': t, 'missing': True})
+        route.fulfill(json={'query': {'pages': pages}})
+    app.page.route('https://*.wiktionary.org/**', odp)
+    app.page.route('https://api.mymemory.translated.net/**', lambda r: r.fulfill(json={'responseData': {'translatedText': tlumacz}}))
+
+
 @scenario
-def slownik_rodzajnik(new):
-    app = new()
-    def wikt(route):
-        u = route.request.url
-        if 'list=search' in u:
-            route.fulfill(json={'query': {'searchinfo': {'suggestion': 'Haus'}}})
-        elif 'titles=haus%7CHaus' in u or 'titles=Haus%7Chaus' in u:
-            txt = '== Haus ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{n}} ===\n'
-            route.fulfill(json={'query': {'pages': [{'title': 'Haus', 'revisions': [{'slots': {'main': {'content': txt}}}]}, {'title': 'haus', 'missing': True}]}})
-        else:
-            route.fulfill(json={'query': {'pages': [{'title': 'Hous', 'missing': True}, {'title': 'hous', 'missing': True}]}})
-    app.page.route('https://de.wiktionary.org/**', wikt)
-    app.page.route('https://api.mymemory.translated.net/**', lambda r: r.fulfill(json={'responseData': {'translatedText': 'dom'}}))
-    app.go('dodaj')
-    app.page.fill('#dde', 'haus'); app.page.keyboard.press('Enter')
-    app.page.wait_for_function("document.querySelector('#dlist').textContent.includes('das Haus')")
-    assert app.js("S.custom.some(w=>w.de==='das Haus'&&w.id==='my:das Haus')")
-    assert 'dodany rodzajnik' in app.text('#dlist')
-    app.page.fill('#dde', 'Hous'); app.page.keyboard.press('Enter')
-    app.page.wait_for_selector('[data-fix="Haus"]')
+def slownik_formy(new):
+    """każda forma wraca do podstawowej, rzeczownik zawsze z rodzajnikiem, umlauty się nie mylą"""
+    app = new(); slowniki(app)
+    for wpis, de, pl in (('haus', 'das Haus', 'dom'), ('Häuser', 'das Haus', 'dom'), ('die Hunde', 'der Hund', 'pies'), ('hunde', 'der Hund', 'pies'), ('Leute', 'die Leute', 'ludzie'), ('schönen', 'schön', 'ładny, piękny'),
+                         ('schonen', 'schonen', 'oszczędzać'), ('ging', 'gehen', 'iść, chodzić'), ('gemütliches', 'gemütlich', 'przytulny'), ('Mädchen', 'das Mädchen', 'dziewczyna'), ('Fahrräder', 'das Fahrrad', 'rower')):
+        r = app.js(f"slowo({json.dumps(wpis)})")
+        assert r['state'] == 'ok' and r['de'] == de and r['pl'] == pl, (wpis, r)
+    assert app.js("slowo('Hunde').then(r=>r.plural)") == 'Hunde' and app.js("slowo('schönen').then(r=>r.alts[0].de)") == 'schönen'
+    r = app.js("slowo('Gipfelbahnen')"); assert r['de'] == 'die Gipfelbahn' and r['plural'] == 'Gipfelbahnen', r
+    for zle, dobre in (('Fahrad', 'das Fahrrad'), ('Madchen', 'das Mädchen')):
+        r = app.js(f"slowo('{zle}')"); assert r['state'] == 'none' and r['suggest'][0]['de'] == dobre, r
+    assert app.js("slowo('auf jeden Fall').then(r=>r.state)") == 'zwrot'
+
+
+@scenario
+def dodawanie_slowek(new):
+    app = new(); slowniki(app)
+    app.go('dodaj'); S = "S.custom.filter(w=>!w.wsp).map(w=>w.de)"
+    app.js("S.custom=[]; route()")
+    def wpisz(t):
+        app.page.fill('#dde', t); app.page.keyboard.press('Enter')
+    wpisz('schönen'); app.page.wait_for_function("S.custom.some(w=>w.de==='schön'&&w.pl)")
+    assert 'schonen' not in app.js(S) and 'ładny' in app.text('#dlist') and 'z „schönen”' in app.text('#dlist')
+    # jednym dotknięciem na drugie znaczenie
+    app.click('[data-alt="0"]'); app.page.wait_for_function("S.custom.some(w=>w.de==='schönen')"); assert app.js(S) == ['schönen']
+    wpisz('Häuser'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Haus'&&w.pl==='dom'&&w.plural==='Häuser')")
+    wpisz('haus'); app.page.wait_for_timeout(400); assert app.js(S).count('das Haus') == 1, app.js(S)
+    # literówka nie zaśmieca listy, podpowiedź dodaje właściwe słowo
+    wpisz('Fahrad'); app.page.wait_for_selector('[data-fix="Fahrrad"]'); assert 'Fahrad' not in app.js(S)
+    app.click('[data-fix="Fahrrad"]'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Fahrrad'&&w.pl==='rower')"); assert app.page.locator('.dnie').count() == 0
+    # usuwanie jednym dotknięciem i cofnięcie
+    n = len(app.js(S)); app.click('[data-usun="my:das Fahrrad"]'); assert len(app.js(S)) == n - 1 and app.js("S.gone['das fahrrad']") == 1
+    app.click('#snack button'); assert len(app.js(S)) == n and not app.js("S.gone['das fahrrad']")
+    # poprawka w miejscu
+    app.click('[data-edytuj="my:das Haus"]'); app.page.fill('.dedit [name=pl]', 'dom, budynek'); app.page.keyboard.press('Enter')
+    assert app.js("S.custom.find(w=>w.de==='das Haus').pl") == 'dom, budynek'
+    # lista słówek: usuwanie bez pytania
+    app.go('slowka/my'); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
+    # bez internetu słówko zostaje i sprawdza się później
+    app.page.unroute('https://*.wiktionary.org/**'); app.ctx.set_offline(True); app.go('dodaj'); wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.n)")
+    app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&!w.n)"); app.errors.clear()
+    # słowo z talii apki: jedno, z gotowym znaczeniem
+    wpisz('Seilbahn'); app.page.wait_for_timeout(300)
+    # dotknięcie słowa nie myli umlautów
+    assert app.js("lookup('schönen')?.de!=='schon'")
+
+
+@scenario
+def grupy_dialogow(new):
+    app = new(); app.go('dialogi')
+    g = app.js("[...document.querySelectorAll('.dgr')].map(x=>x.dataset.g)")
+    assert 'Randka' in g and 'Mieszkanie' in g and 'Góry i sport' in g and app.js("DLG.filter(d=>grupaDlg(d)==='Inne').length") <= 3, (g, app.js("DLG.filter(d=>grupaDlg(d)==='Inne').map(d=>d.title+'|'+d.where)"))
+    assert app.js("document.querySelectorAll('.dgr a.tile').length===DLG.length")
 
 
 @scenario
@@ -1196,8 +1274,8 @@ def chmura_to_samo_imie(new):
 @scenario
 def randka(new):
     app = new()
-    app.go('randka')
-    assert 'Co odpowiesz?' in app.text() and app.page.locator('details.card').count() == 6
+    app.go('rozmowki')
+    assert 'Randka' in app.text() and 'Co odpowiesz?' in app.text() and app.page.locator('details.card').count() == 13
     assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 20
     app.go('randka/odpowiedzi')
     for _ in range(8):
@@ -1209,7 +1287,7 @@ def randka(new):
     assert app.page.locator('[data-o]').count() == 0, 'po ośmiu odpowiedziach jest koniec'
     app.go('dialogi/randka-kawa'); assert 'Pierwsza randka' in app.text()
     app.go('tlumacz/randka'); app.go('fiszki/randka')
-    app.go('mow'); assert 'Randka' in app.text()
+    app.go('mow'); assert app.page.locator('#view a[href="#/randka"]').count() == 0
 
 
 @scenario

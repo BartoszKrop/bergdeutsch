@@ -31,7 +31,6 @@
     pisemna:['Pisemna','M4 20h16M6 16l10-10 3 3-10 10H6z'],
     slucha:['Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
     dodaj:['Dodaj słówka','M12 5v14M5 12h14'],
-    randka:['Randka','M12 20S4 15 4 9a4 4 0 018-1.5A4 4 0 0120 9c0 6-8 11-8 11z'],
     historia:['Historia','M6 3h12v18l-6-4-6 4z']
   }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
 
@@ -40,8 +39,8 @@
       gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', dodaj:'Wpisz słówko, Enter, następne', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne',
       slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg,
-      parts:[['Rozmowa',['historia','namiejscu','rozmowki','dialogi','randka','sym']],['Słuchanie',['sluchanie','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{
-      historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', randka:'Od zaproszenia do drugiego spotkania', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
+      parts:[['Rozmowa',['historia','namiejscu','rozmowki','dialogi','sym']],['Słuchanie',['sluchanie','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{
+      historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty, też na randkę', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
@@ -76,7 +75,7 @@
   $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/szukaj" id="find" aria-label="Szukaj" title="Szukaj">${ITEMS.szukaj.svg}</a>`);
 
   const mark=()=>{
-    const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry');
+    const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry').replace('randka','rozmowki');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
     const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
     const id=gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name;
@@ -94,6 +93,7 @@
     if(g) return g;
     if(GAME_PAGES.includes(name)) return 'gry';
     if(name==='fiszki') return 'slowka';
+    if(name==='randka') return 'rozmowki';
     return home();
   }
   function ensureBack(){

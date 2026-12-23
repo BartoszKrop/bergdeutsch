@@ -179,10 +179,17 @@ const vCwicz=(id,deck)=>{
 };
 
 /* ================= DIALOGI ================= */
+// @@DLG-GROUPS: grupa dialogu z miejsca i tytułu (także dla dialogów z importu); pierwsze trafienie wygrywa
+const DLG_GRUPY=[['Randka',/randk/i],['Mieszkanie',/akademik|mieszk|\bwg\b|pralni|zepsuł|prąd|wynajem pokoju/i],['Góry i sport',/stok|ski|nart|szlak|gór|schronisk|fitness|siłowni|biega|sport|wyciąg|dolnej stacji/i],['W drodze',/autobus|przystan|pociąg|dworz|prom|lotnisk|samoch|rower|drog|bilet/i],['Zdrowie',/lekarz|przychod|aptek|szpital/i],['Zakupy i jedzenie',/sklep|super|coop|kasa|kasie|piekar|restaur|kawiar|kawa|knajp|stolik/i],['Urzędy i usługi',/urząd|gmin|poczt|bank|fryzjer|warsztat|meldun/i],['Uczelnia i znajomi',/uczel|wykład|stołówk|zajęć|imprez|znajom|czat|wieczór/i],['Inne',/./]];
+const grupaDlg=d=>DLG_GRUPY.find(([,rx])=>rx.test(d.where+' '+d.title))[0];
+const otwarteDlg=new Set();
 const vDialogi=id=>{
   const d=DLG.find(x=>x.id===id);
-  if(!d){ view.innerHTML=head('Dialogi','Sytuacje, które Cię czekają. Posłuchaj, a potem zagraj swoją rolę.')+
-    (d=>lead('#/dialogi/'+d.id,'Dialog na dziś',`${d.title} · ${d.where}`,'Otwórz'))(DLG[new Date().getDate()%DLG.length])+`<div class="list">${DLG.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where} · ${d.lines.length} kwestii`)).join('')}</div>`; return; }
+  if(!d){ const gr=DLG_GRUPY.map(([n])=>[n,DLG.filter(x=>grupaDlg(x)===n)]).filter(([,a])=>a.length);
+    view.innerHTML=head('Dialogi','Posłuchaj, a potem zagraj swoją rolę.')+
+    (d=>lead('#/dialogi/'+d.id,'Dialog na dziś',`${d.title} · ${d.where}`,'Otwórz'))(DLG[new Date().getDate()%DLG.length])+
+    gr.map(([n,a])=>`<details class="card dgr" data-g="${n}" ${otwarteDlg.has(n)?'open':''}><summary><b>${n}</b> <small>${a.length}</small></summary><div class="list">${a.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where.replace(/, randka$/,'')} · ${d.lines.length} kwestii`)).join('')}</div></details>`).join('');
+    $$('.dgr').forEach(x=>x.ontoggle=()=>x.open?otwarteDlg.add(x.dataset.g):otwarteDlg.delete(x.dataset.g)); return; }
   let mode='read', shown=new Set();
   /* widzisz polskie kwestie swojej postaci, mówisz albo piszesz po niemiecku */
   const reverse=()=>{

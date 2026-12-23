@@ -6,7 +6,7 @@
 (()=>{
   const TK='bergdeutsch.ghtoken', REPO='BartoszKrop/bergdeutsch', PATH='data/shared/materialy.json';
   const token=()=>localStorage.getItem(TK)||'';
-  const KEYS={bank:x=>x.de,dialogs:x=>x.id,questions:x=>x.de,listenOwn:x=>x.id,words:x=>fold(x.de),reports:x=>x.id};
+  const KEYS={bank:x=>x.de,dialogs:x=>x.id,questions:x=>x.de,listenOwn:x=>x.id,words:x=>String(x.de).toLowerCase(),reports:x=>x.id};
   window.SHARED={bank:[],dialogs:[],questions:[],listenOwn:[],words:[],reports:[]};
   window.sharedArr=k=>Array.isArray(SHARED[k])?SHARED[k]:[];
   const HOOKS_=[]; window.onShared=f=>HOOKS_.push(f);
@@ -31,12 +31,13 @@
   function apply(data){
     Object.keys(KEYS).forEach(k=>{ SHARED[k]=union(sharedArr(k),Array.isArray(data[k])?data[k]:[],KEYS[k]); });
     /* poprawka z repozytorium: wpis z polem „was” (stara pisownia) albo bez flagi u podmienia słówko do weryfikacji */
-    sharedArr('words').forEach(w=>{ if(!w.de) return;
-      if(w.x){ const i=S.custom.findIndex(x=>fold(x.de)===fold(w.de)); if(i>=0){ S.custom.splice(i,1); save(); } return; }
-      const old=w.was&&S.custom.find(x=>fold(x.de)===fold(w.was)), cur=S.custom.find(x=>fold(x.de)===fold(w.de));
+    const lo=x=>String(x||'').toLowerCase();
+    sharedArr('words').forEach(w=>{ if(!w.de||S.gone?.[lo(w.de)]) return;
+      if(w.x){ const i=S.custom.findIndex(x=>lo(x.de)===lo(w.de)); if(i>=0){ S.custom.splice(i,1); save(); } return; }
+      const old=w.was&&S.custom.find(x=>lo(x.de)===lo(w.was)), cur=S.custom.find(x=>lo(x.de)===lo(w.de));
       if(old&&old!==cur){ old.de=w.de; old.pl=w.pl||old.pl; old.id='my:'+w.de; delete old.u; if(w.ex) old.ex=w.ex; BY_ID[old.id]=old; save(); return; }
       if(cur){ if(cur.u&&!w.u){ if(w.pl) cur.pl=w.pl; delete cur.u; save(); } return; }
-      if(!allWords().some(x=>fold(x.de)===fold(w.de))){ addCustom(w.de,w.pl,w.ex||''); const n=S.custom.find(x=>fold(x.de)===fold(w.de)); if(n){ if(w.u) n.u=1; if(w.b) n.b=w.b; else delete n.b; } save(); } });
+      if(!allWords().some(x=>lo(x.de)===lo(w.de))){ addCustom(w.de,w.pl,w.ex||''); const n=S.custom.find(x=>lo(x.de)===lo(w.de)); if(n){ if(w.u) n.u=1; if(w.b) n.b=w.b; else delete n.b; } save(); } });
     sharedArr('reports').forEach(r=>{ const l=(S.reports||[]).find(x=>x.id===r.id); if(l&&l.st!==r.st){ l.st=r.st; save(); } });
     HOOKS_.forEach(f=>f());
   }

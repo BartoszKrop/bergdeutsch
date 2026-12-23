@@ -219,8 +219,9 @@ const closest = (user, models) => models.map(m=>({m,...diff(user,m)})).sort((x,y
 const MINI = Object.fromEntries(`ich=ja|du=ty|er=on|sie=ona, oni|es=ono, to|wir=my|ihr=wy|mich=mnie|dich=ciebie|mir=mi|dir=ci|uns=nam, nas|euch=wam, was|und=i|oder=lub|aber=ale|denn=bo; (partykuła)|weil=ponieważ|dass=że|wenn=jeśli, gdy|ob=czy|obwohl=chociaż|nicht=nie|kein=żaden|auch=też|noch=jeszcze|schon=już|nur=tylko|sehr=bardzo|zu=do; zbyt|in=w|im=w|an=przy, na|am=przy, na|auf=na|mit=z|ohne=bez|für=dla, na|von=od, z|vom=od, z|bei=u, przy|beim=przy, podczas|nach=po; do|aus=z|über=nad, o|unter=pod|vor=przed|um=o (godzinie); wokół|zum=do|zur=do|der=(rodzajnik męski)|die=(rodzajnik żeński / mn.)|das=(rodzajnik nijaki); to|ein=jeden (rodzajnik)|eine=jedna (rodzajnik)|einen=(biernik męski)|bin=jestem|bist=jesteś|ist=jest|sind=są, jesteśmy|seid=jesteście|war=byłem, był|habe=mam|hast=masz|hat=ma|haben=mieć|sein=być; jego|kann=mogę|kannst=możesz|muss=muszę|musst=musisz|will=chcę|willst=chcesz|soll=mam (powinienem)|möchte=chciałbym|würde=(tryb przypuszczający)|hätte=miałbym|wäre=byłbym|könnte=mógłbym|wie=jak|was=co|wo=gdzie|wann=kiedy|wer=kto|warum=dlaczego|heute=dziś|morgen=jutro; rano|gestern=wczoraj|hier=tutaj|da=tam, tu; bo|dort=tam|jetzt=teraz|gleich=zaraz|immer=zawsze|nie=nigdy|oft=często|bitte=proszę|danke=dziękuję|ja=tak; przecież|nein=nie|gut=dobry, dobrze|neu=nowy|alt=stary|viel=dużo|wenig=mało|mehr=więcej|alles=wszystko|etwas=coś, trochę|nichts=nic|jemand=ktoś|gehen=iść|gehe=idę|kommen=przychodzić|komme=przychodzę|machen=robić|mache=robię|sagen=mówić|sehen=widzieć|fahren=jechać|fahre=jadę|essen=jeść|trinken=pić|schlafen=spać|brauchen=potrzebować|brauche=potrzebuję|geben=dawać|gibt=daje; es gibt = jest|finden=znajdować|wissen=wiedzieć|weiß=wiem|klar=jasne|los=dalej, w drogę|gern=chętnie|dann=wtedy, potem|so=tak|mal=(łagodzi prośbę)|doch=przecież, jednak|bis=do|seit=od`.split('|').map(x=>x.split('=')));
 COMMON.split('|').forEach(x=>{const [k,v]=x.split('='); MINI[k] ??= v;});
 const INDEX = {};
+const DOKL={}; /* jak INDEX, ale z umlautami */
 function indexWord(w){
-  const add=f=>{ if(f) INDEX[fold(f)] ??= w; };
+  const add=f=>{ if(f){ INDEX[fold(f)] ??= w; DOKL[f.toLowerCase()] ??= w; } };
   const bare=w.de.replace(/^(der|die|das|sich) /,'');
   add(bare); add(w.plural);
   [...w.ex.matchAll(/\[([^\]]+)\]/g)].forEach(m=>{ if(!m[1].includes(' ') && !MINI[m[1].toLowerCase()]) add(m[1]); });
@@ -228,18 +229,23 @@ function indexWord(w){
 allWords().forEach(indexWord);
 const tap = text => esc(text).replace(/[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*/g, w=>`<span class="w" data-w="${w}">${w}</span>`)
   .replace(/&<span class="w" data-w="(\w+)">\w+<\/span>;/g,'&$1;');
+/* najpierw zgodność z umlautami (schönen → schön), dopiero potem bez nich (Häuser → Haus) */
 function lookup(form){
-  const f=fold(form);
-  const stems=[f, f.replace(/(en|em|er|es|e|n|st|t|s)$/,''), f+'n', f+'en', f.replace(/(st|t|e)$/,'en')];
-  for(const s of stems) if(s.length>2 && INDEX[s]) return INDEX[s];
+  const rdz=f=>[f, f.replace(/(en|em|er|es|e|n|st|t|s)$/,''), f+'n', f+'en', f.replace(/(st|t|e)$/,'en')];
+  for(const s of rdz(form.toLowerCase())) if(s.length>2 && DOKL[s]) return DOKL[s];
+  for(const s of rdz(fold(form))) if(s.length>2 && INDEX[s]){ const w=INDEX[s], um=/[äöüß]/i.test(form);
+    /* słowo z umlautem pasuje bez niego tylko jako odmiana rzeczownika (Umlaut w liczbie mnogiej), nie schönen → schon */
+    if(!um||/^(der|die|das) /.test(w.de)) return w; }
   return null;
 }
 function addCustom(de, pl, ex=''){
   de=de.trim(); pl=(pl||'').trim(); if(!de && !pl) return false;
-  if(de && allWords().some(w=>w.deck!=='my' && fold(w.de)===fold(de))){
-    const w=allWords().find(w=>fold(w.de)===fold(de)); w.starred=true;
+  /* porównanie z umlautami: schon i schön to różne słowa */
+  const lo=s=>s.trim().toLowerCase(), znane=WORDS.find(w=>lo(w.de)===lo(de));
+  if(de && znane){
+    znane.starred=true;
   }
-  const exists=S.custom.find(w=>fold(w.de)===fold(de||pl));
+  const exists=S.custom.find(w=>lo(w.de||w.pl)===lo(de||pl));
   if(exists){ if(pl) exists.pl=pl; if(S.mode==='sgh'&&!exists.b) exists.b=2; else if(S.mode!=='sgh'&&exists.b===1) exists.b=2; save(); return true; }
   let e=ex.replace(/[\[\]]/g,'');
   const i=e.toLowerCase().indexOf(de.toLowerCase());

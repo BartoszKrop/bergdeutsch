@@ -34,12 +34,22 @@ document.addEventListener('click',e=>{
   const w=t.closest('.w'); if(w){ popup(w); return; }
   const st=t.closest('[data-star]'); if(st){ const x=BY_ID[st.dataset.star]; addCustom(x.de,x.pl,x.ex.replace(/[\[\]]/g,'')); st.classList.add('on'); toast('W Twoich słówkach'); return; }
   const sl=t.closest('[data-slang]'); if(sl){ const x=SLANGS.find(s=>s.de===sl.dataset.slang); addCustom(x.de,x.pl,x.ex); sl.classList.add('on'); toast('W Twoich słówkach'); return; }
-  const del=t.closest('[data-del]'); if(del){ const id=del.dataset.del; if(confirm('Usunąć to słówko?')){S.custom=S.custom.filter(w=>w.id!==id); delete S.srs[id]; save(); route();} return; }
+  const del=t.closest('[data-del]'); if(del){ const x=S.custom.find(w=>w.id===del.dataset.del); if(x){ const y=scrollY; usunSlowko(x,()=>{ route(); scrollTo(0,y); }); } return; }
   const ed=t.closest('[data-edit]'); if(ed){ const x=S.custom.find(w=>w.id===ed.dataset.edit);
     const de=prompt('Po niemiecku:',x.de); if(de===null) return; const pl=prompt('Po polsku:',x.pl); if(pl===null) return;
-    if(de.trim()!==x.de) x.ex=''; x.de=de.trim(); x.pl=pl.trim(); save(); indexWord(x); route(); }
+    const n=de.trim()&&de.trim()!==x.de?renameCustom(x,de.trim()):x; n.pl=pl.trim(); delete n.u; save(); route(); }
 });
 window.addEventListener('hashchange',route);
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
 applyTheme();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* @@UPDATE: sprawdza nową wersję przy starcie i po powrocie do apki; gdy się zainstaluje, przeładowuje stronę, ale nie w środku ćwiczenia */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  let nowa=false; const bylo=!!navigator.serviceWorker.controller;
+  const wolne=()=>!document.querySelector('#view .ph.exh, #login')&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&!document.body.classList.contains('typing');
+  const przeladuj=()=>{ if(nowa&&wolne()){ nowa=false; location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!bylo) return; nowa=true; przeladuj(); });
+  on('routed',()=>setTimeout(przeladuj,0));
+  const rej=navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>null);
+  const sprawdz=()=>rej.then(r=>r?.update()).catch(()=>{}); sprawdz();
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ sprawdz(); przeladuj(); } });
+}

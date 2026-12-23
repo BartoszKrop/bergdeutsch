@@ -1,56 +1,165 @@
 'use strict';
-/* @@DICT: sprawdzanie niemieckiego słowa w Wiktionary (de.wiktionary.org, API z CORS).
-   dictCheck(słowo) → {state:'ok', title, art, alt, pos} | {state:'none', suggest} | {state:'offline'}
-   Rodzajnik bierze z nagłówka hasła ({{m}}/{{f}}/{{n}}). Offline nic nie blokuje: wynik 'offline'. */
+/* @@DICT: rozpoznawanie niemieckich słów na dwóch słownikach (API z CORS):
+   de.wiktionary.org: czy słowo istnieje, forma podstawowa, rodzajnik, liczba mnoga; pl.wiktionary.org: polskie znaczenia.
+   slowo('schönen') → {state:'ok', de:'schön', title, art, plural, pl, src, note, u, alts:[{de,pl,opis}]}
+                    | {state:'none', suggest:[{de,pl}]} | {state:'zwrot'} (kilka słów, nic nie zmieniamy) | {state:'offline'}
+   Kolejność: hasło → forma odmieniona (przez „Grundformverweis”) → zgadywana odmiana → złożenie (rodzajnik ostatniego członu) → literówki. */
+const low=s=>String(s||'').trim().toLowerCase();          /* porównanie słów z zachowaniem umlautów: schon ≠ schön */
+const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
 (()=>{
-  const cache={}, ART={m:'der',f:'die',n:'das'};
-  const API='https://de.wiktionary.org/w/api.php?format=json&formatversion=2&origin=*&';
-  async function get(q){
-    const c=new AbortController(), t=setTimeout(()=>c.abort(),7000);
-    try{ const r=await fetch(API+q,{signal:c.signal}); if(!r.ok) throw 0; return await r.json(); } finally{ clearTimeout(t); }
+  const ART={m:'der',f:'die',n:'das'}, FORMY=/^(Deklinierte Form|Konjugierte Form|Partizip II?|Komparativ|Superlativ|Erweiterter Infinitiv)$/;
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1), dol=s=>s.charAt(0).toLowerCase()+s.slice(1);
+  const cache=new Map(), strony=new Map(), polskie=new Map();
+  async function get(host,q){
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),8000);
+    try{ const r=await fetch(`https://${host}.wiktionary.org/w/api.php?format=json&formatversion=2&origin=*&${q}`,{signal:c.signal}); if(!r.ok) throw 0; return await r.json(); } finally{ clearTimeout(t); }
   }
-  /* z wikitekstu wyciąga część "Deutsch": listę {pos, genders} z nagłówków === {{Wortart|Substantiv|Deutsch}}, {{n}} === */
-  function parse(txt){
-    const parts=txt.split(/^==\s*[^=\n]*\{\{Sprache\|/m); let de=null;
-    for(const p of parts.slice(1)) if(p.startsWith('Deutsch}}')) de=p;
-    if(!de) return null;
-    const end=de.search(/^==\s*[^=\n]*\{\{Sprache\|/m), body=end<0?de:de.slice(0,end), out=[];
-    for(const m of body.matchAll(/^===\s*\{\{Wortart\|([^|}]+)\|Deutsch\}\}([^\n]*)$/gm))
-      out.push({pos:m[1], g:[...m[2].matchAll(/\{\{([mfn])\}\}/g)].map(x=>x[1])});
-    return out;
+  const tresc=p=>p.revisions?.[0]?.slots?.main?.content||'';
+  const czysc=s=>s.replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>/g,'').replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]?/g,'$1').replace(/'{2,}/g,'').replace(/\s+/g,' ').replace(/\s+([,;)])/g,'$1').trim();
+  /* hasło → [{pos, g:['m'], baza, formy:Set, plural, tylkoMn, waga, pl}] (tylko część niemiecka) */
+  function czytaj(txt){
+    const de=txt.split(/^(?=== [^=])/m).find(x=>/^== .*\{\{Sprache\|Deutsch\}\}/.test(x)); if(!de) return [];
+    return de.split(/^(?==== \{\{Wortart)/m).slice(1).flatMap(b=>{
+      const h=b.slice(0,b.indexOf('\n')<0?b.length:b.indexOf('\n')), poss=[...h.matchAll(/\{\{Wortart\|([^|}]+)\|Deutsch\}\}/g)].map(m=>m[1]); if(!poss.length) return [];
+      const pole=n=>(new RegExp('^\\|\\s*'+n+'(?: 1)?\\s*=\\s*(.+?)\\s*$','m').exec(b)||[])[1]||'', ok=x=>/^[—–-]?$/.test(x)?'':x;
+      const baza=((/\{\{Grundformverweis[^|}]*\|([^}]+)\}\}/.exec(b)||[])[1]||'').split('|').find(x=>x&&!x.includes('='))||(/des (?:Verbs|Adjektivs|Substantivs) '''\[\[([^\]|#]+)/.exec(b)||[])[1]||'';
+      const formy=new Set([...b.matchAll(/^\|\s*(?:Nominativ|Genitiv|Dativ|Akkusativ|Präsens|Präteritum|Partizip|Konjunktiv|Imperativ|Positiv|Komparativ|Superlativ)[^=\n]*=\s*(.+?)\s*$/gm)].map(m=>low(m[1])));
+      const g=[...new Set([...h.matchAll(/\{\{([mfn])\}\}/g)].map(x=>x[1]))], gt=(/^\|\s*Genus(?: 1)?\s*=\s*([mfn0])/m.exec(b)||[])[1];
+      const pl=[]; for(const m of b.matchAll(/^\*+\s*\{\{pl\}\}:\s*(.+)$/gm)){ const a=[...m[1].matchAll(/\{\{Ü\|pl\|([^}]*)\}\}( się)?/g)].map(x=>(x[1].split('|').filter(Boolean).pop()||'')+(x[2]||'')).filter(Boolean); if(a.length) pl.push(a); }
+      return [{pos:poss.find(p=>!FORMY.test(p))||poss[0], forma:poss.every(p=>FORMY.test(p)), g:g.length?g:gt&&gt!=='0'?[gt]:[], baza:baza.trim(), formy, plural:ok(pole('Nominativ Plural')), tylkoMn:gt==='0'||/\{\{Pl\.?\}\}/.test(h)||(!g.length&&!ok(pole('Nominativ Singular'))&&!!ok(pole('Nominativ Plural'))),
+        waga:(b.match(/\{\{Üt?\|/g)||[]).length, pl:[...new Set([...(pl[0]||[]).slice(0,2),...(pl[1]||[]).slice(0,1)])].slice(0,3).join(', ')}];
+    });
   }
-  const bare=s=>s.trim().replace(/^(der|die|das)\s+/i,'');
-  async function dictCheck(word){
-    const w=bare(word); if(!w||/\s/.test(w)) return {state:'offline'};
-    const key=w.toLowerCase(); if(cache[key]) return cache[key];
-    const cap=w[0].toUpperCase()+w.slice(1), low=w[0].toLowerCase()+w.slice(1);
-    const order=/^[A-ZÄÖÜ]/.test(w)?[cap,low]:[low,cap];
-    try{
-      const j=await get('action=query&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(order.join('|')));
-      const pages=j.query?.pages||[], want=order.map(t=>t.toLowerCase());
-      /* strony wg kolejności preferencji; przekierowania podmieniają tytuł */
-      const redir=Object.fromEntries((j.query?.redirects||[]).map(r=>[r.from,r.to]));
-      const byTitle={}; pages.forEach(p=>byTitle[p.title]=p);
-      for(const t of order){
-        const p=byTitle[redir[t]||t]; if(!p||p.missing||!p.revisions) continue;
-        const entries=parse(p.revisions[0].slots?.main?.content||''); if(!entries||!entries.length) continue;
-        const noun=entries.find(e=>/^Substantiv$/.test(e.pos)&&e.g.length), other=entries.find(e=>!/^Substantiv$/.test(e.pos));
-        const pick=/^[A-ZÄÖÜ]/.test(p.title)&&noun?noun:(other||noun||entries[0]);
-        const g=pick.g.length?pick.g:[];
-        return cache[key]={state:'ok',title:p.title,pos:pick.pos,art:g[0]?ART[g[0]]:'',alt:g.slice(1).map(x=>ART[x])};
+  async function hasla(tytuly){
+    const brak=[...new Set(tytuly)].filter(t=>t&&!strony.has(t));
+    if(brak.length){
+      const j=await get('de','action=query&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(brak.slice(0,20).join('|')));
+      const r=Object.fromEntries([...(j.query?.normalized||[]),...(j.query?.redirects||[])].map(x=>[x.from,x.to])), po={};
+      (j.query?.pages||[]).forEach(p=>po[p.title]=p.missing?[]:czytaj(tresc(p)));
+      brak.slice(0,20).forEach(t=>{ const cel=r[r[t]]||r[t]||t; strony.set(t,(po[cel]||[]).map(e=>({...e,tytul:cel}))); });
+    }
+    return tytuly.map(t=>strony.get(t)||[]);
+  }
+  /* samo sprawdzenie, które tytuły istnieją (bez pobierania treści) */
+  async function istnieja(tytuly){
+    const t=[...new Set(tytuly)].slice(0,50); if(!t.length) return new Set();
+    const j=await get('de','action=query&titles='+encodeURIComponent(t.join('|'))); return new Set((j.query?.pages||[]).filter(p=>!p.missing).map(p=>p.title));
+  }
+  /* polskie znaczenia z pl.wiktionary, najpierw te dla właściwej części mowy */
+  const POLPOS={Substantiv:/rzeczownik/,Verb:/czasownik/,Adjektiv:/przymiotnik/,Adverb:/przysłów/};
+  async function poPolsku(tytul,pos){
+    const k=tytul+'|'+(pos||''); if(polskie.has(k)) return polskie.get(k);
+    let out='';
+    try{ const j=await get('pl','action=query&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(tytul)), txt=tresc((j.query?.pages||[])[0]||{});
+      const de=txt.split(/^(?=== [^=])/m).find(x=>/^== .*\{\{język niemiecki\}\}/.test(x))||'', zn=(/\{\{znaczenia\}\}([\s\S]*?)(?=\{\{(?:odmiana|przykłady)\}\})/.exec(de)||[])[1]||'';
+      let cz=''; const l=[]; zn.split('\n').forEach(w=>{ if(/^''/.test(w)) cz=w; else if(/^:\s*\(\d/.test(w)&&!/forma/.test(cz)){ const t=czysc(w.replace(/^:\s*\([^)]*\)\s*/,'')).replace(/\((się)\)/g,'').replace(/\s+,/g,','); if(t&&t.length<90) l.push([cz,t]); } });
+      const rx=POLPOS[pos], moje=rx?l.filter(([c])=>rx.test(c)):l, a=(moje.length?moje:l).map(x=>x[1]);
+      if(a.length){ const s=a[0].split(/[,;]\s*/).filter(Boolean).slice(0,3); if(s.length<2&&a[1]) s.push(a[1].split(/[,;]\s*/)[0]); out=[...new Set(s.map(x=>x.trim()))].join(', '); }
+    }catch(e){}
+    if(out) polskie.set(k,out); return out;
+  }
+  /* odległość liter (Damerau-Levenshtein); a/ä, o/ö, u/ü, ss/ß to pół błędu */
+  function odl(a,b){
+    a=low(a).replace(/ß/g,'ss'); b=low(b).replace(/ß/g,'ss'); const um={ä:'a',ö:'o',ü:'u'}, r=c=>um[c]||c, d=[...Array(a.length+1)].map((_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j;
+    for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){ const x=a[i-1], y=b[j-1];
+      d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x===y?0:r(x)===r(y)?.5:1)); if(i>1&&j>1&&x===b[j-2]&&a[i-2]===y) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1); }
+    return d[a.length][b.length];
+  }
+  const rzecz=e=>/^Substantiv/.test(e.pos)||e.tylkoMn, artOf=e=>e.tylkoMn?'die':ART[e.g[0]]||'';
+  const pelne=e=>rzecz(e)&&artOf(e)?artOf(e)+' '+e.tytul:e.tytul;
+  const OPIS={Verb:'czasownik',Adjektiv:'przymiotnik',Adverb:'przysłówek',Substantiv:'rzeczownik'};
+  async function wynik(e,note='',alts=[]){
+    let pl=await poPolsku(e.tytul,e.pos), src='słownik'; if(!pl) pl=e.pl; if(!pl) src='';
+    return {state:'ok',de:pelne(e),title:e.tytul,art:rzecz(e)?artOf(e):'',alt:e.tylkoMn?[]:e.g.slice(1).map(x=>ART[x]),pos:e.pos,plural:rzecz(e)&&!e.tylkoMn&&e.plural!==e.tytul?e.plural:'',pl,src,note,u:!pl,alts};
+  }
+  /* możliwe formy podstawowe, gdy odmienionej formy nie ma w słowniku */
+  const beUml=s=>s.replace(/äu/g,'au').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u');
+  function rdzenie(w){
+    const out=new Set(), add=x=>{ if(x.length>2) out.add(x); };
+    ['innen','nen','en','er','es','em','e','n','s','ern','sten','ste','ere','eren','erer'].forEach(k=>{ if(w.endsWith(k)){ const r=w.slice(0,-k.length); add(r); add(beUml(r)); if(k==='innen') add(r+'in'); if(k==='en') add(r+'um'); } });
+    ['test','tet','ten','te','st','t','e','en'].forEach(k=>{ if(w.endsWith(k)){ const r=w.slice(0,-k.length); add(r+'en'); add(r+'n'); } });
+    const p=/^(.*?)ge(.+?)(t|en)$/.exec(w); if(p){ add(p[1]+p[2]+'en'); add(p[1]+p[2]+'n'); }
+    out.delete(w); return [...out];
+  }
+  const pasuje=(e,w)=>{ const f=low(w); if(e.formy.has(f)) return true;
+    if(e.pos==='Adjektiv'){ const st=[low(e.tytul),...e.formy].map(x=>x.replace(/^am /,'').replace(/en$/,'')); return st.some(s=>s.length>2&&new RegExp('^'+s.replace(/e([lr])$/,'e?$1')+'(e|en|er|es|em)?$').test(f)); }
+    if(e.pos==='Verb'){ const s=low(e.tytul).replace(/e?n$/,''); return [...e.formy].some(x=>x.length>2&&new RegExp('^'+x+'(e|st|t|en|n|est|et)?$').test(f))||new RegExp('^'+s+'(e|st|t|en|n|est|et|te|test|ten|tet)?$').test(f); }
+    return false; };
+  async function rozpoznaj(raw){
+    let w=raw.trim().replace(/[.,!?;:]+$/,'').replace(/\s+/g,' ');
+    const am=/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\s+(\S+)$/i.exec(w), sich=/^sich\s+(\S+)$/i.exec(w);
+    if(am) w=am[2]; else if(sich) w=sich[1]; else if(/\s/.test(w)) return {state:'zwrot'};
+    if(!/^[A-Za-zÄÖÜäöüß-]{2,}$/.test(w)) return {state:'zwrot'};
+    const duze=/^[A-ZÄÖÜ]/.test(w)||!!am, C=cap(w), D=dol(w), kol=duze?[C,D]:[D,C], wpis=am&&/^(der|die|das)$/i.test(am[1])?am[1].toLowerCase():'';
+    const gotowe=async(e,note,alts)=>{ const r=await wynik(e,note,alts); if(sich&&e.pos==='Verb'){ r.de='sich '+e.tytul; }
+      if(wpis&&r.art&&r.art!==wpis&&low(e.tytul)===low(w)&&!r.alt.includes(wpis)) r.note='poprawiony rodzajnik'; else if(wpis&&r.alt?.includes(wpis)){ r.de=wpis+' '+e.tytul; r.alt=[r.art,...r.alt.filter(x=>x!==wpis)]; r.art=wpis; } return r; };
+    /* 1. hasło albo forma odmieniona */
+    const wszystko=(await hasla(kol)).flat(), hasl=wszystko.filter(e=>!e.forma&&!/^(Abkürzung|Nachname|Vorname|Toponym|Eigenname|Wortverbindung)$/.test(e.pos)), form=wszystko.filter(e=>e.forma&&e.baza&&!e.baza.includes(' '));
+    const bazy=form.length?(await hasla([...new Set(form.map(e=>e.baza))])).flat().filter(e=>!e.forma):[];
+    const odm=e=>rzecz(e)?'z liczby mnogiej lub odmiany':'forma podstawowa';
+    const najw=a=>[...a].sort((x,y)=>(kol.indexOf(x.tytul)-kol.indexOf(y.tytul))||y.waga-x.waga);
+    let glowne=najw(duze?[...hasl.filter(e=>rzecz(e)&&artOf(e)),...hasl.filter(e=>!(rzecz(e)&&artOf(e)))]:hasl)[0];
+    if(duze){ const n=hasl.find(e=>e.tytul===C&&rzecz(e)&&artOf(e)); if(n) glowne=n; }
+    const bz=[...bazy].sort((x,y)=>y.waga-x.waga).filter(e=>!am||rzecz(e)||!bazy.some(rzecz)), b0=bz.find(e=>duze===rzecz(e))||bz[0];
+    /* „schönen”: rzadki czasownik i odmieniony przymiotnik; wygrywa słowo wyraźnie ważniejsze */
+    const wolBaze=b0&&(!glowne||(glowne.tytul!==kol[0]&&!duze&&form.some(f=>f.tytul===kol[0]))||(b0.waga>glowne.waga*2&&!glowne.tylkoMn&&low(b0.tytul)!==low(glowne.tytul)));
+    const wybr=wolBaze?b0:glowne;
+    if(wybr){
+      const inne=[]; [glowne,b0,...hasl,...bz].forEach(e=>{ if(e&&pelne(e)!==pelne(wybr)&&!inne.some(x=>pelne(x)===pelne(e))) inne.push(e); });
+      const alts=await Promise.all(inne.slice(0,3).map(async e=>({de:pelne(e),plural:rzecz(e)&&!e.tylkoMn?e.plural:'',pl:await poPolsku(e.tytul,e.pos)||e.pl,opis:OPIS[e.pos]||''})));
+      return gotowe(wybr,wolBaze?odm(wybr):'',alts);
+    }
+    /* 2. odmiana, której nie ma jako osobnego hasła */
+    const rd=rdzenie(low(w)), jest=await istnieja(rd.flatMap(r=>duze?[cap(r),r]:[r,cap(r)])), kand=(await hasla([...jest].slice(0,20))).flat().filter(e=>!e.forma&&pasuje(e,w)).sort((x,y)=>(duze?rzecz(y)-rzecz(x):0)||y.waga-x.waga);
+    if(kand[0]) return gotowe(kand[0],odm(kand[0]),[]);
+    /* literówki: własne słówka, wyszukiwarka z tolerancją błędów, brakujące umlauty */
+    const max=w.length<5?1:2, znane=new Map(); const dodaj=(de,pl='')=>{ const g=goly(de).replace(/^sich /,''); if(/\s/.test(g)) return; const o=odl(g,w); if(o<=max&&low(g)!==low(w)&&(!znane.has(low(g))||pl)) znane.set(low(g),{de,pl,o,g}); };
+    allWords().forEach(x=>x.de&&!x.u&&dodaj(x.de,x.pl));
+    const f=await Promise.allSettled([get('de','action=opensearch&profile=fuzzy&limit=10&search='+encodeURIComponent(w)),istnieja([...new Set([C,D].flatMap(x=>[...x].flatMap((c,i)=>({a:['ä'],o:['ö'],u:['ü'],A:['Ä'],O:['Ö'],U:['Ü']}[c]||[]).map(y=>x.slice(0,i)+y+x.slice(i+1))).concat(x.includes('ss')?[x.replace('ss','ß')]:[],/ae|oe|ue/.test(x)?[x.replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü')]:[])))])]);
+    const tyt=[...(f[0].value?.[1]||[]),...(f[1].value||[])].filter(t=>!/\s/.test(t)&&odl(t,w)<=max&&!znane.has(low(t))).sort((a,b)=>odl(a,w)-odl(b,w)).slice(0,6);
+    for(const e of (await hasla(tyt)).flat()){ const x=e.forma?(await hasla([e.baza]))[0].find(y=>!y.forma):e; if(x&&odl(e.tytul,w)<=max) znane.set(low(e.forma?e.tytul:x.tytul),{de:pelne(x),pl:'',o:odl(e.tytul,w)+(duze===rzecz(x)?0:.3),g:x.tytul,pos:x.pos,dpl:x.pl}); }
+    const sug=[...znane.values()].sort((a,b)=>a.o-b.o).filter((x,i,a)=>a.findIndex(y=>low(y.de)===low(x.de))===i);
+    /* 3. złożenie: Skitourenausrüstung → die Ausrüstung; pierwszy człon też musi być słowem */
+    if((duze||w.length>9)&&w.length>7&&!(sug[0]&&sug[0].o<=1)){
+      const l=low(w), kon=[]; for(let i=3;i<=l.length-4;i++) kon.push(i);
+      const ok=await istnieja(kon.map(i=>cap(l.slice(i))));
+      for(const i of kon.filter(i=>ok.has(cap(l.slice(i)))).slice(0,4)){
+        const pocz=l.slice(0,i), czl=[pocz,pocz.replace(/(es|en|s|n|e)$/,''),pocz+'en',pocz+'e'].filter(x=>x.length>2);
+        if(!(await istnieja(czl.flatMap(x=>[cap(x),x]))).size) continue;
+        let e=(await hasla([cap(l.slice(i))]))[0].find(x=>rzecz(x)||x.forma), note=''; if(!e) continue;
+        if(e.forma){ e=(await hasla([e.baza]))[0].find(x=>rzecz(x)); note=', z liczby mnogiej'; } if(!e||!artOf(e)) continue;
+        const t=cap(pocz+low(e.tytul));
+        return {state:'ok',de:artOf(e)+' '+t,title:t,art:artOf(e),alt:[],pos:'Substantiv',plural:e.plural?cap(pocz+low(e.plural)):'',pl:'',src:'',note:`rodzajnik jak „${pelne(e)}”${note}`,u:true,alts:sug.slice(0,2).map(x=>({de:x.de,pl:x.pl,opis:''}))};
       }
-      let suggest='';
-      try{ const s=await get('action=query&list=search&srlimit=1&srinfo=suggestion&srprop=&srsearch='+encodeURIComponent(w)); suggest=s.query?.searchinfo?.suggestion||''; }catch(e){}
-      return cache[key]={state:'none',suggest};
-    }catch(e){ return {state:'offline'}; }
+    }
+    const s=await Promise.all(sug.slice(0,3).map(async x=>({de:x.de,pl:x.pl||await poPolsku(x.g,x.pos)||x.dpl||''})));
+    return {state:'none',suggest:s};
   }
-  /* zmiana pisowni własnego słówka (np. po dopisaniu rodzajnika); scala z istniejącym o tej samej pisowni */
+  async function slowo(raw){
+    const k=raw.trim(); if(cache.has(k)) return cache.get(k);
+    try{ const r=await rozpoznaj(k); cache.set(k,r); return r; }catch(e){ return {state:'offline'}; }
+  }
+  /* zgodność z resztą apki (tłumacz na zaznaczenie) */
+  async function dictCheck(word){ const r=await slowo(word); return r.state==='ok'?r:r.state==='none'?{state:'none',suggest:r.suggest[0]?goly(r.suggest[0].de):''}:{state:'offline'}; }
+
+  /* zmiana pisowni własnego słówka; scala z istniejącym o tej samej pisowni */
   function renameCustom(w,de){
-    const dup=S.custom.find(x=>x!==w&&fold(x.de)===fold(de));
-    delete BY_ID[w.id];
+    const dup=S.custom.find(x=>x!==w&&low(x.de)===low(de));
+    if(BY_ID[w.id]===w) delete BY_ID[w.id];
     if(dup){ S.custom=S.custom.filter(x=>x!==w); if(!dup.pl&&w.pl) dup.pl=w.pl; save(); return dup; }
-    w.de=de; w.id='my:'+de; BY_ID[w.id]=w; indexWord(w); save(); return w;
+    const id='my:'+de; if(S.srs[w.id]&&id!==w.id){ S.srs[id]??=S.srs[w.id]; delete S.srs[w.id]; }
+    w.de=de; w.id=id; BY_ID[w.id]=w; indexWord(w); save(); return w;
   }
-  function removeCustom(w){ delete BY_ID[w.id]; S.custom=S.custom.filter(x=>x!==w); save(); }
-  Object.assign(window,{dictCheck,renameCustom,removeCustom});
+  /* S.gone: usunięte słówka, żeby wspólna baza nie dokładała ich z powrotem */
+  function removeCustom(w,slad=true){ if(BY_ID[w.id]===w) delete BY_ID[w.id]; S.custom=S.custom.filter(x=>x!==w); const c=S.srs[w.id]; delete S.srs[w.id]; if(slad&&w.de) (S.gone ||= {})[low(w.de)]=1; save(); return c; }
+  /* usunięcie jednym dotknięciem, z „Cofnij” przez kilka sekund */
+  function usunSlowko(w,po=()=>{}){
+    const c=removeCustom(w); po();
+    snack('Usunięte: '+(w.de||w.pl),'Cofnij',()=>{ S.custom.push(w); BY_ID[w.id]=w; if(c) S.srs[w.id]=c; if(S.gone) delete S.gone[low(w.de)]; save(); po(); });
+  }
+  on('route',()=>$('#snack')?.remove());
+  let st=null;
+  function snack(txt,btn,f){ $('#snack')?.remove(); clearTimeout(st); document.body.insertAdjacentHTML('beforeend',`<div id="snack" role="status"><span>${esc(txt)}</span><button>${esc(btn)}</button></div>`);
+    $('#snack button').onclick=()=>{ $('#snack').remove(); f(); }; st=setTimeout(()=>$('#snack')?.remove(),7000); }
+  Object.assign(window,{slowo,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
 })();
