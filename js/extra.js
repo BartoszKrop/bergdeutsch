@@ -44,7 +44,8 @@ on('done',()=>{
 function sessionBar(){
   $('#sbar')?.remove(); if(!SES || !$('#view .ph')) return;
   const seg=h=>h.replace(/^#?\/?/,'').split('/')[0], away=seg(location.hash)!==seg(SES.steps[SES.i][0]);
-  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span>Trening ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}</span><span>${away?'<button class="mini" id="sback">wróć</button> ':''}<button class="mini" id="sskip">pomiń</button> <button class="mini" id="squit">zakończ</button></span></div>`);
+  /* jedna linia także przy 320 px: nazwa etapu, „pomiń”, reszta pod „…” */
+  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span class="sname">${SES.i+1}/${SES.steps.length} ${SES.steps[SES.i][1]}</span><button class="mini" id="sskip">pomiń</button><details class="menu-more"><summary class="mini" aria-label="Więcej opcji treningu">…</summary><div>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="squit">zakończ trening</button></div></details></div>`);
   if(away) $('#sback').onclick=resumeSession;
   $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{endSession();$('#sbar').remove();};
 }

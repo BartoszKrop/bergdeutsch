@@ -15,7 +15,9 @@ const buzz=p=>navigator.userActivation?.hasBeenActive!==false && navigator.vibra
 /* ---------- punkty i ciąg poprawnych ---------- */
 let combo=0;
 function climb(n){ S.xp+=n; const d=today(); S.xpd[d]=(S.xpd[d]||0)+n; save(); }
-function showCombo(){ let e=$('#combo'); if(!e){ e=document.createElement('div'); e.id='combo'; document.body.append(e); }
+function showCombo(){ let e=$('#combo'); if(!e){ e=document.createElement('div'); e.id='combo'; }
+  /* siedzi w nagłówku ekranu, w przepływie strony, więc niczego nie zasłania */
+  const host=$('#view .ph')||document.body; if(e.parentNode!==host) host.append(e);
   e.hidden=combo<3; e.textContent=combo+' z rzędu'+(combo>=10?' · punkty ×2':''); }
 function answered(ok){
   combo=ok?combo+1:0; showCombo();
@@ -25,6 +27,8 @@ function answered(ok){
 }
 function gev(k){ S.st[k]=(S.st[k]||0)+1; save(); }
 on('answer',answered);
+new MutationObserver(()=>{ if(combo>=3) showCombo(); }).observe(view,{childList:true});
+on('route',()=>{ const e=$('#combo'); if(e) e.hidden=true; });
 on('track',(n,just)=>{ climb(n);
   if(just && streak()%7===0 && S.freeze<2){ S.freeze++; toast('Zarobione zamrożenie serii.'); save(); } });
 

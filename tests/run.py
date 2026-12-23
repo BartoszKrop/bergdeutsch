@@ -297,6 +297,7 @@ def kontynuuj(new):
     assert app.text('#start') == 'Kontynuuj' and '2/' in app.text('.today')
     app.click('#start')
     assert '2/' in app.text('#sbar')
+    app.click('#sbar .menu-more>summary')
     app.click('#squit')
     app.go('start')
     assert app.text('#start') == 'Zaczynamy'
