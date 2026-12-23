@@ -35,6 +35,14 @@
     if(!l.length) throw new Error('pusto');
     MEM={kiedy:Date.now(),l}; return l;
   }
+  /* pytania zależą od programu, nie od treści odcinka (nagrania nikt tu wcześniej nie słucha) */
+  const PYTANIA={
+    komentarze:['Worum geht es in diesem Kommentar?','Welche Meinung vertritt die Person, die kommentiert?','Mit welchen Argumenten oder Beispielen begründet sie ihre Meinung?','Sehen Sie das auch so? Warum (nicht)?'],
+    gospodarka:['Welches Wirtschaftsthema wird behandelt?','Welche Zeitungen werden zitiert?','Welche Positionen vertreten sie, und worin unterscheiden sie sich?','Welche Folgen für Firmen oder Verbraucher werden genannt?'],
+    prasa:['Welches Thema oder welche Themen kommentieren die Zeitungen?','Welche Zeitungen werden zitiert?','Welche Zeitung ist dafür, welche dagegen, und warum?','Welches Argument überzeugt Sie am meisten?'],
+    nauka:['Was wurde untersucht oder entdeckt?','Wer hat daran gearbeitet?','Was ist das wichtigste Ergebnis?','Warum ist das für den Alltag wichtig?'],
+    aktualne:['Was ist passiert?','Wo und wann ist es passiert, und wer ist beteiligt?','Welche Reaktionen werden erwähnt?','Wie könnte es weitergehen?'],
+    leicht:['Was ist passiert?','Wer kommt in der Nachricht vor?','Nennen Sie zwei Einzelheiten, die Sie verstanden haben.','Welches Wort war neu für Sie, und was bedeutet es wohl?']};
   const zrodlo='<p class="muted">Źródło: Deutschlandfunk, © Deutschlandradio. Potrzebny internet.</p>', tyl=()=>S.mode==='sgh'?'slucha':'mow';
   const klucz=x=>String(x.id).slice(-80), znane=x=>(S.radio||[]).includes(klucz(x));
   async function radio(kid='wszystko',nr){
@@ -54,11 +62,13 @@
     view.innerHTML=head(esc(x.t),esc([x.d,x.min].filter(Boolean).join(' · ')),'radio/'+kid)+
       `<div class="card"><audio controls preload="none" src="${esc(x.src)}" id="ra"></audio><div class="row"><button class="btn" id="cof">10 s wstecz</button><button class="btn" id="wol" aria-pressed="false">Wolniej</button></div><p class="note" id="rerr" hidden>Nagranie się nie wczytało. <a href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></p></div>
       ${x.o?`<details class="card"><summary>Opis audycji po niemiecku</summary><p lang="de">${tap(x.o)}</p></details>`:''}
+      <div class="card"><h2>Pytania</h2><p class="muted">Odpowiedz po niemiecku, możesz słuchać kilka razy.</p>${PYTANIA[x.k].map((q,i)=>`<p lang="de">${i+1}. ${q}</p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}"></textarea>`).join('')}<div class="row"><button class="btn" id="pk">Skopiuj odpowiedzi do sprawdzenia</button></div></div>
       <div class="card"><h2>Po odsłuchaniu</h2><p class="muted">Napisz po niemiecku w 2–3 zdaniach: worum geht es, wer kommt vor, was ist neu?</p><textarea id="rt" lang="de" rows="5" aria-label="Streszczenie po niemiecku"></textarea><div class="row"><button class="btn" id="rk">Skopiuj do sprawdzenia</button><button class="btn primary" id="ok">${znane(x)?'Wróć do listy':'Odsłuchane'}</button></div></div>`+zrodlo;
     const a=$('#ra'); a.onerror=()=>$('#rerr').hidden=false; a.onplay=()=>stopSpeak();
     $('#cof').onclick=()=>a.currentTime=Math.max(0,a.currentTime-10);
     $('#wol').onclick=e=>{ const w=a.playbackRate===1; a.playbackRate=a.defaultPlaybackRate=w?.8:1; e.target.textContent=w?'Normalne tempo':'Wolniej'; e.target.setAttribute('aria-pressed',w); };
     $('#rk').onclick=()=>copy(`Sprawdź moje streszczenie audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij.\n\n${$('#rt').value}`);
+    $('#pk').onclick=()=>copy(`Sprawdź moje odpowiedzi do audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij. Opis audycji: ${x.o}\n\n`+PYTANIA[x.k].map((q,i)=>`${i+1}. ${q}\n${$$('[data-q]')[i].value}`).join('\n\n'));
     $('#ok').onclick=()=>{ if(!znane(x)){ S.radio=[...(S.radio||[]),klucz(x)].slice(-200); save(); track(5); } go('radio/'+kid); };
   }
   ROUTES.radio=radio; window.RADIO={czytaj,KANALY};

@@ -147,4 +147,17 @@ Mocne, rozpoznawaj (nie używaj bez znajomości)|Kacke|do bani (łagodniej niż 
 Mocne, rozpoznawaj (nie używaj bez znajomości)|Der Arsch|tyłek, dupek|Der Typ ist ein *Arsch*.|Ten gość to dupek.|Der Unsympath
 Mocne, rozpoznawaj (nie używaj bez znajomości)|Halt die Klappe|zamknij się|*Halt die Klappe*, ich lerne!|Zamknij się, uczę się!|Sei still
 Mocne, rozpoznawaj (nie używaj bez znajomości)|Blöd|głupi|Das ist echt *blöd* gelaufen.|To naprawdę głupio wyszło.|Dumm
+Czasowniki potoczne|Schnallen|ogarniać, kumać|Ich *schnalle* das nicht.|Nie ogarniam tego.|verstehen
+Czasowniki potoczne|Pennen|spać, kimać|Ich will nur noch *pennen*.|Chcę już tylko spać.|schlafen
+Czasowniki potoczne|Schnorren|sępić, wyciągać od kogoś|Darf ich eine Gabel *schnorren*?|Mogę wysępić widelec?|sich etwas erbitten
+Czasowniki potoczne|Latschen|człapać, łazić|Wir sind ewig durch die Stadt *latschen* gewesen.|Łaziliśmy po mieście całą wieczność.|gehen
+Oceny: super i słabo|Bombe|sztos, rewelacja|Das Essen war *Bombe*!|Jedzenie było sztos!|hervorragend
+Oceny: super i słabo|Sauber|no i pięknie, brawo|*Sauber*, das hat geklappt.|No i pięknie, udało się.|sehr gut
+Oceny: super i słabo|Lahm|słaby, nudny|Die Party war echt *lahm*.|Impreza była naprawdę nudna.|langweilig
+Powitania i reakcje|Ach so|aha, rozumiem|*Ach so*, jetzt verstehe ich.|Aha, teraz rozumiem.|Jetzt ist mir das klar
+Powitania i reakcje|Kein Plan|nie mam pojęcia|*Kein Plan*, wann der Bus kommt.|Nie mam pojęcia, kiedy będzie autobus.|Ich weiß es nicht
+Powitania i reakcje|Von wegen!|akurat, nic z tych rzeczy|Ruhig? *Von wegen*!|Spokojnie? Akurat!|Ganz und gar nicht
+Impreza, jedzenie, picie|Sich volllaufen lassen|upić się|Er hat sich gestern *volllaufen lassen*.|Wczoraj się upił.|sich betrinken
+Ludzie i relacje|Der Spießer|sztywniak, drobnomieszczanin|Sei nicht so ein *Spießer*.|Nie bądź takim sztywniakiem.|ein sehr konventioneller Mensch
+Pieniądze, praca, uczelnia|Die Penunzen|kasa, forsa|Mir fehlen die *Penunzen*.|Brakuje mi kasy.|das Geld
 `;

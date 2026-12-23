@@ -984,6 +984,8 @@ def biznes_nagrania(new):
     assert app.page.locator('#view a.tile[href="#/biznes/lic/nagr/b3"]').count()==1
     app.go('biznes/lic/nagr/b8'); app.page.wait_for_selector('audio[src="audio/egzamin-sgh-8.mp3"]'); assert app.page.locator('[data-q]').count()==3 and '17.10.2017' in app.text('#view')
     app.go('biznes/lic/nagr/b3'); app.page.wait_for_selector('audio[src="audio/egzamin-sgh-3.mp3"]'); assert app.page.locator('[data-q]').count()==3
+    app.click('#wol'); assert app.js("document.querySelector('#rec').playbackRate") == .8
+    assert app.js("['owoce','pieczywo','kolory','drobiazgi','wiadomosci'].every(d=>WORDS.filter(w=>w.deck===d).length>20)")
     app.go('biznes/lic/nagr')
     app.page.locator('#file').set_input_files(files=[{'name':'MAG_2016_Solider.Wachstumskurs.mp3','mimeType':'audio/mpeg','buffer':b'ID3'+bytes(200)},{'name':'MAG_2016_Nigeria.mp3','mimeType':'audio/mpeg','buffer':b'ID3'+bytes(200)}])
     app.page.wait_for_function('document.querySelectorAll("#view a.tile[href^=\'#/biznes/lic/nagr/\']").length==10', timeout=5000)
@@ -1520,6 +1522,7 @@ def klawiatura_i_radio(new):
     app.go('radio'); app.page.wait_for_selector('#view a.tile'); assert app.page.locator('#view a.tile').count() == 1 and '3:20 min' in app.text('#view a.tile')
     app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra'); assert app.page.get_attribute('#ra', 'src').startswith('https://')
     app.click('#wol'); assert app.js("document.querySelector('#ra').playbackRate") == .8
+    assert app.page.locator('#view textarea[data-q]').count() == 4
     app.click('#ok'); app.page.wait_for_selector('#view a.tile'); assert 'odsłuchane' in app.text('#view a.tile')
     app.page.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body='zle()', content_type='text/javascript'))
     app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/prasa'); app.page.wait_for_selector('#znow')
