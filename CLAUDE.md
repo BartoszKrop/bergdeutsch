@@ -8,3 +8,4 @@ Zasady pracy:
 - PR przez `gh api .../pulls` (GraphQL zablokowane).
 - Przy większych zmianach dopisz znacznik `@@NAZWA` w kodzie i wiersz w `docs/MAP.md`.
 - Język interfejsu: polski. Nie używaj pogrubień w tekstach apki.
+- „Użyj roadmap.md i zrób wszystko, co ma zrobić sonnet medium / sonnet high / opus”: zrób wszystkie niezrobione zadania z tą etykietą z `ROADMAP.md`, według sekcji „Polecenia z etykietą modelu”.
