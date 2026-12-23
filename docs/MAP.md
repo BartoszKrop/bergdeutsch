@@ -23,6 +23,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Zwarty nagłówek ćwiczeń (wróć, pasek, „3 z 10”, menu „…”) | `js/exercise.js` `@@EX-HEADER`, `css/style.css` `@@CSS-EXERCISE` |
 | Lista talii w Słówkach, grupy talii (`grupa` w `addDeck`) | `js/views/words.js` `@@DECK-LIST`, `css/style.css` `@@CSS-DECKS` |
 | Zwijane sekcje Ustawień (karty dokładane z różnych plików przez `render:settings`) | `js/views/settings.js` `@@SETTINGS-GROUPS`, `css/style.css` `@@CSS-SETTINGS` |
+| Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/style.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
 | Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |

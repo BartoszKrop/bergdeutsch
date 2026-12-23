@@ -164,12 +164,29 @@ def wszystkie_trasy_waskie(new):
 
 
 @scenario
+def duzy_tekst(new):
+    """największy rozmiar tekstu przy 320 px: zakładki się nie nachodzą, nic nie wystaje w bok, także tabele gramatyki"""
+    for mode in ('ogolny', 'sgh'):
+        app = new(mode=mode, width=320)
+        app.go('wiecej'); app.click('.sgroup[data-s=wyglad]>summary'); app.page.select_option('#tsize', 'd')
+        assert app.js('getComputedStyle(document.documentElement).fontSize') == '22px'
+        names = app.js('Object.keys(ROUTES)') + ['gramatyka/' + i for i in app.js("[...new Set((window.CH||[]).map(c=>c.id))]")]
+        app.go('gramatyka'); names += app.js("[...document.querySelectorAll('#view a[href^=\"#/gramatyka/\"]')].map(a=>a.getAttribute('href').slice(2))")
+        for name in dict.fromkeys(names):
+            app.go(name)
+            assert app.js('document.documentElement.scrollWidth') <= 320, (mode, name, 'przewijanie w bok')
+            assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).every(a=>a.scrollWidth<=a.clientWidth+1)"), (mode, name, 'zakładki')
+        assert not app.errors, app.errors[:3]
+        app.close()
+
+
+@scenario
 def test_dnia(new):
     app = new()
     app.go('test')
     app.click('#go')
     for i in range(12):
-        app.page.wait_for_function(f"document.querySelector('#view .ph p')?.textContent==='{i + 1} z 12' && !!document.querySelector('[data-o]:not([disabled]), #tt:not([disabled])')")
+        app.page.wait_for_function(f"document.querySelector('#view .ph .cnt')?.textContent==='{i + 1} z 12' && !!document.querySelector('[data-o]:not([disabled]), #tt:not([disabled])')")
         q = app.js(f"(({{kind,right}})=>({{kind,right}}))(testSet(today())[{i}])")
         if q['kind'] == 'type':
             app.page.locator('#tt').fill(q['right'])

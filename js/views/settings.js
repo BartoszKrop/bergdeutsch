@@ -43,6 +43,7 @@ const vSet=()=>{
   <label>Głos niemiecki <select id="voice"><option value="">Automatycznie</option>${voices.filter(v=>/^de/.test(v.lang)).map(v=>`<option value="${esc(v.name)}" ${v.name===S.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
   <label class="switch"><input type="checkbox" id="auto" ${S.autoRate?'checked':''}> <span>Przyspieszaj mowę, gdy dobrze idzie ze słuchu</span></label>
   <label>Motyw<select id="theme">${[['auto','jak w systemie'],['light','jasny'],['dark','ciemny']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>Rozmiar tekstu<select id="tsize">${[['n','normalny'],['w','większy'],['d','duży']].map(([v,n])=>`<option value="${v}" ${(S.textSize||'n')===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
   <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div><p class="muted" id="persist">${persistText()}</p></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
@@ -51,6 +52,7 @@ const vSet=()=>{
   $('#voice').onchange=e=>{S.voice=e.target.value;save();speak('So klingt diese Stimme.');};
   $('#auto').onchange=e=>{S.autoRate=e.target.checked;save();};
   $('#rate').onchange=e=>{S.rate=+e.target.value;save();speak('So klingt das jetzt.');};
+  $('#tsize').onchange=e=>{S.textSize=e.target.value;save();applyTheme();};
   $('#theme').onchange=e=>{S.theme=e.target.value;save();applyTheme();};
   $('#exp').onclick=downloadBackup;
   askPersist?.then(()=>{ const el=$('#persist'); if(el) el.textContent=persistText(); });
@@ -68,7 +70,7 @@ const sel=(s)=>view.querySelector(s)?.selectedOptions[0]?.textContent||'';
 function settingsNow(k){
   if(k==='nauka') return `cel ${S.goal} · ${S.sesLen} min · ${S.mode==='sgh'?'biznesowy':'codzienny'}`;
   if(k==='dzwiek') return `tempo ${(+S.rate).toFixed(2).replace(/0$/,'')} · głos ${S.voice?S.voice.split(' ')[0]:'automatyczny'}${S.sound?' · dźwięki':''}`;
-  if(k==='wyglad') return sel('#theme');
+  if(k==='wyglad') return `${sel('#theme')} · tekst ${sel('#tsize')}`;
   if(k==='kopia') return S.lastBackup>1?'ostatnia kopia '+new Date(S.lastBackup).toLocaleDateString('pl-PL',{day:'numeric',month:'short'}):'brak kopii';
   if(k==='profil') return (ME?.name||'')+(ME?.pin?' · z PIN-em':'');
   return view.querySelector('#ver')?.textContent.replace('Wersja ','')||'';
@@ -78,7 +80,7 @@ function groupSettings(){
   const $v=s=>view.querySelector(s), card=s=>$v(s)?.closest('section'), label=s=>$v(s)?.closest('label');
   const main=card('#goal'); if(!main) return;
   const where=new Map(), put=(k,...els)=>els.forEach(el=>el&&!where.has(el)&&where.set(el,k));
-  put('wyglad',label('#theme'));
+  put('wyglad',label('#theme'),label('#tsize'));
   put('dzwiek',label('#rate'),label('#voice'),label('#auto'),label('#snd'),$v('[data-say^="Grüezi"]'));
   put('nauka',label('#goal'),label('#seslen'),card('#modebtn'),card('#newN'),card('#remind'),card('a[href="#/import"]'));
   put('kopia',card('#imp'),card('#ghtk'));

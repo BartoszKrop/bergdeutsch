@@ -62,7 +62,7 @@ Kierunek: intuicyjnie, czytelnie, bez legend i infantylności. Kolor tylko tam, 
 - [x] 2026-12-23 P14. `[sonnet high]` Ustawienia: prawie 4 ekrany. Zwijane sekcje: Nauka, Dźwięk, Wygląd, Kopia i synchronizacja, Profil, O aplikacji. Każda pokazuje w zwiniętym wierszu bieżącą wartość. „Wyloguj” i „Usuń profil” na końcu, nie jako główny przycisk.
 - [x] 2026-12-23 P15. `[sonnet high]` „Mów” ma 11 kafelków. Trzy grupy: Rozmowa, Słuchanie, Wymowa. Usuń powtórzenia (dyktando i wymowa są też w Ćwiczeniach): jedno miejsce docelowe, stare adresy przekierowują.
 - [x] 2026-12-23 P16. `[sonnet high]` Porcje powtórek. `vFiszki('due')` daje wszystko naraz („1 z 110”), co zniechęca i blokuje pierwszy etap treningu. Porcja 20 (do ustawienia: 10, 20, 40, wszystko), najpierw najbardziej zaległe i najczęściej mylone. Na końcu „Jeszcze 20 (zostało 70)”. W treningu dnia jedna porcja. Przy zaległości ponad 60 trening dodaje mniej nowych słówek.
-- [ ] P17. `[sonnet high]` Rozmiar tekstu w Ustawieniach (normalny, większy, duży). Przy 22 px zakładki dolnego paska nachodzą na siebie; popraw to. Sprawdź tabele gramatyki przy 320 px w największym rozmiarze.
+- [x] 2026-12-23 P17. `[sonnet high]` Rozmiar tekstu w Ustawieniach (normalny, większy, duży). Przy 22 px zakładki dolnego paska nachodzą na siebie; popraw to. Sprawdź tabele gramatyki przy 320 px w największym rozmiarze.
 
 ### Opus: wygląd i hierarchia (po P1–P17)
 
