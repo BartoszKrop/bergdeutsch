@@ -68,12 +68,14 @@ function bigShow(de,pl){
   o.innerHTML=`<div><p class="bs-de">${esc(de)}</p><p class="muted">${esc(pl)}</p><div class="row center">${say(de,'Odtwórz')}<button class="btn">Zamknij</button></div></div>`;
   document.body.append(o); $('.btn',o).onclick=()=>o.remove();
 }
+// @@PHRASES: Rozmówki w dwóch działach: Na miejscu i Randka
 const vPhrases=()=>{
-  const all=PHRASES.map(([n,t])=>[n,lines(t)]);
-  view.innerHTML=head('Rozmówki','Na szybko, gdy trzeba coś powiedzieć teraz. „Pokaż” wyświetla zdanie na cały ekran. Numery alarmowe: 112 (ogólny), 144 (pogotowie).')+
-  `<input class="search" id="q" placeholder="Szukaj…"><div id="list"></div>`;
+  const dz=[['Na co dzień',PHRASES.map(([n,t])=>[n,lines(t)])],['Randka',window.RANDKA_GRUPY||[]]];
+  view.innerHTML=head('Rozmówki','Gotowe zdania na szybko. „Pokaż” wyświetla zdanie na cały ekran. Alarmowe: 112, pogotowie 144.')+
+  `<input class="search" id="q" placeholder="Szukaj…" aria-label="Szukaj zwrotu"><div id="list"></div>`;
   const draw=()=>{const q=fold($('#q').value);
-    $('#list').innerHTML=all.map(([n,ls],i)=>{const f=ls.filter(([a,b])=>fold(a+' '+b).includes(q)); return f.length?`<details class="card" ${q||i===0?'open':''}><summary><b>${n}</b></summary><ul class="words">${f.map(([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`).join('')}</ul></details>`:'';}).join('')||'<p class="muted">Brak wyników.</p>';
+    $('#list').innerHTML=dz.map(([t,gr])=>{ const x=gr.map(([n,ls])=>{const f=ls.filter(([a,b])=>fold(a+' '+b).includes(q)); return f.length?`<details class="card" ${q?'open':''}><summary><b>${n}</b></summary><ul class="words">${f.map(([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`).join('')}</ul></details>`:'';}).join('');
+      return x?`<h2 class="menuh">${t}</h2>${x}${t==='Randka'&&!q?`<div class="list">${tile('#/randka/odpowiedzi','Co odpowiesz?','Ktoś coś mówi, wybierasz odpowiedź')}${tile('#/dialogi/randka-kawa','Dialog: pierwsza randka','Rozmowa z podziałem na role')}</div>`:''}`:''; }).join('')||'<p class="muted">Nic nie znalazłem.</p>';
     $$('[data-big]').forEach(x=>x.onclick=()=>bigShow(x.dataset.big,x.dataset.pl));};
   $('#q').oninput=draw; draw();
 };

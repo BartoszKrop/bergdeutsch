@@ -34,7 +34,7 @@
     const s=document.createElement('small'); s.className='muted'; s.textContent=' · '+src; p.appendChild(s);
     let word=t;
     if(!/\s/.test(t) && typeof dictCheck==='function'){ const d=await dictCheck(t); if(!panel||$('.de',panel).textContent!==t) return;
-      if(d.state==='ok'){ word=d.art?d.art+' '+d.title:d.title; $('.de',panel).textContent=word; s.textContent+=d.art?' · rodzajnik ze słownika':''; }
+      if(d.state==='ok'){ word=d.de; $('.de',panel).textContent=word; if(d.pl){ tr=d.pl; b.textContent=tr; s.textContent=' · słownik'; } }
       else if(d.state==='none') s.textContent+=' · nie znalazłem takiego słowa w słowniku'+(d.suggest?' (czy chodziło o: '+d.suggest+'?)':''); }
     if(t.split(/\s+/).length<=4){ const add=$('#tradd',panel); add.hidden=false; add.onclick=()=>{ addCustom(word,tr,ctx); toast('Dodano do Moich słówek'); add.disabled=true; }; }
   }
