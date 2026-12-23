@@ -53,7 +53,7 @@ Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przycisk
 - Przyciski `.btn.primary` muszą mieć tło także bez `color-mix`.
 
 ## Testy i wdrożenie
-- Testy: `python3 tests/run.py` (Playwright + Chromium). Znane, stare niepowodzenia: `cwiczenie_zdania` (timeout) i `import_docx`.
+- Testy: `python3 tests/run.py` (Playwright + Chromium). Cały zestaw ma przechodzić bez błędów.
 - Przepływ: gałąź → commit → push → PR przez `gh api repos/BartoszKrop/bergdeutsch/pulls` (GraphQL jest zablokowane, `gh pr create` nie zadziała) → merge.
 
 - `python3 tools/where.py [fragment]` wypisuje wszystkie znaczniki `@@` oraz działy i nagłówki kompendium z numerami linii (np. `where.py quiz`, `where.py wo(r)`). Zacznij od tego zamiast czytać cały plik, potem otwórz tylko wskazany zakres (`sed -n 100,140p`).

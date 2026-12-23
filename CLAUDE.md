@@ -4,7 +4,7 @@ Przeczytaj `docs/MAP.md` (mapa kodu, gdzie czego szukać) zamiast przeglądać c
 
 Zasady pracy:
 - Po zmianie plików podbij wersję `V` w `sw.js` (nowy plik dopisz też do `FILES` i `index.html`).
-- Uruchom `python3 tests/run.py`; znane stare błędy: `cwiczenie_zdania`, `import_docx`.
+- Uruchom `python3 tests/run.py`; ma przejść bez błędów.
 - PR przez `gh api .../pulls` (GraphQL zablokowane).
 - Przy większych zmianach dopisz znacznik `@@NAZWA` w kodzie i wiersz w `docs/MAP.md`.
 - Język interfejsu: polski. Nie używaj pogrubień w tekstach apki.

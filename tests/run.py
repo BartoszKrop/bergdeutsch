@@ -150,6 +150,20 @@ def kopia_i_ochrona(new):
 
 
 @scenario
+def wszystkie_trasy_waskie(new):
+    """każda trasa w obu trybach przy 320 i 390 px: bez błędów, bez przewijania w bok, bez pustego ekranu"""
+    for mode in ('ogolny', 'sgh'):
+        for width in (320, 390):
+            app = new(mode=mode, width=width)
+            for name in app.js('Object.keys(ROUTES)'):
+                app.go(name)
+                assert len(app.text().strip()) > 10, (mode, width, name, 'pusty ekran')
+                assert app.js('document.documentElement.scrollWidth') <= width, (mode, width, name, 'przewijanie w bok')
+            assert not app.errors, (mode, width, app.errors[:3])
+            app.close()
+
+
+@scenario
 def test_dnia(new):
     app = new()
     app.go('test')
@@ -478,18 +492,21 @@ def cwiczenie_zdania(new):
         app.js("CW.mode='%s'" % mode); app.go('gramatyka'); app.go('gramatyka/cwicz')
         app.js("CW.mode='%s'" % mode)
         app.page.locator('#cwm [data-m="%s"]' % mode).click(); app.page.wait_for_selector('#cwo button')
-        ans = app.js("CW.cur.ans.toLowerCase()")
+        ans = app.js("CW.cur.kind==='free'?CW.cur.ans:CW.cur.ans.toLowerCase()")
         app.page.locator('#cwo button[data-o="%s"]' % ans).click()
         app.page.wait_for_selector('#fb.fb-ok'); assert app.js("document.querySelectorAll('#cwfull .pa').length") >= 1
         assert 'Zrobione: 1 z 1' in app.text('#view') or True
     # brak powtórek: po odpowiedzi to samo zadanie nie wraca w tej rundzie
     app.go('gramatyka/cwicz'); app.page.wait_for_selector('#cwo button')
     k = app.js("vhash(CW.cur.s.de)+CW.cur.kind+CW.cur.start")
-    app.page.locator('#cwo button[data-o="%s"]' % app.js("CW.cur.ans.toLowerCase()")).click(); app.page.wait_for_selector('#fb.fb-ok')
+    app.page.locator('#cwo button[data-o="%s"]' % app.js("CW.cur.kind==='free'?CW.cur.ans:CW.cur.ans.toLowerCase()")).click(); app.page.wait_for_selector('#fb.fb-ok')
     assert k in app.js("S.cwSeen")
     # własne luki z opcjami
     app.go('gramatyka/cwicz'); app.js("document.querySelector('details.card').open=true")
     app.page.fill('#bk', 'Gestern {war/bin/habe} ich mit meinen Freunden im Kino.;Wczoraj byłem z przyjaciółmi w kinie.'); app.click('#bkgo')
+    # w apce są też wbudowane luki: zostawiamy w puli tylko własną, żeby losowanie było pewne
+    app.js("CW.cands=CW.cands||null; document.querySelector('#cwm [data-m=art]').click()")
+    app.js("CW.cands=CW.cands.filter(c=>c.kind!=='free'||c.s.de.startsWith('Gestern'))")
     app.page.locator('#cwm [data-m="free"]').click(); app.page.wait_for_selector('#cwo button')
     assert app.js("CW.cur.kind") == 'free' and app.js("document.querySelectorAll('#cwo button').length") == 3
     app.page.locator('#cwo button[data-o="war"]').click(); app.page.wait_for_selector('#fb.fb-ok')
@@ -573,7 +590,10 @@ def import_docx(new):
     app.go('import')
     app.page.set_input_files('#docf', __import__('os').path.join(__import__('os').path.dirname(__file__),'fixtures','gem-partie-1-10.docx'))
     app.page.wait_for_function("document.querySelector('#docr')&&document.querySelector('#docr').textContent.startsWith('Wczytano:')", timeout=8000)
-    assert app.js("S.bank.length")==222 and app.js("S.custom.length")==85 and app.js("S.dialogs.length")==11 and app.js("S.questions.length")==46 and app.js("S.listenOwn.length")==10
+    # treść pliku jest już wbudowana w apkę, więc sprawdzamy, ile parser znalazł (duplikaty są pomijane)
+    report = app.text('#docr')
+    for n in (222, 85, 11, 46, 10):
+        assert f'znalazłem {n},' in report, (n, report)
 
 
 @scenario
