@@ -58,7 +58,7 @@ function level(lv){
   let html=head(f.name,f.note,'biznes')+
     `<details class="card"><summary>Jak wygląda egzamin</summary>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details>`+
     `<a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a><h2>Część pisemna</h2>`+
-    grid(tile(`#/${b}/sluch`,'Słuchanie','Nagranie i pytania')+tile(`#/${b}/nagr`,'Moje nagrania','Własne mp3 z odtwarzaczem')+tile(`#/${b}/luki`,'Luki w tekście','10 luk, 15 słów')+
+    grid(tile(`#/${b}/sluch`,'Słuchanie','Nagranie i pytania')+tile(`#/${b}/nagr`,'Nagrania z egzaminów','Nagrania od lektorki i własne mp3')+tile(`#/${b}/luki`,'Luki w tekście','10 luk, 15 słów')+
       tile(`#/${b}/stresz`,'Streszczenie','Polski artykuł, niemiecki tekst')+tile(`#/${b}/pisma`,'Pisma','Wzory, zwroty i zadania'))+
     '<h2>Część ustna</h2>'+
     grid(tile(`#/${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz')+tile(`#/${b}/tematy`,'Tematy i pytania',E.topics.length+' tematów gospodarczych')+
@@ -289,12 +289,12 @@ const idbDo=(mode,f)=>idb().then(db=>new Promise((ok,no)=>{ const t=db.transacti
 const presetFor=name=>(E.recQs.find(p=>p.match.test(name))||E.recQs[E.recQs.length-1]).id;
 async function recView(lv,id){
   const b=`biznes/${lv}`;
-  let all; try{ all=await idbDo('readonly',s=>s.getAll()); }catch(e){ view.innerHTML=head('Moje nagrania','',b)+'<p class="note">Ta przeglądarka nie pozwala zapisać plików na urządzeniu.</p>'; return; }
+  let all; try{ all=await idbDo('readonly',s=>s.getAll()); }catch(e){ view.innerHTML=head('Nagrania z egzaminów','',b)+'<p class="note">Ta przeglądarka nie pozwala zapisać plików na urządzeniu.</p>'; return; }
   const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,qs:bi.qs,builtin:true}:all.find(r=>r.id===+id);
   if(!x){
-    view.innerHTML=head('Moje nagrania','Nagrania od lektorki oraz Twoje własne pliki mp3 (zostają tylko na tym urządzeniu).',b)+
+    view.innerHTML=head('Nagrania z egzaminów','Nazwy jak w plikach od lektorki. Możesz dodać własne mp3, zostaną tylko na tym urządzeniu.',b)+
       `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
-      grid(shuffle(E.recFiles).map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),'<em class="tag real">Z materiałów</em> '+esc(f.qs?'3 pytania z wzorcowymi odpowiedziami':E.recQs.find(p=>p.id===f.preset).title))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title))).join(''))+
+      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),'<em class="tag real">Z materiałów</em> '+esc(f.opis))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title))).join(''))+
       '<p class="muted">'+esc(E.recSource)+'</p>';
     $('#file').onchange=async e=>{ for(const f of e.target.files) await idbDo('readwrite',s=>s.add({name:f.name,blob:f,preset:presetFor(f.name)}));
       toast('Dodano: '+e.target.files.length); recView(lv); };
@@ -354,7 +354,7 @@ function sghPart(kind){
     pisemna:['Część pisemna','Każde wejście to inny, losowy przykład.',
       [r('luki','Luki w tekście','10 luk, 15 słów do wyboru'),r('stresz','Streszczenie','Polski artykuł, niemiecki tekst'),r('pisma','Pisma','Anfrage, Mängelrüge, Angebot i odpowiedzi'),[`${b}/proba`,'Próbny egzamin','Całość na czas, jeśli masz ochotę']]],
     slucha:['Słuchanie','Każde wejście to inny, losowy przykład.',
-      [r('sluch','Zadania ze słuchania','Nagranie i pytania'),r('nagr','Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami'),[`${b}/nagr`,'Moje nagrania','Wszystkie nagrania i Twoje własne mp3'],['radio','Radio','Nowe audycje Deutschlandfunk']]]
+      [r('sluch','Zadania ze słuchania','Nagranie i pytania'),[`${b}/nagr`,'Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami i Twoje własne mp3'],['radio','Radio','Krótkie audycje Deutschlandfunk']]]
   }[kind];
   view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="list">${T[2].map(([h,t,d])=>ptile('#/'+h,t,d)).join('')}</div>`;
 }
