@@ -38,7 +38,8 @@
     ucz:{name:'Ucz się', sub:'Słówka, zdania i zasady.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'), items:{
       gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', dodaj:'Wpisz słówko, Enter, następne', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne',
       slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
-    mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
+    mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg,
+      parts:[['Rozmowa',['historia','namiejscu','rozmowki','dialogi','sym']],['Słuchanie',['sluchanie','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{
       historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
@@ -59,9 +60,13 @@
     + `<b class="side">${GROUPS.profil.name}</b>`+Object.keys(GROUPS.profil.items).map(id=>link(id,'side')).join(''); };
   buildNav();
 
+  const menu=list=>`<div class="menu">${list.map(([id,d])=>
+    `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
-    view.innerHTML=head(x.name,x.sub)+`<div class="menu">${itemsOf(g).map(([id,d])=>
-      `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
+    const all=itemsOf(g);
+    view.innerHTML=head(x.name,x.sub)+(x.parts
+      ? x.parts.map(([name,ids])=>`<h2 class="menuh">${name}</h2>`+menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))).join('')
+      : menu(all));
   };
 
   // profil: kółko z pierwszą literą imienia w prawym górnym rogu

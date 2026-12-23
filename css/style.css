@@ -383,4 +383,4 @@ body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:calc(var(
 .sgroup>div>section:first-child{border-top:0;padding-top:0}
 .sgroup h2{font-size:1rem;margin-bottom:6px}
 .sfoot{margin-top:18px}
-
+.menuh{font-size:1.05rem;margin:18px 0 8px}.menuh:first-of-type{margin-top:4px}

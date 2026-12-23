@@ -376,6 +376,19 @@ def ustawienia_sekcje(new):
 
 
 @scenario
+def mow_grupy(new):
+    app = new()
+    app.go('mow')
+    assert app.js("[...document.querySelectorAll('#view .menuh')].map(x=>x.textContent)") == ['Rozmowa', 'Słuchanie', 'Wymowa']
+    assert app.page.locator('#view .menu a.tile').count() == 11
+    app.go('cwicz')
+    assert 'Dyktando' not in app.text('#view') and 'Wymowa' not in app.text('#view')
+    for old, newr in (('cwicz/sluch', '#/dyktando'), ('cwicz/mowa', '#/wymowa')):
+        app.go(old); app.page.wait_for_timeout(200)
+        assert app.js('location.hash') == newr, old
+
+
+@scenario
 def kontynuuj(new):
     app = new()
     app.go('start')

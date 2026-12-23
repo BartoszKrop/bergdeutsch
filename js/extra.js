@@ -21,13 +21,13 @@ function planSteps(mins){
   if(dueWords().length) steps.push(['fiszki/due','Powtórki']);
   steps.push(['fiszki/new','Nowe słówka']);
   if(mins>=15) steps.push(['tlumacz/mix','Tłumaczenia']);
-  steps.push([ex==='liczby'?'liczby':'cwicz/'+ex,'Ćwiczenie']);
+  steps.push([ex==='liczby'?'liczby':ex==='sluch'?'dyktando':'cwicz/'+ex,'Ćwiczenie']);
   if(mins>=20) steps.push(['dialogi/'+d,'Dialog']);
   if(mins>=40) steps.push(['sym','Symulacja rozmowy'],['mowienie','Mówienie']);
   return steps;
 }
 let SES=null;
-try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()) SES=x; }catch(e){}
+try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; } }catch(e){}
 function keepSession(){ try{ SES?sessionStorage.setItem(SES_KEY,JSON.stringify(SES)):sessionStorage.removeItem(SES_KEY); }catch(e){} }
 function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0}; keepSession(); go(SES.steps[0][0]); }
 function resumeSession(){ go(SES.steps[SES.i][0]); }

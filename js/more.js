@@ -75,13 +75,6 @@ const EX={
       choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ if(!ok) rate(w.id,0,true); else if(S.artq) delete S.artq[w.id]; end(ok,`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
     }});
   }},
-  sluch:{n:'Dyktando',d:'posłuchaj i zapisz, co słyszysz',run:()=>{
-    const items=shuffle(DLG.flatMap(d=>d.lines).filter(l=>tokens(l.de).length<9)).slice(0,8);
-    quizRun({title:'Dyktando',back:'cwicz',items,render:(box,l,end)=>{
-      typed(box,`<div class="row"><button class="btn" data-say="${esc(l.de)}">▶ Odtwórz</button><button class="btn" data-say="${esc(l.de)}" data-slow="1">Wolno</button></div>`,[l.de],end,()=>`<p class="muted">${esc(l.pl)}</p>`);
-      speak(l.de);
-    }});
-  }},
   pary:{n:'Pary',d:'połącz słówka na czas',run:deck=>{
     const ws=pick(deck,w=>true,6); if(ws.length<2) return done('Za mało słówek','Dodaj więcej słówek do tej talii.','cwicz');
     view.innerHTML=head('Pary','Dotknij słowa po niemiecku i jego tłumaczenia.','cwicz')+`<div class="pairs">${shuffle([...ws.map(w=>[w.id,w.de]),...ws.map(w=>[w.id,w.pl])]).map(([id,t])=>`<button class="btn" data-p="${esc(id)}">${esc(t)}</button>`).join('')}</div>`;
@@ -145,21 +138,15 @@ const EX={
     }}); }},
   wstaw:{n:'Wypełniacze',d:'also, halt, doch: wstaw naturalnie',run:()=>{
     quizRun({title:'Wypełniacze',back:'cwicz',items:shuffle(lines(FILLERS)).slice(0,10),render:(box,[q,right,a,b,pl],end)=>
-      choice(box,`<p class="prompt">${esc(q)}</p><p class="muted">${esc(pl)}</p>`,[right,a,b],right,end,()=>`<p class="model">${esc(q.replace('___',right))}</p>`)}); }},
-  mowa:{n:'Wymowa',d:'powiedz zdanie do mikrofonu i zobacz, co zrozumiał',run:()=>{
-    if(!SR) return done('Brak rozpoznawania mowy','Ta przeglądarka tego nie obsługuje. Spróbuj w Chrome albo Safari.','cwicz');
-    quizRun({title:'Wymowa',back:'cwicz',items:shuffle(DLG.flatMap(d=>d.lines).filter(l=>l.who==='Du')).slice(0,6),render:(box,l,end)=>{
-      box.innerHTML=`<p class="prompt">${tap(l.de)} ${say(l.de)}</p><p class="muted">${esc(l.pl)}</p><div class="row"><button class="btn primary" id="rec">Mów</button><button class="btn" id="skip">Pomiń</button></div>`;
-      $('#skip').onclick=()=>{ $('#skip').disabled=$('#rec').disabled=true; end(false); };
-      $('#rec').onclick=()=>listen(t=>{ const r=diff(t,l.de); $('#skip').disabled=$('#rec').disabled=true;
-        end(r.score>=.8,`<p><small>Usłyszane</small><br>${r.you}</p><p><small>Zgodność</small> ${Math.round(r.score*100)}%</p>`); });
-    }});
-  }}
+      choice(box,`<p class="prompt">${esc(q)}</p><p class="muted">${esc(pl)}</p>`,[right,a,b],right,end,()=>`<p class="model">${esc(q.replace('___',right))}</p>`)}); }}
 };
 const VERBS=[['aufstehen','wstawać','stehe auf','bin aufgestanden'],['einkaufen','robić zakupy','kaufe ein','habe eingekauft'],['anrufen','dzwonić','rufe an','habe angerufen'],['mitkommen','iść z kimś','komme mit','bin mitgekommen'],['abholen','odbierać','hole ab','habe abgeholt'],['losgehen','wyruszać','gehe los','bin losgegangen'],['umsteigen','przesiadać się','steige um','bin umgestiegen'],['aussteigen','wysiadać','steige aus','bin ausgestiegen'],['aufräumen','sprzątać','räume auf','habe aufgeräumt'],['einziehen','wprowadzać się','ziehe ein','bin eingezogen'],['vorbereiten','przygotowywać','bereite vor','habe vorbereitet'],['hochladen','wrzucać','lade hoch','habe hochgeladen'],['ausschlafen','wysypiać się','schlafe aus','habe ausgeschlafen'],['zurückfahren','wracać (pojazdem)','fahre zurück','bin zurückgefahren'],['fahren','jechać','fahre','bin gefahren'],['essen','jeść','esse','habe gegessen'],['trinken','pić','trinke','habe getrunken'],['sehen','widzieć','sehe','habe gesehen'],['nehmen','brać','nehme','habe genommen'],['bleiben','zostawać','bleibe','bin geblieben'],['verstehen','rozumieć','verstehe','habe verstanden'],['vergessen','zapominać','vergesse','habe vergessen'],['verlieren','gubić','verliere','habe verloren'],['schreiben','pisać','schreibe','habe geschrieben'],['sprechen','mówić','spreche','habe gesprochen'],['finden','znajdować','finde','habe gefunden'],['studieren','studiować','studiere','habe studiert'],['einschlafen','zasypiać','schlafe ein','bin eingeschlafen']];
 const GRAMMAR_SENT=[['Nie przyjdę, bo jestem chory.','Ich komme nicht, weil ich krank bin.'],['Myślę, że to dobry pomysł.','Ich glaube, dass das eine gute Idee ist.'],['Nie wiem, czy mam dziś czas.','Ich weiß nicht, ob ich heute Zeit habe.'],['Jeśli będzie ładnie, pójdziemy w góry.','Wenn das Wetter schön ist, gehen wir in die Berge.'],['Uczę się, żeby móc z tobą rozmawiać.','Ich lerne, um mit dir sprechen zu können.'],['Zadzwoń, kiedy będziesz w domu.','Ruf an, wenn du zu Hause bist.']].map(([pl,de])=>({pl,de:[de]}));
 
+/* dyktando i wymowa mają jedno miejsce (Mów); stare adresy przekierowują */
+const CWICZ_MOVED={sluch:'dyktando',mowa:'wymowa'};
 const vCwicz=(id,deck)=>{
+  if(CWICZ_MOVED[id]) return location.replace('#/'+CWICZ_MOVED[id]);
   if(id&&EX[id]) return EX[id].run(deck);
   view.innerHTML=head('Ćwiczenia','Wszystkie korzystają z Twoich słówek i najpierw dają to, co sprawia kłopot.')+
     `<div class="grid">${Object.entries(EX).map(([k,e])=>tile('#/cwicz/'+k,e.n,e.d)).join('')}</div>`;
