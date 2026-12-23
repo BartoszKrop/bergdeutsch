@@ -641,6 +641,12 @@ def biznes(new):
     app.go('biznes/lic/pisma/maengel')
     assert app.page.locator('#draft').input_value().startswith('Sehr')
     app.click('#show'); app.page.locator('[data-c]').first.check(); assert app.page.locator('#rate').count()==0
+    for pismo in ('anfrage','maengel','reklantwort'):
+        app.go('biznes/lic/pisma/'+pismo)
+        for nazwa in ('Informacje','Zwroty','Słówka','Przykłady','Przetłumacz'): assert nazwa in app.text('#view'), pismo+': brak '+nazwa
+        app.js("document.querySelectorAll('#view details').forEach(d=>d.open=true)")
+        assert app.js('document.documentElement.scrollWidth') <= 390, 'poziome przewijanie: '+pismo
+        app.page.screenshot(path=OUT / f'pismo-{pismo}.png', full_page=True)
     app.go('biznes/mgr/pisma/mahnung_zahlung')
     assert 'Mahnung' in app.text('#view')
     app.go('biznes/mgr/teksty')

@@ -50,7 +50,7 @@ E.gaps.push(
 
 const L=id=>E.letters.find(l=>l.id===id);
 L('anfrage').tasks.push(
- 'Eröffnest du ein Spielwarengeschäft? Napisz ogólne zapytanie do producenta, którego ogłoszenie widziałeś w gazecie: prospekty, cennik, warunki płatności, próbki najnowszej kolekcji.',
+ 'Otwierasz sklep z zabawkami. Napisz ogólne zapytanie do producenta, którego ogłoszenie widziałeś w gazecie: prospekty, cennik, warunki płatności, próbki najnowszej kolekcji.',
  'Sklep RTV z Warszawy potrzebuje 500 małych telewizorów do końca roku (powstaje osiedle na 3000 rodzin). Napisz szczegółowe zapytanie do niemieckiej fabryki poznanej na targach: termin dostawy, płatność w 30 dni, rabat specjalny, cena i jakość.');
 L('maengel').tasks.push(
  'Zamówiłeś 2 t czarnych porzeczek i 2 t malin. Maliny w większości są nadpsute. Zaproponuj zatrzymanie ich ze zniżką 30% i poproś o szybkie stanowisko.',

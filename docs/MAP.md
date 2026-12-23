@@ -45,6 +45,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Uzupełnij zdania (luki) | `js/cwicz.js` |
 | Dyktando, rozumienie, wymowa | `js/audio.js` |
 | Niemiecki biznesowy, egzaminy SGH | `js/biznes.js`, dane `data/exam*.js`, `data/mgr*.js` |
+| Pisma: informacje, zwroty w grupach, słówka, przykłady, zdania do tłumaczenia (Anfrage, Mängelrüge, odpowiedź) | `data/exam-pisma.js` `@@PISMA` |
 | Losowanie przykładów w trybie Biznesowym | `js/biznes.js` `@@BIZ-RANDOM` (adres `biznes/lic/losuj`, `biznes/lic/luki/losuj`) |
 | Tryb Biznesowy bez celu, serii i punktów | `js/core.js` `@@FREE-MODE` |
 | Kod ustawiany sam każdemu na opublikowanej stronie (tymczasowo) | `js/chmura.js` `@@AUTO-KOD` |
