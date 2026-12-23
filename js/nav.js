@@ -150,5 +150,3 @@
   if(ME && !S.mode) document.addEventListener('DOMContentLoaded',()=>pickMode(true));
   window.pickMode=pickMode;
 })();
-/* na starcie seria i cel są już w pasku nad kartą "Dziś" */
-on('routed',name=>document.body.classList.toggle('at-start',(name||'start')==='start'));

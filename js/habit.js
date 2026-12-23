@@ -104,10 +104,13 @@ on('routed',name=>{
 on('render:start',()=>{
   rollGoal(); noteKnown(); save();
   const t=today(), status=$('#status'); if(!status) return;
-  const add=html=>status.insertAdjacentHTML('afterend',html);
-  if(goalLine()) add(`<a class="status" href="#/tydzien">${esc(goalLine())}</a>`);
-  if(new Date().getDay()===0) add('<a class="status" href="#/tydzien">Podsumowanie tygodnia i cel na następny.</a>');
-  mine().forEach(c=>add(`<a class="status" href="#/${c.game}">${esc(c.name)} rzuca wyzwanie: ${GAME[c.game]}, wynik ${c.score}.</a>`));
+  /* na starcie jest jedna linia: zagrożona seria, potem wyzwanie, w niedzielę podsumowanie, a na końcu to, co wybrał statusLine */
+  const put=(href,text)=>{ status.outerHTML=`<a class="status" id="status" href="#/${href}">${esc(text)}</a>`; };
+  const c=mine()[0];
+  if(!status.classList.contains('bad')){
+    if(c) put(c.game,`${c.name} rzuca wyzwanie: ${GAME[c.game]}, wynik ${c.score}.`);
+    else if(new Date().getDay()===0) put('tydzien','Podsumowanie tygodnia i cel na następny.');
+  }
   const left=S.goal-(S.days[t]||0), btn=$('#start');
   if(!S.met[t] && left>0 && new Date().getHours()>=21 && btn){ btn.textContent=`Ostatnia szansa: ${left} odpowiedzi`; btn.onclick=()=>go('szansa'); }
 });
