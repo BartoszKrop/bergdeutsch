@@ -104,4 +104,22 @@ Gramatyka i drobiazgi|ich bin gelegen|leżałem (sein zamiast haben)|Ich *bin* d
 Gramatyka i drobiazgi|das Hunderl|piesek (zdrobnienie -erl)|Das *Hunderl* läuft im Park.|Piesek biega w parku.|das Hündchen
 Gramatyka i drobiazgi|viertel drei|2:15 (kwadrans PO pełnej)|Wir treffen uns um *viertel drei*.|Spotykamy się o 14:15.|Viertel nach zwei
 Gramatyka i drobiazgi|dreiviertel drei|2:45|Der Zug fährt um *dreiviertel drei*.|Pociąg odjeżdża o 14:45.|Viertel vor drei
+Jedzenie i picie|der Vogerlsalat|roszponka|Zum Schnitzel gibt es *Vogerlsalat*.|Do sznycla jest roszponka.|der Feldsalat
+Jedzenie i picie|der Kukuruz|kukurydza|Am Feld steht *Kukuruz*.|Na polu rośnie kukurydza.|der Mais
+Jedzenie i picie|das Schwammerl|grzyb|Wir gehen *Schwammerl* suchen.|Idziemy na grzyby.|der Pilz
+Jedzenie i picie|die Ribisel|porzeczka|Die *Ribisel* sind reif.|Porzeczki są dojrzałe.|die Johannisbeere
+Jedzenie i picie|das Kraut|kapusta|Dazu passt warmes *Kraut*.|Pasuje do tego ciepła kapusta.|der Kohl
+Jedzenie i picie|die Germ|drożdże|Für den Teig brauchst du *Germ*.|Do ciasta potrzebujesz drożdży.|die Hefe
+Jedzenie i picie|der Germknödel|kluska drożdżowa na parze|Auf der Hütte esse ich einen *Germknödel*.|W schronisku jem kluskę na parze.|der Hefekloß
+Jedzenie i picie|der Kaiserschmarrn|rwany omlet na słodko|Wir teilen uns einen *Kaiserschmarrn*.|Dzielimy się porcją Kaiserschmarrn.|zerrissener süßer Pfannkuchen
+Jedzenie i picie|das Geselchte|mięso wędzone|Zu Ostern gibt es *Geselchte*.|Na Wielkanoc jest wędzonka.|das Rauchfleisch
+Jedzenie i picie|das Weckerl|bułka (podłużna)|Ein *Weckerl* mit Schinken, bitte.|Poproszę bułkę z szynką.|das Brötchen
+Akcent i wymowa|i bin|jestem (tak brzmi „ich bin”)|*I bin* gleich da.|Zaraz będę.|ich bin
+Akcent i wymowa|i hob|mam (tak brzmi „ich habe”)|*I hob* ka Zeit.|Nie mam czasu.|ich habe
+Akcent i wymowa|ned|nie (zamiast „nicht”)|Das geht *ned*.|Tak się nie da.|nicht
+Akcent i wymowa|a bissl|trochę|Wart *a bissl*.|Poczekaj trochę.|ein bisschen
+Akcent i wymowa|nix|nic|Da ist *nix* passiert.|Nic się nie stało.|nichts
+Akcent i wymowa|wos|co (tak brzmi „was”)|*Wos* is los?|Co się dzieje?|was
+Akcent i wymowa|ma san|jesteśmy|*Ma san* scho fertig.|Już jesteśmy gotowi.|wir sind
+Akcent i wymowa|des|to (tak brzmi „das”)|*Des* passt.|To pasuje.|das
 `;

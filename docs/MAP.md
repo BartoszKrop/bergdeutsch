@@ -29,6 +29,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/words.js` `@@FLASHCARDS-AUDIO` |
 | Rundy po 10 fiszek, pytanie o powtórkę nieumianych | `js/views/words.js` `@@FLASH-ROUNDS` |
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |
+| Słówka codzienne (owoce, pieczywo, kolory, drobiazgi) i z wiadomości | `data/vocab10.js` `@@SLOWKA-CODZIENNE` |
 | Radio: audycje Deutschlandfunk, lista z API Apple Podcasts (numery w `KANALY`) | `js/radio.js` `@@RADIO` |
 | Gramatyka: płaski układ, „Ćwicz” w nagłówku działu | `css/style.css` `@@CSS-GRAM`, `js/kompendium.js` `@@GRAM-HEAD` |
 | Słowo spoza słownika: „Dodaj mimo to” i tłumaczenie | `js/dodaj.js` `@@DODAJ-NIEZNANE`, `js/slowo.js` `ask` |
