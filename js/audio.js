@@ -7,7 +7,7 @@ const shortSentences=()=>[...SENT.map(s=>[s.de[0],s.pl]),...DLG.flatMap(d=>d.lin
 /* ---------- dyktando zdań ---------- */
 function dictation(){
   const items=shuffle(shortSentences()).slice(0,8);
-  quizRun({title:'Dyktando zdań',back:'mow',items,render:(box,[de,pl],end)=>{
+  quizRun({title:'Dyktando zdań',back:'mow',items,miss:([de,pl])=>({de,pl}),render:(box,[de,pl],end)=>{
     box.innerHTML=`<div class="row"><button class="btn primary" data-say="${esc(de)}">▶ Normalnie</button><button class="btn" data-say="${esc(de)}" data-slow="1">Wolno</button></div>
       <textarea id="ti" lang="de" rows="3" autocomplete="off" spellcheck="false" aria-label="Co słyszysz"></textarea><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
     speak(de);
@@ -81,7 +81,8 @@ function speaking(tab='wymowa'){
 on('routed',name=>{
   if(name!=='wyniki') return;
   const days=Object.entries(S.pron||{}).sort().slice(-14);
-  view.insertAdjacentHTML('beforeend',`<section class="card"><h2>Wymowa</h2>${days.length?`<div class="bars">${days.map(([d,[s,n]])=>`<div title="${d}"><span>${Math.round(s/n)}</span><i style="height:${s/n}%"></i>${+d.slice(8)}</div>`).join('')}</div><p class="muted">Średni procent rozpoznanych słów, ostatnie dni ćwiczeń.</p>`:'<p class="muted">Jeszcze nic. Zacznij w „Mów → Wymowa”.</p>'}</section>`);
+  if(!days.length) return;
+  view.insertAdjacentHTML('beforeend',`<section class="card"><h2>Wymowa</h2>${`<div class="bars">${days.map(([d,[s,n]])=>`<div title="${d}"><span>${Math.round(s/n)}</span><i style="height:${s/n}%"></i>${+d.slice(8)}</div>`).join('')}</div><p class="muted">Średni procent rozpoznanych słów, ostatnie dni ćwiczeń.</p>`}</section>`);
 });
 
 /* tempo mowy rośnie po dobrych odpowiedziach w ćwiczeniach ze słuchu */

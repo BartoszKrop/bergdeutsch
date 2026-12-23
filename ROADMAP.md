@@ -70,8 +70,8 @@ Kierunek: intuicyjnie, czytelnie, bez legend i infantylności. Kolor tylko tam, 
 - [x] 2026-12-23 P19. `[opus]` Ikony i spokojny kolor działu także na listach talii, gier, dialogów i ćwiczeń. Jeden styl kreski. Kolory nie mogą mylić się z der/die/das ani z przypadkami.
 - [x] 2026-12-23 P20. `[opus]` Górki tylko na starcie i na ekranie ukończenia. Na starcie pokazują drogę do 1 lutego (pozycja na zboczu według dni), po 1 lutego coś sensownego zamiast odliczania.
 - [x] 2026-12-23 P21. `[opus]` Start: seria i cel są dwa razy (pasek i trzy liczby), a „Więcej” rozwija drugi ekran pełen kart. Jedna decyzja na ekranie: „Zaczynamy” z tym, co czeka, pod spodem najwyżej trzy skróty. Reszta do Wyników.
-- [ ] P22. `[opus]` Wyniki i Tydzień: zamiast tabel z ramkami duże liczby, kalendarz serii i jeden czytelny wykres. Płaski wykres rankingu bez danych zastąp zdaniem.
-- [ ] P23. `[opus]` Ekran ukończenia: co poszło źle (lista z głośnikiem i „powtórz te”), ile doszło, co dalej. Bez konfetti.
+- [x] 2026-12-23 P22. `[opus]` Wyniki i Tydzień: zamiast tabel z ramkami duże liczby, kalendarz serii i jeden czytelny wykres. Płaski wykres rankingu bez danych zastąp zdaniem.
+- [x] 2026-12-23 P23. `[opus]` Ekran ukończenia: co poszło źle (lista z głośnikiem i „powtórz te”), ile doszło, co dalej. Bez konfetti.
 - [ ] P24. `[opus]` Spójność trybu Biznesowego (ten sam układ, inne kolory i krój) oraz końcowy przegląd wszystkich ekranów na zrzutach w obu motywach. Posprzątaj w `css/style.css` nadpisujące się reguły.
 
 ---

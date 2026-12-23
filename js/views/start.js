@@ -37,6 +37,10 @@ function hills(p){
     <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"/></svg>`;
 }
 
+/* obrazek karty głównej: górki, a w trybie Biznesowym fasada z kolumnami */
+const COLS='<svg class="cols" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14L180 1l180 13z"/>'+[26,76,126,176,226,276,326].map(x=>`<rect x="${x-9}" y="19" width="18" height="38" rx="2"/>`).join('')+'<rect x="0" y="57" width="360" height="7"/></svg>';
+const scene=()=>S.mode==='sgh'?COLS:hills(trip().p);
+
 /* co czeka w treningu, z liczbami */
 const waiting=()=>planSteps(S.sesLen).map(([r,n])=>r==='fiszki/due'?`${dueWords().length} do powtórki`:n.toLowerCase());
 

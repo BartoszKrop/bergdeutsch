@@ -29,15 +29,19 @@ function planSteps(mins){
 let SES=null;
 try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; } }catch(e){}
 function keepSession(){ try{ SES?sessionStorage.setItem(SES_KEY,JSON.stringify(SES)):sessionStorage.removeItem(SES_KEY); }catch(e){} }
-function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,fewNew:dueWords().length>60}; keepSession(); go(SES.steps[0][0]); }
+function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,xp0:S.xp,miss:[],fewNew:dueWords().length>60}; keepSession(); go(SES.steps[0][0]); }
 function resumeSession(){ go(SES.steps[SES.i][0]); }
 function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
   if(!SES) return go('start');
   SES.i++; keepSession();
-  if(SES.i>=SES.steps.length){ endSession(); view.innerHTML=head('Trening zrobiony','')+`<div class="card center"><p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><a class="btn primary" href="#/start">Na start</a></div>`; return; }
+  if(SES.i>=SES.steps.length){ const {xp0=S.xp,miss=[]}=SES; endSession(); $('#sbar')?.remove();
+    view.innerHTML=finish('Trening zrobiony',`<p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><p class="gain">+${S.xp-xp0} pkt</p>`,
+      `<div class="row center"><a class="btn primary" href="#/start">Na start</a>${S.tests[today()]?'':'<a class="btn" href="#/test">Test dnia</a>'}</div>`)+missedList(miss.slice(0,12));
+    window.scrollTo(0,0); return; }
   go(SES.steps[SES.i][0]);
 }
+on('missed',list=>{ if(SES){ SES.miss=[...(SES.miss||[]),...list].filter((x,i,a)=>a.findIndex(y=>y.de===x.de)===i); keepSession(); } });
 on('done',()=>{
   if(SES){ $('#view .card .row').innerHTML='<button class="btn primary" id="snext">Następny etap →</button>'; $('#snext').onclick=sessionNext; }
 });

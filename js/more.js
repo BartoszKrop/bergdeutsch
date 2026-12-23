@@ -1,16 +1,17 @@
 'use strict';
 /* ================= ĆWICZENIA ================= */
 // @@QUIZ-RUNNER: quizRun() = wspólna pętla ćwiczeń z pytaniami
-function quizRun({title,back,items,render}){
-  let i=0,pts=0;
+function quizRun({title,back,items,render,miss}){
+  let i=0,pts=0; const missed=[], again=[];
   const draw=()=>{
-    if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back);
+    if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss}):null});
     view.innerHTML=exHead(title,back,i,items.length)+'<div class="card slide" id="box"></div>';
     let answeredOnce=false;
     render($('#box'), items[i], (state,info='')=>{
       if(answeredOnce) return; answeredOnce=true;
       const ok=!!state; if(ok) pts++; emit('answer',ok); track(1);
       panelFb({state, html:info, onNext:()=>{i++;draw();}});
+      if(!ok){ again.push(items[i]); const m=miss?miss(items[i]):missOf(items[i],$('#box')); if(m) missed.push(m); }
     });
   };
   draw();
@@ -84,7 +85,7 @@ const EX={
       if(sel===b){b.classList.remove('sel');sel=null;return;}
       if(sel.dataset.p===b.dataset.p){[sel,b].forEach(x=>{x.disabled=true;x.classList.add('right')}); left--; emit('answer',true); track(1);} else {miss++; emit('answer',false); [sel,b].forEach(x=>{x.classList.add('wrong'); setTimeout(()=>x.classList.remove('wrong'),500);});}
       sel.classList.remove('sel'); sel=null;
-      if(!left) setTimeout(()=>done('Gotowe',`Czas: ${Math.round((Date.now()-t0)/1000)} s, pomyłki: ${miss}.`,'cwicz'),600);
+      if(!left) setTimeout(()=>done('Gotowe',`Czas: ${Math.round((Date.now()-t0)/1000)} s, pomyłki: ${miss}.`,'cwicz',{}),600);
     });
   }},
   pisz:{n:'Pisanie słówek',d:'widzisz po polsku, piszesz po niemiecku',run:deck=>{
@@ -94,7 +95,7 @@ const EX={
   }},
   trenn:{n:'Rozdzielne i Perfekt',d:'czasowniki, które się rozpadają i zmieniają w przeszłości',run:()=>{
     const items=shuffle(VERBS).slice(0,10);
-    quizRun({title:'Czasowniki',back:'cwicz',items,render:(box,[inf,pl,pres,perf],end)=>{
+    quizRun({title:'Czasowniki',back:'cwicz',items,miss:([de,pl])=>({de,pl}),render:(box,[inf,pl,pres,perf],end)=>{
       if(Math.random()<.5) typed(box,`<p class="prompt">${inf} <small>(${pl})</small></p><p>Czas teraźniejszy: Ich …</p>`,[pres],end);
       else typed(box,`<p class="prompt">${inf} <small>(${pl})</small></p><p>Perfekt: Ich …</p>`,[perf],end);
     }});
@@ -224,6 +225,6 @@ const vSwiss=()=>{
   <section class="card"><h2>Jak brzmi dialekt</h2><table>${SWISS.sound.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></section>
   ${SWISS.groups.map(g=>`<h2>${g.name}</h2><ul class="words">${lines(g.text).map(([a,b])=>`<li><div><span><b>${esc(a)}</b><br>${esc(b)}</span></div></li>`).join('')}</ul>`).join('')}
   <p class="note">Bez przycisku odsłuchu, bo syntezator czyta dialekt po niemiecku i uczyłby złej wymowy. Do osłuchania: radio SRF 1 albo Radio Liechtenstein.</p>`;
-  $('#quiz').onclick=()=>quizRun({title:'Dialekt',back:'swiss',items:shuffle(all).slice(0,10),render:(box,[a,b],end)=>
+  $('#quiz').onclick=()=>quizRun({title:'Dialekt',back:'swiss',items:shuffle(all).slice(0,10),miss:([de,pl])=>({de,pl,mute:true}),render:(box,[a,b],end)=>
     choice(box,`<p class="prompt">${esc(a)}</p>`,[b,...shuffle(all.filter(x=>x[1]!==b)).slice(0,3).map(x=>x[1])],b,end)});
 };

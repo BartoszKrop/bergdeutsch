@@ -45,21 +45,23 @@ const vDeck=id=>{
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
   const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
-  let q = src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
+  const extra=Array.isArray(src), missed=[]; /* extra: „powtórz te” po sesji, bez zmiany terminów powtórek */
+  const mark=(w,g)=>{ if(!g&&!missed.includes(w)) missed.push(w); extra?track(1):rate(w.id,g); };
+  let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;
   let undo=null, undoT=null;
   const draw=()=>{
     if(i>=q.length){
-      done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
+      done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',total?{missed,retry:()=>vFiszki([...missed])}:undefined);
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
-      const row=view.querySelector('.row.center'); row.querySelector('.primary')?.classList.remove('primary');
+      const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
       $('#more').onclick=()=>vFiszki('due'); return;
     }
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
-    if(S.srs[w.id]?.stage===1) return write(w);
+    if(!extra&&S.srs[w.id]?.stage===1) return write(w);
     view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>`)+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
@@ -86,7 +88,7 @@ const vFiszki=(src='due')=>{
       if(article){ (S.artq ||= {})[w.id]=1; save(); }
       emit('answer',!!state);
       panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
-        onNext:()=>{ rate(w.id,state?2:0); if(!state && q.length<total*2) q.push(w); i++; shown=false; draw(); }});
+        onNext:()=>{ mark(w,state?2:0); if(!state && q.length<total*2) q.push(w); i++; shown=false; draw(); }});
     };
     $('#go').onclick=()=>check(t.value); $('#dunno').onclick=()=>check('');
     t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); check(t.value); } };
@@ -95,7 +97,7 @@ const vFiszki=(src='due')=>{
     const w=q[i];
     undo={state:snapshot(w.id), i, len:q.length};
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
-    emit('answer',g>0); rate(w.id,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
+    emit('answer',g>0); mark(w,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; q.length=undo.len; undo=null; shown=true; updateChrome(); draw(); };
   keys(e=>{ if($('#writebox')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown){shown=true;draw();} else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
   draw();
