@@ -4,7 +4,7 @@
 [data-theme=dark]{--c-nom:#3a4655;--c-akk:#5c4b1c;--c-dat:#47375f;--c-gen:#54443a;--bg:#1c2531;--card:#27323f;--ink:#eef3f8;--mut:#b6c2d0;--line:#3a4858;--acc:#8fc7f6;--acc-ink:#10202f;--warm:#ffa06a;--ok:#74dcaa;--okbg:#1f4033;--bad:#ff9aa5;--badbg:#4a2a33;--m:#8fc7f6;--f:#ff9ec9;--n:#80ddb2;--shadow:none;
   --sky1:#31506b;--sky2:#27323f;--ridge:#40607c;--peak:#557c9c}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 a{color:var(--acc);text-decoration:none}
 h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em}h2{font-size:1.08rem;margin:4px 0 10px}h3{font-size:1rem}
 [hidden]{display:none!important}
@@ -95,7 +95,6 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 .rating{font-size:2.8rem;font-weight:800;font-variant-numeric:tabular-nums}.rating em{font-size:1.1rem;font-style:normal}.squares{letter-spacing:.12em;font-size:1.1rem}
 .pips{display:flex;gap:4px}.pips i{flex:1;height:10px;border-radius:3px;background:var(--line)}.pips i.on{background:var(--acc)}
 .board{width:100%;border-collapse:collapse}.board td,.board th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}.board td+td,.board th+th{text-align:right}.board tr.on{font-weight:700}
-#combo{position:fixed;right:12px;bottom:84px;z-index:20;background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:99px;pointer-events:none}
 .pairs2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pairs2>div{display:flex;flex-direction:column;gap:8px}.pair{min-height:58px;padding:8px;overflow-wrap:anywhere}.pair:disabled{opacity:.6}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.trio .btn{padding:22px 0;font-size:1.2rem}
 .heat{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;overflow-x:auto;padding-bottom:6px}
@@ -126,7 +125,7 @@ details.card>summary{color:var(--ink)}.clock{font-size:2.6rem;font-weight:700;fo
 /* ćwiczenia */
 .btn{min-height:48px}.mini{min-height:36px}
 .progress{height:4px;background:var(--line);border-radius:4px;margin:-6px 0 12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--acc);transition:width .25s}
-#combo{position:fixed;top:64px;right:10px;left:auto;bottom:auto;transform:none;z-index:6}
+#combo{display:block;width:max-content;margin-left:auto;background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:700;padding:3px 11px;border-radius:99px}
 /* @@CSS-FEEDBACK: panel odpowiedzi .fb, wersja w karcie .fb-inline */
 .fb{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:16px;padding:12px 14px;margin:12px 0;scroll-margin:70px 0 80px}
 .fb-inline{border:0;border-radius:0;padding:0;margin:0;background:none}.fb-inline .fb-row{background:none}.fb-ok{border-top-color:var(--ok)}.fb-bad{border-top-color:var(--bad)}.fb-almost{border-top-color:#d99a00}
@@ -190,7 +189,7 @@ table th{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 @keyframes goalflash{30%{background:var(--warm);height:7px}}
 @media(prefers-reduced-motion:reduce){#goaltrack.goalflash{animation:none}}
 
-.chip{border:1px solid var(--line,#8884);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}.at-start .hud .chip{display:inline-block}
+.chip{border:1px solid var(--line,#8884);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 
 /* ===== wygląd: dopracowanie (oba tryby) ===== */
 body{background:linear-gradient(180deg,var(--sky2) 0,var(--bg) 340px) no-repeat var(--bg)}
@@ -233,7 +232,7 @@ body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(
 .pts{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--warm);border:1px solid var(--warm);border-radius:999px;padding:1px 9px}
 .logo svg{flex:0 0 28px}
 body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;clip-path:none;-webkit-mask:none;mask:none;border-radius:2px}
-@media(max-width:480px){body[data-mode=sgh] .logo{font-size:.92rem;gap:5px}body[data-mode=sgh] .hud{gap:8px}body[data-mode=sgh] .hud .chip{padding:3px 8px;font-size:.76rem}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}body[data-mode=sgh] .hud span[title="dni z rzędu"]{display:none}}
+@media(max-width:480px){body[data-mode=sgh] .logo{font-size:.92rem;gap:5px}body[data-mode=sgh] .hud{gap:8px}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}}
 .scheme{margin:8px 0 8px 20px}.scheme li{margin:4px 0}
 .chips.bank.sticky{position:sticky;top:var(--toph,64px);z-index:4;background:var(--card);padding:8px 4px;margin:0 -4px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px #0003;max-height:34vh;overflow:auto;gap:6px}
 .chips.bank.sticky button{min-height:36px;font-size:.92rem}
@@ -242,7 +241,6 @@ body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;c
 .qaw{display:grid;gap:10px}.qaw textarea{width:100%}
 .qaw .model{background:color-mix(in srgb,var(--warm,var(--acc)) 12%,transparent);border-radius:12px;padding:8px 12px}.qaw .model p{margin:2px 0 0}
 @media(min-width:720px){.qaw{grid-template-columns:1fr 1fr}}
-#ver{position:absolute;left:16px;bottom:1px;font-size:.58rem;line-height:1;color:var(--mut);opacity:.75;pointer-events:none;letter-spacing:.03em}
 
 /* kolory rodzaju także w tabelach gramatyki: m niebieski, f różowy, n zielony, mn. pomarańczowy */
 .g-p{color:var(--warm)}
@@ -279,7 +277,7 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 .pa.g-m,.pa.g-f,.pa.g-n,.pa.g-p{font-weight:700}
 
 /* zestawy z gramatyki, zwijane „oczywiste”, pogrubione końcówki, PDF */
-.sech{display:flex;align-items:center;justify-content:space-between;gap:10px}.sech h2{margin:0}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:10px}.sech h2{margin:0;min-width:0;overflow-wrap:anywhere;hyphens:auto}.obv{flex:0 0 auto}
 .obv{white-space:nowrap;opacity:.8}
 .komp section.gmin>*:not(.sech){display:none}.komp section.gmin h2{font-size:1rem;color:var(--mut);font-weight:600}.komp section.gmin{padding-bottom:0}
 .komp b.end,table.gt b.end{font-weight:800}
@@ -300,3 +298,102 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 
 .dsw{max-width:260px;margin:0 0 10px auto}
 #cwin,#zin{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+/* telefon: w górnym pasku sama ikona, seria, cel dnia, profil i lupa */
+@media(max-width:480px){.logo .lt{display:none}#top{padding-left:12px;padding-right:12px}.hud{gap:8px}}
+@media(max-width:360px){#nav{padding-left:2px;padding-right:2px}body[data-mode=sgh] #nav a.tab{font-size:.62rem;padding-left:0;padding-right:0;letter-spacing:-.02em}}
+/* @@CSS-SPACING: odstępy między sąsiednimi kontrolkami w ćwiczeniach */
+.btn.block{display:block;margin-bottom:12px}
+#view input+.btn,#view textarea+.btn,#view .row+.btn{margin-top:12px}
+#view .btn.block+input[type=search]{margin-bottom:4px}
+.phase>summary h2{display:inline;margin:0}.phase>summary span{display:block}
+/* @@CSS-TOUCH: pola dotyku min. 44x44 */
+.ph .back{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:-6px 0 2px;padding-right:12px}
+#avatar,#find{width:44px;height:44px;min-width:44px;flex:0 0 44px;display:inline-grid;place-items:center}
+#avatar{padding:6px;background-clip:content-box}#avatar.on{outline-offset:-4px}#find{padding:0}#top .hud{margin:-6px -6px -6px 0}
+.acts{gap:8px;flex:0 0 auto;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+.acts .mini{min-width:44px;min-height:44px}
+.icon{position:relative}.icon::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.words li{flex-wrap:wrap}.words li>div{flex:1 1 0;min-width:0}.words li>div>span{min-width:0;overflow-wrap:anywhere}
+.words li>.acts.own{flex:1 0 100%;max-width:none}
+/* pasek treningu w jednej linii */
+.sbar{flex-wrap:nowrap}.sbar .sname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .mini{flex:0 0 auto;min-height:44px;min-width:44px;white-space:nowrap}
+.menu-more{position:relative}.menu-more>summary{list-style:none;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.menu-more>summary::-webkit-details-marker{display:none}
+.menu-more>div{position:absolute;right:0;top:calc(100% + 4px);z-index:8;display:grid;gap:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0004;min-width:200px}
+.kbd{display:none}@media(hover:hover){.kbd{display:inline}}
+.report{margin-top:28px}.linklike{font:inherit;font-size:.8rem;border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
+.row>.menu-more{margin-left:auto}
+
+/* @@CSS-EXERCISE: zwarty nagłówek ćwiczeń (.ph.exh) i przyciski przy dolnej krawędzi (.exact, .fb-row, .grades) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ph.exh{margin-bottom:12px}
+.exrow{display:flex;align-items:center;gap:8px}
+.ph.exh .back{flex:0 0 auto;margin:0;padding-right:4px;white-space:nowrap}
+.exrow .progress{flex:1;min-width:30px;height:6px;margin:0}
+.exrow .cnt{font-size:.9rem;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.exmenu>summary{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px}
+.exstep{font-size:.75rem;color:var(--mut)}
+.smenu{display:grid;gap:8px}
+.exmenu .switch{margin:0;min-height:44px}
+@keyframes fadein{from{opacity:0}}
+body:has(#view .ph.exh) main{padding-bottom:230px}
+body:has(#view .ph.exh) main .slide{animation-name:fadein} /* bez transform: inaczej przyciski fixed skaczą */
+body:has(#view .ph.exh) main .prompt{font-size:1.5rem;line-height:1.45}
+body:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){position:fixed;left:0;right:0;bottom:max(calc(61px + env(safe-area-inset-bottom)),var(--kb,0px));z-index:6;margin:0;padding:8px 14px;background:var(--bg);border-top:1px solid var(--line)}
+body:has(#view .ph.exh) main :is(.exact,.fb-row){display:flex;flex-wrap:wrap;gap:8px}
+body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn{flex:1 1 120px;margin:0;padding-left:8px;padding-right:8px}
+body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn.primary{order:2;flex-basis:100%;min-height:50px}
+body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:calc(var(--kb,0px) + 53px)}
+@media(min-width:960px){
+  body:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){left:220px;bottom:0;padding-left:max(24px,calc(50% - 400px));padding-right:max(24px,calc(50% - 400px))}
+  body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:53px}
+}
+
+/* @@CSS-DIFF: wzorzec po błędzie (brak słowa, zły szyk, zła końcówka) */
+.model span.miss{font-weight:700}
+.model span.ord{border-bottom:2px dashed var(--warm)}
+.model span.fix{color:var(--bad);font-weight:700;text-decoration:underline}
+.why{font-size:.9rem;color:var(--mut)}
+.you{font-size:.9rem;color:var(--mut)}.you small{display:block}
+
+/* @@CSS-DECKS: lista talii na ekranie Słówka */
+.decktop .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}
+.deckh{margin:16px 0 8px}
+.decks{display:grid}
+.card.decks{padding-top:4px;padding-bottom:4px}
+.deck{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;min-height:52px;padding:8px 0;color:var(--ink);border-top:1px solid var(--line)}
+.deck:first-child{border-top:0}
+.deck small{color:var(--mut);font-variant-numeric:tabular-nums}
+.deck .bar{grid-column:1/-1;margin:0}
+.card.deckgroup{margin-bottom:8px;padding-top:6px;padding-bottom:6px}
+.deckgroup>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:650;cursor:pointer}
+.deckgroup>summary small{color:var(--mut);font-weight:400}
+.deckgroup>summary::after{content:"▸";margin-left:8px;color:var(--mut)}.deckgroup>summary small{margin-left:auto}
+.deckgroup[open]>summary::after{content:"▾"}
+
+/* @@CSS-SETTINGS: zwijane sekcje Ustawień */
+.card.sgroup{margin-bottom:8px;padding-top:6px;padding-bottom:6px}
+.sgroup>summary{min-height:48px;display:flex;align-items:center;gap:10px;font-weight:650;cursor:pointer;list-style:none}
+.sgroup>summary::-webkit-details-marker{display:none}
+.sgroup>summary small{margin-left:auto;font-weight:400;color:var(--mut);text-align:right;min-width:0}
+.sgroup>summary::after{content:"▸";color:var(--mut)}.sgroup[open]>summary::after{content:"▾"}
+.sgroup>div>*{margin:10px 0}
+.sgroup>div>section{border-top:1px solid var(--line);padding:12px 0 0}
+.sgroup>div>section:first-child{border-top:0;padding-top:0}
+.sgroup h2{font-size:1rem;margin-bottom:6px}
+.sfoot{margin-top:18px}
+.menuh{font-size:1.05rem;margin:18px 0 8px}.menuh:first-of-type{margin-top:4px}
+
+/* @@CSS-TEXT-SIZE: rozmiar tekstu z Ustawień (normalny / większy / duży). Napisy dolnego paska rosną tylko do szerokości zakładki */
+html[data-size=w]{font-size:118.75%}
+html[data-size=d]{font-size:137.5%}
+#view :is(h1,h2,h3,p,li,summary,td){overflow-wrap:break-word}
+#view h1{hyphens:auto}
+html[data-size=d] #view h1,html[data-size=w] #view h1{font-size:min(1.75rem,8vw)}
+@media(max-width:360px){ html[data-size=d] .scroll table,html[data-size=w] .scroll table{font-size:.75rem} }
+@media(max-width:959px){
+  #nav a.tab,body[data-mode=sgh] #nav a.tab{font-size:min(.75rem,3.2vw,13px);line-height:1.3}
+}
+@media(max-width:360px){ body[data-mode=sgh] #nav a.tab{font-size:min(.62rem,10px)} }
+

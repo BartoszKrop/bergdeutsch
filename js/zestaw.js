@@ -93,9 +93,9 @@
   }
   function ask(){
     const q=RUN.items[RUN.i], n=RUN.items.length;
-    view.innerHTML=head('Zadania z zestawu',`${RUN.i+1} z ${n}`,'gramatyka/zestaw')+progress(RUN.i,n)+
+    view.innerHTML=exHead('Zadania z zestawu','gramatyka/zestaw',RUN.i,n)+
       `<div class="card"><p class="prompt" lang="de" style="font-size:1.2em;line-height:1.6">${esc(q.text).replace('___','<b class="gapx">&nbsp;___&nbsp;</b>')}</p>${q.pl?`<p class="muted">${esc(q.pl)}</p>`:''}</div>
-      ${S.hard?`<div class="row"><input id="zin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące słowo"><button class="btn primary" id="zgo">Sprawdź</button></div>`:`<div class="opts">${q.opts.map(o=>`<button class="btn block" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div>`}`;
+      ${S.hard?`<div class="row"><input id="zin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące słowo"></div><div class="row exact"><button class="btn primary" id="zgo">Sprawdź</button></div>`:`<div class="opts">${q.opts.map(o=>`<button class="btn block" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div>`}`;
     dsw(view.querySelector('.card'),ask,'beforebegin');
     const fin=(ok,b)=>{ if($('#fb')) return; if(ok) RUN.ok++;
       $$('[data-o]').forEach(x=>{ x.disabled=true; if(x.dataset.o===q.ans) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });

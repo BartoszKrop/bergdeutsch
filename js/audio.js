@@ -9,10 +9,10 @@ function dictation(){
   const items=shuffle(shortSentences()).slice(0,8);
   quizRun({title:'Dyktando zdań',back:'mow',items,render:(box,[de,pl],end)=>{
     box.innerHTML=`<div class="row"><button class="btn primary" data-say="${esc(de)}">▶ Normalnie</button><button class="btn" data-say="${esc(de)}" data-slow="1">Wolno</button></div>
-      <textarea id="ti" lang="de" rows="3" autocomplete="off" spellcheck="false" aria-label="Co słyszysz"></textarea><button class="btn primary" id="go">Sprawdź</button>`;
+      <textarea id="ti" lang="de" rows="3" autocomplete="off" spellcheck="false" aria-label="Co słyszysz"></textarea><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
     speak(de);
     $('#go').onclick=()=>{ const v=$('#ti').value; $('#go').disabled=$('#ti').disabled=true;
-      end(judge(v,[de]),`<p>${diff(v,de)}</p><p class="model">${esc(de)}</p><p class="muted">${esc(pl)}</p>`); };
+      const ok=judge(v,[de]); end(ok,(ok===true?`<p class="model">${tap(de)} ${say(de)}</p>`:modelHTML(diff(v,de),v,de))+`<p class="muted">${esc(pl)}</p>`); };
   }});
 }
 

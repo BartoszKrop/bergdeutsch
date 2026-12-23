@@ -54,7 +54,8 @@
   const cap=(w,up)=>up?w[0].toUpperCase()+w.slice(1):w;
   function render(){
     const c=CW.cur=pick(); const n=pool().length;
-    view.innerHTML=head('Uzupełnij zdania','Brakuje rodzajnika albo końcówki przymiotnika.','gramatyka')+
+    const all=pool().filter(inMode), seen=seenSet(), k=all.filter(x=>seen.has(key(x))).length;
+    view.innerHTML=(c?exHead('Uzupełnij zdania','gramatyka',k,all.length):head('Uzupełnij zdania','Brakuje rodzajnika albo końcówki przymiotnika.','gramatyka'))+
       `<div class="seg" id="cwm">${[['mix','Wszystko'],['art','Rodzajnik'],['end','Końcówka'],['free','Własne luki']].map(([k,t])=>`<button data-m="${k}" class="${CW.mode===k?'on':''}">${t}</button>`).join('')}</div>`+
       (c?`<div class="card" id="cwq"></div><p class="muted center">Dziś: ${CW.ok} z ${CW.done} · ${progressLine()}</p>`:`<div class="card"><p>Brak zdań do tego trybu. Dodaj własne zdania poniżej.</p></div>`)+
       `<p class="center"><a href="#/import">Import dialogów, pytań i tekstów</a></p><details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie. Luka z własnymi opcjami: <code>Gestern {war/bin/habe} ich im Kino.</code> (pierwsza opcja jest poprawna).</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
@@ -67,7 +68,7 @@
     const gap=c.kind==='art'||c.kind==='free'?'<span class="gap">____</span>':'<span class="gap">__</span>';
     const html=c.kind==='free'?esc(c.s.de.slice(0,c.start))+gap+esc(c.s.de.slice(c.end)):esc(t.slice(0,c.start))+gap+esc(t.slice(c.end));
     const ans=c.kind==='free'?c.ans:c.ans.toLowerCase(), opts=c.kind==='free'?c.opts:c.opts.map(o=>o.toLowerCase());
-    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}${S.hard?`<div class="row"><input id="cwin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące"><button class="btn primary" id="cwgo">Sprawdź</button></div>`:`<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`}`;
+    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}${S.hard?`<div class="row"><input id="cwin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące"></div><div class="row exact"><button class="btn primary" id="cwgo">Sprawdź</button></div>`:`<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`}`;
     dsw($('#cwq'),()=>question(c));
     const hardGo=()=>{ const inp=$('#cwin'); if(!inp||inp.disabled) return; inp.disabled=true; $('#cwgo').disabled=true; handle({dataset:{o:inp.value.trim().toLowerCase().replace(/^-/,'')},classList:inp.classList,fake:1}); };
     if(S.hard){ $('#cwgo').onclick=hardGo; $('#cwin').onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();hardGo();} }; $('#cwin').focus(); }

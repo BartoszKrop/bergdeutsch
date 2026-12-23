@@ -36,7 +36,7 @@ const vStart=()=>{
     <h1>Dziś</h1>
     <p>${SES?`Przerwane na etapie ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}`:planSteps(S.sesLen).map(s=>s[1]).join(' · ')}</p>
     <button class="btn primary big" id="start">${SES?'Kontynuuj':'Zaczynamy'}</button>
-    <p class="muted">${SES?'<button class="mini" id="restart">zacznij od nowa</button>':`ok. ${S.sesLen} min · <a href="#/wiecej">zmień</a>`}</p>
+    <p class="muted">${SES?'<button class="mini" id="restart">zacznij od nowa</button>':`ok. ${S.sesLen} min · <a href="#/wiecej" data-sopen="nauka">zmień</a>`}</p>
   </section>
   <${st.href?`a href="${st.href}"`:'p'} class="status ${st.cls||''}" id="status">${st.raw?st.text:esc(st.text)}</${st.href?'a':'p'}>
   <nav class="tiles3" aria-label="Skróty">
@@ -46,7 +46,7 @@ const vStart=()=>{
   </nav>
   <details class="more" ${moreOpen?'open':''}><summary>Więcej</summary>
     <section class="card streak"><div class="shead"><b>${streak()}</b><span>dni z rzędu<small>rekord: ${bestStreak()}</small></span>${S.freeze?`<em class="shelter">zamrożenia: ${S.freeze}</em>`:''}</div>
-      ${weekRow()}<a href="#/wiecej">Przypomnienia</a></section>
+      ${weekRow()}<a href="#/wiecej" data-sopen="nauka">Przypomnienia</a></section>
     ${contractCard()}
     <section class="stats">
       <div class="card"><b>${wordCards().length}</b><span>słówek w obiegu</span></div>

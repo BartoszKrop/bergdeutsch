@@ -1,15 +1,25 @@
 'use strict';
 /* ================= SŁÓWKA ================= */
 const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${esc(w.de||'(uzupełnij)')}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<br>${esc(w.pl||'(brak tłumaczenia)')}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>
- ${w.deck==='my'?`<span class="acts"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`}</li>`;
+ ${w.deck==='my'?`<span class="acts own"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
+// @@DECK-LIST: ekran Słówka: Powtórki, Nowe, Moje, Szukaj, „W trakcie”, potem zwinięte grupy (pole talii `grupa`)
+const DECK_GROUPS=[['zycie','życie codzienne'],['gory','góry i podróże'],['studia','studia'],['zwroty','wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
+const openGroups=new Set();
+const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
+  return `<a class="deck" href="#/slowka/${d.id}"><span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
 const vSlowka=(id)=>{
   if(id) return vDeck(id);
+  const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));
+  const decks=DECKS().filter(d=>d.id!=='my').map(d=>[d,by[d.id]||[]]);
+  const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
   view.innerHTML=head('Słówka','Fiszki z powtórkami rozłożonymi w czasie. Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn" href="#/fiszki/new">Nowe słówka</a></div>
-  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
-  <div class="grid">${DECKS().map(d=>{const ws=deckWords(d.id), k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
-    return tile('#/slowka/'+d.id, d.name, ws.length+' słówek', `<div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div>`);}).join('')}</div>`;
+  `<div class="row decktop"><a class="btn primary" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn" href="#/fiszki/new">Nowe</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div>
+  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`+
+  (busy.length?`<h2 class="deckh">W trakcie</h2><div class="card decks">${busy.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:'')+
+  DECK_GROUPS.map(([g,name])=>{ const list=decks.filter(([d])=>(d.grupa||'')===g);
+    return list.length?`<details class="card deckgroup" data-g="${g}" ${openGroups.has(g)?'open':''}><summary>${name} <small>${list.length}</small></summary><div class="decks">${list.map(([d,ws])=>deckRow(d,ws)).join('')}</div></details>`:''; }).join('');
+  $$('.deckgroup').forEach(x=>x.ontoggle=()=>x.open?openGroups.add(x.dataset.g):openGroups.delete(x.dataset.g));
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
     $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie ma. Dodaj w „Moje słówka”.</li>';};
 };
@@ -17,7 +27,7 @@ const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id);
   view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div><div class="row"><button class="btn" id="qz">Kopiuj do Quizleta</button></div>`+
+  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button></div></details></div>`+
   (id==='my'?`<form class="card" id="add"><h2>Dodaj słówko</h2><a class="btn primary block" href="#/dodaj">Szybkie dodawanie: wpisz i Enter</a><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
    <details><summary>Wklej listę (też z Quizleta)</summary><p class="muted">Quizlet: zestaw → ⋯ → Eksportuj → Kopiuj tekst. Wklej tutaj, może być w linii tabulator, „=”, „;” lub „ - ” między niemieckim a polskim.</p><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
@@ -33,24 +43,30 @@ const vDeck=id=>{
 // @@FLASHCARDS: vFiszki, ocena Wiem / Nie wiem (przesunięcie, 1/2, ←/→, ↑ dalej, ↓ wstecz), tryb pisania
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
-  let q = src==='due' ? shuffle(dueWords()) : src==='new' ? newQueue(S.newN||10)
+  const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
+  let q = src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;
   let undo=null, undoT=null;
   const draw=()=>{
-    if(i>=q.length) return done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
+    if(i>=q.length){
+      done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
+      const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
+      const row=view.querySelector('.row.center'); row.querySelector('.primary')?.classList.remove('primary');
+      row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
+      $('#more').onclick=()=>vFiszki('due'); return;
+    }
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     if(S.srs[w.id]?.stage===1) return write(w);
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+progress(i,q.length)+`
-    <label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>
+    view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>`)+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
-        ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić (spacja lub ↑)</p>'}
+        ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić<span class="kbd"> (spacja lub ↑)</span></p>'}
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
-    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo lub ←</small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo lub →</small></button></div>`:''}`;
+    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo<span class="kbd"> lub ←</span></small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo<span class="kbd"> lub →</span></small></button></div>`:''}`;
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;draw();};
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
@@ -59,9 +75,9 @@ const vFiszki=(src='due')=>{
     const u=$('#undo'); if(u) u.onclick=takeBack;
   };
   const write=w=>{
-    view.innerHTML=head('Fiszki',`${i+1} z ${q.length}`,'slowka')+progress(i,q.length)+`
+    view.innerHTML=exHead('Fiszki','slowka',i,q.length)+`
     <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
-    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div></div>`;
+    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div></div>`;
     const t=$('#ti'); t.focus();
     const check=val=>{
       if($('#go').disabled) return; $('#go').disabled=$('#dunno').disabled=t.disabled=true;

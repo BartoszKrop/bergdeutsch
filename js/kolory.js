@@ -14,7 +14,9 @@
     (w.plural||'').split(/[,\/]/).map(x=>x.trim().replace(/^[-¨]+/,'')).forEach(p=>{ if(p&&/^[A-ZÄÖÜ]/.test(p)&&!NOUN[p]) NOUN[p]='g-p'; });
   }); };
   const ART='der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein|keine|keinen|keinem|keiner|keines|mein|meine|meinen|meinem|meiner|meines|dein|deine|deinen|deinem|deiner|unser|unsere|unseren|unserem|unserer|dieser|diese|dieses|diesen|diesem';
-  const RX=new RegExp('\\b('+ART+')((?:\\s+[a-zäöüß]+(?:e|en|er|es|em)){0,2})\\s+([A-ZÄÖÜ][A-Za-zäöüßÄÖÜ-]+)','g');
+  /* rodzajnik także z wielkiej litery (początek zdania) */
+  const ARTC=ART.split('|').map(w=>'['+w[0]+w[0].toUpperCase()+']'+w.slice(1)).join('|');
+  const RX=new RegExp('\\b('+ARTC+')((?:\\s+[a-zäöüß]+(?:e|en|er|es|em)){0,2})\\s+([A-ZÄÖÜ][A-Za-zäöüßÄÖÜ-]+)','g');
   const CASE=/\b(Nom|Akk|Dat|Gen)(?:inativ|usativ|iv|itiv)?\b/g, CK={Nom:'c-nom',Akk:'c-akk',Dat:'c-dat',Gen:'c-gen'};
   /* rzeczownik spoza słownika: rodzaj z końcówki (-ung, -heit… = f; -ling, -er… = m; -chen, -lein, -ment = n) */
   const guess=n=>/(ung|heit|keit|schaft|tion|tät|ik|ur|ei|enz|anz|ie|in)$/.test(n)?'g-f':/(chen|lein|ment|um)$/.test(n)?'g-n':/(ling|ismus|ant|ist|or)$/.test(n)?'g-m':'';

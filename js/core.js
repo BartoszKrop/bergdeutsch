@@ -86,6 +86,10 @@ function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
   emit('rated',id,g);
 }
 const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
+/* porcja powtórek (S.dueN: 10, 20, 40, 0 = wszystko): najpierw najbardziej zaległe i najczęściej mylone (pomyłka waży jak 3 dni zaległości) */
+const dueSize = () => S.dueN===0 ? Infinity : S.dueN||20;
+const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*(S.srs[w.id].lapses||0);
+  return dueWords().filter(w=>w.de&&w.pl).sort((a,b)=>weight(b)-weight(a)).slice(0,dueSize()); };
 /* 300 słówek rdzeniowych: codzienne talie, idą jako pierwsze w nowych */
 ['start','alltag','verben','zeit','rede','adj','essen','verkehr','dzien','zwroty','liczby','lokal'].flatMap(d=>WORDS.filter(w=>w.deck===d)).slice(0,300).forEach(w=>w.core=true);
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]).sort((a,b)=>!!b.core-!!a.core);
@@ -155,18 +159,45 @@ const posOf=de=>{ const t=String(de).replace(/[\[\]]/g,'').trim(), f=t.replace(/
 /* lista kandydatów: najpierw ta sama część mowy co słówko w (kolejność w obrębie grup bez zmian) */
 const preferPos=(w,a)=>{ const p=posOf(w.de); return [...a.filter(x=>posOf(x.de)===p),...a.filter(x=>posOf(x.de)!==p)]; };
 // @@DIFF: porównanie odpowiedzi z wzorcem (tokens, fold, diff, closest)
+/* błędy we wzorcu: miss = brak słowa, ord = słowo jest, ale w złym miejscu, fix = zła końcówka (zaznaczona sama końcówka).
+   far = różnic ponad połowę: wtedy niczego nie zaznaczamy */
+const ARTICLE=/^(der|die|das|den|dem|des)$/, ENDING=/^(|e|en|er|es|em|n|s|r|m|t|st|te|ten|et)$/;
+const stemLen=(a,b)=>{ let p=0; while(p<a.length&&p<b.length&&a[p]===b[p]) p++; return p; };
+function otherEnding(u,w){
+  const x=u.toLowerCase(), y=w.toLowerCase(), p=stemLen(x,y);
+  if(ARTICLE.test(x)&&ARTICLE.test(y)) return true;
+  return p>=3 && ENDING.test(x.slice(p)) && ENDING.test(y.slice(p));
+}
 function diff(user, model){
   const a=tokens(user), b=tokens(model), n=a.length, m=b.length;
   const L=Array.from({length:n+1},()=>Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
     L[i][j]= fold(a[i])===fold(b[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
-  const you=[], good=[]; let i=0,j=0;
-  while(i<n||j<m){
-    if(i<n&&j<m&&fold(a[i])===fold(b[j])){ you.push(`<span class="ok">${esc(a[i])}</span>`); good.push(esc(b[j])); i++; j++; }
-    else if(j>=m || (i<n && L[i+1][j]>=L[i][j+1])){ you.push(`<span class="bad">${esc(a[i])}</span>`); i++; }
-    else { good.push(`<span class="miss">${esc(b[j])}</span>`); j++; }
+  const usedA=Array(n).fill(false), type=Array(m).fill('miss'), was=[]; let i=0,j=0;
+  while(i<n&&j<m){
+    if(fold(a[i])===fold(b[j])){ usedA[i]=true; type[j]=''; i++; j++; }
+    else if(L[i+1][j]>=L[i][j+1]) i++; else j++;
   }
-  return {you:you.join(' '), good:good.join(' '), score: m? L[0][0]/Math.max(m,n) : 0};
+  const free=(f)=>a.findIndex((w,k)=>!usedA[k]&&f(w));
+  const match=(t,f)=>b.forEach((w,j)=>{ if(type[j]!=='miss') return; const k=free(u=>f(u,w)); if(k>=0){ usedA[k]=true; type[j]=t; was[j]=a[k]; } });
+  match('ord',(u,w)=>fold(u)===fold(w));
+  match('fix',otherEnding);
+  const diffs=type.filter(Boolean).length, far=diffs>m/2;
+  const wrongA=a.map((w,k)=>!usedA[k]||b.some((x,j)=>type[j]==='fix'&&was[j]===w));
+  const you=a.map((w,k)=>!far&&wrongA[k]?`<span class="bad">${esc(w)}</span>`:esc(w)).join(' ');
+  /* wzorzec z zachowaną interpunkcją */
+  let k=0;
+  const good=String(model).split(/(\([^)]*\)|[^\s.,!?;:„“"…()\[\]–—-]+)/).map((part,x)=>{
+    if(!(x%2)||part[0]==='(') return esc(part);
+    const t=far?'':type[k], u=was[k]; k++;
+    if(!t) return esc(part);
+    if(t==='fix'){ const p=ARTICLE.test(part.toLowerCase())?1:stemLen(u.toLowerCase(),part.toLowerCase()); if(p<part.length) return esc(part.slice(0,p))+`<span class="fix">${esc(part.slice(p))}</span>`; return `<span class="fix">${esc(part)}</span>`; }
+    return `<span class="${t}">${esc(part)}</span>`;
+  }).join('');
+  const list=(t,f)=>b.map((w,j)=>type[j]===t?f(w,j):null).filter(Boolean).join(', ');
+  const notes=far?'':[['miss','Brakuje',w=>esc(w)],['fix','Zła końcówka',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['ord','Zły szyk',w=>esc(w)]]
+    .map(([t,name,f])=>{ const l=list(t,f); return l&&`${name}: ${l}`; }).filter(Boolean).join('<br>');
+  return {you, good, notes, far, score: m? L[0][0]/Math.max(m,n) : 0};
 }
 const closest = (user, models) => models.map(m=>({m,...diff(user,m)})).sort((x,y)=>y.score-x.score)[0];
 

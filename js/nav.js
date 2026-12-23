@@ -38,7 +38,8 @@
     ucz:{name:'Ucz się', sub:'Słówka, zdania i zasady.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'), items:{
       gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', dodaj:'Wpisz słówko, Enter, następne', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne',
       slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
-    mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg, items:{
+    mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg,
+      parts:[['Rozmowa',['historia','namiejscu','rozmowki','dialogi','sym']],['Słuchanie',['sluchanie','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{
       historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty na sytuacje', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
@@ -59,9 +60,13 @@
     + `<b class="side">${GROUPS.profil.name}</b>`+Object.keys(GROUPS.profil.items).map(id=>link(id,'side')).join(''); };
   buildNav();
 
+  const menu=list=>`<div class="menu">${list.map(([id,d])=>
+    `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
-    view.innerHTML=head(x.name,x.sub)+`<div class="menu">${itemsOf(g).map(([id,d])=>
-      `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
+    const all=itemsOf(g);
+    view.innerHTML=head(x.name,x.sub)+(x.parts
+      ? x.parts.map(([name,ids])=>`<h2 class="menuh">${name}</h2>`+menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))).join('')
+      : menu(all));
   };
 
   // profil: kółko z pierwszą literą imienia w prawym górnym rogu
@@ -79,17 +84,42 @@
   };
   on('routed',mark);
 
+  /* „wróć” na każdym ekranie poza zakładkami dolnego paska; prowadzi do działu, w którym ekran leży */
+  const home=()=>S.mode==='sgh'?'sghstart':'start';
+  const GAME_PAGES=['laczenie','pojedynek','bomba','przetrwanie','sprint','wyscig','tabu','czolo','liczby1v1','kategorie','pary1v1','wisielec','turniej','kto'];
+  function parentOf(name){
+    const g=Object.keys(GROUPS).find(g=>name in GROUPS[g].items);
+    if(g) return g;
+    if(GAME_PAGES.includes(name)) return 'gry';
+    if(name==='fiszki') return 'slowka';
+    return home();
+  }
+  function ensureBack(){
+    const [name='start',...args]=location.hash.slice(2).split('/');
+    const n=name||'start';
+    if(tabs().includes(n)||(n==='start'&&S.mode!=='sgh')||(n==='biznes'&&args.length)) return;
+    const ph=view.querySelector('.ph'); if(!ph) return;
+    const to=args.length?n:parentOf(n), a=ph.querySelector('.back');
+    if(!a) ph.insertAdjacentHTML('afterbegin',`<a class="back" href="#/${to}">← wróć</a>`);
+    else if(!args.length && a.getAttribute('href')==='#/start') a.setAttribute('href','#/'+to);
+  }
+  on('routed',ensureBack);
+  new MutationObserver(ensureBack).observe(view,{childList:true});
+
   /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */
   const MODES={ogolny:'Codzienny',sgh:'Biznesowy'};
-  const LOGO0=$('.logo').innerHTML;
+  const LOGO0=$('.logo').innerHTML.replace(/(<\/svg>)\s*Bergdeutsch/,'$1<span class="lt">Bergdeutsch</span>');
   function applyMode(){
     const sgh=S.mode==='sgh'; document.body.dataset.mode=sgh?'sgh':'ogolny';
     const lg=$('.logo'); lg.innerHTML=sgh?icon('M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18')+'<span class="lt">Wirtschaftsdeutsch</span>':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
     document.title=sgh?'Wirtschaftsdeutsch SGH':'Bergdeutsch';
   }
   window.applyMode=applyMode;
-  const chip=()=>{ const c=$('#modechip'); if(c) c.textContent=(MODES[S.mode]||'Tryb')+' ⇄'; };
-  $('#top .hud').insertAdjacentHTML('afterbegin','<button id="modechip" class="chip" aria-label="Zmień tryb nauki"></button>');
+  /* przełącznik trybu: na początku ekranu Profil, żeby nie zabierał miejsca w górnym pasku */
+  const profil=ROUTES.profil;
+  ROUTES.profil=()=>{ profil();
+    view.querySelector('.ph').insertAdjacentHTML('afterend',`<button id="modechip" class="btn wide" aria-label="Zmień tryb nauki">Tryb: ${MODES[S.mode]||'wybierz'} ⇄</button>`);
+    $('#modechip').onclick=()=>pickMode(false); };
   function pickLevel(then){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
     box.innerHTML=`<div class="card"><h1>Który egzamin?</h1><p class="muted">Ustawisz to raz. Zmiana: Ustawienia → Tryb nauki.</p>
@@ -98,23 +128,22 @@
   }
   function pickMode(first){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
-    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Zmienisz to w każdej chwili przyciskiem u góry (z ⇄) lub w Ustawieniach.</p>
+    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Zmienisz to w każdej chwili w Profilu lub w Ustawieniach.</p>
       <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Niemiecki codzienny<br><small>rozmowa, słówka, życie na miejscu</small></button>
       <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">Niemiecki biznesowy (SGH)<br><small>egzamin z niemieckiego, Wirtschaftsdeutsch</small></button>
       ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}</div>`;
-    const fin=m=>{ S.mode=m; save(); buildNav(); chip(); applyMode(); mark();
+    const fin=m=>{ S.mode=m; save(); buildNav(); applyMode(); mark();
       location.hash=m==='sgh'?'#/sghstart':'#/start'; route(); };
     const done=m=>{ box.remove(); if(!m) return; if(m==='sgh'&&!S.sghLv) pickLevel(()=>fin(m)); else fin(m); };
     box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>done(b.dataset.m));
     const c=box.querySelector('#mclose'); if(c) c.onclick=()=>done(null);
   }
-  $('#modechip').onclick=()=>pickMode(false);
   on('render:settings',()=>view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Tryb nauki</h2><p class="muted">Teraz: ${S.mode==='sgh'?'niemiecki biznesowy (SGH)':'niemiecki codzienny'}.</p><button class="btn primary" id="modebtn">Zmień tryb</button>
     ${S.mode==='sgh'?`<h3>Egzamin</h3><div class="seg" id="lvseg"><button data-lv="lic" class="${S.sghLv!=='mgr'?'on':''}">Licencjat</button><button data-lv="mgr" class="${S.sghLv==='mgr'?'on':''}">Magisterka</button></div>`:''}</section>`));
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#lvseg [data-lv]'); if(!b) return;
     S.sghLv=b.dataset.lv; save(); $$('#lvseg button').forEach(x=>x.classList.toggle('on',x===b)); toast('Ustawione: '+(S.sghLv==='mgr'?'magisterka':'licencjat')); });
   document.addEventListener('click',e=>{ if(e.target.id==='modebtn'||e.target.id==='modeback') pickMode(false); });
-  chip(); applyMode(); mark();
+  applyMode(); mark();
   // w trybie SGH „Start” prowadzi do własnego startu
   on('route',name=>{ if(S.mode==='sgh' && (!name||name==='start')) location.replace('#/sghstart'); });
   if(ME && !S.mode) document.addEventListener('DOMContentLoaded',()=>pickMode(true));

@@ -15,7 +15,9 @@ const buzz=p=>navigator.userActivation?.hasBeenActive!==false && navigator.vibra
 /* ---------- punkty i ciąg poprawnych ---------- */
 let combo=0;
 function climb(n){ S.xp+=n; const d=today(); S.xpd[d]=(S.xpd[d]||0)+n; save(); }
-function showCombo(){ let e=$('#combo'); if(!e){ e=document.createElement('div'); e.id='combo'; document.body.append(e); }
+function showCombo(){ let e=$('#combo'); if(!e){ e=document.createElement('div'); e.id='combo'; }
+  /* siedzi w nagłówku ekranu, w przepływie strony, więc niczego nie zasłania */
+  const host=$('#view .ph')||document.body; if(e.parentNode!==host) host.append(e);
   e.hidden=combo<3; e.textContent=combo+' z rzędu'+(combo>=10?' · punkty ×2':''); }
 function answered(ok){
   combo=ok?combo+1:0; showCombo();
@@ -25,6 +27,8 @@ function answered(ok){
 }
 function gev(k){ S.st[k]=(S.st[k]||0)+1; save(); }
 on('answer',answered);
+new MutationObserver(()=>{ if(combo>=3) showCombo(); }).observe(view,{childList:true});
+on('route',()=>{ const e=$('#combo'); if(e) e.hidden=true; });
 on('track',(n,just)=>{ climb(n);
   if(just && streak()%7===0 && S.freeze<2){ S.freeze++; toast('Zarobione zamrożenie serii.'); save(); } });
 
@@ -113,7 +117,7 @@ ROUTES.test=()=>{
     const next=()=>{
       if(i>=TESTN) return testResult(d);
       const q=qs[i], sec=q.kind==='type'?SEC*2:SEC, end=Date.now()+sec*1000;
-      view.innerHTML=head('Test dnia',`${i+1} z ${TESTN}`)+`<div class="bar timer"><i id="tl"></i></div><div class="card center">${testPrompt(q)}</div>`;
+      view.innerHTML=exHead('Test dnia','start',i,TESTN)+`<div class="bar timer"><i id="tl"></i></div><div class="card center">${testPrompt(q)}</div>`;
       if(q.kind==='ear') speak(q.w.de);
       const btns=$$('[data-o]');
       let answeredQ=false;
@@ -137,7 +141,7 @@ function testPrompt(q){
   const opts=`<div class="opts">${q.opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   if(q.kind==='art') return `<p class="prompt">___ ${esc(q.w.de.slice(4))}</p><p class="muted">${esc(q.w.pl)}</p>${opts}`;
   if(q.kind==='ear') return `<p class="muted">Co słyszysz?</p>${say(q.w.de)}${opts}`;
-  if(q.kind==='type') return `<p class="prompt">${esc(q.w.pl)}</p><input id="tt" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Po niemiecku"><button class="btn primary" id="tgo">Sprawdź</button><p class="muted" id="tres"></p>`;
+  if(q.kind==='type') return `<p class="prompt">${esc(q.w.pl)}</p><input id="tt" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Po niemiecku"><p class="muted" id="tres"></p><div class="row exact"><button class="btn primary" id="tgo">Sprawdź</button></div>`;
   return `<p class="prompt">${esc(q.w.pl)}</p>${opts}`;
 }
 function addCustomStar(w){ w.starred=true; S.stars[w.id]=1; }

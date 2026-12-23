@@ -51,7 +51,7 @@ die Wächte~Wächten|nawis śnieżny|Geh nicht auf die [Wächte].|Nie wchodź na
 die Scharte~Scharten|przełączka|Hinter der [Scharte] liegt der See.|Za przełączką jest jezioro.
 der Geröllhang~Geröllhänge|piarg|Vorsicht auf dem [Geröllhang].|Ostrożnie na piargu.
 trittsicher|pewnie stąpający|Du solltest [trittsicher] sein.|Trzeba pewnie stawiać kroki.
-`);
+`,'gory');
 
 addDeck('uni','Studia','🎓',`
 die Vorlesung~Vorlesungen|wykład|Die [Vorlesung] fällt aus.|Wykład jest odwołany.
@@ -72,7 +72,7 @@ die Bibliothek~Bibliotheken|biblioteka|Ich lerne in der [Bibliothek].|Uczę się
 der Stundenplan~Stundenpläne|plan zajęć|Wie sieht dein [Stundenplan] aus?|Jak wygląda twój plan?
 fehlen|być nieobecnym, brakować|Gestern habe ich [gefehlt].|Wczoraj mnie nie było.
 der Zeitplan~Zeitpläne|harmonogram|Der [Zeitplan] ist ziemlich eng.|Harmonogram jest dość napięty.
-`);
+`,'studia');
 
 addDeck('freizeit','Wyjścia i imprezy','🍻',`
 Lust haben|mieć ochotę|Hast du [Lust] auf ein Bier?|Masz ochotę na piwo?
@@ -95,7 +95,7 @@ hochladen|wrzucić, przesłać|Ich [lade] das Video heute [hoch].|Wrzucę dziś 
 der Akku~Akkus|bateria|Mein [Akku] ist leer.|Padła mi bateria.
 die Stimmung~Stimmungen|klimat, atmosfera|Die [Stimmung] war mega.|Klimat był super.
 der Verein~Vereine|klub, stowarzyszenie|Gibt es hier einen Ski[verein]?|Jest tu klub narciarski?
-`);
+`,'zycie');
 
 addDeck('gesund','Zdrowie i nagłe sytuacje','🚑',`
 die Apotheke~Apotheken|apteka|Gibt es hier eine [Apotheke]?|Jest tu apteka?
@@ -114,7 +114,7 @@ der Geldbeutel~Geldbeutel|portfel|Mein [Geldbeutel] ist weg.|Nie ma mojego portf
 die Polizei|policja|Wir rufen die [Polizei].|Dzwonimy na policję.
 sich ausruhen|odpocząć|Ich muss mich [ausruhen].|Muszę odpocząć.
 die Verstauchung~Verstauchungen|skręcenie|Es ist nur eine [Verstauchung].|To tylko skręcenie.
-`);
+`,'zycie');
 
 addDeck('rede','Rozmowne wypełniacze i zwroty','💬',`
 eigentlich|właściwie|Was machst du [eigentlich] am Wochenende?|A właściwie co robisz w weekend?
@@ -138,7 +138,7 @@ Schönes Wochenende|miłego weekendu|[Schönes Wochenende] euch!|Miłego weekend
 auf jeden Fall|na pewno, koniecznie|Ja, auf jeden [Fall]!|Tak, na pewno!
 auf keinen Fall|w żadnym razie|Auf keinen [Fall] fahre ich da runter.|Nie ma mowy, żebym tam zjechał.
 Ich bin dabei|wchodzę w to|Skifahren? Ich bin [dabei]!|Narty? Wchodzę w to!
-`);
+`,'zwroty');
 
 addDeck('fehler','Typowe pułapki','🎯',`
 abwesend|nieobecny|Er war gestern [abwesend].|Był wczoraj nieobecny.
@@ -158,4 +158,4 @@ die Musik|muzyka|Die [Musik] ist zu laut.|Muzyka jest za głośna.
 der Satz~Sätze|zdanie|Den letzten [Satz] habe ich nicht verstanden.|Nie zrozumiałem ostatniego zdania.
 der Platz~Plätze|miejsce|Ist dieser [Platz] frei?|Czy to miejsce jest wolne?
 sich wenden an|zwrócić się do|An wen kann ich mich [wenden]?|Do kogo mam się zwrócić?
-`);
+`,'zwroty');

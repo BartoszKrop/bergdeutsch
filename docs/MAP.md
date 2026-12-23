@@ -19,6 +19,11 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Mowa (głos przeglądarki + nagrania `audio/v`) | `js/core.js` `@@SPEECH` (`say1`, `speak`, `isWord`) |
 | Porównanie odpowiedzi (tokeny, diff) | `js/core.js` `@@DIFF`, `js/exercise.js` `@@JUDGE` |
 | Panel wyniku „Dobrze / Nie tym razem” | `js/exercise.js` `@@FEEDBACK-PANEL` |
+| Wzorzec po błędzie (brak słowa, szyk, końcówka) | `js/core.js` `@@DIFF`, `js/exercise.js` `modelHTML`, `css/style.css` `@@CSS-DIFF` |
+| Zwarty nagłówek ćwiczeń (wróć, pasek, „3 z 10”, menu „…”) | `js/exercise.js` `@@EX-HEADER`, `css/style.css` `@@CSS-EXERCISE` |
+| Lista talii w Słówkach, grupy talii (`grupa` w `addDeck`) | `js/views/words.js` `@@DECK-LIST`, `css/style.css` `@@CSS-DECKS` |
+| Zwijane sekcje Ustawień (karty dokładane z różnych plików przez `render:settings`) | `js/views/settings.js` `@@SETTINGS-GROUPS`, `css/style.css` `@@CSS-SETTINGS` |
+| Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/style.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
 | Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
@@ -53,7 +58,7 @@ Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przycisk
 - Przyciski `.btn.primary` muszą mieć tło także bez `color-mix`.
 
 ## Testy i wdrożenie
-- Testy: `python3 tests/run.py` (Playwright + Chromium). Znane, stare niepowodzenia: `cwiczenie_zdania` (timeout) i `import_docx`.
+- Testy: `python3 tests/run.py` (Playwright + Chromium). Cały zestaw ma przechodzić bez błędów.
 - Przepływ: gałąź → commit → push → PR przez `gh api repos/BartoszKrop/bergdeutsch/pulls` (GraphQL jest zablokowane, `gh pr create` nie zadziała) → merge.
 
 - `python3 tools/where.py [fragment]` wypisuje wszystkie znaczniki `@@` oraz działy i nagłówki kompendium z numerami linii (np. `where.py quiz`, `where.py wo(r)`). Zacznij od tego zamiast czytać cały plik, potem otwórz tylko wskazany zakres (`sed -n 100,140p`).

@@ -109,12 +109,84 @@ def tlumaczenie(new):
 
 
 @scenario
+def blad_i_enter(new):
+    app = new()
+    app.go('tlumacz/mix')
+    app.page.fill('#ans', 'zupelnie zle')
+    app.page.keyboard.press('Enter')
+    assert app.js("document.activeElement.dataset.ok") == '0', 'po błędzie fokus na „Muszę powtórzyć”'
+    assert app.js("document.querySelector('#fb .btn.primary').dataset.ok") == '0'
+    app.page.keyboard.press('Enter')
+    assert app.js('S.mistakes.length') == 1, 'błąd + Enter ma zapisać błąd'
+    return app
+
+
+@scenario
+def wroc_wszedzie(new):
+    for mode in ('ogolny','sgh'):
+        app = new(mode=mode)
+        tabs = app.js("[...document.querySelectorAll('#nav a.tab')].map(a=>a.dataset.id)")
+        for name in app.js('Object.keys(ROUTES)'):
+            if name in tabs or (mode=='ogolny' and name=='start') or (mode=='sgh' and name=='start'): continue
+            app.go(name)
+            if app.js("location.hash.slice(2).split('/')[0]") in tabs: continue
+            if not app.page.locator('#view .ph').count(): continue
+            assert app.page.locator('#view .ph .back').count() == 1, (mode, name)
+        app.go('dialogi'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/mow'
+        app.go('slowka'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/ucz'
+
+
+@scenario
+def kopia_i_ochrona(new):
+    srs = {f'start:x{i}': {'ivl': 1, 'ease': 2.4, 'reps': 1, 'lapses': 0, 'due': 9e12} for i in range(60)}
+    app = new(save={'v': 7, 'srs': srs, 'days': {}, 'met': {}, 'custom': [], 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 0, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'lastBackup': 1})
+    app.go('start')
+    with app.page.expect_download():
+        app.click('#bknow')
+    assert app.js('S.lastBackup') > 1 and app.page.locator('#bknow').count() == 0
+    app.go('wiecej'); app.page.wait_for_timeout(200)
+    assert app.js("document.querySelector('#persist').textContent.length") > 20
+    return app
+
+
+@scenario
+def wszystkie_trasy_waskie(new):
+    """każda trasa w obu trybach przy 320 i 390 px: bez błędów, bez przewijania w bok, bez pustego ekranu"""
+    for mode in ('ogolny', 'sgh'):
+        for width in (320, 390):
+            app = new(mode=mode, width=width)
+            for name in app.js('Object.keys(ROUTES)'):
+                app.go(name)
+                assert len(app.text().strip()) > 10, (mode, width, name, 'pusty ekran')
+                assert app.js('document.documentElement.scrollWidth') <= width, (mode, width, name, 'przewijanie w bok')
+            assert not app.errors, (mode, width, app.errors[:3])
+            app.close()
+
+
+@scenario
+def duzy_tekst(new):
+    """największy rozmiar tekstu przy 320 px: zakładki się nie nachodzą, nic nie wystaje w bok, także tabele gramatyki"""
+    for mode in ('ogolny', 'sgh'):
+        app = new(mode=mode, width=320)
+        app.go('wiecej'); app.click('.sgroup[data-s=wyglad]>summary'); app.page.select_option('#tsize', 'd')
+        assert app.js('getComputedStyle(document.documentElement).fontSize') == '22px'
+        names = app.js('Object.keys(ROUTES)') + ['gramatyka/' + i for i in app.js("[...new Set((window.CH||[]).map(c=>c.id))]")]
+        app.go('gramatyka'); names += app.js("[...document.querySelectorAll('#view a[href^=\"#/gramatyka/\"]')].map(a=>a.getAttribute('href').slice(2))")
+        for name in dict.fromkeys(names):
+            app.go(name)
+            assert app.js('document.documentElement.scrollWidth') <= 320, (mode, name, 'przewijanie w bok')
+            assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).every(a=>a.scrollWidth<=a.clientWidth+1)"), (mode, name, 'zakładki')
+        assert not app.errors, app.errors[:3]
+        app.close()
+
+
+@scenario
 def test_dnia(new):
     app = new()
     app.go('test')
     app.click('#go')
     for i in range(12):
-        app.page.wait_for_function(f"document.querySelector('#view .ph p')?.textContent==='{i + 1} z 12' && !!document.querySelector('[data-o]:not([disabled]), #tt:not([disabled])')")
+        app.page.wait_for_function(f"document.querySelector('#view .ph .cnt')?.textContent==='{i + 1} z 12' && !!document.querySelector('[data-o]:not([disabled]), #tt:not([disabled])')")
         q = app.js(f"(({{kind,right}})=>({{kind,right}}))(testSet(today())[{i}])")
         if q['kind'] == 'type':
             app.page.locator('#tt').fill(q['right'])
@@ -252,9 +324,109 @@ def start(new):
     assert box['y'] + box['height'] < 844 - 70, 'karta Dziś nie mieści się nad paskiem'
     assert app.page.locator('#status').count() == 1 and app.page.locator('.tiles3 a').count() == 3
     app.go('wiecej')
+    app.click('.sgroup[data-s=nauka]>summary')
     app.page.select_option('#seslen', '10')
     app.go('start')
     assert 'ok. 10 min' in app.text('.today') and 'Dialog' not in app.text('.today')
+
+
+@scenario
+def naglowek_cwiczen(new):
+    app = new()
+    for mode in ('ogolny', 'sgh'):
+        app.js("S.mode='%s';save()" % mode)
+        for r in ('fiszki/start', 'fiszki/new', 'tlumacz/mix', 'cwicz/rodzaj', 'cwicz/luki', 'gramatyka/cwicz'):
+            app.go('start'); app.go(r)
+            if not app.page.locator('.ph.exh').count(): continue
+            assert app.page.locator('.ph.exh .back').count() == 1 and app.page.locator('.ph.exh .progress').count() == 1, r
+            assert app.page.locator('.ph.exh').bounding_box()['height'] <= 60, r
+    app.go('tlumacz/mix')
+    app.page.wait_for_selector('#check')
+    box = app.page.locator('#check').bounding_box()
+    assert box['y'] > 844 - 160 and box['width'] > 340, box
+
+
+@scenario
+def wzorzec_po_bledzie(new):
+    app = new()
+    d = lambda u, m: app.js("diff(%r,%r)" % (u, m))
+    r = d('Ich sehe ein Hund', 'Ich sehe einen kleinen Hund.')
+    assert 'class="fix">en<' in r['good'] and 'class="miss">kleinen<' in r['good'] and 'Brakuje: kleinen' in r['notes'] and r['good'].endswith('.')
+    r = d('Ich heute gehe ins Kino', 'Ich gehe heute ins Kino.')
+    assert 'class="ord"' in r['good'] and 'Zły szyk' in r['notes']
+    r = d('Ich bin', 'Wo kann ich die Bewilligung verlängern?')
+    assert r['far'] and '<span' not in r['good'] and not r['notes']
+    app.go('tlumacz/mix'); app.page.fill('#ans', 'xyz'); app.click('#check')
+    assert 'Poprawnie:' in app.text('#fb') and 'Twoja odpowiedź' in app.text('#fb')
+
+
+@scenario
+def slowka_grupy(new):
+    app = new()
+    app.go('slowka')
+    assert app.page.locator('.deckgroup').count() == 6 and app.page.locator('.deckgroup[open]').count() == 0
+    assert app.page.locator('.decktop a[href="#/slowka/my"]').count() == 1 and 'W trakcie' not in app.text('#view')
+    # cała lista mieści się na mniej niż dwóch ekranach
+    assert app.js('document.documentElement.scrollHeight') < 844 * 1.5
+    app.click('.deckgroup[data-g=gory] summary'); app.click('.deckgroup[data-g=gory] a.deck[href="#/slowka/berge"]')
+    app.js("S.srs[deckWords('berge')[0].id]={ivl:1,due:0,reps:1};save()")
+    app.go('slowka')
+    assert 'W trakcie' in app.text('#view') and app.page.locator('.deckgroup[data-g=gory][open]').count() == 1
+    assert app.js("DECKS().filter(d=>d.id!=='my'&&!d.grupa).length") < 12
+
+
+@scenario
+def ustawienia_sekcje(new):
+    app = new()
+    app.go('wiecej')
+    names = app.js("[...document.querySelectorAll('.sgroup>summary>span')].map(x=>x.textContent)")
+    assert names == ['Nauka', 'Dźwięk', 'Wygląd', 'Kopia i synchronizacja', 'Profil', 'O aplikacji'], names
+    assert app.page.locator('.sgroup[open]').count() == 0
+    box = app.page.locator('.sfoot').bounding_box()
+    assert box['y'] + box['height'] < 844 - 61, 'zwinięte Ustawienia na jednym ekranie'
+    assert app.js("document.querySelector('.sfoot #out')!==null && !document.querySelector('.sfoot .primary')")
+    assert 'cel 30' in app.text('.sgroup[data-s=nauka]>summary')
+    app.click('.sgroup[data-s=nauka]>summary'); app.page.fill('#goal', '40'); app.page.press('#goal', 'Tab')
+    assert 'cel 40' in app.text('.sgroup[data-s=nauka]>summary') and app.js('S.goal') == 40
+    app.go('start'); app.go('wiecej')
+    assert app.page.locator('.sgroup[data-s=nauka][open]').count() == 1
+
+
+@scenario
+def mow_grupy(new):
+    app = new()
+    app.go('mow')
+    assert app.js("[...document.querySelectorAll('#view .menuh')].map(x=>x.textContent)") == ['Rozmowa', 'Słuchanie', 'Wymowa']
+    assert app.page.locator('#view .menu a.tile').count() == 11
+    app.go('cwicz')
+    assert 'Dyktando' not in app.text('#view') and 'Wymowa' not in app.text('#view')
+    for old, newr in (('cwicz/sluch', '#/dyktando'), ('cwicz/mowa', '#/wymowa')):
+        app.go(old); app.page.wait_for_timeout(200)
+        assert app.js('location.hash') == newr, old
+
+
+@scenario
+def porcje_powtorek(new):
+    app = new()
+    app.js("WORDS.slice(0,90).forEach((w,i)=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:Date.now()-1000*i});"
+           "S.srs[WORDS[3].id].lapses=4; save()")
+    assert app.js("duePortion().some(w=>w.id===WORDS[3].id)") and app.js("duePortion().length") == 20
+    app.go('fiszki/due')
+    assert '1 z 20' in app.text('#view')
+    for _ in range(40):
+        if app.page.locator('#more').count(): break
+        if app.page.locator('#ti').count():
+            app.click('#dunno'); app.click('#next')
+        else:
+            app.page.keyboard.press('ArrowUp'); app.page.keyboard.press('2')
+    assert app.text('#more') == 'Jeszcze 20 (zostało 70)', app.text('#view')
+    app.click('#more')
+    assert '1 z 20' in app.text('#view')
+    app.js("S.dueN=0"); assert app.js("duePortion().length") == 70
+    app.js("S.dueN=10; startSession(20)")
+    assert app.js("SES.fewNew") is True
+    app.go('fiszki/new')
+    assert '1 z 5' in app.text('#view')
 
 
 @scenario
@@ -262,12 +434,14 @@ def kontynuuj(new):
     app = new()
     app.go('start')
     app.click('#start')
+    if app.page.locator('.exmenu').count(): app.click('.exmenu>summary')
     app.click('#sskip')
     app.page.reload()
     app.page.wait_for_timeout(300)
     app.go('start')
     assert app.text('#start') == 'Kontynuuj' and '2/' in app.text('.today')
     app.click('#start')
+    app.click('.exmenu>summary' if app.page.locator('.exmenu').count() else '#sbar .menu-more>summary')
     assert '2/' in app.text('#sbar')
     app.click('#squit')
     app.go('start')
@@ -436,18 +610,21 @@ def cwiczenie_zdania(new):
         app.js("CW.mode='%s'" % mode); app.go('gramatyka'); app.go('gramatyka/cwicz')
         app.js("CW.mode='%s'" % mode)
         app.page.locator('#cwm [data-m="%s"]' % mode).click(); app.page.wait_for_selector('#cwo button')
-        ans = app.js("CW.cur.ans.toLowerCase()")
+        ans = app.js("CW.cur.kind==='free'?CW.cur.ans:CW.cur.ans.toLowerCase()")
         app.page.locator('#cwo button[data-o="%s"]' % ans).click()
         app.page.wait_for_selector('#fb.fb-ok'); assert app.js("document.querySelectorAll('#cwfull .pa').length") >= 1
         assert 'Zrobione: 1 z 1' in app.text('#view') or True
     # brak powtórek: po odpowiedzi to samo zadanie nie wraca w tej rundzie
     app.go('gramatyka/cwicz'); app.page.wait_for_selector('#cwo button')
     k = app.js("vhash(CW.cur.s.de)+CW.cur.kind+CW.cur.start")
-    app.page.locator('#cwo button[data-o="%s"]' % app.js("CW.cur.ans.toLowerCase()")).click(); app.page.wait_for_selector('#fb.fb-ok')
+    app.page.locator('#cwo button[data-o="%s"]' % app.js("CW.cur.kind==='free'?CW.cur.ans:CW.cur.ans.toLowerCase()")).click(); app.page.wait_for_selector('#fb.fb-ok')
     assert k in app.js("S.cwSeen")
     # własne luki z opcjami
     app.go('gramatyka/cwicz'); app.js("document.querySelector('details.card').open=true")
     app.page.fill('#bk', 'Gestern {war/bin/habe} ich mit meinen Freunden im Kino.;Wczoraj byłem z przyjaciółmi w kinie.'); app.click('#bkgo')
+    # w apce są też wbudowane luki: zostawiamy w puli tylko własną, żeby losowanie było pewne
+    app.js("CW.cands=CW.cands||null; document.querySelector('#cwm [data-m=art]').click()")
+    app.js("CW.cands=CW.cands.filter(c=>c.kind!=='free'||c.s.de.startsWith('Gestern'))")
     app.page.locator('#cwm [data-m="free"]').click(); app.page.wait_for_selector('#cwo button')
     assert app.js("CW.cur.kind") == 'free' and app.js("document.querySelectorAll('#cwo button').length") == 3
     app.page.locator('#cwo button[data-o="war"]').click(); app.page.wait_for_selector('#fb.fb-ok')
@@ -531,7 +708,10 @@ def import_docx(new):
     app.go('import')
     app.page.set_input_files('#docf', __import__('os').path.join(__import__('os').path.dirname(__file__),'fixtures','gem-partie-1-10.docx'))
     app.page.wait_for_function("document.querySelector('#docr')&&document.querySelector('#docr').textContent.startsWith('Wczytano:')", timeout=8000)
-    assert app.js("S.bank.length")==222 and app.js("S.custom.length")==85 and app.js("S.dialogs.length")==11 and app.js("S.questions.length")==46 and app.js("S.listenOwn.length")==10
+    # treść pliku jest już wbudowana w apkę, więc sprawdzamy, ile parser znalazł (duplikaty są pomijane)
+    report = app.text('#docr')
+    for n in (222, 85, 11, 46, 10):
+        assert f'znalazłem {n},' in report, (n, report)
 
 
 @scenario
@@ -623,7 +803,7 @@ def materialy_wygenerowane(new):
     # Quizlet: przycisk eksportu w talii i import wklejoną listą z tabulatorami
     app.go('slowka/my')
     assert app.page.locator('#qz').count() == 1
-    app.page.locator('details summary').first.click()
+    app.page.locator('details summary', has_text='Wklej listę').click()
     app.page.locator('#bulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
     app.click('#bulkGo')
     assert app.js("S.custom.filter(w=>w.de==='der Tisch'&&w.pl==='stół').length") == 1
@@ -662,7 +842,7 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#login [data-lv]'); app.click('#login [data-lv=lic]')
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
-    assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.text('.logo')
+    assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.js("document.querySelector('.logo').textContent")
     assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','ustna','pisemna','slucha','gramatyka','ucz']
     assert app.page.locator('#lvseg').count()==0
     assert app.page.locator('#view a.ptile').count()==3
@@ -673,12 +853,13 @@ def tryb_nauki(new):
     app.go('slucha'); assert app.page.locator('#view a.ptile[href$="/nagr"]').count()==1
     app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==3
     app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
-    app.go('wiecej'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
+    app.go('wiecej'); app.click('.sgroup[data-s=nauka]>summary'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
     app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
+    app.go('profil')
     assert '⇄' in app.text('#modechip')
     app.go('sghstart'); app.click('#modeback'); app.click('#login [data-m=ogolny]')
     assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=gramatyka]').count()==1
-    assert 'Bergdeutsch' in app.text('.logo')
+    assert 'Bergdeutsch' in app.js("document.querySelector('.logo').textContent")
     app.page.reload(); app.page.wait_for_selector('#view h1')
     assert app.page.locator('#login').count()==0
 

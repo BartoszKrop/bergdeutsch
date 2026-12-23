@@ -24,10 +24,10 @@ const vTlumacz=(set,dir)=>{
   const draw=()=>{
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz');
     const s=q[i];
-    view.innerHTML=head('Tłumaczenie',`${i+1} z ${q.length}`,'tlumacz')+progress(i,q.length)+`
+    view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length)+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
     <div id="inp"><textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
-    <div class="row"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
+    <div class="row exact"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
     <div id="res"></div></div></div>`;
     const a=$('#ans'); a.focus();
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};
@@ -43,21 +43,25 @@ const vTlumacz=(set,dir)=>{
     const sugg=gaps.map(g=>({g, w:allWords().find(w=>fold(w.pl).split(/[^a-ząćęłńóśźż]+/).includes(fold(g)))}));
     sugg.forEach(x=>{ if(x.w) addCustom(x.w.de,x.w.pl,x.w.ex.replace(/[\[\]]/g,'')); else addCustom('',x.g); });
     panelFb({into:'#inp', state: s.back?null:grade, html:`
-      ${s.back?`<p><small>Twoje</small><br>${esc(val)}</p>`:''}${s.back||exact?'':`<p><small>Twoje</small><br>${best.you||'—'}</p><p><small>Wzorzec (kliknij słowo, żeby je zapisać)</small><br>${best.good} ${say(best.m)}</p>`}
+      ${s.back?`<p><small>Twoje</small><br>${esc(val)}</p>`:''}${s.back||exact?'':modelHTML(best,val,best.m)}
       ${s.back||exact?`<p class="model">${s.back?'<small>Wzorzec</small><br>':''}${tap(best.m)} ${say(best.m)}</p>`:''}
       ${s.de.length>1?`<details><summary>Inne poprawne wersje</summary>${s.de.filter(m=>m!==best.m).map(m=>`<p>${tap(m)}</p>`).join('')}</details>`:''}
       ${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}
       ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}`,
-      buttons:grade?'<button class="btn primary" data-ok="1">Dalej</button>':'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button>'});
+      buttons:grade?'<button class="btn primary" data-ok="1">Dalej</button>':grade===false
+        /* po błędzie Enter ma zapisać błąd, inaczej fałszuje powtórki */
+        ?'<button class="btn primary" data-ok="0">Muszę powtórzyć</button><button class="btn" data-ok="1">Miałem dobrze</button>'
+        :'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; emit('answer',!!ok); gev('tr');
       if(!s.back) rate(s.id,ok?2:0,true); S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
-    $('[data-ok="1"]').focus();
+    $('#fb .btn.primary').focus();
   };
   const checkFree=(s,val)=>{
     const used=fold(val).includes(fold(s.de[0].replace(/^(der|die|das|sich) /,'')));
     panelFb({into:'#inp', state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p><p class="note">${used?'Słowo użyte. Resztę zdania oceń sam.':'Nie widzę tego słowa w Twoim zdaniu (może jest odmienione).'}</p>`,
-      buttons:'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiem</button>'});
+      buttons:`<button class="btn ${used?'':'primary'}" data-ok="0">Muszę powtórzyć</button><button class="btn ${used?'primary':''}" data-ok="1">Umiem</button>`});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ pts+=+b.dataset.ok; emit('answer',!!+b.dataset.ok); gev('tr'); track(1); i++; draw(); });
+    $('#fb .btn.primary').focus();
   };
   draw();
 };

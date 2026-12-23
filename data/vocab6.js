@@ -39,7 +39,7 @@ die Blase~Blasen|pęcherz|Ich habe eine [Blase] an der Ferse.|Mam pęcherz na pi
 die Thermoskanne~Thermoskannen|termos|In der [Thermoskanne] ist Tee.|W termosie jest herbata.
 der Proviant|prowiant|Wir packen [Proviant] ein.|Pakujemy prowiant.
 der Riegel~Riegel|baton|Willst du einen [Riegel]?|Chcesz batona?
-`);
+`,'gory');
 addDeck('media','Vlog, media i internet','🎥',`
 die Kamera~Kameras|kamera, aparat|Die [Kamera] läuft.|Kamera nagrywa.
 aufnehmen|nagrywać|Darf ich das [aufnehmen]?|Mogę to nagrać?
@@ -101,7 +101,7 @@ die Rückmeldung~Rückmeldungen|informacja zwrotna|Danke für die [Rückmeldung]
 die Serie von Kurzvideos~Serien von Kurzvideos|seria krótkich filmów|Ich plane eine [Serie von Kurzvideos].|Planuję serię krótkich filmów.
 die Anmoderation~Anmoderationen|zapowiedź na początku filmu|Die [Anmoderation] ist kurz.|Wstęp jest krótki.
 die Tonspur~Tonspuren|ścieżka dźwiękowa|Die [Tonspur] fehlt.|Brakuje ścieżki dźwiękowej.
-`);
+`,'zycie');
 addDeck('uni2','Uczelnia i Erasmus','📚',`
 die Universität~Universitäten|uniwersytet|Die [Universität] ist in Vaduz.|Uniwersytet jest w Vaduz.
 das Auslandssemester~Auslandssemester|semestr za granicą|Mein [Auslandssemester] beginnt im Februar.|Mój semestr za granicą zaczyna się w lutym.
@@ -165,7 +165,7 @@ die Lernplattform~Lernplattformen|platforma e-learningowa|Die Folien sind auf de
 die Einführungswoche~Einführungswochen|tydzień adaptacyjny|In der [Einführungswoche] lernt man viele kennen.|W tygodniu adaptacyjnym poznaje się sporo osób.
 der Gastdozent~Gastdozenten|gościnny wykładowca|Heute spricht ein [Gastdozent].|Dziś mówi gościnny wykładowca.
 die Regelstudienzeit|planowy czas studiów|Die [Regelstudienzeit] ist sechs Semester.|Studia trwają planowo sześć semestrów.
-`);
+`,'studia');
 addDeck('praca','Praca dorywcza','💼',`
 die Arbeit~Arbeiten|praca|Ich muss zur [Arbeit].|Muszę iść do pracy.
 der Job~Jobs|fucha, praca|Ich suche einen [Job] für den Sommer.|Szukam pracy na lato.
@@ -187,7 +187,7 @@ selbstständig|samodzielny; na swoim|Er arbeitet [selbstständig].|Pracuje na w�
 die Teilzeit|niepełny etat|Ich arbeite [Teilzeit].|Pracuję na część etatu.
 die Überstunde~Überstunden|nadgodzina|Ich mache viele [Überstunden].|Robię dużo nadgodzin.
 zuständig|odpowiedzialny (za coś)|Wer ist dafür [zuständig]?|Kto się tym zajmuje?
-`);
+`,'studia');
 addDeck('zdrowie2','Ciało i zdrowie: więcej','🩺',`
 der Körper~Körper|ciało|Mein ganzer [Körper] tut weh.|Całe ciało mnie boli.
 das Gesicht~Gesichter|twarz|Du bist rot im [Gesicht].|Masz czerwoną twarz.
@@ -231,4 +231,4 @@ niesen|kichać|Ich muss ständig [niesen].|Ciągle kicham.
 husten|kaszleć|Er [hustet] die ganze Nacht.|Kaszle całą noc.
 schwitzen|pocić się|Beim Aufstieg [schwitze] ich stark.|Na podejściu mocno się pocę.
 zittern|trząść się|Ich [zittere] vor Kälte.|Trzęsę się z zimna.
-`);
+`,'zycie');

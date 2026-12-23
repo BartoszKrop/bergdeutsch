@@ -21,15 +21,15 @@ function planSteps(mins){
   if(dueWords().length) steps.push(['fiszki/due','Powtórki']);
   steps.push(['fiszki/new','Nowe słówka']);
   if(mins>=15) steps.push(['tlumacz/mix','Tłumaczenia']);
-  steps.push([ex==='liczby'?'liczby':'cwicz/'+ex,'Ćwiczenie']);
+  steps.push([ex==='liczby'?'liczby':ex==='sluch'?'dyktando':'cwicz/'+ex,'Ćwiczenie']);
   if(mins>=20) steps.push(['dialogi/'+d,'Dialog']);
   if(mins>=40) steps.push(['sym','Symulacja rozmowy'],['mowienie','Mówienie']);
   return steps;
 }
 let SES=null;
-try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()) SES=x; }catch(e){}
+try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; } }catch(e){}
 function keepSession(){ try{ SES?sessionStorage.setItem(SES_KEY,JSON.stringify(SES)):sessionStorage.removeItem(SES_KEY); }catch(e){} }
-function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0}; keepSession(); go(SES.steps[0][0]); }
+function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,fewNew:dueWords().length>60}; keepSession(); go(SES.steps[0][0]); }
 function resumeSession(){ go(SES.steps[SES.i][0]); }
 function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
@@ -42,11 +42,20 @@ on('done',()=>{
   if(SES){ $('#view .card .row').innerHTML='<button class="btn primary" id="snext">Następny etap →</button>'; $('#snext').onclick=sessionNext; }
 });
 function sessionBar(){
-  $('#sbar')?.remove(); if(!SES || !$('#view .ph')) return;
+  $('#sbar')?.remove(); $('#view .exstep')?.remove(); if(!SES || !$('#view .ph')) return;
   const seg=h=>h.replace(/^#?\/?/,'').split('/')[0], away=seg(location.hash)!==seg(SES.steps[SES.i][0]);
-  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span>Trening ${SES.i+1}/${SES.steps.length}: ${SES.steps[SES.i][1]}</span><span>${away?'<button class="mini" id="sback">wróć</button> ':''}<button class="mini" id="sskip">pomiń</button> <button class="mini" id="squit">zakończ</button></span></div>`);
+  const ex=$('#view .ph.exh'), n=SES.steps.length;
+  if(ex){ /* w ćwiczeniu z serią nie ma drugiego paska: trening siedzi w menu „…” nagłówka */
+    if(!$('.exmenu',ex)) $('.exrow',ex).insertAdjacentHTML('beforeend',exMenu(''));
+    $('.exmenu>summary',ex).insertAdjacentHTML('afterbegin',`<span class="exstep">${SES.i+1}/${n}</span>`);
+    $('.exmenu>div',ex).insertAdjacentHTML('afterbegin',`<div id="sbar" class="smenu"><small>Trening ${SES.i+1}/${n}: ${SES.steps[SES.i][1]}</small>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="sskip">pomiń etap</button><button class="mini" id="squit">zakończ trening</button></div>`);
+  } else {
+    /* jedna linia także przy 320 px: nazwa etapu, „pomiń”, reszta pod „…” */
+  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span class="sname">${SES.i+1}/${SES.steps.length} ${SES.steps[SES.i][1]}</span><button class="mini" id="sskip">pomiń</button><details class="menu-more"><summary class="mini" aria-label="Więcej opcji treningu">…</summary><div>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="squit">zakończ trening</button></div></details></div>`);
+  }
   if(away) $('#sback').onclick=resumeSession;
-  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{endSession();$('#sbar').remove();};
+  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
+    const m=$('#view .exmenu'); if(m&&!$('div',m).children.length) m.remove(); };
 }
 
 /* ====== rozmówki + tryb "pokaż rozmówcy" ====== */
@@ -222,17 +231,20 @@ const vSearch=()=>{
 /* ====== podpięcie do apki ====== */
 Object.assign(ROUTES,{rozmowki:vPhrases,sym:vSim,mowienie:vTalk,sluchanie:vListen,liczby:vNumbers,slabe:vWeak,szukaj:vSearch});
 on('render:start',()=>{
-  if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) view.insertAdjacentHTML('beforeend','<p class="note">Dawno nie było kopii postępów. <a href="#/wiecej">Pobierz ją w Ustawieniach.</a></p>');
+  if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) {
+    view.insertAdjacentHTML('beforeend','<button class="btn wide" id="bknow">Pobierz kopię</button>');
+    $('#bknow').onclick=e=>{ downloadBackup(); e.target.remove(); toast('Kopia zapisana w pobranych plikach.'); }; }
 });
 on('render:settings',()=>{
   view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn primary" id="out">Wyloguj / zmień osobę</button><button class="btn" id="delme">Usuń ten profil</button></div></section>`);
   $('#out').onclick=logout;
   $('#delme').onclick=()=>{ if(!confirm('Usunąć profil „'+ME.name+'” razem z postępami?')) return; localStorage.removeItem(KEY); PROFILES=PROFILES.filter(p=>p.id!==ME.id); saveProfiles(); logout(); };
   $('#goal').closest('.card').insertAdjacentHTML('afterend',`<section class="card"><h2>Nowe słówka</h2><label>Ile naraz<input type="number" id="newN" min="3" max="50" value="${S.newN||10}"></label>
+  <label>Porcja powtórek<select id="dueN">${[10,20,40,0].map(n=>`<option value="${n}" ${(S.dueN??20)===n?'selected':''}>${n||'wszystko'}</option>`).join('')}</select></label>
   <label>Na czym się skupić<select id="focus"><option value="">automatycznie (najpierw najprzydatniejsze)</option>${VOCAB.map(d=>`<option value="${d.id}" ${S.focus===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label></section>`);
+  $('#dueN').onchange=e=>{S.dueN=+e.target.value;save();};
   $('#newN').onchange=e=>{S.newN=Math.min(50,Math.max(3,+e.target.value||10));save();};
   $('#focus').onchange=e=>{S.focus=e.target.value;save();};
-  $('#exp').addEventListener('click',()=>{S.lastBackup=Date.now();save();});
 });
 new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
 on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });
