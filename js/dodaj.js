@@ -59,7 +59,7 @@
     const n=S.custom.filter(w=>w.u).length, c=$('#dcnt'); if(c) c.textContent=n; }
   const SEPS={tab:/\t/,semi:/\s*;\s*/,eq:/\s*=\s*/,dash:/\s+[–-]\s+/};
   function page(){
-    view.innerHTML=head('Dodaj słówka','Wpisz słówko i Enter. Zapisze się od razu, a Ty piszesz następne.','slowka')+
+    view.innerHTML=head('Dodaj słówka','Wpisz słówko i Enter. Zapisze się od razu, a Ty piszesz następne.'+(S.mode==='sgh'?' Trafi do słówek biznesowych.':''),'slowka')+
       `<form class="card" id="dform" autocomplete="off"><label>Słówko po niemiecku (najlepiej z rodzajnikiem, np. das Velo)<input id="dde" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. die Seilbahn"></label>
         <p class="muted">Słowo sprawdzi się w słowniku, dostanie rodzajnik, a tłumaczenie dociągnie się samo. Słówka z flagą „do weryfikacji”: <b id="dcnt">0</b>. Sprawdzę je i poprawię rodzajnik oraz tłumaczenie.</p></form>
       <ul class="words" id="dlist"></ul>

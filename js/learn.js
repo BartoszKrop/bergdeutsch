@@ -24,7 +24,7 @@ function judgeWord(val,w){
 }
 
 /* ---------- zdania z przykładów do słówek, które już przerabiasz ---------- */
-const exampleSentences=()=>allWords().filter(w=>S.srs[w.id] && w.ex && w.expl)
+const exampleSentences=()=>allWords().filter(w=>inPile(w) && S.srs[w.id] && w.ex && w.expl)
   .map(w=>({id:'s:'+w.expl, set:'ex', level:1, pl:w.expl, de:[w.ex.replace(/[\[\]]/g,'')], hint:w.de}));
 const sentencePool=()=>{ const seen=new Set(); return [...SENT,...exampleSentences()].filter(s=>!seen.has(s.id) && seen.add(s.id)); };
 const dueSentences=()=>sentencePool().filter(s=>S.srs[s.id] && S.srs[s.id].due<=Date.now()).sort((a,b)=>S.srs[a.id].due-S.srs[b.id].due);

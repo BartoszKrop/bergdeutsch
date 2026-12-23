@@ -18,12 +18,12 @@ function climb(n){ S.xp+=n; const d=today(); S.xpd[d]=(S.xpd[d]||0)+n; save(); }
 function showCombo(){ let e=$('#combo'); if(!e){ e=document.createElement('div'); e.id='combo'; }
   /* siedzi w nagłówku ekranu, w przepływie strony, więc niczego nie zasłania */
   const host=$('#view .ph')||document.body; if(e.parentNode!==host) host.append(e);
-  e.hidden=combo<3; e.textContent=combo+' z rzędu'+(combo>=10?' · punkty ×2':''); }
+  e.hidden=combo<3||freeMode(); e.textContent=combo+' z rzędu'+(combo>=10?' · punkty ×2':''); }
 function answered(ok){
   combo=ok?combo+1:0; showCombo();
   if(!ok){ beep(160); buzz(60); return; }
   S.st.bestCombo=Math.max(S.st.bestCombo||0,combo); beep(440+Math.min(combo,12)*25); buzz(12);
-  if(combo>=10) climb(1); else save();
+  if(combo>=10&&!freeMode()) climb(1); else save();
 }
 function gev(k){ S.st[k]=(S.st[k]||0)+1; save(); }
 on('answer',answered);
@@ -34,6 +34,7 @@ on('track',(n,just)=>{ climb(n);
 
 /* ---------- zamrożenie serii ---------- */
 function useShelter(){
+  if(freeMode()) return;
   const miss=[]; const d=new Date();
   for(let i=0;i<3;i++){ d.setDate(d.getDate()-1); const k=today(d); if(S.met[k]) break; miss.push(k); }
   if(!miss.length || miss.length>2 || miss.length>S.freeze) return;
@@ -44,7 +45,7 @@ function useShelter(){
 /* ---------- ranking spada za dni bez testu ---------- */
 function decay(){
   let k=addDays(S.decayed,1), lost=0;
-  while(k<today()){ if(!S.tests[k] && Object.keys(S.tests).length) lost+=DECAY; k=addDays(k,1); }
+  while(k<today()){ if(!freeMode() && !S.tests[k] && Object.keys(S.tests).length) lost+=DECAY; k=addDays(k,1); }
   S.decayed=addDays(today(),-1)>S.decayed?addDays(today(),-1):S.decayed;
   if(lost){ const before=S.rating; setRating(Math.max(START_RATING-200,S.rating-lost)); if(before>S.rating) toast(`Ranking −${before-S.rating} za dni bez testu.`); }
   save();
@@ -241,7 +242,7 @@ let roundXp=S.xp;
 on('route',()=>{ roundXp=S.xp; combo=0; showCombo();
   if(location.hash!=='#/sprint'){ clearInterval(blitzTimer); blitzTimer=null; } if(location.hash!=='#/test') clearInterval(testTimer); });
 on('done',(title,msg,back,real)=>{
-  if(!real) return;
+  if(!real||freeMode()) return;
   const left=S.goal-(S.days[today()]||0), card=$('#view .card');
   if(card) $('.row',card).insertAdjacentHTML('beforebegin',`<p class="gain">+${S.xp-roundXp} pkt</p><p class="muted">${left>0?`Do celu dziennego zostało ${left}.`:!S.tests[today()]?'Cel zrobiony. Test dnia wciąż czeka.':'Cel zrobiony.'}</p>`);
 });

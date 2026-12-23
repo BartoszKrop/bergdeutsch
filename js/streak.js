@@ -21,7 +21,7 @@ async function notify(body){
   try{ const reg=await navigator.serviceWorker?.getRegistration(); if(reg) return reg.showNotification('Bergdeutsch',opt); new Notification('Bergdeutsch',opt); }catch(e){}
 }
 function remindTick(){
-  if(!PKEY || S.met[today()] || S.reminded===today()) return;
+  if(!PKEY || freeMode() || S.met[today()] || S.reminded===today()) return;
   const [h,m]=remindAt().split(':').map(Number);
   if(new Date() < new Date().setHours(h,m,0,0)) return;
   S.reminded=today(); save();

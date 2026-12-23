@@ -39,7 +39,7 @@ const ICON_OF={
   /* symulacje */
   nachbar:'people',bar:'glass',bus2:'bus',dozent:'cap',piste2:'snow',
   /* biznes */
-  lic:'cap',mgr:'cap',sluch:'ear',nagr:'mic',stresz:'doc',pisma:'mail',auto:'people',tematy:'chat',prasa:'doc',tlum:'swap',slowka:'cards',slownik:'cards',zdania:'gap',czasowniki:'arrow',tabele:'table',teksty:'doc',ustna:'mic',pisemna:'pen',slucha:'ear',proba:'timer'
+  lic:'cap',mgr:'cap',sluch:'ear',nagr:'mic',stresz:'doc',pisma:'mail',auto:'people',tematy:'chat',prasa:'doc',tlum:'swap',slowka:'cards',slownik:'cards',zdania:'gap',czasowniki:'arrow',tabele:'table',teksty:'doc',ustna:'mic',pisemna:'pen',slucha:'ear',proba:'timer',losuj:'repeat'
 };
 /* dialogi: ikona z miejsca akcji */
 const PLACES=[[/przystan|bus|bahn|dworz|peron|poci/i,'bus'],[/samoch|warszt|park|tank|autostop/i,'car'],[/stok|ski|schronisk|narty/i,'snow'],[/szlak|góry|gór/i,'mount'],[/kawiar|piekar/i,'cup'],[/restaur|bar|wiecz|imprez|klub/i,'glass'],[/super|sklep|kasa|coop|poczt/i,'bag'],[/przychod|aptek|lekarz/i,'health'],[/urząd|gmin|bank/i,'bank'],[/uczel|uniwer|bibliot|dziekan/i,'cap'],[/telefon|czat|rozmowa tel/i,'phone'],[/akadem|mieszk|wohn|kuchni/i,'key'],[/rower|sport|siłown/i,'sport'],[/recepc|hotel|schron/i,'home'],[/fryzj/i,'people']];

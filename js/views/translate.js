@@ -14,7 +14,7 @@ const vTlumacz=(set,dir)=>{
   let q;
   if(Array.isArray(set)) q=set; else if(set==='mix') q=mixQueue(8);
   else if(set==='due') q=dueSentences().slice(0,15);
-  else if(set==='words') q=shuffle(allWords().filter(w=>w.de&&w.pl&&(w.deck==='my'||w.starred||S.srs[w.id]?.lapses))).slice(0,10)
+  else if(set==='words') q=shuffle(allWords().filter(w=>inPile(w)&&w.de&&w.pl&&(w.deck==='my'||w.starred||S.srs[w.id]?.lapses))).slice(0,10)
       .map(w=>w.ex&&w.expl ? {id:'s:'+w.expl,pl:w.expl,de:[w.ex.replace(/[\[\]]/g,'')],hint:w.de}
         : {id:'f:'+w.id,pl:'Ułóż po niemiecku własne zdanie ze słowem: '+w.pl,de:[w.de],hint:w.ex?w.de+'. Przykład: '+w.ex.replace(/[\[\]]/g,''):w.de,free:true});
   else if(set==='dlg') q=shuffle(DLG.flatMap(d=>d.lines)).slice(0,10).map(l=>({id:'r:'+l.de,pl:l.de,de:[l.pl],hint:'',back:true}));

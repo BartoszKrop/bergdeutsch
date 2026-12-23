@@ -614,8 +614,7 @@ def biznes(new):
     assert 'Słów: 9' in app.text('#count'), app.text('#count')
     app.go('biznes/lic/pisma/maengel')
     assert app.page.locator('#draft').input_value().startswith('Sehr')
-    app.click('#show'); app.page.locator('[data-c]').first.check(); app.click('#rate')
-    assert app.js("S.biz.ok['l:maengel'][0]")==1
+    app.click('#show'); app.page.locator('[data-c]').first.check(); assert app.page.locator('#rate').count()==0
     app.go('biznes/mgr/pisma/mahnung_zahlung')
     assert 'Mahnung' in app.text('#view')
     app.go('biznes/mgr/teksty')
@@ -868,8 +867,7 @@ def biznes_nagrania(new):
     app.page.wait_for_selector('audio')
     assert app.page.locator('[data-q]').count()==3
     app.page.locator('[data-q]').first.fill('Die Bedingungen waren günstig.')
-    app.click('#show'); app.page.locator('[data-c]').first.check(); app.click('#rate')
-    assert app.js("Object.keys(S.biz.ok).some(k=>k.startsWith('r:'))")
+    app.click('#show'); app.page.locator('[data-c]').first.check()
     for t in ('knapp','tisch','sharing','pharma','junk','mixfall','kommunikation','grafik'):
         app.go('biznes/lic/tematy/'+t); assert app.page.locator('#view h1').count()==1, t
     for g in ('g7','g8'):
@@ -895,10 +893,10 @@ def tryb_nauki(new):
     app.click('#view a.ptile[href$="/auto"]'); app.page.wait_for_selector('#view h1')
     app.click('#view a.back'); assert app.js('location.hash')=='#/ustna'
     app.go('slucha'); assert app.page.locator('#view a.ptile[href$="/nagr"]').count()==1
-    app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==3
+    app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==4
     app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
     app.go('wiecej'); app.click('.sgroup[data-s=nauka]>summary'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
-    app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
+    app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum/losuj"]').count()==1
     app.go('profil')
     assert '⇄' in app.text('#modechip')
     app.go('sghstart'); app.click('#modeback'); app.click('#login [data-m=ogolny]')
@@ -906,6 +904,71 @@ def tryb_nauki(new):
     assert 'Bergdeutsch' in app.js("document.querySelector('.logo').textContent")
     app.page.reload(); app.page.wait_for_selector('#view h1')
     assert app.page.locator('#login').count()==0
+
+@scenario
+def biznes_swobodny(new):
+    """tryb Biznesowy: losowe przykłady bez powtórek, bez celu, serii, punktów i rankingu"""
+    app = new(mode='sgh', save={'tests': {'2026-01-01': {'a': [1]*12, 'd': 0, 'before': 900}}, 'rating': 900, 'decayed': '2026-01-01', 'hist': {}})
+    assert app.js('S.rating') == 900, 'ranking nie spada w trybie Biznesowym'
+    assert not app.page.locator('.hud>span').first.is_visible() and not app.page.locator('#goaltrack').is_visible()
+    app.go('sghstart'); assert app.text('#view .today').strip() == 'Licencjat' and app.page.locator('#view .today a').count() == 0
+    n = app.js('EXAM.gaps.length'); seen = []
+    app.go('biznes/lic/luki/losuj'); app.page.wait_for_selector('#nextrand')
+    for _ in range(n):
+        seen.append(app.js("location.hash")); app.click('#nextrand'); app.page.wait_for_timeout(60)
+    assert len(set(seen)) == n, 'losowanie powtarza przykłady przed końcem puli'
+    assert seen != sorted(seen)
+    app.go('biznes/lic/losuj'); kinds = set()
+    for _ in range(14):
+        app.page.wait_for_selector('#nextrand'); kinds.add(app.js("location.hash.split('/')[3]")); app.click('#nextrand'); app.page.wait_for_timeout(60)
+    assert len(kinds) == 7, kinds
+    app.go('fiszki/essen'); app.page.keyboard.press(' '); app.page.keyboard.press('2')
+    assert app.js("S.days[today()]||0") == 0 and app.js('S.xp') == 0
+    app.go('profil'); assert app.page.locator('#view .menu a').count() == 1
+
+
+@scenario
+def stosy_slowek(new):
+    """słówka codzienne i biznesowe zbierają się osobno, przełącznik je łączy"""
+    due = {'ivl': 1, 'ease': 2.4, 'reps': 1, 'lapses': 0, 'due': 1}
+    app = new(save={'srs': {'start:hallo': due}})
+    app.js("(()=>{S.srs={};const c={ivl:1,ease:2.4,reps:1,lapses:0,due:1};deckWords('essen').slice(0,3).forEach(w=>S.srs[w.id]={...c});deckWords('biz-tematy').slice(0,2).forEach(w=>S.srs[w.id]={...c});save()})()")
+    assert app.js('dueWords().length') == 3
+    app.go('slowka'); assert 'słówka biznesowe: 2' in app.text('#view')
+    app.click('[data-pile=biz]'); assert 'Do powtórki: 2' in app.text('.lead') and app.page.locator('.deck').count() == 6
+    app.click('[data-pile=all]'); assert 'Do powtórki: 5' in app.text('.lead')
+    app.click('[data-pile=og]')
+    app.js("addCustom('die Zeile','wiersz'); S.mode='sgh'; addCustom('die Bilanzsumme','suma bilansowa')")
+    assert app.js("pile()") == 'biz' and app.js("deckWords('my').map(w=>w.de)") == ['die Bilanzsumme']
+    app.js("addCustom('die Zeile','wiersz')")
+    assert len(app.js("deckWords('my')")) == 2
+    app.js("S.mode='ogolny'"); my = app.js("deckWords('my').map(w=>w.de)"); assert 'die Zeile' in my and 'die Bilanzsumme' not in my
+
+
+@scenario
+def powtorka_dzialu(new):
+    """każdy dział gramatyki kończy się powtórką z kilku typów zadań"""
+    app = new()
+    for ch in app.js('CHAPTERS.map(c=>c.id)'):
+        assert app.js(f"chapterDrill.total('{ch}')") >= 40, ch
+        assert all(n >= 4 for n in app.js(f"Object.values(chapterDrill.TYPES).map(t=>t.from('{ch}').length)")), ch
+    app.go('gramatyka/szyk'); assert app.page.locator('.drill a').count() == 6
+    app.go('gramatyka/szyk/powtorka'); assert '1 z 10' in app.text('.cnt')
+    app.go('gramatyka/szyk/powtorka/wybor')
+    for _ in range(10):
+        app.page.locator('.opts .btn').first.click(); app.click('#next')
+    assert app.page.locator('.fin').count() == 1
+    app.go('gramatyka/szyk/powtorka/zmien')
+    app.js("0"); src = app.text('#box .prompt')
+    res = app.js(f"chapterDrill.TYPES.zmien.from('szyk').find(x=>x.src==={json.dumps(src)}).res[0]")
+    app.page.fill('#ti', res); app.click('#go'); assert 'Dobrze' in app.text('#fb')
+    app.go('gramatyka/przypadki/powtorka/uloz')
+    pl = app.text('#box .prompt')
+    de = app.js(f"chapterDrill.TYPES.uloz.from('przypadki').find(x=>x.pl==={json.dumps(pl)}).de.replace(/\\*\\*/g,'')")
+    for w in de.split():
+        app.page.locator('[data-a]').filter(has_text=w).evaluate_all("(els,w)=>els.find(e=>e.textContent===w).click()", w)
+    app.click('#go'); assert 'Dobrze' in app.text('#fb')
+
 
 @scenario
 def historia(new):

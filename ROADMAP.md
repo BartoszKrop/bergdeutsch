@@ -298,6 +298,7 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 - [x] 2026-12-18 O2. Część pisemna: słuchanie, luki, streszczenie, pisma, próbny egzamin z zegarem.
 - [x] 2026-12-18 O3. Część ustna: autoprezentacja, 11 tematów, tekst prasowy, tłumaczenie.
 - [x] 2026-12-18 O4. Powtórka do magisterki: słówka, zdania z lukami, czasowniki, tabele, pisma, wczytywanie tekstów z pliku.
+- [ ] O7. Więcej luk w tekście: dopiero gdy właściciel doda słówka biznesowe (tryb Biznesowy → Dodaj słówka). Luki budować na tych słówkach (`b` w `data/shared/materialy.json`).
 - [ ] O5. Poprawki po szczegółach egzaminu od właściciela.
 - [ ] O6. Dłuższe teksty, jak na egzaminie (luki ok. 300–400 słów, artykuły ok. 500).
 
