@@ -14,7 +14,7 @@
   const settled=x=>x.st?x.st!=='open':!x.u;
   const union=(a,b,k)=>{ const m=new Map(); [...a,...b].forEach(x=>{ if(!x) return; const o=m.get(k(x)); if(!o||(!settled(o)&&settled(x))) m.set(k(x),x); }); return [...m.values()]; };
   const local=()=>({bank:S.bank||[],dialogs:S.dialogs||[],questions:S.questions||[],listenOwn:S.listenOwn||[],reports:S.reports||[],
-    words:(S.custom||[]).filter(w=>w.deck==='my'&&w.de).map(w=>{ const o={de:w.de,pl:w.pl||'',ex:(w.ex||'').replace(/[\[\]]/g,'')}; if(w.u) o.u=1; if(w.x) o.x=1; return o; })});
+    words:(S.custom||[]).filter(w=>w.deck==='my'&&w.de).map(w=>{ const o={de:w.de,pl:w.pl||'',ex:(w.ex||'').replace(/[\[\]]/g,'')}; if(w.u) o.u=1; if(w.b) o.b=w.b; if(w.x) o.x=1; return o; })});
   const b64e=s=>{ const u=new TextEncoder().encode(s); let b=''; for(let i=0;i<u.length;i+=8192) b+=String.fromCharCode(...u.subarray(i,i+8192)); return btoa(b); };
   const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
   async function gh(method,body){
@@ -36,7 +36,7 @@
       const old=w.was&&S.custom.find(x=>fold(x.de)===fold(w.was)), cur=S.custom.find(x=>fold(x.de)===fold(w.de));
       if(old&&old!==cur){ old.de=w.de; old.pl=w.pl||old.pl; old.id='my:'+w.de; delete old.u; if(w.ex) old.ex=w.ex; BY_ID[old.id]=old; save(); return; }
       if(cur){ if(cur.u&&!w.u){ if(w.pl) cur.pl=w.pl; delete cur.u; save(); } return; }
-      if(!allWords().some(x=>fold(x.de)===fold(w.de))){ addCustom(w.de,w.pl,w.ex||''); if(w.u){ const n=S.custom.find(x=>fold(x.de)===fold(w.de)); if(n) n.u=1; } } });
+      if(!allWords().some(x=>fold(x.de)===fold(w.de))){ addCustom(w.de,w.pl,w.ex||''); const n=S.custom.find(x=>fold(x.de)===fold(w.de)); if(n){ if(w.u) n.u=1; if(w.b) n.b=w.b; else delete n.b; } save(); } });
     sharedArr('reports').forEach(r=>{ const l=(S.reports||[]).find(x=>x.id===r.id); if(l&&l.st!==r.st){ l.st=r.st; save(); } });
     HOOKS_.forEach(f=>f());
   }

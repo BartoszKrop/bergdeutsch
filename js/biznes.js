@@ -332,11 +332,11 @@ function sghHome(){
   const parts=[['ustna','Część ustna',lv==='lic'?'Autoprezentacja · tekst prasowy · temat':'Autoprezentacja · pytanie problemowe · tłumaczenie'],
     ['pisemna','Część pisemna','Luki · streszczenie · pismo'],
     ['slucha','Słuchanie','Nagranie i pytania, nagrania z egzaminów']];
-  /* bez planu, celu i serii: losujesz przykład albo sam wybierasz rodzaj */
-  view.innerHTML=`<section class="card today"><h1>Wirtschaftsdeutsch</h1><p>Losowy przykład z dowolnej części: luki, słuchanie, pismo, temat i inne.</p><a class="btn primary big" href="#/${b}/losuj">Wylosuj ćwiczenie</a>${scene()}</section>
+  /* sam tytuł i spis: bez planu, celu i serii */
+  view.innerHTML=`<section class="card today title"><h1>${esc(f.name)}</h1>${scene()}</section>
     <div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}</div>
     <h2 class="sec">Słówka i reszta</h2>`+
-    grid(tile('#/slowka','Słówka','Ta sama baza co w ogólnym niemieckim')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+(lv==='mgr'?
+    grid(tile(`#/${b}/losuj`,'Losowe ćwiczenie','Dowolna część, za każdym razem coś innego')+tile('#/slowka','Słówka biznesowe','Fiszki i powtórki')+tile('#/gramatyka','Gramatyka','Zasady i zadania do każdego działu')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+(lv==='mgr'?
       tile(`#/${b}/slowka`,'Słówka magisterskie','Fiszki z przykładami')+tile(`#/${b}/zdania`,'Zdania z lukami',M.sentences.length+' zdań')+
       tile(`#/${b}/czasowniki`,'Czasowniki','Odmiana i rekcja')+tile(`#/${b}/tabele`,'Tabele','Gramatyka w pigułce')+
       tile(`#/${b}/teksty`,'Teksty z pliku','Wczytaj własne teksty z lukami'):''))+

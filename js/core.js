@@ -70,8 +70,18 @@ function migrate(S){
 migrate(S); save();
 S.custom.forEach(w=>BY_ID[w.id]=w);
 const allWords = () => WORDS.concat(S.custom);
+/* @@PILES: dwa osobne stosy słówek: codzienne ('og') i biznesowe ('biz'). Każdy tryb pamięta, z czego korzysta ('all' = razem).
+   Biznesowe: talie z grupy „sgh” i własne słówka dodane w trybie Biznesowym (pole b). */
+const BIZ_DECKS=new Set(VOCAB.filter(d=>d.grupa==='sgh').map(d=>d.id));
+const isBiz = w => BIZ_DECKS.has(w.deck)||!!w.b;
+const PILES={og:'Codzienne',biz:'Biznesowe',all:'Razem'};
+const pile = () => (S.pile||{})[S.mode==='sgh'?'sgh':'ogolny'] || (S.mode==='sgh'?'biz':'og');
+const inPile = (w,p=pile()) => p==='all'||w.b===2||isBiz(w)===(p==='biz'); /* b:2 = słówko dodane w obu trybach */
+const setPile = p => { (S.pile ||= {})[S.mode==='sgh'?'sgh':'ogolny']=p; save(); };
+const pileSeg = () => `<div class="seg pile" role="group" aria-label="Które słówka">${Object.entries(PILES).map(([k,n])=>`<button data-pile="${k}" class="${pile()===k?'on':''}" aria-pressed="${pile()===k}">${n}</button>`).join('')}</div>`;
+document.addEventListener('click',e=>{ const b=e.target.closest?.('[data-pile]'); if(b){ setPile(b.dataset.pile); route(); } });
 const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...(S.custom.some(w=>w.deck==='story')?[{id:'story',name:'Historia',icon:''}]:[]), ...VOCAB];
-const deckWords = id => id==='all' ? allWords() : id==='hard' ? allWords().filter(w=>S.srs[w.id]?.lapses>0) : allWords().filter(w=>w.deck===id || (id==='my' && w.starred));
+const deckWords = id => id==='all' ? allWords().filter(w=>inPile(w)) : id==='hard' ? allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0) : id==='my' ? allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred)) : allWords().filter(w=>w.deck===id);
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;
@@ -85,7 +95,7 @@ function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
   c.reps++; S.srs[id]=c; if(quiet) save(); else track(1);
   emit('rated',id,g);
 }
-const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
+const dueWords = (p=pile()) => allWords().filter(w=>inPile(w,p) && S.srs[w.id] && S.srs[w.id].due<=Date.now());
 /* porcja powtórek (S.dueN: 10, 20, 40, 0 = wszystko): najpierw najbardziej zaległe i najczęściej mylone (pomyłka waży jak 3 dni zaległości) */
 const dueSize = () => S.dueN===0 ? Infinity : S.dueN||20;
 const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*(S.srs[w.id].lapses||0);
@@ -228,11 +238,12 @@ function addCustom(de, pl, ex=''){
     const w=allWords().find(w=>fold(w.de)===fold(de)); w.starred=true;
   }
   const exists=S.custom.find(w=>fold(w.de)===fold(de||pl));
-  if(exists){ if(pl) exists.pl=pl; save(); return true; }
+  if(exists){ if(pl) exists.pl=pl; if(S.mode==='sgh'&&!exists.b) exists.b=2; else if(S.mode!=='sgh'&&exists.b===1) exists.b=2; save(); return true; }
   let e=ex.replace(/[\[\]]/g,'');
   const i=e.toLowerCase().indexOf(de.toLowerCase());
   if(de && i>=0) e=e.slice(0,i)+'['+e.slice(i,i+de.length)+']'+e.slice(i+de.length);
   const w={id:'my:'+de, deck:'my', de, pl, ex:e, expl:'', plural:''};
+  if(S.mode==='sgh') w.b=1;
   S.custom.push(w); BY_ID[w.id]=w; indexWord(w); save(); return true;
 }
 

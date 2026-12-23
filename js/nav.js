@@ -63,9 +63,9 @@
   const menu=list=>`<div class="menu">${list.map(([id,d])=>
     `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
-    const all=itemsOf(g);
-    view.innerHTML=head(x.name,g==='profil'&&S.mode==='sgh'?'Tryb nauki i ustawienia.':x.sub)+(x.parts
-      ? x.parts.map(([name,ids])=>`<h2 class="menuh">${name}</h2>`+menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))).join('')
+    const all=itemsOf(g), parts=g==='ucz'&&S.mode==='sgh'?[['Biznesowe',['slowka','dodaj','cwicz','slabe']],['Z codziennego niemieckiego',['tlumacz','regio']]]:x.parts;
+    view.innerHTML=head(x.name,g==='profil'&&S.mode==='sgh'?'Tryb nauki i ustawienia.':x.sub)+(parts
+      ? parts.map(([name,ids])=>`<h2 class="menuh">${name}</h2>`+menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))).join('')
       : menu(all));
   };
 

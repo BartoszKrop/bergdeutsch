@@ -911,7 +911,7 @@ def biznes_swobodny(new):
     app = new(mode='sgh', save={'tests': {'2026-01-01': {'a': [1]*12, 'd': 0, 'before': 900}}, 'rating': 900, 'decayed': '2026-01-01', 'hist': {}})
     assert app.js('S.rating') == 900, 'ranking nie spada w trybie Biznesowym'
     assert not app.page.locator('.hud>span').first.is_visible() and not app.page.locator('#goaltrack').is_visible()
-    app.go('sghstart'); assert 'Dziś' not in app.text('#view') and 'pkt' not in app.text('#view .today')
+    app.go('sghstart'); assert app.text('#view .today').strip() == 'Licencjat' and app.page.locator('#view .today a').count() == 0
     n = app.js('EXAM.gaps.length'); seen = []
     app.go('biznes/lic/luki/losuj'); app.page.wait_for_selector('#nextrand')
     for _ in range(n):
@@ -925,6 +925,49 @@ def biznes_swobodny(new):
     app.go('fiszki/essen'); app.page.keyboard.press(' '); app.page.keyboard.press('2')
     assert app.js("S.days[today()]||0") == 0 and app.js('S.xp') == 0
     app.go('profil'); assert app.page.locator('#view .menu a').count() == 1
+
+
+@scenario
+def stosy_slowek(new):
+    """słówka codzienne i biznesowe zbierają się osobno, przełącznik je łączy"""
+    due = {'ivl': 1, 'ease': 2.4, 'reps': 1, 'lapses': 0, 'due': 1}
+    app = new(save={'srs': {'start:hallo': due}})
+    app.js("(()=>{S.srs={};const c={ivl:1,ease:2.4,reps:1,lapses:0,due:1};deckWords('essen').slice(0,3).forEach(w=>S.srs[w.id]={...c});deckWords('biz-tematy').slice(0,2).forEach(w=>S.srs[w.id]={...c});save()})()")
+    assert app.js('dueWords().length') == 3
+    app.go('slowka'); assert 'słówka biznesowe: 2' in app.text('#view')
+    app.click('[data-pile=biz]'); assert 'Do powtórki: 2' in app.text('.lead') and app.page.locator('.deck').count() == 6
+    app.click('[data-pile=all]'); assert 'Do powtórki: 5' in app.text('.lead')
+    app.click('[data-pile=og]')
+    app.js("addCustom('die Zeile','wiersz'); S.mode='sgh'; addCustom('die Bilanzsumme','suma bilansowa')")
+    assert app.js("pile()") == 'biz' and app.js("deckWords('my').map(w=>w.de)") == ['die Bilanzsumme']
+    app.js("addCustom('die Zeile','wiersz')")
+    assert len(app.js("deckWords('my')")) == 2
+    app.js("S.mode='ogolny'"); my = app.js("deckWords('my').map(w=>w.de)"); assert 'die Zeile' in my and 'die Bilanzsumme' not in my
+
+
+@scenario
+def powtorka_dzialu(new):
+    """każdy dział gramatyki kończy się powtórką z kilku typów zadań"""
+    app = new()
+    for ch in app.js('CHAPTERS.map(c=>c.id)'):
+        assert app.js(f"chapterDrill.total('{ch}')") >= 40, ch
+        assert all(n >= 4 for n in app.js(f"Object.values(chapterDrill.TYPES).map(t=>t.from('{ch}').length)")), ch
+    app.go('gramatyka/szyk'); assert app.page.locator('.drill a').count() == 6
+    app.go('gramatyka/szyk/powtorka'); assert '1 z 10' in app.text('.cnt')
+    app.go('gramatyka/szyk/powtorka/wybor')
+    for _ in range(10):
+        app.page.locator('.opts .btn').first.click(); app.click('#next')
+    assert app.page.locator('.fin').count() == 1
+    app.go('gramatyka/szyk/powtorka/zmien')
+    app.js("0"); src = app.text('#box .prompt')
+    res = app.js(f"chapterDrill.TYPES.zmien.from('szyk').find(x=>x.src==={json.dumps(src)}).res[0]")
+    app.page.fill('#ti', res); app.click('#go'); assert 'Dobrze' in app.text('#fb')
+    app.go('gramatyka/przypadki/powtorka/uloz')
+    pl = app.text('#box .prompt')
+    de = app.js(f"chapterDrill.TYPES.uloz.from('przypadki').find(x=>x.pl==={json.dumps(pl)}).de.replace(/\\*\\*/g,'')")
+    for w in de.split():
+        app.page.locator('[data-a]').filter(has_text=w).evaluate_all("(els,w)=>els.find(e=>e.textContent===w).click()", w)
+    app.click('#go'); assert 'Dobrze' in app.text('#fb')
 
 
 @scenario
