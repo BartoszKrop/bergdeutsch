@@ -50,7 +50,7 @@ ROUTES.namiejscu=speaking;
 /* ---------- zgłaszanie błędów w zdaniach ---------- */
 on('routed',name=>{
   if(!['tlumacz','dialogi','rozmowki','slowka','cwicz','historia'].includes(name)) return;
-  view.insertAdjacentHTML('beforeend','<p class="center"><button class="mini" id="report">Zgłoś błąd na tym ekranie</button></p>');
+  view.insertAdjacentHTML('beforeend','<p class="center report"><button class="linklike" id="report">Zgłoś błąd</button></p>');
   $('#report').onclick=()=>{
     const text=[...$$('#view .prompt, #view .model, #view .msg, #view h1')].map(e=>e.textContent.trim()).filter(Boolean).slice(0,8).join(' / ');
     const note=prompt('Co jest nie tak?'); if(note===null) return;

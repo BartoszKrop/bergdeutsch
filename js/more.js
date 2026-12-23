@@ -94,7 +94,7 @@ const EX={
       if(!left) setTimeout(()=>done('Gotowe',`Czas: ${Math.round((Date.now()-t0)/1000)} s, pomyłki: ${miss}.`,'cwicz'),600);
     });
   }},
-  pisz:{n:'⌨️ Pisanie słówek',d:'widzisz po polsku, piszesz po niemiecku',run:deck=>{
+  pisz:{n:'Pisanie słówek',d:'widzisz po polsku, piszesz po niemiecku',run:deck=>{
     quizRun({title:'Pisanie',back:'cwicz',items:pick(deck,w=>true,10),render:(box,w,end)=>{
       typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{rate(w.id,ok?2:0,true);end(ok,i);},()=>say(w.de));
     }});

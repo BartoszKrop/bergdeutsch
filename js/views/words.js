@@ -17,7 +17,7 @@ const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id);
   view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a></div><div class="row"><button class="btn" id="qz">Kopiuj do Quizleta</button></div>`+
+  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button></div></details></div>`+
   (id==='my'?`<form class="card" id="add"><h2>Dodaj słówko</h2><a class="btn primary block" href="#/dodaj">Szybkie dodawanie: wpisz i Enter</a><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
    <details><summary>Wklej listę (też z Quizleta)</summary><p class="muted">Quizlet: zestaw → ⋯ → Eksportuj → Kopiuj tekst. Wklej tutaj, może być w linii tabulator, „=”, „;” lub „ - ” między niemieckim a polskim.</p><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
@@ -47,10 +47,10 @@ const vFiszki=(src='due')=>{
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
-        ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić (spacja lub ↑)</p>'}
+        ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić<span class="kbd"> (spacja lub ↑)</span></p>'}
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
-    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo lub ←</small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo lub →</small></button></div>`:''}`;
+    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo<span class="kbd"> lub ←</span></small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo<span class="kbd"> lub →</span></small></button></div>`:''}`;
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;draw();};
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
