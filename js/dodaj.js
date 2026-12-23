@@ -1,6 +1,7 @@
 'use strict';
 /* Szybkie dodawanie słówek (#/dodaj). Wpisujesz w dowolnej formie i Enter; słownik (js/slownik.js) sprowadza do formy podstawowej,
-   dopisuje rodzajnik, liczbę mnogą i znaczenie. Nieznane słowo nie trafia do słówek, tylko pokazuje podpowiedzi.
+   dopisuje rodzajnik, liczbę mnogą i znaczenie. Nieznane słowo nie trafia do słówek, tylko pokazuje podpowiedzi;
+   „Dodaj mimo to” pyta o tłumaczenie.
    Pola słówka: u:1 = tłumaczenie maszynowe, do sprawdzenia; n:1 = dodane bez internetu, sprawdzi się później. */
 (()=>{
   const cache={}, info=new Map(); let queue=[], busy=false, brak=[], ile=30, edyt='';
@@ -64,7 +65,11 @@
       ${i.alts?.length?`<div class="dalt"><small>Chodziło o inne?</small>${i.alts.map((a,k)=>`<button class="mini" data-alt="${k}" data-id="${id}"><b>${esc(a.de)}</b>${a.pl?' '+esc(a.pl):''}</button>`).join('')}</div>`:''}</li>`; };
   function draw(){
     const b=$('#dbrak'), ul=$('#dlist'); if(!ul) return;
-    b.innerHTML=brak.map((x,i)=>`<section class="card dnie"><p><b lang="de">${esc(x.de)}</b>: nie ma takiego słowa w słowniku.${x.sug.length?' Chodziło o:':''}</p>${x.sug.length?`<div class="opts">${x.sug.map((s,k)=>`<button class="btn" data-fix="${esc(goly(s.de))}" data-i="${i}"><b class="${gender(s.de)}">${esc(s.de)}</b>${s.pl?`<small>${esc(s.pl)}</small>`:''}</button>`).join('')}</div>`:''}<div class="row"><button class="mini" data-mimo="${i}">Dodaj mimo to</button><button class="mini" data-pomin="${i}">Pomiń</button></div></section>`).join('');
+    /* @@DODAJ-NIEZNANE: karta słowa spoza słownika; po „Dodaj mimo to” wpisuje się tłumaczenie. Przerysowanie tylko gdy karty się zmienią, żeby nie gubić kursora. */
+    const karty=brak.map((x,i)=>`<section class="card dnie"><p><b lang="de">${esc(x.de)}</b>: nie ma takiego słowa w słowniku.${x.sug.length&&!x.open?' Chodziło o:':''}</p>${x.open
+      ?`<form class="dedit dnowe" data-i="${i}"><input name="de" lang="de" aria-label="po niemiecku, z rodzajnikiem" placeholder="po niemiecku, z der / die / das" autocapitalize="off" autocorrect="off" spellcheck="false"><input name="pl" aria-label="tłumaczenie po polsku" placeholder="tłumaczenie po polsku"><div class="row"><button class="btn primary">Zapisz</button><button type="button" class="btn" data-pomin="${i}">Anuluj</button></div></form>`
+      :`${x.sug.length?`<div class="opts">${x.sug.map((s,k)=>`<button class="btn" data-fix="${esc(goly(s.de))}" data-i="${i}"><b class="${gender(s.de)}">${esc(s.de)}</b>${s.pl?`<small>${esc(s.pl)}</small>`:''}</button>`).join('')}</div>`:''}<div class="row"><button class="mini" data-mimo="${i}">Dodaj mimo to</button><button class="mini" data-pomin="${i}">Pomiń</button></div>`}</section>`).join('');
+    if(b._karty!==karty){ b._karty=karty; b.innerHTML=karty; $$('.dnowe',b).forEach(f=>{ const x=brak[+f.dataset.i]; f.de.value=x.nde??x.de; f.pl.value=x.pl||''; }); }
     const f=folder(), m=(f?deckWords('f:'+f):S.custom.filter(w=>w.deck==='my'&&inPile(w))).slice().reverse();
     $('#dfold').innerHTML=[['','Wszystkie'],...S.folders.map(x=>[x.id,x.n])].map(([id,n])=>`<button type="button" class="mini ${id===f?'on':''}" data-f="${id}" aria-pressed="${id===f}">${esc(n)}</button>`).join('')+'<button type="button" class="mini" data-nowy>+ Folder</button>';
     $('#dnazwa').textContent=f?'Folder '+folderName(f):'Twoje słówka';
@@ -91,7 +96,17 @@
       $('#dbulk').value=''; toast(n?`Dodano ${n} z ${t}`:'Nie rozpoznałem separatora'); draw(); if(!queue.length) window.syncPush&&syncPush(); };
     $('#dwiecej').onclick=()=>{ ile+=50; draw(); };
     $('#dfold').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const id='nowy' in b.dataset?newFolder():b.dataset.f; if(id===null) return; S.folder=id; save(); ile=30; draw(); inp.focus(); };
-    $('#dbrak').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+(b.dataset.i??b.dataset.mimo??b.dataset.pomin), x=brak[i]; brak.splice(i,1); if(b.dataset.fix) enqueue(b.dataset.fix); else if(b.dataset.mimo) enqueue(x.de,'',true); draw(); };
+    const pole=(x,n)=>{ const f=$$('.dnowe',$('#dbrak')).find(f=>brak[+f.dataset.i]===x); return f?.[n]; };
+    $('#dbrak').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.type==='submit'&&b.form) return; const i=+(b.dataset.i??b.dataset.mimo??b.dataset.pomin), x=brak[i]; if(!x) return;
+      if('mimo' in b.dataset){ x.open=true; draw(); pole(x,'pl')?.focus();
+        /* podpowiedź z tłumacza, tylko gdy pole nadal puste */
+        remote(x.de).then(t=>{ x.mt=fit(x.de,t); const p=pole(x,'pl'); if(p&&!p.value) p.value=x.pl=x.mt; }).catch(()=>{}); return; }
+      brak.splice(i,1); if(b.dataset.fix) enqueue(b.dataset.fix); draw(); };
+    $('#dbrak').oninput=e=>{ const f=e.target.form, x=f&&brak[+f.dataset.i]; if(x){ x.nde=f.de.value; x.pl=f.pl.value; } };
+    $('#dbrak').onsubmit=e=>{ e.preventDefault(); const f=e.target, x=brak[+f.dataset.i]; if(!x) return; const de=f.de.value.trim().replace(/\s+/g,' ')||x.de, pl=f.pl.value.trim();
+      if(!pl){ f.pl.focus(); toast('Wpisz tłumaczenie'); return; }
+      const w=wlasne(de)||wstaw(de,pl); if(!w) return; w.pl=pl; w.s=1; delete w.n; if(pl===x.mt) w.u=1; else delete w.u;
+      if(folder()) w.f=folder(); info.set(w.id,{note:w.u?'tłumaczenie maszynowe':''}); naGore(w); save(); brak.splice(+f.dataset.i,1); draw(); window.syncPush&&syncPush(); $('#dde').focus(); };
     $('#dlist').onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
       if(d.usun){ const w=poId(d.usun); if(w) usunSlowko(w,()=>{ draw(); window.syncPush&&syncPush(); }); }
       else if(d.edytuj){ edyt=d.edytuj; draw(); $('.dedit [name=pl]')?.focus(); }

@@ -26,15 +26,18 @@
     $('.x',p).onclick=()=>p.hidden=true;
     let pl=hit?hit.pl:(mini||''), src=hit?'ze słownika':'';
     const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; };
-    let mn=hit?.plural||'', pewne=!!hit;
-    const doAdd=()=>{ const r=quickAdd(base,pl,sentence,mn,pewne); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do Twoich słówek.'; toast(r.dup?'Już masz to słówko':'Dodane'); };
+    let mn=hit?.plural||'', pewne=!!hit, nieznane=false;
+    /* słowa nie ma w słowniku: przed dodaniem można wpisać własne tłumaczenie */
+    const ask=()=>{ $('#pn').innerHTML=`<form class="dedit" id="pform"><input name="pl" aria-label="tłumaczenie po polsku" placeholder="tłumaczenie po polsku"><div class="row"><button class="btn primary">Zapisz</button></div></form>`;
+      const f=$('#pform'); f.pl.value=pl; f.pl.focus(); f.onsubmit=e=>{ e.preventDefault(); const v=f.pl.value.trim(); if(!v){ f.pl.focus(); return; } pewne=v!==pl; if(pewne) src='Twoje tłumaczenie'; pl=v; nieznane=false; shown(); doAdd(); }; };
+    const doAdd=()=>{ if(nieznane) return ask(); const r=quickAdd(base,pl,sentence,mn,pewne); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do Twoich słówek.'; toast(r.dup?'Już masz to słówko':'Dodane'); };
     $('#padd').onclick=doAdd;
     if(pl) shown();
     /* słowa spoza apki i trafienia „po końcówce” sprawdza słownik: forma podstawowa, rodzajnik, znaczenie */
     const dokl=hit&&[low(goly(hit.de)),low(hit.plural)].includes(low(form));
     if(!dokl){ const r=await slowo(form); if(p.hidden||!$('#pm')) return;
       if(r.state==='ok'&&(!hit||low(r.title)!==low(goly(hit.de)))){ base=r.de; mn=r.plural; pl=r.pl; pewne=!r.u; src=pl?'słownik':''; if(low(r.title)!==low(form)) dnote=', forma podstawowa'; if(!pl){ const m=await wordMeaning(r.title); pl=m.pl; src=m.src; } }
-      else if(!hit){ const m=await wordMeaning(form); pl=m.pl; src=m.src; if(r.state==='none') dnote=' · nie ma takiego słowa w słowniku'+(r.suggest.length?' (może: '+r.suggest.map(x=>x.de).join(', ')+')':''); }
+      else if(!hit){ const m=await wordMeaning(form); pl=m.pl; src=m.src; nieznane=r.state==='none'&&src!=='z Twoich słówek'; if(r.state==='none') dnote=' · nie ma takiego słowa w słowniku'+(r.suggest.length?' (może: '+r.suggest.map(x=>x.de).join(', ')+')':''); }
       if(!p.hidden&&$('#pm')) shown(); }
     if(add) doAdd();
   }

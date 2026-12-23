@@ -26,6 +26,8 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/style.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
 | Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
+| Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/words.js` `@@FLASHCARDS-AUDIO` |
+| Słowo spoza słownika: „Dodaj mimo to” i tłumaczenie | `js/dodaj.js` `@@DODAJ-NIEZNANE`, `js/slowo.js` `ask` |
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
 | Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |
 | Start (ekran główny), górki i szlak do 1 lutego | `js/views/start.js` `@@HILLS` |
