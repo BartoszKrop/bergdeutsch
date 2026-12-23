@@ -389,6 +389,30 @@ def mow_grupy(new):
 
 
 @scenario
+def porcje_powtorek(new):
+    app = new()
+    app.js("WORDS.slice(0,90).forEach((w,i)=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:Date.now()-1000*i});"
+           "S.srs[WORDS[3].id].lapses=4; save()")
+    assert app.js("duePortion().some(w=>w.id===WORDS[3].id)") and app.js("duePortion().length") == 20
+    app.go('fiszki/due')
+    assert '1 z 20' in app.text('#view')
+    for _ in range(40):
+        if app.page.locator('#more').count(): break
+        if app.page.locator('#ti').count():
+            app.click('#dunno'); app.click('#next')
+        else:
+            app.page.keyboard.press('ArrowUp'); app.page.keyboard.press('2')
+    assert app.text('#more') == 'Jeszcze 20 (zostało 70)', app.text('#view')
+    app.click('#more')
+    assert '1 z 20' in app.text('#view')
+    app.js("S.dueN=0"); assert app.js("duePortion().length") == 70
+    app.js("S.dueN=10; startSession(20)")
+    assert app.js("SES.fewNew") is True
+    app.go('fiszki/new')
+    assert '1 z 5' in app.text('#view')
+
+
+@scenario
 def kontynuuj(new):
     app = new()
     app.go('start')

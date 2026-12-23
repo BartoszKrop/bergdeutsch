@@ -29,7 +29,7 @@ function planSteps(mins){
 let SES=null;
 try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; } }catch(e){}
 function keepSession(){ try{ SES?sessionStorage.setItem(SES_KEY,JSON.stringify(SES)):sessionStorage.removeItem(SES_KEY); }catch(e){} }
-function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0}; keepSession(); go(SES.steps[0][0]); }
+function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,fewNew:dueWords().length>60}; keepSession(); go(SES.steps[0][0]); }
 function resumeSession(){ go(SES.steps[SES.i][0]); }
 function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
@@ -240,7 +240,9 @@ on('render:settings',()=>{
   $('#out').onclick=logout;
   $('#delme').onclick=()=>{ if(!confirm('Usunąć profil „'+ME.name+'” razem z postępami?')) return; localStorage.removeItem(KEY); PROFILES=PROFILES.filter(p=>p.id!==ME.id); saveProfiles(); logout(); };
   $('#goal').closest('.card').insertAdjacentHTML('afterend',`<section class="card"><h2>Nowe słówka</h2><label>Ile naraz<input type="number" id="newN" min="3" max="50" value="${S.newN||10}"></label>
+  <label>Porcja powtórek<select id="dueN">${[10,20,40,0].map(n=>`<option value="${n}" ${(S.dueN??20)===n?'selected':''}>${n||'wszystko'}</option>`).join('')}</select></label>
   <label>Na czym się skupić<select id="focus"><option value="">automatycznie (najpierw najprzydatniejsze)</option>${VOCAB.map(d=>`<option value="${d.id}" ${S.focus===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label></section>`);
+  $('#dueN').onchange=e=>{S.dueN=+e.target.value;save();};
   $('#newN').onchange=e=>{S.newN=Math.min(50,Math.max(3,+e.target.value||10));save();};
   $('#focus').onchange=e=>{S.focus=e.target.value;save();};
 });

@@ -43,13 +43,20 @@ const vDeck=id=>{
 // @@FLASHCARDS: vFiszki, ocena Wiem / Nie wiem (przesunięcie, 1/2, ←/→, ↑ dalej, ↓ wstecz), tryb pisania
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
-  let q = src==='due' ? shuffle(dueWords()) : src==='new' ? newQueue(S.newN||10)
+  const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
+  let q = src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;
   let undo=null, undoT=null;
   const draw=()=>{
-    if(i>=q.length) return done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
+    if(i>=q.length){
+      done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
+      const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
+      const row=view.querySelector('.row.center'); row.querySelector('.primary')?.classList.remove('primary');
+      row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
+      $('#more').onclick=()=>vFiszki('due'); return;
+    }
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     if(S.srs[w.id]?.stage===1) return write(w);
     view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>`)+`

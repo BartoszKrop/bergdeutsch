@@ -86,6 +86,10 @@ function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
   emit('rated',id,g);
 }
 const dueWords = () => allWords().filter(w=>S.srs[w.id] && S.srs[w.id].due<=Date.now());
+/* porcja powtórek (S.dueN: 10, 20, 40, 0 = wszystko): najpierw najbardziej zaległe i najczęściej mylone (pomyłka waży jak 3 dni zaległości) */
+const dueSize = () => S.dueN===0 ? Infinity : S.dueN||20;
+const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*(S.srs[w.id].lapses||0);
+  return dueWords().filter(w=>w.de&&w.pl).sort((a,b)=>weight(b)-weight(a)).slice(0,dueSize()); };
 /* 300 słówek rdzeniowych: codzienne talie, idą jako pierwsze w nowych */
 ['start','alltag','verben','zeit','rede','adj','essen','verkehr','dzien','zwroty','liczby','lokal'].flatMap(d=>WORDS.filter(w=>w.deck===d)).slice(0,300).forEach(w=>w.core=true);
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]).sort((a,b)=>!!b.core-!!a.core);
