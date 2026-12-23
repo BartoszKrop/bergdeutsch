@@ -54,7 +54,8 @@ const vFiszki=(src='due')=>{
   let undo=null, undoT=null;
   const draw=()=>{
     if(i>=q.length){
-      done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',total?{missed,retry:()=>vFiszki([...missed])}:undefined);
+      if(!total) return done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
+      done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',{missed,retry:()=>vFiszki([...missed])});
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
       const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
