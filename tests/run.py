@@ -1024,7 +1024,7 @@ def tryb_nauki(new):
     app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==4
     app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
     app.go('wiecej'); app.click('.sgroup[data-s=nauka]>summary'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
-    app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum/losuj"]').count()==1
+    app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
     app.go('profil')
     assert '⇄' in app.text('#modechip')
     app.go('sghstart'); app.click('#modeback'); app.click('#login [data-m=ogolny]')
@@ -1041,6 +1041,10 @@ def biznes_swobodny(new):
     assert not app.page.locator('.hud>span').first.is_visible() and not app.page.locator('#goaltrack').is_visible()
     app.go('sghstart'); assert app.text('#view .ph h1').strip() == 'Licencjat' and app.page.locator('#view .ph a, #view .hero, #view .droga').count() == 0
     n = app.js('EXAM.gaps.filter(x=>!x.og).length'); seen = []
+    # kategoria prowadzi do listy, nie do losowego przykładu
+    for cz in ('ustna','pisemna','slucha'):
+        app.go(cz); assert app.page.locator('#view a[href$="/losuj"]').count()==0, cz+': kafelek losuje od razu'
+    app.go('pisemna'); app.page.locator('#view a.ptile[href$="/pisma"]').click(); app.page.wait_for_selector('#view a.tile[href$="/pisma/anfrage"]')
     app.go('biznes/lic/luki/losuj'); app.page.wait_for_selector('#nextrand')
     for _ in range(n):
         seen.append(app.js("location.hash")); app.click('#nextrand'); app.page.wait_for_timeout(60)
