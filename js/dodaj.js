@@ -38,7 +38,7 @@
     if(busy) return; const job=queue.shift(); if(!job) return; busy=true;
     (async()=>{ try{
       const {w,de,sila}=job; if(S.custom.includes(w)){
-        const r=await slowo(de);
+        const r=await slowo(de); if(r.state!=='offline'&&job.stare){ w.s=1; if(r.state==='ok'&&r.pl&&w.u) w.pl=''; }
         if(r.state==='none'&&!sila&&!w.pl){ removeCustom(w,false); brak.unshift({de,sug:r.suggest}); }
         /* z listy z tłumaczeniami bierzemy tylko rodzajnik, forma zostaje jak w zestawie */
         else if(job.para){ if(r.state==='ok'&&r.art&&low(r.title)===bezArt(de)&&!/^(der|die|das) /i.test(de)) renameCustom(w,r.de); delete w.n; }
@@ -91,7 +91,9 @@
       else if(d.alt){ const w=poId(d.id), a=info.get(d.id)?.alts[+d.alt]; if(!w||!a) return; info.delete(w.id); const n=renameCustom(w,a.de); n.pl=a.pl||''; n.plural=a.plural||''; delete n.u; if(!n.pl) try{ n.pl=fit(n.de,await remote(goly(a.de))); n.u=1; }catch(x){} save(); draw(); window.syncPush&&syncPush(); } };
     $('#dlist').onsubmit=e=>{ e.preventDefault(); const f=e.target, w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); edyt=''; if(w&&(de||pl)){ info.delete(w.id); const n=de&&de!==w.de?renameCustom(w,de):w; n.pl=pl; delete n.u; delete n.n; save(); } draw(); window.syncPush&&syncPush(); };
     /* słówka dodane bez internetu */
-    S.custom.filter(w=>w.n&&!queue.some(q=>q.w===w)).forEach(w=>{ info.set(w.id,{note:'sprawdzam…',czeka:true}); queue.push({de:w.de,w,sila:true}); }); pump();
+    S.custom.filter(w=>w.n&&!queue.some(q=>q.w===w)).forEach(w=>{ info.set(w.id,{note:'sprawdzam…',czeka:true}); queue.push({de:w.de,w,sila:true}); });
+    /* starsze wpisy z tłumaczeniem maszynowym albo rzeczowniki bez rodzajnika: jedno ponowne sprawdzenie (s:1) */
+    S.custom.filter(w=>w.deck==='my'&&!w.s&&!w.n&&(w.u||/^[A-ZÄÖÜ][a-zäöüß]+$/.test(w.de))&&!queue.some(q=>q.w===w)).slice(-30).forEach(w=>queue.push({de:w.de,w,sila:true,stare:true})); pump();
     draw();
   }
   /* dotknięcie słowa w tekście (js/slowo.js) */

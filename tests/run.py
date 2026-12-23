@@ -822,6 +822,10 @@ WIKI = {
     'ging': forma('ging', 'gehen', 'Konjugierte Form', 'Konj'), 'gemütlich': inne('gemütlich', 'Adjektiv', '|Positiv=gemütlich\n|Komparativ=gemütlicher', 9),
     'Fahrrad': rzeczownik('Fahrrad', 'n', 'Fahrräder', 'rower'), 'Bahn': rzeczownik('Bahn', 'f', 'Bahnen'), 'Bahnen': forma('Bahnen', 'Bahn'), 'Gipfel': rzeczownik('Gipfel', 'm', 'Gipfel'),
     'Mädchen': rzeczownik('Mädchen', 'n', 'Mädchen'),
+    'gut': inne('gut', 'Adjektiv', '|Positiv=gut\n|Komparativ=besser', 90), 'besser': forma('besser', 'gut', 'Komparativ', hasla=inne('besser', 'Adjektiv', '|Positiv=besser\n|Komparativ=—', 15)),
+    'leer': inne('leer', 'Adjektiv', '|Positiv=leer', 80), 'leeren': forma('leeren', 'leer', hasla=inne('leeren', 'Verb', '|Präsens_ich=leere', 20)),
+    'Studierender': "== Studierender ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{adjektivische Deklination}} ===\n\n{{Deutsch adjektivisch Übersicht\n|Genus=m\n|Stamm=Studierende}}\n",
+    'Ski': rzeczownik('Ski', 'm', 'Ski'), 'Tour': rzeczownik('Tour', 'f', 'Touren'), 'Touren': forma('Touren', 'Tour'), 'Nudel': rzeczownik('Nudel', 'f', 'Nudeln', 'makaron'), 'Nudeln': forma('Nudeln', 'Nudel'),
 }
 WIKI_PL = {'Haus': ('rzeczownik', '[[dom]]'), 'Hund': ('rzeczownik', '[[pies]]'), 'schön': ('przymiotnik', '[[ładny]], [[piękny]]'), 'schonen': ('czasownik', '[[oszczędzać]] ([[się]])'),
            'Leute': ('rzeczownik', '[[ludzie]]'), 'gehen': ('czasownik', '[[iść]], [[chodzić|chodzić]]'), 'gemütlich': ('przymiotnik', '{{książk}} [[przytulny]]<ref>x</ref>'), 'Mädchen': ('rzeczownik', '[[dziewczyna]]')}
@@ -854,6 +858,8 @@ def slownik_formy(new):
         r = app.js(f"slowo({json.dumps(wpis)})")
         assert r['state'] == 'ok' and r['de'] == de and r['pl'] == pl, (wpis, r)
     assert app.js("slowo('Hunde').then(r=>r.plural)") == 'Hunde' and app.js("slowo('schönen').then(r=>r.alts[0].de)") == 'schönen'
+    for wpis, de in (('besser', 'besser'), ('leeren', 'leeren'), ('Studierender', 'der Studierende'), ('Skitouren', 'die Skitour'), ('nudeln', 'die Nudel')):
+        r = app.js(f"slowo('{wpis}')"); assert r['de'] == de, r
     r = app.js("slowo('Gipfelbahnen')"); assert r['de'] == 'die Gipfelbahn' and r['plural'] == 'Gipfelbahnen', r
     for zle, dobre in (('Fahrad', 'das Fahrrad'), ('Madchen', 'das Mädchen')):
         r = app.js(f"slowo('{zle}')"); assert r['state'] == 'none' and r['suggest'][0]['de'] == dobre, r
@@ -887,6 +893,9 @@ def dodawanie_slowek(new):
     # bez internetu słówko zostaje i sprawdza się później
     app.page.unroute('https://*.wiktionary.org/**'); app.ctx.set_offline(True); app.go('dodaj'); wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.n)")
     app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&!w.n)"); app.errors.clear()
+    # starszy błędny wpis poprawia się sam
+    app.js("S.custom.push({id:'my:schonen',deck:'my',de:'schonen',pl:'skania',ex:'',expl:'',plural:'',u:1},{id:'my:Hund',deck:'my',de:'Hund',pl:'pies',ex:'',expl:'',plural:''})"); app.go('start'); app.go('dodaj')
+    app.page.wait_for_function("S.custom.some(w=>w.de==='schonen'&&w.pl==='oszczędzać')&&S.custom.some(w=>w.de==='der Hund')&&!S.custom.some(w=>w.de==='Hund')")
     # słowo z talii apki: jedno, z gotowym znaczeniem
     wpisz('Seilbahn'); app.page.wait_for_timeout(300)
     # dotknięcie słowa nie myli umlautów
