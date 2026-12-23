@@ -1,7 +1,7 @@
 'use strict';
 /* ================= SŁÓWKA ================= */
 const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${esc(w.de||'(uzupełnij)')}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<br>${esc(w.pl||'(brak tłumaczenia)')}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>
- ${w.deck==='my'?`<span class="acts"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`}</li>`;
+ ${w.deck==='my'?`<span class="acts own"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
 const vSlowka=(id)=>{
   if(id) return vDeck(id);
