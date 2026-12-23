@@ -190,7 +190,7 @@ table th{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 @keyframes goalflash{30%{background:var(--warm);height:7px}}
 @media(prefers-reduced-motion:reduce){#goaltrack.goalflash{animation:none}}
 
-.chip{border:1px solid var(--line,#8884);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}.at-start .hud .chip{display:inline-block}
+.chip{border:1px solid var(--line,#8884);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 
 /* ===== wygląd: dopracowanie (oba tryby) ===== */
 body{background:linear-gradient(180deg,var(--sky2) 0,var(--bg) 340px) no-repeat var(--bg)}
@@ -233,7 +233,7 @@ body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(
 .pts{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--warm);border:1px solid var(--warm);border-radius:999px;padding:1px 9px}
 .logo svg{flex:0 0 28px}
 body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;clip-path:none;-webkit-mask:none;mask:none;border-radius:2px}
-@media(max-width:480px){body[data-mode=sgh] .logo{font-size:.92rem;gap:5px}body[data-mode=sgh] .hud{gap:8px}body[data-mode=sgh] .hud .chip{padding:3px 8px;font-size:.76rem}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}body[data-mode=sgh] .hud span[title="dni z rzędu"]{display:none}}
+@media(max-width:480px){body[data-mode=sgh] .logo{font-size:.92rem;gap:5px}body[data-mode=sgh] .hud{gap:8px}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}}
 .scheme{margin:8px 0 8px 20px}.scheme li{margin:4px 0}
 .chips.bank.sticky{position:sticky;top:var(--toph,64px);z-index:4;background:var(--card);padding:8px 4px;margin:0 -4px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px #0003;max-height:34vh;overflow:auto;gap:6px}
 .chips.bank.sticky button{min-height:36px;font-size:.92rem}
@@ -242,7 +242,6 @@ body[data-mode=sgh] .ph h1::after{background:var(--warm);height:3px;width:56px;c
 .qaw{display:grid;gap:10px}.qaw textarea{width:100%}
 .qaw .model{background:color-mix(in srgb,var(--warm,var(--acc)) 12%,transparent);border-radius:12px;padding:8px 12px}.qaw .model p{margin:2px 0 0}
 @media(min-width:720px){.qaw{grid-template-columns:1fr 1fr}}
-#ver{position:absolute;left:16px;bottom:1px;font-size:.58rem;line-height:1;color:var(--mut);opacity:.75;pointer-events:none;letter-spacing:.03em}
 
 /* kolory rodzaju także w tabelach gramatyki: m niebieski, f różowy, n zielony, mn. pomarańczowy */
 .g-p{color:var(--warm)}
@@ -300,3 +299,6 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 
 .dsw{max-width:260px;margin:0 0 10px auto}
 #cwin,#zin{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+/* telefon: w górnym pasku sama ikona, seria, cel dnia, profil i lupa */
+@media(max-width:480px){.logo .lt{display:none}#top{padding-left:12px;padding-right:12px}.hud{gap:8px}}
+@media(max-width:360px){#nav{padding-left:2px;padding-right:2px}body[data-mode=sgh] #nav a.tab{font-size:.62rem;padding-left:0;padding-right:0;letter-spacing:-.02em}}

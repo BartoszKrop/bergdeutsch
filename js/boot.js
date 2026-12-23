@@ -1,8 +1,10 @@
 'use strict';
 /* start apki: jeden render, gdy wszystkie pliki są już wczytane */
+/* numer wersji na dole Ustawień: czytany z sw.js (jedno miejsce do podbijania) */
+(()=>{ let ver='';
+  const paint=()=>{ const el=document.getElementById('ver'); if(el) el.textContent=ver?'Wersja '+ver:''; };
+  on('render:settings',()=>{ view.insertAdjacentHTML('beforeend','<p class="muted center" id="ver"></p>'); paint(); });
+  fetch('sw.js',{cache:'no-cache'}).then(r=>r.text()).then(t=>{ const m=/bergdeutsch-v(\d+)/.exec(t); if(m){ ver='v'+m[1]; paint(); } }).catch(()=>{});
+})();
 route();
 remindTick();
-/* numer wersji w nagłówku: czytany z sw.js (jedno miejsce do podbijania) */
-(()=>{ const top=document.getElementById('top'); if(!top) return;
-  const el=document.createElement('span'); el.id='ver'; el.setAttribute('aria-hidden','true'); top.append(el);
-  fetch('sw.js',{cache:'no-cache'}).then(r=>r.text()).then(t=>{ const m=/bergdeutsch-v(\d+)/.exec(t); if(m) el.textContent='v'+m[1]; }).catch(()=>{}); })();

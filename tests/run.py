@@ -675,10 +675,11 @@ def tryb_nauki(new):
     app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
     app.go('wiecej'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
     app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
+    app.go('profil')
     assert '⇄' in app.text('#modechip')
     app.go('sghstart'); app.click('#modeback'); app.click('#login [data-m=ogolny]')
     assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=gramatyka]').count()==1
-    assert 'Bergdeutsch' in app.text('.logo')
+    assert 'Bergdeutsch' in app.js("document.querySelector('.logo').textContent")
     app.page.reload(); app.page.wait_for_selector('#view h1')
     assert app.page.locator('#login').count()==0
 

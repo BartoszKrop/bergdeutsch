@@ -81,15 +81,18 @@
 
   /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */
   const MODES={ogolny:'Codzienny',sgh:'Biznesowy'};
-  const LOGO0=$('.logo').innerHTML;
+  const LOGO0=$('.logo').innerHTML.replace(/(<\/svg>)\s*Bergdeutsch/,'$1<span class="lt">Bergdeutsch</span>');
   function applyMode(){
     const sgh=S.mode==='sgh'; document.body.dataset.mode=sgh?'sgh':'ogolny';
     const lg=$('.logo'); lg.innerHTML=sgh?icon('M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18')+'<span class="lt">Wirtschaftsdeutsch</span>':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
     document.title=sgh?'Wirtschaftsdeutsch SGH':'Bergdeutsch';
   }
   window.applyMode=applyMode;
-  const chip=()=>{ const c=$('#modechip'); if(c) c.textContent=(MODES[S.mode]||'Tryb')+' ⇄'; };
-  $('#top .hud').insertAdjacentHTML('afterbegin','<button id="modechip" class="chip" aria-label="Zmień tryb nauki"></button>');
+  /* przełącznik trybu: na początku ekranu Profil, żeby nie zabierał miejsca w górnym pasku */
+  const profil=ROUTES.profil;
+  ROUTES.profil=()=>{ profil();
+    view.querySelector('.ph').insertAdjacentHTML('afterend',`<button id="modechip" class="btn wide" aria-label="Zmień tryb nauki">Tryb: ${MODES[S.mode]||'wybierz'} ⇄</button>`);
+    $('#modechip').onclick=()=>pickMode(false); };
   function pickLevel(then){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
     box.innerHTML=`<div class="card"><h1>Który egzamin?</h1><p class="muted">Ustawisz to raz. Zmiana: Ustawienia → Tryb nauki.</p>
@@ -98,23 +101,22 @@
   }
   function pickMode(first){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
-    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Zmienisz to w każdej chwili przyciskiem u góry (z ⇄) lub w Ustawieniach.</p>
+    box.innerHTML=`<div class="card"><h1>Czego się uczysz?</h1><p class="muted">Zmienisz to w każdej chwili w Profilu lub w Ustawieniach.</p>
       <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Niemiecki codzienny<br><small>rozmowa, słówka, życie na miejscu</small></button>
       <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">Niemiecki biznesowy (SGH)<br><small>egzamin z niemieckiego, Wirtschaftsdeutsch</small></button>
       ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}</div>`;
-    const fin=m=>{ S.mode=m; save(); buildNav(); chip(); applyMode(); mark();
+    const fin=m=>{ S.mode=m; save(); buildNav(); applyMode(); mark();
       location.hash=m==='sgh'?'#/sghstart':'#/start'; route(); };
     const done=m=>{ box.remove(); if(!m) return; if(m==='sgh'&&!S.sghLv) pickLevel(()=>fin(m)); else fin(m); };
     box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>done(b.dataset.m));
     const c=box.querySelector('#mclose'); if(c) c.onclick=()=>done(null);
   }
-  $('#modechip').onclick=()=>pickMode(false);
   on('render:settings',()=>view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Tryb nauki</h2><p class="muted">Teraz: ${S.mode==='sgh'?'niemiecki biznesowy (SGH)':'niemiecki codzienny'}.</p><button class="btn primary" id="modebtn">Zmień tryb</button>
     ${S.mode==='sgh'?`<h3>Egzamin</h3><div class="seg" id="lvseg"><button data-lv="lic" class="${S.sghLv!=='mgr'?'on':''}">Licencjat</button><button data-lv="mgr" class="${S.sghLv==='mgr'?'on':''}">Magisterka</button></div>`:''}</section>`));
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#lvseg [data-lv]'); if(!b) return;
     S.sghLv=b.dataset.lv; save(); $$('#lvseg button').forEach(x=>x.classList.toggle('on',x===b)); toast('Ustawione: '+(S.sghLv==='mgr'?'magisterka':'licencjat')); });
   document.addEventListener('click',e=>{ if(e.target.id==='modebtn'||e.target.id==='modeback') pickMode(false); });
-  chip(); applyMode(); mark();
+  applyMode(); mark();
   // w trybie SGH „Start” prowadzi do własnego startu
   on('route',name=>{ if(S.mode==='sgh' && (!name||name==='start')) location.replace('#/sghstart'); });
   if(ME && !S.mode) document.addEventListener('DOMContentLoaded',()=>pickMode(true));
