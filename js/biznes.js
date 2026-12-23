@@ -290,7 +290,7 @@ const presetFor=name=>(E.recQs.find(p=>p.match.test(name))||E.recQs[E.recQs.leng
 async function recView(lv,id){
   const b=`biznes/${lv}`;
   let all; try{ all=await idbDo('readonly',s=>s.getAll()); }catch(e){ view.innerHTML=head('Nagrania z egzaminów','',b)+'<p class="note">Ta przeglądarka nie pozwala zapisać plików na urządzeniu.</p>'; return; }
-  const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,qs:bi.qs,builtin:true}:all.find(r=>r.id===+id);
+  const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,qs:bi.qs,zr:bi.zr,builtin:true}:all.find(r=>r.id===+id);
   if(!x){
     view.innerHTML=head('Nagrania z egzaminów','Nazwy jak w plikach od lektorki. Możesz dodać własne mp3, zostaną tylko na tym urządzeniu.',b)+
       `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
@@ -303,7 +303,7 @@ async function recView(lv,id){
   const p=x.qs?{qs:x.qs}:E.recQs.find(q=>q.id===x.preset), url=x.builtin?x.src:URL.createObjectURL(x.blob), key='r:'+x.id;
   view.innerHTML=head(esc(x.name.replace(/\.[^.]+$/,'')),'Na egzaminie słuchasz dwa razy i odpowiadasz pełnymi zdaniami.',b+'/nagr')+
     `<div class="card"><audio controls src="${url}"></audio>
-      ${x.builtin?`<p class="muted">${esc(E.recSource)}</p>`:''}<label class="muted" ${x.builtin?'hidden':''}>Pytania: <select id="preset">${E.recQs.map(q=>`<option value="${q.id}" ${q.id===x.preset?'selected':''}>${esc(q.title)}</option>`).join('')}</select></label></div>`+
+      ${x.builtin?`<p class="muted">${esc(x.zr||E.recSource)}</p>`:''}<label class="muted" ${x.builtin?'hidden':''}>Pytania: <select id="preset">${E.recQs.map(q=>`<option value="${q.id}" ${q.id===x.preset?'selected':''}>${esc(q.title)}</option>`).join('')}</select></label></div>`+
     p.qs.map(([q,a],i)=>`<div class="card qacard"><p><b>${i+1}. ${esc(q)}</b></p><div class="qaw"><textarea lang="de" rows="5" data-q="${i}" aria-label="Odpowiedź ${i+1}">${esc(B().d[key+':'+i]||'')}</textarea>
       ${a?`<div class="model" data-a hidden><small class="muted">Jak bym odpowiedział:</small><p>${esc(a)}</p></div>`:''}</div>${a?`<label class="check" data-a hidden><input type="checkbox" data-c><span>Moja odpowiedź ma to samo</span></label>`:''}</div>`).join('')+
     (p.qs.some(q=>q[1])?'<button class="btn primary" id="show">Pokaż wzorcowe odpowiedzi (jak bym odpowiedział)</button>'
