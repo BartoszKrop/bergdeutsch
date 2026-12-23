@@ -1002,7 +1002,15 @@ def biznes_nagrania(new):
         app.go('biznes/lic/luki/'+g)
         fill_gaps(app, app.js("EXAM.gaps.find(x=>x.id=='%s').text.match(/\\{[^}]+\\}/g).map(x=>x.slice(1,-1).split('|')[0])" % g))
         app.click('#chk'); assert '10 z 10' in app.text('#res'), (g, app.text('#res'))
-    app.go('biznes/lic/pisma/verzug'); assert 'Lieferverzug' in app.text('#view')
+    app.go('biznes/mgr/pisma/verzug'); assert 'Lieferverzug' in app.text('#view')
+    # licencjat: trzy pisma egzaminacyjne, bez Lieferverzug; losowanie tylko z tych trzech
+    app.go('biznes/lic/pisma'); assert 'Lieferverzug' not in app.text('#view')
+    assert app.js("[...document.querySelector('#view .list').querySelectorAll('a.tile')].map(a=>a.hash.split('/').pop()).join()") == 'anfrage,angebot,maengel'
+    app.page.screenshot(path=OUT / 'pisma-lic.png', full_page=True)
+    wylosowane = set()
+    for _ in range(9):
+        app.go('biznes/lic/pisma/losuj'); app.page.wait_for_selector('#nextrand'); wylosowane.add(app.js("location.hash.split('/')[4]"))
+    assert wylosowane == {'anfrage','angebot','maengel'}, wylosowane
 
 @scenario
 def tryb_nauki(new):

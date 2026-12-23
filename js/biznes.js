@@ -14,7 +14,7 @@ const mark=(key,pts,max)=>{ B().ok[key]=[pts,max]; save(); };
 const lab=x=>x&&x.og?'':x&&x.own?'<em class="tag real">Własne</em> ':x&&x.real?'<em class="tag real">Z materiałów</em> ':x&&x.src?`<em class="tag gen">Na podstawie ${x.src}</em> `:'<em class="tag gen">Wygenerowane</em> ';
 const list=(items,base)=>shuffle(items).map(x=>tile(`#/${base}/${x.id}`,esc(x.title),lab(x)+(x.d||''))).join('');
 // @@BIZ-RANDOM: losowanie bez powtórek: worek z id na każdy rodzaj, nowy dopiero po wyczerpaniu starego
-const POOL={luki:lv=>dla(lv,'gaps'),sluch:lv=>dla(lv,'listening'),nagr:()=>E.recFiles,stresz:lv=>dla(lv,'summaries'),pisma:lv=>letters(lv),tematy:()=>E.topics,prasa:lv=>[...dla(lv,'press'),...dla(lv,'listening')],tlum:lv=>dla(lv,'translations')};
+const POOL={luki:lv=>dla(lv,'gaps'),sluch:lv=>dla(lv,'listening'),nagr:()=>E.recFiles,stresz:lv=>dla(lv,'summaries'),pisma:lv=>drawLetters(lv),tematy:()=>E.topics,prasa:lv=>[...dla(lv,'press'),...dla(lv,'listening')],tlum:lv=>dla(lv,'translations')};
 const mixKinds=lv=>['luki','sluch','nagr','stresz','pisma','tematy',lv==='lic'?'prasa':'tlum'];
 function pull(key,ids){
   const bags=(B().bag ||= {}); let bag=(bags[key]||[]).filter(x=>ids.includes(x));
@@ -138,11 +138,17 @@ function summaryView(lv,id){
 }
 
 /* ---------- pisma ---------- */
-const letters=lv=>[...E.letters, ...(lv==='mgr'?Object.entries(M.letters).map(([id,l])=>({id,title:l.title,context:l.context,structure:l.structure,phrases:l.vocab.map(v=>[v.de,v.pl]),model:l.example_de,tasks:l.tasks})):[])];
+// licencjat: na egzaminie jest jedno z trzech pism; odpowiedzi tylko do poćwiczenia, Lieferverzug wyłącznie na magisterce
+const LIC_PISMA=['anfrage','angebot','maengel'];
+const drawLetters=lv=>lv==='lic'?letters(lv).filter(l=>LIC_PISMA.includes(l.id)):letters(lv);
+const letters=lv=>[...E.letters.filter(l=>lv==='mgr'||l.id!=='verzug'), ...(lv==='mgr'?Object.entries(M.letters).map(([id,l])=>({id,title:l.title,context:l.context,structure:l.structure,phrases:l.vocab.map(v=>[v.de,v.pl]),model:l.example_de,tasks:l.tasks})):[])];
 const CHECKS=['Temat (Betreff) i powitanie','Wszystkie informacje z polecenia','Forma Sie / Ihnen wielką literą','Po przecinku w powitaniu mała litera','Zakończenie: Mit freundlichen Grüßen'];
 function lettersView(lv,id,n){
   const b=`biznes/${lv}`, l=letters(lv).find(x=>x.id===id);
-  if(!l){ view.innerHTML=head('Pisma','Wzór, zwroty i zadania do każdego typu.',b)+grid(list(letters(lv),b+'/pisma')); return; }
+  if(!l){
+    const t=x=>tile(`#/${b}/pisma/${x.id}`,esc(x.title),lab(x)), ex=drawLetters(lv), inne=letters(lv).filter(x=>!ex.includes(x));
+    view.innerHTML=head('Pisma',lv==='lic'?'Na egzaminie jest jedno z tych trzech pism.':'Wzór, zwroty i zadania do każdego typu.',b)+grid(ex.map(t).join(''))+
+      (inne.length?'<h2>Dodatkowo do poćwiczenia</h2>'+grid(inne.map(t).join('')):''); return; }
   const k=Math.min(+n||0,l.tasks.length-1), key=`l:${l.id}:${k}`;
   view.innerHTML=head(esc(l.title),(l.src?lab(l):'')+(l.context?esc(l.context):''),b+'/pisma')+
     (l.info?`<details class="card"><summary>Informacje</summary><ul style="padding-left:20px">${l.info.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:'')+
@@ -206,7 +212,7 @@ function mockView(lv){
   view.innerHTML=head('Próbny egzamin pisemny','Cztery zadania, 120 minut, 50 punktów.',b)+
     '<div class="card center"><p>Przygotuj się na dwie godziny bez przerwy. Zadania zamknięte liczą się same, resztę oceniasz z listą kontrolną.</p><button class="btn primary" id="go">Zaczynam</button></div>';
   $('#go').onclick=()=>{
-    const rec=one(E.recFiles.filter(f=>recQs(f).every(q=>q[1]))), h={qs:recQs(rec)}, g=one(dla(lv,'gaps')), s=one(dla(lv,'summaries')), l=one(letters(lv)), task=one(l.tasks), end=Date.now()+120*6e4;
+    const rec=one(E.recFiles.filter(f=>recQs(f).every(q=>q[1]))), h={qs:recQs(rec)}, g=one(dla(lv,'gaps')), s=one(dla(lv,'summaries')), l=one(drawLetters(lv)), task=one(l.tasks), end=Date.now()+120*6e4;
     const pts={h:0,g:0,s:0,l:0};
     view.innerHTML=head('Próbny egzamin','',b)+`<p class="clock center" id="clk"></p>
       <div class="card"><h2>1. Słuchanie (10 pkt)</h2><p class="muted">Nagranie z radia. Słuchasz dwa razy, bez przewijania.</p><div class="row"><button class="btn" id="play">▶ Odtwórz</button><span class="muted" id="plays">Odsłuchy: 0/2</span></div><audio id="aud" src="${rec.src}" preload="none" hidden></audio>${h.qs.map(([q],i)=>`<p>${esc(q)}</p><textarea lang="de" rows="2" aria-label="Pytanie ${i+1}"></textarea>`).join('')}</div>
@@ -358,7 +364,7 @@ function sghPart(kind){
     ustna:['Część ustna','Wybierz rodzaj, potem konkretny przykład.',
       [[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz'],...(lv==='lic'?[r('prasa','Tekst prasowy','Przeczytaj, zrelacjonuj i omów')]:[]),r('tematy',lv==='lic'?'Temat z programu':'Pytanie problemowe',E.topics.length+' tematów gospodarczych'),...(lv==='mgr'?[r('tlum','Tłumaczenie','Z polskiego na niemiecki')]:[])]],
     pisemna:['Część pisemna','Wybierz rodzaj, potem konkretny przykład.',
-      [r('luki','Luki w tekście','10 luk, 15 słów do wyboru'),r('stresz','Streszczenie','Polski artykuł, niemiecki tekst'),r('pisma','Pisma','Anfrage, Mängelrüge, Angebot i odpowiedzi'),[`${b}/proba`,'Próbny egzamin','Całość na czas, jeśli masz ochotę']]],
+      [r('luki','Luki w tekście','10 luk, 15 słów do wyboru'),r('stresz','Streszczenie','Polski artykuł, niemiecki tekst'),r('pisma','Pisma',lv==='lic'?'Anfrage, Angebot i Mängelrüge':'Anfrage, Angebot, Mängelrüge, Lieferverzug i inne'),[`${b}/proba`,'Próbny egzamin','Całość na czas, jeśli masz ochotę']]],
     slucha:['Słuchanie','Wybierz rodzaj, potem konkretny przykład.',
       [r('sluch','Zadania ze słuchania','Nagranie i pytania'),[`${b}/nagr`,'Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami i Twoje własne mp3'],['radio','Radio','Krótkie audycje Deutschlandfunk']]]
   }[kind];
