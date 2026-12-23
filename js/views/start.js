@@ -42,7 +42,7 @@ function hills(p){
 const scene=()=>hills(trip().p);
 
 /* co jest w dzisiejszym treningu: nazwa i konkret po prawej */
-const STEP_INFO={'cwicz/szyk':'szyk zdania','cwicz/rodzaj':'rodzajniki','cwicz/luki':'luki w zdaniach','cwicz/trenn':'czasowniki rozdzielne',dyktando:'dyktando',liczby:'liczby'};
+const STEP_INFO={'cwicz/szyk':'szyk zdania','cwicz/rodzaj':'rodzajniki','cwicz/luki':'luki w zdaniach','cwicz/trenn':'czasowniki rozdzielne',dyktando:'dyktando',liczby:'liczby','tlumacz/mix':'8 zdań'};
 const stepInfo=r=>{ if(r==='fiszki/due') return dueWords().length+' słówek'; if(r==='fiszki/new') return (S.newN||10)+' słówek';
   if(r.startsWith('dialogi/')) return DLG.find(d=>d.id===r.slice(8))?.title||''; return STEP_INFO[r]||''; };
 
