@@ -1,7 +1,7 @@
 'use strict';
 function applyTheme(){ document.documentElement.dataset.size = S.textSize||'n';
   document.documentElement.dataset.theme = S.theme==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : S.theme;
-  document.querySelector('meta[name=theme-color]').content = document.documentElement.dataset.theme==='dark' ? '#27323f' : '#ffffff'; }
+  document.querySelector('meta[name=theme-color]').content = (d=>S.mode==='sgh'?(d?'#0c1a33':'#10254a'):d?'#31506b':'#c4e1f6')(document.documentElement.dataset.theme==='dark'); }
 
 /* ================= ROUTER + słownik podręczny ================= */
 // @@ROUTER: tabela tras ROUTES, go(), route(); inne pliki dopisują ROUTES.xxx=

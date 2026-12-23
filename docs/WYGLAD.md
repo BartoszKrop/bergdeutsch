@@ -17,8 +17,16 @@ Zwykła treść (tekst, formularz, zadanie) leży w `.card`: ramka, bez cienia.
 ## Ikony
 Jeden styl: obrys 1,8, zaokrąglone końce, siatka 24×24, bez wypełnienia i bez emoji. Rysunki są w `js/ikony.js` (`IC`), tam też tabela, który adres ma którą ikonę.
 
-## Górki
-Tylko na starcie (`hills()` w `js/views/start.js`) i na ekranie ukończenia. W trybie Biznesowym ich miejsce zajmuje fasada z kolumnami.
+## Niebo i arkusz (`@@CSS-SWIT`)
+Każdy ekran to obraz u góry i biały arkusz z zaokrąglonymi rogami pod nim. Codzienny („Świt”): niebo i góry. Biznesowy („Świątynia”): granat, złoto i kolumny.
+- Start i ukończenie: duża scena `.hero` (`hills()` albo `swiatynia()` w `js/views/start.js`).
+- Zwykły ekran: nagłówek `.ph` z granią albo kolumnadą (zmienna `--gran`).
+- Ćwiczenie: `droga()` w `js/exercise.js` pokazuje postęp jako szlak albo zapalające się kolumny; górny pasek jest wtedy ukryty.
+Tło strony to `--card`, a `--bg` jest dla pól, kafelków i karty głównej. Kroje: Figtree, w biznesowym nagłówki Spectral (`fonts/`). Przyciski jednolite, bez gradientów.
+
+## Zadania
+- Luka `___` po odpowiedzi wypełnia się dobrą formą, a grupa z rodzajnikiem dostaje tło przypadku (`wypelnij()` w `js/more.js`), tylko gdy przypadek jest pewny.
+- der, die, das stoją zawsze w tej kolejności i w swoich kolorach (`.opts.rodz`).
 
 ## Liczby
 Wyniki to duże liczby z małym podpisem (`.nums`), bez tabel z ramkami. Wykres tylko wtedy, gdy ma co pokazać, inaczej jedno zdanie.
