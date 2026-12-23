@@ -441,7 +441,7 @@ def mow_grupy(new):
     app = new()
     app.go('mow')
     assert app.js("[...document.querySelectorAll('#view .menuh')].map(x=>x.textContent)") == ['Rozmowa', 'Słuchanie', 'Wymowa']
-    assert app.page.locator('#view .menu a.tile').count() == 11
+    assert app.page.locator('#view .menu a.tile').count() == 12
     app.go('cwicz')
     assert 'Dyktando' not in app.text('#view') and 'Wymowa' not in app.text('#view')
     for old, newr in (('cwicz/sluch', '#/dyktando'), ('cwicz/mowa', '#/wymowa')):
@@ -1189,6 +1189,25 @@ def chmura_to_samo_imie(new):
     a.page.wait_for_function("window.route&&ME.id==='x9'&&S.days['2026-01-02']===9"); a.page.wait_for_timeout(400)
     assert a.js("S.days['2026-01-03']") == 6 and a.js('S.goal') == 40 and 'kod=' not in a.js('location.href')
     assert list(b.p) == ['x9'] and '2026-01-03' in b.p['x9']['data']
+
+
+@scenario
+def randka(new):
+    app = new()
+    app.go('randka')
+    assert 'Co odpowiesz?' in app.text() and app.page.locator('details.card').count() == 6
+    assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 20
+    app.go('randka/odpowiedzi')
+    for _ in range(8):
+        de = app.page.locator('#view .prompt').inner_text().strip()
+        ok = app.js(f"lines(RANDKA_ODP).find(r=>{json.dumps(de)}.startsWith(r[0]))[2]")
+        app.page.locator(f'[data-o="{ok}"]').click()
+        assert app.page.locator('[data-o].right').count() == 1
+        app.page.keyboard.press('Enter'); app.page.wait_for_timeout(120)
+    assert app.page.locator('[data-o]').count() == 0, 'po ośmiu odpowiedziach jest koniec'
+    app.go('dialogi/randka-kawa'); assert 'Pierwsza randka' in app.text()
+    app.go('tlumacz/randka'); app.go('fiszki/randka')
+    app.go('mow'); assert 'Randka' in app.text()
 
 
 def main():

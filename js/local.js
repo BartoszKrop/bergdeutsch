@@ -6,6 +6,7 @@ const TABS=[['misje','Misje'],['zapiski','Usłyszane'],['przed','Przed rozmową'
 const weekNo=()=>Math.max(0,Math.floor((Date.parse(today())-Date.parse(START))/(7*DAY)));
 const phraseList=rows=>`<ul class="words">${rows.map(([de,pl])=>`<li><div>${say(de)}<span><b>${esc(de)}</b><br>${esc(pl)}</span></div><button class="mini" data-big="${esc(de)}" data-pl="${esc(pl)}">pokaż</button></li>`).join('')}</ul>`;
 const bindBig=()=>$$('[data-big]').forEach(b=>b.onclick=()=>bigShow(b.dataset.big,b.dataset.pl));
+Object.assign(window,{phraseList,bindBig});
 
 const PANES={
   misje(box){
