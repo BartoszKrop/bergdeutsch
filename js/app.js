@@ -17,7 +17,7 @@ window.updateChrome = () => {
 const head=(t,sub,back)=>`<header class="ph">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
 const say=(t,label='Posłuchaj')=>`<button class="icon" data-say="${esc(t)}" aria-label="${label}" title="${label}">${icon('M4 9h4l5-4v14l-5-4H4zM16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12')}</button>`;
 // @@LEVELS: trzy poziomy wyglądu (docs/WYGLAD.md): lead() = karta główna, tile() = wiersz listy .list, kafelki .menu rysuje js/nav.js
-const tile=(href,t,d,extra='')=>`<a class="tile" href="${href}"><div><h3>${t}</h3>${d?`<p>${d}</p>`:''}${extra}</div></a>`;
+const tile=(href,t,d,extra='')=>`<a class="tile" href="${href}">${tileIcon(href)}<div><h3>${t}</h3>${d?`<p>${d}</p>`:''}${extra}</div></a>`;
 const lead=(href,t,d,btn)=>`<section class="card lead"><h2>${t}</h2>${d?`<p>${d}</p>`:''}<a class="btn primary wide" href="${href}">${btn}</a></section>`;
 
 /* ================= WSPÓLNE ================= */

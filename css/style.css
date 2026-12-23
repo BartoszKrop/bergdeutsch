@@ -416,3 +416,14 @@ details.card+details.card{border-top:0;border-top-left-radius:0;border-top-right
 .decks.list{padding:4px 16px}
 #view .search{margin-bottom:var(--s3)}
 .menu .tile,.tiles3 .tile{background:color-mix(in srgb,var(--mut) 9%,var(--card));border:0;border-radius:var(--r);padding:14px}
+
+/* @@CSS-ICONS: kolor działu --sec barwi tylko ikony; odcienie dobrane z dala od der/die/das i przypadków */
+body{--sec:var(--mut)}
+[data-sec=ucz],.sec-ucz{--sec:#1f7480}[data-sec=mow],.sec-mow{--sec:#6b6f2a}[data-sec=gry],.sec-gry{--sec:#94573f}[data-sec=sgh]{--sec:var(--warm)}
+[data-theme=dark] :is([data-sec=ucz],.sec-ucz){--sec:#7cc3cb}[data-theme=dark] :is([data-sec=mow],.sec-mow){--sec:#c3c77e}[data-theme=dark] :is([data-sec=gry],.sec-gry){--sec:#dca793}[data-theme=dark] [data-sec=sgh]{--sec:var(--warm)}
+.ti{flex:0 0 38px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--sec);background:color-mix(in srgb,var(--sec) 13%,transparent)}
+.ti svg{width:21px;height:21px}
+.menu .tile svg{color:var(--sec);background:color-mix(in srgb,var(--sec) 15%,transparent)}
+.off .ti{opacity:.5}
+.deck{grid-template-columns:38px 1fr auto;column-gap:14px}.deck .ti{grid-row:span 2}.deck .bar{grid-column:2/-1}
+.ptile{border-left:0;padding-left:16px}

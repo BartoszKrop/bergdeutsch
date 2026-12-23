@@ -7,7 +7,7 @@ const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?
 const DECK_GROUPS=[['zycie','Życie codzienne'],['gory','Góry i podróże'],['studia','Studia'],['zwroty','Wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
 const openGroups=new Set();
 const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
-  return `<a class="deck" href="#/slowka/${d.id}"><span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
+  return `<a class="deck" href="#/slowka/${d.id}">${tileIcon('#/slowka/'+d.id)}<span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
 const vSlowka=(id)=>{
   if(id) return vDeck(id);
   const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));

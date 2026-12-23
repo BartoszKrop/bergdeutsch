@@ -320,7 +320,7 @@ const scheme=()=>`<details class="card"><summary><b>Jak streszczać: relacjonuj,
 const sum=a=>a.reduce((n,[,p])=>n+p,0);
 const COLS='<svg class="cols" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14L180 1l180 13z"/>'+[26,76,126,176,226,276,326].map(x=>`<rect x="${x-9}" y="19" width="18" height="38" rx="2"/>`).join('')+'<rect x="0" y="57" width="360" height="7"/></svg>';
 const sghLv=()=>E.formats[S.sghLv]?S.sghLv:'lic';
-const ptile=(href,t,d,pts)=>`<a class="tile ptile" href="${href}"><div><h3>${t}</h3><p>${d}</p></div><span class="pts">${pts} pkt</span></a>`;
+const ptile=(href,t,d,pts)=>`<a class="tile ptile" href="${href}">${tileIcon(href)}<div><h3>${t}</h3><p>${d}</p></div><span class="pts">${pts} pkt</span></a>`;
 function sghHome(){
   const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
   const table=(t,rows)=>`<h2>${t}</h2><table><tbody>${rows.map(([n,p])=>`<tr><td>${esc(n)}</td><td>${p} pkt</td></tr>`).join('')}</tbody></table>`;

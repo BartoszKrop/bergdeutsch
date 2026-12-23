@@ -27,7 +27,7 @@ function mapView(){
     STORY.map((sc,i)=>{ const s=state(i);
       const info=s==='done'?`Zrobione, rozmowy: ${toneLabel(st.tone[sc.id]||0)}`:s==='open'?'Gotowa do gry':s==='wait'?'Otworzy się po celu dziennym, najwcześniej dzień po poprzedniej':'Zablokowana';
       const inner=`<h3>${i+1}. ${esc(sc.title)}</h3><p>${info}</p>`;
-      return s==='open'||s==='done'?`<a class="tile" href="#/historia/${sc.id}"><div>${inner}</div></a>`:`<div class="tile off" aria-disabled="true"><div>${inner}</div></div>`;
+      return s==='open'||s==='done'?`<a class="tile" href="#/historia/${sc.id}">${tileIcon('#/historia/')}<div>${inner}</div></a>`:`<div class="tile off" aria-disabled="true">${tileIcon('#/historia/')}<div>${inner}</div></div>`;
     }).join('')+'</div>'+
     `<form class="card" id="note"><h2>Co Cię dziś zaskoczyło w rozmowie?</h2><p class="muted">Z tych notatek powstaną sceny drugiego sezonu.</p>
       <textarea name="t" rows="3" aria-label="Notatka"></textarea><div class="row"><button class="btn primary">Zapisz</button>${st.notes.length?'<button type="button" class="btn" id="copyNotes">Skopiuj notatki ('+st.notes.length+')</button>':''}</div></form>`;

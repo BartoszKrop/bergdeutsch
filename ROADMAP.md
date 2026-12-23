@@ -67,7 +67,7 @@ Kierunek: intuicyjnie, czytelnie, bez legend i infantylności. Kolor tylko tam, 
 ### Opus: wygląd i hierarchia (po P1–P17)
 
 - [x] 2026-12-23 P18. `[opus]` Trzy poziomy zamiast jednakowych białych kart: jedna karta główna na ekran, listy z cienkimi liniami (jak w Gramatyce), małe kafelki. Najpierw krótki opis zasad w `docs/WYGLAD.md`, potem wdrożenie na wszystkich listach.
-- [ ] P19. `[opus]` Ikony i spokojny kolor działu także na listach talii, gier, dialogów i ćwiczeń. Jeden styl kreski. Kolory nie mogą mylić się z der/die/das ani z przypadkami.
+- [x] 2026-12-23 P19. `[opus]` Ikony i spokojny kolor działu także na listach talii, gier, dialogów i ćwiczeń. Jeden styl kreski. Kolory nie mogą mylić się z der/die/das ani z przypadkami.
 - [ ] P20. `[opus]` Górki tylko na starcie i na ekranie ukończenia. Na starcie pokazują drogę do 1 lutego (pozycja na zboczu według dni), po 1 lutego coś sensownego zamiast odliczania.
 - [ ] P21. `[opus]` Start: seria i cel są dwa razy (pasek i trzy liczby), a „Więcej” rozwija drugi ekran pełen kart. Jedna decyzja na ekranie: „Zaczynamy” z tym, co czeka, pod spodem najwyżej trzy skróty. Reszta do Wyników.
 - [ ] P22. `[opus]` Wyniki i Tydzień: zamiast tabel z ramkami duże liczby, kalendarz serii i jeden czytelny wykres. Płaski wykres rankingu bez danych zastąp zdaniem.

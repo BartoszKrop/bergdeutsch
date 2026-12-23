@@ -79,6 +79,7 @@
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
     const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
     const id=gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name;
+    document.body.dataset.sec=S.mode==='sgh'?'sgh':groupOf(id); /* kolor ikon działu, @@CSS-ICONS */
     $('#avatar')?.classList.toggle('on',id==='profil'||!!GROUPS.profil.items[id]);
     $$('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?groupOf(id):id)));
   };
