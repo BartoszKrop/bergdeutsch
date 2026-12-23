@@ -57,7 +57,7 @@ const vSet=()=>{
   $('#exp').onclick=downloadBackup;
   askPersist?.then(()=>{ const el=$('#persist'); if(el) el.textContent=persistText(); });
   $('#imp').onchange=e=>e.target.files[0]?.text().then(t=>{try{const d=JSON.parse(t); if(!d.srs||!Array.isArray(d.custom)) throw 0; localStorage.setItem(KEY,t); location.reload();}catch(x){toast('To nie jest kopia z tej apki.');}});
-  $('#reset').onclick=()=>{ if(confirm('Na pewno usunąć wszystkie postępy i własne słówka?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+  $('#reset').onclick=()=>{ if(confirm('Na pewno usunąć wszystkie postępy i własne słówka'+(CHMURA.kod?', także na innych urządzeniach':'')+'?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
   emit('render:settings');
 };
 
@@ -83,7 +83,7 @@ function groupSettings(){
   put('wyglad',label('#theme'),label('#tsize'));
   put('dzwiek',label('#rate'),label('#voice'),label('#auto'),label('#snd'),$v('[data-say^="Grüezi"]'));
   put('nauka',label('#goal'),label('#seslen'),card('#modebtn'),card('#newN'),card('#remind'),card('a[href="#/import"]'));
-  put('kopia',card('#imp'),card('#ghtk'));
+  put('kopia',$v('#chmura'),card('#imp'),card('#ghtk'));
   put('profil',card('#out'));
   const foot=document.createElement('div'); foot.className='row center sfoot';
   ['#out','#delme'].forEach(s=>{ const b=$v(s); if(b){ b.classList.remove('primary'); foot.append(b); } });

@@ -251,7 +251,7 @@ on('done',(title,msg,back,real)=>{
 on('render:settings',()=>{
   view.querySelector('.ph').nextElementSibling.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="pinset">${ME?.pin?'Zmień PIN':'Ustaw PIN'}</button>${ME?.pin?'<button class="btn" id="pindel">Usuń PIN</button>':''}</div>
     <label class="switch"><input type="checkbox" id="snd" ${S.sound?'checked':''}> dźwięki</label>`);
-  const setPin=v=>{ const p=PROFILES.find(x=>x.id===ME.id); p.pin=v?pinHash(v):''; ME.pin=p.pin; saveProfiles(); toast(v?'PIN zapisany':'PIN usunięty'); route(); };
+  const setPin=v=>{ const p=PROFILES.find(x=>x.id===ME.id); p.pin=v?pinHash(v):''; ME.pin=p.pin; saveProfiles(); CHMURA.pin(p); toast(v?'PIN zapisany':'PIN usunięty'); route(); };
   $('#pinset').onclick=()=>{ const v=prompt('Nowy PIN:'); if(v) setPin(v.slice(0,12)); };
   const del=$('#pindel'); if(del) del.onclick=()=>setPin('');
   $('#snd').onchange=e=>{ S.sound=e.target.checked; save(); };

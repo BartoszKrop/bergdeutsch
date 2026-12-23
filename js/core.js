@@ -33,7 +33,7 @@ let S;
 try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }
 catch(e) { S = structuredClone(DEFAULT); }
 let storageOk = true;
-function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } }
+function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } emit('save'); }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
 const SAVE_V=7;
