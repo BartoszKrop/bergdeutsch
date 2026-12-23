@@ -982,12 +982,13 @@ def biznes_nagrania(new):
     app.go('biznes/lic/nagr')
     assert app.page.locator('#file').count()==1
     assert app.page.locator('#view a.tile[href="#/biznes/lic/nagr/b3"]').count()==1
+    app.go('biznes/lic/nagr/b8'); app.page.wait_for_selector('audio[src="audio/egzamin-sgh-8.mp3"]'); assert app.page.locator('[data-q]').count()==3 and '17.10.2017' in app.text('#view')
     app.go('biznes/lic/nagr/b3'); app.page.wait_for_selector('audio[src="audio/egzamin-sgh-3.mp3"]'); assert app.page.locator('[data-q]').count()==3
     app.go('biznes/lic/nagr')
     app.page.locator('#file').set_input_files(files=[{'name':'MAG_2016_Solider.Wachstumskurs.mp3','mimeType':'audio/mpeg','buffer':b'ID3'+bytes(200)},{'name':'MAG_2016_Nigeria.mp3','mimeType':'audio/mpeg','buffer':b'ID3'+bytes(200)}])
-    app.page.wait_for_function('document.querySelectorAll("#view a.tile[href^=\'#/biznes/lic/nagr/\']").length==9', timeout=5000)
-    assert app.page.locator('#view a.tile[href^="#/biznes/lic/nagr/"]').count()==9
-    app.page.locator('#view a.tile[href^="#/biznes/lic/nagr/"]').nth(7).click()
+    app.page.wait_for_function('document.querySelectorAll("#view a.tile[href^=\'#/biznes/lic/nagr/\']").length==10', timeout=5000)
+    assert app.page.locator('#view a.tile[href^="#/biznes/lic/nagr/"]').count()==10
+    app.page.locator('#view a.tile[href^="#/biznes/lic/nagr/"]').nth(8).click()
     app.page.wait_for_selector('audio')
     assert app.page.locator('[data-q]').count()==3
     app.page.locator('[data-q]').first.fill('Die Bedingungen waren günstig.')
