@@ -10,9 +10,14 @@ const PLAN={
 };
 const vPlan=()=>{
   const box=(k,t)=>`<label class="check"><input type="checkbox" data-c="${k}" ${S.checks[k]?'checked':''}><span>${t}</span></label>`;
+  /* fazę wyznacza data (PHASES ze startu): bieżąca na górze i otwarta, przyszłe zwinięte, zakończone zwinięte na dole */
+  const d=today(), state=i=>d>PHASES[i][1]?2:d<PHASES[i][0]&&i>0?1:0;
+  const order=PLAN.phases.map((p,i)=>i).sort((a,b)=>state(a)-state(b)||a-b);
+  const phase=i=>{ const p=PLAN.phases[i], st=state(i);
+    return `<details class="card phase" data-phase="${i}" ${st===0?'open':''}><summary><h2>${p.name}</h2><span class="muted">${['teraz','przed Tobą','zakończona'][st]} · ${p.dates}</span></summary><p class="muted">${p.goal}</p>${p.tasks.map((t,j)=>box(`p${i}.${j}`,t)).join('')}</details>`; };
   view.innerHTML=head('Plan i cele','Cel: swobodnie dogadywać się na co dzień po niemiecku od 1 lutego 2027.')+
-  `<section class="card"><h2>Codzienna dawka</h2><ul>${PLAN.daily.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-  ${PLAN.phases.map((p,i)=>`<section class="card"><h2>${p.name}</h2><p class="muted">${p.dates} · ${p.goal}</p>${p.tasks.map((t,j)=>box(`p${i}.${j}`,t)).join('')}</section>`).join('')}
+  `${order.map(phase).join('')}
+  <section class="card"><h2>Codzienna dawka</h2><ul>${PLAN.daily.map(x=>`<li>${x}</li>`).join('')}</ul></section>
   <section class="card"><h2>Na 1 lutego potrafię…</h2>${PLAN.goals.map((g,i)=>box('goal'+i,g)).join('')}</section>`;
   $$('[data-c]').forEach(c=>c.onchange=()=>{S.checks[c.dataset.c]=c.checked;save();});
 };

@@ -306,3 +306,4 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 .btn.block{display:block;margin-bottom:12px}
 #view input+.btn,#view textarea+.btn,#view .row+.btn{margin-top:12px}
 #view .btn.block+input[type=search]{margin-bottom:4px}
+.phase>summary h2{display:inline;margin:0}.phase>summary span{display:block}
