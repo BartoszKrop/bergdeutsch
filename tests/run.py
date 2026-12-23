@@ -529,6 +529,10 @@ def nawigacja(new):
     assert '#/slowka' in items and '#/dodaj' in items and '#/biznes' not in items, items
     wide = new(width=1280, height=900)
     wide.go('dialogi'); widac = wide.js(visible); assert 'profil' in str(widac) and 'dyktando' in str(widac) and 'slowka' not in str(widac), widac
+    wide.go('profil'); assert wide.js(visible) == ['start', 'ucz', 'gramatyka', 'mow', 'gry', 'profil'] and not wide.page.locator('.ph .back').is_visible(), wide.js(visible)
+    wide.click('#modechip'); r = wide.js("[...document.querySelectorAll('#login [data-m]')].map(b=>[b.offsetWidth, b.querySelector('small').offsetTop-b.firstChild.parentNode.offsetTop, b.offsetHeight])")
+    assert r[0][0] == r[1][0] and all(h > 60 for _, _, h in r), r
+    wide.click('#mclose')
     wide.go('slowka'); widac = str(wide.js(visible)); assert 'dodaj' in widac and 'dyktando' not in widac, widac
     wide.go('gramatyka/przypadki/powtorka/wybor'); wide.page.keyboard.press('2'); wide.page.wait_for_selector('#fb')
     b = wide.page.locator('#fb .btn.primary').bounding_box(); assert b['y'] < 760, b

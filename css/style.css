@@ -559,4 +559,14 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
   .hej-gora{flex:0 0 54%}.hej-gora svg{inset:auto 0 0 0;height:auto;width:100%}.hej-logo{left:48px;top:44px}.hej-logo strong{font-size:3.2rem}.hej-logo span{font-size:1.2rem}
   .hej-dol{flex:1;margin:0;border-radius:0;padding:48px max(48px,calc((46vw - 420px)/2));display:flex;flex-direction:column;justify-content:center}.hej-dol h1{font-size:2.2rem;margin-bottom:18px}
   .hej-link{align-self:flex-start}.hej-dol .btn.wide{margin:14px 0 0;align-self:flex-start}.hej-link.srodek{margin:10px 0 0;padding:4px 2px;align-self:flex-start}
+  /* wybór trybu i egzaminu: równe przyciski, opis pod nazwą */
+  .hej-dol .btn.wide{display:block;width:100%;max-width:440px;margin:12px 0 0;padding:14px 20px;text-align:left}.hej-dol .btn.wide small{display:block;font-weight:400;line-height:1.4}
+  /* trzy pozycje w jednym rzędzie, żeby nie zostawała dziura */
+  .list:has(>:first-child:nth-last-child(3)),.menu:has(>:first-child:nth-last-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+  /* start biznesowy: opis egzaminu i powrót jako zwykłe wiersze */
+  #view>details.card:has(+#modeback){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 8px}
+  #view>#modeback{min-width:0;margin-top:8px;padding:0 8px;background:none;border:0;color:var(--acc)}
+  /* profil: tryb jako wiersz nad listą; „wróć” zbędne, bo Profil jest w menu */
+  .ph:has(+#modechip) .back{display:none}
+  #view>#modechip{display:flex;justify-content:flex-start;width:100%;min-height:62px;margin:0;padding:0 8px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
 }

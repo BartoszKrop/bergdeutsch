@@ -54,7 +54,7 @@
   const itemsOf=g=>Object.entries(GROUPS[g].items).filter(([id])=>!tabs().includes(id)&&!(S.mode==='sgh'&&['wyniki','tydzien','plan','artykuly'].includes(id)));
 
   const link=(id,cls,x=GROUPS[id]||ITEMS[id])=>`<a href="#/${id}" data-id="${id}" class="${cls}">${x.svg}<span>${x.name}</span></a>`;
-  // telefon: same zakładki; komputer: zakładki, a pod otwartą zakładką zawartość jej działu (.side.open, ustawia mark), na końcu Profil
+  // telefon: same zakładki; komputer: zakładki, a na stronie z działu także jego zawartość pod zakładką (.side.open, ustawia mark), na końcu Profil
   const boczne=g=>itemsOf(g).map(([id])=>link(id,'side').replace('<a ',`<a data-g="${g}" `)).join('');
   const buildNav=()=>{ $('#nav').innerHTML = tabs().map(t=>link(t,GROUPS[t]?'tab':'tab both')+(GROUPS[t]?boczne(t):'')).join('')+link('profil','tab desk')+boczne('profil'); };
   buildNav();
@@ -81,7 +81,7 @@
     document.body.dataset.sec=S.mode==='sgh'?'sgh':groupOf(id); /* kolor ikon działu, @@CSS-ICONS */
     $('#avatar')?.classList.toggle('on',id==='profil'||!!GROUPS.profil.items[id]);
     const dz=id==='profil'||GROUPS.profil.items[id]?'profil':groupOf(id);
-    $$('#nav a').forEach(a=>{ a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?dz:id)); if(a.dataset.g) a.classList.toggle('open',a.dataset.g===dz); });
+    $$('#nav a').forEach(a=>{ a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?dz:id)); if(a.dataset.g) a.classList.toggle('open',a.dataset.g===dz&&id!==dz); });
   };
   on('routed',mark);
 
