@@ -925,7 +925,7 @@ def materialy_wygenerowane(new):
     app.page.wait_for_selector('audio[src^="audio/gen-h6.mp3"]')
     assert app.page.locator('#norm').count() == 1 and app.page.locator('#play').count() == 0
     # streszczenie i tekst prasowy
-    app.go('biznes/lic/stresz/s6'); assert 'Wygenerowane' in app.text('#view') and app.page.locator('#draft').count() == 1
+    app.go('biznes/lic/stresz/s5'); assert 'Wygenerowane' in app.text('#view') and app.page.locator('#draft').count() == 1
     app.go('biznes/lic/prasa'); assert app.page.locator('#view a.tile[href$="/prasa/p1"]').count() == 1
     app.go('biznes/lic/prasa/p1'); assert 'Pytania komisji' in app.text('#view')
     app.go('biznes/lic/nagr'); assert 'Z materiałów' in app.text('#view')
@@ -1001,7 +1001,7 @@ def biznes_swobodny(new):
     assert app.js('S.rating') == 900, 'ranking nie spada w trybie Biznesowym'
     assert not app.page.locator('.hud>span').first.is_visible() and not app.page.locator('#goaltrack').is_visible()
     app.go('sghstart'); assert app.text('#view .today').strip() == 'Licencjat' and app.page.locator('#view .today a').count() == 0
-    n = app.js('EXAM.gaps.length'); seen = []
+    n = app.js('EXAM.gaps.filter(x=>!x.og).length'); seen = []
     app.go('biznes/lic/luki/losuj'); app.page.wait_for_selector('#nextrand')
     for _ in range(n):
         seen.append(app.js("location.hash")); app.click('#nextrand'); app.page.wait_for_timeout(60)
@@ -1311,6 +1311,28 @@ def uzupelniona_luka(new):
         assert app.text('.prompt') == zd.replace('___', w) and app.page.locator('.grupa').count() == (1 if c else 0), zd
         if c: assert app.page.locator('.grupa.' + c).count() == 1, zd
     app.go('cwicz/rodzaj'); assert app.js("[...document.querySelectorAll('.rodz [data-o]')].map(b=>b.dataset.o).join()") == 'der,die,das'
+
+
+@scenario
+def artykuly(new):
+    """góry i regionalne teksty są w części ogólnej, biznesowa zostaje czysto gospodarcza"""
+    app = new()
+    gorskie = "/Liechtenstein|Vaduz|Malbun|Skigebiet|Alpen|Wanderweg|Bergwetter|narciar/i"
+    app.go('ucz'); assert app.page.locator('#view a[href="#/artykuly"]').count() == 1
+    app.go('artykuly'); n = app.js("document.querySelectorAll('.dgr a.tile').length")
+    assert n >= 26 and app.page.locator('.dgr').count() == 3 and 'Zadania z tekstem' in app.text(), n
+    app.click('#view .lead a'); app.page.wait_for_selector('#tekst'); h = app.js('location.hash')
+    app.click('#schowaj'); assert not app.page.locator('#tekst').is_visible(); app.click('#schowaj')
+    app.click('#gotowe'); app.page.wait_for_function(f"location.hash!=={json.dumps(h)}"); assert app.js("Object.keys(S.art).length") == 1
+    for r in ('luki/g11', 'stresz/s6', 'tlum/t4'):
+        app.go('artykuly/' + r); assert app.js("document.querySelector('.ph .back').getAttribute('href')") == '#/artykuly', r
+    b = new(mode='sgh', save={'sghLv': 'lic'})
+    for r in ('sluch', 'prasa', 'luki', 'stresz'):
+        b.go('biznes/lic/' + r); ids = b.js("[...document.querySelectorAll('#view .list a.tile')].map(a=>a.getAttribute('href').split('/').pop())")
+        zle = b.js(f"{json.dumps(ids)}.filter(i=>{gorskie}.test(JSON.stringify([...EXAM.listening,...EXAM.press,...EXAM.gaps,...EXAM.summaries].find(x=>x.id===i))))")
+        assert ids and not zle and not any(i.startswith('u:') for i in ids), (r, zle)
+    b.go('biznes/mgr/tlum'); assert b.page.locator('#view a[href$="/t4"]').count() == 0
+    b.go('ucz'); assert b.page.locator('#view a[href="#/artykuly"]').count() == 0
 
 
 def main():

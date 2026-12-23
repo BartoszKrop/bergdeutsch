@@ -19,7 +19,7 @@
   function parseQuestions(t){ return String(t||'').split('\n').map(l=>l.trim()).filter(l=>l&&!junk(l)).map(l=>{ const [de,pl]=fields(l); return de?{de,pl:pl||''}:null; }).filter(Boolean); }
   function parseListening(t){
     const out=[]; let cur=null, afterQ=false;
-    const flush=()=>{ if(cur&&cur.text.length&&cur.qs.length) out.push({id:'u:'+vhash(cur.title+cur.text[0]),title:cur.title,text:cur.text.join(' '),qs:cur.qs,own:true}); cur=null; afterQ=false; };
+    const flush=()=>{ if(cur&&cur.text.length&&cur.qs.length) out.push({id:'u:'+vhash(cur.title+cur.text[0]),title:cur.title,text:cur.text.join(' '),qs:cur.qs,own:true,...(S.mode==='sgh'?{b:1}:{})}); cur=null; afterQ=false; };
     String(t||'').replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
       const q=/^(?:Frage|Pytanie)\s*:\s*(.+?)\s*\|\s*(?:Antwort|Odpowiedź)\s*:\s*(.+)$/i.exec(l);
       if(q){ if(cur){ cur.qs.push([q[1],q[2]]); afterQ=true; } return; }
@@ -32,7 +32,7 @@
   const arr=k=>{ const l=loc(k), have=new Set(l.map(idOf)); return [...l,...sharedArr(k).filter(x=>!have.has(idOf(x)))]; };
   function load(){
     arr('dialogs').forEach(d=>{ if(!DLG.some(x=>x.id===d.id)) DLG.push({...d,text:''}); });
-    arr('listenOwn').forEach(x=>{ if(!EXAM.listening.some(l=>l.id===x.id)) EXAM.listening.push(x); });
+    arr('listenOwn').forEach(x=>{ if(!EXAM.listening.some(l=>l.id===x.id)) EXAM.listening.push(x.b?x:{...x,og:1}); });
   }
   window.allQuestions=()=>[...lines(QUESTIONS),...arr('questions').map(q=>[q.de,q.pl])];
   load(); onShared(()=>{ load(); });
@@ -43,9 +43,9 @@
      where:'Mów → Dialogi, rozumienie dialogu, ćwiczenia z kwestiami z dialogów'},
     {k:'questions',name:'Pytania small talk',parse:parseQuestions,key:q=>q.de,
      hint:'Jedna linia na pytanie: niemieckie;polskie.',ph:'Woher kommst du eigentlich?;Skąd właściwie jesteś?',where:'Mów → Pytania (odpowiadanie na pytania lokalnych)'},
-    {k:'listenOwn',name:'Teksty do słuchania',parse:parseListening,key:x=>x.id,
+    {k:'listenOwn',name:'Teksty do czytania i słuchania',parse:parseListening,key:x=>x.id,
      hint:'Tytuł z #, tekst w jednym akapicie, potem pytania „Frage: … | Antwort: …”. Teksty oddziel pustą linią.',
-     ph:'# Neue Seilbahn in Malbun\nDie Gemeinde hat eine neue Seilbahn eröffnet. Sie fährt schneller als die alte.\nFrage: Was ist neu? | Antwort: Die Seilbahn.',where:'tryb SGH, zakładka Słuchanie (czyta głos przeglądarki)'},
+     ph:'# Neue Seilbahn in Malbun\nDie Gemeinde hat eine neue Seilbahn eröffnet. Sie fährt schneller als die alte.\nFrage: Was ist neu? | Antwort: Die Seilbahn.',get where(){ return S.mode==='sgh'?'tryb Biznesowy → Słuchanie i Tekst prasowy':'Ucz się → Artykuły (w trybie Biznesowym trafią do części biznesowej)'; }},
   ];
   /* Plik .docx z Gemini: czyta ZIP w przeglądarce (bez bibliotek), wyciąga tekst z tabulatorami i rozdziela sekcje po nagłówkach „N. Nazwa (kod)”. */
   async function docxText(file){

@@ -54,6 +54,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Ekran powitalny, wybór profilu | `js/profile.js` `@@WELCOME` (`hej()`), style `@@CSS-WELCOME`; używa go też wybór trybu w `js/nav.js` |
 | Wygląd: niebo, arkusz, kroje | `css/style.css` `@@CSS-SWIT`, `@@CSS-FONTS`, zasady w `docs/WYGLAD.md`; luka po odpowiedzi `js/more.js` `@@FILL` |
 | Rozmówki, w tym randka | `vPhrases` w `js/extra.js` `@@PHRASES`; randka: `js/randka.js` `@@DATE`, treść `data/randka.js` |
+| Artykuły (część ogólna) | `js/biznes.js` `@@ARTICLES`, `@@OG`; podział tekstów ogólne / biznesowe: `data/artykuly.js` |
 | Grupy dialogów | `js/more.js` `@@DLG-GROUPS` |
 | Aktualizacja apki (nowa wersja sama się wczytuje) | `sw.js`, `js/plan.js` `@@UPDATE` |
 | Nawigacja, zakładki | `js/nav.js` |

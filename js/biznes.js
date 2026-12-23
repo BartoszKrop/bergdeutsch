@@ -5,13 +5,16 @@ const E=window.EXAM, M=window.MGR;
 const LT_KEY='bergdeutsch.teksty';  // teksty wczytane z pliku zostają tylko na tym urządzeniu
 const imported=()=>{ try{ return JSON.parse(localStorage.getItem(LT_KEY))||[]; }catch(e){ return []; } };
 const B=()=>(S.biz ||= {d:{},ok:{},intro:{}});
+/* @@OG: lv='og' = część ogólna (Artykuły); te same widoki, inne teksty. Znacznik og:1 nadaje data/artykuly.js i import */
+const dla=(lv,k)=>E[k].filter(x=>lv==='og'?x.og:!x.og);
+const dom=lv=>lv==='og'?'artykuly':`biznes/${lv}`, wroc=(lv,k)=>lv==='og'?'artykuly':`biznes/${lv}/${k}`;
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 const mark=(key,pts,max)=>{ B().ok[key]=[pts,max]; save(); };
 /* skąd jest materiał: z prawdziwych materiałów czy wygenerowany na ich wzór */
-const lab=x=>x&&x.own?'<em class="tag real">Własne</em> ':x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
+const lab=x=>x&&x.og?'':x&&x.own?'<em class="tag real">Własne</em> ':x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
 const list=(items,base)=>shuffle(items).map(x=>tile(`#/${base}/${x.id}`,esc(x.title),lab(x)+(x.d||''))).join('');
 // @@BIZ-RANDOM: losowanie bez powtórek: worek z id na każdy rodzaj, nowy dopiero po wyczerpaniu starego
-const POOL={luki:()=>E.gaps,sluch:()=>E.listening,nagr:()=>E.recFiles,stresz:()=>E.summaries,pisma:lv=>letters(lv),tematy:()=>E.topics,prasa:()=>[...E.press,...E.listening],tlum:()=>E.translations};
+const POOL={luki:lv=>dla(lv,'gaps'),sluch:lv=>dla(lv,'listening'),nagr:()=>E.recFiles,stresz:lv=>dla(lv,'summaries'),pisma:lv=>letters(lv),tematy:()=>E.topics,prasa:lv=>[...dla(lv,'press'),...dla(lv,'listening')],tlum:lv=>dla(lv,'translations')};
 const mixKinds=lv=>['luki','sluch','nagr','stresz','pisma','tematy',lv==='lic'?'prasa':'tlum'];
 function pull(key,ids){
   const bags=(B().bag ||= {}); let bag=(bags[key]||[]).filter(x=>ids.includes(x));
@@ -33,7 +36,7 @@ function bindDraft(key,task){
   t.oninput=()=>{ B().d[key]=t.value; save(); upd(); }; upd();
   const m=$('#mic'); if(m) m.onclick=()=>listen(x=>{ t.value=(t.value?t.value+' ':'')+x; t.oninput(); });
   $('#send').onclick=()=>{ if(!t.value.trim()) return toast('Najpierw coś napisz.');
-    copy(`Sprawdź mój tekst jak na egzaminie z niemieckiego biznesowego na SGH. Popraw błędy, krótko je wyjaśnij i oceń.\n\nZadanie: ${task}\n\nMój tekst:\n${t.value}`); };
+    copy(`Sprawdź mój tekst${S.mode==='sgh'?' jak na egzaminie z niemieckiego biznesowego na SGH':' po niemiecku'}. Popraw błędy, krótko je wyjaśnij i oceń.\n\nZadanie: ${task}\n\nMój tekst:\n${t.value}`); };
 }
 /* wzór odsłaniany na żądanie razem z listą do samooceny */
 const reveal=(model,checks)=>`<button class="btn primary" id="show">Pokaż wzór</button>
@@ -100,17 +103,17 @@ function gapText(box,{parts,gaps,bank},done){
   draw();
 }
 function gapsView(lv,id){
-  const b=`biznes/${lv}`, g=E.gaps.find(x=>x.id===id);
-  if(!g){ view.innerHTML=head('Luki w tekście','Na egzaminie tekst jest dłuższy (ok. 300–400 słów).',b)+grid(list(E.gaps,b+'/luki')); return; }
-  view.innerHTML=head(esc(g.title),lab(g)+'Dotknij słowa, żeby wpisać je w zaznaczoną lukę.',b+'/luki')+'<div class="card" id="gbox"></div><div id="res"></div>';
+  const b=dom(lv), g=E.gaps.find(x=>x.id===id);
+  if(!g){ view.innerHTML=head('Luki w tekście','Na egzaminie tekst jest dłuższy (ok. 300–400 słów).',b)+grid(list(dla(lv,'gaps'),b+'/luki')); return; }
+  view.innerHTML=head(esc(g.title),lab(g)+'Dotknij słowa, żeby wpisać je w zaznaczoną lukę.',wroc(lv,'luki'))+'<div class="card" id="gbox"></div><div id="res"></div>';
   gapText($('#gbox'),parseGap(g),(n,m)=>{ mark('g:'+g.id,n,m); $('#res').innerHTML=`<p class="note">Wynik: ${n} z ${m}.</p>`; });
 }
 
 /* ---------- słuchanie ---------- */
 function listenView(lv,id){
-  const b=`biznes/${lv}`, x=E.listening.find(l=>l.id===id);
-  if(!x){ view.innerHTML=head('Słuchanie','Posłuchaj, potem odpowiedz po niemiecku.',b)+grid(list(E.listening,b+'/sluch')); return; }
-  view.innerHTML=head(esc(x.title),lab(x)+'Na egzaminie odpowiadasz pełnymi zdaniami.',b+'/sluch')+
+  const b=dom(lv), x=E.listening.find(l=>l.id===id);
+  if(!x){ view.innerHTML=head('Słuchanie','Posłuchaj, potem odpowiedz po niemiecku.',b)+grid(list(dla(lv,'listening'),b+'/sluch')); return; }
+  view.innerHTML=head(esc(x.title),lab(x)+'Na egzaminie odpowiadasz pełnymi zdaniami.',wroc(lv,'sluch'))+
     `<div class="card">${x.audio?`<audio id="aud" controls preload="none" src="${x.audio}"></audio><div class="row"><button class="btn" id="slow">Wolniej (×0,8)</button><button class="btn" id="norm">Normalnie</button></div>`
       :'<div class="row"><button class="btn primary" id="play">▶ Odtwórz</button><button class="btn" id="slow">Wolno</button><button class="btn" id="stop">Stop</button></div>'}
     <details><summary>Pokaż tekst nagrania</summary><p>${tap(x.text)}</p></details></div>`+
@@ -125,9 +128,9 @@ function listenView(lv,id){
 /* ---------- streszczenie ---------- */
 const sumTask=x=>`Streść po niemiecku ten artykuł (ok. 180 słów własnego tekstu): ${x.pl}`;
 function summaryView(lv,id){
-  const b=`biznes/${lv}`, x=E.summaries.find(s=>s.id===id);
-  if(!x){ view.innerHTML=head('Streszczenie','Relacjonujesz, co pisze autor. Artykuły są krótsze niż na egzaminie (tam ok. 500 słów).',b)+grid(list(E.summaries,b+'/stresz')); return; }
-  view.innerHTML=head(esc(x.title),lab(x)+(lv==='lic'?'Napisz ok. 180 słów po niemiecku.':'Napisz co najmniej 200 słów po niemiecku.'),b+'/stresz')+
+  const b=dom(lv), x=E.summaries.find(s=>s.id===id);
+  if(!x){ view.innerHTML=head('Streszczenie','Relacjonujesz, co pisze autor. Artykuły są krótsze niż na egzaminie (tam ok. 500 słów).',b)+grid(list(dla(lv,'summaries'),b+'/stresz')); return; }
+  view.innerHTML=head(esc(x.title),lab(x)+(lv==='og'?'Napisz kilka zdań po niemiecku, własnymi słowami.':lv==='lic'?'Napisz ok. 180 słów po niemiecku.':'Napisz co najmniej 200 słów po niemiecku.'),wroc(lv,'stresz'))+
     `<div class="card"><p style="white-space:pre-line">${esc(x.pl)}</p></div>
     ${scheme()}`+
     draftBox('s:'+x.id,'Twoje streszczenie')+reveal(x.model,x.points);
@@ -175,18 +178,18 @@ function topicsView(lv,id){
   bindDraft('t:'+t.id,'Odpowiedź ustna na pytanie: '+q); bindReveal('t:'+t.id);
 }
 function pressView(lv,id){
-  const b=`biznes/${lv}`, all=[...E.press,...E.listening], x=all.find(l=>l.id===id);
+  const b=dom(lv), all=[...dla(lv,'press'),...dla(lv,'listening')], x=all.find(l=>l.id===id);
   if(!x){ view.innerHTML=head('Tekst prasowy','Przeczytaj, zrelacjonuj, co pisze autor, i powiedz, co o tym myślisz.',b)+grid(list(all,b+'/prasa')); return; }
-  view.innerHTML=head(esc(x.title),lab(x)+'Najpierw przeczytaj, potem mów.',b+'/prasa')+`<div class="card"><p>${tap(x.text)}</p></div>
+  view.innerHTML=head(esc(x.title),lab(x)+'Najpierw przeczytaj, potem mów.',wroc(lv,'prasa'))+`<div class="card"><p>${tap(x.text)}</p></div>
     ${x.ask?`<div class="card"><h2>Pytania komisji</h2><ul>${x.ask.map(q=>`<li>${esc(q)} ${say(q)}</li>`).join('')}</ul></div>`:''}
     ${scheme()}<p class="muted">Potem opinia: Meiner Meinung nach … · Einerseits …, andererseits …</p>`+
     oralBox('Worum geht es im Text und wie ist Ihre Meinung dazu?','p:'+x.id);
   bindDraft('p:'+x.id,'Omów ustnie tekst i wyraź opinię: '+x.text);
 }
 function translView(lv,id){
-  const b=`biznes/${lv}`, x=E.translations.find(t=>t.id===id);
-  if(!x){ view.innerHTML=head('Tłumaczenie','Na egzaminie ok. 120 słów, ustnie.',b)+grid(list(E.translations,b+'/tlum')); return; }
-  view.innerHTML=head(esc(x.title),'Przetłumacz na niemiecki.',b+'/tlum')+`<div class="card"><p>${esc(x.pl)}</p></div>`+draftBox('x:'+x.id,'Twoje tłumaczenie')+
+  const b=dom(lv), x=E.translations.find(t=>t.id===id);
+  if(!x){ view.innerHTML=head('Tłumaczenie','Na egzaminie ok. 120 słów, ustnie.',b)+grid(list(dla(lv,'translations'),b+'/tlum')); return; }
+  view.innerHTML=head(esc(x.title),'Przetłumacz na niemiecki.',wroc(lv,'tlum'))+`<div class="card"><p>${esc(x.pl)}</p></div>`+draftBox('x:'+x.id,'Twoje tłumaczenie')+
     reveal(x.de,['Czas przeszły i teraźniejszy się zgadzają','Czasownik na drugim miejscu / na końcu zdania podrzędnego','Rodzajniki i przypadki','Słownictwo gospodarcze bez opisywania']);
   bindDraft('x:'+x.id,'Przetłumacz na niemiecki: '+x.pl); bindReveal('x:'+x.id);
 }
@@ -199,7 +202,7 @@ function mockView(lv){
   view.innerHTML=head('Próbny egzamin pisemny','Cztery zadania, 120 minut, 50 punktów.',b)+
     '<div class="card center"><p>Przygotuj się na dwie godziny bez przerwy. Zadania zamknięte liczą się same, resztę oceniasz z listą kontrolną.</p><button class="btn primary" id="go">Zaczynam</button></div>';
   $('#go').onclick=()=>{
-    const rec=one(E.recFiles.filter(f=>recQs(f).every(q=>q[1]))), h={qs:recQs(rec)}, g=one(E.gaps), s=one(E.summaries), l=one(letters(lv)), task=one(l.tasks), end=Date.now()+120*6e4;
+    const rec=one(E.recFiles.filter(f=>recQs(f).every(q=>q[1]))), h={qs:recQs(rec)}, g=one(dla(lv,'gaps')), s=one(dla(lv,'summaries')), l=one(letters(lv)), task=one(l.tasks), end=Date.now()+120*6e4;
     const pts={h:0,g:0,s:0,l:0};
     view.innerHTML=head('Próbny egzamin','',b)+`<p class="clock center" id="clk"></p>
       <div class="card"><h2>1. Słuchanie (10 pkt)</h2><p class="muted">Nagranie z radia. Słuchasz dwa razy, bez przewijania.</p><div class="row"><button class="btn" id="play">▶ Odtwórz</button><span class="muted" id="plays">Odsłuchy: 0/2</span></div><audio id="aud" src="${rec.src}" preload="none" hidden></audio>${h.qs.map(([q],i)=>`<p>${esc(q)}</p><textarea lang="de" rows="2" aria-label="Pytanie ${i+1}"></textarea>`).join('')}</div>
@@ -355,6 +358,31 @@ function sghPart(kind){
   }[kind];
   view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="list">${T[2].map(([h,t,d])=>ptile('#/'+h,t,d)).join('')}</div>`;
 }
+/* @@ARTICLES: Artykuły w części ogólnej: czytanie z dotykaniem słów, słuchanie, pytania z odpowiedziami */
+const ART_GRUPY=[['Góry i pogoda',/berg|ski|wander|wetter|winter|alp|hütte|seilbahn|gór/i],['W drodze',/bus|bahn|zug|züge|zugs|park|rad|brücke|straße|\bE-Bike|elektrobus/i],['Miasto i ludzie',/./]];
+const grupaArt=x=>ART_GRUPY.find(([,rx])=>rx.test(x.title))[0], artyk=()=>[...dla('og','press'),...dla('og','listening')], otwarteArt=new Set();
+function artykul(id){
+  const x=artyk().find(l=>l.id===id); if(!x) return location.replace('#/artykuly');
+  const n=artyk().filter(a=>a.id!==x.id), nast=n.find(a=>!S.art?.[a.id]&&grupaArt(a)===grupaArt(x))||n.find(a=>!S.art?.[a.id])||n[0];
+  view.innerHTML=head(esc(x.title),'Dotknij słowa, żeby zobaczyć znaczenie.','artykuly')+
+    `<div class="row artr"><button class="btn" id="play">▶ Posłuchaj</button><button class="btn" id="slow">Wolniej</button><button class="btn" id="stop">Stop</button><button class="btn" id="schowaj" aria-pressed="false">Schowaj tekst</button></div>
+    <article class="artt" id="tekst" lang="de">${(x.text.match(/[^.!?]+[.!?]+["“”]?\s*/g)||[x.text]).reduce((a,z,i)=>{ if(i%3===0) a.push(''); a[a.length-1]+=z; return a; },[]).map(p=>`<p>${tap(p.trim())}</p>`).join('')}</article>`+
+    (x.qs?`<h2>Pytania</h2>${x.qs.map(([q,a],i)=>`<details class="card"><summary lang="de"><b>${i+1}. ${esc(q)}</b></summary><p class="model">${tap(a)} ${say(a)}</p></details>`).join('')}<p class="muted">Najpierw odpowiedz na głos, potem dotknij pytania.</p>`:'')+
+    (x.ask?`<h2>Do rozmowy</h2><ul class="words">${x.ask.map(q=>`<li><div>${say(q)}<span>${tap(q)}</span></div></li>`).join('')}</ul>`:'')+
+    `<button class="btn primary wide" id="gotowe">${S.art?.[x.id]?'Następny artykuł':'Przeczytane, następny'}</button>`;
+  $('#play').onclick=()=>speakAll(x.text); $('#slow').onclick=()=>speakAll(x.text,true); $('#stop').onclick=()=>stopSpeak();
+  $('#schowaj').onclick=e=>{ const h=$('#tekst').hidden=!$('#tekst').hidden; e.target.textContent=h?'Pokaż tekst':'Schowaj tekst'; e.target.setAttribute('aria-pressed',h); };
+  $('#gotowe').onclick=()=>{ stopSpeak(); if(!S.art?.[x.id]){ (S.art ||= {})[x.id]=1; save(); track(5); } go('artykuly/czytaj/'+nast.id); };
+}
+function artykuly(){
+  const a=artyk(), nowe=a.filter(x=>!S.art?.[x.id]), dz=(nowe.length?nowe:a)[new Date().getDate()%(nowe.length||a.length)], t=x=>tile('#/artykuly/czytaj/'+x.id,esc(x.title),(S.art?.[x.id]?'przeczytane · ':'')+(x.qs?'pytania: '+x.qs.length:'do rozmowy'));
+  const zad=[['luki','gaps','Uzupełnij luki'],['stresz','summaries','Streść po niemiecku'],['tlum','translations','Przetłumacz na niemiecki']].flatMap(([k,e,n])=>dla('og',e).map(x=>tile(`#/artykuly/${k}/${x.id}`,esc(x.title),n)));
+  view.innerHTML=head('Artykuły','Krótkie teksty do czytania i słuchania.','ucz')+lead('#/artykuly/czytaj/'+dz.id,'Artykuł na dziś',esc(dz.title),'Czytaj')+
+    ART_GRUPY.map(([n])=>[n,a.filter(x=>grupaArt(x)===n)]).filter(([,l])=>l.length).map(([n,l])=>`<details class="card dgr" data-g="${n}" ${otwarteArt.has(n)?'open':''}><summary><b>${n}</b> <small>${l.filter(x=>S.art?.[x.id]).length}/${l.length}</small></summary><div class="list">${l.map(t).join('')}</div></details>`).join('')+
+    (zad.length?`<h2 class="menuh">Zadania z tekstem</h2>${grid(zad.join(''))}`:'');
+  $$('.dgr').forEach(x=>x.ontoggle=()=>x.open?otwarteArt.add(x.dataset.g):otwarteArt.delete(x.dataset.g));
+}
+ROUTES.artykuly=(k,id)=>k==='czytaj'?artykul(id):{luki:gapsView,stresz:summaryView,tlum:translView}[k]&&id?({luki:gapsView,stresz:summaryView,tlum:translView}[k])('og',id):artykuly();
 ROUTES.sghstart=sghHome; ROUTES.ustna=()=>sghPart('ustna'); ROUTES.pisemna=()=>sghPart('pisemna'); ROUTES.slucha=()=>sghPart('slucha');
 /* „wróć” z podstrony egzaminu prowadzi do właściwej części, nie do starego spisu */
 const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
