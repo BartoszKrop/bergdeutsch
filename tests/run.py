@@ -894,6 +894,11 @@ def dodawanie_slowek(new):
     # literówka nie zaśmieca listy, podpowiedź dodaje właściwe słowo
     wpisz('Fahrad'); app.page.wait_for_selector('[data-fix="Fahrrad"]'); assert 'Fahrad' not in app.js(S)
     app.click('[data-fix="Fahrrad"]'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Fahrrad'&&w.pl==='rower')"); assert app.page.locator('.dnie').count() == 0
+    # słowo, którego nie ma: „Dodaj mimo to” pyta o tłumaczenie
+    wpisz('Blubberding'); app.page.wait_for_selector('[data-mimo]'); app.click('[data-mimo]')
+    app.page.fill('.dnowe [name=pl]', 'ustrojstwo'); app.page.keyboard.press('Enter')
+    assert app.js("S.custom.find(w=>w.de==='Blubberding').pl") == 'ustrojstwo' and app.page.locator('.dnie').count() == 0
+    app.js("removeCustom(S.custom.find(w=>w.de==='Blubberding'),false); route()"); app.errors.clear()
     # usuwanie jednym dotknięciem i cofnięcie
     n = len(app.js(S)); app.click('[data-usun="my:das Fahrrad"]'); assert len(app.js(S)) == n - 1 and app.js("S.gone['das fahrrad']") == 1
     app.click('#snack button'); assert len(app.js(S)) == n and not app.js("S.gone['das fahrrad']")

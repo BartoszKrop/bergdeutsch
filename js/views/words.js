@@ -60,6 +60,14 @@ const vFiszki=(src='due')=>{
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;
   let undo=null, undoT=null;
+  /* @@FLASHCARDS-AUDIO: czytanie na głos przy nowej karcie (przód) i po odwróceniu (tył), żeby dało się uczyć bez patrzenia */
+  let said='';
+  const readSide=(w,force)=>{
+    const key=i+':'+shown+':'+w.id; if(!force&&key===said) return; said=key;
+    if(!(S.readCards??true)) return;
+    const de=rev===shown; /* rev: przód po polsku, tył po niemiecku */
+    stopSpeak(); say1(de?w.de:w.pl.replace(/\([^)]*\)/g,' '),false,null,de?'de-DE':'pl-PL');
+  };
   const draw=()=>{
     if(i>=q.length){
       if(!total) return done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
@@ -71,7 +79,7 @@ const vFiszki=(src='due')=>{
     }
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     if(!extra&&S.srs[w.id]?.stage===1) return write(w);
-    view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>`)+`
+    view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label> <label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> czytaj na głos</label>`)+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
@@ -79,7 +87,9 @@ const vFiszki=(src='due')=>{
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
     ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo<span class="kbd"> lub ←</span></small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo<span class="kbd"> lub →</span></small></button></div>`:''}`;
-    $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;draw();};
+    $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;said='';draw();};
+    $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
+    readSide(w);
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
     swipe(f,()=>true,right=>grade(right?2:0));
