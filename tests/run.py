@@ -203,8 +203,7 @@ def test_dnia(new):
 @scenario
 def kontrakt(new):
     app = new()
-    app.go('start')
-    app.click('.more > summary')
+    app.go('wyniki')
     app.click('[data-ct="3:15"]')
     assert app.js('S.contract.days') == 3 and app.js('S.contract.stake') == 15
     app.js("S.contract.from=addDays(today(),-4); settle()")
@@ -328,6 +327,51 @@ def start(new):
     app.page.select_option('#seslen', '10')
     app.go('start')
     assert 'ok. 10 min' in app.text('.today') and 'Dialog' not in app.text('.today')
+
+
+@scenario
+def szlak(new):
+    app = new()
+    assert app.js("trip('2027-01-31').text") == 'Jutro Liechtenstein' and '40 dni' in app.js("trip('2026-12-23').text")
+    assert app.js("trip('2027-02-01').text") == 'Liechtenstein, tydzień 1 z 22' and app.js("trip('2027-06-30').p") == 1
+    assert 'Utrwalone' in app.js("trip('2027-07-01').text") and app.js("trip('2027-07-01').p") == 0
+    app.go('start'); assert app.page.locator('.hills').count() == 1
+    app.go('ucz'); assert app.page.locator('.hills').count() == 0
+
+
+@scenario
+def ukonczenie(new):
+    """po sesji widać błędy z głośnikiem, a „powtórz te” bierze tylko je i nie zmienia terminów"""
+    app = new()
+    app.go('fiszki/new')
+    for i in range(10):
+        app.page.keyboard.press(' '); app.page.keyboard.press('1' if i < 2 else '2')
+    for _ in range(2):
+        app.page.keyboard.press(' '); app.page.keyboard.press('2')
+    assert app.page.locator('.missed li').count() == 2 and app.page.locator('.missed [data-say]').count() == 2
+    assert app.page.locator('.fin .gain').count() == 1
+    before = app.js('JSON.stringify(S.srs)')
+    app.click('#retry')
+    assert '1 z 2' in app.text('.cnt')
+    for _ in range(2):
+        app.page.keyboard.press(' '); app.page.keyboard.press('2')
+    assert app.page.locator('.missed').count() == 0 and app.js('JSON.stringify(S.srs)') == before
+    app.go('cwicz/kolok')
+    for _ in range(10):
+        ok = app.page.locator('.opts .btn').first; ok.click(); app.click('#next')
+    n = app.page.locator('.missed li').count()
+    assert f'Wynik: {10-n} z 10' in app.text('.fin')
+
+
+@scenario
+def wyniki_kalendarz(new):
+    app = new()
+    app.js("S.days[today()]=40; S.met[today()]=1; save()")
+    app.go('wyniki')
+    assert app.page.locator('.cal .met.now').count() == 1 and app.page.locator('.plot').count() == 0
+    app.click('#calp'); assert app.page.locator('.cal .now').count() == 0
+    app.js("S.hist[addDays(today(),-3)]=820; S.hist[today()]=835")
+    app.go('wyniki'); assert app.page.locator('.plot').count() == 1
 
 
 @scenario

@@ -28,7 +28,11 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
 | Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |
-| Start (ekran główny) | `js/views/start.js` |
+| Start (ekran główny), górki i szlak do 1 lutego | `js/views/start.js` `@@HILLS` |
+| Trzy poziomy wyglądu: `lead()`, `tile()` | `js/app.js` `@@LEVELS`, `docs/WYGLAD.md` |
+| Ikony list i kolor działu | `js/ikony.js` `@@ICONS`, `css/style.css` `@@CSS-ICONS` |
+| Ekran ukończenia, lista błędów, „powtórz te” | `js/app.js` `@@DONE` |
+| Wyniki, kalendarz, wykres rankingu | `js/game.js` `@@RESULTS`, tydzień i rekordy w `js/habit.js` |
 | Ustawienia, plan i cele | `js/views/settings.js` |
 | Trening dnia (pasek 2/4, pomiń/wróć/zakończ) | `js/extra.js` `@@SESSION` |
 | Ćwiczenia z wyborem odpowiedzi | `js/more.js` `@@QUIZ-RUNNER`, `@@CHOICE` |
@@ -50,7 +54,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Nagrania neuronowe zdań | `audio/v/*.mp3`, spis `data/voices.js`, generator `tools/gen_voices.py` |
 
 ## CSS (`css/style.css`, jeden plik)
-Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przyciski, fiszka, pasek treningu, panel wyniku, tryb Biznesowy (`body[data-mode=sgh]`). Nowsze reguły nadpisują starsze, więc przy zmianie wyglądu sprawdź też koniec pliku (`@@CSS-BUTTON-OVERRIDE`). Uwaga: `color-mix()` w starszych przeglądarkach unieważnia całą deklarację; ważne style daj z zapasowym kolorem albo w `@supports`.
+Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przyciski, fiszka, pasek treningu, panel wyniku, tryb Biznesowy (`body[data-mode=sgh]`). Zasady wyglądu (trzy poziomy, ikony, kolory) są w `docs/WYGLAD.md`, a ich reguły na końcu pliku: `@@CSS-LEVELS`, `@@CSS-ICONS`, `@@CSS-HILLS`, `@@CSS-RESULTS`. Zmieniając wygląd elementu, popraw istniejącą regułę zamiast dopisywać kolejną. Uwaga: `color-mix()` w starszych przeglądarkach unieważnia całą deklarację; ważne style daj z zapasowym kolorem albo w `@supports`.
 
 ## Pułapki, na które już trafiono
 - Klasa `.flash` to styl fiszki; nie używaj jej do animacji innych elementów (pasek celu ma `goalflash`).

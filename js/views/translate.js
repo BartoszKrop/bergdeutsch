@@ -4,15 +4,15 @@
 const vTlumacz=(set,dir)=>{
   if(!set){
     view.innerHTML=head('Tłumaczenia','Napisz po niemiecku. Brakuje Ci słowa? Wpisz je po polsku w nawiasie, np. „Ich gehe (gdzieś)”, a trafi do Twoich braków.')+
-    `<div class="grid">${tile('#/tlumacz/mix','Mieszanka dnia','8 zdań: powtórki, potknięcia i nowe')}
+    `${lead('#/tlumacz/mix','Mieszanka dnia','8 zdań: powtórki, potknięcia i nowe','Zaczynamy')}<div class="list">
     ${tile('#/tlumacz/due','Powtórki zdań', dueSentences().length?dueSentences().length+' czeka':'nic zaległego')}
-    ${SENTENCES.map(g=>tile('#/tlumacz/'+g.id, g.name, `${SENT.filter(s=>s.set===g.id).length} zdań · poziom ${'▲'.repeat(g.level)}`)).join('')}
+    ${SENTENCES.map(g=>tile('#/tlumacz/'+g.id, g.name, `${SENT.filter(s=>s.set===g.id).length} zdań · poziom ${g.level}`)).join('')}
     ${tile('#/tlumacz/words','Z moich słówek','zdania zbudowane wokół Twoich braków')}
-    ${tile('#/tlumacz/dlg/back','↩️ DE → PL','rozumienie: tłumacz na polski')}</div>`;
+    ${tile('#/tlumacz/dlg/back','Z niemieckiego na polski','sprawdź, ile rozumiesz')}</div>`;
     return;
   }
   let q;
-  if(set==='mix') q=mixQueue(8);
+  if(Array.isArray(set)) q=set; else if(set==='mix') q=mixQueue(8);
   else if(set==='due') q=dueSentences().slice(0,15);
   else if(set==='words') q=shuffle(allWords().filter(w=>w.de&&w.pl&&(w.deck==='my'||w.starred||S.srs[w.id]?.lapses))).slice(0,10)
       .map(w=>w.ex&&w.expl ? {id:'s:'+w.expl,pl:w.expl,de:[w.ex.replace(/[\[\]]/g,'')],hint:w.de}
@@ -20,9 +20,9 @@ const vTlumacz=(set,dir)=>{
   else if(set==='dlg') q=shuffle(DLG.flatMap(d=>d.lines)).slice(0,10).map(l=>({id:'r:'+l.de,pl:l.de,de:[l.pl],hint:'',back:true}));
   else q=shuffle(SENT.filter(s=>s.set===set));
   if(!q.length) return done('Jeszcze nic tu nie ma','Oznacz słówka gwiazdką albo dodaj własne.','tlumacz');
-  let i=0, pts=0;
+  let i=0, pts=0; const missed=[]; /* zdania z błędem, każde raz */
   const draw=()=>{
-    if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz');
+    if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz',{missed:missed.map(s=>s.back?{de:s.pl,pl:s.de[0]}:{de:s.de[0],pl:s.pl}),retry:()=>vTlumacz([...missed])});
     const s=q[i];
     view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length)+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
@@ -52,7 +52,7 @@ const vTlumacz=(set,dir)=>{
         /* po błędzie Enter ma zapisać błąd, inaczej fałszuje powtórki */
         ?'<button class="btn primary" data-ok="0">Muszę powtórzyć</button><button class="btn" data-ok="1">Miałem dobrze</button>'
         :'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button>'});
-    $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; emit('answer',!!ok); gev('tr');
+    $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr');
       if(!s.back) rate(s.id,ok?2:0,true); S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
     $('#fb .btn.primary').focus();
   };
@@ -60,7 +60,7 @@ const vTlumacz=(set,dir)=>{
     const used=fold(val).includes(fold(s.de[0].replace(/^(der|die|das|sich) /,'')));
     panelFb({into:'#inp', state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p><p class="note">${used?'Słowo użyte. Resztę zdania oceń sam.':'Nie widzę tego słowa w Twoim zdaniu (może jest odmienione).'}</p>`,
       buttons:`<button class="btn ${used?'':'primary'}" data-ok="0">Muszę powtórzyć</button><button class="btn ${used?'primary':''}" data-ok="1">Umiem</button>`});
-    $$('[data-ok]').forEach(b=>b.onclick=()=>{ pts+=+b.dataset.ok; emit('answer',!!+b.dataset.ok); gev('tr'); track(1); i++; draw(); });
+    $$('[data-ok]').forEach(b=>b.onclick=()=>{ pts+=+b.dataset.ok; if(!+b.dataset.ok&&!missed.includes(s)) missed.push(s); emit('answer',!!+b.dataset.ok); gev('tr'); track(1); i++; draw(); });
     $('#fb .btn.primary').focus();
   };
   draw();

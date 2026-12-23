@@ -31,14 +31,22 @@ function forecast(){
   return `W tym tempie ${target} utrwalonych słówek osiągniesz około ${plDate(addDays(today(),Math.ceil((target-now)/gain*days)))}.`;
 }
 
+/* słupki: ten tydzień dzień po dniu, linia = cel dzienny */
+function weekBars(from){
+  const ks=[...Array(7)].map((_,i)=>addDays(from,i)), v=ks.map(k=>S.days[k]||0), top=Math.max(S.goal*1.25,...v);
+  return `<div class="wbars" role="img" aria-label="Odpowiedzi w tym tygodniu"><em style="bottom:${S.goal/top*100}%"><small>cel ${S.goal}</small></em>${ks.map((k,i)=>`<div><i class="${S.met[k]?'met':''}" style="height:${v[i]/top*100}%"></i></div>`).join('')}</div>
+    <div class="wdays">${ks.map((k,i)=>`<span class="${k===today()?'now':''}">${['pn','wt','śr','cz','pt','so','nd'][i]}<b>${k>today()?'':v[i]}</b></span>`).join('')}</div>`;
+}
 ROUTES.tydzien=()=>{
   const from=monday(today()), a=week(from), b=week(addDays(from,-7)), next=addDays(from,7);
-  const row=(n,k)=>{ const d=Math.round((a[k]-b[k])*10)/10; return `<tr><td>${n}</td><td><b>${a[k]}</b></td><td class="${d>0?'ok':d<0?'bad':'muted'}">${d>0?'+':''}${d}</td></tr>`; };
-  view.innerHTML=head('Tydzień',`${plDate(from)} – ${plDate(addDays(from,6))}, różnica do poprzedniego`,'start')+
-    `<div class="card"><table class="board">${row('Odpowiedzi','answers')}${row('Punkty','xp')}${row('Dni z celem','met')}${row('Testy dnia','tests')}${row('Średnio w teście','hits')}</table><p class="muted">${forecast()}</p></div>
-    ${goalLine()?`<div class="card"><h2>Cel na ten tydzień</h2><p>${goalLine()}</p></div>`:''}
+  const num=(n,k)=>{ const d=Math.round((a[k]-b[k])*10)/10; return [a[k],n,d?`${d>0?'o '+d+' więcej':'o '+-d+' mniej'} niż w zeszłym tygodniu`:'tyle co w zeszłym tygodniu']; };
+  view.innerHTML=head('Tydzień',`${plDate(from)} – ${plDate(addDays(from,6))}`,'start')+
+    nums([num('odpowiedzi','answers'),num('dni z celem','met'),num('punkty','xp'),num('testy dnia','tests')])+
+    `<section class="card"><h2>Dzień po dniu</h2>${weekBars(from)}</section>
+    ${goalLine()?`<section class="card"><h2>Cel na ten tydzień</h2><p>${goalLine()}</p></section>`:''}
     <section class="card"><h2>Cel na następny tydzień</h2><div class="opts">${Object.entries(GOALS).map(([id,g])=>{ const n=g.n(a), on=S.nextGoal?.week===next&&S.nextGoal.type===id;
-      return `<button class="btn ${on?'primary':''}" data-g="${id}:${n}" aria-pressed="${on}">${g.name(n)}</button>`; }).join('')}</div></section>`;
+      return `<button class="btn ${on?'primary':''}" data-g="${id}:${n}" aria-pressed="${on}">${g.name(n)}</button>`; }).join('')}</div></section>
+    <p class="muted">${forecast()}</p>`;
   $$('[data-g]').forEach(el=>el.onclick=()=>{ const [type,n]=el.dataset.g.split(':'); S.nextGoal={week:next,type,n:+n}; save(); ROUTES.tydzien(); });
 };
 function rollGoal(){ if(S.nextGoal && S.nextGoal.week<=monday(today())){ S.weekGoal=S.nextGoal; delete S.nextGoal; save(); } }
@@ -80,34 +88,37 @@ on('track',()=>{
   record('streak',streak()); record('combo',S.st.bestCombo);
 });
 on('solo',(game,score)=>record(game,score));
-const RECS=[['day','Najwięcej odpowiedzi w dzień'],['week','Najwięcej punktów w tygodniu'],['streak','Najdłuższa seria dni'],['combo','Poprawnych z rzędu'],['sprint','Sprint 60 s'],['przetrwanie','Przetrwanie']];
 
 /* ---------- mapa roku ---------- */
 function heat(){
   const start=addDays(monday(today()),-52*7);
   const cells=[...Array(53*7)].map((_,i)=>{ const k=addDays(start,i), v=S.days[k]||0;
     return k>today()?'<i class="none"></i>':`<i class="h${v?Math.min(4,1+Math.floor(v/S.goal*2)):0}" title="${k}: ${v}"></i>`; }).join('');
-  return `<div class="heat" tabindex="0" role="img" aria-label="Aktywność z ostatniego roku">${cells}</div><p class="muted">Ciemniej znaczy mniej, jaśniej więcej. Pełny kolor to dwa dzienne cele.</p>`;
+  return `<div class="heat" tabindex="0" role="img" aria-label="Aktywność z ostatniego roku">${cells}</div><p class="muted">Im mocniejszy kolor, tym więcej nauki. Pełny to dwa dzienne cele.</p>`;
 }
 
 on('routed',name=>{
   if(name!=='wyniki') return;
-  const recs=RECS.filter(([k])=>S.rec?.[k]), bal=balance(), hist=readJSON(MATCHES,[]).slice(-12).reverse();
-  view.insertAdjacentHTML('beforeend',`<section class="card"><h2>Tydzień</h2><p class="muted">${forecast()}</p><a href="#/tydzien">Podsumowanie i cel</a></section>
-    <section class="card"><h2>Rok</h2>${heat()}</section>
-    ${recs.length?`<section class="card"><h2>Kiedy padły rekordy</h2><table class="board">${recs.map(([k,n])=>`<tr><td>${n}</td><td><b>${S.rec[k].v}</b></td><td class="muted">${plDate(S.rec[k].d)}</td></tr>`).join('')}</table></section>`:''}
-    ${hist.length?`<section class="card"><h2>Mecze</h2>${bal.map(([x,y,a,b])=>`<p><b>${esc(x)} ${a} : ${b} ${esc(y)}</b></p>`).join('')}<table class="board">${hist.map(m=>`<tr><td class="muted">${plDate(m.d)}</td><td>${GAME[m.game]||esc(m.game)}</td><td>${esc(m.winner)}</td></tr>`).join('')}</table></section>`:''}`);
-  const h=$('.heat'); if(h) h.scrollLeft=h.scrollWidth;
+  const hist=readJSON(MATCHES,[]).slice(-12).reverse(), when=k=>S.rec?.[k]?plDate(S.rec[k].d):'', best=(k,v)=>Math.max(S.rec?.[k]?.v||0,v||0);
+  const recs=[['day','Najwięcej odpowiedzi w dzień',best('day')],['week','Najwięcej punktów w tygodniu',best('week')],['combo','Poprawnych z rzędu',best('combo',S.st.bestCombo)],['sprint','Sprint 60 s',best('sprint',S.blitz)],['przetrwanie','Przetrwanie',best('przetrwanie',S.bestSurvive)]].filter(r=>r[2]);
+  const box=$('#recs'); if(recs.length) box.innerHTML='<h2>Rekordy</h2>'+facts(recs.map(([k,n,v])=>[n,v,when(k)])); else box.remove();
+  $('#calbox').insertAdjacentHTML('afterend',`<div class="list"><a class="tile" href="#/tydzien"><span class="ti">${svgIc('cal')}</span><div><h3>Tydzień</h3><p>${esc(goalLine()||'podsumowanie i cel')}</p></div></a></div>`);
+  view.insertAdjacentHTML('beforeend',`<details class="card"><summary>Cały rok</summary>${heat()}</details>
+    ${hist.length?`<section class="card"><h2>Mecze</h2>${balance().map(([x,y,a,b])=>`<p><b>${esc(x)} ${a} : ${b} ${esc(y)}</b></p>`).join('')}${facts(hist.map(m=>[GAME[m.game]||esc(m.game),esc(m.winner),plDate(m.d)]))}</section>`:''}`);
+  const h=$('.heat'); h.closest('details').ontoggle=()=>h.scrollLeft=h.scrollWidth;
 });
 
 /* ---------- ekran startowy ---------- */
 on('render:start',()=>{
   rollGoal(); noteKnown(); save();
   const t=today(), status=$('#status'); if(!status) return;
-  const add=html=>status.insertAdjacentHTML('afterend',html);
-  if(goalLine()) add(`<a class="status" href="#/tydzien">${esc(goalLine())}</a>`);
-  if(new Date().getDay()===0) add('<a class="status" href="#/tydzien">Podsumowanie tygodnia i cel na następny.</a>');
-  mine().forEach(c=>add(`<a class="status" href="#/${c.game}">${esc(c.name)} rzuca wyzwanie: ${GAME[c.game]}, wynik ${c.score}.</a>`));
+  /* na starcie jest jedna linia: zagrożona seria, potem wyzwanie, w niedzielę podsumowanie, a na końcu to, co wybrał statusLine */
+  const put=(href,text)=>{ status.outerHTML=`<a class="status" id="status" href="#/${href}">${esc(text)}</a>`; };
+  const c=mine()[0];
+  if(!status.classList.contains('bad')){
+    if(c) put(c.game,`${c.name} rzuca wyzwanie: ${GAME[c.game]}, wynik ${c.score}.`);
+    else if(new Date().getDay()===0) put('tydzien','Podsumowanie tygodnia i cel na następny.');
+  }
   const left=S.goal-(S.days[t]||0), btn=$('#start');
   if(!S.met[t] && left>0 && new Date().getHours()>=21 && btn){ btn.textContent=`Ostatnia szansa: ${left} odpowiedzi`; btn.onclick=()=>go('szansa'); }
 });

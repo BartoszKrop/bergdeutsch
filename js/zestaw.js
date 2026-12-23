@@ -97,7 +97,7 @@
       `<div class="card"><p class="prompt" lang="de" style="font-size:1.2em;line-height:1.6">${esc(q.text).replace('___','<b class="gapx">&nbsp;___&nbsp;</b>')}</p>${q.pl?`<p class="muted">${esc(q.pl)}</p>`:''}</div>
       ${S.hard?`<div class="row"><input id="zin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące słowo"></div><div class="row exact"><button class="btn primary" id="zgo">Sprawdź</button></div>`:`<div class="opts">${q.opts.map(o=>`<button class="btn block" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div>`}`;
     dsw(view.querySelector('.card'),ask,'beforebegin');
-    const fin=(ok,b)=>{ if($('#fb')) return; if(ok) RUN.ok++;
+    const fin=(ok,b)=>{ if($('#fb')) return; if(ok) RUN.ok++; else q.bad=true;
       $$('[data-o]').forEach(x=>{ x.disabled=true; if(x.dataset.o===q.ans) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
       track(1); emit('answer',ok);
       panelFb({state:ok,html:ok?'':`Poprawnie: <b lang="de">${esc(q.ans)}</b>`,onNext:()=>{ RUN.i++; RUN.i<n?ask():done(); }}); };
@@ -106,9 +106,10 @@
     else $$('[data-o]').forEach(b=>press(b,()=>fin(b.dataset.o===q.ans,b)));
   }
   function done(){
-    const n=RUN.items.length;
-    view.innerHTML=head('Koniec zestawu',`Wynik: ${RUN.ok} z ${n}`,'gramatyka/zestaw')+progress(n,n)+
-      `<div class="row"><a class="btn primary" href="#/gramatyka/zestaw/zadania/15" id="again">Nowe losowanie</a><a class="btn" href="#/gramatyka/zestaw/powtorka">Powtórka teorii</a><a class="btn" href="#/gramatyka/zestaw">Zmień zestaw</a></div>`;
+    const n=RUN.items.length, bad=RUN.items.filter(q=>q.bad);
+    view.innerHTML=finish('Koniec zestawu',`<p>Wynik: ${RUN.ok} z ${n}</p>`,`<div class="row center"><a class="btn primary" href="#/gramatyka/zestaw/zadania/15" id="again">Nowe losowanie</a><a class="btn" href="#/gramatyka/zestaw">Zmień zestaw</a></div>`)+
+      missedList(bad.map(q=>({de:q.text.replace('___',q.ans),pl:q.pl})),true)+`<p class="center"><a href="#/gramatyka/zestaw/powtorka">Powtórka teorii</a></p>`;
+    const r=$('#retry'); if(r) r.onclick=()=>{ bad.forEach(q=>delete q.bad); RUN={items:bad,i:0,ok:0}; ask(); };
     $('#again').onclick=e=>{ e.preventDefault(); tasks(15); };
   }
 

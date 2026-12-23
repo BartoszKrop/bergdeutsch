@@ -16,14 +16,33 @@ window.updateChrome = () => {
 };
 const head=(t,sub,back)=>`<header class="ph">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
 const say=(t,label='Posłuchaj')=>`<button class="icon" data-say="${esc(t)}" aria-label="${label}" title="${label}">${icon('M4 9h4l5-4v14l-5-4H4zM16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12')}</button>`;
-const tile=(href,t,d,extra='')=>`<a class="card tile" href="${href}"><h3>${t}</h3><p>${d}</p>${extra}</a>`;
+// @@LEVELS: trzy poziomy wyglądu (docs/WYGLAD.md): lead() = karta główna, tile() = wiersz listy .list, kafelki .menu rysuje js/nav.js
+const tile=(href,t,d,extra='')=>`<a class="tile" href="${href}">${tileIcon(href)}<div><h3>${t}</h3>${d?`<p>${d}</p>`:''}${extra}</div></a>`;
+const lead=(href,t,d,btn)=>`<section class="card lead"><h2>${t}</h2>${d?`<p>${d}</p>`:''}<a class="btn primary wide" href="${href}">${btn}</a></section>`;
 
 /* ================= WSPÓLNE ================= */
 function copy(text){ navigator.clipboard?.writeText(text).then(()=>toast('Skopiowane. Wklej do czatu z Claude.'),()=>prompt('Skopiuj:',text)); }
 
-function done(title,msg,back){
-  view.innerHTML=head(title,'')+`<div class="card center"><p>${msg}</p><div class="row center"><a class="btn primary" href="#/start">Na start</a><a class="btn" href="#/${back}">Więcej</a></div></div>`;
-  emit('done',title,msg,back);
+// @@DONE: done() = ekran ukończenia. Bez opts to zwykły komunikat; opts={missed:[{de,pl}], retry} pokazuje, co poszło źle, z głośnikiem i „powtórz te”
+function done(title,msg,back,opts){
+  if(!opts){
+    view.innerHTML=head(title,'')+`<div class="card center"><p>${msg}</p><div class="row center"><a class="btn primary" href="#/start">Na start</a><a class="btn" href="#/${back}">Więcej</a></div></div>`;
+    return emit('done',title,msg,back,false);
+  }
+  const missed=(opts.missed||[]).filter((x,i,a)=>a.findIndex(y=>y.de===x.de)===i);
+  view.innerHTML=finish(title,`<p>${msg}</p>`,`<div class="row center"><a class="btn primary" href="#/start">Na start</a><a class="btn" href="#/${back}">Więcej</a></div>`)+missedList(missed,opts.retry);
+  if(missed.length&&opts.retry) $('#retry').onclick=()=>{ window.scrollTo(0,0); opts.retry(); };
+  emit('done',title,msg,back,true);
+  if(missed.length) emit('missed',missed);
+}
+const finish=(title,body,row)=>`<header class="ph"></header><section class="card today fin"><h1>${title}</h1>${body}${row}${scene()}</section>`;
+const missedList=(list,retry)=>list.length?`<section class="card missed"><h2>Do poprawy: ${list.length}</h2><ul class="words">${list.map(x=>`<li><div>${x.mute?'':say(x.de)}<span><b class="${gender(x.de)}">${esc(x.de)}</b>${x.pl?`<br>${esc(x.pl)}`:''}</span></div></li>`).join('')}</ul>${retry?`<button class="btn wide" id="retry">Powtórz te ${list.length===1?'jedno':list.length}</button>`:''}</section>`:'';
+/* co pokazać na liście błędów: z danych pytania, a gdy się nie da, to pytanie i dobra odpowiedź z ekranu (bez głośnika) */
+function missOf(x,box){
+  if(x?.w?.de) x=x.w;
+  if(x&&!Array.isArray(x)&&x.pl){ const de=Array.isArray(x.de)?x.de[0]:x.de||x.inf; if(de) return {de,pl:x.pl}; }
+  const q=$('.prompt',box)?.textContent.trim()||'', a=$('.btn.right',box)?.textContent||$('#fb .fb-body b')?.textContent||'';
+  return a?{de:a.trim(),pl:q,mute:true}:null;
 }
 // @@KEYS-HANDLER: keys(fn) = skróty klawiszowe widoku (spacja, 1/2, Enter)
 let keyH=null; function keys(h){ keyH=h; }

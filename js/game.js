@@ -151,7 +151,8 @@ function testResult(d){
   const others=PROFILES.filter(p=>p.id!==ME?.id).map(p=>{const o=readJSON(p.key,{}).tests?.[d]; return o?`${esc(p.name)}: ${o.a.filter(Boolean).length}/${TESTN}`:`${esc(p.name)}: jeszcze nie grał(a)`;});
   view.innerHTML=head('Test dnia',`nr ${testNo(d)}, ${plDate(d)}`,'start')+`<div class="card center"><p class="rating">${S.tests[d].before+t.d} <em class="${t.d<0?'bad':'ok'}">${t.d>=0?'+':''}${t.d}</em></p><p><b>${hits}/${TESTN}</b></p><p class="squares">${squares(t.a)}</p>
     ${others.length?`<p class="muted">${others.join(' · ')}</p>`:''}<div class="row center"><button class="btn primary" id="share">Kopiuj wynik</button><a class="btn" href="#/start">Na start</a></div></div>
-    <section class="card"><h2>Błędy</h2>${qs.filter((q,i)=>!t.a[i]).map(q=>`<p>${esc(q.w.pl)} — <b class="${gender(q.w.de)}">${esc(q.w.de)}</b> ${say(q.w.de)}</p>`).join('')||'<p>Brak.</p>'}<p class="muted">Jutro nowy zestaw. Błędne słówka trafiły do Twoich.</p></section>`;
+    <section class="card"><h2>Błędy</h2>${qs.filter((q,i)=>!t.a[i]).map(q=>`<p>${esc(q.w.pl)} — <b class="${gender(q.w.de)}">${esc(q.w.de)}</b> ${say(q.w.de)}</p>`).join('')||'<p>Brak.</p>'}${t.a.some(x=>!x)?'<button class="btn wide" id="retry">Powtórz te na fiszkach</button>':''}<p class="muted">Jutro nowy zestaw. Błędne słówka trafiły do Twoich.</p></section>`;
+  const rt=$('#retry'); if(rt) rt.onclick=()=>vFiszki(qs.filter((q,i)=>!t.a[i]).map(q=>q.w));
   $('#share').onclick=()=>navigator.clipboard?.writeText(`Bergdeutsch test nr ${testNo(d)}, ${plDate(d)}: ${hits}/${TESTN}, ranking ${t.before+t.d}\n${squares(t.a)}`).then(()=>toast('Skopiowane'),()=>toast('Nie udało się skopiować'));
 }
 
@@ -165,18 +166,44 @@ function rivalLine(){
 }
 
 /* ---------- widoki ---------- */
+// @@RESULTS: Wyniki: duże liczby, kalendarz miesiąca, jeden wykres (ranking), reszta w spokojnych listach
+const nums=list=>`<div class="nums">${list.map(([v,n,sub])=>`<div><b>${v}</b><span>${n}</span>${sub?`<small>${sub}</small>`:''}</div>`).join('')}</div>`;
+const facts=list=>`<ul class="facts">${list.map(([a,b,c])=>`<li><span>${a}</span><b>${b}</b>${c?`<small>${c}</small>`:''}</li>`).join('')}</ul>`;
+/* wykres rankingu z 30 dni; bez zmian w tym czasie zwraca pusty tekst, a ekran pokazuje zdanie */
 function chart(){
   const ks=[...Array(30)].map((_,i)=>addDays(today(),i-29)); let v=START_RATING;
   const past=Object.keys(S.hist).filter(k=>k<ks[0]).sort(); if(past.length) v=S.hist[past.at(-1)];
-  const ys=ks.map(k=>v=S.hist[k]??v), lo=Math.min(...ys)-20, hi=Math.max(...ys)+20;
-  return `<svg class="spark" viewBox="0 0 290 60" preserveAspectRatio="none" role="img" aria-label="ranking z 30 dni"><polyline points="${ys.map((y,i)=>`${i*10},${58-(y-lo)/(hi-lo)*56}`).join(' ')}"/></svg>`;
+  const ys=ks.map(k=>v=S.hist[k]??v), min=Math.min(...ys), max=Math.max(...ys);
+  if(min===max) return '';
+  const y=n=>58-(n-min)/(max-min)*52, line=ys.map((n,i)=>`${i*10},${y(n).toFixed(1)}`).join(' ');
+  return `<div class="plot"><span class="hi">${max}</span><span class="lo">${min}</span><svg viewBox="0 0 290 64" preserveAspectRatio="none" role="img" aria-label="ranking z 30 dni, od ${min} do ${max}"><polygon points="0,64 ${line} 290,64"/><polyline points="${line}"/></svg></div>
+    <p class="axis"><span>${plDate(ks[0])}</span><span>dziś</span></p>`;
 }
+/* kalendarz miesiąca: pełne kółko = cel zrobiony, jasne = była nauka */
+let calShift=0;
+function calendar(){
+  const d=new Date(); d.setDate(1); d.setHours(12); d.setMonth(d.getMonth()+calShift);
+  const n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(), lead=(d.getDay()+6)%7, key=i=>today(new Date(d.getFullYear(),d.getMonth(),i,12));
+  const met=[...Array(n)].filter((_,i)=>S.met[key(i+1)]).length;
+  return `<div class="calh"><button class="mini" id="calp" aria-label="Poprzedni miesiąc">‹</button><h2>${d.toLocaleDateString('pl-PL',{month:'long',year:'numeric'})}</h2><button class="mini" id="caln" aria-label="Następny miesiąc" ${calShift>=0?'disabled':''}>›</button></div>
+    <div class="cal">${['pn','wt','śr','cz','pt','so','nd'].map(x=>`<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${[...Array(n)].map((_,i)=>{ const k=key(i+1);
+      return `<b class="${S.frozen[k]?'frozen':S.met[k]?'met':S.days[k]?'some':''}${k===today()?' now':''}" title="${plDate(k)}: ${S.days[k]||0}">${i+1}</b>`; }).join('')}</div>
+    <p class="muted">Dni z celem: ${met}. Jasne kółko to dzień z nauką, ale bez celu.</p>`;
+}
+const bindCal=()=>{ const go=n=>{ calShift+=n; $('#calbox').innerHTML=calendar(); bindCal(); }; $('#calp').onclick=()=>go(-1); $('#caln').onclick=()=>go(1); };
 ROUTES.wyniki=()=>{
-  const tests=Object.keys(S.tests).sort().reverse(), best=Math.max(S.rating,...Object.values(S.hist));
-  view.innerHTML=head('Wyniki','','start')+`<section class="card"><p class="rating">${S.rating}</p>${chart()}<p class="muted">30 dni. Szczyt: ${best}.</p></section>
-  ${PROFILES.length>1?`<section class="card"><h2>Tabela</h2><table class="board"><tr><th>Kto</th><th>Ranking</th><th>Pkt, 7 dni</th></tr>${board().map(r=>`<tr class="${r.me?'on':''}"><td>${esc(r.name)}</td><td>${r.r}</td><td>${r.m}</td></tr>`).join('')}</table></section>`:''}
-  <section class="card"><h2>Rekordy</h2><table class="board">${[['Najdłuższa seria',bestStreak()+' dni'],['Najwięcej poprawnych z rzędu',S.st.bestCombo||0],['Sprint 60 s',S.blitz||0],['Najlepszy dzień',Math.max(0,...Object.values(S.xpd))+' pkt'],['Słówka utrwalone',known()],['Słówka znane czynnie (piszesz je sam)',activeWords()]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></section>
-  <section class="card"><h2>Testy</h2>${tests.map(k=>`<p>${plDate(k)} <span class="squares">${squares(S.tests[k].a)}</span> ${S.tests[k].d>=0?'+':''}${S.tests[k].d}</p>`).join('')||'<p class="muted">Jeszcze żadnego.</p>'}</section>`;
+  const tests=Object.keys(S.tests).sort().reverse(), best=Math.max(S.rating,...Object.values(S.hist)), plot=chart();
+  const row=k=>{ const x=S.tests[k]; return [`${plDate(k)} <span class="squares" aria-hidden="true">${squares(x.a)}</span>`,`${x.a.filter(Boolean).length}/${TESTN}`,`${x.d>=0?'+':''}${x.d}`]; };
+  calShift=0;
+  view.innerHTML=head('Wyniki','','start')+
+  nums([[streak(),'dni z rzędu',`rekord ${bestStreak()}`+(S.freeze?`, zamrożenia: ${S.freeze}`:'')],[inHead(),'słówek w głowie',`z ${wordCards().length} w obiegu`],[known(),'utrwalonych','7 dni i więcej'],[activeWords(),'piszesz z pamięci','']])+
+  `<section class="card" id="calbox">${calendar()}</section>
+  <section class="card"><h2>Ranking</h2><p class="rating">${S.rating}</p>${plot?plot+`<p class="muted">Ostatnie 30 dni. Szczyt: ${best}.</p>`:`<p class="muted">${tests.length?'Bez zmian od 30 dni. Ranking ruszy po następnym teście dnia.':'Ranking ruszy po pierwszym teście dnia. Wtedy pojawi się tu wykres.'}</p>`}${S.tests[today()]?'':'<a class="btn" href="#/test">Test dnia</a>'}</section>
+  ${contractCard()}
+  <section class="card" id="recs"></section>
+  ${tests.length?`<section class="card"><h2>Testy dnia</h2>${facts(tests.slice(0,5).map(row))}${tests.length>5?`<details><summary>Starsze (${tests.length-5})</summary>${facts(tests.slice(5).map(row))}</details>`:''}</section>`:''}
+  ${PROFILES.length>1?`<section class="card"><h2>Na tym telefonie</h2>${facts(board().map(r=>[r.me?`<b>${esc(r.name)}</b>`:esc(r.name),r.r,`${r.m} pkt w 7 dni`]))}</section>`:''}`;
+  bindCal(); bindContract();
 };
 
 /* ---------- sprint 60 s ---------- */
@@ -213,9 +240,10 @@ ROUTES.sprint=()=>{
 let roundXp=S.xp;
 on('route',()=>{ roundXp=S.xp; combo=0; showCombo();
   if(location.hash!=='#/sprint'){ clearInterval(blitzTimer); blitzTimer=null; } if(location.hash!=='#/test') clearInterval(testTimer); });
-on('done',()=>{
+on('done',(title,msg,back,real)=>{
+  if(!real) return;
   const left=S.goal-(S.days[today()]||0), card=$('#view .card');
-  if(card) card.insertAdjacentHTML('beforeend',`<p class="gain">+${S.xp-roundXp} pkt</p><p class="muted">${left>0?`Do celu dziennego zostało ${left}.`:!S.tests[today()]?'Cel zrobiony. Test dnia wciąż czeka.':'Cel zrobiony.'}</p>`);
+  if(card) $('.row',card).insertAdjacentHTML('beforebegin',`<p class="gain">+${S.xp-roundXp} pkt</p><p class="muted">${left>0?`Do celu dziennego zostało ${left}.`:!S.tests[today()]?'Cel zrobiony. Test dnia wciąż czeka.':'Cel zrobiony.'}</p>`);
 });
 
 /* ustawienia: dźwięk i PIN */

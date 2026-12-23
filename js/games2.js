@@ -212,7 +212,7 @@ ROUTES.turniej=()=>{
 
 /* lista gier */
 const base=ROUTES.gry;
-ROUTES.gry=()=>{ base(); const grid=$('#view .grid');
+ROUTES.gry=()=>{ base(); const grid=$('#view .list');
   grid.insertAdjacentHTML('beforeend',[
     ['wyscig','Wyścig zdań','1 na 1. Kto pierwszy ułoży zdanie.'],['liczby1v1','Liczby 1 na 1','Ceny i godziny ze słuchu.'],['pary1v1','Pary 1 na 1','Każdy swoje 6 par, na czas.'],
     ['tabu','Tabu','Drużyny. Opisz bez zakazanych słów.'],['czolo','Słowo na czole','Grupa. Przechyl telefon, gdy zgadniesz.'],['kategorie','Kategorie','Państwa-miasta po niemiecku.'],

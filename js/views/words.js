@@ -4,19 +4,20 @@ const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${
  ${w.deck==='my'?`<span class="acts own"><button class="mini" data-edit="${esc(w.id)}">edytuj</button><button class="mini" data-del="${esc(w.id)}">usuń</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich">★</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku">⚑</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
 // @@DECK-LIST: ekran Słówka: Powtórki, Nowe, Moje, Szukaj, „W trakcie”, potem zwinięte grupy (pole talii `grupa`)
-const DECK_GROUPS=[['zycie','życie codzienne'],['gory','góry i podróże'],['studia','studia'],['zwroty','wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
+const DECK_GROUPS=[['zycie','Życie codzienne'],['gory','Góry i podróże'],['studia','Studia'],['zwroty','Wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
 const openGroups=new Set();
 const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
-  return `<a class="deck" href="#/slowka/${d.id}"><span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
+  return `<a class="deck" href="#/slowka/${d.id}">${tileIcon('#/slowka/'+d.id)}<span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
 const vSlowka=(id)=>{
   if(id) return vDeck(id);
   const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));
   const decks=DECKS().filter(d=>d.id!=='my').map(d=>[d,by[d.id]||[]]);
   const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
   view.innerHTML=head('Słówka','Fiszki z powtórkami rozłożonymi w czasie. Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
-  `<div class="row decktop"><a class="btn primary" href="#/fiszki/due">Powtórki (${dueWords().length})</a><a class="btn" href="#/fiszki/new">Nowe</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div>
+  (due=>`<section class="card lead"><h2>${due?'Do powtórki: '+due:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
+  <div class="row decktop"><a class="btn ${due?'primary':''}" href="#/fiszki/due">Powtórki (${due})</a><a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div></section>`)(dueWords().length)+`
   <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`+
-  (busy.length?`<h2 class="deckh">W trakcie</h2><div class="card decks">${busy.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:'')+
+  (busy.length?`<h2 class="deckh">W trakcie</h2><div class="list decks">${busy.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:'')+
   DECK_GROUPS.map(([g,name])=>{ const list=decks.filter(([d])=>(d.grupa||'')===g);
     return list.length?`<details class="card deckgroup" data-g="${g}" ${openGroups.has(g)?'open':''}><summary>${name} <small>${list.length}</small></summary><div class="decks">${list.map(([d,ws])=>deckRow(d,ws)).join('')}</div></details>`:''; }).join('');
   $$('.deckgroup').forEach(x=>x.ontoggle=()=>x.open?openGroups.add(x.dataset.g):openGroups.delete(x.dataset.g));
@@ -44,21 +45,24 @@ const vDeck=id=>{
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
   const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
-  let q = src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
+  const extra=Array.isArray(src), missed=[]; /* extra: „powtórz te” po sesji, bez zmiany terminów powtórek */
+  const mark=(w,g)=>{ if(!g&&!missed.includes(w)) missed.push(w); extra?track(1):rate(w.id,g); };
+  let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   let i=0, shown=false, rev=S.rev??true, total=q.length;
   let undo=null, undoT=null;
   const draw=()=>{
     if(i>=q.length){
-      done('Sesja skończona',`${total} słówek przerobionych.`,'slowka');
+      if(!total) return done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
+      done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',{missed,retry:()=>vFiszki([...missed])});
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
-      const row=view.querySelector('.row.center'); row.querySelector('.primary')?.classList.remove('primary');
+      const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
       $('#more').onclick=()=>vFiszki('due'); return;
     }
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
-    if(S.srs[w.id]?.stage===1) return write(w);
+    if(!extra&&S.srs[w.id]?.stage===1) return write(w);
     view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label>`)+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
@@ -85,7 +89,7 @@ const vFiszki=(src='due')=>{
       if(article){ (S.artq ||= {})[w.id]=1; save(); }
       emit('answer',!!state);
       panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
-        onNext:()=>{ rate(w.id,state?2:0); if(!state && q.length<total*2) q.push(w); i++; shown=false; draw(); }});
+        onNext:()=>{ mark(w,state?2:0); if(!state && q.length<total*2) q.push(w); i++; shown=false; draw(); }});
     };
     $('#go').onclick=()=>check(t.value); $('#dunno').onclick=()=>check('');
     t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); check(t.value); } };
@@ -94,7 +98,7 @@ const vFiszki=(src='due')=>{
     const w=q[i];
     undo={state:snapshot(w.id), i, len:q.length};
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
-    emit('answer',g>0); rate(w.id,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
+    emit('answer',g>0); mark(w,g); if(g===0 && q.length<total*2) q.push(w); i++; shown=false; draw(); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; q.length=undo.len; undo=null; shown=true; updateChrome(); draw(); };
   keys(e=>{ if($('#writebox')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown){shown=true;draw();} else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
   draw();

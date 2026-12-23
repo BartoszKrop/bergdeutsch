@@ -1,0 +1,24 @@
+# Zasady wyglądu
+
+Oba tryby (Codzienny i Biznesowy) mają ten sam układ. Różnią się kolorami i krojem nagłówków, które ustawia `body[data-mode=sgh]`.
+
+## Trzy poziomy
+1. Karta główna `.lead` (`lead()` w `js/app.js`): najwyżej jedna na ekranie, na górze. To, co najlepiej zrobić teraz, z jednym dużym przyciskiem. Tylko ona ma cień.
+2. Lista `.list` (`tile()` w środku, talie, `.toc`, `.words`, sąsiednie `details.card`): jeden biały blok, wiersze oddzielone cienką linią. Tak wygląda wszystko, co się przegląda i wybiera.
+3. Małe kafelki `.menu` i `.tiles3`: spis działów i skróty. Bez ramki i cienia, na lekko przyciemnionym tle.
+
+Zwykła treść (tekst, formularz, zadanie) leży w `.card`: ramka, bez cienia.
+
+## Kolor
+- Niebieski, różowy i zielony tekst to zawsze der, die, das. Szare, żółte, fioletowe i beżowe tło to zawsze przypadki. Pomarańczowy to liczba mnoga i główny przycisk startu.
+- Kolor działu (`--sec`, ustawiany przez `body[data-sec]`) barwi tylko ikony: Ucz się petrol, Mów oliwkowy, Gry glina, reszta szary. Nigdy nie barwi niemieckich słów.
+- W trybie Biznesowym ikony mają jeden kolor (złoto).
+
+## Ikony
+Jeden styl: obrys 1,8, zaokrąglone końce, siatka 24×24, bez wypełnienia i bez emoji. Rysunki są w `js/ikony.js` (`IC`), tam też tabela, który adres ma którą ikonę.
+
+## Górki
+Tylko na starcie (`hills()` w `js/views/start.js`) i na ekranie ukończenia. W trybie Biznesowym ich miejsce zajmuje fasada z kolumnami.
+
+## Liczby
+Wyniki to duże liczby z małym podpisem (`.nums`), bez tabel z ramkami. Wykres tylko wtedy, gdy ma co pokazać, inaczej jedno zdanie.

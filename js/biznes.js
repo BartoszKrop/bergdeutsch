@@ -11,7 +11,7 @@ const badge=key=>{ const r=B().ok[key]; return r?`<span class="muted">Ostatnio: 
 /* skąd jest materiał: z prawdziwych materiałów czy wygenerowany na ich wzór */
 const lab=x=>x&&x.own?'<em class="tag real">Własne</em> ':x&&x.real?'<em class="tag real">Z materiałów</em> ':'<em class="tag gen">Wygenerowane</em> ';
 const list=(items,base,key)=>items.map(x=>tile(`#/${base}/${x.id}`,esc(x.title),lab(x)+(x.d||''),key?badge(key+x.id):'')).join('');
-const grid=html=>`<div class="grid">${html}</div>`;
+const grid=html=>`<div class="list">${html}</div>`;
 const speakAll=(text,slow)=>{ const k=vnorm(text); if(typeof VOICE_HASH!=='undefined'&&VOICE_HASH.has(vhash(k))) return speak(k,slow);
   speakSeq(text.match(/[^.!?]+[.!?]*/g)||[text],slow); };
 
@@ -318,24 +318,30 @@ const scheme=()=>`<details class="card"><summary><b>Jak streszczać: relacjonuj,
 
 /* ---------- tryb SGH: start i trzy części egzaminu ---------- */
 const sum=a=>a.reduce((n,[,p])=>n+p,0);
-const COLS='<svg class="cols" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14L180 1l180 13z"/>'+[26,76,126,176,226,276,326].map(x=>`<rect x="${x-9}" y="19" width="18" height="38" rx="2"/>`).join('')+'<rect x="0" y="57" width="360" height="7"/></svg>';
 const sghLv=()=>E.formats[S.sghLv]?S.sghLv:'lic';
-const ptile=(href,t,d,pts)=>`<a class="card tile ptile" href="${href}"><span class="pts">${pts} pkt</span><h3>${t}</h3><p>${d}</p></a>`;
+const ptile=(href,t,d,pts)=>`<a class="tile ptile" href="${href}">${tileIcon(href)}<div><h3>${t}</h3><p>${d}</p></div><span class="pts">${pts} pkt</span></a>`;
 function sghHome(){
   const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
   const table=(t,rows)=>`<h2>${t}</h2><table><tbody>${rows.map(([n,p])=>`<tr><td>${esc(n)}</td><td>${p} pkt</td></tr>`).join('')}</tbody></table>`;
   const parts=[['ustna','Część ustna',sum(f.oral),lv==='lic'?'Autoprezentacja · tekst prasowy · temat':'Autoprezentacja · pytanie problemowe · tłumaczenie'],
     ['pisemna','Część pisemna',sum(f.written.slice(1)),'Luki · streszczenie · pismo'],
     ['slucha','Słuchanie',f.written[0][1],'Nagranie i pytania, nagrania z egzaminów']];
-  view.innerHTML=`<section class="shero"><div><h1>Wirtschaftsdeutsch</h1><p>${esc(f.note)}</p></div>${COLS}</section>
-    <div class="parts">${parts.map(([r,t,pts,d])=>ptile('#/'+r,t,esc(d),pts)).join('')}</div>
-    <a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a>
+  /* ten sam układ co zwykły start: jedna karta „Dziś”, trzy skróty, potem listy */
+  const day=[['luki','Luki w tekście'],['tematy','Temat ustny'],['sluch','Słuchanie'],['stresz','Streszczenie'],['auto','Autoprezentacja'],['pisma','Pismo'],lv==='lic'?['prasa','Tekst prasowy']:['tlum','Tłumaczenie']];
+  const [page,name]=day[Math.floor(Date.parse(today())/DAY)%day.length], due=dueWords().length;
+  view.innerHTML=`<section class="card today"><small>${esc(f.name)}</small><h1>Dziś</h1><p>${name}</p><a class="btn primary big" href="#/${b}/${page}">Zaczynamy</a><p class="muted">codziennie inna część egzaminu</p>${scene()}</section>
+    <nav class="tiles3" aria-label="Skróty">
+      <a class="tile" href="#/${b}/proba">${svgIc('timer')}<b>Próbny</b><span>egzamin pisemny</span></a>
+      <a class="tile" href="#/fiszki/due">${svgIc('cards')}<b>Powtórki</b><span>${due?due+' czeka':'nic zaległego'}</span></a>
+      <a class="tile" href="#/${b}/slownik">${svgIc('chat')}<b>Tematy</b><span>słówka</span></a>
+    </nav>
+    <div class="list">${parts.map(([r,t,pts,d])=>ptile('#/'+r,t,esc(d),pts)).join('')}</div>
     <h2 class="sec">Powtórka</h2>`+
     grid(tile('#/slowka','Słówka','Ta sama baza co w ogólnym niemieckim')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+(lv==='mgr'?
       tile(`#/${b}/slowka`,'Słówka magisterskie','Fiszki z przykładami')+tile(`#/${b}/zdania`,'Zdania z lukami',M.sentences.length+' zdań')+
       tile(`#/${b}/czasowniki`,'Czasowniki','Odmiana i rekcja')+tile(`#/${b}/tabele`,'Tabele','Gramatyka w pigułce')+
       tile(`#/${b}/teksty`,'Teksty z pliku','Wczytaj własne teksty z lukami'):''))+
-    `<details class="card"><summary>Jak wygląda egzamin</summary>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details><button class="btn wide" id="modeback">Wróć do niemieckiego codziennego</button>`;
+    `<details class="card"><summary>Jak wygląda egzamin</summary><p>${esc(f.note)}</p>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details><button class="btn wide" id="modeback">Wróć do niemieckiego codziennego</button>`;
 }
 function sghPart(kind){
   const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
@@ -348,7 +354,7 @@ function sghPart(kind){
     slucha:['Słuchanie',`${f.written[0][1]} pkt. Jedno nagranie z radia i pytania.`,
       [[`${b}/sluch`,'Zadania ze słuchania','Nagranie i pytania',f.written[0][1]],[`${b}/nagr`,'Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami oraz Twoje własne mp3',f.written[0][1]]]]
   }[kind];
-  view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="parts">${T[2].map(([h,t,d,p])=>ptile('#/'+h,t,d,p)).join('')}</div>`+
+  view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="list">${T[2].map(([h,t,d,p])=>ptile('#/'+h,t,d,p)).join('')}</div>`+
     (kind==='pisemna'?`<a class="btn primary wide" href="#/${b}/proba">Próbny egzamin pisemny</a>`:'');
 }
 ROUTES.sghstart=sghHome; ROUTES.ustna=()=>sghPart('ustna'); ROUTES.pisemna=()=>sghPart('pisemna'); ROUTES.slucha=()=>sghPart('slucha');
