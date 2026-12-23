@@ -528,7 +528,15 @@ def nawigacja(new):
     items = app.js("[...document.querySelectorAll('#view .menu a')].map(a=>a.getAttribute('href'))")
     assert '#/slowka' in items and '#/dodaj' in items and '#/biznes' not in items, items
     wide = new(width=1280, height=900)
-    assert len(wide.js(visible)) >= 18
+    wide.go('dialogi'); widac = wide.js(visible); assert 'profil' in str(widac) and 'dyktando' in str(widac) and 'slowka' not in str(widac), widac
+    wide.go('slowka'); widac = str(wide.js(visible)); assert 'dodaj' in widac and 'dyktando' not in widac, widac
+    wide.go('gramatyka/przypadki/powtorka/wybor'); wide.page.keyboard.press('2'); wide.page.wait_for_selector('#fb')
+    b = wide.page.locator('#fb .btn.primary').bounding_box(); assert b['y'] < 760, b
+    for w in (960, 1100, 1440, 1920):
+        wide.page.set_viewport_size({'width': w, 'height': 900})
+        for r in ('start', 'ucz', 'gramatyka', 'slowka', 'dodaj', 'artykuly', 'gry', 'wyniki', 'cwicz/rodzaj'):
+            wide.go(r); assert wide.js("document.documentElement.scrollWidth<=innerWidth"), (w, r)
+    wide.go('start')
     wide.page.screenshot(path=OUT / 'komputer.png')
 
 

@@ -47,6 +47,11 @@ function missOf(x,box){
 // @@KEYS-HANDLER: keys(fn) = skróty klawiszowe widoku (spacja, 1/2, Enter)
 let keyH=null; function keys(h){ keyH=h; }
 document.addEventListener('keydown',e=>{ if(keyH && !/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName)) keyH(e); });
+/* cyfry 1–9 wybierają odpowiedź w zadaniach z wyborem (na komputerze numer widać na przycisku) */
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||!/^[1-9]$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const b=$$('#view .opts .btn')[e.key-1]; if(b&&!b.disabled){ e.preventDefault(); b.click(); }
+});
 // @@KEYS-ARROWS: ↑↓ wybór odpowiedzi, → zatwierdź / dalej (działa globalnie)
 /* strzałki w zadaniach z wyborem: ↑↓ zaznaczają odpowiedź, → zatwierdza ją; po dobrej odpowiedzi → idzie dalej */
 document.addEventListener('keydown',e=>{
