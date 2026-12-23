@@ -149,14 +149,14 @@ const vCwicz=(id,deck)=>{
   if(CWICZ_MOVED[id]) return location.replace('#/'+CWICZ_MOVED[id]);
   if(id&&EX[id]) return EX[id].run(deck);
   view.innerHTML=head('Ćwiczenia','Wszystkie korzystają z Twoich słówek i najpierw dają to, co sprawia kłopot.')+
-    `<div class="grid">${Object.entries(EX).map(([k,e])=>tile('#/cwicz/'+k,e.n,e.d)).join('')}</div>`;
+    `<div class="list">${Object.entries(EX).map(([k,e])=>tile('#/cwicz/'+k,e.n,e.d)).join('')}</div>`;
 };
 
 /* ================= DIALOGI ================= */
 const vDialogi=id=>{
   const d=DLG.find(x=>x.id===id);
   if(!d){ view.innerHTML=head('Dialogi','Sytuacje, które Cię czekają. Posłuchaj, a potem zagraj swoją rolę.')+
-    `<div class="grid">${DLG.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where} · ${d.lines.length} kwestii`)).join('')}</div>`; return; }
+    (d=>lead('#/dialogi/'+d.id,'Dialog na dziś',`${d.title} · ${d.where}`,'Otwórz'))(DLG[new Date().getDate()%DLG.length])+`<div class="list">${DLG.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where} · ${d.lines.length} kwestii`)).join('')}</div>`; return; }
   let mode='read', shown=new Set();
   /* widzisz polskie kwestie swojej postaci, mówisz albo piszesz po niemiecku */
   const reverse=()=>{
@@ -196,7 +196,7 @@ const GRAM_LEGEND=`<div class="card legend"><p><b>Kolory w całej apce</b></p>
   <p>Przypadek (kolor tła): <b class="c-nom">Nom</b> <b class="c-akk">Akk</b> <b class="c-dat">Dat</b> <b class="c-gen">Gen</b></p></div>`;
 const vGram=id=>{
   const g=GRAMMAR.find(x=>x.id===id);
-  if(!g){ view.innerHTML=head('Gramatyka w pigułce','Tylko to, co realnie słychać w rozmowie.')+`<div class="grid">${GRAMMAR.map(g=>tile('#/gramatyka/'+g.id,g.title,g.short,S.checks['g:'+g.id]?'<span class="badge">✓ zaliczone</span>':'')).join('')}</div>`; return; }
+  if(!g){ view.innerHTML=head('Gramatyka w pigułce','Tylko to, co realnie słychać w rozmowie.')+`<div class="list">${GRAMMAR.map(g=>tile('#/gramatyka/'+g.id,g.title,g.short,S.checks['g:'+g.id]?'<span class="badge">✓ zaliczone</span>':'')).join('')}</div>`; return; }
   view.innerHTML=head(g.title,g.short,'gramatyka')+`<article class="card prose">${g.body}</article><button class="btn primary" id="q">Sprawdź się (${g.quiz.length} pytania)</button>`;
   $('#q').onclick=()=>{let good=0; quizRun({title:g.title,back:'gramatyka',items:g.quiz,render:(box,[q,a,opts],end)=>
     choice(box,`<p class="prompt">${esc(q)}</p>`,opts,a,ok=>{ if(ok&&++good===g.quiz.length){S.checks['g:'+g.id]=true;save();} end(ok); })});};

@@ -21,7 +21,7 @@ function readAloud(lines_){ speakSeq(lines_); }
 function comprehension(id){
   const d=DLG.find(x=>x.id===id);
   if(!d||!DIALOG_Q[id]){
-    view.innerHTML=head('O czym była rozmowa','Słuchasz bez tekstu, potem trzy pytania.','mow')+`<div class="grid">${DLG.filter(x=>DIALOG_Q[x.id]).map(x=>tile('#/rozumienie/'+x.id,x.title,x.where)).join('')}</div>`; return; }
+    view.innerHTML=head('O czym była rozmowa','Słuchasz bez tekstu, potem trzy pytania.','mow')+`<div class="list">${DLG.filter(x=>DIALOG_Q[x.id]).map(x=>tile('#/rozumienie/'+x.id,x.title,x.where)).join('')}</div>`; return; }
   quizRun({title:d.title,back:'rozumienie',items:DIALOG_Q[id],render:(box,row,end)=>{
     const [q,right,...wrong]=row.split('|');
     choice(box,`<div class="row"><button class="btn" id="again">▶ Odtwórz rozmowę</button></div><p class="prompt">${esc(q)}</p>`,[right,...wrong],right,end);

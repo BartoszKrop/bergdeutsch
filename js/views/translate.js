@@ -4,11 +4,11 @@
 const vTlumacz=(set,dir)=>{
   if(!set){
     view.innerHTML=head('Tłumaczenia','Napisz po niemiecku. Brakuje Ci słowa? Wpisz je po polsku w nawiasie, np. „Ich gehe (gdzieś)”, a trafi do Twoich braków.')+
-    `<div class="grid">${tile('#/tlumacz/mix','Mieszanka dnia','8 zdań: powtórki, potknięcia i nowe')}
+    `${lead('#/tlumacz/mix','Mieszanka dnia','8 zdań: powtórki, potknięcia i nowe','Zaczynamy')}<div class="list">
     ${tile('#/tlumacz/due','Powtórki zdań', dueSentences().length?dueSentences().length+' czeka':'nic zaległego')}
-    ${SENTENCES.map(g=>tile('#/tlumacz/'+g.id, g.name, `${SENT.filter(s=>s.set===g.id).length} zdań · poziom ${'▲'.repeat(g.level)}`)).join('')}
+    ${SENTENCES.map(g=>tile('#/tlumacz/'+g.id, g.name, `${SENT.filter(s=>s.set===g.id).length} zdań · poziom ${g.level}`)).join('')}
     ${tile('#/tlumacz/words','Z moich słówek','zdania zbudowane wokół Twoich braków')}
-    ${tile('#/tlumacz/dlg/back','↩️ DE → PL','rozumienie: tłumacz na polski')}</div>`;
+    ${tile('#/tlumacz/dlg/back','Z niemieckiego na polski','sprawdź, ile rozumiesz')}</div>`;
     return;
   }
   let q;

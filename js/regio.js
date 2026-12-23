@@ -34,9 +34,8 @@
   /* ---------- strona główna działu ---------- */
   function hub(){
     view.innerHTML=head('Slang i dialekty','Trzy rzeczy, które sprawiają, że rozumiesz, jak mówią naprawdę: slang (S), Austria (A), Szwajcaria (CH).','ucz')+
-      `<div class="menu">${Object.entries(TAGS).map(([t,x])=>`<section class="card tile"><h3>${x.name} <em class="tag">(${x.tag})</em></h3><p>${x.sub}</p><p class="muted">${ofTag(t).length} wyrażeń w ${cats(t).length} grupach</p>
-        <div class="row"><a class="btn primary" href="#/regio/${t}/cwicz">Ćwicz</a><a class="btn" href="#/regio/${t}">Lista</a></div></section>`).join('')}</div>
-      <p class="center"><a class="btn" href="#/regio/all/cwicz">Ćwicz wszystko naraz</a></p>
+      lead('#/regio/all/cwicz','Wszystko naraz','Slang, Austria i Szwajcaria wymieszane.','Ćwicz')+`<div class="list">${Object.entries(TAGS).map(([t,x])=>`<section class="tile"><div><h3>${x.name} <em class="tag">(${x.tag})</em></h3><p>${x.sub}</p><p class="muted">${ofTag(t).length} wyrażeń w ${cats(t).length} grupach</p>
+        <div class="row"><a class="btn" href="#/regio/${t}/cwicz">Ćwicz</a><a class="btn" href="#/regio/${t}">Lista</a></div></div></section>`).join('')}</div>
       <p class="note">Etykiety: (S) slang, (A) Austria, (CH) Szwajcaria. Wiele wyrażeń ma obok neutralny odpowiednik, więc widzisz, co wypiera co. Zapis dialektu szwajcarskiego jest przybliżony i różni się między miejscowościami.</p>`;
   }
 
