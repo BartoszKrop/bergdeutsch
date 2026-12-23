@@ -53,12 +53,11 @@ const progress=(i,n)=>`<div class="progress" role="progressbar" aria-valuenow="$
 
 // @@EX-HEADER: exHead() = jeden wiersz w ćwiczeniach z serią: wróć, pasek postępu, „3 z 10”, menu „…” (do niego trafia też trening)
 const exMenu=body=>`<details class="menu-more exmenu"><summary class="mini" aria-label="Więcej opcji">…</summary><div>${body}</div></details>`;
-/* postęp jako droga: szlak po grani, w trybie Biznesowym zapalające się kolumny */
+/* postęp jako droga: szlak po grani, w trybie Biznesowym zwykły pasek */
 const GRAN=[[0,70],[34,58],[76,64],[120,44],[166,52],[214,30],[262,40],[312,20],[352,26]];
 function droga(i,n){
+  if(S.mode==='sgh') return '';
   const p=n?i/n:0;
-  if(S.mode==='sgh'){ const k=Math.min(Math.max(n,1),12), w=390/k, c=Math.min(18,w*.55), lit=Math.min(k,Math.floor(p*k)+1);
-    return `<svg class="droga" viewBox="0 0 390 84" aria-hidden="true">${[...Array(k)].map((_,j)=>{ const x=20+(j+.5)*350/k-c/2; return `<path class="${j<lit?'ok':''}" d="M${x} 16h${c}v36h${-c}zM${x-3} 10h${c+6}v6h${-c-6}zM${x-3} 52h${c+6}v6h${-c-6}z"/>`; }).join('')}</svg>`; }
   const x0=GRAN[1][0], x1=GRAN[7][0], x=x0+(x1-x0)*p, k=GRAN.findIndex((q,j)=>j&&q[0]>=x), [a,b]=[GRAN[k-1],GRAN[k]], y=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]), L=q=>q.map(z=>z.join(' ')).join('L');
   return `<svg class="droga" viewBox="0 0 390 84" preserveAspectRatio="none" aria-hidden="true"><path class="g1" d="M0 44l60-28 44 18 66-32 52 28 58-24 50 22 60-20v76H0z"/><path class="g3" d="M${L(GRAN)}L390 40V84H0z"/><path class="todo" d="M${L([[x,y],...GRAN.slice(k,8)])}"/><path class="walked" d="M${L([GRAN[1],...GRAN.slice(2,k),[x,y]])}"/><path class="tu0" d="M${x} ${y}h.01"/><path class="tu" d="M${x} ${y}h.01"/><path class="flagp" d="M312 20V4"/><path class="flagf" d="M312 4l14 4-14 5z"/></svg>`;
 }

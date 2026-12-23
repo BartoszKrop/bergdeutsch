@@ -24,7 +24,7 @@ function trip(d=today()){
   if(T?.e&&d<=T.e) return out(part(T.d,T.e),`Tydzień ${Math.floor(-days(T.d)/7)+1} z ${Math.ceil((t(T.e)-t(T.d))/DAY/7)}`,T.m||'');
   const k=known(), goal=[50,100,200,300,500,1000,1500,2000,3000,5000].find(x=>x>k)||k; return out(k/goal,String(k),`z ${goal} utrwalonych słówek`);
 }
-// @@HILLS: scena na starcie i na ekranie ukończenia: góry ze szlakiem, w trybie Biznesowym świątynia. Szlak wygładzony (Catmull-Rom)
+// @@HILLS: scena na starcie i na ekranie ukończenia: góry ze szlakiem; tryb Biznesowy nie ma sceny. Szlak wygładzony (Catmull-Rom)
 const TRAIL=(()=>{ const P=[[64,212],[104,204],[128,184],[118,160],[126,140],[146,124],[158,104]], out=[];
   for(let i=0;i<P.length-1;i++) for(let k=0;k<8;k++){ const [a,b,c,d]=[P[i-1]||P[i],P[i],P[i+1],P[i+2]||P[i+1]], u=k/8;
     out.push([0,1].map(z=>.5*(2*b[z]+(c[z]-a[z])*u+(2*a[z]-5*b[z]+4*c[z]-d[z])*u*u+(3*b[z]-a[z]-3*c[z]+d[z])*u*u*u))); }
@@ -39,8 +39,7 @@ function hills(p){
     <path class="g3" d="M0 236v-24l48-20 70 18 74-26 82 30 58-20 58 18v24z"/>
     <polyline class="todo" points="${line(TRAIL)}"/><polyline class="walked" points="${line(TRAIL.slice(0,at+1))}"/><circle class="tu" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"/></g></svg>`;
 }
-const swiatynia=()=>`<svg class="cols" viewBox="0 0 390 236" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle class="s0" cx="195" cy="84" r="82"/><path class="s1" d="M62 94L195 42l133 52z"/><path class="s2" d="M98 89l97-37 97 37z"/><path class="s3" d="M62 94h266v12H62z"/>${[0,1,2,3,4,5,6].map(i=>{ const x=76+i*36.5; return `<path class="s1" d="M${x} 112h18v82h-18zM${x-3} 106h24v7h-24zM${x-3} 192h24v7h-24z"/><path class="s2" d="M${x+11.5} 113h6.5v79h-6.5z"/>`; }).join('')}<path class="s3" d="M62 199h266v9H62z"/><path class="s2" d="M52 208h286v10H52z"/><path class="s1" d="M40 218h310v18H40z"/></svg>`;
-const scene=()=>S.mode==='sgh'?swiatynia():hills(trip().p);
+const scene=()=>hills(trip().p);
 
 /* co jest w dzisiejszym treningu: nazwa i konkret po prawej */
 const STEP_INFO={'cwicz/szyk':'szyk zdania','cwicz/rodzaj':'rodzajniki','cwicz/luki':'luki w zdaniach','cwicz/trenn':'czasowniki rozdzielne',dyktando:'dyktando',liczby:'liczby'};

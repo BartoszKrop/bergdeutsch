@@ -1,6 +1,6 @@
 # Zasady wyglądu
 
-Oba tryby (Codzienny i Biznesowy) mają ten sam układ. Różnią się kolorami i krojem nagłówków, które ustawia `body[data-mode=sgh]`.
+Oba tryby (Codzienny i Biznesowy) mają ten sam układ. Różnią się kolorami, które ustawia `body[data-mode=sgh]`.
 
 ## Trzy poziomy
 1. Karta główna `.lead` (`lead()` w `js/app.js`): najwyżej jedna na ekranie, na górze. To, co najlepiej zrobić teraz, z jednym dużym przyciskiem. Tylko ona ma cień.
@@ -12,17 +12,17 @@ Zwykła treść (tekst, formularz, zadanie) leży w `.card`: ramka, bez cienia.
 ## Kolor
 - Niebieski, różowy i zielony tekst to zawsze der, die, das. Szare, żółte, fioletowe i beżowe tło to zawsze przypadki. Pomarańczowy to liczba mnoga i główny przycisk startu.
 - Kolor działu (`--sec`, ustawiany przez `body[data-sec]`) barwi tylko ikony: Ucz się petrol, Mów oliwkowy, Gry glina, reszta szary. Nigdy nie barwi niemieckich słów.
-- W trybie Biznesowym ikony mają jeden kolor (złoto).
+- W trybie Biznesowym ikony mają jeden kolor (granat).
 
 ## Ikony
 Jeden styl: obrys 1,8, zaokrąglone końce, siatka 24×24, bez wypełnienia i bez emoji. Rysunki są w `js/ikony.js` (`IC`), tam też tabela, który adres ma którą ikonę.
 
 ## Niebo i arkusz (`@@CSS-SWIT`)
-Każdy ekran to obraz u góry i biały arkusz z zaokrąglonymi rogami pod nim. Codzienny („Świt”): niebo i góry. Biznesowy („Świątynia”): granat, złoto i kolumny.
-- Start i ukończenie: duża scena `.hero` (`hills()` albo `swiatynia()` w `js/views/start.js`).
-- Zwykły ekran: nagłówek `.ph` z granią albo kolumnadą (zmienna `--gran`).
-- Ćwiczenie: `droga()` w `js/exercise.js` pokazuje postęp jako szlak albo zapalające się kolumny; górny pasek jest wtedy ukryty.
-Tło strony to `--card`, a `--bg` jest dla pól, kafelków i karty głównej. Kroje: Figtree, w biznesowym nagłówki Spectral (`fonts/`). Przyciski jednolite, bez gradientów.
+Każdy ekran to obraz u góry i biały arkusz z zaokrąglonymi rogami pod nim. Codzienny („Świt”): niebo i góry. Biznesowy: jasnoszare tło, białe karty, granatowe akcenty, bez obrazków i ozdób (`@@CSS-MODE-SGH`).
+- Start i ukończenie: duża scena `.hero` (`hills()`, tylko codzienny, w `js/views/start.js`).
+- Zwykły ekran: nagłówek `.ph` z granią (zmienna `--gran`), w biznesowym sam tekst.
+- Ćwiczenie: `droga()` w `js/exercise.js` pokazuje postęp jako szlak, w biznesowym zwykły pasek; górny pasek jest wtedy ukryty.
+Tło strony to `--card` (w biznesowym `--bg`), a `--bg` jest dla pól, kafelków i karty głównej. Kroje: Figtree w obu trybach (`fonts/`). Przyciski jednolite, bez gradientów.
 
 ## Zadania
 - Luka `___` po odpowiedzi wypełnia się dobrą formą, a grupa z rodzajnikiem dostaje tło przypadku (`wypelnij()` w `js/more.js`), tylko gdy przypadek jest pewny.

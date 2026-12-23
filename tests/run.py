@@ -1000,7 +1000,7 @@ def biznes_swobodny(new):
     app = new(mode='sgh', save={'tests': {'2026-01-01': {'a': [1]*12, 'd': 0, 'before': 900}}, 'rating': 900, 'decayed': '2026-01-01', 'hist': {}})
     assert app.js('S.rating') == 900, 'ranking nie spada w trybie Biznesowym'
     assert not app.page.locator('.hud>span').first.is_visible() and not app.page.locator('#goaltrack').is_visible()
-    app.go('sghstart'); assert app.text('#view .today').strip() == 'Licencjat' and app.page.locator('#view .today a').count() == 0
+    app.go('sghstart'); assert app.text('#view .ph h1').strip() == 'Licencjat' and app.page.locator('#view .ph a, #view .hero, #view .droga').count() == 0
     n = app.js('EXAM.gaps.filter(x=>!x.og).length'); seen = []
     app.go('biznes/lic/luki/losuj'); app.page.wait_for_selector('#nextrand')
     for _ in range(n):
