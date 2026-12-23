@@ -256,7 +256,7 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania konfiguracji przez użytkownika. Bez tego wszystko ma działać lokalnie.
 
-- [ ] N1. Logowanie e-mailem i synchronizacja `S` między urządzeniami (pole `updatedAt`, ostatni zapis wygrywa).
+- [x] N1. Synchronizacja `S` między urządzeniami (Supabase, wspólny kod zamiast e-maila, łączenie zmian zamiast „ostatni wygrywa”): `js/chmura.js`, `docs/supabase.sql`.
 - [ ] N2. Pojedynek na dwóch telefonach: pokój z 4-cyfrowym kodem.
 - [ ] N3. Wspólna liga z innymi osobami z Erasmusa.
 - [ ] N4. Powiadomienia push o serii (FCM; iPhone tylko z apki dodanej do ekranu głównego).

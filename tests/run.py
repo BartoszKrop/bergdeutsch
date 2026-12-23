@@ -1103,6 +1103,94 @@ def tresc_k(new):
     assert app.js("deckWords('kolok').length") >= 150
     assert app.js("deckWords('kolok').every(w=>/\\[.+\\]/.test(w.ex))")
 
+class Baza:
+    """Udawany Supabase: te same reguły co docs/supabase.sql."""
+
+    def __init__(self):
+        self.p = {}
+
+    def podlacz(self, app):
+        app.ctx.route('**/rest/v1/rpc/*', self.obsluz)
+
+    def obsluz(self, route):
+        f = route.request.url.rsplit('bergdeutsch_', 1)[1]
+        a = json.loads(route.request.post_data)
+        if a['kod'] != 'tajny kod':
+            return route.fulfill(status=400, content_type='application/json', body='{"message":"zly_kod"}')
+        w, out = self.p.get(a.get('profil')), None
+        if f == 'lista':
+            out = [{'id': k, 'name': x['name'], 'pin': x['pin'], 'rev': x['rev']} for k, x in self.p.items()]
+        elif f == 'wczytaj':
+            out = [{'data': None if w['rev'] == a['znana'] else json.loads(w['data']), 'rev': w['rev']}] if w else []
+        elif f == 'zapisz':
+            if a['znana'] == 0 and not w:
+                w = self.p[a['profil']] = {'name': a['nazwa'], 'pin': a['pin_'], 'rev': 0}
+            if w and w['rev'] == a['znana']:
+                w['data'] = json.dumps(a['dane'], sort_keys=True); w['rev'] += 1; out = w['rev']
+        elif f == 'pin':
+            w['pin'] = a['pin_']
+        elif f == 'usun':
+            self.p.pop(a['profil'], None)
+        route.fulfill(status=200, content_type='application/json', body=json.dumps(out))
+
+
+@scenario
+def chmura_dwa_urzadzenia(new):
+    b = Baza()
+    a = new(save={'custom': [{'id': 'my:Xtisch', 'deck': 'my', 'de': 'Xtisch', 'pl': 'stół', 'ex': '', 'expl': '', 'plural': ''}]}); b.podlacz(a)
+    a.page.evaluate("addCustom('Xlampe','lampa'); track(5)")
+    # zły kod, potem dobry
+    a.go('wiecej'); a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)")
+    a.page.fill('#chkod', 'zly'); a.click('#chmura form button'); a.page.wait_for_selector('#cherr:not([hidden])')
+    assert 'nie pasuje' in a.text('#cherr'); a.errors.clear()
+    a.page.fill('#chkod', 'tajny kod'); a.click('#chmura form button')
+    a.page.wait_for_function("window.route&&CHMURA.kod==='tajny kod'"); a.page.wait_for_timeout(500)
+    assert b.p['t']['rev'] >= 1 and 'Xlampe' in b.p['t']['data']
+    # drugie urządzenie: kod, kliknięcie profilu, te same postępy
+    c = new(login=False, profiles=[], mode=None); b.podlacz(c)
+    c.click('#login #kod'); c.page.fill('#login [name=k]', 'tajny kod'); c.click('#login .primary')
+    c.page.wait_for_selector('#login [data-u="t"]'); c.click('#login [data-u="t"]')
+    c.page.wait_for_function("window.route&&ME&&ME.id==='t'&&S.custom.some(w=>w.de==='Xlampe')")
+    assert c.js('S.days[today()]') == 5
+    c.page.wait_for_timeout(300); c.js("S.mode='ogolny'; save(); CHMURA.sync()")
+    # równoległa nauka: liczniki się dodają, słówka z obu, usunięte znika
+    a.js("track(3); rate('my:Xlampe',2,true); addCustom('Xstuhl','krzesło'); CHMURA.sync()")
+    c.js("track(4); removeCustom(S.custom.find(w=>w.de==='Xtisch')); addCustom('Xbett','łóżko'); CHMURA.sync()")
+    a.js("CHMURA.sync()")
+    for x in (a, c):
+        assert x.js("S.custom.map(w=>w.de).filter(x=>x[0]==='X').sort().join()") == 'Xbett,Xlampe,Xstuhl', x.js("S.custom.map(w=>w.de).join()")
+        assert x.js('S.days[today()]') == 12, x.js('S.days[today()]')
+        assert x.js("S.srs['my:Xlampe'].reps") == 1 and x.js("!!BY_ID['my:Xbett']&&!BY_ID['my:Xtisch']")
+    r = b.p['t']['rev']; a.js('CHMURA.sync()'); c.js('CHMURA.sync()')
+    assert b.p['t']['rev'] == r, 'bez zmian nic się nie wysyła'
+    # nowsze dane czekają przy starcie
+    c.js("addCustom('Xtuer','drzwi'); CHMURA.sync()"); a.page.reload()
+    a.page.wait_for_function("window.route&&S.custom.some(w=>w.de==='Xtuer')"); a.page.wait_for_timeout(300)
+    # bez połączenia nauka trwa, potem dołącza
+    a.ctx.set_offline(True); a.js("track(1); CHMURA.sync()"); assert a.js('S.days[today()]') == 13
+    a.ctx.set_offline(False); a.errors.clear(); a.js('CHMURA.sync()'); c.js('CHMURA.sync()'); assert c.js('S.days[today()]') == 13
+    # PIN ustawiony na jednym, zapomniany i usunięty na drugim
+    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
+    c.click('#login [data-u="t"]'); c.click('#forgot'); c.page.wait_for_selector('#login', state='detached')
+    assert b.p['t']['pin'] == ''
+    # usunięcie profilu w chmurze nie kasuje go na drugim urządzeniu
+    c.page.wait_for_timeout(300); c.js("CHMURA.usun(ME)"); a.js('CHMURA.sync()')
+    assert a.js('ME.lokalny') is True and a.js("S.custom.filter(w=>w.de[0]==='X').length") == 4
+    a.go('wiecej'); assert 'usunięto z chmury' in a.page.locator('#chstan').text_content()
+    a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); a.click('#chnow'); a.page.wait_for_timeout(300); assert 't' in b.p
+
+
+@scenario
+def chmura_to_samo_imie(new):
+    b = Baza()
+    b.p['x9'] = {'name': 'test', 'pin': '', 'rev': 3, 'data': json.dumps({'v': 7, 'srs': {}, 'custom': [], 'days': {'2026-01-02': 9}, 'met': {}, 'goal': 40, 'xp': 50})}
+    a = new(save={'days': {'2026-01-02': 4, '2026-01-03': 6}}); b.podlacz(a)
+    a.page.goto(a.url + '?n=1#kod=tajny%20kod')
+    a.page.wait_for_function("window.route&&ME.id==='x9'&&S.days['2026-01-02']===9"); a.page.wait_for_timeout(400)
+    assert a.js("S.days['2026-01-03']") == 6 and a.js('S.goal') == 40 and 'kod=' not in a.js('location.href')
+    assert list(b.p) == ['x9'] and '2026-01-03' in b.p['x9']['data']
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     url = serve()
