@@ -697,7 +697,7 @@ def cwiczenie_zdania(new):
 def tryb_trudnosci(new):
     app = new()
     app.go('gramatyka/cwicz'); app.page.wait_for_selector('#cwo button')
-    assert app.js("document.querySelectorAll('.dsw [data-h]').length") == 2
+    assert app.js("document.querySelectorAll('.dsw [data-h]').length") == 3
     app.page.locator('.dsw [data-h="1"]').click(); app.page.wait_for_selector('#cwin')
     assert app.js("!!S.hard") and app.js("document.querySelectorAll('#cwo button').length") == 0
     ans = app.js("CW.cur.kind==='free'?CW.cur.ans:CW.cur.ans.toLowerCase()")
@@ -1419,6 +1419,27 @@ def wlasne_i_foldery(new):
     app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1
     app.go('slowka'); assert app.page.locator(f'a.deck[href="#/slowka/f:{f}"]').count() == 1
     app.js(f"removeFolder('{f}')"); assert app.js("[S.folders.length, S.custom.length, !!S.custom[0].f]") == [0, 1, False]
+
+
+@scenario
+def cale_zdanie(new):
+    app = new(); app.go('gramatyka/przymiotnik/trening'); app.click('#go')
+    assert app.page.locator('#box .dsw [data-h]').count() == 3
+    app.click('#box .dsw [data-h="2"]')
+    assert app.page.locator('#box textarea#ti').count() == 1 and app.js("S.full&&S.hard")
+    zdanie = app.js("document.getElementById('box')._miss.de")
+    assert len(zdanie.split()) > 2 and '_' not in zdanie
+    app.page.fill('#ti', zdanie); app.click('#go')
+    assert 'Dobrze' in app.text('#fb')
+    # ćwiczenie z samym wpisywaniem: jedno słowo / całe zdanie
+    app.go('cwicz/luki')
+    assert app.page.locator('#box .dsw [data-h]').count() == 2 and app.page.locator('textarea#ti').count() == 1
+    app.click('#box .dsw [data-h="1"]'); assert app.page.locator('input#ti').count() == 1 and app.js("!S.full")
+    app.click('#box .dsw [data-h="2"]'); app.page.fill('#ti', 'xyz'); app.click('#go'); assert 'Nie tym razem' in app.text('#fb')
+    app.go('gramatyka/cwicz'); assert app.page.locator('#cwq textarea#ti').count() == 1
+    app.click('#cwq .dsw [data-h="0"]'); assert app.page.locator('#cwo button').count() > 1 and app.js("!S.full&&!S.hard")
+    z = app.js("[zdanieZLuki('<p class=prompt>Ich ___ dich um acht ___. (abholen)</p>','hole … ab').pelne[0], zdanieZLuki('<p class=prompt>___ Tisch</p>','der')]")
+    assert z == ['Ich hole dich um acht ab.', None]
 
 
 @scenario

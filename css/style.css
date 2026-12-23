@@ -270,7 +270,8 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 .gapbtn.unfl{background:#fff3a3;border:1px solid #e0b400;color:#5a4500}
 .gapin{font:inherit;padding:2px 8px;border:2px solid var(--acc);border-radius:8px;background:var(--bg);color:var(--ink);max-width:60vw}
 
-.dsw{max-width:260px;margin:0 0 10px auto}
+.dsw{max-width:260px;margin:0 0 10px auto}.dsw.trzy{max-width:330px}.dsw.trzy button{padding-inline:6px}
+textarea#ti{resize:vertical;width:100%}
 #cwin,#zin{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
 /* telefon: w górnym pasku sama ikona, seria, cel dnia, profil i lupa */
 @media(max-width:480px){.logo .lt{display:none}#top{padding-left:12px;padding-right:12px}.hud{gap:8px}}

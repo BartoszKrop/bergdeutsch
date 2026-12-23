@@ -46,6 +46,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Dawne wspólne słówka (dopisane do talii, migracja v9 w `js/core.js`) | `data/dodatkowe.js` |
 | Ulubione działy gramatyki (gwiazdka) | `js/kompendium.js` `@@GRAM-FAV` |
 | Trening odmiany przymiotników (generator) | `js/przymiotniki.js` `@@ADJ-DRILL` |
+| trzeci poziom „Całe zdanie” w ćwiczeniach z luką (dsw, zdanieZLuki, caleZdanie) | `js/more.js` @@CALE; własne renderery w `js/cwicz.js`, `js/zestaw.js`, `js/przymiotniki.js` |
 | Powtórka na końcu działu gramatyki (5 typów zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js`, `zdania-gram3.js` (`GRAMSENT`, `GRAMTRANS`) |
 | Stosy słówek: codzienne, biznesowe, razem | `js/core.js` `@@PILES`, `data/biznes-talia.js` |
 | Gramatyka: kompendium, kolory, zestawy | `js/kompendium.js`, `js/kolory.js`, `js/zestaw.js` |

@@ -81,8 +81,8 @@
   const plain=de=>de.replace(/^(der|die|das)\s+/i,'');
   // wybór albo wpisanie; w trybie „Trudniej” tam, gdzie wpisywanie ma sens, jest pole tekstowe
   const ask=(box,html,opts,right,end,info,o={})=>{
-    if(o.typed&&S.hard){ typed(box,html,o.models||[right],end,info); dsw(box,()=>ask(box,html,opts,right,end,info,o)); return; }
-    const h=S.hard; S.hard=false; choice(box,html,opts,right,end,info); S.hard=h;
+    if(o.typed&&S.hard){ typed(box,html,o.models||[right],end,info,o.pl); dsw(box,()=>ask(box,html,opts,right,end,info,o)); return; }
+    const h=S.hard,c=S.full; S.hard=S.full=false; choice(box,html,opts,right,end,info,o.pl); S.hard=h; S.full=c;
     if(o.typed) dsw(box,()=>ask(box,html,opts,right,end,info,o));
   };
   const others=(e,field,pool,n=3)=>{
@@ -95,7 +95,7 @@
     mean:(box,e,end,pool)=>ask(box,`<p class="prompt" lang="de">${esc(e.de)} <em class="tag">(${TAGS[e.t].tag})</em></p>${e.ex?`<p class="muted" lang="de">${bold(e)}</p>`:''}`,[e.pl,...others(e,'pl',pool)],e.pl,end,info(e)),
     rev:(box,e,end,pool)=>ask(box,`<p class="prompt">${esc(e.pl)}</p><p class="muted">Jak to powiedzieć w wersji ${TAGS[e.t].name}?</p>`,[e.de,...others(e,'de',pool)],e.de,end,info(e),{typed:true,models:[e.de,plain(e.de)]}),
     gap:(box,e,end,pool)=>{ const i=e.ex.indexOf(e.tgt), s=esc(e.ex.slice(0,i))+'<span class="gap">_____</span>'+esc(e.ex.slice(i+e.tgt.length));
-      ask(box,`<p class="prompt" lang="de">${s}</p><p class="muted">${esc(e.exPl||e.pl)}</p>`,[e.tgt,...others(e,'tgt',pool)],e.tgt,end,info(e),{typed:true}); },
+      ask(box,`<p class="prompt" lang="de">${s}</p><p class="muted">${esc(e.exPl||e.pl)}</p>`,[e.tgt,...others(e,'tgt',pool)],e.tgt,end,info(e),{typed:true,pl:e.exPl}); },
     std:(box,e,end,pool)=>ask(box,`<p class="prompt" lang="de">${esc(e.de)} <em class="tag">(${TAGS[e.t].tag})</em></p><p class="muted">${esc(e.pl)}<br>Jak to brzmi neutralnie, w Hochdeutsch?</p>`,[e.std,...others(e,'std',pool)],e.std,end,info(e),{typed:true,models:[e.std,plain(e.std)]}),
     art:(box,e,end)=>{ const m=e.de.match(/^(der|die|das)\s+(.+)$/i); ask(box,`<p class="prompt" lang="de">___ ${esc(m[2])}</p><p class="muted">${esc(e.pl)} <em class="tag">(${TAGS[e.t].tag})</em></p>`,['der','die','das'],m[1].toLowerCase(),end,info(e),{typed:true}); },
     inf:(box,e,end,pool)=>{ const s=bold(e); ask(box,`<p class="prompt" lang="de">${s}</p><p class="muted">Od jakiego czasownika jest ta forma? (${esc(e.pl)})</p>`,[e.de,...others(e,'de',pool.filter(x=>can.inf(x)))],e.de,end,info(e),{typed:true}); },

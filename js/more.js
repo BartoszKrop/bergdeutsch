@@ -16,11 +16,51 @@ function quizRun({title,back,items,render,miss}){
   };
   draw();
 }
-/* przełącznik Prościej (wybór, klocki) / Trudniej (wpisz sam); zapamiętany w S.hard */
-window.dsw=(host,redo,where='afterbegin')=>{
-  host.insertAdjacentHTML(where,`<div class="seg dsw" role="group" aria-label="Poziom trudności"><button data-h="0" class="${S.hard?'':'on'}" title="Wybierasz z opcji albo układasz z klocków">Prościej</button><button data-h="1" class="${S.hard?'on':''}" title="Wpisujesz samodzielnie">Trudniej</button></div>`);
-  host.querySelectorAll('.dsw [data-h]').forEach(b=>b.onclick=()=>{ const h=b.dataset.h==='1'; if(!!S.hard===h) return; S.hard=h; save(); redo(); });
+/* przełącznik Prościej (wybór, klocki) / Trudniej (wpisz sam) / Całe zdanie; zapamiętany w S.hard i S.full.
+   „Całe zdanie” jest tylko tam, gdzie host ma data-cale (ćwiczenie z luką w zdaniu) */
+window.dsw=(host,redo,where='afterbegin',tylko=false)=>{
+  host.querySelector('.dsw')?.remove();
+  const cale=!!host.closest('[data-cale]')||!!host.querySelector('[data-cale]'), tryb=cale&&S.full?2:S.hard?1:0;
+  /* tylko = ćwiczenie, w którym i tak się wpisuje: zostaje wybór między słowem a całym zdaniem */
+  const lista=[['Prościej','Wybierasz z opcji albo układasz z klocków',0],[tylko?'Jedno słowo':'Trudniej','Wpisujesz samodzielnie',1],...(cale?[['Całe zdanie','Piszesz całe zdanie, nie tylko brakujące słowo',2]]:[])].slice(tylko?1:0);
+  host.insertAdjacentHTML(where,`<div class="seg dsw${cale?' trzy':''}" role="group" aria-label="Poziom trudności">${lista.map(([n,t,i])=>{ const on=tylko?(tryb===2)===(i===2):tryb===i; return `<button data-h="${i}" class="${on?'on':''}" aria-pressed="${on}" title="${t}">${n}</button>`; }).join('')}</div>`);
+  host.querySelectorAll('.dsw [data-h]').forEach(b=>b.onclick=()=>{ const h=+b.dataset.h; if(tryb===h||(tylko&&h===1&&tryb<2)) return; if(!tylko) S.hard=h>0; else if(h===2) S.hard=true; S.full=h===2; save(); redo(); });
 };
+/* @@CALE: „Całe zdanie”. zdanieZLuki() składa pełne zdanie z pytania z luką i dobrych odpowiedzi (null, gdy to nie zdanie),
+   caleZdanie() pyta o nie: widać tłumaczenie, zdanie z luką pod przyciskiem (bez tłumaczenia widać je od razu) */
+function zdanieZLuki(html,right){
+  const d=document.createElement('div'); d.innerHTML=html;
+  const p=d.querySelector('.prompt'); if(!p) return null;
+  p.querySelectorAll('.say,.tag,small').forEach(x=>x.remove());
+  const luka=p.textContent.replace(/\s+/g,' ').trim().replace(/^[^:.!?]*[ąćęłńóśźż][^:.!?]*:\s*/i,'').replace(/\s*\([^)]*\)/g,'');
+  const ile=(luka.match(/_{2,}/g)||[]).length; if(!ile) return null;
+  const pelne=[].concat(right).map(r=>{
+    const cz=ile>1?String(r).split(/\s*(?:…|\.\.\.|\/|,)\s*|\s+/):[r]; if(cz.length!==ile) return null;
+    let i=0; const z=luka.replace(/_{2,}/g,()=>cz[i++]); return z.charAt(0).toUpperCase()+z.slice(1);
+  }).filter(Boolean);
+  return pelne.length&&pelne[0].split(' ').length>2?{luka,pelne}:null;
+}
+function caleZdanie(box,z,pl,end,info,redo,tylko){
+  const luka=`<p class="prompt" lang="de">${esc(z.luka).replace(/_{2,}/g,'<span class="gap">_____</span>')}</p>`;
+  const wsk=pl?.wsk; if(wsk) pl='';
+  box.innerHTML=(pl?`<p class="prompt">${esc(pl)}</p><p class="muted">Napisz całe zdanie po niemiecku.</p><button class="mini" id="podp">Pokaż zdanie z luką</button>`:luka+`<p class="muted">${wsk?esc(wsk)+'<br>':''}Przepisz całe zdanie z uzupełnioną luką.</p>`)+
+    `<textarea id="ti" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Całe zdanie po niemiecku"></textarea><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
+  box._miss={de:z.pelne[0],pl:pl||''};
+  const p=$('#podp',box); if(p) p.onclick=()=>{ p.outerHTML=luka; $('#ti',box).focus(); };
+  const t=$('#ti',box); t.focus();
+  const run=()=>{ if($('#go').disabled||!t.value.trim()) return; $('#go').disabled=true; t.disabled=true;
+    const ok=judge(t.value,z.pelne), m=z.pelne[0];
+    end(ok,(ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>`:modelHTML(closest(t.value,z.pelne),t.value,m))+(info?info():'')); };
+  $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} };
+  dsw(box,redo,'afterbegin',tylko);
+}
+/* ustawia data-cale na karcie i w trybie „Całe zdanie” rysuje pytanie; true = już narysowane */
+function probujCale(box,html,right,pl,end,info,redo,tylko){
+  const z=zdanieZLuki(html,right); box._miss=null;
+  box.toggleAttribute('data-cale',!!z);
+  if(!z||!S.full) return false;
+  caleZdanie(box,z,pl,end,info,redo,tylko); return true;
+}
 /* @@FILL: po odpowiedzi luka ___ w pytaniu wypełnia się dobrą formą, a cała grupa z rodzajnikiem dostaje tło przypadku.
    Przypadek tylko wtedy, gdy jest pewny: stały przyimek albo jednoznaczna forma (dem, einem, einen) */
 const PRZYIM={dat:'aus|bei|mit|nach|seit|von|zu|gegenüber|außer|beim|vom|zum|zur|im|am',akk:'für|durch|gegen|ohne|um|bis'};
@@ -45,9 +85,11 @@ function wypelnij(box,right){
   else f.append(t.slice(0,od),wst,t.slice(dd));
   n.replaceWith(f);
 }
-// @@CHOICE: choice() = pytanie z przyciskami odpowiedzi (.opts)
-const choice=(box,html,opts,right,end,info)=>{
-  if(S.hard){ typed(box,html,[right],end,info); dsw(box,()=>choice(box,html,opts,right,end,info)); return; }
+// @@CHOICE: choice() = pytanie z przyciskami odpowiedzi (.opts); pl = tłumaczenie zdania dla „Całego zdania”
+const choice=(box,html,opts,right,end,info,pl)=>{
+  const znow=()=>choice(box,html,opts,right,end,info,pl);
+  if(probujCale(box,html,right,pl,end,info,znow)) return;
+  if(S.hard){ typed(box,html,[right],end,info,pl); dsw(box,znow); return; }
   const rodz=opts.every(o=>/^(der|die|das)$/.test(o)), krotkie=opts.every(o=>o.length<=13);
   box.innerHTML=html+`<div class="opts ${rodz?'rodz':krotkie?'kr':''}">${(rodz?['der','die','das'].filter(o=>opts.includes(o)):shuffle(opts)).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   $$('[data-o]',box).forEach(b=>press(b,()=>{
@@ -55,13 +97,17 @@ const choice=(box,html,opts,right,end,info)=>{
     $$('[data-o]',box).forEach(x=>{x.disabled=true; if(x.dataset.o===right) x.classList.add('right');});
     const ok=b.dataset.o===right; if(!ok) b.classList.add('wrong'); wypelnij(box,right); end(ok,info?info():'');
   }));
+  if(box.hasAttribute('data-cale')) dsw(box,znow);
 };
-const typed=(box,html,right,end,info)=>{
+const typed=(box,html,right,end,info,pl)=>{
+  const znow=()=>typed(box,html,right,end,info,pl);
+  if(probujCale(box,html,right,pl,end,info,znow,true)) return;
   box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
   const t=$('#ti'); t.focus();
   const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
     end(judge(t.value,right), `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} };
+  if(box.hasAttribute('data-cale')) dsw(box,znow,'afterbegin',true);
 };
 /* słowa do ćwiczeń: najpierw moje i te, które sprawiają kłopot */
 function pick(deck,filter,n){
@@ -74,7 +120,7 @@ const EX={
     const items=pick(deck,w=>/\[/.test(w.ex),10);
     quizRun({title:'Luki',back:'cwicz',items,render:(box,w,end)=>{
       const ans=[...w.ex.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]).join(' ');
-      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>`,[ans],end,()=>say(w.ex));
+      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>`,[ans],end,()=>say(w.ex),w.expl);
     }});
   }},
   szyk:{n:'Szyk zdania',d:'ułóż zdanie z klocków, ćwiczy czasownik na końcu',run:()=>{
@@ -164,7 +210,7 @@ const EX={
     }}); }},
   wstaw:{n:'Wypełniacze',d:'also, halt, doch: wstaw naturalnie',run:()=>{
     quizRun({title:'Wypełniacze',back:'cwicz',items:shuffle(lines(FILLERS)).slice(0,10),render:(box,[q,right,a,b,pl],end)=>
-      choice(box,`<p class="prompt">${esc(q)}</p><p class="muted">${esc(pl)}</p>`,[right,a,b],right,end,()=>`<p class="model">${esc(q.replace('___',right))}</p>`)}); }}
+      choice(box,`<p class="prompt">${esc(q)}</p><p class="muted">${esc(pl)}</p>`,[right,a,b],right,end,()=>`<p class="model">${esc(q.replace('___',right))}</p>`,pl)}); }}
 };
 const VERBS=[['aufstehen','wstawać','stehe auf','bin aufgestanden'],['einkaufen','robić zakupy','kaufe ein','habe eingekauft'],['anrufen','dzwonić','rufe an','habe angerufen'],['mitkommen','iść z kimś','komme mit','bin mitgekommen'],['abholen','odbierać','hole ab','habe abgeholt'],['losgehen','wyruszać','gehe los','bin losgegangen'],['umsteigen','przesiadać się','steige um','bin umgestiegen'],['aussteigen','wysiadać','steige aus','bin ausgestiegen'],['aufräumen','sprzątać','räume auf','habe aufgeräumt'],['einziehen','wprowadzać się','ziehe ein','bin eingezogen'],['vorbereiten','przygotowywać','bereite vor','habe vorbereitet'],['hochladen','wrzucać','lade hoch','habe hochgeladen'],['ausschlafen','wysypiać się','schlafe aus','habe ausgeschlafen'],['zurückfahren','wracać (pojazdem)','fahre zurück','bin zurückgefahren'],['fahren','jechać','fahre','bin gefahren'],['essen','jeść','esse','habe gegessen'],['trinken','pić','trinke','habe getrunken'],['sehen','widzieć','sehe','habe gesehen'],['nehmen','brać','nehme','habe genommen'],['bleiben','zostawać','bleibe','bin geblieben'],['verstehen','rozumieć','verstehe','habe verstanden'],['vergessen','zapominać','vergesse','habe vergessen'],['verlieren','gubić','verliere','habe verloren'],['schreiben','pisać','schreibe','habe geschrieben'],['sprechen','mówić','spreche','habe gesprochen'],['finden','znajdować','finde','habe gefunden'],['studieren','studiować','studiere','habe studiert'],['einschlafen','zasypiać','schlafe ein','bin eingeschlafen']];
 const GRAMMAR_SENT=[['Nie przyjdę, bo jestem chory.','Ich komme nicht, weil ich krank bin.'],['Myślę, że to dobry pomysł.','Ich glaube, dass das eine gute Idee ist.'],['Nie wiem, czy mam dziś czas.','Ich weiß nicht, ob ich heute Zeit habe.'],['Jeśli będzie ładnie, pójdziemy w góry.','Wenn das Wetter schön ist, gehen wir in die Berge.'],['Uczę się, żeby móc z tobą rozmawiać.','Ich lerne, um mit dir sprechen zu können.'],['Zadzwoń, kiedy będziesz w domu.','Ruf an, wenn du zu Hause bist.']].map(([pl,de])=>({pl,de:[de]}));

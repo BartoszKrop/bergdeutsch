@@ -96,7 +96,11 @@
     view.innerHTML=exHead('Zadania z zestawu','gramatyka/zestaw',RUN.i,n)+
       `<div class="card"><p class="prompt" lang="de" style="font-size:1.2em;line-height:1.6">${esc(q.text).replace('___','<b class="gapx">&nbsp;___&nbsp;</b>')}</p>${q.pl?`<p class="muted">${esc(q.pl)}</p>`:''}</div>
       ${S.hard?`<div class="row"><input id="zin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące słowo"></div><div class="row exact"><button class="btn primary" id="zgo">Sprawdź</button></div>`:`<div class="opts">${q.opts.map(o=>`<button class="btn block" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div>`}`;
-    dsw(view.querySelector('.card'),ask,'beforebegin');
+    const card=view.querySelector('.card'), z=zdanieZLuki(`<p class="prompt">${esc(q.text)}</p>`,q.ans); card.toggleAttribute('data-cale',!!z);
+    if(z&&S.full){ $$('#view .card ~ *').forEach(x=>x.remove());
+      return caleZdanie(card,z,q.pl,(ok,fb)=>{ if($('#fb')) return; if(ok) RUN.ok++; else q.bad=true; track(1); emit('answer',ok);
+        panelFb({state:ok,html:fb,onNext:()=>{ RUN.i++; RUN.i<n?ask():done(); }}); },null,ask); }
+    dsw(card,ask,'beforebegin');
     const fin=(ok,b)=>{ if($('#fb')) return; if(ok) RUN.ok++; else q.bad=true;
       $$('[data-o]').forEach(x=>{ x.disabled=true; if(x.dataset.o===q.ans) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
       track(1); emit('answer',ok);

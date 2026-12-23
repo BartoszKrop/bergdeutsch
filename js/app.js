@@ -39,6 +39,7 @@ const finish=(title,body,row)=>`<header class="ph"></header><section class="card
 const missedList=(list,retry)=>list.length?`<section class="card missed"><h2>Do poprawy: ${list.length}</h2><ul class="words">${list.map(x=>`<li><div>${x.mute?'':say(x.de)}<span><b class="${gender(x.de)}">${esc(x.de)}</b>${x.pl?`<br>${esc(x.pl)}`:''}</span></div></li>`).join('')}</ul>${retry?`<button class="btn wide" id="retry">Powtórz te ${list.length===1?'jedno':list.length}</button>`:''}</section>`:'';
 /* co pokazać na liście błędów: z danych pytania, a gdy się nie da, to pytanie i dobra odpowiedź z ekranu (bez głośnika) */
 function missOf(x,box){
+  if(box?._miss) return box._miss;
   if(x?.w?.de) x=x.w;
   if(x&&!Array.isArray(x)&&x.pl){ const de=Array.isArray(x.de)?x.de[0]:x.de||x.inf; if(de) return {de,pl:x.pl}; }
   const q=$('.prompt',box)?.textContent.trim()||'', a=$('.btn.right',box)?.textContent||$('#fb .fb-body b')?.textContent||'';
