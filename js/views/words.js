@@ -11,33 +11,40 @@ const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
 const vSlowka=(id)=>{
   if(id) return vDeck(id);
   const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));
-  const p=pile(), decks=DECKS().filter(d=>d.id!=='my'&&(p!=='biz'||BIZ_DECKS.has(d.id))).map(d=>[d,by[d.id]||[]]);
+  const p=pile(), all=DECKS(), inne=all.filter(d=>d.id.startsWith('p:')), moje=all.filter(d=>d.id.startsWith('f:')), decks=all.filter(d=>d.id!=='my'&&!/^[fp]:/.test(d.id)&&(p!=='biz'||BIZ_DECKS.has(d.id))).map(d=>[d,by[d.id]||[]]);
   const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
   view.innerHTML=head('Słówka','Fiszki z powtórkami rozłożonymi w czasie. Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
   pileSeg()+(due=>`<section class="card lead"><h2>${due?'Do powtórki: '+due:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
   <div class="row decktop"><a class="btn ${due?'primary':''}" href="#/fiszki/due">Powtórki (${due})</a><a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
-  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`+
+  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
+  <h2 class="deckh">Moje foldery</h2>${moje.length?`<div class="list decks">${moje.map(d=>deckRow(d,deckWords(d.id))).join('')}</div>`:'<p class="muted">Folder to Twój własny zestaw fiszek, na przykład z książki albo serialu.</p>'}<button class="btn" id="newf">+ Nowy folder</button>`+
   (busy.length&&p!=='biz'?`<h2 class="deckh">W trakcie</h2><div class="list decks">${busy.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:'')+
   (p==='biz'?`<h2 class="deckh">Talie biznesowe</h2><div class="list decks">${decks.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:DECK_GROUPS.map(([g,name])=>{ const list=decks.filter(([d])=>(d.grupa||'')===g);
     return list.length?`<details class="card deckgroup" data-g="${g}" ${openGroups.has(g)?'open':''}><summary>${name} <small>${list.length}</small></summary><div class="decks">${list.map(([d,ws])=>deckRow(d,ws)).join('')}</div></details>`:''; }).join(''));
+  if(inne.length) view.insertAdjacentHTML('beforeend',`<h2 class="deckh">Słówka innych</h2><p class="muted">Osobno od Twoich. Gwiazdka przy słówku kopiuje je do Twoich.</p><div class="list decks">${inne.map(d=>deckRow(d,deckWords(d.id))).join('')}</div>`);
+  $('#newf').onclick=()=>{ const f=newFolder(); if(f){ S.folder=f; save(); go('slowka/f:'+f); } };
+  CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&location.hash==='#/slowka') route(); }).catch(()=>{});
   $$('.deckgroup').forEach(x=>x.ontoggle=()=>x.open?openGroups.add(x.dataset.g):openGroups.delete(x.dataset.g));
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
     $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie ma. Dodaj w „Moje słówka”.</li>';};
 };
 const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
-  const ws=deckWords(id);
+  const ws=deckWords(id), f=id.startsWith('f:')?id.slice(2):'', moja=id==='my'||!!f;
   view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button></div></details></div>`+
-  (id==='my'?`<form class="card" id="add"><h2>Dodaj słówko</h2><a class="btn primary block" href="#/dodaj">Szybkie dodawanie: wpisz i Enter</a><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
+  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
+  (moja?`<form class="card" id="add"><h2>Dodaj słówko</h2><a class="btn primary block" href="#/dodaj" id="szybko">Szybkie dodawanie: wpisz i Enter</a><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
    <details><summary>Wklej listę (też z Quizleta)</summary><p class="muted">Quizlet: zestaw → ⋯ → Eksportuj → Kopiuj tekst. Wklej tutaj, może być w linii tabulator, „=”, „;” lub „ - ” między niemieckim a polskim.</p><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
-  `<ul class="words">${ws.map(wordRow).join('')||'<li>Pusto. Kliknij dowolne niemieckie słowo w apce, żeby je tu dodać.</li>'}</ul>`;
+  `<ul class="words">${ws.map(wordRow).join('')||`<li>${f?'Ten folder jest jeszcze pusty.':'Pusto. Kliknij dowolne niemieckie słowo w apce, żeby je tu dodać.'}</li>`}</ul>`;
   $('#qz').onclick=()=>{ const t=ws.filter(w=>w.de&&w.pl).map(w=>w.de+'\t'+w.pl).join('\n');
     if(!t) return toast('Ta talia jest pusta.');
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Skopiowane. W Quizlecie: Utwórz → Importuj i wklej.'),()=>prompt('Skopiuj:',t)); };
-  const f=$('#add'); if(f){ f.onsubmit=e=>{e.preventDefault(); if(addCustom(f.de.value,f.pl.value,f.ex.value)){toast('Dodane');vDeck(id);}};
-    $('#bulkGo').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const [a,b,c]=l.split(/\s*[=;|\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&addCustom(a,b,c||'')) n++;}); toast('Dodano: '+n); if(n&&window.syncPush) syncPush(); vDeck(id);};
+  if($('#delf')) $('#delf').onclick=()=>{ if(confirm(`Usunąć folder „${d.name}”? Słówka zostaną w Moich słówkach.`)){ removeFolder(f); go('slowka'); } };
+  if($('#szybko')) $('#szybko').onclick=()=>{ S.folder=f; save(); };
+  const doFolderu=(de,pl,ex)=>{ if(!addCustom(de,pl,ex)) return false; if(f){ const w=S.custom.find(x=>(x.de||x.pl).toLowerCase()===(de.trim()||pl.trim()).toLowerCase()); if(w){ w.f=f; save(); } } return true; };
+  const form=$('#add'); if(form){ form.onsubmit=e=>{e.preventDefault(); if(doFolderu(form.de.value,form.pl.value,form.ex.value)){toast('Dodane');vDeck(id);}};
+    $('#bulkGo').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const [a,b,c]=l.split(/\s*[=;|\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&doFolderu(a,b||'',c||'')) n++;}); toast('Dodano: '+n); if(n&&window.syncPush) syncPush(); vDeck(id);};
     const a=$('#ask'); if(a) a.onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+S.custom.filter(w=>!w.de||!w.pl).map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));
   }
 };

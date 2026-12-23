@@ -170,7 +170,7 @@ function mediaControls(){
 function stopPlay(){ if(!play) return; play.audio?.pause(); clearTimeout(play.t); play.lock?.release?.().catch(()=>{}); play=null; stopSpeak(); }
 const vListen=()=>{
   view.innerHTML=head('Słuchanie','Najpierw polski, pauza na Twoją odpowiedź, potem niemiecki dwa razy. Działa jako tryb słuchawek. Na części telefonów, zwłaszcza iPhonie, wygaszenie ekranu może przerwać czytanie.')+`
-  <div class="card"><label>Co odtwarzać<select id="src"><option value="phr">Rozmówki</option><option value="my">Moje słówka</option><option value="hard">Trudne słówka</option><option value="sent">Zdania</option>${VOCAB.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>
+  <div class="card"><label>Co odtwarzać<select id="src"><option value="phr">Rozmówki</option><option value="my">Moje słówka</option>${S.folders.map(f=>`<option value="f:${f.id}">${esc(f.n)}</option>`).join('')}<option value="hard">Trudne słówka</option><option value="sent">Zdania</option>${VOCAB.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>
   <label>Pauza na odpowiedź (s)<input type="range" id="gap" min="2" max="10" value="4"></label>
   <div class="row"><button class="btn primary" id="go">▶ Start</button><button class="btn" id="st">■ Stop</button></div></div><div class="card center" id="now"><p class="muted">Tu pojawi się to, czego słuchasz.</p></div>`;
   const items=v=> v==='phr'?PHRASES.flatMap(([,t])=>lines(t)) : v==='sent'?SENT.map(s=>[s.de[0],s.pl]) : deckWords(v).filter(w=>w.de&&w.pl).map(w=>[w.de,w.pl]);

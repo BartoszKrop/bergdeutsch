@@ -570,3 +570,10 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
   .ph:has(+#modechip) .back{display:none}
   #view>#modechip{display:flex;justify-content:flex-start;width:100%;min-height:62px;margin:0;padding:0 8px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
 }
+/* foldery fiszek nad polem dodawania */
+.foldery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.foldery .mini.on{background:var(--acc);border-color:var(--acc);color:#fff}
+/* gramatyka: gwiazdka „ulubione” przy dziale */
+.toc:not(.plain) li{display:flex;align-items:center;gap:8px}.toc:not(.plain) li>a:first-child{flex:1;min-width:0}
+.gstar{background:none;border:0;min-width:44px;min-height:44px;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;vertical-align:middle}.gstar.on{color:#e0a100}
+.toc .gcw{display:inline-flex;align-items:center;min-height:36px;width:auto;flex:none;border-bottom:1px solid var(--line)}
+.card.lead .foldery+h2{margin-top:6px}

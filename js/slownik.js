@@ -148,7 +148,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   function renameCustom(w,de){
     const dup=S.custom.find(x=>x!==w&&low(x.de)===low(de));
     if(BY_ID[w.id]===w) delete BY_ID[w.id];
-    if(dup){ S.custom=S.custom.filter(x=>x!==w); if(!dup.pl&&w.pl) dup.pl=w.pl; save(); return dup; }
+    if(dup){ S.custom=S.custom.filter(x=>x!==w); if(!dup.pl&&w.pl) dup.pl=w.pl; if(w.f) dup.f??=w.f; save(); return dup; }
     const id='my:'+de; if(S.srs[w.id]&&id!==w.id){ S.srs[id]??=S.srs[w.id]; delete S.srs[w.id]; }
     w.de=de; w.id=id; BY_ID[w.id]=w; indexWord(w); save(); return w;
   }

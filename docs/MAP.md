@@ -41,6 +41,10 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Niemiecki biznesowy, egzaminy SGH | `js/biznes.js`, dane `data/exam*.js`, `data/mgr*.js` |
 | Losowanie przykładów w trybie Biznesowym | `js/biznes.js` `@@BIZ-RANDOM` (adres `biznes/lic/losuj`, `biznes/lic/luki/losuj`) |
 | Tryb Biznesowy bez celu, serii i punktów | `js/core.js` `@@FREE-MODE` |
+| Foldery fiszek i słówka innych profili (talie `f:` i `p:`) | `js/foldery.js` `@@FOLDERS`; chipsy w `js/dodaj.js`, listy w `js/views/words.js` |
+| Dawne wspólne słówka (dopisane do talii, migracja v9 w `js/core.js`) | `data/dodatkowe.js` |
+| Ulubione działy gramatyki (gwiazdka) | `js/kompendium.js` `@@GRAM-FAV` |
+| Trening odmiany przymiotników (generator) | `js/przymiotniki.js` `@@ADJ-DRILL` |
 | Powtórka na końcu działu gramatyki (5 typów zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js`, `zdania-gram3.js` (`GRAMSENT`, `GRAMTRANS`) |
 | Stosy słówek: codzienne, biznesowe, razem | `js/core.js` `@@PILES`, `data/biznes-talia.js` |
 | Gramatyka: kompendium, kolory, zestawy | `js/kompendium.js`, `js/kolory.js`, `js/zestaw.js` |

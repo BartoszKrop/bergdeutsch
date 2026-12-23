@@ -38,31 +38,38 @@
     if(busy) return; const job=queue.shift(); if(!job) return; busy=true;
     (async()=>{ try{
       const {w,de,sila}=job; if(S.custom.includes(w)){
+        const f=job.f||w.f; let n=w;
         const r=await slowo(de); if(r.state!=='offline'&&job.stare){ w.s=1; if(r.state==='ok'&&r.pl&&w.u) w.pl=''; }
         if(r.state==='none'&&!sila&&!w.pl){ removeCustom(w,false); brak.unshift({de,sug:r.suggest}); }
         /* z listy z tłumaczeniami bierzemy tylko rodzajnik, forma zostaje jak w zestawie */
-        else if(job.para){ if(r.state==='ok'&&r.art&&low(r.title)===bezArt(de)&&!/^(der|die|das) /i.test(de)) renameCustom(w,r.de); delete w.n; }
-        else await zapisz(w,r,de);
+        else if(job.para){ if(r.state==='ok'&&r.art&&low(r.title)===bezArt(de)&&!/^(der|die|das) /i.test(de)) n=renameCustom(w,r.de); delete w.n; }
+        else n=await zapisz(w,r,de);
+        if(f&&n&&S.custom.includes(n)&&folderName(f)&&n.f!==f){ n.f=f; save(); }
       } }catch(e){ console.warn(e); }
       busy=false; draw(); if(queue.length) setTimeout(pump,150); else window.syncPush&&syncPush(); })();
   }
   function enqueue(de,pl='',sila=false){
     de=de.trim().replace(/\s+/g,' '); pl=pl.trim(); if(!de) return false;
-    const jest=wlasne(de); if(jest){ if(pl) jest.pl=pl; info.set(jest.id,{note:'już było'}); naGore(jest); save(); draw(); return true; }
-    const w=wstaw(de,pl); if(!w) return false; if(!pl) info.set(w.id,{note:'sprawdzam…',czeka:true});
-    if(!pl||(!/\s/.test(de)&&/^[A-ZÄÖÜ]/.test(de))) { queue.push({de,w,sila,para:!!pl}); pump(); } return true;
+    const f=folder();
+    const jest=wlasne(de); if(jest){ if(pl) jest.pl=pl; if(f) jest.f=f; info.set(jest.id,{note:f?'już było, teraz w folderze '+folderName(f):'już było'}); naGore(jest); save(); draw(); return true; }
+    const w=wstaw(de,pl); if(!w) return false; if(f){ w.f=f; save(); } if(!pl) info.set(w.id,{note:'sprawdzam…',czeka:true});
+    if(!pl||(!/\s/.test(de)&&/^[A-ZÄÖÜ]/.test(de))) { queue.push({de,w,sila,f,para:!!pl}); pump(); } return true;
   }
   const naGore=w=>{ S.custom=[...S.custom.filter(x=>x!==w),w]; };
-  /* ---------- lista: wszystkie własne słówka, najnowsze u góry ---------- */
+  const folder=()=>folderName(S.folder)?S.folder:'';
+  /* ---------- lista: wszystkie własne słówka (albo z wybranego folderu), najnowsze u góry ---------- */
   const wiersz=w=>{ const i=info.get(w.id)||{}, id=esc(w.id);
-    if(edyt===w.id) return `<li class="dw"><form class="dedit" data-id="${id}"><input name="de" lang="de" value="${esc(w.de)}" aria-label="po niemiecku" autocapitalize="off"><input name="pl" value="${esc(w.pl)}" aria-label="po polsku"><div class="row"><button class="btn primary">Zapisz</button><button type="button" class="btn" data-anuluj>Anuluj</button></div></form></li>`;
+    if(edyt===w.id) return `<li class="dw"><form class="dedit" data-id="${id}"><input name="de" lang="de" value="${esc(w.de)}" aria-label="po niemiecku" autocapitalize="off"><input name="pl" value="${esc(w.pl)}" aria-label="po polsku">${S.folders.length?`<select name="fold" aria-label="folder"><option value="">bez folderu</option>${S.folders.map(f=>`<option value="${f.id}" ${w.f===f.id?'selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}<div class="row"><button class="btn primary">Zapisz</button><button type="button" class="btn" data-anuluj>Anuluj</button></div></form></li>`;
     return `<li class="dw"><button class="dtxt" data-edytuj="${id}" aria-label="Popraw: ${esc(w.de)}"><b lang="de" class="${gender(w.de)}">${esc(w.de)}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<span>${w.pl?esc(w.pl):i.czeka?'…':'bez tłumaczenia'}</span>${i.note||w.u?`<small>${esc(i.note||'tłumaczenie maszynowe')}</small>`:''}</button><button class="dx" data-usun="${id}" aria-label="Usuń ${esc(w.de)}">×</button>
       ${i.alts?.length?`<div class="dalt"><small>Chodziło o inne?</small>${i.alts.map((a,k)=>`<button class="mini" data-alt="${k}" data-id="${id}"><b>${esc(a.de)}</b>${a.pl?' '+esc(a.pl):''}</button>`).join('')}</div>`:''}</li>`; };
   function draw(){
     const b=$('#dbrak'), ul=$('#dlist'); if(!ul) return;
     b.innerHTML=brak.map((x,i)=>`<section class="card dnie"><p><b lang="de">${esc(x.de)}</b>: nie ma takiego słowa w słowniku.${x.sug.length?' Chodziło o:':''}</p>${x.sug.length?`<div class="opts">${x.sug.map((s,k)=>`<button class="btn" data-fix="${esc(goly(s.de))}" data-i="${i}"><b class="${gender(s.de)}">${esc(s.de)}</b>${s.pl?`<small>${esc(s.pl)}</small>`:''}</button>`).join('')}</div>`:''}<div class="row"><button class="mini" data-mimo="${i}">Dodaj mimo to</button><button class="mini" data-pomin="${i}">Pomiń</button></div></section>`).join('');
-    const m=S.custom.filter(w=>w.deck==='my'&&inPile(w)).reverse();
-    ul.innerHTML=m.slice(0,ile).map(wiersz).join('')||'<li class="muted">Tu pojawią się Twoje słówka.</li>';
+    const f=folder(), m=(f?deckWords('f:'+f):S.custom.filter(w=>w.deck==='my'&&inPile(w))).slice().reverse();
+    $('#dfold').innerHTML=[['','Wszystkie'],...S.folders.map(x=>[x.id,x.n])].map(([id,n])=>`<button type="button" class="mini ${id===f?'on':''}" data-f="${id}" aria-pressed="${id===f}">${esc(n)}</button>`).join('')+'<button type="button" class="mini" data-nowy>+ Folder</button>';
+    $('#dnazwa').textContent=f?'Folder '+folderName(f):'Twoje słówka';
+    $('#dgdzie').innerHTML=f?`Nowe słówka trafią do tego folderu. <a href="#/slowka/f:${f}">Fiszki i ćwiczenia z folderu</a>`:'Dotknij słówka, żeby je poprawić. Krzyżyk usuwa.';
+    ul.innerHTML=m.slice(0,ile).map(wiersz).join('')||`<li class="muted">${f?'Ten folder jest jeszcze pusty.':'Tu pojawią się Twoje słówka.'}</li>`;
     $('#dile').textContent=m.length; const wi=$('#dwiecej'); wi.hidden=m.length<=ile;
   }
   const poId=id=>S.custom.find(w=>w.id===id);
@@ -70,8 +77,8 @@
   function page(){
     edyt=''; ile=30;
     view.innerHTML=head('Dodaj słówka','Wpisz w dowolnej formie i Enter. Resztę zrobi słownik.'+(S.mode==='sgh'?' Trafi do słówek biznesowych.':''),'slowka')+
-      `<form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hunde, schönen, ging" aria-label="Słówko po niemiecku"><button class="btn primary">Dodaj</button></form>
-      <div id="dbrak"></div><h2 class="deckh">Twoje słówka <small class="muted" id="dile"></small></h2><p class="muted dpod">Dotknij słówka, żeby je poprawić. Krzyżyk usuwa.</p>
+      `<div class="foldery" id="dfold" role="group" aria-label="Folder"></div><form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hunde, schönen, ging" aria-label="Słówko po niemiecku"><button class="btn primary">Dodaj</button></form>
+      <div id="dbrak"></div><h2 class="deckh"><span id="dnazwa">Twoje słówka</span> <small class="muted" id="dile"></small></h2><p class="muted dpod" id="dgdzie"></p>
       <ul class="words" id="dlist"></ul><button class="btn wide" id="dwiecej" hidden>Pokaż więcej</button>
       <details class="card"><summary>Wklej cały zestaw (np. z Quizleta)</summary><p class="muted">Jedna para w linii. Wybierz, czym jest rozdzielona i która strona jest niemiecka.</p>
         <div class="row"><label>Separator<select id="dsep"><option value="tab">tabulator (Quizlet, Excel)</option><option value="semi">średnik ;</option><option value="eq">znak =</option><option value="dash">myślnik -</option></select></label>
@@ -83,13 +90,14 @@
       $('#dbulk').value.split('\n').forEach(l=>{ if(!l.trim()) return; t++; const [a,b]=l.split(sep).map(x=>(x||'').trim()); const de=pl1?b:a, pl=pl1?a:b; if(de&&enqueue(de,pl||'')) n++; });
       $('#dbulk').value=''; toast(n?`Dodano ${n} z ${t}`:'Nie rozpoznałem separatora'); draw(); if(!queue.length) window.syncPush&&syncPush(); };
     $('#dwiecej').onclick=()=>{ ile+=50; draw(); };
+    $('#dfold').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const id='nowy' in b.dataset?newFolder():b.dataset.f; if(id===null) return; S.folder=id; save(); ile=30; draw(); inp.focus(); };
     $('#dbrak').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=+(b.dataset.i??b.dataset.mimo??b.dataset.pomin), x=brak[i]; brak.splice(i,1); if(b.dataset.fix) enqueue(b.dataset.fix); else if(b.dataset.mimo) enqueue(x.de,'',true); draw(); };
     $('#dlist').onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
       if(d.usun){ const w=poId(d.usun); if(w) usunSlowko(w,()=>{ draw(); window.syncPush&&syncPush(); }); }
       else if(d.edytuj){ edyt=d.edytuj; draw(); $('.dedit [name=pl]')?.focus(); }
       else if('anuluj' in d){ edyt=''; draw(); }
       else if(d.alt){ const w=poId(d.id), a=info.get(d.id)?.alts[+d.alt]; if(!w||!a) return; info.delete(w.id); const n=renameCustom(w,a.de); n.pl=a.pl||''; n.plural=a.plural||''; delete n.u; if(!n.pl) try{ n.pl=fit(n.de,await remote(goly(a.de))); n.u=1; }catch(x){} save(); draw(); window.syncPush&&syncPush(); } };
-    $('#dlist').onsubmit=e=>{ e.preventDefault(); const f=e.target, w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); edyt=''; if(w&&(de||pl)){ info.delete(w.id); const n=de&&de!==w.de?renameCustom(w,de):w; n.pl=pl; delete n.u; delete n.n; save(); } draw(); window.syncPush&&syncPush(); };
+    $('#dlist').onsubmit=e=>{ e.preventDefault(); const f=e.target, w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); edyt=''; if(w&&(de||pl)){ info.delete(w.id); const n=de&&de!==w.de?renameCustom(w,de):w; n.pl=pl; delete n.u; delete n.n; if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); } draw(); window.syncPush&&syncPush(); };
     /* słówka dodane bez internetu */
     S.custom.filter(w=>w.n&&!queue.some(q=>q.w===w)).forEach(w=>{ info.set(w.id,{note:'sprawdzam…',czeka:true}); queue.push({de:w.de,w,sila:true}); });
     /* starsze wpisy z tłumaczeniem maszynowym albo rzeczowniki bez rodzajnika: jedno ponowne sprawdzenie (s:1) */

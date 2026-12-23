@@ -6,7 +6,7 @@ const CHMURA=(()=>{
   const URL_='https://njlchhakwujlnazihoxh.supabase.co', KLUCZ='sb_publishable_hpgqwudCuHB-EBddtS453g_2zuFAJIP';
   const MK='bergdeutsch.chmura', BK=id=>'bergdeutsch.baza.'+id;
   /* ustawienia zależne od urządzenia: zostają na nim */
-  const LOKALNE=['voice','theme','textSize','mode','lastBackup','reminded','tour'];
+  const LOKALNE=['voice','theme','textSize','mode','folder','lastBackup','reminded','tour'];
   const CO=60e3; /* w trakcie nauki wysyłka najwyżej raz na minutę, poza tym przy wyjściu z apki */
   const RAW=PKEY?localStorage.getItem(PKEY):null; /* stan sprzed porządków przy starcie (zamrożenia, spadek rankingu) */
   let M=readJSON(MK,{}), stan='', wisi=null, trwa=null, timer=null, ruszone=false;
@@ -103,7 +103,8 @@ const CHMURA=(()=>{
       if(row?.data){
         const r=row.data; if((r.v||0)>SAVE_V) throw blad('stara'); if((r.v||0)<SAVE_V&&r.srs) migrate(r);
         const baza=wisi&&wisi.id===p.id&&wisi.rev===row.rev&&eq(wisi.dane,r)?r:readJSON(BK(p.id),null);
-        const l=bez(zywy?S:p===ME&&start?JSON.parse(RAW||'{}'):lokal(p)), m=polacz(baza,l,bez(r));
+        const tu=zywy?S:p===ME&&start?JSON.parse(RAW||'{}'):lokal(p); if((tu.v||0)<SAVE_V&&tu.srs) migrate(tu);
+        const l=bez(tu), m=polacz(baza,l,bez(r));
         if(!eq(m,l)){
           if(zywy) wstaw(m); else zapiszLokal(p,m);
           wspolny(p.id,row.rev,bez(r));
@@ -161,6 +162,16 @@ const CHMURA=(()=>{
   const odlacz=()=>{ PROFILES.forEach(p=>localStorage.removeItem(BK(p.id))); M={rev:{}}; zapiszM(); };
   const tekst=e=>TXT[e?.k]||'Nie udało się. Spróbuj jeszcze raz.';
 
+  /* słówka innych profili (bez tych z PIN-em), do nauki w osobnych taliach; kopia zostaje na urządzeniu */
+  let pobrane=0;
+  async function pobierzCudze(){
+    if(!M.kod||!ME||Date.now()-pobrane<5*CO) return false; pobrane=Date.now();
+    const out=[];
+    for(const c of await lista()){ if(c.id===ME.id||c.pin) continue; const [row]=await rpc('wczytaj',{profil:c.id,znana:0})||[]; if(row?.data) out.push({id:c.id,name:c.name,words:wlasneSlowka(row.data)}); }
+    const nowe=JSON.stringify(out); if(nowe===localStorage.getItem(CUDZE_KEY)) return false;
+    localStorage.setItem(CUDZE_KEY,nowe); return true;
+  }
+
   /* ---------- karta w Ustawieniach i start ---------- */
   function karta(){
     $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend',`<section class="card" id="chmura"><h2>Kilka urządzeń</h2>${M.kod?
@@ -182,5 +193,5 @@ const CHMURA=(()=>{
     addEventListener('online',()=>sync());
     if(await sync(true)) lista().catch(()=>{});
   }
-  return {start,sync,lista,dolacz,wejdz,pin,usun,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
+  return {start,sync,pobierzCudze,lista,dolacz,wejdz,pin,usun,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
 })();

@@ -1,6 +1,6 @@
 'use strict';
 /* Synchronizacja materiałów z repozytorium GitHub (opcjonalna).
-   Po wklejeniu własnego tokena (Ustawienia) każdy import (słówka, zdania, luki, dialogi, pytania, teksty) jest zapisywany
+   Po wklejeniu własnego tokena (Ustawienia) każdy import (zdania, luki, dialogi, pytania, teksty) jest zapisywany
    do data/shared/materialy.json w repozytorium, a przy starcie apka wczytuje ten plik. Dzięki temu baza jest wspólna dla urządzeń.
    Token zostaje wyłącznie w pamięci tej przeglądarki (localStorage) i jest wysyłany tylko do api.github.com. */
 (()=>{
@@ -14,7 +14,7 @@
   const settled=x=>x.st?x.st!=='open':!x.u;
   const union=(a,b,k)=>{ const m=new Map(); [...a,...b].forEach(x=>{ if(!x) return; const o=m.get(k(x)); if(!o||(!settled(o)&&settled(x))) m.set(k(x),x); }); return [...m.values()]; };
   const local=()=>({bank:S.bank||[],dialogs:S.dialogs||[],questions:S.questions||[],listenOwn:S.listenOwn||[],reports:S.reports||[],
-    words:(S.custom||[]).filter(w=>w.deck==='my'&&w.de).map(w=>{ const o={de:w.de,pl:w.pl||'',ex:(w.ex||'').replace(/[\[\]]/g,'')}; if(w.u) o.u=1; if(w.b) o.b=w.b; if(w.x) o.x=1; return o; })});
+    words:(S.custom||[]).filter(w=>w.deck==='my'&&w.de&&(w.u||w.x||sharedArr('words').some(s=>String(s.de).toLowerCase()===w.de.toLowerCase()))).map(w=>{ const o={de:w.de,pl:w.pl||'',ex:(w.ex||'').replace(/[\[\]]/g,'')}; if(w.u) o.u=1; if(w.b) o.b=w.b; if(w.x) o.x=1; return o; })});
   const b64e=s=>{ const u=new TextEncoder().encode(s); let b=''; for(let i=0;i<u.length;i+=8192) b+=String.fromCharCode(...u.subarray(i,i+8192)); return btoa(b); };
   const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
   async function gh(method,body){
@@ -36,8 +36,7 @@
       if(w.x){ const i=S.custom.findIndex(x=>lo(x.de)===lo(w.de)); if(i>=0){ S.custom.splice(i,1); save(); } return; }
       const old=w.was&&S.custom.find(x=>lo(x.de)===lo(w.was)), cur=S.custom.find(x=>lo(x.de)===lo(w.de));
       if(old&&old!==cur){ old.de=w.de; old.pl=w.pl||old.pl; old.id='my:'+w.de; delete old.u; if(w.ex) old.ex=w.ex; BY_ID[old.id]=old; save(); return; }
-      if(cur){ if(cur.u&&!w.u){ if(w.pl) cur.pl=w.pl; delete cur.u; save(); } return; }
-      if(!allWords().some(x=>lo(x.de)===lo(w.de))){ addCustom(w.de,w.pl,w.ex||''); const n=S.custom.find(x=>lo(x.de)===lo(w.de)); if(n){ if(w.u) n.u=1; if(w.b) n.b=w.b; else delete n.b; } save(); } });
+      if(cur&&cur.u&&!w.u){ if(w.pl) cur.pl=w.pl; delete cur.u; save(); } });
     sharedArr('reports').forEach(r=>{ const l=(S.reports||[]).find(x=>x.id===r.id); if(l&&l.st!==r.st){ l.st=r.st; save(); } });
     HOOKS_.forEach(f=>f());
   }
@@ -62,7 +61,7 @@
   pull();
   on('render:settings',()=>{
     $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend',`<section class="card"><h2>Synchronizacja z repozytorium</h2>
-      <p class="muted">Wklej token GitHuba (tylko repozytorium bergdeutsch, uprawnienie „Contents: read and write”). Zostaje w tej przeglądarce. Po zapisaniu każdy import trafia też do repozytorium i do innych urządzeń.</p>
+      <p class="muted">Wklej token GitHuba (tylko repozytorium bergdeutsch, uprawnienie „Contents: read and write”). Zostaje w tej przeglądarce. Po zapisaniu importy (zdania, luki, dialogi, pytania) trafiają też do repozytorium. Twoje słówka zostają przy profilu; między urządzeniami przenosi je karta „Kilka urządzeń”.</p>
       <label>Token<input type="password" id="ghtk" autocomplete="off" placeholder="${token()?'zapisany (wpisz nowy, żeby zmienić)':'github_pat_…'}"></label>
       <div class="row"><button class="btn primary" id="ghsave">Zapisz token</button><button class="btn" id="ghnow">Synchronizuj teraz</button>${token()?'<button class="btn" id="ghdel">Usuń token</button>':''}</div></section>`);
     $('#ghsave').onclick=()=>{ const v=$('#ghtk').value.trim(); if(!v) return toast('Wklej token.'); localStorage.setItem(TK,v); toast('Token zapisany.'); $('#ghtk').value=''; };
