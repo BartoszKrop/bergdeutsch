@@ -1293,6 +1293,25 @@ def chmura_to_samo_imie(new):
 
 
 @scenario
+def chmura_auto_kod(new):
+    b = Baza()
+    b.p['x9'] = {'name': 'Ola', 'pin': '', 'rev': 1, 'data': json.dumps({'v': 9, 'srs': {}, 'custom': [], 'days': {}, 'met': {}})}
+    # nowa osoba: sama się łączy, widzi profile i może założyć swój
+    a = new(login=False, profiles=[], mode=None); b.podlacz(a)
+    a.ctx.add_init_script("window.AUTO_KOD='tajny kod'"); a.page.reload()
+    a.page.wait_for_selector('#login [data-u="x9"]')
+    assert a.page.locator('#login #kod').count() == 0
+    # ktoś z dotychczasowym profilem: trafia do chmury bez wpisywania kodu, a po „Odłącz” już nie wraca
+    c = new(); b.podlacz(c)
+    c.ctx.add_init_script("window.AUTO_KOD='tajny kod'"); c.page.reload()
+    c.page.wait_for_function("window.route&&CHMURA.kod==='tajny kod'"); c.page.wait_for_timeout(500)
+    assert 't' in b.p
+    c.go('wiecej'); c.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); c.click('#choff')
+    c.page.reload(); c.page.wait_for_timeout(500)
+    assert not c.js('CHMURA.kod')
+
+
+@scenario
 def randka(new):
     app = new()
     app.go('rozmowki')
