@@ -50,11 +50,11 @@ const gwiazdka=(c,on)=>`<button class="gstar ${on?'on':''}" data-fav="${c.id}" a
 const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a>${on?`<a class="mini gcw" href="#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`:''}${gwiazdka(c,on)}</li>`;
 function index(){
   view.innerHTML=head('Gramatyka','Całe zasady w jednym miejscu. Czytasz, a potem ćwiczysz.')+
-    '<div id="ulub"></div>'+
-    `<a class="btn primary block" href="#/gramatyka/cwicz">Ćwicz: uzupełnij zdania</a><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
-    <section class="card"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
+    `<div class="gbar"><h2 class="deckh" id="ulubh">Ulubione</h2><a class="gsm main" href="#/gramatyka/cwicz">Ćwicz zdania</a></div><div id="ulub"></div><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
+    <section class="card gplain"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
   const draw=()=>{ const q=fold($('#gq').value.trim()), f=ulubione(), hits=CH.filter(c=>q?hay(c).includes(q):!f.includes(c.id));
-    $('#ulub').innerHTML=!q&&f.length?`<h2 class="deckh">Ulubione</h2><ul class="toc fav">${CH.filter(c=>f.includes(c.id)).map(c=>wiersz(c,true)).join('')}</ul>`:'';
+    $('#ulubh').style.visibility=!q&&f.length?'':'hidden';
+    $('#ulub').innerHTML=!q&&f.length?`<ul class="toc fav">${CH.filter(c=>f.includes(c.id)).map(c=>wiersz(c,true)).join('')}</ul>`:'';
     $('#toc').innerHTML=hits.map(c=>wiersz(c,f.includes(c.id))).join('')||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>';
     $$('[data-fav]').forEach(b=>b.onclick=()=>{ przelacz(b.dataset.fav); draw(); }); };
   $('#gq').oninput=draw; draw();
@@ -66,7 +66,10 @@ function chapter(ch){
     `<article class="card prose komp">${secs.map((s,n)=>`<section id="s${n}">${s.title?`<h2>${esc(s.title)}</h2>`:''}${s.html}</section>`).join('')}</article>
     ${ch.links.length?`<section class="card"><h2>Przećwicz</h2><div class="row">${ch.links.map(([n,r])=>`<a class="btn" href="#/${r}">${esc(n)}</a>`).join('')}</div></section>`:''}
     <div class="row between">${prev?`<a class="btn" href="#/gramatyka/${prev.id}">Wstecz: ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#/gramatyka/${next.id}">Dalej: ${esc(next.title)}</a>`:''}</div>`;
-  const star=()=>{ const on=ulubione().includes(ch.id); $('.ph .gstar')?.remove(); $('.ph h1').insertAdjacentHTML('beforeend',gwiazdka(ch,on)); $('.ph .gstar').onclick=()=>{ przelacz(ch.id); star(); }; };
+  /* @@GRAM-HEAD: „Ćwicz” i gwiazdka w jednej linii z podtytułem działu */
+  const sub=$('.ph p'), line=document.createElement('div'); line.className='gline'; (sub||$('.ph h1')).after(line); if(sub) line.append(sub);
+  line.insertAdjacentHTML('beforeend',`<a class="gcta" href="#/gramatyka/${ch.id}/${ch.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`);
+  const star=()=>{ const on=ulubione().includes(ch.id); $('.ph .gstar')?.remove(); line.insertAdjacentHTML('beforeend',gwiazdka(ch,on)); $('.ph .gstar').onclick=()=>{ przelacz(ch.id); star(); }; };
   star();
   $$('[data-j]').forEach(b=>b.onclick=()=>$('#s'+b.dataset.j).scrollIntoView({block:'start'}));
 }

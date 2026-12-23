@@ -115,8 +115,4 @@
   window.adjDrill={make,END};
   const prev=ROUTES.gramatyka;
   ROUTES.gramatyka=(id,a,b)=>id==='przymiotnik'&&a==='trening'?setup():prev(id,a,b);
-  on('routed',(name,args)=>{
-    if(name!=='gramatyka'||args.length!==1||args[0]!=='przymiotnik') return;
-    $('article.komp')?.insertAdjacentHTML('beforebegin',`<section class="card lead"><h2>Trening odmiany</h2><p>Setki zdań do ćwiczenia końcówek, z wyjaśnieniami.</p><a class="btn primary wide" href="#/gramatyka/przymiotnik/trening">Ćwicz odmianę</a></section>`);
-  });
 })();
