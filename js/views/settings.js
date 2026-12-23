@@ -58,3 +58,42 @@ const vSet=()=>{
   $('#reset').onclick=()=>{ if(confirm('Na pewno usunąć wszystkie postępy i własne słówka?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
   emit('render:settings');
 };
+
+/* ================= ZWIJANE SEKCJE USTAWIEŃ ================= */
+// @@SETTINGS-GROUPS: groupSettings() rozkłada karty (dokładane przez różne pliki) do sekcji; wywoływane ostatnie (boot.js)
+const openSettings=new Set();
+document.addEventListener('click',e=>{ const a=e.target.closest?.('a[data-sopen]'); if(a) openSettings.add(a.dataset.sopen); });
+const SGROUPS=[['nauka','Nauka'],['dzwiek','Dźwięk'],['wyglad','Wygląd'],['kopia','Kopia i synchronizacja'],['profil','Profil'],['apka','O aplikacji']];
+const sel=(s)=>view.querySelector(s)?.selectedOptions[0]?.textContent||'';
+function settingsNow(k){
+  if(k==='nauka') return `cel ${S.goal} · ${S.sesLen} min · ${S.mode==='sgh'?'biznesowy':'codzienny'}`;
+  if(k==='dzwiek') return `tempo ${(+S.rate).toFixed(2).replace(/0$/,'')} · głos ${S.voice?S.voice.split(' ')[0]:'automatyczny'}${S.sound?' · dźwięki':''}`;
+  if(k==='wyglad') return sel('#theme');
+  if(k==='kopia') return S.lastBackup>1?'ostatnia kopia '+new Date(S.lastBackup).toLocaleDateString('pl-PL',{day:'numeric',month:'short'}):'brak kopii';
+  if(k==='profil') return (ME?.name||'')+(ME?.pin?' · z PIN-em':'');
+  return view.querySelector('#ver')?.textContent.replace('Wersja ','')||'';
+}
+const paintSettings=()=>view.querySelectorAll('.sgroup').forEach(d=>{ const s=d.querySelector('summary small'); if(s) s.textContent=settingsNow(d.dataset.s); });
+function groupSettings(){
+  const $v=s=>view.querySelector(s), card=s=>$v(s)?.closest('section'), label=s=>$v(s)?.closest('label');
+  const main=card('#goal'); if(!main) return;
+  const where=new Map(), put=(k,...els)=>els.forEach(el=>el&&!where.has(el)&&where.set(el,k));
+  put('wyglad',label('#theme'));
+  put('dzwiek',label('#rate'),label('#voice'),label('#auto'),label('#snd'),$v('[data-say^="Grüezi"]'));
+  put('nauka',label('#goal'),label('#seslen'),card('#modebtn'),card('#newN'),card('#remind'),card('a[href="#/import"]'));
+  put('kopia',card('#imp'),card('#ghtk'));
+  put('profil',card('#out'));
+  const foot=document.createElement('div'); foot.className='row center sfoot';
+  ['#out','#delme'].forEach(s=>{ const b=$v(s); if(b){ b.classList.remove('primary'); foot.append(b); } });
+  const rest=[...view.querySelectorAll(':scope>section,:scope>#ver')].filter(x=>x!==main&&!where.has(x));
+  put('apka',...rest);
+  const groups=SGROUPS.map(([k,name])=>{ const d=document.createElement('details'); d.className='card sgroup'; d.dataset.s=k; d.open=openSettings.has(k);
+    d.innerHTML=`<summary><span>${name}</span><small></small></summary><div></div>`; d.ontoggle=()=>d.open?openSettings.add(k):openSettings.delete(k); return d; });
+  where.forEach((k,el)=>{ if(el.tagName==='SECTION') el.classList.remove('card'); });
+  /* w obrębie sekcji kolejność jak w tabeli powyżej */
+  groups.forEach(d=>{ const body=d.lastElementChild; where.forEach((k,el)=>{ if(k===d.dataset.s) body.append(el); }); if(body.children.length) view.append(d); });
+  main.remove(); if(foot.children.length) view.append(foot);
+  view.onchange=paintSettings; paintSettings();
+}
+on('route',()=>{ view.onchange=null; });
+

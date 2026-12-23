@@ -371,3 +371,16 @@ body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:calc(var(
 .deckgroup>summary small{color:var(--mut);font-weight:400}
 .deckgroup>summary::after{content:"▸";margin-left:8px;color:var(--mut)}.deckgroup>summary small{margin-left:auto}
 .deckgroup[open]>summary::after{content:"▾"}
+
+/* @@CSS-SETTINGS: zwijane sekcje Ustawień */
+.card.sgroup{margin-bottom:8px;padding-top:6px;padding-bottom:6px}
+.sgroup>summary{min-height:48px;display:flex;align-items:center;gap:10px;font-weight:650;cursor:pointer;list-style:none}
+.sgroup>summary::-webkit-details-marker{display:none}
+.sgroup>summary small{margin-left:auto;font-weight:400;color:var(--mut);text-align:right;min-width:0}
+.sgroup>summary::after{content:"▸";color:var(--mut)}.sgroup[open]>summary::after{content:"▾"}
+.sgroup>div>*{margin:10px 0}
+.sgroup>div>section{border-top:1px solid var(--line);padding:12px 0 0}
+.sgroup>div>section:first-child{border-top:0;padding-top:0}
+.sgroup h2{font-size:1rem;margin-bottom:6px}
+.sfoot{margin-top:18px}
+

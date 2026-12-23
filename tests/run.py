@@ -307,6 +307,7 @@ def start(new):
     assert box['y'] + box['height'] < 844 - 70, 'karta Dziś nie mieści się nad paskiem'
     assert app.page.locator('#status').count() == 1 and app.page.locator('.tiles3 a').count() == 3
     app.go('wiecej')
+    app.click('.sgroup[data-s=nauka]>summary')
     app.page.select_option('#seslen', '10')
     app.go('start')
     assert 'ok. 10 min' in app.text('.today') and 'Dialog' not in app.text('.today')
@@ -355,6 +356,23 @@ def slowka_grupy(new):
     app.go('slowka')
     assert 'W trakcie' in app.text('#view') and app.page.locator('.deckgroup[data-g=gory][open]').count() == 1
     assert app.js("DECKS().filter(d=>d.id!=='my'&&!d.grupa).length") < 12
+
+
+@scenario
+def ustawienia_sekcje(new):
+    app = new()
+    app.go('wiecej')
+    names = app.js("[...document.querySelectorAll('.sgroup>summary>span')].map(x=>x.textContent)")
+    assert names == ['Nauka', 'Dźwięk', 'Wygląd', 'Kopia i synchronizacja', 'Profil', 'O aplikacji'], names
+    assert app.page.locator('.sgroup[open]').count() == 0
+    box = app.page.locator('.sfoot').bounding_box()
+    assert box['y'] + box['height'] < 844 - 61, 'zwinięte Ustawienia na jednym ekranie'
+    assert app.js("document.querySelector('.sfoot #out')!==null && !document.querySelector('.sfoot .primary')")
+    assert 'cel 30' in app.text('.sgroup[data-s=nauka]>summary')
+    app.click('.sgroup[data-s=nauka]>summary'); app.page.fill('#goal', '40'); app.page.press('#goal', 'Tab')
+    assert 'cel 40' in app.text('.sgroup[data-s=nauka]>summary') and app.js('S.goal') == 40
+    app.go('start'); app.go('wiecej')
+    assert app.page.locator('.sgroup[data-s=nauka][open]').count() == 1
 
 
 @scenario
@@ -781,7 +799,7 @@ def tryb_nauki(new):
     app.go('slucha'); assert app.page.locator('#view a.ptile[href$="/nagr"]').count()==1
     app.go('pisemna'); assert app.page.locator('#view a.ptile').count()==3
     app.go('biznes/lic'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
-    app.go('wiecej'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
+    app.go('wiecej'); app.click('.sgroup[data-s=nauka]>summary'); app.click('#lvseg [data-lv=mgr]'); assert app.js('S.sghLv')=='mgr'
     app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
     app.go('profil')
     assert '⇄' in app.text('#modechip')

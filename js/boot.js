@@ -6,5 +6,6 @@
   on('render:settings',()=>{ view.insertAdjacentHTML('beforeend','<p class="muted center" id="ver"></p>'); paint(); });
   fetch('sw.js',{cache:'no-cache'}).then(r=>r.text()).then(t=>{ const m=/bergdeutsch-v(\d+)/.exec(t); if(m){ ver='v'+m[1]; paint(); } }).catch(()=>{});
 })();
+on('render:settings',groupSettings);
 route();
 remindTick();
