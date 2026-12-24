@@ -54,13 +54,14 @@ def opis(s):
 
 # ---------- wczytanie ----------
 DP, PD = freedict('deu-pol'), freedict('pol-deu')
-G = {}; FN = collections.defaultdict(set); PRZYM = {}               # PRZYM: rzeczownik odmieniany jak przymiotnik (Deutscher → der Deutsche)
+BEZ = set(); G = {}; FN = collections.defaultdict(set); PRZYM = {}               # PRZYM: rzeczownik odmieniany jak przymiotnik (Deutscher → der Deutsche)
 for r in csv.DictReader(open(next(DANE.glob('gn/*/german_nouns/nouns.csv')), encoding='utf8')):
     w = r['lemma']; g = r['genus'] or r['genus 1']; mn = r['nominativ plural'] or r['nominativ plural 1']; lp = r['nominativ singular'] or r['nominativ singular 1']
     if ' ' in w or w.startswith('-'): continue
     slaba = r.get('nominativ singular schwach', '')
     if slaba and slaba != w: PRZYM[w] = slaba
-    if re.search('Toponym|Vorname|Nachname|Eigenname', r['pos']): G.setdefault(w, ('', '')); continue   # nazwy własne bez rodzajnika
+    # nazwy własne: Berlin, Hans bez rodzajnika, ale die Schweiz, der Rhein, die USA z rodzajnikiem
+    if re.search('Vorname|Nachname', r['pos']) and 'Toponym' not in r['pos'] or 'Toponym' in r['pos'] and g == 'n': BEZ.add(w)
     if w not in G and (g in ('m', 'f', 'n') or (mn and not lp)): G[w] = (g if g in ('m', 'f', 'n') else 'p', '' if mn == w and g not in ('m', 'f', 'n') else mn)
     for k, v in r.items():
         if v and k not in ('lemma', 'pos') and not k.startswith('genus') and v != w: FN[v].add(w)
@@ -73,6 +74,7 @@ for a, b in PRZYM.items():
 
 
 def rodzaj(w, g=''):
+    if w in BEZ: return ('', '')
     if w in G: return (g or G[w][0], G[w][1])
     for i in range(2, len(w) - 3):              # złożenie: rodzaj i liczba mnoga ostatniego członu
         k = KON_L.get(low(w[i:]))
