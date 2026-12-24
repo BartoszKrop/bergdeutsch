@@ -16,16 +16,16 @@ ASR|n|||26|ASR
 AU-Bescheinigung|n|f|AU-bescheinigungen|33|zwolnienie lekarskie=Krankenschein
 AV-Receiver|n|m|AV-receiver|31|amplituner
 AWZ|n|||22|WSE
-Aa|n|||38|Aa
+Aa|n|f||38|Aa
 Aa machen|o|||38|robić kupę
 Aa-Lava|n|f|Aa-Laven|32|aa
-Aachen|n|||43|Akwizgran,Aachen
+Aachen|n|n||43|Akwizgran,Aachen
 Aachener|n|m|=|36|akwizgrański;akwizgrańczyk
 Aachenerin|n|f|Aachenerinnen|0|akwizgranka
 Aad|n|f|Aaden|18|sroka
 Aak|n|n|Aake|18|aak
 Aakerbeere|n|f|Aakerbeeren|0|jeżyna,ostrężyna
-Aal|n|||32|węgorz
+Aal|n|m|Aale|32|węgorz
 Aalbeere|n|f|Aalbeeren|0|czarna porzeczka
 Aalborg|n|n|Aalborge|24|Aalborg
 Aalbutt|n|m|Aalbutte|0|szkarłacica
@@ -44,7 +44,7 @@ Aalraupe|n|f|Aalraupen|0|miętus=Quappe
 Aalreuse|n|f|Aalreusen|0|więcierz na węgorze
 Aalsuppe|n|f|Aalsuppen|0|zupa z węgorza,zupa węgorzowa
 Aaltierchen|n|n|=|0|węgorek octowy
-Aar|n|||27|orzeł=Adler
+Aar|n|m|Aare|27|orzeł=Adler
 Aarau|n|n||35|Aarau
 Aare|n|f||29|Aare,Aara
 Aargau|n|m||34|Argowia
@@ -52,7 +52,7 @@ Aargauer|n|m|=|30|argowijski
 Aarhus|n|n||26|Aarhus
 Aaron|n|||38|Aaron
 Aarskog-Syndrom|n|n||0|dysplazja twarzowo-genitalna,zespół Aarskoga,zespół Aarskoga-Scotta
-Aas|n|||32|ścierwo,padlina=Kadaver;ścierwo;ścierwo,drań,kanalia;przynęta
+Aas|n|n|Aase|32|ścierwo,padlina=Kadaver;ścierwo;ścierwo,drań,kanalia;przynęta
 Aase-Syndrom|n|n||16|niedokrwistość Blackfana-Diamonda,wrodzona niedokrwistość hipoplastyczna
 Aasfliege|n|f|Aasfliegen|0|mucha plujka,ścierwica mięsówka;plujkowate
 Aasfresser|n|m|=|22|padlinożerca,nekrofag,trupojad
@@ -63,7 +63,7 @@ Aaskrähe|n|f|Aaskrähen|12|wrona czarna,czarnowron,wroniec
 Aaskäfer|n|m|=|11|omarlica
 Aast|n|n|Äster|0|chytrus
 Aasvogel|n|m|Aasvögel|0|ptak padlinożerny
-Aba|n|||33|aba,abaja
+Aba|n|f|Abas|33|aba,abaja
 Abacavir|n|||10|abakawir
 Abachum|n|||0|Abachum
 Abacus|n|||20|abakus,abakus
@@ -74,7 +74,7 @@ Abaisse|n|f|Abaissen|0|baza do ciasta
 Abaka|n|m||0|abaka,manila
 Abakafaser|n|f|Abakafasern|0|abaka
 Abakan|n|m||15|Abakan
-Abakus|n|||22|abakus,liczydło;abakus
+Abakus|n|m|Abakusse|22|abakus,liczydło;abakus
 Abalienation|n|f|Abalienationen|0|abalienacja
 Abalone|n|f|Abalonen|16|słuchotka
 Abandon|n|m|Abandons|18|abandon
@@ -82,7 +82,7 @@ Abarbeitung|n|f||25|wykonywanie,realizowanie;opracowanie;pomniejszanie
 Abarbeitungsgeschwindigkeit|n|f|Abarbeitungsgeschwindigkeiten|0|czas realizacji
 Abarognose|n|||0|abarognozja
 Abarognosis|n|f||0|abarognozja
-Abart|n|||23|odmiana,wariant=Variante
+Abart|n|f|Abarten|23|odmiana,wariant=Variante
 Abartigkeit|n|f|Abartigkeiten|22|zboczenie,dewiacja,nienormalność,wynaturzenie=Perversion,Perversität
 Abasa|n|||0|Abaza
 Abashiri|n|n||0|Abashiri
@@ -149,7 +149,7 @@ Abecedarius|n|m|Abecedarii|0|abecedariusz
 Abel|n|||36|Abel
 Abelard|n|||17|Abelard
 Abelsonit|n|||0|abelsonit
-Abend|n|||53|wieczór
+Abend|n|m|Abende|53|wieczór
 Abendblatt|n|n|Abendblätter|31|dziennik wieczorny,gazeta wieczorna
 Abendbrot|n|n|Abendbrote|32|kolacja=Abendessen
 Abenddämmerung|n|f|Abenddämmerungen|28|zmierzch,zmrok
@@ -376,7 +376,7 @@ Absturz|n|m|Abstürze|39|rozbić;awaria,zawiesić
 Absurdität|n|f|Absurditäten|30|absurd,absurdalność,nonsens,bezsens
 Abszess|n|m|Abszesse|25|absces,ropień
 Abszisse|n|f|Abszissen|18|odcięta=x-Achse
-Abt|n|||40|opat,igumen,ihumen
+Abt|n|m|Äbte|40|opat,igumen,ihumen
 Abtei|n|f|Abteien|35|opactwo
 Abteil|n|n|Abteile|33|przedział
 Abteilung|n|f|Abteilungen|46|dział=Referat;oddział
@@ -407,7 +407,7 @@ Abyssalregion|n|f||0|abisal,abysal,strefa abisalna
 Abzeichen|n|n|=|35|odznaka
 Abzeichnung|n|f|Abzeichnungen|14|odznaka
 Abziehstein|n|m|Abziehsteine|0|osełka
-Abzug|n|||40|spust
+Abzug|n|m|Abzüge|40|spust
 Abzweig|n|m|Abzweige|30|odgałęzienie
 Abzweigung|n|f|Abzweigungen|32|odgałęzienie,odnoga,rozwidlenie,rozgałęzienie=Verzweigung,Gabelung,Abbiegung
 Abänderung|n|f|Abänderungen|27|zmiana=Änderung,Veränderung;klimakterium
@@ -440,7 +440,7 @@ Acheiropoieton|n|n|Acheiropoieta|0|acheiropita,acheiropoieta,achiropita
 Achilles|n|||32|achillesowy
 Achillesferse|n|f|Achillesfersen|25|pięta Achillesa,pięta achillesowa
 Achillessehne|n|f|Achillessehnen|28|ścięgno Achillesa
-Achim|n|||37|Achim,Chimek
+Achim|n|m||37|Achim,Chimek
 Acholie|n|f||0|acholia
 Achondrit|n|||0|achondryt
 Achondroplasie|n|f|Achondroplasien|12|achondroplazja
@@ -451,7 +451,7 @@ Achromatin|n|n||0|achromatyna
 Achromatismus|n|m|Achromatismen|0|achromatyzm,achromatyczność
 Achromatopsie|n|f|Achromatopsien|0|achromatopsja,achromatyzm
 Achse|n|f|Achsen|40|oś;łodyga
-Achsel|n|||27|pacha;ramię
+Achsel|n|f|Achseln|27|pacha;ramię
 Achselhöhle|n|f|Achselhöhlen|25|pacha
 Achselschnur|n|f|Achselschnüre|0|sznur
 Acht|n|f|Achten|50|uwaga;ósemka;banicja
@@ -502,7 +502,7 @@ Acker-Schachtelhalm|n|m|Acker-schachtelhalme|20|skrzyp polny
 Ackerbau|n|m||34|rolnictwo=Landwirtschaft
 Ackerfräse|n|f|Ackerfräsen|0|kultywator
 Ackergauchheil|n|m|Ackergauchheile|0|kurzyślad polny
-Ackermann|n|||35|oracz
+Ackermann|n|m|Ackermänner|35|oracz
 Ackerröte|n|f||0|rolnica pospolita
 Ackerschachtelhalm|n|m|Ackerschachtelhalme|13|skrzyp polny
 Ackerschotendotter|n|m|=|0|pszonak drobnokwiatowy
@@ -525,7 +525,7 @@ Actionfilm|n|m|Actionfilme|28|film akcji
 Actionpainting|n|n||0|action painting,akcjonizm
 Acyl|n|n|Acyle|16|acyl
 Ad-hoc-Bildung|n|f|Ad-hoc-Bildungen|34|okazjonalizm=Okkasionalismus,Augenblicksbildung,Gelegenheitsbildung
-Ada|n|||32|Ada
+Ada|n|f||32|Ada
 Adagio|n|n|Adagios|29|adadżio
 Adalbert|n|||32|Adalbert,Błogosław;Wojciech
 Adam|n|||44|Adam
@@ -581,7 +581,7 @@ Adjektivierung|n|f|Adjektivierungen|0|adiektywizacja
 Adjutant|n|m|Adjutanten|30|adiutant
 Adjuvans|n|n|Adjuvanzien|17|adiuwant,adjuwant
 Adlatus|n|m|Adlaten|19|adlatus
-Adler|n|||42|orzeł=Aar;Orzeł
+Adler|n|m|=|42|orzeł=Aar;Orzeł
 Adler-|n|||42|orlicki
 Adlerfarn|n|m|Adlerfarne|14|orlica
 Adlergebirge|n|n||12|Góry Orlickie
@@ -1014,7 +1014,7 @@ Aleukämie|n|f|Aleukämien|0|aleukemia
 Aleurolith|n|m|Aleurolithe|0|aleuryt
 Aleurometer|n|n|=|0|aleurometr
 Aleuron|n|n||0|aleuron
-Alex|n|||43|Alek
+Alex|n|m||43|Alek
 Alexander|n|||47|Aleksander
 Alexandra|n|||38|Aleksandra
 Alexandria|n|n||33|Aleksandria=Alexandrien
@@ -1030,7 +1030,7 @@ Alfenid|n|n||0|alfenid
 Alfons|n|||36|Alfons
 Alfred|n|||43|Alfred
 Alfreda|n|||13|Alfreda
-Alge|n|||27|glon,alga
+Alge|n|f|Algen|27|glon,alga
 Algebra|n|f|Algebren|33|algebra
 Algerien|n|n||37|Algieria
 Algerier|n|m|=|30|Algierczyk
@@ -1046,7 +1046,7 @@ Algonkin|n|m|=|17|algonkiński
 Algorithmus|n|m|Algorithmen|37|algorytm
 Alias|n|n|Aliasse|38|alias
 Alibi|n|n|Alibis|34|alibi
-Alija|n|||19|alija
+Alija|n|f|Alijot|19|alija
 Alimentation|n|f|Alimentationen|19|alimentacja
 Alimente|n|n||26|alimenty
 Alina|n|||33|Alina
@@ -1165,7 +1165,7 @@ Alprazolam|n|||19|alprazolam
 Alptraum|n|m|Alpträume|35|koszmar=Albtraum
 Alraune|n|f|Alraunen|22|alrauna
 Alraunen|n|n||14|mandragora
-Alt|n|||52|alt;Aluta
+Alt|n|m|Alte|52|alt;Aluta
 Altai|n|m||25|Ałtaj;Ałtaj,Republika Ałtaju;Kraj Ałtajski
 Altar|n|m|Altäre|39|ołtarz
 Altarraum|n|m|Altarräume|28|prezbiterium
@@ -1221,7 +1221,7 @@ Aluminiumsulfat|n|n|Aluminiumsulfate|15|siarczan glinu
 Alunit|n|m|Alunite|12|ałunit
 Alwernia|n|||0|Alwernia
 Alzen|n|||15|Hałcnów
-Alzheimer|n|||36|choroba Alzheimera,alzheimer
+Alzheimer|n|m||36|choroba Alzheimera,alzheimer
 Alzheimerkrankheit|n|f||12|choroba Alzheimera
 Amadeus|n|||34|Amadeusz,Amedeusz
 Amagasaki|n|n||10|Amagasaki
@@ -1281,7 +1281,7 @@ Amethyst-|n|||26|ametystowy
 Ametropie|n|f|Ametropien|10|ametropia
 Amga|n|||0|Amga
 Amharisch|n|n||20|amharski,język amharski
-Ami|n|||36|Amerykaniec,amerykaniec
+Ami|n|m|Amis|36|Amerykaniec,amerykaniec
 Amiant|n|m|Amiante|0|amiant,azbest amfibolowy
 Amid|n|n|Amide|22|amid
 Amidismus|n|m|Amidismen|0|amidyzm
@@ -1295,7 +1295,7 @@ Amische|n|m|Amischen|18|amisz;amisze
 Amitabha-Buddhismus|n|m||16|amidyzm
 Amitose|n|f|Amitosen|0|amitoza,podział amitotyczny
 Amman|n|n||29|Amman
-Amme|n|||30|mamka
+Amme|n|f|Ammen|30|mamka
 Ammenmärchen|n|n|=|24|bajka dla grzecznych dzieci,bajeczka,bujda
 Ammon|n|m||27|Amon
 Ammoniak|n|n||32|amoniak
@@ -1559,7 +1559,7 @@ Angsthase|n|m|Angsthasen|23|tchórz=Hasenfuß
 Angstreise|n|f|Angstreisen|0|bad trip
 Angststörung|n|f|Angststörungen|27|zaburzenia lękowe
 Anguilla|n|n||23|Anguilla
-Anhalt|n|||43|Anhalt
+Anhalt|n|m|Anhalte|43|Anhalt
 Anhalter|n|m|=|33|autostopowicz
 Anhalterin|n|f|Anhalterinnen|18|autostopowiczka
 Anhang|n|m|Anhänge|39|załącznik=Anlage,Nachtrag,Beilage
@@ -1617,7 +1617,7 @@ Anmeldegebühr|n|f|Anmeldegebühren|20|wpis
 Anmeldung|n|f|Anmeldungen|42|rejestracja,meldunek=Eintragung
 Anmerkung|n|f|Anmerkungen|39|adnotacja
 Anmut|n|f||32|powab=Grazie,Liebreiz
-Anna|n|||46|Anna
+Anna|n|f|=|46|Anna
 Annaberg|n|||29|Góra Chełmska
 Annahme|n|f|Annahmen|43|przyjęcie;przypuszczenie
 Annalen|n|p||32|annały
@@ -1677,7 +1677,7 @@ Anselm|n|||33|Anzelm
 Anselmus|n|||18|Anzelm
 Ansetztraufe|n|f|Ansetztraufen|0|rzygacz
 Anshelm|n|m|Anshelme|16|Anzelm
-Ansicht|n|f|Ansichten|46|opinia,pogląd=Meinung,Gutachten,Auffassung,Anschauung;zdanie
+Ansicht|n|f|Ansichten|46|opinia,pogląd=Meinung,Auffassung,Gutachten,Anschauung;zdanie
 Ansichtskarte|n|f|Ansichtskarten|27|widokówka
 Ansiedlung|n|f|Ansiedlungen|35|siedlisko
 Ansinnen|n|n|=|31|prośba,pretensja
@@ -1917,7 +1917,7 @@ Apennin|n|m||23|Apeniny=Apenninen
 Apenninen|n|m|=|19|Apeniny=Apennin
 Apenrade|n|f|Apenraden|19|Aabenraa
 Aperitif|n|m|Aperitifs|28|aperitif
-Apfel|n|||40|jabłko;jabłko,jabłoń
+Apfel|n|m|Äpfel|40|jabłko;jabłko,jabłoń
 Apfel fällt nicht weit vom Stamm|n|m|Apfel fällt nicht weit vom stämme|37|niedaleko pada jabłko od jabłoni
 Apfel-|n|||40|jabłoniowy
 Apfelbaum|n|m|Apfelbäume|30|jabłoń
@@ -1930,7 +1930,7 @@ Apfelgarten|n|m|Apfelgärten|15|sad jabłoniowy
 Apfelgelee|n|n|Apfelgelees|12|galaretka jabłkowa
 Apfelkern|n|m|Apfelkerne|14|pestka jabłka
 Apfelkuchen|n|m|=|30|jabłecznik,szarlotka
-Apfelrest|n|m|Apfelreste|0|ogryzek
+Apfelrest|n|f||0|ogryzek
 Apfelsaft|n|m|Apfelsäfte|32|sok jabłkowy
 Apfelsaftkonzentrat|n|n|Apfelsaftkonzentrate|0|koncentrat jabłkowy
 Apfelsine|n|f|Apfelsinen|20|pomarańcza
@@ -2015,7 +2015,7 @@ Apposition|n|f|Appositionen|16|apozycja
 Aprikose|n|f|Aprikosen|25|morela
 Aprikosenbaum|n|m|Aprikosenbäume|10|morela
 Aprikosenmarmelade|n|f|Aprikosenmarmeladen|16|dżem morelowy
-April|n|||51|kwiecień
+April|n|m|Aprile|51|kwiecień
 Aprilscherz|n|m|Aprilscherze|29|prima aprilis,żart primaaprilisowy
 Apriorismus|n|m||12|aprioryzm
 Apside|n|||14|apsyda=Apsis
@@ -2078,7 +2078,7 @@ Aras|n|||27|Araks
 Araukarie|n|f|Araukarien|10|araukaria,igława
 Arbeit|n|f|Arbeiten|56|praca,robota=Werk;praca
 Arbeit macht frei|o|||50|praca czyni wolnym
-Arbeiter|n|||45|pracownik,robotnik=Arbeitnehmer
+Arbeiter|n|m|=|45|pracownik,robotnik=Arbeitnehmer
 Arbeiterin|n|f|Arbeiterinnen|26|pracownica
 Arbeiterklasse|n|f|Arbeiterklassen|34|klasa robotnicza
 Arbeiterpartei|n|f|Arbeiterparteien|34|partia robotnicza
@@ -2235,14 +2235,14 @@ Arsch der Welt|o|||48|zadupie=Einöde
 Arschin|n|m|Arschinen|13|arszyn
 Arschkriecher|n|m|=|26|lizus,wazeliniarz=Schmeichler
 Arschloch|n|n|Arschlöcher|44|dupek,dupa
-Arsen|n|||32|arsen
+Arsen|n|n||32|arsen
 Arsen-|n|||32|arsenowy
 Arsenal|n|n|Arsenale|39|arsenał
 Arsenik|n|n||18|arszenik
 Arsenik-|n|||18|arszenikowy
 Arsenius|n|||14|Arseniusz
 Arsenkies|n|m|Arsenkiese|0|arsenopiryt,piryt arsenowy
-Art|n|||55|sposób;rodzaj=Gattung;gatunek=Gattung,Sorte
+Art|n|f|Arten|55|sposób;rodzaj=Gattung;gatunek=Gattung,Sorte
 Art und Weise|o|||49|sposób
 Artefakt|n|n|Artefakte|30|artefakt
 Artel|n|n|Artels|13|artel
@@ -2274,7 +2274,7 @@ Arznei|n|f|Arzneien|31|lekarstwo=Medizin,Medikament,Arzneimittel
 Arznei-Engelwurz|n|f|Arznei-Engelwurzen|20|dzięgiel litwor
 Arzneibuch|n|n|Arzneibücher|23|farmakopea
 Arzneimittel|n|n|=|37|lek,lekarstwo=Medizin,Medikament,Arznei
-Arzt|n|||49|lekarz,lekarka=Mediziner
+Arzt|n|m|Ärzte|49|lekarz,lekarka=Mediziner
 Aräometer|n|n|=|16|areometr
 As|n|m|Asse|46|as,as
 As-Dur|n|n||37|as-dur
@@ -2313,7 +2313,7 @@ Aserbaidschaner|n|m|=|22|Azer;Azerbejdżanin
 Aserbaidschanerin|n|f|Aserbaidschanerinnen|0|Azerbejdżanka;Azerka
 Aserbaidschanisch|n|n||20|azerbejdżańsk
 Asexualität|n|f||20|aseksualizm
-Asi|n|||31|Orontes
+Asi|n|m|Asis|31|Orontes
 Asiat|n|m|Asiaten|22|Azjata
 Asiatin|n|f|Asiatinnen|28|Azjatka
 Asien|n|n||42|Azja
@@ -2427,7 +2427,7 @@ Atlant|n|m|Atlanten|16|atlas,atlant=Atlas
 Atlanta|n|||36|Atlanta
 Atlantik|n|m||36|Atlantyk,Ocean Atlantycki
 Atlantis|n|f||35|Atlantyda
-Atlas|n|||37|atlas,dźwigacz;atlas;atlas,atlant=Atlant;atłas;Atlas
+Atlas|n|m|Atlanten|37|atlas,dźwigacz;atlas;atlas,atlant=Atlant;atłas;Atlas
 Atmen|n|n||40|oddychanie
 Atmometer|n|n|=|0|atmometr
 Atmosphäre|n|f|Atmosphären|44|atmosfera;atmosfera,klimat,nastrój=Stimmung,Klima
@@ -2501,7 +2501,7 @@ Auferstehung|n|f|Auferstehungen|36|zmartwychwstanie
 Auffahrt|n|f|Auffahrten|33|wjazd
 Auffassung|n|f|Auffassungen|42|pogląd,koncepcja=Meinung,Ansicht,Anschauung
 Aufforderung|n|f|Aufforderungen|39|wezwanie,zaproszenie,zachęta=Aufruf,Appell
-Aufführung|n|f|Aufführungen|40|przedstawienie=Vorstellung,Darstellung;występ
+Aufführung|n|f|Aufführungen|40|przedstawienie=Darstellung,Vorstellung;występ
 Aufgabe|n|f|Aufgaben|49|zadanie=Auftrag;rezygnacja=Verzicht
 Aufgang|n|m|Aufgänge|30|wschód
 Aufgebot|n|n|Aufgebote|36|mobilizacja
@@ -2587,7 +2587,7 @@ Augmentativ|n|n|Augmentative|0|zgrubienie,augmentativum,augmentatiwum
 Augsburg|n|n|Augsburgen|45|Augsburg
 Augsburger|n|m|=|39|augsburski,augsburczyk
 Augur|n|m|Auguren|18|augur
-August|n|||51|sierpień;August
+August|n|m|Auguste|51|sierpień;August
 Augustine|n|||28|Augustyna
 Auktion|n|f|Auktionen|37|aukcja,licytacja
 Auktionator|n|m|Auktionatoren|26|aukcjoner
@@ -2890,7 +2890,7 @@ Avitaminose|n|f|Avitaminosen|0|awitaminoza
 Avocado|n|f|Avocados|32|awokado,smaczliwka
 Avunkulat|n|n|Avunkulate|0|awunkulat
 Awestisch|n|m|Awestische|0|awestyjski=Avestisch
-Axel|n|||41|axel,aksel
+Axel|n|m|=|41|axel,aksel
 Axinit|n|m|Axinite|11|aksynit
 Axiologie|n|f|Axiologien|0|aksjologia
 Axiom|n|n|Axiome|27|aksjomat
@@ -2975,7 +2975,7 @@ Bacchanalien|n|m|Bacchanaliens|12|bachanalia
 Bacchantin|n|f|Bacchantinnen|15|bachantka
 Bacchius|n|m|Bacchien|0|bakchej
 Bacchus|n|m||28|Bachus
-Bach|n|||43|potok,strumień,strumyk
+Bach|n|m|Bäche|43|potok,strumień,strumyk
 Bache|n|f|Bachen|24|maciora
 Bachelor|n|m|Bachelors|43|licencjat
 Bachforelle|n|f|Bachforellen|20|pstrąg potokowy
@@ -2986,7 +2986,7 @@ Backaroma|n|n|Backaromen|0|zapach
 Backblech|n|n|Backbleche|27|blacha
 Backbord|n|n|Backborde|26|lewa burta,bakburta,bakbort
 Backbrett|n|n|Backbretter|0|stolnica
-Backe|n|||34|policzek=Wange;pośladek
+Backe|n|f|Backen|34|policzek=Wange;pośladek
 Backenbart|n|m|Backenbärte|20|bak,baczek
 Backenknochen|n|m|=|15|kość jarzmowa=Jochbein
 Backenzahn|n|m|Backenzähne|25|ząb trzonowy,trzonowiec
@@ -3073,7 +3073,7 @@ Bain-Marie|n|n|Bains-Marie|29|bemar
 Bairam|n|m|Bairams|0|Bajram
 Bairiki|n|n||0|Bairiki
 Bairisch|n|m||27|bawarski
-Baiser|n|||25|beza
+Baiser|n|n|Baisers|25|beza
 Baisse|n|f|Baissen|21|bessa
 Bajadere|n|f|Bajaderen|15|bajadera
 Bajonett|n|n|Bajonette|28|bagnet=Seitengewehr
@@ -3125,7 +3125,7 @@ Balkencode|n|m|Balkencodes|0|kod kreskowy=Barcode,Strichcode
 Balkon|n|m|Balkons|42|balkon
 Balkon-|n|||42|balkonowy
 Balkontür|n|f|Balkontüren|27|drzwi balkonowe
-Ball|n|||46|piłka,futbolówka;bal
+Ball|n|m|Bälle|46|piłka,futbolówka;bal
 Ballade|n|f|Balladen|34|ballada
 Ballast|n|m|Ballaste|33|balast
 Ballaststoff|n|m|Ballaststoffe|16|błonnik
@@ -3164,11 +3164,11 @@ Baltijsk|n|n||0|Bałtyjsk
 Baltika|n|||18|Bałtyka
 Baluster|n|m|=|11|tralka,balas
 Balustrade|n|f|Balustraden|24|balustrada
-Balz|n|||27|tok
+Balz|n|f|Balzen|27|tok
 Balzplatz|n|m|Balzplätze|0|tokowisko
 Bamako|n|n||25|Bamako
 Bamberg|n|m|Bamberge|41|Bamberg
-Bamberger|n|||35|bamberczyk,bamberski
+Bamberger|n|m|=|35|bamberczyk,bamberski
 Bambergerin|n|||0|bamberka
 Bambus|n|m|Bambusse|33|bambus
 Ban|n|m|Bane|37|ban
@@ -3176,10 +3176,10 @@ Banalität|n|f|Banalitäten|27|banał,banalność;banał
 Banane|n|f|Bananen|37|banan;banan,bananowiec
 Bananenmilch|n|f||13|mleko bananowe
 Bananenrepublik|n|f|Bananenrepubliken|28|republika bananowa
-Banat|n|||26|Banat
+Banat|n|n|Banate|26|Banat
 Banater|n|||23|banacki
 Bancomat|n|m|Bancomaten|12|bankomat=Geldautomat,Bankomat,Bankautomat
-Band|n|||51|zespół,zespół muzyczny,band,ensemble;tom;taśma,wstążka;taśma;taśma,wstążka
+Band|n|f|Bänder|51|zespół,zespół muzyczny,band,ensemble;tom;taśma,wstążka;taśma;taśma,wstążka
 Bandage|n|f|Bandagen|25|bandaż=Verband
 Bandana|n|n|Bandanas|21|bandana
 Bande|n|f|Banden|42|szajka,banda;banda
@@ -3229,7 +3229,7 @@ Banse|n|m|Bansen|23|sąsiek
 Banshee|n|f|Banshees|23|Banshee
 Baobab|n|m|Baobabs|22|baobab
 Baptismus|n|m|Baptismen|15|baptyzm
-Baptist|n|||30|baptysta
+Baptist|n|m|Baptisten|30|baptysta
 Baptisten-|n|||27|baptystyczny
 Baptisterium|n|n|Baptisterien|21|baptysterium
 Bar|n|f|Bars|46|bar=Kneipe,Tresen;Bar
@@ -3246,7 +3246,7 @@ Barbakane|n|||0|barbakan
 Barbar|n|m|Barbaren|28|barbarzyńca
 Barbara|n|||44|Barbara
 Barbarakraut|n|n|Barbarakräuter|0|gorczycznik pospolity
-Barbe|n|||24|brzana
+Barbe|n|f|Barben|24|brzana
 Barbel|n|||14|brzana
 Barbette|n|||0|barbeta=Geschützbank
 Barbier|n|m|Barbiere|30|cyrulik,balwierz
@@ -3296,12 +3296,12 @@ Barriere|n|f|Barrieren|33|bariera=Schranke
 Barrierefreiheit|n|f||32|dostępność
 Barrikade|n|f|Barrikaden|26|barykada
 Barsch|n|m|Barsche|30|okoń
-Bart|n|||42|broda
+Bart|n|m|Bärte|42|broda
 Bart macht nicht den Gelehrten|n|||36|broda mędrcem nie czyni
 Barten|n|n||23|Barcja
 Bartenland|n|n|Bartenländer|0|Barcja
 Bartenstein|n|m|Bartensteine|24|Bartoszyce
-Barth|n|||38|Bardo
+Barth|n|n||38|Bardo
 Bartholomäus|n|||31|Bartłomiej,Bartosz
 Barthonia|n|||0|Barcja
 Bartnelke|n|f|Bartnelken|0|goździk brodaty
@@ -3373,7 +3373,7 @@ Batschka|n|f||17|Baczka
 Batterie|n|f|Batterien|39|bateria
 Bau|n|m|Bauten|48|budowa,budowanie,konstrukcja=Konstruktion,Errichtung;budowa,plac budowy;nora,norka=Höhle;budynek,budowla=Gebäude,Bauwerk;paka,ciupa,pierdel,kić=Knast
 Bauarbeiter|n|m|=|35|budowlaniec,budowlany,robotnik budowlany
-Bauch|n|||44|brzuch
+Bauch|n|m|Bäuche|44|brzuch
 Bauchdeckenstraffung|n|||0|abdominoplastyka
 Bauchfell|n|n|Bauchfelle|22|otrzewna
 Bauchhöhle|n|f|Bauchhöhlen|25|jama brzuszna
@@ -3389,7 +3389,7 @@ Bauchtanz|n|m|Bauchtänze|26|taniec brzucha
 Bauchtyphus|n|m||0|dur brzuszny=Typhus
 Baude|n|f|Bauden|23|schronisko
 Baudenkmal|n|n|Baudenkmale|26|zabytek
-Bauer|n|||44|chłop,rolnik;chłop,wieśniak,włościanin;pionek,pion;wieśniak;walet=Bube
+Bauer|n|m|Bauern|44|chłop,rolnik;chłop,wieśniak,włościanin;pionek,pion;wieśniak;walet=Bube
 Bauerberg|n|m|Bauerberge|0|Chłopek
 Bauernhaus|n|n|Bauernhäuser|32|zagroda chłopska
 Bauernhof|n|m|Bauernhöfe|38|gospodarstwo
@@ -3406,9 +3406,9 @@ Baujahr|n|n|Baujahre|36|rocznik;rok produkcji,rok budowy
 Bauklotz|n|m|Bauklötze|13|klocek
 Baukunst|n|f|Baukünste|32|architektura
 Bauland|n|n||31|rola,ziemia uprawna;teren pod zabudowę
-Baum|n|||46|drzewo;drzewo,drzewko;bom,maszt;choinka
+Baum|n|m|Bäume|46|drzewo;drzewo,drzewko;bom,maszt;choinka
 Baumbeute|n|f||0|barć
-Baumeister|n|||36|budowniczy;architekt,budowniczy=Architekt
+Baumeister|n|m|=|36|budowniczy;architekt,budowniczy=Architekt
 Baumeisterin|n|f|Baumeisterinnen|13|budowniczy
 Baumfalke|n|m|Baumfalken|14|kobuz
 Baumhöhle|n|f|Baumhöhlen|16|dziupla
@@ -3437,7 +3437,7 @@ Bauwesen|n|n||32|budownictwo
 Bauxit|n|m|Bauxite|23|boksyt
 Bauzeichnung|n|f|Bauzeichnungen|17|projekt
 Bavenit|n|||0|bawenit
-Bayer|n|||42|Bawarczyk
+Bayer|n|m|Bayern|42|Bawarczyk
 Bayerin|n|f|Bayerinnen|22|Bawarka
 Bayern|n|n||52|Bawaria
 Bayerwald|n|m||24|Las Bawarski
@@ -3467,7 +3467,7 @@ Beaujolais|n|m|=|24|beaujolais
 Bebauung|n|f|Bebauungen|36|budownictwo
 Beben|n|n|=|35|trzęsienie ziemi=Erdbeben
 Bebop|n|m|Bebops|26|bebop
-Becher|n|||39|kubek;puchar,kubeczek
+Becher|n|m|=|39|kubek;puchar,kubeczek
 Becher-Bitter|n|m|Becher-bitter|37|becherowka
 Becherglas|n|n|Bechergläser|17|Zlewka
 Becken|n|n|=|41|basen,umywalka;basen,miednica;talerz,żele,czynele;miednica
@@ -3663,7 +3663,7 @@ Bengel|n|m|=|31|chłopczyk,urwis=Kerlchen,Schlingel
 Benin|n|n||27|Benin
 Beniner|n|m|=|10|Benińczyk
 Beninerin|n|f|Beninerinnen|0|Beninka
-Benjamin|n|||42|beniaminek,Beniamin=Nesthäkchen
+Benjamin|n|m|Benjamine|42|beniaminek,Beniamin=Nesthäkchen
 Benno|n|||34|Benon
 Benthal|n|n||0|bental,strefa bentoniczna
 Benthos|n|n||15|bentos
@@ -3684,7 +3684,7 @@ Beobachtung|n|f|Beobachtungen|41|obserwacja
 Bequemlichkeit|n|f|Bequemlichkeiten|35|dogodność
 Berater|n|m|=|43|doradca,konsultant=Ratgeber
 Beratung|n|f|Beratungen|44|doradztwo,poradnictwo
-Berber|n|||27|Berber
+Berber|n|m|=|27|Berber
 Berberaffe|n|m|Berberaffen|0|magot=Magot
 Berberin|n|f|Berberinnen|15|Berberyjka
 Berberitze|n|f|Berberitzen|18|berberys=Sauerdorn;berberys pospolity
@@ -3707,7 +3707,7 @@ Beresiwka|n|||0|Berezówka
 Beresne|n|||0|Bereźne
 Beresniki|n|n||0|Bierezniki
 Berestetschko|n|||0|Beresteczko
-Berg|n|||46|góra=Höhe
+Berg|n|m|Berge|46|góra=Höhe
 Berg-Ahorn|n|m|Berg-ahorne|32|klon jawor
 Bergabhang|n|m|Bergabhänge|13|stok góry,zbocze góry
 Bergahorn|n|m|Bergahorne|21|klon jawor,jawor
@@ -3726,7 +3726,7 @@ Berghütte|n|f|Berghütten|27|schronisko
 Bergkarabach|n|n|Bergkarabäche|18|Górski Karabach
 Bergkiefer|n|f|Bergkiefern|12|kosodrzewina,sosna górska,kosówka
 Bergkristall|n|m|Bergkristalle|27|kryształ górski,kryształ skalny
-Bergmann|n|||38|górnik=Bergarbeiter
+Bergmann|n|m|Bergmänner|38|górnik=Bergarbeiter
 Bergpredigt|n|f||27|kazanie na górze
 Bergsaß|n|||0|Berehowo
 Bergschorien|n|||0|Górska Szoria
@@ -3748,7 +3748,7 @@ Beringmeer|n|n|Beringmeere|15|Morze Beringa=Beringsee
 Beringsee|n|||16|Morze Beringa=Beringmeer
 Beringstraße|n|f|Beringstraßen|19|Cieśnina Beringa
 Berkelium|n|n||0|berkel
-Berlin|n|||57|Berlin,Barlin
+Berlin|n|n||57|Berlin,Barlin
 Berlinchen|n|||13|Barlinek
 Berliner|n|m|=|50|pączek=Krapfen;berliński;berlińczyk
 Berlinerin|n|f|Berlinerinnen|28|berlinka,berlinianka
@@ -3764,7 +3764,7 @@ Bernstein|n|m|Bernsteine|35|bursztyn,jantar
 Bernsteinschmied|n|m|Bernsteinschmiede|0|bursztynnik
 Bernsteinzimmer|n|n||23|Bursztynowa komnata
 Berserker|n|m|=|25|berserk
-Bertram|n|||34|bertram
+Bertram|n|m||34|bertram
 Beruf|n|m|Berufe|47|zawód,profesja
 Berufsgrundschule|n|f|Berufsgrundschulen|0|zasadnicza szkoła zawodowa
 Berufsschule|n|f|Berufsschulen|36|zawodówka
@@ -3789,7 +3789,7 @@ Beschiss|n|m||27|kant
 Beschleunigung|n|f|Beschleunigungen|36|przyśpieszenie,przyspieszenie
 Beschleunigungsmesser|n|n|=|16|przyspieszeniomierz=Beschleunigungssensor
 Beschleunigungssensor|n|m|Beschleunigungssensoren|17|przyspieszeniomierz=Beschleunigungsmesser
-Beschluss|n|m|Beschlüsse|43|decyzja,uchwała=Entscheidung,Entschluss,Resolution;postanowienie
+Beschluss|n|m|Beschlüsse|43|decyzja,uchwała=Entscheidung,Resolution,Entschluss;postanowienie
 Beschneidung|n|f|Beschneidungen|34|obrzezanie
 Beschreibung|n|f|Beschreibungen|46|opis,opis
 Beschränkung|n|f|Beschränkungen|36|ograniczenie,ograniczanie,obostrzenie=Einschränkung,Begrenzung
@@ -4011,7 +4011,7 @@ Bienenwolf|n|m|Bienenwölfe|0|taszczyn pszczeli;Barciel pszczołowiec
 Bienenzucht|n|f|Bienenzuchten|24|pszczelarstwo
 Bienenzüchter|n|m|=|22|pszczelarz=Imker
 Biennale|n|f|Biennalen|31|biennale
-Bier|n|||48|piwo
+Bier|n|n|Biere|48|piwo
 Bierbrauer|n|m|=|26|piwowar
 Bierbrauerei|n|f|Bierbrauereien|23|browar=Brauerei,Brauhaus
 Bierchen|n|n|=|32|piwko
@@ -4033,7 +4033,7 @@ Bijsk|n|n||0|Bijsk
 Bikini|n|m|Bikinis|36|bikini
 Bilanz|n|f|Bilanzen|42|bilans
 Bilch|n|m|Bilche|0|popielica
-Bild|n|||54|obraz;fotografia;zdjęcie
+Bild|n|n|Bilder|54|obraz;fotografia;zdjęcie
 Bildband|n|m|Bildbände|32|album
 Bildchen|n|n|=|31|obrazek
 Bilderbuch|n|n|Bilderbücher|34|książka obrazkowa
@@ -4118,7 +4118,7 @@ Bipedie|n|f||0|dwunożność
 Biphobie|n|f|Biphobien|0|bifobia
 Bireme|n|f|Biremen|0|birema
 Birett|n|||14|biret
-Birke|n|||32|brzoza
+Birke|n|f|Birken|32|brzoza
 Birkenholz|n|n|Birkenhölzer|19|brzoza,brzezina
 Birkenhäher|n|m|=|0|kraska,kraska zwyczajna;orzechówka
 Birkenpech|n|n|Birkenpeche|14|dziegieć
@@ -4342,7 +4342,7 @@ Bobrujsk|n|n||10|Bobrujsk
 Boccia|n|n|Boccias|24|boccia,bocce
 Bochum|n|n||43|Bochum
 Bochumer|n|m|=|34|bochumski
-Bock|n|||45|kozioł,baran,cap,jeleń=Ziegenbock;kozioł;cap;ochota=Lust
+Bock|n|m|Böcke|45|kozioł,baran,cap,jeleń=Ziegenbock;kozioł;cap;ochota=Lust
 Bockbier|n|n|Bockbiere|21|koźlak
 Bocksbart|n|m|Bocksbärte|11|Kozibród
 Bockshornklee|n|m||16|kozieradka
@@ -4365,7 +4365,7 @@ Bognerin|n|||0|łuczniczka
 Boguschowitz|n|m|Boguschowitze|0|Boguszowice
 Boguslaus|n|f|Bogusläuse|0|Bogusław
 Bohle|n|f|Bohlen|25|gruba deska
-Bohne|n|||32|fasola
+Bohne|n|f|Bohnen|32|fasola
 Bohnenkraut|n|n|Bohnenkräuter|19|cząber
 Bohnenquark|n|m||0|tofu=Tofu
 Bohnenstange|n|f|Bohnenstangen|19|szczupak
@@ -4424,7 +4424,7 @@ Bonobo|n|m|Bonobos|21|bonobo
 Bonsai|n|m|Bonsais|26|bonsai
 Bonus|n|m|=|43|bonus
 Boomer|n|m|=|32|boomer
-Boot|n|||45|łódź
+Boot|n|n|Boote|45|łódź
 Bootshaken|n|m|=|16|bosak
 Bor|n|n||32|bor
 Borax|n|||22|boraks
@@ -4527,7 +4527,7 @@ Braindrain|n|m||20|drenaż mózgów
 Brajiliw|n|||0|Brajłów
 Brakteat|n|m|Brakteaten|13|brakteat
 Brand|n|m|Brände|44|pożar=Feuer;pragnienie;zgorzel
-Brandenburg|n|||46|Brandenburgia;Brandenburg
+Brandenburg|n|n|Brandenburgen|46|Brandenburgia;Brandenburg
 Brandenburg an der Havel|n|f||36|Brandenburg
 Brandenburger|n|m|=|37|brandenburski,brandenburski
 Brandgans|n|f|Brandgänse|12|ohar
@@ -4544,7 +4544,7 @@ Brandy|n|m|Brandys|30|brandy
 Brasilianer|n|m|=|36|Brazylijczyk
 Brasilianerin|n|f|Brasilianerinnen|24|Brazylijka
 Brasilien|n|n||44|Brazylia
-Brasse|n|||19|leszcz
+Brasse|n|f|Brassen|19|leszcz
 Braten|n|m|=|37|pieczeń
 Bratislava|n|n|Bratislaven|33|Bratysława=Pressburg
 Bratpfanne|n|f|Bratpfannen|27|patelnia
@@ -4560,7 +4560,7 @@ Braue|n|f|Brauen|25|brew=Augenbraue
 Brauen-Glattstirnkaiman|n|m|Brauen-Glattstirnkaimane|0|kajman karłowaty,kajman Cuviera
 Brauerei|n|f|Brauereien|38|browar,browar=Brauhaus,Bierbrauerei
 Brauhaus|n|n|Brauhäuser|31|browar=Brauerei,Bierbrauerei
-Braun|n|||45|brąz
+Braun|n|n|=|45|brąz
 Braunbär|n|m|Braunbären|24|niedźwiedź brunatny
 Braune|n|m|Braunen|40|Prudnik,gniadosz
 Braungebrannter|n|||11|murzyn
@@ -4594,7 +4594,7 @@ Bregenzer|n|m|=|28|bregencki
 Brei|n|m|Breie|36|kasza,mus=Mus
 Breisgau|n|m||34|Bryzgowia
 Breitbandantibiotikum|n|n|Breitbandantibiotika|12|antybiotyk szerokospektralny
-Breite|n|||46|szerokość,szerokość=Weite
+Breite|n|f|Breiten|46|szerokość,szerokość=Weite
 Breitenfurt|n|n|Breitenfurten|16|Breitenfurt
 Breitengrad|n|m|Breitengrade|28|stopień szerokości geograficznej
 Breitenkreis|n|m|Breitenkreise|14|równoleżnik
@@ -4625,7 +4625,7 @@ Bresaola|n|||0|bresaola
 Bresche|n|f|Breschen|29|wyrwa,wyłom
 Breschnew-Doktrin|n|f|Breschnew-doktrinen|24|doktryna Breżniewa
 Brescia|n|||28|Brescia
-Breslau|n|||38|Wrocław
+Breslau|n|n||38|Wrocław
 Breslauer|n|f||32|wrocławianin
 Bresnitz|n|||0|Brzeźnica
 Brest|n|n||29|Brześć
@@ -4681,7 +4681,7 @@ Brokkoli|n|m|=|32|brokuł
 Brom|n|n||28|brom
 Brombeere|n|f|Brombeeren|24|jeżyna
 Brombeerstrauch|n|m|Brombeersträucher|11|jeżyna
-Bromberg|n|||26|Bydgoszcz
+Bromberg|n|n||26|Bydgoszcz
 Bromid|n|||22|bromek
 Bromlost|n|m||0|iperyt bromowy
 Bromoform|n|f|Bromoformen|0|bromoform
@@ -4715,7 +4715,7 @@ Brudermörder|n|m|=|13|bratobójca
 Bruderschaft|n|f|Bruderschaften|35|bractwo=Fraternität
 Brudnick|n|||0|Prudnik
 Brummen|n|n||30|pomruk=Murren
-Brummer|n|||28|bąk
+Brummer|n|m|=|28|bąk
 Brun|n|||29|Brunon
 Brunch|n|m|Brunche|32|brunch
 Bruneck|n|n||25|Brunico
@@ -4749,7 +4749,7 @@ Bräutigam|n|m|Bräutigame|35|pan młody;młody,narzeczony
 Brösel|n|m|=|26|bułka tarta
 Brötchen|n|n|=|40|bułka
 Brüchigkeit|n|||19|kruchość
-Brücke|n|||46|most;most,mostek;dywanik
+Brücke|n|f|Brücken|46|most;most,mostek;dywanik
 Brücken hinter sich abbrechen|n|m|=|36|palić za sobą mosty
 Brückenkopf|n|m|Brückenköpfe|27|przyczółek
 Brügge|n|n||32|Brugia
@@ -4825,14 +4825,14 @@ Budgetierung|n|||25|budżetowanie
 Budweis|n|||26|Czeskie Budziejowice
 Budweiser|n|m||25|budziejowicki
 Budwitzer|n|||0|budziejowicki
-Bug|n|||38|pluskwa
+Bug|n|m|Büge|38|pluskwa
 Bugspriet|n|n|Bugspriete|17|bukszpryt
 Bugulma|n|||0|Bugulma
 Buhne|n|f|Buhnen|22|ostroga regulacyjna
 Buhurd|n|||0|buhurt
 Buhurt|n|||12|buhurt
 Bujumbura|n|n||15|Bużumbura
-Bukarest|n|n|Bukareste|34|Bukareszt
+Bukarest|n|n||34|Bukareszt
 Bukarester|n|m|=|22|bukareszteński
 Bukephalos|n|m||12|Bucefał
 Bukett|n|n|Buketts|21|bukiet,bukiet
@@ -4905,7 +4905,7 @@ Bus|n|m|Busse|47|autobus,bus=Omnibus,Autobus
 Bus-|n|||47|autokarowy
 Busan|n|n||23|Pusan
 Busbahnhof|n|m|Busbahnhöfe|33|dworzec autobusowy=Omnibusbahnhof,Autobusbahnhof
-Busch|n|||40|krzak,busz=Strauch
+Busch|n|m|Büsche|40|krzak,busz=Strauch
 Buschehr|n|||16|Buszehr
 Buschido|n|n||0|busido
 Buschkänguru|n|n|Buschkängurus|0|kangurowiec
@@ -4981,7 +4981,7 @@ Bäuchlein|n|n|=|25|brzuszek
 Bäuerin|n|f|Bäuerinnen|31|rolniczka
 Bäuerlein|n|m|Bäuerleine|20|Chłopek
 Bäumchen|n|n|=|30|drzewko
-Böhme|n|||33|Czech
+Böhme|n|m|Böhmen|33|Czech
 Böhmen|n|n||39|Czechy,Bohemia
 Böhmerwald|n|m||26|Szumawa
 Böotien|n|n||21|Beocja
@@ -5036,7 +5036,7 @@ Büroklammer|n|f|Büroklammern|24|spinacz
 Bürolocher|n|m|=|0|dziurkacz biurowy
 Bürschchen|n|n|=|23|chłopczyk
 Bürste|n|f|Bürsten|32|szczotka,szczoteczka;szczotka;szczotka,jeżyk
-Büschel|n|||27|kiść
+Büschel|n|n|=|27|kiść
 Büschelblume|n|f|Büschelblumen|0|facelia
 Büschelschön|n|||0|facelia błękitna,facelia
 Büste|n|f|Büsten|32|popiersie,biust;manekin;biust
@@ -5235,7 +5235,7 @@ Chemiewaffe|n|f|Chemiewaffen|13|broń chemiczna
 Chemikalie|n|f|Chemikalien|28|chemikalia
 Chemiker|n|m|=|36|chemik
 Chemikerin|n|f|Chemikerinnen|24|chemiczka
-Chemnitz|n|||42|Kamienica Saska
+Chemnitz|n|n||42|Kamienica Saska
 Chemotaxis|n|f|Chemotaxien|16|chemotaksja
 Chemotherapie|n|f|Chemotherapien|33|chemioterapia,chemia,chemoterapia
 Chemsex|n|||0|chemseks
@@ -5263,7 +5263,7 @@ Chiffrierung|n|||16|szyfrowanie=Verschlüsselung
 Chile|n|n||39|Chile
 Chilene|n|m|Chilenen|22|Chilijczyk
 Chilenin|n|f|Chileninnen|15|Chilijka
-Chili|n|||37|czerwony pieprz,chili,papryka chili;sos chili
+Chili|n|m|Chilis|37|czerwony pieprz,chili,papryka chili;sos chili
 Chiliaarm|n|||0|Kilia
 Chilli con Carne|n|||25|chili con carne
 Chilok|n|||0|Chiłok
@@ -5336,7 +5336,7 @@ Chowd|n|||0|Kobdo
 Choy|n|||18|Choj
 Chrematonym|n|||0|chrematonim
 Chrisam|n|m||18|krzyżmo
-Christ|n|||40|chrześcijanin;Chrystus Pan;Chrystus
+Christ|n|m|Christen|40|chrześcijanin;Chrystus Pan;Chrystus
 Christbaum|n|m|Christbäume|28|boże drzewko
 Christbaumkugel|n|f|Christbaumkugeln|18|bańka,bombka
 Christdemokrat|n|m|Christdemokraten|21|chrześcijański demokrata
@@ -5397,7 +5397,7 @@ Clavichord|n|n|Clavichorde|18|klawikord
 Clearance|n|||25|klirens
 Clemens|n|||40|Klemens
 Clemenskirche|n|f|Clemenskirchen|16|kościół pod wezwaniem świętego Klemensa
-Clementine|n|||28|klementynka
+Clementine|n|f|Clementinen|28|klementynka
 Client|n|m|Clients|37|klient
 Clipmaschine|n|f|Clipmaschinen|0|klipsowania
 Clique|n|f|Cliquen|33|klika;paczka
@@ -5549,7 +5549,7 @@ Cytoplasma|n|n|Cytoplasmen|20|cytoplazma=Zytoplasma
 Cytosin|n|n||18|cytozyna
 Czernowitz|n|m|Czernowitze|26|Czerniowce=Tschernowitz
 Czerwentzütz|n|||0|Czerwięcice
-Cäcilia|n|||28|Cecylia
+Cäcilia|n|f||28|Cecylia
 Cäcilie|n|||24|Cecylia
 Cäsium|n|n||24|cez=Zäsium
 D-Dur|n|n||38|D-dur
@@ -5569,7 +5569,7 @@ DSE|n|||21|DSE
 DSGVO|n|||35|RODO
 DVD|n|f|DVDs|43|DVD
 DVRK|n|||14|KRLD
-Dach|n|||46|dach
+Dach|n|n|Dächer|46|dach
 Dach-|n|||46|dachowy
 Dachau|n|n||37|Dachau
 Dachboden|n|m|Dachböden|35|strych,poddasze=Speicher,Balken,Söller
@@ -5639,7 +5639,7 @@ Dank|n|m||53|podziękowanie;dzięki;wdzięczność
 Dankbarkeit|n|f|Dankbarkeiten|38|wdzięczność
 Dankopfer|n|n|=|17|ofiara spokojna
 Danksagung|n|||29|podziękowanie
-Danzig|n|||36|Gdańsk
+Danzig|n|n||36|Gdańsk
 Danziger|n|||31|gdański,Gdańszczanin,gdańszczanin
 Danzigerin|n|||0|Gdańszczanka,gdańszczanka
 Daoismus|n|m||18|taoizm
@@ -5813,7 +5813,7 @@ Denguefieber|n|n||18|denga
 Denialismus|n|m|Denialismen|0|denializm
 Denim|n|||27|dżins
 Denken|n|n||52|myślenie
-Denker|n|||36|myśliciel
+Denker|n|m|=|36|myśliciel
 Denkmal|n|n|Denkmale|40|pomnik,zabytek=Monument
 Denkspruch|n|m|Denksprüche|13|przysłowie
 Denotat|n|n|Denotate|12|desygnat
@@ -5872,7 +5872,7 @@ Determinante|n|f|Determinanten|24|wyznacznik,determinant
 Determinismus|n|m||26|determinizm
 Detonation|n|f|Detonationen|30|wybuch,detonacja=Explosion
 Deuteronomium|n|n||22|Księga Powtórzonego Prawa
-Deutsch|n|||52|niemiecki,jęzik niemiecki
+Deutsch|n|n||52|niemiecki,jęzik niemiecki
 Deutschbrasilianer|n|m|=|0|brazylijczycy pochodzenia niemieckiego
 Deutsche|n|m|Deutschen|56|Niemiec;Niemka
 Deutschland|n|||58|Niemcy
@@ -5954,7 +5954,7 @@ Dienerin|n|f|Dienerinnen|30|służąca=Magd
 Dienerschaft|n|f|Dienerschaften|26|służba
 Dienst|n|m|Dienste|48|służba
 Dienst haben|n|n||48|urzędować
-Dienstag|n|||46|wtorek
+Dienstag|n|m|Dienstage|46|wtorek
 Dienstfahrzeug|n|n|Dienstfahrzeuge|22|samochód służbowy
 Diensthund|n|m|Diensthunde|21|pies policyjny
 Dienstleister|n|m|=|37|usługodawca
@@ -5964,7 +5964,7 @@ Dienstmädchen|n|n|=|31|służąca
 Dienstreise|n|f|Dienstreisen|30|wyjazd służbowy,podróż służbowa
 Diesellokomotive|n|f|Diesellokomotiven|16|lokomotywa spalinowa,spalinowóz
 Dietmar|n|||37|Ditmar
-Dietrich|n|||41|wytrych=Nachschlüssel;Gietrzyk
+Dietrich|n|m|Dietriche|41|wytrych=Nachschlüssel;Gietrzyk
 Dievenow|n|||11|Dziwna,Dziwnów
 Diffamierung|n|f|Diffamierungen|30|zniesławienie
 Differentialrechnung|n|f|Differentialrechnungen|21|Rachunek różniczkowy
@@ -5999,7 +5999,7 @@ Dingo|n|m||24|dingo
 Dingsbums|n|m||24|wihajster=Dingens
 Dingwort|n|n|Dingwörter|10|rzeczownik=Substantiv,Hauptwort
 Dinkel|n|m|=|30|pszenica orkisz,szpelc
-Dino|n|||35|dinozaur=Dinosaurier
+Dino|n|m|Dinos|35|dinozaur=Dinosaurier
 Dinosaurier|n|m|=|36|dinozaur=Dino
 Diode|n|f|Dioden|26|dioda
 Diogenes|n|||30|Diogenes
@@ -6088,7 +6088,7 @@ Dnister|n|m||14|Dniestr
 Dnjeper|n|m||0|Dniepr
 Dnjepr|n|m||24|Dniepr
 Dober|n|||18|Mała Elstera
-Dobermann|n|||25|doberman
+Dobermann|n|m|Dobermänner|25|doberman
 Dobritsch|n|n||10|Dobricz
 Dobrotwir|n|||0|Dobrotwór
 Docht|n|m|Dochte|26|knot
@@ -6126,7 +6126,7 @@ Dolmen|n|m|=|21|dolmen=Hünengrab
 Dolmetscher|n|m|=|35|tłumacz,tłumacz ustny=Übersetzer
 Dolmetscherin|n|f|Dolmetscherinnen|28|tłumaczka
 Dolomiten|n|p||31|Dolomity
-Dom|n|||42|katedra,bazylika,archikatedra=Münster,Kathedrale
+Dom|n|m|Dome|42|katedra,bazylika,archikatedra=Münster,Kathedrale
 Domain|n|f|Domains|38|domena
 Dominante|n|f|Dominanten|34|dominanta
 Dominanz|n|f|Dominanzen|37|dominacja
@@ -6156,8 +6156,8 @@ Donbass|n|m|Donbässe|31|Donbas
 Donez|n|m||17|Doniec
 Donezbecken|n|||15|Donbas
 Donezk|n|n||32|Donieck
-Donner|n|||36|grom,grzmot
-Donnerstag|n|||46|czwartek
+Donner|n|m|=|36|grom,grzmot
+Donnerstag|n|m|Donnerstage|46|czwartek
 Donnerstags|n|||34|czwartkowy
 Dopamin|n|n|Dopamine|29|dopamina
 Doping|n|n||36|doping
@@ -6176,14 +6176,14 @@ Dopplereffekt|n|m|Dopplereffekte|20|efekt Dopplera
 Dorade|n|f|Doraden|20|dorada=Goldbrasse
 Dorf|n|n|Dörfer|47|wieś,wioska
 Dorian|n|||32|Dorian
-Doris|n|||38|Doryda
+Doris|n|f||38|Doryda
 Dorn|n|m|Dornen|37|cierń,kolec=Stachel;kolec
 Dornenkrone|n|f|Dornenkronen|24|korona cierniowa
 Dornfelder|n|m|=|22|Dornfelder
 Dorothea|n|||36|Dorota
 Dorpat|n|n||28|Tartu
 Dorsch|n|m|Dorsche|27|dorsz,dorsz atlantycki,wątłusz=Kabeljau;dorszowate
-Dortmund|n|||47|Dortmund
+Dortmund|n|n|Dortmünder|47|Dortmund
 Dortmunder|n|m|=|38|dortmundzki;dortmundczyk
 Dortmunderin|n|f|Dortmunderinnen|17|dortmundka
 Dose|n|f|Dosen|39|puszka
@@ -6358,7 +6358,7 @@ Dschugdschur|n|f|Dschugdschuren|0|Dżugdżur
 Dschungel|n|m|=|38|dżungla=Urwald
 Dschunke|n|f|Dschunken|19|dżonka
 Dserschinsk|n|||12|Dzierżyńsk
-Du|n|||65|ty
+Du|n|n||65|ty
 Dual|n|m|Duale|36|liczba podwójna=Dualis,Zweizahl
 Dualis|n|m|Duale|14|liczba podwójna=Dual,Zweizahl
 Dualismus|n|m|Dualismen|28|dobro i zło;dualizm
@@ -6536,7 +6536,7 @@ EWWU|n|||14|UGW
 EZB|n|f||38|EBC
 Earl-Grey-Tee|n|m||35|herbata Earl Grey
 Eau de Cologne|n|||29|woda kolońska
-Ebbe|n|||32|odpływ
+Ebbe|n|f|Ebben|32|odpływ
 Ebenbild|n|n|Ebenbilder|29|odzwierciedlenie,wierna kopia
 Ebene|n|f|Ebenen|46|płaszczyzna;płaszczyzna,równina;poziom=Stand,Höhe,Niveau;poziom,piętro
 Ebenholz|n|n|Ebenhölzer|34|heban,hebanowy
@@ -6559,7 +6559,7 @@ Eckball|n|n|Eckbälle|28|rzut rożny,korner
 Ecke|n|f|Ecken|47|róg,korner;kąt,narożnik=Winkel
 Eckfahne|n|f|Eckfahnen|21|chorągiewka ż narożnika,chorągiewka boczna
 Ecksofa|n|n|Ecksofas|21|narożnik
-Eckstein|n|||31|dzwonek,karo;kamień narożny;podpora
+Eckstein|n|m|Ecksteine|31|dzwonek,karo;kamień narożny;podpora
 Eckzahn|n|m|Eckzähne|22|kieł
 Eclair|n|n|Eclairs|22|eklerka
 Ecuador|n|n||34|Ekwador=Ekuador
@@ -6567,7 +6567,7 @@ Ecuadorianer|n|m|=|19|Ekwadorczyk
 Ecuadorianerin|n|f|Ecuadorianerinnen|0|Ekwadorka
 Edamer|n|m|=|20|edamski
 Edelgas|n|n|Edelgase|21|gaz szlachetny
-Edelmann|n|||32|szlachcic
+Edelmann|n|m|Edelmänner|32|szlachcic
 Edelmetall|n|n|Edelmetalle|30|metal szlachetny
 Edelstein|n|m|Edelsteine|31|kamień szlachetny,klejnot=Juwel
 Edeltraud|n|||24|Edeltruda
@@ -6590,7 +6590,7 @@ Egalitarismus|n|m||18|egalitaryzm
 Egel|n|m|=|24|pijawka=Blutegel
 Eger|n|f||32|Ohrza
 Egestion|n|f|Egestionen|0|stolec=Stuhlgang
-Egge|n|||25|brona
+Egge|n|f|Eggen|25|brona
 Ego|n|n|Egos|39|ego
 Egoismus|n|m|Egoismen|34|egoizm,sobkostwo=Selbstsucht
 Egoist|n|m|Egoisten|27|egoista,sobek,samolubek
@@ -6672,7 +6672,7 @@ Eignung|n|f|Eignungen|36|przydatność=Brauchbarkeit
 Eiland|n|n|Eilande|28|wyspa=Insel
 Eile|n|f||37|pośpiech=Hast
 Eileiter|n|m|=|26|jajowód=Ovidukt
-Eimer|n|||38|wiadro,ceber
+Eimer|n|m|=|38|wiadro,ceber
 Einakter|n|m|=|24|jednoaktówka
 Einatmung|n|f||21|wdech
 Einbalsamierer|n|||0|balsamista
@@ -6750,7 +6750,7 @@ Einsiedelei|n|f|Einsiedeleien|24|erem,pustelnia,eremitorium=Eremitage,Ermitage
 Einsiedler|n|m|=|31|pustelnik,eremita,anachoreta=Eremit
 Einspruch|n|m|Einsprüche|37|protest,sprzeciw=Protest,Widerspruch
 Einstecktuch|n|n|Einstecktücher|21|poszetka
-Einstein|n|||39|ajnsztajn,einstein;Einstein
+Einstein|n|m|Einsteins|39|ajnsztajn,einstein;Einstein
 Einsteinium|n|n||0|einstein
 Einstellung|n|f|Einstellungen|45|nastawienie=Gesinnung
 Einstellung zu|n|||45|nastawienie
@@ -6872,7 +6872,7 @@ Elamer|n|m|=|0|Elamita
 Elan|n|m||33|werwa,animusz
 Elba|n|n||30|Laba
 Elbait|n|m|Elbaits|0|elbait
-Elbe|n|||41|Łaba
+Elbe|n|f||41|Łaba
 Elbrus|n|m||21|Elbrus
 Elbsandsteingebirge|n|||22|Góry Połabskie
 Elch|n|m|Elche|31|łoś;rogacz
@@ -6981,7 +6981,7 @@ Emerentia|n|||13|Emerencjana
 Emergenz|n|f|Emergenzen|21|emergencja
 Emigration|n|f|Emigrationen|32|emigracja=Auswanderung
 Emil|n|m||39|Emil
-Emilia|n|||34|Emilia
+Emilia|n|f||34|Emilia
 Emilia-Romagna|n|f||27|Emilia-Romania
 Emilie|n|||32|Emilia
 Emily|n|||37|Emilia
@@ -6991,7 +6991,7 @@ Emirat|n|n|Emirate|27|emirat
 Emma|n|||41|Emma
 Emmentaler|n|m|=|27|ementaler,ser ementalski
 Emmer|n|m||27|pszenica płaskurka
-Emmerich|n|||33|Emeryk
+Emmerich|n|m||33|Emeryk
 Emoticon|n|n|Emoticons|23|emotikon
 Emotion|n|f|Emotionen|35|emocja,uczucie=Gefühl
 Emotionalität|n|f||29|emocjonalność
@@ -7045,7 +7045,7 @@ Energy-Drink|n|m|Energy-Drinks|34|napój energetyzujący
 Energydrink|n|m|Energydrinks|24|napój energetyzujący
 Enfilade|n|f|Enfiladen|11|amfilada
 Engagement|n|n|Engagements|44|zaangażowanie,angaż=Einsatz;zaangażowanie
-Engel|n|||45|anioł;anioł,anielica;anioł,aniołek=Engelchen
+Engel|n|m|=|45|anioł;anioł,anielica;anioł,aniołek=Engelchen
 Engel des Herrn|n|||43|Anioł Pański
 Engelbert|n|||32|Engelbert
 Engelchen|n|n|=|30|aniołek=Engel
@@ -7057,7 +7057,7 @@ Engelwurz|n|f|Engelwurzen|20|dzięgiel
 Engerling|n|m|Engerlinge|17|pędrak
 Engern|n|p||21|Angria
 England|n|n|Engländer|47|Anglia
-Englisch|n|||49|angielski,język angielski,angielszczyzna
+Englisch|n|n||49|angielski,język angielski,angielszczyzna
 Englischlehrer|n|m|=|26|nauczyciel języka angielskiego
 Englischlehrerin|n|f|Englischlehrerinnen|25|nauczycielka angielskiego,nauczycielka języka angielskiego
 Englischsprachiger|n|||25|anglofon
@@ -7269,7 +7269,7 @@ Erhebung|n|f|Erhebungen|42|wzniesienie
 Erholung|n|f||40|wypoczynek
 Erhängen|n|||29|powieszenie
 Erich|n|||42|Eryk
-Erika|n|||39|wrzosiec
+Erika|n|f|Eriken|39|wrzosiec
 Erinnerung|n|f|Erinnerungen|46|pamięć,wspomnienie;wspomnienie,pamiątka;wspomnienie,pamiątka;wspomnienie
 Eris|n|f||23|Eris
 Erisapfel|n|m|Erisäpfel|0|jabłko niezgody
@@ -7307,7 +7307,7 @@ Ermüdungsbruch|n|m|Ermüdungsbrüche|18|złamanie przewlekłe,złamanie stresow
 Erna|n|||33|Erna
 Ernennung|n|f|Ernennungen|37|nominacja=Berufung,Nominierung
 Erniedrigung|n|f|Erniedrigungen|30|upokorzenie,poniżenie=Demütigung
-Ernst|n|||52|Ernest
+Ernst|n|m||52|Ernest
 Ernsthaftigkeit|n|f||32|poważność
 Ernte|n|f|Ernten|40|zbiór,żniwa,żniwo;plon,urodzaj
 Erntedank|n|m||28|dożynki
@@ -7435,8 +7435,8 @@ Esslöffel|n|m|=|30|łyżka
 Essstäbchen|n|n|=|21|pałeczki
 Esszimmer|n|n|=|31|jadalnia
 Este|n|m|Esten|31|Estończyk
-Ester|n|||31|Estera;ester
-Esther|n|||36|Estera,Księga Estery;Estera,Księga Estery;Księga Estery
+Ester|n|f|=|31|Estera;ester
+Esther|n|f||36|Estera,Księga Estery;Estera,Księga Estery;Księga Estery
 Estin|n|f|Estinnen|17|Estonka
 Estland|n|n|Estländer|36|Estonia
 Estnisch|n|n||25|estoński
@@ -7516,7 +7516,7 @@ Euter|n|n|=|29|wymię
 Euthanasie|n|f||31|eutanazja=Sterbehilfe
 Eutrophierung|n|f|Eutrophierungen|19|eutrofizacja
 Eutyches|n|||11|Eutyches
-Eva|n|||43|Ewa
+Eva|n|f||43|Ewa
 Evakuieren|n|m|=|30|ewakuowanie
 Evakuierung|n|f|Evakuierungen|34|ewakuacja
 Evangeliar|n|n|Evangeliare|22|ewangeliarz
@@ -7603,11 +7603,11 @@ Exzess|n|m|Exzesse|27|eksces
 Exzision|n|f|Exzisionen|18|wycięcie
 Exzitation|n|f|Exzitationen|0|ekscytacja
 Eyeliner|n|m|=|27|eyeliner
-Ezechiel|n|||25|Księga Ezechiela,Ezechiel;Księga Ezechiela,Ezechiel
+Ezechiel|n|m||25|Księga Ezechiela,Ezechiel;Księga Ezechiela,Ezechiel
 Ezra|n|||30|Ezdrasz
 F-Dur|n|n||38|F-dur
 FF|n|||44|OSP
-Fabel|n|||30|bajka,baśń=Märchen,Mär
+Fabel|n|f|Fabeln|30|bajka,baśń=Märchen,Mär
 Fabelwesen|n|n|=|30|postać bajkowa
 Fabian|n|||39|Fabian
 Fabrik|n|f|Fabriken|42|fabryka
@@ -7748,7 +7748,7 @@ Farnblüte|n|f|Farnblüten|0|kwiat paproci
 Farnkraut|n|n|Farnkräuter|15|paproć=Farn
 Fasan|n|m|Fasane|26|bażant
 Fasanen-|n|||22|bażanci
-Fasching|n|||35|karneval
+Fasching|n|m|Faschings|35|karneval
 Faschismus|n|m||40|faszyzm
 Faschist|n|m|Faschisten|32|faszysta
 Faser|n|f|Fasern|32|włókno
@@ -8042,14 +8042,14 @@ Finder|n|m|=|32|znalazca
 Finderlohn|n|m|Finderlöhne|25|znaleźne
 Findling|n|m|Findlinge|26|znajda=Findelkind
 Fineliner|n|||21|cienkopis
-Finger|n|||47|palec
+Finger|n|m|=|47|palec
 Fingerabdruck|n|m|Fingerabdrücke|33|odcisk palca
 Fingerglied|n|n|Fingerglieder|16|knykieć
 Fingerhantel|n|f|Fingerhanteln|0|ściskacz
 Fingerhut|n|m|Fingerhüte|26|naparstek;naparstnica
 Fingernagel|n|m|Fingernägel|27|paznokieć=Nagel
 Fingertier|n|n|Fingertiere|0|aj-aj,palczak,palczak madagaskarski
-Fink|n|||37|zięba,łuszczak
+Fink|n|m|Finken|37|zięba,łuszczak
 Finne|n|f|Finnen|32|Fin;zaskórnik,wągier;czubek,rąb;płetwa grzbietowa;wągier
 Finnin|n|f|Finninnen|21|Finka
 Finnisch|n|n||32|fiński,język fiński
@@ -8065,7 +8065,7 @@ Firnanker|n|m|=|0|szabla śnieżna
 Firnis|n|m|Firnisse|25|lakier
 Fis|n|n|=|32|fis
 Fis-Dur|n|n||31|Fis-dur
-Fisch|n|||43|ryba;ryba,Ryby
+Fisch|n|m|Fische|43|ryba;ryba,Ryby
 Fisch fängt am Kopf an zu stinken|n|||33|ryba psuje się od głowy
 Fisch stinkt vom Kopf|n|m|Fisch stinkt vom köpfe|37|ryba psuje się od głowy
 Fisch stinkt vom Kopf her|n|||37|ryba psuje się od głowy
@@ -8075,7 +8075,7 @@ Fischchen|n|n|=|22|rybka
 Fische|n|p||42|Ryby
 Fische füttern|n|||36|puścić pawia
 Fischen|n|n||39|wędkarstwo,rybołówstwo
-Fischer|n|||46|rybak
+Fischer|n|m|=|46|rybak
 Fischerhalbinsel|n|f|Fischerhalbinseln|0|Półwysep Rybacki
 Fischerkathen|n|||0|Pogorzelica
 Fischertukan|n|m|Fischertukane|0|tukan tęczodzioby
@@ -8132,7 +8132,7 @@ Flavio|n|||26|Flawiusz
 Flavour|n|||24|zapach
 Flechse|n|f|Flechsen|0|ścięgno
 Flechte|n|f|Flechten|23|porost,liszaj
-Fleck|n|||39|plama;miejsce=Ort,Stelle,Lage,Position
+Fleck|n|m|Flecke|39|plama;miejsce=Ort,Stelle,Lage,Position
 Flecken|n|m|=|40|miasteczko=Markt,Städtchen,Marktflecken
 Fleckerl|n|n|Fleckerln|15|łazanki
 Fleckfieber|n|n||22|tyfus
@@ -8190,7 +8190,7 @@ Floh im Ohr haben|n|n||36|mieć nie po kolei w głowie
 Flohhüpfspiel|n|n|Flohhüpfspiele|0|pchełki
 Flohmarkt|n|m|Flohmärkte|36|pchli targ=Trödelmarkt
 Flohspiel|n|n|Flohspiele|0|pchełki
-Flora|n|||39|roślinność=Pflanzenwelt
+Flora|n|f|Floren|39|roślinność=Pflanzenwelt
 Floren|n|||21|floren
 Florentina|n|||20|Florentyna
 Florentine|n|||26|Florentyna
@@ -8209,7 +8209,7 @@ Flosse|n|f|Flossen|27|płetwa
 Flossfahrer|n|m|=|0|flisak
 Flotte|n|f|Flotten|41|flota
 Flottille|n|f|Flottillen|22|flotylla
-Floß|n|||37|tratwa;pływak,spławik,pławik
+Floß|n|n|Flöße|37|tratwa;pływak,spławik,pławik
 Fluch|n|m|Flüche|39|przekleństwo,klątwa=Verfluchung
 Fluchen|n|n||33|klątwa,przeklinanie,klęcie
 Flucht|n|f|Fluchten|45|ucieczka
@@ -8377,7 +8377,7 @@ Fraktur|n|f|Frakturen|32|złamanie=Bruch
 Frambösie|n|||11|malinica
 Franc|n|m|Francs|33|frank
 Francium|n|n||0|frans
-Franke|n|||36|Frank
+Franke|n|m|Franken|36|Frank
 Franken|n|m|=|44|frank,Frankonia
 Frankenstein|n|m|Frankensteine|33|Ząbkowice Śląskie
 Frankfurt|n|n|Frankfurten|51|Frankfurt,Frankfurt nad Menem;Frankfurt nad Odrą=Frankfurt an der Oder
@@ -8391,7 +8391,7 @@ Frankoprovenzalisch|n|n||0|franko-prowansalski
 Frankreich|n|n|Frankreiche|50|Francja
 Franse|n|f|Fransen|15|frędzel
 Franz|n|||48|Franciszek
-Franziska|n|||38|Franciszka
+Franziska|n|f|Franziskas|38|Franciszka
 Franziskaner|n|m|=|31|franciszkanin
 Franziskanerkirche|n|f|Franziskanerkirchen|21|kościół franciszkanów
 Franziskus|n|||38|Franciszek
@@ -8455,7 +8455,7 @@ Freimaurerei|n|f||28|masoneria
 Freimaurerloge|n|f|Freimaurerlogen|21|loża masońska
 Freischärler|n|m|=|22|partyzant=Partisan
 Freistoß|n|m|Freistöße|35|rzut wolny
-Freitag|n|||49|piątek;Piontek
+Freitag|n|m|Freitage|49|piątek;Piontek
 Freitauchen|n|||15|freediving=Apnoetauchen
 Freiwillige|n|m|Freiwilligen|41|ochotnik
 Freizeit|n|f|Freizeiten|44|czas wolny
@@ -8483,7 +8483,7 @@ Freude|n|f|Freuden|49|radość,uciecha;przyjemność,frajda=Spaß,Lust,Vergnüge
 Freude bereiten|n|n||41|radować
 Freudenhaus|n|n|Freudenhäuser|22|dom publiczny,burdel,bajzel,agencja towarzyska=Bordell,Puff
 Freudenthaler|n|||18|bruntalski
-Freund|n|||51|przyjaciel,kolega,kumpel,druh=Kollege,Kumpel,Kamerad,Spezi;przyjaciel,chłopak;fan,amator,miłośnik=Fan,Liebhaber
+Freund|n|m|Freunde|51|przyjaciel,kolega,kumpel,druh=Kollege,Kumpel,Kamerad,Spezi;przyjaciel,chłopak;fan,amator,miłośnik=Fan,Liebhaber
 Freundeskreis|n|m|Freundeskreise|38|krąg przyjaciół
 Freundin|n|f|Freundinnen|50|przyjaciółka,koleżanka,kumpela,kumpelka;przyjaciółka,dziewczyna
 Freundlichkeit|n|f|Freundlichkeiten|36|życzliwość
@@ -8492,7 +8492,7 @@ Frevel|n|m|=|28|świętokradztwo=Sakrileg
 Freya|n|||30|Freja
 Freßsack|n|m|Freßsäcke|16|żarłok
 Frieda|n|||34|Fryda
-Friede|n|||37|pokój,Fryda=Frieden
+Friede|n|m|Frieden|37|pokój,Fryda=Frieden
 Frieden|n|m|=|47|pokój=Friede;spokój
 Friedensbewegung|n|f|Friedensbewegungen|32|ruch pacyfistyczny
 Friedensnobelpreis|n|m|Friedensnobelpreise|31|Pokojowa Nagroda Nobla
@@ -8575,7 +8575,7 @@ Frühlingsäquinoktium|n|n|Frühlingsäquinoktien|10|równonoc wiosenna
 Frühsommer-Meningoenzephalitis|n|f|Frühsommer-Meningoenzephalitiden|20|kleszczowe zapalenie mózgu
 Frühstück|n|n|Frühstücke|45|śniadanie
 Frühstücksfleisch|n|n||15|mielonka
-Fuchs|n|||42|lis;kot;fuks
+Fuchs|n|m|Füchse|42|lis;kot;fuks
 Fuchsia|n|||24|fuksja
 Fuchsie|n|f||15|fuksja
 Fuchsin|n|n||20|fuksyna
@@ -8704,14 +8704,14 @@ Föhre|n|f|Föhren|18|sosna=Kiefer
 Förderer|n|m|=|35|mecenas=Mäzen
 Förderung|n|f|Förderungen|46|wsparcie;wydobycie
 Förmchen|n|||23|foremka
-Förster|n|||36|leśnik
+Förster|n|m|=|36|leśnik
 Försterei|n|f|Förstereien|27|leśnictwo
 Försterin|n|f|Försterinnen|18|leśniczy
 Füchschen|n|n|=|18|lisek
 Füchsin|n|f|Füchsinnen|23|liszka,lisica
 Fühler|n|m|=|32|czułek,antena=Tentakel
 Fühlerlehre|n|f|Fühlerlehren|0|szczelinomierz
-Führer|n|||45|przewodnik;przywódca=Anführer
+Führer|n|m|=|45|przewodnik;przywódca=Anführer
 Führer-|n|||45|przewodni
 Führerausweis|n|m|Führerausweise|18|prawo jazdy=Führerschein
 Führerin|n|f|Führerinnen|29|przewodniczka
@@ -8769,7 +8769,7 @@ Gabardine|n|m|=|14|gabardyna
 Gabardine-|n|||14|gabardynowy
 Gabbro|n|m|Gabbros|20|gabro
 Gabe|n|f|Gaben|40|talent,dar=Anlage,Talent,Spende,Begabung;prezent,dar,podarunek,podarek=Geschenk
-Gabel|n|||36|widelec,rozgałęzienie;widelec,widły=Forke;widelec,widełki;widełki
+Gabel|n|f|Gabeln|36|widelec,rozgałęzienie;widelec,widły=Forke;widelec,widełki;widełki
 Gabelfrühstück|n|n|Gabelfrühstücke|14|drugie śniadanie
 Gabelstapler|n|m|=|29|wózek widłowy
 Gabelstaplerfahrer|n|m|=|21|operator wózka widłowego
@@ -8843,7 +8843,7 @@ Gangrän|n|n|Gangräne|18|zgorzel,gangrena
 Ganja|n|n||22|ganja,gandzia,gandża,gańdźa
 Ganove|n|m|Ganoven|23|opryszek
 Gans|n|f|Gänse|35|gęś
-Ganser|n|||29|gąsior=Ganter,Gänserich
+Ganser|n|m|=|29|gąsior=Ganter,Gänserich
 Ganter|n|m|=|26|gąsior=Ganser,Gänserich
 Ganymed|n|m||24|Ganimedes
 Ganzheit|n|||27|całość
@@ -8857,7 +8857,7 @@ Garaus|n|m|=|28|zakończyć,położyć kres
 Garbe|n|f|Garben|26|snop
 Garderobe|n|f|Garderoben|35|garderoba;garderoba,szatnia
 Gardesoldat|n|m|Gardesoldaten|0|gwardzista
-Gardine|n|||26|firanka,firana
+Gardine|n|f|Gardinen|26|firanka,firana
 Gardinenstange|n|f|Gardinenstangen|18|karnisz,gardinsztanga
 Gardist|n|m|Gardisten|19|gwardzista
 Gargantua|n|||21|Gargantua
@@ -9001,7 +9001,7 @@ Gedenktag|n|m|Gedenktage|32|rocznica=Jahrestag
 Gedenktag der Reformation|n|f|Gedenktag der reformationen|31|Święto Reformacji=Reformationstag
 Gedicht|n|n|Gedichte|41|wiersz,poemat
 Gedränge|n|n|=|31|młyn=Getümmel;tłok
-Geduld|n|||42|cierpliwość
+Geduld|n|f||42|cierpliwość
 Gedächtnis|n|n|Gedächtnisse|41|pamięć=Erinnerung
 Gedächtnis-|n|||41|pamięciowy
 Gedärm|n|n|Gedärme|18|wnętrzności,flak,kiszki,bebech
@@ -9110,7 +9110,7 @@ Geißlein|n|m|Geißleine|20|kózka
 Gekritzel|n|n||23|bazgroły,gryzmoły,bazgranina
 Gel|n|n|Gele|36|żel
 Gelage|n|n|=|26|orgia
-Gelb|n|||45|żółty;żółć,żółtosć;żółta kartka;żółtko
+Gelb|n|n|=|45|żółty;żółć,żółtosć;żółta kartka;żółtko
 Gelbaugenpinguin|n|m|Gelbaugenpinguine|0|pingwin żółtooki
 Gelbei|n|||0|żółtko
 Gelberde|n|f|Gelberden|0|żółtoziem
@@ -9504,7 +9504,7 @@ Gibraltar|n|n|Gibraltäre|34|Gibraltar
 Gicht|n|f|Gichten|30|dna,gościec
 Giebel|n|m|=|32|szczyt,ściana szczytowa
 Giebeldreieck|n|n|Giebeldreiecke|14|fronton
-Gier|n|||37|chciwość,żarłoczność=Habgier
+Gier|n|f||37|chciwość,żarłoczność=Habgier
 Giersch|n|m||24|podagrycznik pospolity
 Gießerei|n|f|Gießereien|30|odlewnia
 Gießkanne|n|f|Gießkannen|27|konewka
@@ -9530,7 +9530,7 @@ Ginsterkatze|n|f|Ginsterkatzen|0|żeneta
 Gipfel|n|m|=|43|szczyt,wierzchołek=Höhe,Spitze,Höhepunkt,Gipfeltreffen;szczyt;szczyt,apogeum,zenit=Höhepunkt,Zenit;wierzchołek
 Gipfelkonferenz|n|f|Gipfelkonferenzen|17|szczyt
 Gipfeltreffen|n|n|=|31|szczyt=Gipfel;spotkanie na szczycie
-Gips|n|||35|gips;tynk
+Gips|n|m|Gipse|35|gips;tynk
 Giraffe|n|f|Giraffen|32|żyrafa
 Girl|n|||42|laska=Mädel
 Girlande|n|f|Girlanden|22|girlanda
@@ -9637,7 +9637,7 @@ Glättung|n|f|Glättungen|24|wygładzanie
 Gläubiger|n|m|=|38|wierzyciel
 Glöckchen|n|n|=|30|dzwonek
 Glöckner|n|m|=|28|dzwonnik
-Glück|n|||52|szczęście
+Glück|n|n||52|szczęście
 Glückskind|n|n|Glückskinder|25|dziecko szczęścia,szczęściarz
 Glückspilz|n|m|Glückspilze|29|szczęściarz,farciarz
 Glücksrad geht um|n|||29|fortuna kołem się toczy
@@ -9662,7 +9662,7 @@ Go|n|n||44|go
 Goa|n|n||32|Goa
 Goalgetter|n|m|=|23|strzelec
 Gobelin|n|m|Gobelins|21|gobelin
-Gockel|n|||28|kogut=Hahn
+Gockel|n|m|=|28|kogut=Hahn
 Godehard|n|||23|Gotard
 Godzilla|n|||31|Godzilla
 Gogolin|n|||19|Gogolin
@@ -9782,7 +9782,7 @@ Grace|n|||37|Gracja
 Grad|n|m|Grade|50|stopień=Stufe;poziom
 Gradient|n|m|Gradienten|24|gradient
 Gradierwerk|n|n|Gradierwerke|20|tężnia,gradiernia
-Graf|n|||45|hrabia;hrabia,graf=Graph
+Graf|n|m|Grafen|45|hrabia;hrabia,graf=Graph
 Grafentochter|n|f|Grafentöchter|15|hrabianka
 Graffiti|n|n|Graffitis|37|graffiti=Graffito
 Graffitisprayer|n|m|=|14|graficiarz,grafficiarz
@@ -9909,7 +9909,7 @@ Grille|n|f|Grillen|29|świerszcz
 Grillen|n|n||39|grilowanie
 Grillzange|n|f|Grillzangen|20|szczypce
 Grimasse|n|f|Grimassen|24|grymas,skrzywienie
-Grimm|n|||39|gniew,szał,wściekłość,furia
+Grimm|n|m||39|gniew,szał,wściekłość,furia
 Grimmdarm|n|m|Grimmdärme|14|okrężnica
 Grimmen|n|n||26|Grzymie
 Grimoire|n|m|Grimoires|17|grymuar
@@ -10201,7 +10201,7 @@ Habanera|n|f|Habaneras|19|habanera
 Habe|n|f||63|mienie
 Haber|n|m||32|owies
 Habgier|n|f||30|chciwość=Gier
-Habicht|n|||29|jastrząb,jastrząb gołębiarz
+Habicht|n|m|Habichte|29|jastrząb,jastrząb gołębiarz
 Habichtskraut|n|n|Habichtskräuter|14|jastrzębiec
 Habilitand|n|m|Habilitanden|11|habilitant
 Habilitandin|n|f|Habilitandinnen|0|habilitantka
@@ -10254,7 +10254,7 @@ Hagiografie|n|f|Hagiografien|0|życie świętych,żywotopisarstwo świętych
 Hagiographie|n|f|Hagiographien|20|hagiografia
 Hagiologie|n|||0|hagiologia
 Hagioskop|n|||0|hagioskop
-Hahn|n|||43|kogut=Gockel;kurek,kran;kurek;kurek na wieży
+Hahn|n|m|Hähne|43|kogut=Gockel;kurek,kran;kurek;kurek na wieży
 Hahnenfuß|n|m|Hahnenfüße|19|jaskier
 Hahnrei|n|m|Hahnreie|24|rogacz
 Hai|n|m|Haie|36|rekin=Haifisch
@@ -10262,7 +10262,7 @@ Haifa|n|||30|Hajfa
 Haifisch|n|m|Haifische|26|rekin=Hai
 Haik|n|||16|haik
 Haiku|n|n|Haikus|28|haiku
-Hain|n|||34|gaj
+Hain|n|m|Haine|34|gaj
 Hainan|n|n||22|Hajnan
 Hainbuche|n|f|Hainbuchen|24|grab
 Haiti|n|n||33|Haiti
@@ -10408,7 +10408,7 @@ Hannover|n|n||49|Hanower
 Hannoveraner|n|m|=|30|hanowerski,hanowerczyk
 Hannoveranerin|n|f|Hannoveranerinnen|12|hanowerka
 Hanoi|n|n||30|Hanoi
-Hans|n|||50|Jan
+Hans|n|m|Hänse|50|Jan
 Hans was Heiri|o|||16|wszystko jedno,jeden diabeł
 Hantel|n|f|Hanteln|25|hantle,sztanga gimnastyczna
 Hantelbank|n|f|Hantelbänke|21|ławeczka
@@ -10446,7 +10446,7 @@ Hartgummi|n|m|=|20|ebonit
 Hartkeks|n|m|=|0|suchar
 Hartmansdorf|n|n|Hartmansdörfer|0|Przeciszów
 Hartriegel|n|m|=|20|dereń,dereń
-Hartung|n|||32|styczeń
+Hartung|n|m|Hartunge|32|styczeń
 Hartweizen|n|m|=|18|pszenica twarda
 Haruspex|n|m|Haruspexe|12|haruspik
 Haryana|n|n||15|Harijana
@@ -10454,7 +10454,7 @@ Harz|n|m|Harze|40|żywica;Góry Harcu
 Harz gewinnen|n|||39|żywicować
 Hasch|n|n||30|hasz
 Haschisch|n|n||31|haszysz
-Hase|n|||38|zając;królik=Kaninchen
+Hase|n|m|Hasen|38|zając;królik=Kaninchen
 Hasel|n|m|=|27|leszczyna;jelec
 Haselhuhn|n|n|Haselhühner|16|jarząbek,jarząbek zwyczajny
 Haselmaus|n|f|Haselmäuse|19|orzesznica
@@ -10556,7 +10556,7 @@ Hearing|n|n|Hearings|26|przesłuchanie
 Hebamme|n|f|Hebammen|35|akuszerka,położna,akuszer,położny
 Hebe|n|f|Heben|34|Hebe
 Hebei|n|n||20|Hebei
-Hebel|n|||38|dźwignia
+Hebel|n|m|=|38|dźwignia
 Heber|n|m|=|29|lewarek,lewar
 Hebraismus|n|m|Hebraismen|0|hebraizm
 Hebräer|n|m|=|28|Hebrajczyk
@@ -10587,7 +10587,7 @@ Hegemon|n|m|Hegemonen|22|hegemon
 Hegemonie|n|f|Hegemonien|30|hegemonia
 Hehler|n|m|=|26|paser
 Hehlerei|n|f|Hehlereien|26|paserstwo
-Heide|n|||40|poganin
+Heide|n|m|Heiden|40|poganin
 Heidebrink|n|m|Heidebrinke|0|Międzywodzie
 Heidekraut|n|n|Heidekräuter|24|wrzos=Besenheide
 Heideland|n|n|Heideländer|20|wrzosowisko
@@ -10599,7 +10599,7 @@ Heidelerche|n|f|Heidelerchen|16|skowronek borowy,lerka
 Heidentum|n|n||24|pogaństwo
 Heidin|n|f|Heidinnen|18|poganka
 Heilbutt|n|m|Heilbutte|22|halibut,kulbak
-Heiler|n|||32|uzdrowiciel
+Heiler|n|m|=|32|uzdrowiciel
 Heiligabend|n|m|Heiligabende|34|Wigilia
 Heilige|n|f||44|święta;święty
 Heilige drei Könige|n|||39|Trzej Królowie
@@ -10701,9 +10701,9 @@ Hemmungslosigkeit|n|f|Hemmungslosigkeiten|17|wyuzdanie
 Hemus|n|||0|Hajmos
 Henan|n|n||22|Henan
 Hendl|n|n|Hendln|26|kura=Huhn,Henne;kurczak
-Hengst|n|||35|ogier
+Hengst|n|m|Hengste|35|ogier
 Henitschesk|n|||0|Geniczesk
-Henkel|n|||38|ucho,uchwyt=Griff
+Henkel|n|m|=|38|ucho,uchwyt=Griff
 Henkelmann|n|m|Henkelmänner|18|menażka
 Henker|n|m|=|34|kat=Scharfrichter
 Henna|n|n||26|henna
@@ -10712,7 +10712,7 @@ Hennegau|n|m||23|Hannonia
 Hennersdorf|n|n|Hennersdörfer|18|Hennersdorf
 Henotheismus|n|m||0|henoteizm
 Henrike|n|||24|Henryka
-Henry|n|||44|henr
+Henry|n|n||44|henr
 Heparin|n|||26|heparyna
 Hepatektomie|n|||0|hepatektomia
 Hepatitis|n|f|Hepatitiden|34|zapalenie wątroby=Leberentzündung
@@ -10738,20 +10738,20 @@ Herbarium|n|n|Herbarien|25|zielnik,herbarium=Herbar
 Herberge|n|f|Herbergen|32|schronisko,kryjówka
 Herbig-Haro-Objekt|n|n|Herbig-Haro-Objekte|21|Obiekt Herbiga-Haro
 Herbizid|n|n|Herbizide|23|herbicyd
-Herbst|n|||47|jesień
+Herbst|n|m|Herbste|47|jesień
 Herbst-|n|||47|jesienny
 Herbstzeitlose|n|f|Herbstzeitlosen|19|zimowit jesienny
 Herd|n|m|Herde|39|ognisko;piec;kuchenka
 Herde|n|f|Herden|37|stado=Schwarm,Rudel,Trupp,Meute,Rotte
 Herdentrieb|n|m|Herdentriebe|21|instynkt stadny
 Herdring|n|m|Herdringe|0|fajerka
-Hering|n|||33|śledź=Zeltpflock
+Hering|n|m|Heringe|33|śledź=Zeltpflock
 Heringshai|n|m|Heringshaie|0|żarłacz śledziowy,lamna śledziowa
 Herkules|n|m||33|Herkules
 Herkunft|n|f|Herkünfte|45|pochodzenie=Abstammung,Abkunft
 Herkunftswörterbuch|n|n|Herkunftswörterbücher|14|słownik etymologiczny=etymologisches Wörterbuch
 Herlitze|n|f|Herlitzen|0|dereń
-Hermann|n|||45|Jerzman
+Hermann|n|m|Hermänner|45|Jerzman
 Hermannstadt|n|f|Hermannstädte|28|Sybin
 Hermelin|n|m|Hermeline|24|gronostaj
 Hermeneutik|n|f||28|hermeneutyka
@@ -10765,7 +10765,7 @@ Heroldsbilder|n|||0|figura
 Heros|n|m|Heroen|27|heros=Heroe
 Herpes|n|m|Herpetes|32|opryszczka
 Herpetologie|n|f||16|herpetologia
-Herr|n|||52|pan;Pan;Chrystus Pan,Chrystus Pan
+Herr|n|m|Herren|52|pan;Pan;Chrystus Pan,Chrystus Pan
 Herrchen|n|n|=|33|pan,pańcio;panicz;acanek
 Herrgott|n|m||33|Pan Bóg
 Herrgottsliechtli|n|||0|goryczka wiosenna
@@ -10795,12 +10795,12 @@ Herzklopfen|n|n||30|palpitacja
 Herzlichkeit|n|f|Herzlichkeiten|30|serdeczność=Wärme
 Herzmuskel|n|m|Herzmuskeln|25|mięsień sercowy=Myokard
 Herzmuskelentzündung|n|f|Herzmuskelentzündungen|18|zapalenie mięśnia sercowego
-Herzog|n|||43|książę,książe
+Herzog|n|m|Herzöge|43|książę,książe
 Herzogin|n|f|Herzoginnen|36|księżna
 Herzogtum|n|n|Herzogtümer|33|księstwo
 Herzrhythmusstörung|n|f|Herzrhythmusstörungen|20|arytmia
 Heses|n|||0|heses
-Hesse|n|||38|mieszkaniec Hesji,mieszkanka Hesji,osoba pochodząca z Hesji
+Hesse|n|m|Hessen|38|mieszkaniec Hesji,mieszkanka Hesji,osoba pochodząca z Hesji
 Hessen|n|n||46|Hesja
 Hessin|n|f|Hessinnen|14|Hesyjka
 Heterochromosom|n|n|Heterochromosomen|0|alosom,heterochromosom
@@ -10920,7 +10920,7 @@ Hirn|n|n|Hirne|42|mózg;móżdżek
 Hirngespinst|n|n|Hirngespinste|28|urojenie,chimera,mrzonka=Einbildung,Chimäre,Wahnvorstellung,Schimäre
 Hirntod|n|m|Hirntode|27|śmierć mózgu
 Hiroshima|n|||32|Hiroszima
-Hirsch|n|||38|jeleń
+Hirsch|n|m|Hirsche|38|jeleń
 Hirschberg|n|m|Hirschberge|30|Jelenia Góra
 Hirscheber|n|m|=|14|babirusa
 Hirschkalb|n|n|Hirschkälber|13|jelonek
@@ -10999,7 +10999,7 @@ Hochzeit|n|f|Hochzeiten|45|wesele,ślub,gody,weselisko=Trauung,Eheschließung
 Hochzeitsfeier|n|f|Hochzeitsfeiern|29|wesele,uroczystość weselna
 Hochzeitsreise|n|f|Hochzeitsreisen|28|podróż poślubna
 Hocke|n|f|Hocken|31|kucki
-Hocker|n|||34|taboret=Schemel
+Hocker|n|m|=|34|taboret=Schemel
 Hockey|n|n||37|hokej,hokej na trawie
 Hockeyschläger|n|m|=|19|kij hokejowy
 Hockeyspieler|n|m|=|23|hokeista
@@ -11037,7 +11037,7 @@ Holunder|n|m|=|26|bez
 Holunderbeere|n|f|Holunderbeeren|0|czarny bez
 Holunderfrucht|n|f|Holunderfrüchte|0|czarny bez
 Holyn|n|||0|Hołyń
-Holz|n|||46|drewno;lasek,gaj;kij golfowy
+Holz|n|n|Hölzer|46|drewno;lasek,gaj;kij golfowy
 Holz-|n|||46|drewniany
 Holzbienen|n|||0|zadrzechnia
 Holzblasinstrument|n|n|Holzblasinstrumente|18|instrument dęty drewniany
@@ -11103,20 +11103,20 @@ Hordeolum|n|||0|jęczmień
 Horeb|n|||22|Horeb
 Horizont|n|m|Horizonte|40|horyzont,widnokrąg
 Hormon|n|n|Hormone|30|hormon
-Horn|n|||41|róg
+Horn|n|n|Hörner|41|róg
 Hornbläser|n|m|=|14|waltornista=Hornist
 Hornbläserin|n|f|Hornbläserinnen|0|waltornistka
 Hornhautverkrümmung|n|f|Hornhautverkrümmungen|18|astygmatyzm
 Hornisse|n|f|Hornissen|24|szerszeń,szerszeń europejski
 Hornist|n|m|Hornisten|22|waltornista=Hornbläser
 Hornistin|n|f|Hornistinnen|12|waltornistka
-Hornung|n|||29|luty=Februar
+Hornung|n|m|Hornunge|29|luty=Februar
 Horochiw|n|||0|Horochów
 Horoskop|n|n|Horoskope|30|horoskop
 Horrorfilm|n|m|Horrorfilme|33|film grozy
 Horrorpunk|n|m|Horrorpunks|0|horror punk
 Horrortrip|n|m|Horrortrips|22|bad trip
-Horst|n|||44|Niechorze
+Horst|n|m|Horste|44|Niechorze
 Hortensie|n|||21|hortensja
 Horus|n|||29|Horus
 Hoschtscha|n|||0|Hoszcza
@@ -11159,7 +11159,7 @@ Hufnagel|n|m|Hufnägel|24|hufnal
 Hufschmied|n|m|Hufschmiede|25|kowal
 Huftier|n|n|Huftiere|13|kopytny,ssak kopytny
 Hugenotte|n|m|Hugenotten|16|hugenot
-Hugo|n|||41|Hugo
+Hugo|n|m|Hugos|41|Hugo
 Huhn|n|n|Hühner|38|kura,czubatka=Henne,Hendl
 Huld|n|f||24|hołd
 Huldigung|n|f|Huldigungen|29|hołd
@@ -11170,7 +11170,7 @@ Humanität|n|f||32|humanitaryzm
 Humboldt-Pinguin|n|m|Humboldt-pinguine|32|pingwin peruwiański,pingwin Humboldta
 Humbug|n|m||30|bzdury,brednie,lipa=Mist,papperlapapp
 Humerale|n|||0|humerał
-Hummel|n|||35|trzmiel,bąk,bączek,czmiel
+Hummel|n|f|Hummeln|35|trzmiel,bąk,bączek,czmiel
 Hummelelfe|n|f|Hummelelfen|0|brzęczek trzmieli
 Hummeln im Hintern haben|o|||30|mieć robaki w tyłku
 Hummer|n|m|=|32|homar
@@ -11179,7 +11179,7 @@ Humor|n|m|Humore|45|humor
 Humpen|n|m|=|23|kufel=Seidel
 Humus|n|m||28|próchnica,humus
 Hunan|n|n||23|Hunan
-Hund|n|||49|pies,suka;pies
+Hund|n|m|Hunde|49|pies,suka;pies
 Hundefleisch|n|n||21|psina
 Hundefänger|n|m|=|17|hycel
 Hundehütte|n|f|Hundehütten|23|buda
@@ -11780,7 +11780,7 @@ Irene|n|||37|Irena
 Irenäus|n|||23|Ireneusz
 Iridium|n|n||26|iryd
 Irin|n|f|Irinnen|24|Irlandka
-Iris|n|||40|tęczówka;irys,kosaciec
+Iris|n|f|=|40|tęczówka;irys,kosaciec
 Irisch|n|n||29|irlandzki,język irlandzki
 Irkut|n|||0|Irkut
 Irland|n|n|Irländer|41|Irlandia
@@ -11845,7 +11845,7 @@ Isoquante|n|f|Isoquanten|0|izokwanta
 Isotherme|n|f|Isothermen|18|izoterma
 Isoton|n|||11|izoton
 Isotop|n|n|Isotope|24|izotop
-Israel|n|||47|Izrael
+Israel|n|n||47|Izrael
 Israeli|n|m|=|30|Izraelczyk,Izraelka
 Israelin|n|f|Israelinnen|17|Izraelka
 Israelit|n|m|Israeliten|19|Izraelita
@@ -11986,7 +11986,7 @@ Jarotschin|n|||10|Jarocin
 Jarovit|n|||0|Jarowit
 Jasager|n|m|=|18|potakiwacz
 Jasione|n|f|Jasionen|11|jasieniec
-Jasmin|n|||36|Jaśmina
+Jasmin|n|f|Jasmine|36|Jaśmina
 Jasmin-Reis|n|m|Jasmin-reise|35|ryż jaśminowy
 Jasmunder|n|||15|jasmundzki
 Jason|n|||39|Jazon
@@ -12040,7 +12040,7 @@ Jesuit|n|m|Jesuiten|27|jezuita
 Jesuitentum|n|||0|jezuityzm
 Jesuitismus|n|m|Jesuitismen|12|jezuityzm
 Jesupil|n|||0|Jezupol
-Jesus|n|||46|Jezus
+Jesus|n|m||46|Jezus
 Jet|n|m|Jets|37|odrzutowiec=Düsenflugzeug,Strahlflugzeug
 Jetlag|n|m|Jetlags|28|zespół nagłej zmiany strefy czasowej,jet lag
 Jetski|n|m|=|24|skuter
@@ -12073,7 +12073,7 @@ Jogurt|n|m|Jogurts|23|jogurt=Joghurt
 Johann|n|||46|Jan
 Johanna|n|||40|Joanna,Janina
 Johanne|n|||27|Joanna
-Johannes|n|||46|Jan
+Johannes|n|m|Johannesse|46|Jan
 Johannisbad|n|||13|Jańskie Łaźnie
 Johannisbeere|n|f|Johannisbeeren|22|porzeczka
 Johanniskraut|n|n|Johanniskräuter|25|dziurawiec
@@ -12148,7 +12148,7 @@ Juliette|n|||31|Julita
 Julius|n|||41|Juliusz
 Julmond|n|m|Julmonde|0|grudzień
 Jumper|n|m|=|27|zworka
-Junge|n|||53|chłopiec=Knabe
+Junge|n|m|Jungen|53|chłopiec=Knabe
 Jungenname|n|m|Jungennamen|14|imię męskie
 Jungfer im Grünen|n|f||29|czarnuszka damasceńska
 Jungfernhäutchen|n|n|=|18|błona dziewicza,hymen
@@ -12167,7 +12167,7 @@ Junkfood|n|n||24|śmieciowe jedzenie
 Junkie|n|m|Junkies|31|ćpun
 Junta|n|||31|junta
 Jupiter|n|m||36|Jowisz,Jupiter
-Jura|n|||40|jura,Jura;prawo
+Jura|n|m||40|jura,Jura;prawo
 Jura-|n|||40|jurajski
 Jurastudium|n|n||29|studia prawnicze
 Jurist|n|m|Juristen|38|prawnik=Rechtswissenschaftler
@@ -12184,7 +12184,7 @@ Juwelier|n|m|Juweliere|33|jubiler
 Juwelierberuf|n|m|Juwelierberufe|0|jubilerstwo
 Juwelierhandwerk|n|n|Juwelierhandwerke|0|jubilerstwo
 Jux|n|m|Juxe|29|kawał
-Jäger|n|||44|łowca,myśliwy;myśliwy,jegier;myśliwiec,samolot myśliwski=Jagdflugzeug
+Jäger|n|m|=|44|łowca,myśliwy;myśliwy,jegier;myśliwiec,samolot myśliwski=Jagdflugzeug
 Jägerhut|n|m|Jägerhüte|11|kapelusz myśliwski
 Jägermeister|n|m|=|30|łowczy
 Jägerndorf|n|n|Jägerndörfer|20|Karniów,Krnów
@@ -12229,7 +12229,7 @@ Kabul|n|n||35|Kabul
 Kabuler|n|||17|kabulczyk,kabulski
 Kabulerin|n|||0|kabulka
 Kabuse|n|||0|kambuz
-Kachel|n|||25|kafel
+Kachel|n|f|Kacheln|25|kafel
 Kachelerzeugung|n|f|Kachelerzeugungen|0|kaflarstwo
 Kachelfabrikation|n|f|Kachelfabrikationen|0|kaflarstwo
 Kachelmacher|n|m|=|0|kaflarz
@@ -12261,8 +12261,8 @@ Kaftan|n|m|Kaftane|23|kaftan
 Kahlberg|n|m|Kahlberge|17|Krynica Morska
 Kahlerberg|n|m|Kahlerberge|0|Łysiec
 Kahlhecht|n|m|Kahlhechte|0|amia,miękławka
-Kahn|n|||36|łódka
-Kai|n|||41|keja
+Kahn|n|m|Kähne|36|łódka
+Kai|n|m|Kais|41|keja
 Kaiman|n|m|Kaimane|21|kajman
 Kain|n|||31|Kain
 Kainsmal|n|n|Kainsmale|16|kainowe piętno=Kainszeichen
@@ -12272,7 +12272,7 @@ Kairenerin|n|||0|kairka
 Kairo|n|n||38|Kair
 Kairoer|n|m|=|24|kairczyk,kairski
 Kairoerin|n|f|Kairoerinnen|0|kairka
-Kaiser|n|||47|cesarz,car
+Kaiser|n|m|=|47|cesarz,car
 Kaiserbrötchen|n|n|=|0|kajzerka
 Kaisergranat|n|m|Kaisergranate|11|homarzec,langustynka,nerczan
 Kaiserin|n|f|Kaiserinnen|37|cesarzowa
@@ -12399,7 +12399,7 @@ Kamjanka-Buska|n|||0|Kamionka Bużańska
 Kamjanka-Dniprowska|n|||0|Kamionka Dnieprowska
 Kamjanobrid|n|||0|Kamienobród
 Kamm|n|m|Kämme|36|grzebień;grzebień koguta;grzebień górski
-Kammer|n|||42|izba=Zimmer,Stube
+Kammer|n|f|Kammern|42|izba=Zimmer,Stube
 Kammerdiener|n|m|=|27|kamerdyner,kamerdyner=Butler
 Kammerflimmern|n|n||24|migotanie komór
 Kammerjäger|n|m|=|26|osoba przeprowadzająca dezynsekcję
@@ -12485,7 +12485,7 @@ Kap der Guten Hoffnung|n|f|Kap der Guten hoffnungen|38|Przylądek Dobrej Nadziei
 Kap-Verdier|n|m|=|19|Kabowerdeńczyk
 Kapaun|n|m|Kapaune|18|kapłon
 Kapazität|n|f|Kapazitäten|39|pojemność,przepustowość=Fassungsvermögen
-Kapelle|n|||41|kaplica;kaplica,kapela
+Kapelle|n|f|Kapellen|41|kaplica;kaplica,kapela
 Kapellmeister|n|m|=|31|kapelmistrz
 Kaper|n|f|Kapern|22|kapar
 Kaperbrief|n|m|Kaperbriefe|0|list kaperski
@@ -12775,7 +12775,7 @@ Kauffahrer|n|m|=|14|statek handlowy
 Kaufhaus|n|n|Kaufhäuser|35|dom handlowy,dom towarowy
 Kaufkraft|n|f||34|siła nabywcza
 Kaufkraftparität|n|f|Kaufkraftparitäten|18|parytet siły nabywczej
-Kaufmann|n|||41|kupiec,handlowiec
+Kaufmann|n|m|Kaufmänner|41|kupiec,handlowiec
 Kaufsucht|n|f||19|zakupoholizm
 Kauftrunk|n|m|Kauftrünke|0|litkup
 Kaugummi|n|m|Kaugummis|34|guma do żucia,guma
@@ -12814,7 +12814,7 @@ Keil|n|m|Keile|35|klin
 Keil-|n|||35|klinowy
 Keiler|n|m|=|26|dzik=Eber
 Keilschrift|n|f|Keilschriften|23|pismo klinowe
-Keim|n|||34|zarodek;zarazek=Krankheitserreger
+Keim|n|m|Keime|34|zarodek;zarazek=Krankheitserreger
 Keimbelastung|n|f|Keimbelastungen|16|obciążenie biologiczne
 Keimblatt|n|n|Keimblätter|14|liścień
 Keimdrüse|n|f|Keimdrüsen|11|gruczoł płciowy,gruczoł rozrodczy,gonada
@@ -12824,7 +12824,7 @@ Keinfish|n|||0|bezryba
 Keks|n|m|=|36|ciastko,ciasteczko,herbatnik;ciastko,ciasteczko,herbatnik,placuszek
 Kelch|n|m|Kelche|34|kielich
 Kelle|n|f|Kellen|30|chochla
-Keller|n|||46|piwnica,loch
+Keller|n|m|=|46|piwnica,loch
 Kellergeschoß|n|n|Kellergeschoße|27|piwnica
 Kellner|n|m|=|38|kelner,ober,garson;kiper
 Kellnerin|n|f|Kellnerinnen|32|kelnerka
@@ -12835,10 +12835,10 @@ Kem|n|||24|Kem
 Kemenate|n|f|Kemenaten|21|komnata
 Kemerowo|n|||12|Kemerowo
 Kendo|n|n||22|kendo
-Kenia|n|||37|Kenia
+Kenia|n|n||37|Kenia
 Kenianer|n|m|=|27|Kenijczyk
 Kenianerin|n|f|Kenianerinnen|19|Kenijka
-Kenner|n|||36|znawca
+Kenner|n|m|=|36|znawca
 Kenntnis|n|f|Kenntnisse|43|wiedza
 Kennwort|n|n|Kennwörter|30|hasło,hasło=Passwort,Parole,Losung
 Kennzeichen|n|n|=|41|znak,cecha=Zeichen,Eigenschaft,Merkmal;rejestracja=Autokennzeichen
@@ -12859,7 +12859,7 @@ Kerker|n|m|=|33|ciężkie więzienie,loch=Loch
 Kerl|n|m|Kerle|44|facet,chłop=Mann,Macker
 Kerlchen|n|n|=|31|młody,chłopczyk=Bub,Bengel
 Kerman|n|||19|Kerman
-Kern|n|||45|postaw,sedno;rdzeń,jądro;pestka=Stein
+Kern|n|m|Kerne|45|postaw,sedno;rdzeń,jądro;pestka=Stein
 Kernbaustein|n|m|Kernbausteine|0|nukleon
 Kernbeißer|n|m|=|19|grubodziób
 Kernbestandteil|n|m|Kernbestandteile|20|nukleon
@@ -13085,7 +13085,7 @@ Klatsche|n|f|Klatschen|33|plotkarka
 Klatschmaul|n|n|Klatschmäuler|16|plotkarz
 Klatschrose|n|f|Klatschrosen|0|piwonia,piwonia
 Klaue|n|f|Klauen|30|pazur
-Klaus|n|||47|klaus,klajzł,klojz
+Klaus|n|f|Klausen|47|klaus,klajzł,klojz
 Klause|n|f|Klausen|26|klauza
 Klausel|n|f|Klauseln|35|klauzula
 Klausenburg|n|f|Klausenburgen|24|Kluż-Napoka
@@ -13102,7 +13102,7 @@ Klebstoff|n|m|Klebstoffe|30|klej
 Klecks|n|m|Kleckse|25|kleks
 Klee|n|m||34|koniczyna
 Kleeulme|n|f|Kleeulmen|0|parczelina trójlistkowa
-Kleiber|n|||26|kowalik,bargiel
+Kleiber|n|m|=|26|kowalik,bargiel
 Kleid|n|n|Kleider|43|sukienka,suknia
 Kleidchen|n|n|=|28|sukieneczka
 Kleider|n|f||41|odzież=Kleidung
@@ -13208,7 +13208,7 @@ Klosterkapelle|n|f|Klosterkapellen|15|kaplica klasztorna
 Klosterkirche|n|f|Klosterkirchen|32|kościół klasztorny
 Klostermauer|n|f|Klostermauern|19|mur klasztorny
 Klosterzelle|n|f|Klosterzellen|16|cela
-Klotz|n|||34|kloc;blok=Block
+Klotz|n|m|Klötze|34|kloc;blok=Block
 Kloß|n|m|Klöße|30|kluska,pyza
 Klub|n|m|Klubs|42|klub=Verein,Club
 Kluft|n|f|Klüfte|34|przepaść
@@ -13223,7 +13223,7 @@ Klöten|n|p||24|jajko,jajo,jądra
 Klüngel|n|m|=|25|sitwa,klika
 Klüse|n|f|Klüsen|0|kluza
 Klüver|n|m|=|21|kliwer
-Knabe|n|||34|chłopiec,chłopak,chłopaczek,chłopię=Junge,Bub,Bursche
+Knabe|n|m|Knaben|34|chłopiec,chłopak,chłopaczek,chłopię=Junge,Bub,Bursche
 Knacker|n|m|=|30|grzyb
 Knall|n|m|Knalle|38|huk,trzask
 Knallerbse|n|f|Knallerbsen|12|diabełek,strzelający diabełek
@@ -13295,10 +13295,10 @@ Kobold|n|m|Kobolde|30|skrzat
 Kobra|n|f|Kobras|28|kobra;kobra indyjska,okularnik
 Kobralilie|n|f|Kobralilien|0|darlingtonia kalifornijska
 Kobuleti|n|||11|Kobuleti
-Koch|n|||44|kucharz
+Koch|n|m|Köche|44|kucharz
 Kochbuch|n|n|Kochbücher|33|książka kucharska
 Kochen|n|n||45|gotowanie
-Kocher|n|||30|kuchenka
+Kocher|n|m|=|30|kuchenka
 Kochfeld|n|n|Kochfelder|20|płyta kuchenna
 Kochkunst|n|f|Kochkünste|27|kulinaria
 Kochkäse|n|m|=|12|ser smażony
@@ -13320,7 +13320,7 @@ Kofferdam|n|m||13|koferdam,ślinochron
 Kofferraum|n|m|Kofferräume|37|kufer,bagażnik
 Kognak|n|m|Kognaks|23|koniak=Cognac
 Kohelet|n|m||20|Księga Koheleta,Księga Eklezjastesa
-Kohl|n|||40|kapusta;nonsens
+Kohl|n|m|Kohle|40|kapusta;nonsens
 Kohle|n|f|Kohlen|44|węgiel
 Kohlegrube|n|f|Kohlegruben|17|kopalnia
 Kohlekraftwerk|n|n|Kohlekraftwerke|28|elektrownia węglowa
@@ -13636,7 +13636,7 @@ Konziliarismus|n|m|Konziliarismen|14|koncyliaryzm
 Kooperation|n|f|Kooperationen|44|kooperacja
 Koordinate|n|f|Koordinaten|25|współrzędna
 Koordination|n|f|Koordinationen|37|koordynacja
-Kopenhagen|n|n|Kopenhagens|38|Kopenhaga
+Kopenhagen|n|n|Kopenhägen|38|Kopenhaga
 Kopenhagener|n|m|=|28|kopenhażanin
 Kopenhagenerin|n|f|Kopenhagenerinnen|0|kopenhażanka
 Kopf|n|m|Köpfe|53|głowa=Haupt;głowa,kierownik=Leiter;reszka,awers;łeb;nagłówek
@@ -13661,7 +13661,7 @@ Koprolith|n|m|Koprolithe|0|koprolit
 Koptisch|n|m|Koptische|20|koptyjski
 Kopula|n|f|Kopulas|19|łącznik
 Kopulation|n|f|Kopulationen|24|kopulacja
-Kora|n|||24|kora
+Kora|n|f||24|kora
 Koralle|n|f|Korallen|27|koral,koralowina
 Korallenmeer|n|n|Korallenmeere|13|Morze Koralowe
 Korallenriff|n|n|Korallenriffe|25|rafa koralowa
@@ -13765,7 +13765,7 @@ Kovarianz|n|f|Kovarianzen|18|kowariancja
 Kowrow|n|||0|Kowrow
 Krabbe|n|f|Krabben|29|krab
 Krach|n|m|Kräche|35|hałas;awantura
-Kraft|n|||50|moc,moc,siła,nasilenie=Gewalt,Leistung,Stärke,Wucht
+Kraft|n|f|Kräfte|50|moc,moc,siła,nasilenie=Gewalt,Leistung,Stärke,Wucht
 Kraftfahrstraße|n|f|Kraftfahrstraßen|14|droga ekspresowa
 Kraftfahrzeug|n|n|Kraftfahrzeuge|30|samochód;pojazd mechaniczny
 Kraftfahrzeugkennzeichen|n|n|=|12|tablica rejestracyjna
@@ -13781,7 +13781,7 @@ Krainer|n|||25|kraiński
 Krajowa|n|||14|Krajowa
 Krakau|n|n||34|Kraków
 Krakauer|n|||28|krakowski,krakowianin
-Krake|n|||28|ośmiornica=Oktopus
+Krake|n|m|Kraken|28|ośmiornica=Oktopus
 Krakelee|n|n|Krakelees|0|krakelura
 Krakowiak|n|m||11|krakowiak
 Kralle|n|f|Krallen|28|pazur,szpon
@@ -13824,7 +13824,7 @@ Krater|n|m|=|33|krater
 Kraton|n|n|Kratone|14|kraton
 Kratzer|n|m|=|36|rysa,zadrapanie
 Kraul|n|||24|kraul
-Krause|n|||38|kreza
+Krause|n|f|Krausen|38|kreza
 Krauskopfpelikan|n|m|Krauskopfpelikane|0|pelikan kędzierzawy
 Kraut|n|n|Kräuter|36|zioło,ziele;zioło;ziele,roślina zielna;kapusta;syrop
 Kraut und Rüben|n|||30|groch z kapustą
@@ -13883,7 +13883,7 @@ Kreuzblume|n|f|Kreuzblumen|16|kwiaton
 Kreuzblütler|n|m|=|16|kapustowate
 Kreuzburg|n|f|Kreuzburgen|21|Kluczbork
 Kreuzdorn|n|m|Kreuzdornen|15|kruszyna
-Kreuzer|n|||36|krążownik;rajcar
+Kreuzer|n|m|=|36|krążownik;rajcar
 Kreuzfahrt|n|f|Kreuzfahrten|35|rejs
 Kreuzfahrtschiff|n|n|Kreuzfahrtschiffe|32|wycieczkowiec,statek wycieczkowy
 Kreuzgang|n|m|Kreuzgänge|28|krużganek
@@ -13988,7 +13988,7 @@ Kröpfer|n|||16|garłacz
 Kröte|n|f|Kröten|31|ropucha,ropuch;forsa
 Krücke|n|f|Krücken|28|kula=Krückstock
 Krückstock|n|m|Krückstöcke|24|kula=Krücke
-Krüger|n|||38|karczmarz
+Krüger|n|m|=|38|karczmarz
 Krümel|n|m|=|32|okruszek
 Krümmungsarm|n|||0|meander
 Krüppel|n|m|=|30|kaleka,inwalida
@@ -14003,7 +14003,7 @@ Kubikmeter|n|m|=|34|metr sześcienny
 Kubismus|n|m||25|kubizm
 Kubus|n|m|Kuben|29|sześcian=Würfel
 Kuchen|n|m|=|45|ciasto
-Kuckuck|n|||31|kukułka,kukawka,zazula,gżegżółka;kukułka
+Kuckuck|n|m|Kuckucke|31|kukułka,kukawka,zazula,gżegżółka;kukułka
 Kudymkar|n|||0|Kudymkar
 Kufe|n|f|Kufen|21|biegun
 Kufi|n|||15|pismo kufickie
@@ -14183,12 +14183,12 @@ Köcherfliege|n|f|Köcherfliegen|10|chruścik
 Köchin|n|f|Köchinnen|34|kucharka
 Köder|n|m|=|34|przynęta
 Köfte|n|||22|kofta
-Köhler|n|||38|węglarz;czarniak=Seelachs
+Köhler|n|m|=|38|węglarz;czarniak=Seelachs
 Köln|n|n||51|Kolonia
 Kölner|n|m|=|44|koloński,kolończyk
 Kölnerin|n|f|Kölnerinnen|24|kolonka
 Kölnischwasser|n|n|Kölnischwässer|0|woda kolońska
-König|n|||50|król,królik;król;Król
+König|n|m|Könige|50|król,królik;król;Król
 Königin|n|f|Königinnen|45|królowa;królowa,hetman
 Königinzelle|n|f|Königinzellen|0|matecznik
 Königreich|n|n|Königreiche|41|królestwo=Königtum
@@ -14278,7 +14278,7 @@ Lache|n|f|Lachen|36|kałuża=Pfütze
 Lachei|n|||0|Laszczyzna
 Lachen|n|n||48|śmiech
 Lachgas|n|n||27|podtlenek azotu,gaz rozweselający
-Lachs|n|||35|łosoś
+Lachs|n|m|Lachse|35|łosoś
 Lack|n|m|Lacke|37|lakier
 Lackmus|n|m||18|lakmus
 Lackschuh|n|m|Lackschuhe|14|lakierek
@@ -14328,7 +14328,7 @@ Lamia|n|||22|Lamia
 Lamm|n|n|Lämmer|36|baranek,jagnię;jagnię,jagnięcina
 Lammfellmütze|n|f|Lammfellmützen|0|baranica
 Lammfleisch|n|n||24|jagnięcina
-Lampe|n|||40|lampa
+Lampe|n|f|Lampen|40|lampa
 Lampenfieber|n|n||28|trema
 Lampenschirm|n|m|Lampenschirme|24|abażur,abażurek
 Lanameter|n|n|=|0|lanametr
@@ -14433,7 +14433,7 @@ Latz|n|m|Lätze|27|śliniak
 Latzhose|n|f|Latzhosen|24|ogrodniczki
 Laub|n|n||36|listowie
 Laubbaum|n|m|Laubbäume|19|drzewo liściaste
-Laube|n|||32|altana,altanka=Gartenlaube;pergola;podcień
+Laube|n|f|Lauben|32|altana,altanka=Gartenlaube;pergola;podcień
 Laubheuschrecke|n|f|Laubheuschrecken|0|pasikonik
 Laubhütte|n|f|Laubhütten|17|sukka
 Laubhüttenfest|n|n|Laubhüttenfeste|19|Święto Namiotów,Święto Szałasów,Kuczki
@@ -14623,7 +14623,7 @@ Leinpfad|n|m|Leinpfade|21|ścieżka holownicza=Treidelpfad
 Leinsamen|n|m|=|27|siemię lniane
 Leinwand|n|f|Leinwände|41|ekran;płótno
 Leipzig|n|n||49|Lipsk
-Leipziger|n|||42|lipski,lipszczanin
+Leipziger|n|m|=|42|lipski,lipszczanin
 Leipzigerin|n|f|Leipzigerinnen|15|lipszczanka
 Leiste|n|f|Leisten|36|pachwina;listwa
 Leistengegend|n|f|Leistengegenden|22|okolica pachwinowa
@@ -14665,7 +14665,7 @@ Leninismus|n|m|Leninismen|28|leninizm
 Lenisierung|n|f|Lenisierungen|0|lenicja
 Lenkrad|n|n|Lenkräder|36|kierownica=Steuer
 Lennart|n|m||31|Lennart
-Lenz|n|||37|wiosna=Frühjahr,Frühling
+Lenz|n|m|Lenze|37|wiosna=Frühjahr,Frühling
 Lenzing|n|n|Lenzinge|24|marzec;Lenzing
 Leo|n|||43|Lew=Löwe
 Leobschütz|n|n|Leobschütze|18|Głubczyce
@@ -14762,7 +14762,7 @@ Libyen|n|n||39|Libia
 Libyer|n|m|=|27|Libijczyk
 Libyerin|n|f|Libyerinnen|0|Libijka
 Lichenometrie|n|||0|lichenometria
-Licht|n|||50|światło
+Licht|n|n|Lichter|50|światło
 Lichtabsorption|n|f|Lichtabsorptionen|17|absorpcja
 Lichtbild|n|n|Lichtbilder|27|diapozytyw
 Lichtbogenofen|n|m|Lichtbogenöfen|15|piec łukowy
@@ -14869,7 +14869,7 @@ Liniensystem|n|n|Liniensysteme|13|zapis nutowy
 Linientaufe|n|f|Linientaufen|0|chrzest równikowy=Äquatortaufe,Neptunstaufe
 Liniment|n|n|Linimente|0|mazidło
 Link|n|m|Links|48|link
-Linke|n|||49|lewica;lewa ręka
+Linke|n|f||49|lewica;lewa ręka
 Linkshänder|n|m|=|33|leworęczny,mańkut
 Linkshänderin|n|f|Linkshänderinnen|21|leworęczna
 Linoleum|n|n||26|linoleum
@@ -14881,7 +14881,7 @@ Linzer|n|m|=|34|lincki
 Lipezk|n|||13|Lipieck
 Lipid|n|n|Lipide|22|lipid
 Lipodystrophie|n|f|Lipodystrophien|14|lipodystrofia
-Lippe|n|||39|warga
+Lippe|n|f|Lippen|39|warga
 Lippehne|n|||0|Lipiany
 Lippenbekenntnis|n|n|Lippenbekenntnisse|23|słowa bez pokrycia
 Lippenbär|n|m|Lippenbären|0|wargacz leniwy
@@ -14943,7 +14943,7 @@ Lockvogel|n|m|Lockvögel|25|maniak
 Loderasche|n|f|Loderaschen|0|perzyna
 Lodi|n|||24|Lodi
 Lodsch|n|||12|Łódź
-Lodz|n|||28|Łódź
+Lodz|n|n||28|Łódź
 Lodzer|n|||16|łódzki
 Loft|n|m|Lofts|31|strych
 Loftwohnung|n|f|Loftwohnungen|12|strych
@@ -14979,7 +14979,7 @@ Lombardin|n|||0|Lombardka
 Lomber|n|||0|lombr
 Lomnitzer|n|||12|łomnicki
 Lomonossow|n|||19|Łomonosow
-London|n|||48|Londyn
+London|n|n||48|Londyn
 Londoner|n|m|=|40|londyński,londyńczyk
 Londonerin|n|f|Londonerinnen|13|londynka
 Longan-Baum|n|m|Longan-bäume|0|żyźnica
@@ -14995,7 +14995,7 @@ Lori|n|m|Loris|29|lori
 Los|n|n|Lose|53|los,przeznaczenie
 Loslau|n|||0|Wodzisław Śląski
 Losung|n|f|Losungen|30|hasło;odchody zwierzęce
-Lot|n|||36|łut
+Lot|n|n|Lote|36|łut
 Lothar|n|||40|Lotar
 Lothringen|n|n||35|Lotaryngia
 Lotse|n|m|Lotsen|26|pilot=Pilot
@@ -15010,7 +15010,7 @@ Loyalität|n|f|Loyalitäten|36|lojalność
 Luanda|n|n||20|Luanda
 Lubentius|n|||11|Lubencjusz
 Lubenzius|n|||0|Lubencjusz
-Lublin|n|||27|Lublin
+Lublin|n|n||27|Lublin
 Lublinitz|n|||13|Lubliniec
 Lubrikation|n|f||0|wydzielina pochwy
 Lucca|n|||30|Lukka
@@ -15024,7 +15024,7 @@ Luder|n|n|=|35|dziwka,wydra
 Luderplatz|n|m|Luderplätze|0|nęcisko
 Ludsen|n|||0|Lucyn
 Ludwig|n|||46|Ludwik
-Luft|n|||50|powietrze
+Luft|n|f|Lüfte|50|powietrze
 Luftangriff|n|m|Luftangriffe|33|nalot,atak lotniczy=Fliegerangriff
 Luftaufnahme|n|f|Luftaufnahmen|24|zdjęcie lotnicze,fotografia lotnicza,aerofotografia=Luftbild
 Luftballon|n|m|Luftballons|30|balon,balonik
@@ -15097,7 +15097,7 @@ Luther|n|||41|Luter
 Lutschbonbon|n|m|Lutschbonbons|11|landrynka
 Lutscher|n|m|=|30|lizak=Lolli
 Luwisch|n|m|Luwische|0|luwijski
-Lux|n|||36|luks
+Lux|n|n|=|36|luks
 Luxemburg|n|n|Luxemburgen|42|Luksemburg
 Luxemburger|n|m|=|34|Luksemburczyk
 Luxemburgerin|n|f|Luxemburgerinnen|13|Luksemburka
@@ -15138,7 +15138,7 @@ Lyswa|n|||0|Łyśwa
 Lyzeum|n|n|Lyzeen|24|liceum
 Lächeln|n|n|=|45|uśmiech
 Lähmung|n|f|Lähmungen|31|paraliż
-Lämmchen|n|||27|jagniątko,baranek
+Lämmchen|n|n|=|27|jagniątko,baranek
 Länder-|n|||49|krajowy
 Länge|n|f|Längen|46|długość,długość geograficzna
 Längengrad|n|m|Längengrade|24|stopień długości geograficznej
@@ -15200,7 +15200,7 @@ MP|n|||36|ŻW,żandarmeria
 MSM|n|||28|MSM
 Ma-Jongg|n|||18|madżong
 Maar|n|n|Maare|28|maar
-Maas|n|||39|Moza
+Maas|n|f||39|Moza
 Maat|n|m|Maate|26|mat
 MacGuffin|n|m|MacGuffins|14|MacGuffin
 Macao|n|n||27|Makau,Macao
@@ -15281,7 +15281,7 @@ Mahnbescheid|n|m|Mahnbescheide|23|monit
 Mahnschreiben|n|n|=|20|upomnienie,monit=Mahnung
 Mahnung|n|f|Mahnungen|34|upomnienie,wezwanie do zapłaty=Mahnschreiben
 Mahonie|n|||14|mahonia
-Mahr|n|||27|mara
+Mahr|n|m|Mahre|27|mara
 Mahut|n|n|Mahuts|14|kornak
 Mai|n|m|Maie|52|maj=Wonnemond
 Maid|n|f|Maiden|31|dziewica
@@ -15346,7 +15346,7 @@ Malaysia|n|n||38|Malezja
 Malaysier|n|m|=|20|Malezyjczyk
 Malaysierin|n|f|Malaysierinnen|0|Malezyjka
 Malbuch|n|n|Malbücher|24|kolorowanka
-Male|n|||43|Male
+Male|n|n||43|Male
 Maleachi|n|||19|Malachiasz
 Malediven|n|p||32|Malediwy
 Maledivisch|n|n||0|malediwski
@@ -15354,7 +15354,7 @@ Maleinsäure|n|f||13|kwas maleinowy
 Maler|n|m|=|42|malarz
 Malerei|n|f|Malereien|41|malarstwo,obraz;malarstwo,malowanie
 Malerin|n|f|Malerinnen|32|malarka
-Mali|n|||36|Mali
+Mali|n|n||36|Mali
 Mallorca|n|n|Mallorcas|39|Majorka
 Malta|n|n||37|Malta
 Malteser|n|m|=|32|Maltańczyk;maltańczyk
@@ -15397,7 +15397,7 @@ Mangan|n|n||30|mangan
 Mangel|n|m|Mängel|43|brak,niedobór;wada,usterka
 Mango|n|f|Mangos|34|mango;mango,drzewo mangowe,mangowiec
 Mangobaum|n|m|Mangobäume|17|drzewo mangowe
-Mangold|n|||31|boćwina
+Mangold|n|m|Mangolde|31|boćwina
 Mangostanbaum|n|m|Mangostanbäume|0|mangostan
 Mangostane|n|f|Mangostanen|0|mangostan,mangostan
 Manguste|n|||12|mangusta
@@ -15415,7 +15415,7 @@ Manila|n|n||32|Manila
 Manipulation|n|f|Manipulationen|38|manipulacja
 Manipur|n|n||15|Manipur
 Manko|n|n|Mankos|32|manko
-Mann|n|||57|mężczyzna,chłop=Kerl;mąż,małżonek=Gatte,Ehegatte;człowiek
+Mann|n|m|Männer|57|mężczyzna,chłop=Kerl;mąż,małżonek=Gatte,Ehegatte;człowiek
 Mann des Tages|n|f||48|bohater dnia
 Manna|n|n||26|manna
 Mannequin|n|m|Mannequins|24|modelka
@@ -15444,7 +15444,7 @@ Maoismus|n|m|Maoismen|21|maoizm
 Maori|n|m|=|28|maoryski
 Mappe|n|f|Mappen|32|teczka,teczka=Aktentasche
 Maputo|n|n||22|Maputo
-Mara|n|||34|mara
+Mara|n|f|Maras|34|mara
 Marabu|n|m|Marabus|22|marabut;marabut afrykański
 Maracuja|n|f|Maracujas|21|marakuja=Passionsfrucht
 Maramuresch|n|n||11|Marmarosz
@@ -15482,7 +15482,7 @@ Marihuana|n|n||36|marihuana
 Marika|n|||28|Marika
 Marille|n|f|Marillen|20|morela=Aprikose
 Marimbaphon|n|n|Marimbaphone|18|marimbafon
-Marina|n|||38|Maryna
+Marina|n|f|Marinas|38|Maryna
 Marinade|n|f|Marinaden|26|marynata
 Marine|n|f|Marinen|41|marynarka wojenna=Kriegsmarine
 Marineinfanterie|n|f|Marineinfanterien|19|piechota morska
@@ -15494,7 +15494,7 @@ Marionettenspieler|n|m|=|18|marionetkarz
 Mariupol|n|n||22|Mariupol
 Marius|n|||36|Mariusz
 Mariza|n|||18|Marica
-Mark|n|||47|marka,rubież
+Mark|n|f|=|47|marka,rubież
 Markasit|n|||17|markasyt
 Marke|n|f|Marken|45|znak,marka
 Marken|n|p||42|Marche
@@ -15527,7 +15527,7 @@ Marosch|n|||12|Marusza=Mieresch
 Marotte|n|f|Marotten|24|dziwactwo
 Marquis|n|m|=|34|markiz
 Marquisette|n|||0|markizeta
-Mars|n|||41|Mars
+Mars|n|m||41|Mars
 Marsch|n|m|Marschen|40|marsz
 Marschall|n|m|Marschälle|35|marszałek
 Marschflugkörper|n|m|=|24|pocisk manewrujący
@@ -15632,7 +15632,7 @@ Maturafeier|n|f|Maturafeiern|0|bal maturalny
 Maturazeugnis|n|n|Maturazeugnisse|13|matura=Abiturzeugnis
 Maturität|n|f||17|matura=Abitur
 Maturitätszeugnis|n|n|Maturitätszeugnisse|0|matura=Abiturzeugnis
-Matze|n|||29|maca
+Matze|n|f|Matzen|29|maca
 Matzewa|n|f|Matzewas|0|maceba,macewa
 Maucherit|n|||0|maucheryt
 Mauer|n|f|Mauern|44|mur,ściana=Wand;mur
@@ -15656,7 +15656,7 @@ Maulwurf|n|m|Maulwürfe|33|kret;kret,wtyczka
 Maulwurfsfell|n|n|Maulwurfsfelle|0|krecia skórka
 Maulwurfshügel|n|m|=|19|kretowisko
 Maure|n|m|Mauren|20|Maur
-Maurer|n|||38|murarz
+Maurer|n|m|=|38|murarz
 Maurer-|n|||38|murarski
 Maurerhandwerk|n|n|Maurerhandwerke|14|murarstwo
 Maurerin|n|f|Maurerinnen|0|murarz
@@ -15667,7 +15667,7 @@ Maurikios|n|||14|Maurycjusz
 Mauritius|n|n||32|Mauritius
 Maus|n|f|Mäuse|42|mysz,myszka=Mäuschen
 Mausefalle|n|f|Mausefallen|25|pułapka na myszy,łapka
-Mauser|n|||29|pierzenie
+Mauser|n|f|Mausern|29|pierzenie
 Mausoleum|n|n|Mausoleen|30|mauzoleum
 Mauspad|n|n|Mauspads|21|podkładka pod mysz
 Mauszeiger|n|m|=|25|kursor=Zeiger,Cursor
@@ -15847,7 +15847,7 @@ Menschenrechte|n|f||42|prawa człowieka
 Menschheit|n|f||45|ludzkość,człowieczeństwo
 Menschlichkeit|n|f|Menschlichkeiten|38|ludzkość,człowieczeństwo
 Menstruation|n|f|Menstruationen|30|menstruacja
-Mensur|n|||26|menzura
+Mensur|n|f|Mensuren|26|menzura
 Mentalität|n|f|Mentalitäten|37|mentalność,umysłowość=Geisteshaltung
 Menthol|n|n||26|mentol
 Menü|n|n|Menüs|39|menu=Speisekarte
@@ -15942,7 +15942,7 @@ Metronom|n|n|Metronome|28|metronom
 Metropole|n|f|Metropolen|37|metropolia=Weltstadt
 Metteur|n|m|Metteure|0|metrampaż
 Mettwurst|n|f|Mettwürste|24|metka
-Metzger|n|||37|rzeźnik
+Metzger|n|m|=|37|rzeźnik
 Metzgerei|n|f|Metzgereien|31|rzeźnia
 Metöke|n|m|Metöken|0|metek,metojk
 Meuchelmord|n|m|Meuchelmorde|18|skrytobójstwo
@@ -16011,7 +16011,7 @@ Mikrowellenherd|n|m|Mikrowellenherde|18|kuchenka mikrofalowa,mikrofalówka=Mikro
 Mikrozephalie|n|f||16|mikrocefalia
 Miktion|n|f|Miktionen|15|mikcja
 Mikwe|n|f|Mikwaot|22|mykwa
-Milan|n|||36|kania
+Milan|n|m|Milane|36|kania
 Milbe|n|f|Milben|23|roztocz
 Milch|n|f|Milche|45|mleko;mleko,mleczko;mlecz;mleczko
 Milchbar|n|f|Milchbars|23|bar mleczny
@@ -16063,7 +16063,7 @@ Minderheit|n|f|Minderheiten|41|mniejszość=Minderzahl,Minorität
 Minderjährige|n|m||37|nieletni,niepełnoletni,małoletni
 Minderwertigkeitskomplex|n|m|Minderwertigkeitskomplexe|25|kompleks niższości
 Minderzahl|n|f||21|mniejszość=Minderheit,Minorität
-Mine|n|||38|kopalnia,mina=Grube,Bergwerk;mina;wkład,grafit
+Mine|n|f|Minen|38|kopalnia,mina=Grube,Bergwerk;mina;wkład,grafit
 Mine suchen|n|||38|trałować
 Minenfeld|n|n|Minenfelder|27|pole minowe
 Minensuchgerät|n|n|Minensuchgeräte|0|trał
@@ -16093,7 +16093,7 @@ Ministerpräsident|n|m|Ministerpräsidenten|42|premier=Premier,Premierminister
 Ministrant|n|m|Ministranten|22|ministrant=Messdiener
 Ministrantin|n|f|Ministrantinnen|0|ministrantka
 Minjan|n|||15|minjan
-Minnesota|n|||33|Minnesota
+Minnesota|n|m||33|Minnesota
 Minnesänger|n|m|=|26|minezinger
 Minoriten-|n|||23|minorycki
 Minorität|n|f|Minoritäten|19|mniejszość=Minderheit,Minderzahl
@@ -16204,7 +16204,7 @@ Mittelfranken|n|m|=|34|Środkowa Frankonia
 Mittelfuß|n|m|Mittelfüße|22|śródstopie
 Mittelgebirge|n|n|=|29|góry średniej wysokości
 Mittelhochdeutsch|n|n||25|średnio-wysoko-niemiecki,język średnio-wysoko-niemiecki
-Mittelmeer|n|||41|Morze Śródziemne;morze śródziemne,morze śródlądowe
+Mittelmeer|n|n|Mittelmeere|41|Morze Śródziemne;morze śródziemne,morze śródlądowe
 Mittelmächte|n|||24|Państwa Centralne
 Mittelohr|n|n|Mittelohren|23|ucho środkowe
 Mittelplatonismus|n|m||0|medioplatonizm
@@ -16219,7 +16219,7 @@ Mittelwand|n|f|Mittelwände|15|węza
 Mittelwert|n|m|Mittelwerte|33|średnia,średni=Durchschnitt
 Mittelwort|n|n|Mittelwörter|0|imiesłów=Partizip
 Mitternacht|n|f|Mitternächte|41|północ
-Mittwoch|n|||47|środa
+Mittwoch|n|m|Mittwoche|47|środa
 Mitverfasser|n|m|=|19|współautor=Mitautor,Koautor
 Mixer|n|m|=|33|mikser
 Mixtur|n|f|Mixturen|30|mikstura
@@ -16261,7 +16261,7 @@ Mohnkuchen|n|m|=|19|makowiec
 Mohnrolle|n|f|Mohnrollen|0|strucla z makiem
 Mohnsamen|n|m|=|14|mak
 Mohnstriezel|n|m|=|0|strucla z makiem
-Mohr|n|||36|maur
+Mohr|n|m|Mohren|36|maur
 Mohra|n|||12|Morawica
 Mohre|n|||0|Morawka
 Mohrenklaffschnabel|n|m|Mohrenklaffschnäbel|0|kleszczak afrykański
@@ -16288,7 +16288,7 @@ Molekül|n|n|Moleküle|32|molekuła,cząsteczka
 Moleskin|n|m|Moleskins|10|moleskin
 Molke|n|f|Molken|27|serwatka
 Molkerei|n|f|Molkereien|30|mleczarnia=Meierei
-Moll|n|||38|moll
+Moll|n|n||38|moll
 Molldreiklang|n|m|Molldreiklänge|0|trójdźwięk molowy
 Moloch|n|m|Moloche|28|Moloch,moloch
 Mologa|n|||0|Mołoga
@@ -16359,7 +16359,7 @@ Monstranz|n|f|Monstranzen|26|monstrancja
 Monstrum|n|n|Monstren|28|monstrum=Monster
 Monsun|n|m|Monsune|28|monsun
 Mont-Blanc-Gruppe|n|f|Mont-Blanc-gruppen|31|Masyw Mont Blanc
-Montag|n|||49|poniedziałek
+Montag|n|m|Montage|49|poniedziałek
 Montage|n|f|Montagen|38|montaż
 Montageanleitung|n|f|Montageanleitungen|11|instrukcja montażu
 Montana|n|n||35|Montana
@@ -16372,7 +16372,7 @@ Moorbirke|n|f|Moorbirken|0|brzoza omszona
 Moorente|n|f|Moorenten|0|podgorzałka
 Moorfrosch|n|m|Moorfrösche|14|żaba moczarowa
 Moorschneehuhn|n|n|Moorschneehühner|0|pardwa mszarna
-Moos|n|||36|mech;bagno;forsa=Knete,Moneten,Zaster
+Moos|n|n|Moose|36|mech;bagno;forsa=Knete,Moneten,Zaster
 Moosbeere|n|f|Moosbeeren|14|żurawina
 Moosglöckchen|n|n|=|0|zimoziół północny
 Moped|n|n|Mopeds|33|moped
@@ -16564,7 +16564,7 @@ Mutismus|n|m||19|mutyzm
 Mutmaßung|n|f|Mutmaßungen|24|przypuszczenie=Annahme
 Muton|n|n|Mutons|0|muton
 Mutoskop|n|n|Mutoskope|0|mutoskop
-Mutter|n|||53|matka,mama=Mama,Mutti;nakrętka=Schraubenmutter
+Mutter|n|f|Mütter|53|matka,mama=Mama,Mutti;nakrętka=Schraubenmutter
 Mutterficker|n|m|=|21|matkojebca
 Muttergottes|n|f||29|Matka Boska,Matka Boża,Bogurodzica,Boża Rodzicielka
 Muttergöttin|n|f|Muttergöttinnen|18|Bogini Matka
@@ -16670,7 +16670,7 @@ Möbelgeschäft|n|n|Möbelgeschäfte|21|sklep meblowy
 Möbelstück|n|n|Möbelstücke|28|mebel=Möbel
 Möglichkeit|n|f|Möglichkeiten|51|możliwość=Chance,Gelegenheit
 Möhre|n|f|Möhren|29|marchew=Karotte,Mohrrübe
-Mönch|n|||37|mnich,zakonnik=Ordensbruder;mnich;kapturka
+Mönch|n|m|Mönche|37|mnich,zakonnik=Ordensbruder;mnich;kapturka
 Mönchsgrasmücke|n|f|Mönchsgrasmücken|16|kapturka
 Mönichhof|n|||0|Mnisztwo
 Möpse|n|p||31|cycki
@@ -16680,9 +16680,9 @@ Mörser|n|m|=|30|moździerz
 Mörtel|n|m|=|31|zaprawa
 Möse|n|f|Mösen|32|cipa
 Möwe|n|f|Möwen|30|mewa
-Mücke|n|||34|komar=Stechmücke
+Mücke|n|f|Mücken|34|komar=Stechmücke
 Müdigkeit|n|f||36|zmęczenie=Ermüdung
-Mühe|n|||46|zachód,znój,wysiłek,trud=Anstrengung,Mühsal
+Mühe|n|f|Mühen|46|zachód,znój,wysiłek,trud=Anstrengung,Mühsal
 Mühle|n|f|Mühlen|39|młyn
 Mühlhaus|n|n|Mühlhäuser|16|młyn
 Mühlstein|n|m|Mühlsteine|25|kamień młyński
@@ -16692,7 +16692,7 @@ Mülhausen|n|n|=|26|Miluza
 Müll|n|m||44|śmieci
 Müllabfuhrwagen|n|||0|śmieciarka
 Mülleimer|n|m|=|35|kosz na śmieci=Abfalleimer
-Müller|n|||48|młynarz;Mielnik
+Müller|n|m|=|48|młynarz;Mielnik
 Müllerchen|n|n|=|0|piegża zwyczajna
 Müllerin|n|f|Müllerinnen|25|młynarka
 Müllkippe|n|f|Müllkippen|26|wysypisko=Kippe
@@ -16700,12 +16700,12 @@ Müllkorb|n|m|Müllkörbe|0|śmietnik
 Müllsack|n|m|Müllsäcke|27|worek na śmieci
 Mülltonne|n|f|Mülltonnen|33|śmietnik=Abfalleimer,Abfallbehälter
 Müllwagen|n|m|=|25|śmieciarka
-München|n|||53|Monachium
+München|n|n||53|Monachium
 Münchner|n|m|=|44|monachijski,monachijczyk
 Münchnerin|n|f|Münchnerinnen|24|monachijka
 Mündel|n|m|=|27|podopieczny=Schützling
 Mündung|n|f|Mündungen|36|ujście rzeki,ujście
-Münster|n|||46|katedra,bazylika,archikatedra=Dom,Kathedrale;Monasterium
+Münster|n|n|=|46|katedra,bazylika,archikatedra=Dom,Kathedrale;Monasterium
 Münsterberg|n|m|Münsterberge|22|Ziębice
 Münzanstalt|n|f|Münzanstalten|16|mennica
 Münze|n|f|Münzen|39|moneta=Geldstück;mennica
@@ -16779,7 +16779,7 @@ Nachtfahrverbot|n|n|Nachtfahrverbote|14|zakaz jazdy w nocy
 Nachtfalter|n|m|=|24|ćma,motyl nocny
 Nachtfernrohr|n|n|Nachtfernrohre|0|noktowizor
 Nachthemd|n|n|Nachthemden|28|koszula nocna
-Nachtigall|n|||32|słowik
+Nachtigall|n|f|Nachtigallen|32|słowik
 Nachtigall singen lehren wollen|n|||32|nie ucz ojca dzieci robić,nie ucz księdza pacierza
 Nachtisch|n|m|Nachtische|34|deser=Dessert,Nachspeise
 Nachtkerze|n|f|Nachtkerzen|19|wiesiołek
@@ -16817,7 +16817,7 @@ Nadschaf|n|n|Nadschafe|17|An-Nadżaf
 Nadym|n|||0|Nadym
 Nagaland|n|n|Nagalande|14|Nagaland
 Nagasaki|n|n||28|Nagasaki
-Nagel|n|||40|paznokieć=Fingernagel;gwóźdź,paznokieć
+Nagel|n|m|Nägel|40|paznokieć=Fingernagel;gwóźdź,paznokieć
 Nagel zum Sarg|n|m|Nagel zum särge|35|gwóźdź do trumny
 Nagelbank|n|f|Nagelbänke|0|nagelbank
 Nagelknipser|n|m|=|15|obcinacz do paznokci
@@ -16911,7 +16911,7 @@ Nastuch|n|n|Nastücher|0|chusteczka do nosa=Taschentuch
 Natalie|n|||37|Natalia
 Natangen|n|||12|Natangia
 Natascha|n|||33|Natasza
-Nation|n|||43|naród,nacja=Volk;naród,kraj,państwo,nacja=Land,Staat
+Nation|n|f|Nationen|43|naród,nacja=Volk;naród,kraj,państwo,nacja=Land,Staat
 Nationalbank|n|f|Nationalbanken|32|bank narodowy
 Nationaleinkommen|n|n|=|18|dochód narodowy
 Nationalepos|n|n|Nationalepen|21|epos narodowy,epopeja narodowa
@@ -16953,7 +16953,7 @@ Navigationsgerät|n|n|Navigationsgeräte|28|nawigator
 Navigator|n|m|Navigatoren|31|nawigator
 Naypyidaw|n|n||17|Naypyidaw
 Nazarener|n|||25|nazarejczyk
-Nazi|n|||45|nazista=Nationalsozialist
+Nazi|n|m|Nazis|45|nazista=Nationalsozialist
 Nazianz|n|||19|Nazjanz
 Nazismus|n|m||26|nazizm
 Neandertaler|n|m|=|31|neandertalczyk,neandertalski
@@ -16963,7 +16963,7 @@ Neapelerin|n|f|Neapelerinnen|0|neapolitanka
 Neapler|n|m|=|0|neapolitańczyk
 Neapolitaner|n|m|=|23|neapolitański,neapolitańczyk
 Neapolitanerin|n|f|Neapolitanerinnen|12|neapolitanka
-Nebel|n|||41|mgła;mgławica
+Nebel|n|m|=|41|mgła;mgławica
 Nebelhorn|n|n|Nebelhörner|24|nautofon
 Nebelkampfstoff|n|m|Nebelkampfstoffe|0|zasłona dymna
 Nebelkrähe|n|f|Nebelkrähen|18|wrona siwa
@@ -17061,7 +17061,7 @@ Nervenzelle|n|f|Nervenzellen|22|neuron,komórka nerwowa=Neuron
 Nervus maxillaris|n|m||17|nerw szczękowy człowieka
 Nervus ophthalmicus|n|m||12|nerw oczny
 Nervus trigeminus|n|m|Nervus trigeminusse|18|nerw trójdzielny
-Nerz|n|||26|norka
+Nerz|n|m|Nerze|26|norka
 Nessel|n|f|Nesseln|21|pokrzywa=Brennnessel
 Nest|n|n|Nester|39|gniazdo
 Nesterow|n|||11|Niestierow
@@ -17176,7 +17176,7 @@ Newabucht|n|f|Newabuchten|0|Zatoka Newska
 Newel|n|||17|Newel
 Newsdesk|n|||16|newsroom
 Newsroom|n|||30|newsroom
-Newton|n|||35|niuton
+Newton|n|n|=|35|niuton
 Nexus|n|m|=|34|związek=Verbindung
 Niacin|n|n||18|niacyna
 Niamey|n|n||17|Niamey
@@ -17248,7 +17248,7 @@ Nike|n|f||37|Nike
 Nikolai|n|||34|Mikołów
 Nikolajewsk|n|||12|Nikołajewsk
 Nikolajewsk am Amur|n|m||12|Nikołajewsk nad Amurem
-Nikolaus|n|||40|Mikołaj;Święty Mikołaj;mikołaj=Nikolaustag;mikołaj,mikołajek
+Nikolaus|n|m|Nikolause|40|Mikołaj;Święty Mikołaj;mikołaj=Nikolaustag;mikołaj,mikołajek
 Nikolaustag|n|m|Nikolaustage|22|mikołajki,mikołaj=Nikolaus
 Nikoletta|n|||0|Nikoleta
 Nikosia|n|n||26|Nikozja
@@ -17287,7 +17287,7 @@ Nizza-Salat|n|m|Nizza-salate|35|sałatka nicejska
 Njemen|n|m||16|Niemen
 Njukscha|n|||0|Niukża
 Noach|n|||20|Noe
-Noah|n|||38|Noe
+Noah|n|m|Noahs|38|Noe
 Nobelium|n|n||0|nobel
 Nobelpreis|n|m|Nobelpreise|35|Nagroda Nobla,Nobel,nobel
 Nobelpreisträgerin|n|f|Nobelpreisträgerinnen|21|noblistka
@@ -17319,12 +17319,12 @@ Nord-|n|||46|północny
 Nordafrika|n|||36|Afryka Północna
 Nordamerika|n|n|Nordameriken|38|Ameryka Północna
 Nordasien|n|n||18|Azja Północna
-Norden|n|||46|północ;Północ
+Norden|n|m||46|północ;Północ
 Nordepirus|n|||0|Epir Północny
 Norderney|n|n||29|Norderney
 Nordeuropa|n|n||30|Europa Północna,północna Europa
 Nordirland|n|n|Nordirländer|33|Irlandia Północna
-Nordkorea|n|n|=|39|Korea Północna
+Nordkorea|n|n||39|Korea Północna
 Nordküste|n|f|Nordküsten|28|wybrzeże północne
 Nordmazedonien|n|n||14|Macedonia Północna
 Nordmeer|n|n||21|Morze Norweskie
@@ -17468,7 +17468,7 @@ Nösen|n|||0|Bystrzyca
 Nötigung|n|f|Nötigungen|34|przymus,potrzeba,wymuszenie=Zwang
 Nüchternheit|n|f||26|trzeźwość
 Nürnberg|n|n|Nürnberge|46|Norymberga
-Nürnberger|n|||40|norymberski
+Nürnberger|n|m|=|40|norymberski
 Nürnbergerin|n|f|Nürnbergerinnen|13|norymberka
 Nüster|n|f|Nüstern|0|nozdrze,chrapa=Nasenloch
 Nützlichkeit|n|f||28|przydatność
@@ -17476,7 +17476,7 @@ OSI-Modell|n|n||25|Model OSI
 OSZE|n|||32|OBWE
 OWP|n|||12|MFW
 Oase|n|f|Oasen|34|oaza
-Obadja|n|||15|Księga Abdiasza
+Obadja|n|m||15|Księga Abdiasza
 Obbusen|n|m|=|0|Zatoka Obska
 Obdach|n|n||29|dach nad głową
 Obdachlose|n|f||36|bezdomny;bezdomna
@@ -17627,7 +17627,7 @@ Oligarchie|n|f|Oligarchien|28|oligarchia
 Oligohydramnion|n|n||0|małowodzie
 Oligopol|n|n|Oligopole|23|oligopol
 Oligozän|n|n||20|oligocen
-Olive|n|||31|oliwka
+Olive|n|f|Oliven|31|oliwka
 Olivenbaum|n|m|Olivenbäume|22|oliwka
 Oliver|n|||44|Oliwier,Oliwer
 Olivia|n|||35|Oliwia
@@ -17892,7 +17892,7 @@ Otorhinolaryngologie|n|f||0|otorynolaryngologia
 Otoskop|n|n|Otoskope|11|otoskop
 Otschamtschire|n|||0|Oczamczyra
 Ottawa|n|n||30|Ottawa
-Otter|n|||31|wydra
+Otter|n|m|=|31|wydra
 Ouagadougou|n|n||24|Wagadugu
 Outing|n|n|Outings|29|outing
 Ouvertüre|n|f|Ouvertüren|32|uwertura
@@ -17939,7 +17939,7 @@ PSW|n|||21|ESP
 PTFE|n|||22|PTFE
 PVAP|n|||17|PZPR
 PZE|n|||0|RCP
-Paar|n|||56|para
+Paar|n|n|Paare|56|para
 Paarhufer|n|m|=|20|parzystokopytny,zwierzę parzystokopytne
 Paarung|n|||32|kopulacja
 Paarungszeit|n|f|Paarungszeiten|25|okres godowy
@@ -18163,7 +18163,7 @@ Parietallappen|n|m|=|13|płat ciemieniowy
 Paris|n|n||49|Paryż
 Pariser|n|m|=|41|paryski
 Parität|n|f|Paritäten|28|parytet
-Park|n|||47|park
+Park|n|m|Parks|47|park
 Parka|n|m|Parkas|26|parka
 Parken|n|||40|parkowanie
 Parkett|n|n|Parkette|35|parkiet
@@ -18222,7 +18222,7 @@ Party|n|f|Partys|48|impreza
 Parze|n|f|Parzen|0|Parka
 Parästhesie|n|f|Parästhesien|13|parestezja
 Parömiologie|n|||0|paremiologia
-Pascal|n|||38|Paschalis,paskal
+Pascal|n|n||38|Paschalis,paskal
 Pascha|n|m|Paschas|34|pasza,basza
 Paschtunwali|n|n||0|pasztunwali
 Pashto|n|||12|paszto
@@ -18235,7 +18235,7 @@ Passant|n|m|Passanten|30|przechodzień
 Passat|n|||33|pasat
 Passatwind|n|m|Passatwinde|15|pasat
 Passau|n|||39|Pasawa
-Passauer|n|||32|pasawczyk,pasawski
+Passauer|n|m|=|32|pasawczyk,pasawski
 Passierschein|n|m|Passierscheine|28|przepustka
 Passion|n|f|Passionen|36|pasja=Leidenschaft
 Passionsblume|n|f|Passionsblumen|16|męczennica
@@ -18478,7 +18478,7 @@ Petersilie|n|f|Petersilien|32|pietruszka
 Peterspfennig|n|m|Peterspfennige|13|świętopietrze
 Peterwagen|n|m|=|11|radiowóz=Streifenwagen
 Petition|n|f|Petitionen|39|petycja
-Petra|n|||40|Piotra;Petra
+Petra|n|n||40|Piotra;Petra
 Petrograd|n|n|Petrograde|24|Piotrogród
 Petrografie|n|f|Petrografien|0|petrografia
 Petroleum|n|n||31|nafta
@@ -18500,7 +18500,7 @@ Pfadfinder|n|m|=|34|harcerz,tropiciel,skaut
 Pfadfinderbewegung|n|f|Pfadfinderbewegungen|16|harcerstwo
 Pfaffe|n|m|Pfaffen|24|klecha
 Pfaffendorf|n|n|Pfaffendörfer|21|Księży Młyn
-Pfahl|n|||31|pal
+Pfahl|n|m|Pfähle|31|pal
 Pfalz|n|f|Pfalzen|43|palatynat
 Pfalzgrafschaft|n|f|Pfalzgrafschaften|17|Palatynat Reński
 Pfand|n|n|Pfänder|35|zastaw,fant;kaucja=Einsatz,Kaution
@@ -18517,7 +18517,7 @@ Pfarrhaus|n|n|Pfarrhäuser|34|plebania
 Pfarrkirche|n|f|Pfarrkirchen|37|kościół parafialny
 Pfarrvikar|n|m|Pfarrvikare|24|wikariusz
 Pfau|n|m|Pfauen|32|paw,pawik
-Pfeffer|n|||38|pieprz
+Pfeffer|n|m|=|38|pieprz
 Pfefferkuchen|n|m|=|21|piernik=Lebkuchen
 Pfefferküste|n|f|Pfefferküsten|0|Wybrzeże Pieprzowe
 Pfefferminz|n|n|Pfefferminze|26|miętówka,miętówka,miętowy,miętus
@@ -18717,7 +18717,7 @@ Piekar|n|||0|Piekary
 Piemont|n|||30|Piemont
 Piemontit|n|||0|piemontyt
 Piepen|n|||27|pisk
-Pieper|n|||32|świergotek
+Pieper|n|m|=|32|świergotek
 Pieperwaldsänger|n|m|=|0|lasówka złotogłowa
 Pier|n|m|Piers|34|pirs,molo=Mole
 Pierrot|n|m|Pierrots|26|Pierrot
@@ -18751,7 +18751,7 @@ Pilsener|n|n|=|26|pilzneński=Pilsner
 Pilsner|n|n|=|25|pilzneński=Pilsener
 Piltdown-Mensch|n|m|Piltdown-menschen|12|człowiek z Piltdown
 Pilten|n|||0|Piltyń
-Pilz|n|||38|grzyb
+Pilz|n|m|Pilze|38|grzyb
 Pilzerkrankung|n|f|Pilzerkrankungen|17|grzybica
 Pilzkrankheit|n|f|Pilzkrankheiten|16|grzyb,grzybica
 Piment|n|m|Pimente|22|ziele angielskie;korzennik lekarski
@@ -18997,7 +18997,7 @@ Polyester|n|m|=|29|poliester
 Polyethylen|n|n|Polyethylene|25|polietylen
 Polygamie|n|f||28|poligamia
 Polygamist|n|m|Polygamisten|12|poligamista
-Polyglotte|n|f|Polyglottes|18|poliglota
+Polyglotte|n|||18|poliglota
 Polygon|n|n|Polygone|26|wielokąt,wielobok
 Polygynie|n|f||15|poligynia,wielożeństwo,poliginia
 Polyhydramnion|n|n||11|wielowodzie
@@ -19086,7 +19086,7 @@ Posament|n|n|Posamenten|0|pasmanteria
 Posaune|n|f|Posaunen|32|puzon
 Posavien|n|||0|Posawie
 Posavina|n|f|Posavinas|0|Posawie
-Posen|n|||36|Poznań;Posen
+Posen|n|n||36|Poznań;Posen
 Position|n|f|Positionen|48|miejsce,pozycja=Ort,Stelle,Lage,Stellung,Fleck
 Positiv|n|m|Positive|48|stopień równy;pozytyw
 Positivismus|n|m||24|pozytywizm
@@ -19509,7 +19509,7 @@ Putamen|n|n|=|13|skorupa
 Puter|n|||20|indyk=Truthahn
 Putinisierung|n|||0|putinizacja
 Putsch|n|m|Putsche|37|zamach stanu,pucz,przewrót
-Putz|n|||36|tynk=Verputz
+Putz|n|m|Putze|36|tynk=Verputz
 Putzfrau|n|f|Putzfrauen|34|sprzątaczka
 Putzig|n|||30|Puck
 Putzmann|n|m|Putzmänner|20|sprzątacz
@@ -19632,7 +19632,7 @@ Quietscheente|n|f|Quietscheenten|13|kaczuszka,gumowa kaczuszka
 Quinkunx|n|m||0|kwinkunks
 Quinoa|n|f|Quinoas|28|komosa ryżowa,kwinoa
 Quinquagesima|n|f||0|pięćdziesiątnica
-Quint|n|||28|kwinta
+Quint|n|n|Quinten|28|kwinta
 Quinte|n|f|Quinten|25|kwinta
 Quintessenz|n|f|Quintessenzen|30|kwintesencja
 Quintett|n|n|Quintette|32|kwintet
@@ -19652,12 +19652,12 @@ RGW|n|||25|RWPG
 RNA|n|f||30|RNA
 RNS|n|||21|RNA
 RONA|n|||24|RONA
-Raab|n|||37|Raba,Jawaryn
+Raab|n|f||37|Raba,Jawaryn
 Rabat|n|n||27|Rabat
 Rabatt|n|m|Rabatte|41|rabat,zniżka=Nachlass
 Rabbi|n|m|Rabbinen|33|rabbi;Rabbi
 Rabbiner|n|m|=|32|rabin
-Rabe|n|||34|kruk
+Rabe|n|m|Raben|34|kruk
 Raben|n|||33|Rawenna=Ravenna
 Rabenkrähe|n|f|Rabenkrähen|17|wrona czarna,czarnowron
 Rabstein|n|m|Rabsteine|0|Hawrań
@@ -19936,7 +19936,7 @@ Regatten|n|||25|regaty
 Regel|n|f|Regeln|50|zasada,reguła=Grundsatz
 Regelung|n|f|Regelungen|44|regulacja,uregulowanie=Regulierung
 Regelventil|n|n|Regelventile|14|zawór sterujący
-Regen|n|||46|deszcz
+Regen|n|m|=|46|deszcz
 Regenbogen|n|m|=|36|tęcza
 Regenbogenbrücke|n|f|Regenbogenbrücken|17|tęczowy most
 Regenbogenforelle|n|f|Regenbogenforellen|18|pstrąg tęczowy
@@ -20044,7 +20044,7 @@ Reiskeimöl|n|n|Reiskeimöle|0|olej ryżowy
 Reisstärke|n|f|Reisstärken|13|skrobia ryżowa
 Reisöl|n|n||0|olej ryżowy
 Reiten|n|n||41|jazda konna
-Reiter|n|||42|jeździec=Reitersmann
+Reiter|n|m|=|42|jeździec=Reitersmann
 Reitersmann|n|m|Reitersmänner|12|jeździec=Reiter
 Reitertrupp|n|m|Reitertrupps|11|kawalkada
 Reiterzug|n|||11|kawalkada=Kavalkade
@@ -20094,7 +20094,7 @@ Renate|n|||38|Renata
 Renaturierung|n|f|Renaturierungen|28|renaturyzacja,renaturalizacja
 Renault|n|||38|Renault,renault
 Reneklode|n|f|Renekloden|0|renkloda
-Renette|n|||16|Reneta
+Renette|n|f|Renetten|16|Reneta
 Renke|n|f|Renken|20|sieja
 Rennen|n|n|=|48|wyścig
 Renner|n|m|=|36|hit=Hit
@@ -20144,7 +20144,7 @@ Respiration|n|f||18|oddychanie,respiracja=Atmung
 Respirator|n|||14|respirator
 Ressentiment|n|n|Ressentiments|26|resentyment
 Ressource|n|f|Ressourcen|34|zasób
-Rest|n|||49|reszta
+Rest|n|m|Reste|49|reszta
 Restaurant|n|n|Restaurants|45|restauracja=Gaststätte
 Restauration|n|f|Restaurationen|33|restauracja=Restaurierung
 Restaurierung|n|f|Restaurierungen|34|restauracja=Restauration
@@ -20234,19 +20234,19 @@ Ricarda|n|||30|Ryszarda
 Richard|n|||46|Ryszard
 Richardis|n|||18|Ryszarda
 Richelieuarbeit|n|f|Richelieuarbeiten|0|richelieu
-Richter|n|||48|sędzia;Księga Sędziów
+Richter|n|m|=|48|sędzia;Księga Sędziów
 Richterin|n|f|Richterinnen|36|sędzina;sędzia
 Richtigkeit|n|f|Richtigkeiten|38|poprawność=Korrektheit
 Richtkranz|n|m|Richtkränze|11|wiecha
 Richtung|n|f|Richtungen|52|kierunek
 Riecher|n|||28|węch
-Ried|n|||36|bagno;Ried;szuwar
+Ried|n|n|Riede|36|bagno;Ried;szuwar
 Rieddach|n|n|Rieddächer|0|strzecha
 Riegel|n|m|=|37|baton,batonik;zasuwa,rygiel,zawora
 Riegersdorf|n|n|Riegersdörfer|11|Rudziczka
 Riemen|n|m|=|34|wiosło=Ruder;rzemień
 Riemer|n|m|=|28|rymarz
-Ries|n|||34|ryza
+Ries|n|n|=|34|ryza
 Riese|n|m|Riesen|36|olbrzym=Gigant,Hüne
 Riesen-Scheidenstreifling|n|||0|muchomor złotawy
 Riesenalk|n|m|Riesenalke|0|alka olbrzymia
@@ -20269,7 +20269,7 @@ Rikscha|n|f|Rikschas|25|riksza
 Rimini|n|m|Riminis|29|Rimini
 Rind|n|n|Rinder|35|bydło domowe,bydlę
 Rinde|n|f|Rinden|34|kora=Borke;skórka
-Rindfleisch|n|||34|wołowina
+Rindfleisch|n|n||34|wołowina
 Ring|n|m|Ringe|45|pierścień,pierścionek
 Ringdrossel|n|f|Ringdrosseln|10|drozd obrożny
 Ringelblume|n|f|Ringelblumen|21|nagietek,nogietek
@@ -20280,7 +20280,7 @@ Ringen|n|n||40|zapasy
 Ringfinger|n|m|=|26|palec serdeczny
 Ringkampf|n|m|Ringkämpfe|25|zapasy
 Ringordner|n|m|=|12|segregator
-Rinne|n|||32|rynna
+Rinne|n|f|Rinnen|32|rynna
 Rinnstein|n|m|Rinnsteine|22|rynsztok;kanał
 Rippe|n|f|Rippen|31|żebro
 Risalit|n|m|Risalite|15|ryzalit
@@ -20290,7 +20290,7 @@ Rispe|n|f|Rispen|20|wiecha
 Riss|n|m|Risse|40|rysa=Sprung,Spalt
 Rita|n|||39|Ryta
 Ritt|n|m|Ritte|36|jazda
-Ritter|n|||44|rycerz,kawaler
+Ritter|n|m|=|44|rycerz,kawaler
 Ritterlichkeit|n|f||23|rycerskość
 Ritterrüstung|n|f|Ritterrüstungen|21|zbroja rycerska
 Ritterschaft|n|f||31|rycerstwo
@@ -20338,7 +20338,7 @@ Roggenmehl|n|n|Roggenmehle|22|mąka żytnia
 Roheiweiß|n|n|Roheiweiße|0|białko surowe
 Rohingya|n|||26|Rohingja
 Rohköstler|n|||16|surojadek,witarianin
-Rohr|n|||40|rura
+Rohr|n|n|Rohre|40|rura
 Rohr-|n|||40|rurowy
 Rohrabschneider|n|m|=|11|obcinak
 Rohrdach|n|n|Rohrdächer|0|strzecha
@@ -20353,7 +20353,7 @@ Rojava|n|||28|Rożawa
 Rokoko|n|n||30|rokoko
 Roland|n|||42|Roland
 Rollator|n|m|Rollatoren|30|balkonik
-Rolle|n|||52|rola,rolka,kreacja,rulon=Spule
+Rolle|n|f|Rollen|52|rola,rolka,kreacja,rulon=Spule
 Roller|n|m|=|39|hulajnoga;skuter,motorower
 Rollhockey|n|n||23|hokej na rolkach
 Rolli|n|m|Rollis|28|golf=Rollkragenpullover
@@ -20365,7 +20365,7 @@ Rollstuhl|n|m|Rollstühle|38|wózek inwalidzki,wózek
 Rolltreppe|n|f|Rolltreppen|31|schody ruchome=Fahrtreppe
 Rom|n|n|Roma|47|Rzym
 Romagna|n|f||28|Romania
-Roman|n|||47|powieść;Roman
+Roman|n|m|Romane|47|powieść;Roman
 Romanautor|n|m|Romanautoren|22|powieściopisarz=Romancier,Romanschriftsteller
 Romanautorin|n|f|Romanautorinnen|17|powieściopisarka
 Romancier|n|m|Romanciers|25|powieściopisarz=Romanautor,Romanschriftsteller
@@ -20386,7 +20386,7 @@ Rondo|n|n|Rondos|28|rondo
 Rooibos|n|||21|rooibos
 Rooibostee|n|m|Rooibostees|0|rooibos
 Rorate|n|f|Roraten|16|roraty
-Rosa|n|||44|Róża
+Rosa|n|f|Rosas|44|Róża
 Rosalie|n|||31|Rozalia
 Rosalöffler|n|m|=|0|warzęcha różowa
 Rosarium|n|n|Rosarien|20|rozarium
@@ -20454,7 +20454,7 @@ Rover|n|m|=|36|łazik
 Rschew|n|||0|Rżew
 Ruanda|n|n||33|Rwanda,Ruanda
 Rubbellos|n|n|Rubbellose|18|zdrapka
-Rubel|n|||35|rubel
+Rubel|n|m|=|35|rubel
 Rubidium|n|n||20|rubid
 Rubikon|n|m||24|Rubikon
 Rubikwürfel|n|m|=|0|kostka Rubika
@@ -20512,7 +20512,7 @@ Rundreise|n|f|Rundreisen|31|objazd
 Rundtanz|n|m|Rundtänze|15|okrągły taniec
 Rune|n|f|Runen|30|runy
 Runenschrift|n|f|Runenschriften|17|pismo runiczne
-Runge|n|||30|kłonica
+Runge|n|f|Rungen|30|kłonica
 Runkel|n|f|Runkeln|28|burak
 Runzel|n|f|Runzeln|15|zmarszczka=Falte
 Rupert|n|||36|Robert
@@ -20558,7 +20558,7 @@ Räucherstäbchen|n|n|=|25|kadzidełko
 Räude|n|f||22|nużyca
 Röhre|n|f|Röhren|36|rura
 Röhricht|n|n|Röhrichte|23|oczeret,sitowie
-Römer|n|||41|Rzymianin
+Römer|n|m|=|41|Rzymianin
 Römerbrief|n|m||22|List do Rzymian
 Römerin|n|f|Römerinnen|21|Rzymianka
 Röntgen-|n|||34|rentgenowski
@@ -20918,7 +20918,7 @@ Sauerrahm|n|m||22|śmietana
 Sauerstoff|n|m||40|tlen
 Sauerstoffbilanz|n|f|Sauerstoffbilanzen|0|bilans tlenowy
 Sauerstoffmangel|n|m||28|hipoksja
-Sauerteig|n|||29|kwas,zaczyn,zakwas chlebowy,rozczyn
+Sauerteig|n|m|Sauerteige|29|kwas,zaczyn,zakwas chlebowy,rozczyn
 Saufgelage|n|n|=|24|pijaństwo=Besäufnis
 Saugen|n|n||37|ssanie
 Sauger|n|||28|smoczek,smoczek
@@ -20952,13 +20952,13 @@ Scandium|n|n||17|skand
 Scanner|n|m|=|36|skaner
 Schabbes|n|m|=|14|szabas
 Schabe|n|f|Schaben|24|karaczan=Kakerlake
-Schaber|n|||25|rylec
+Schaber|n|m|=|25|rylec
 Schabernack|n|m|Schabernacke|29|figiel,kawał,psota=Jux
 Schablone|n|f|Schablonen|29|szablon=Vorlage,Muster
 Schabracke|n|f|Schabracken|21|czaprak;lambrekin;babsztyl
 Schabrackenhyäne|n|f|Schabrackenhyänen|0|hiena brunatna
 Schabrackenpanzerwels|n|m|Schabrackenpanzerwelse|0|kirysek brodaty,kirysek czaprakowy
-Schach|n|||40|szachy=Schachspiel
+Schach|n|n|Schachs|40|szachy=Schachspiel
 Schachbrett|n|n|Schachbretter|27|szachownica
 Schachbrettmuster|n|n|=|20|szachownica
 Schacher|n|m||20|targowanie
@@ -20984,7 +20984,7 @@ Schaffhausen|n|m|=|35|Szafuza
 Schaffhauser|n|m|=|27|szafuski
 Schaffleisch|n|n||16|baranina
 Schaffner|n|m|=|33|konduktor
-Schafgarbe|n|||23|krwawnik pospolity
+Schafgarbe|n|f|Schafgarben|23|krwawnik pospolity
 Schafherde|n|f|Schafherden|25|stado owiec,trzoda owiec
 Schafhirte|n|m|Schafhirten|18|owczarz
 Schafott|n|n|Schafotte|26|szafot
@@ -21061,7 +21061,7 @@ Schattenkabinett|n|n|Schattenkabinette|18|gabinet cieni
 Schattierer|n|||0|shader=Shader
 Schattierung|n|f|Schattierungen|24|zabarwienie
 Schatulle|n|f|Schatullen|27|szkatułka
-Schatz|n|||44|skarb;skarb,majątek;bogactwo;dziedzictwo;obligacja
+Schatz|n|m|Schätze|44|skarb;skarb,majątek;bogactwo;dziedzictwo;obligacja
 Schatzkammer|n|f|Schatzkammern|31|skarbiec
 Schaube|n|f|Schauben|15|szuba
 Schaubrot|n|n|Schaubrote|0|chleb pokładny
@@ -21094,11 +21094,11 @@ Scheibe|n|f|Scheiben|42|szyba;tarcza;kromka,plaster,plasterek=Schnitte,Stulle;kr
 Scheibenbremse|n|f|Scheibenbremsen|23|hamulec tarczowy
 Scheibenkleister|n|m||18|cholewa
 Scheibenwischer|n|m|=|30|wycieraczka
-Scheich|n|||34|szejk
+Scheich|n|m|Scheichs|34|szejk
 Scheide|n|f|Scheiden|33|pochwa;pochwa,wagina
 Scheidendammschnitt|n|m|Scheidendammschnitte|0|nacięcie krocza=Dammschnitt
 Scheideweg|n|m|Scheidewege|28|rozdroże
-Scheiding|n|||15|wrzesień
+Scheiding|n|m||15|wrzesień
 Scheidung|n|f|Scheidungen|40|rozwód=Ehescheidung
 Scheik|n|||16|szejk
 Schein|n|m|Scheine|41|światło,blask=Lichtschein;zaświadczenie,banknot=Geldschein,Banknote;pozór=Anschein
@@ -21221,7 +21221,7 @@ Schizophrenie|n|f|Schizophrenien|33|schizofrenia;absurd
 Schlacht|n|f|Schlachten|43|bitwa,walka,bój,batalia=Kampf,Gefecht
 Schlachta|n|||13|szlachta,szlachta
 Schlachtbank|n|f|Schlachtbänke|24|jatka
-Schlachter|n|||30|rzeźnik=Schlächter
+Schlachter|n|m|=|30|rzeźnik=Schlächter
 Schlachtfeld|n|n|Schlachtfelder|35|pole bitwy
 Schlachthaus|n|n|Schlachthäuser|27|rzeźnia=Schlachthof
 Schlachthof|n|m|Schlachthöfe|33|rzeźnia,szlachtuz=Schlachthaus
@@ -21230,7 +21230,7 @@ Schlachtschiff|n|n|Schlachtschiffe|27|pancernik
 Schlachtschitz|n|m||0|szlachcic
 Schlachtung|n|f|Schlachtungen|30|ubój
 Schlacke|n|f|Schlacken|27|żużel
-Schlaf|n|||45|sen=Schlummer
+Schlaf|n|m||45|sen=Schlummer
 Schlaf-|n|||45|senny
 Schlafanzug|n|m|Schlafanzüge|32|piżama,pidżama=Pyjama
 Schlafcouch|n|f|Schlafcouchs|20|tapczan,wersalka
@@ -21337,7 +21337,7 @@ Schlonsake|n|m||0|Ślązak
 Schloppe|n|||0|Człopa
 Schloss|n|n|Schlösser|48|zamek;zamek,pałac=Palast
 Schlossberg|n|m|Schlossberge|30|Góra Parkowa
-Schlosser|n|||34|ślusarz
+Schlosser|n|m|=|34|ślusarz
 Schlosserfrau|n|f|Schlosserfrauen|0|ślusarzowa
 Schlosserhammer|n|m|Schlosserhämmer|0|młotek ślusarski
 Schlossturm|n|m|Schlosstürme|19|donżon
@@ -21444,7 +21444,7 @@ Schneckchen|n|n|=|19|ślimaczek
 Schnecke|n|f|Schnecken|34|ślimak,brzuchonóg,ślimik;ślimak;ślimak,sznek,szneka;ślimak,ślimacznica;ślimak,ślimacznica
 Schneckenhaus|n|n|Schneckenhäuser|25|skorupa ślimaka,muszla ślimaka
 Schnecklein|n|n|=|0|ślimaczek
-Schnee|n|||44|śnieg;śnieg,kokaina=Kokain
+Schnee|n|m||44|śnieg;śnieg,kokaina=Kokain
 Schneeammer|n|f|Schneeammern|0|sniegula,śnieguła
 Schneeball|n|m|Schneebälle|28|śnieżka,kulka śniegowa;kalina
 Schneeballschlacht|n|f|Schneeballschlachten|23|bitwa na śnieżki,śnieżki
@@ -21474,7 +21474,7 @@ Schneidbrett|n|n|Schneidbretter|18|deska do krojenia
 Schneide|n|f|Schneiden|36|ostrze=Klinge
 Schneidebrett|n|n|Schneidebretter|21|deska do krojenia
 Schneidemühl|n|||20|Piła
-Schneider|n|||44|krawiec
+Schneider|n|m|=|44|krawiec
 Schneiderin|n|f|Schneiderinnen|29|krawcowa
 Schneidezahn|n|m|Schneidezähne|23|siekacz
 Schneidlade|n|f|Schneidladen|0|przyrznia
@@ -21552,7 +21552,7 @@ Schrecken|n|m|=|40|strach=Schreck
 Schredder|n|m|=|26|niszczarka
 Schrei|n|m|Schreie|39|krzyk=Ruf
 Schreiben|n|n|=|52|pisanie,pismo
-Schreiber|n|||40|pisarz=Autor,Schriftsteller
+Schreiber|n|m|=|40|pisarz=Autor,Schriftsteller
 Schreiberei|n|f|Schreibereien|21|pisanina
 Schreiberhau|n|||16|Szklarska Poręba
 Schreibersdorf|n|n|Schreibersdörfer|0|Pisarzowice
@@ -21563,7 +21563,7 @@ Schreibung|n|f|Schreibungen|31|pisownia,grafia
 Schreier|n|m|=|29|krzykacz,krzykacz
 Schreihals|n|m|Schreihälse|24|krzykacz
 Schrein|n|m|Schreine|34|sanktuarium;szkatułka
-Schreiner|n|||35|Stolarz=Tischler;stolarz
+Schreiner|n|m|=|35|Stolarz=Tischler;stolarz
 Schreinerei|n|f|Schreinereien|29|stolarstwo=Tischlerei
 Schrift|n|f|Schriften|43|pismo;czcionka,font=Type,Schriftart;dzieło,utwór;Pismo
 Schriftart|n|f|Schriftarten|32|czcionka=Schrift,Type
@@ -21653,7 +21653,7 @@ Schuss|n|m|Schüsse|44|strzał,wystrzał;strzał;wątek
 Schusspflaster|n|n|=|0|flejtuch
 Schusswaffe|n|f|Schusswaffen|33|broń palna=Feuerwaffe
 Schusswunde|n|f|Schusswunden|23|rana postrzałowa
-Schuster|n|||38|szewc=Schuhmacher
+Schuster|n|m|=|38|szewc=Schuhmacher
 Schusterholz|n|n|Schusterhölzer|0|kruszyna pospolita
 Schusterjunge|n|m|Schusterjungen|15|szewc
 Schusternagerl|n|||0|goryczka wiosenna
@@ -21678,7 +21678,7 @@ Schwalbenschwanz|n|m|Schwalbenschwänze|22|paź królowej
 Schwalbenwurz|n|f|Schwalbenwurzen|11|ciemiężyk białokwiatowy
 Schwall|n|m|Schwalle|28|pęd
 Schwamm|n|m|Schwämme|36|gąbka;grzyb domowy;grzyb
-Schwan|n|||35|łabędź
+Schwan|n|m|Schwäne|35|łabędź
 Schwanengesang|n|m|Schwanengesänge|21|łabędzi śpiew
 Schwanenhals|n|m|Schwanenhälse|19|łabędzia szyja
 Schwangere|n|f||38|ciężarna
@@ -21698,7 +21698,7 @@ Schwarmtraube|n|f|Schwarmtrauben|0|kłąb rojowy
 Schwarmzelle|n|f|Schwarmzellen|0|matecznik rojowy
 Schwarte|n|f|Schwarten|26|cegła,tomisko,tomiszcze
 Schwartenmagen|n|m|=|12|salceson
-Schwarz|n|||50|czarny
+Schwarz|n|n||50|czarny
 Schwarzarbeit|n|f|Schwarzarbeiten|31|chałtura
 Schwarzbeere|n|f|Schwarzbeeren|0|czarna jagoda=Heidelbeere,Waldbeere,Wildbeere
 Schwarzdorn|n|m|Schwarzdornen|16|tarnina=Schlehdorn
@@ -21754,7 +21754,7 @@ Schweinkopf|n|m|Schweinköpfe|0|Świnica
 Schweinskotelett|n|n|Schweinskoteletts|0|kotlet schabowy
 Schweinswal|n|m|Schweinswale|16|morświn
 Schweiz|n|f|Schweizen|51|Szwajcaria
-Schweizer|n|||48|Szwajcar;szwajcarski
+Schweizer|n|m|=|48|Szwajcar;szwajcarski
 Schweizerdeutsch|n|n||28|szwajcarski niemiecki
 Schweizerin|n|f|Schweizerinnen|30|Szwajcarka
 Schweiß|n|m|Schweiße|38|pot;posoka,farba,barwa
@@ -21819,7 +21819,7 @@ Schädel|n|m|=|40|czaszka;czaszka,mózg;łeb=Kopf
 Schädeldach|n|n|Schädeldächer|18|sklepienie czaszki
 Schädlichkeit|n|f|Schädlichkeiten|25|szkodliwość
 Schäfchen|n|n|=|31|owieczka
-Schäfer|n|||40|owczarz,pasterz=Hirte
+Schäfer|n|m|=|40|owczarz,pasterz=Hirte
 Schäfer-|n|||40|bacowski
 Schäferei|n|||24|owczarnia,owczarstwo
 Schäferhund|n|m|Schäferhunde|32|owczarek niemiecki
@@ -21848,7 +21848,7 @@ Schürzenjäger|n|m|=|25|babiarz,kobieciarz=Weiberheld;pies na baby
 Schüssel|n|f|Schüsseln|38|miska=Schale
 Schüsselchen|n|n|=|19|miseczka
 Schüttelfrost|n|m||27|dreszcze
-Schütze|n|||38|Strzelec,strzelec
+Schütze|n|m|Schützen|38|Strzelec,strzelec
 Schützen|n|||48|strzelecki
 Schützengraben|n|m|Schützengräben|27|okop
 Schützengrabenfuß|n|||0|stopa okopowa
@@ -21967,7 +21967,7 @@ Sehnerv|n|m|Sehnerven|24|nerw wzrokowy
 Sehnsucht|n|f|Sehnsüchte|41|tęsknota
 Sehvermögen|n|n||27|wzrok=Sehkraft,Augenlicht
 Seide|n|f|Seiden|36|jedwab;kanianka
-Seidel|n|||35|kufel=Humpen
+Seidel|n|n|=|35|kufel=Humpen
 Seidelbast|n|m|Seidelbaste|20|wawrzynek;wawrzynek wilczełyko
 Seidenbluse|n|f|Seidenblusen|17|bluzka jedwabna
 Seidenkrawatte|n|f|Seidenkrawatten|12|krawat jedwabny
@@ -22285,7 +22285,7 @@ Siena|n|||32|Siena
 Sienese|n|||0|sieneńczyk
 Sieneser|n|||14|sieneński
 Sienesin|n|||0|sienenka
-Sievert|n|||25|siwert
+Sievert|n|n|=|25|siwert
 Siff|n|m||20|syf,brud=Dreck,Schmutz
 Siget|n|||0|Syhot
 Sigismund|n|m|Sigismünder|31|Zygmunt
@@ -22326,7 +22326,7 @@ Siliziumdioxid|n|n|Siliziumdioxide|18|dwutlenek krzemu,ditlenek krzemu
 Silo|n|m|Silos|29|silos
 Silur|n|n||22|sylur
 Silverius|n|||12|Sylweriusz
-Silvester|n|||39|sylwester;Sylwester
+Silvester|n|m|=|39|sylwester;Sylwester
 Silvesterabend|n|m|Silvesterabende|26|sylwester
 Silvesterfeier|n|f|Silvesterfeiern|21|sylwester
 Silvesterparty|n|f|Silvesterpartys|24|sylwester
@@ -22357,7 +22357,7 @@ Singschwan|n|m|Singschwäne|12|łabędź krzykliwy
 Singspiel|n|n|Singspiele|28|śpiewogra
 Singular|n|m|Singulare|33|liczba pojedyncza
 Singularetantum|n|n|Singulariatantum|0|singulare tantum
-Sinn|n|||50|znaczenie,umysł=Bedeutung;sens,zmysł=Zweck;sens;zmysł
+Sinn|n|m|Sinne|50|znaczenie,umysł=Bedeutung;sens,zmysł=Zweck;sens;zmysł
 Sinn für Humor|n|m|Sinn für humore|44|poczucie humoru
 Sinnbild|n|n|Sinnbilder|33|alegoria
 Sinnesorgan|n|n|Sinnesorgane|22|narząd zmysłu
@@ -22518,7 +22518,7 @@ Sodbrennen|n|n|=|30|zgaga
 Sode|n|f|Soden|16|darń,darnina
 Sodom|n|n||30|Sodoma
 Sofa|n|n|Sofas|42|sofa,kanapa=Couch,Kanapee
-Sofia|n|||37|Sofia
+Sofia|n|n||37|Sofia
 Softie|n|m|Softies|22|delikatniś
 Software|n|f|Softwares|46|oprogramowanie
 Sogdien|n|||0|Sogdiana
@@ -22562,7 +22562,7 @@ Somaliland|n|||21|Somaliland
 Somalisch|n|m||14|somalijski
 Sombrero|n|m|Sombreros|23|sombrero
 Somesch|n|n||0|Samosz
-Sommer|n|||51|lato
+Sommer|n|m|=|51|lato
 Sommergoldhähnchen|n|n|=|11|zniczek
 Sommerhauptstadt|n|f|Sommerhauptstädte|0|letnia stolica
 Sommerjasmin|n|m|Sommerjasmine|0|jaśmin,jaśminowiec wonny
@@ -22611,7 +22611,7 @@ Sonnenuntergang|n|m|Sonnenuntergänge|39|zachód słońca,zachód
 Sonnenwende|n|f|Sonnenwenden|23|przesilenie;heliotrop,tomiłek
 Sonnenwind|n|m|Sonnenwinde|20|wiatr słoneczny
 Sonnenöl|n|n|Sonnenöle|16|olejek do opalania
-Sonntag|n|||50|niedziela
+Sonntag|n|m|Sonntage|50|niedziela
 Sonntagsfahrer|n|m|=|19|niedzielny kierowca
 Sontig|n|||0|Socza
 Sophia|n|||38|Zofia
@@ -22707,8 +22707,8 @@ Spatz|n|m|Spatzen|32|wróbel=Sperling;zacierki
 Spaziergang|n|m|Spaziergänge|40|spacer,przechadzka=Bummel
 Spaß|n|m|Späße|52|frajda,uciecha=Freude,Belustigung
 Spaßvogel|n|m|Spaßvögel|26|żartowniś,dowcipniś
-Specht|n|||32|dzięcioł
-Speck|n|||37|słonina,boczek,bekon=Schmer;boczek
+Specht|n|m|Spechte|32|dzięcioł
+Speck|n|m|Specke|37|słonina,boczek,bekon=Schmer;boczek
 Speer|n|m|Speere|36|włócznia,oszczep,dzida=Spieß;włócznia,oszczep
 Speerwerferin|n|f|Speerwerferinnen|18|oszczepniczka
 Speerwurf|n|m|Speerwürfe|27|rzut oszczepem
@@ -22898,7 +22898,7 @@ Sprichwort|n|n|Sprichwörter|36|przysłowie
 Sprichwortforschung|n|f|Sprichwortforschungen|0|paremiologia
 Springbogen|n|m|=|0|smyczek skaczący
 Springbrunnen|n|m|=|30|fontanna=Fontäne
-Springer|n|||42|skoczek;koń,skoczek,konik
+Springer|n|m|=|42|skoczek;koń,skoczek,konik
 Springerin|n|f|Springerinnen|19|skoczkini
 Springerstiefel|n|m|=|24|glan
 Springfrosch|n|m|Springfrösche|12|żaba dalmatyńska
@@ -23010,7 +23010,7 @@ Stage|n|f|Stages|36|scena
 Stagflation|n|f|Stagflationen|16|stagflacja
 Stagnation|n|f|Stagnationen|32|stagnacja
 Stagsegel|n|n|=|12|sztaksel
-Stahl|n|||44|stal
+Stahl|n|m|Stähle|44|stal
 Stahlbeton|n|m|Stahlbetone|28|żelbet
 Stahlspinne|n|f|Stahlspinnen|0|jeż
 Stahlwerk|n|n|Stahlwerke|28|huta stali
@@ -23052,7 +23052,7 @@ Stanislau|n|||18|Stanisławów
 Stanislaus|n|f|Stanisläuse|27|Stanisław
 Stapel|n|m|=|37|stos=Haufen,Stapelspeicher
 Stapelspeicher|n|m|=|0|stos=Stapel
-Star|n|||47|gwiazda;szpak
+Star|n|m|Stare|47|gwiazda;szpak
 Stargard|n|||24|Starogard
 Stargord|n|||0|Starogard
 Stargordt|n|||0|Starogard
@@ -23061,7 +23061,7 @@ Starrsinn|n|m||24|upór=Sturheit
 Start|n|m|Starts|49|start
 Start-up|n|m|Start-ups|45|start-up
 Startbahn|n|f|Startbahnen|30|pas startowy
-Stasi|n|||38|Stasi
+Stasi|n|f||38|Stasi
 Station|n|f|Stationen|45|stacja=Bahnhof
 Stationsarzt|n|m|Stationsärzte|20|ordynator
 Statist|n|m|Statisten|26|statysta,kompars=Komparse;statysta
@@ -23119,7 +23119,7 @@ Steigerung|n|f|Steigerungen|41|stopniowanie,stopniowanie,nasilenie=Verstärkung
 Steigleitung|n|f|Steigleitungen|16|przewód wznośny
 Steilufer|n|n|=|21|skarpa
 Steilwand|n|f|Steilwände|22|urwisko
-Stein|n|||47|kamień,kamyk;kamień;kamień,figura;pestka=Kern
+Stein|n|m|Steine|47|kamień,kamyk;kamień;kamień,figura;pestka=Kern
 Stein der Weisen|n|m|=|42|kamień filozoficzny
 Steinadler|n|m|=|24|orzeł przedni
 Steinbeißer|n|m|=|21|koza
@@ -23139,7 +23139,7 @@ Steinkohle|n|f|Steinkohlen|32|węgiel kamienny
 Steinkohlekraftwerk|n|n|Steinkohlekraftwerke|20|lektrownia na węgiel kamienny
 Steinköhler|n|m|=|10|rdzawiec=Pollack,Kalmück
 Steinmarder|n|m|=|18|kuna domowa
-Steinmetz|n|||32|kamieniarz
+Steinmetz|n|m|Steinmetze|32|kamieniarz
 Steinmetz-|n|||32|kamieniarski
 Steinobst|n|n||21|pestkowiec,pestczak=Steinfrucht
 Steinpilz|n|m|Steinpilze|20|borowik
@@ -23199,10 +23199,10 @@ Sternwarte|n|f|Sternwarten|33|obserwatorium astronomiczne
 Sternzeichen|n|n|=|33|znak zodiaku=Tierkreiszeichen
 Steroid|n|n|Steroide|24|steryd,steroid
 Stetl|n|n|=|0|sztetl
-Stettin|n|||34|Szczecin;Stettin
+Stettin|n|n||34|Szczecin;Stettin
 Stettiner|n|||28|szczeciński,szczecinianin
 Stettinerin|n|||0|szczecinianka
-Steuer|n|||44|podatek=Abgabe;kierownica,ster=Ruder,Lenkrad,Steuerruder
+Steuer|n|f|=|44|podatek=Abgabe;kierownica,ster=Ruder,Lenkrad,Steuerruder
 Steuerbord|n|n|Steuerborde|26|sterburta
 Steuererklärung|n|f|Steuererklärungen|35|deklaracja podatkowa
 Steuerhorn|n|n|Steuerhörner|13|wolant
@@ -23348,7 +23348,7 @@ Stratosphäre|n|f||27|stratosfera
 Stratovulkan|n|m|Stratovulkane|0|stratowulkan
 Straubing|n|n||36|Straubing
 Strauch|n|m|Sträucher|33|krzak,krzew=Busch
-Strauß|n|||41|bukiet=Bouquet,Bukett;struś
+Strauß|n|m|Sträuße|41|bukiet=Bouquet,Bukett;struś
 Straußenfleisch|n|n||12|strusina
 Straußenpolitik|n|f||0|strusia polityka
 Straßburg|n|n|Straßburgen|39|Strasburg,Sztrasburg;Aiud
@@ -23479,7 +23479,7 @@ Stundenplan|n|m|Stundenpläne|32|harmonogram
 Stuntman|n|m|Stuntmen|28|kaskader
 Stups|n|m|Stupse|21|szturchnięcie,kuksaniec
 Sturheit|n|f|Sturheiten|28|upór=Starrsinn
-Sturm|n|||45|wicher,wichura,sztorm=Sturmwind;atak,szturm,natarcie=Angriff,Attacke;atak;burza
+Sturm|n|m|Stürme|45|wicher,wichura,sztorm=Sturmwind;atak,szturm,natarcie=Angriff,Attacke;atak;burza
 Sturm im Wasserglas|o|||27|burza w szklance wody
 Sturmflut|n|f|Sturmfluten|29|powódź spowodowana sztormem
 Sturmgewehr|n|n|Sturmgewehre|31|karabin automatyczny,karabinek
@@ -23495,7 +23495,7 @@ Städtchen|n|n|=|35|miasteczko=Markt,Flecken,Kleinstadt,Marktflecken
 Städter|n|m|=|31|mieszczanin=Stadtbewohner
 Städtlein|n|n|=|15|miasteczko
 Ständer|n|m|=|35|erekcja=Erektion
-Stängel|n|||28|łodyga
+Stängel|n|m|=|28|łodyga
 Stärke|n|f|Stärken|44|siła=Kraft;siła,liczność;skrobia,amidon;mocna strona;moc,natężenie=Macht
 Stärken|n|||44|krochmalenie
 Stätte|n|f|Stätten|34|przybytek
@@ -23736,7 +23736,7 @@ Säure-Basen-Haushalt|n|m|Säure-Basen-haushalte|32|równowaga kwasowo-zasadowa
 Säuregehalt|n|m|Säuregehalte|24|kwasowość
 Söhnchen|n|n|=|28|synek
 Söhnlein|n|m|Söhnleine|21|synek,synuś,syneczek
-Söldner|n|||35|najemnik,żołnierz najemny
+Söldner|n|m|=|35|najemnik,żołnierz najemny
 Söller|n|m|=|20|strych=Speicher,Balken,Dachboden
 Süd|n|m||44|południowy;południe
 Südafrika|n|n||41|Republika Południowej Afryki,RPA,Republika Południowej Afryka
@@ -23750,7 +23750,7 @@ Südeuropa|n|n||33|Europa Południowa,południowa Europa
 Südgeorgien|n|||19|Georgia Południowa
 Südkarpaten|n|p||13|Karpaty Południowe
 Südkaukasus|n|m||21|Zakaukazie=Transkaukasien
-Südkorea|n|n|=|39|Korea Południowa
+Südkorea|n|n||39|Korea Południowa
 Südküste|n|f|Südküsten|30|wybrzeże południowe
 Südländer|n|m|=|31|południowiec
 Südossetien|n|||24|Osetia Południowa
@@ -23972,7 +23972,7 @@ Tattersall|n|||18|tatersal
 Tattoo|n|m|Tattoos|38|tatuaż=Tätowierung
 Tatze|n|f|Tatzen|23|łapa=Pfote
 Tau|n|m||34|rosa;lina=Seil;tau
-Taube|n|||37|gołąb,gołąbek;głuchy
+Taube|n|f|Tauben|37|gołąb,gołąbek;głuchy
 Tauben-|n|||37|gołębi
 Taubenhaus|n|n|Taubenhäuser|19|gołębnik=Taubenschlag
 Taubenschlag|n|m|Taubenschläge|26|gołębnik=Taubenhaus
@@ -24158,7 +24158,7 @@ Terzel|n|m|=|0|maisz
 Teschen|n|||25|Cieszyn
 Teschener|n|||17|cieszyński
 Teschner|n|||22|cieszyński
-Tessin|n|||33|Ticino
+Tessin|n|m||33|Ticino
 Tessiner|n|m|=|28|tessyński
 Test|n|m|Tests|47|test
 Testament|n|n|Testamente|41|testament=letzter Wille
@@ -24258,7 +24258,7 @@ Thomasmehl|n|n|Thomasmehle|12|tomasyna
 Thomasphosphat|n|n|Thomasphosphate|0|tomasyna
 Thomasschlacke|n|f|Thomasschlacken|0|tomasyna
 Thomismus|n|m||16|tomizm
-Thora|n|||27|Tora
+Thora|n|f||27|Tora
 Thorax|n|m|Thoraxe|30|tułów,klatka piersiowa=Brustkorb
 Thoraxchirurgie|n|f|Thoraxchirurgien|20|torakochirurgia
 Thorium|n|n||27|tor
@@ -24280,7 +24280,7 @@ Thymin|n|n|Thymine|18|tymina
 Thymus|n|||25|grasica=Bries
 Thyroxin|n|n||23|tyroksyna
 Thüringen|n|n||44|Turyngia
-Thüringer|n|||40|turyński
+Thüringer|n|m|=|40|turyński
 Thüringerin|n|f|Thüringerinnen|15|Turynka
 Tiara|n|f|Tiaren|24|tiara
 Tiberias|n|||23|Tyberiada
@@ -24609,7 +24609,7 @@ Traubenhyazinthe|n|f|Traubenhyazinthen|0|szafirek,szafirek
 Traubenkirsche|n|f|Traubenkirschen|18|czeremcha
 Traubenmost|n|m||19|moszcz=Most
 Traubenzucker|n|m||27|glukoza=Glucose,Glukose
-Trauer|n|||41|żałoba;żal,smutek=Traurigkeit
+Trauer|n|f||41|żałoba;żal,smutek=Traurigkeit
 Trauer-|n|||41|płaczący
 Trauergast|n|m|Trauergäste|10|żałobnik,żałobnica
 Trauermantel|n|m|Trauermäntel|13|rusałka żałobnik,żałobnik
@@ -24994,7 +24994,7 @@ Tötung|n|f|Tötungen|38|zabijanie
 Tübingen|n|n||42|Tybinga
 Tübinger|n|m|=|35|tybińczyk,tybiński
 Tübingerin|n|f|Tübingerinnen|0|tybinka
-Tücke|n|||25|wada;podłość
+Tücke|n|f|Tücken|25|wada;podłość
 Tüftler|n|m|=|25|majsterkowicz=Bastler
 Tüll|n|m|Tülle|25|tiul
 Tümmler|n|||24|morświn
@@ -25310,7 +25310,7 @@ Ur|n|m|Ure|40|tur=Auerochse
 Uracil|n|n|Uracile|15|uracyl
 Ural|n|m||31|Ural
 Uran|n|n||35|uran
-Urania|n|||28|Urania
+Urania|n|f||28|Urania
 Uranus|n|m||28|Uran,Uranos;Uranos
 Urat|n|||13|moczan
 Urban|n|||40|Urban
@@ -25423,7 +25423,7 @@ Vampirin|n|f|Vampirinnen|21|wampirzyca
 Vanadin|n|||0|wanad
 Vanadium|n|n||25|wanad
 Vancouver|n|n||35|Vancouver
-Vanessa|n|||38|Wanesa,Wanessa
+Vanessa|n|f||38|Wanesa,Wanessa
 Vanille|n|f||35|wanilia
 Vanilleeis|n|n||27|lody waniliowe
 Vanillezucker|n|m|=|23|cukier waniliowy
@@ -25668,7 +25668,7 @@ Verneinung|n|f|Verneinungen|28|zaprzeczenie
 Vernichtungslager|n|n|=|30|obóz zagłady
 Vernissage|n|f|Vernissagen|32|wernisaż
 Vernunft|n|f||41|rozsądek,rozum=Verstand
-Verona|n|||35|Werona
+Verona|n|n||35|Werona
 Veronese|n|m|Veronesen|23|werończyk
 Veroneser|n|m|=|21|weroński
 Veroneserin|n|f|Veroneserinnen|0|weronka
@@ -25841,7 +25841,7 @@ Vierbeiner|n|m|=|33|czworonóg
 Viereck|n|n|Vierecke|30|czworokąt,czworobok
 Vierfachdruck|n|m|Vierfachdrücke|0|ćwiartka
 Vierjährige|n|m|Vierjährigen|30|czterolatek,czterolatka
-Vierling|n|||20|kareta;jeden z czworaczków
+Vierling|n|m|Vierlinge|20|kareta;jeden z czworaczków
 Viertel|n|n|=|45|ćwierć
 Viertelfinale|n|n|=|41|ćwierćfinał
 Viertelfinalistin|n|f|Viertelfinalistinnen|0|ćwierćfinalistka
@@ -25888,7 +25888,7 @@ Viminal|n|m||0|Wiminał
 Vinkulation|n|f|Vinkulationen|0|winkulacja
 Vinyl|n|||35|winyl
 Vinylchlorid|n|n||17|chlorek winylu
-Viola|n|||35|Wioletta,Wiola,Wioleta;wiola,altówka
+Viola|n|f|Violen|35|Wioletta,Wiola,Wioleta;wiola,altówka
 Violett|n|n||35|fiolet,kolor fioletowy
 Violine|n|f|Violinen|36|skrzypce=Geige,Fiedel
 Violinist|n|m|Violinisten|24|skrzypek=Geiger
@@ -25934,7 +25934,7 @@ Vlieseline|n|||0|flizelina
 Vliesjacke|n|f|Vliesjacken|0|polar
 Vliesstoff|n|m|Vliesstoffe|16|włóknina
 Vlora|n|||16|Wlora
-Vogel|n|||44|ptak
+Vogel|n|m|Vögel|44|ptak
 Vogel-Strauß-Politik|n|f||39|strusia polityka
 Vogelart|n|f|Vogelarten|24|gatunek ptaka
 Vogelbeerbaum|n|m|Vogelbeerbäume|13|jarzębina
@@ -25949,7 +25949,7 @@ Vogelnistkasten|n|m|Vogelnistkästen|0|domek dla ptaków
 Vogelperspektive|n|f|Vogelperspektiven|29|ptasia perspektywa
 Vogelscheuche|n|f|Vogelscheuchen|29|strach,strach na wróble;małpiszon,koczkodan,czupiradło
 Vogesen|n|p||29|Wogezy
-Vogt|n|||38|wójt
+Vogt|n|m|Vögte|38|wójt
 Vokabel|n|f|Vokabeln|28|słówko
 Vokal|n|m|Vokale|32|samogłoska
 Vokalensemble|n|n|Vokalensembles|25|chór=Chor
@@ -26115,7 +26115,7 @@ Vorvertrag|n|m|Vorverträge|23|umowa przedwstępna
 Vorwahl|n|f|Vorwahlen|31|prawybory
 Vorwand|n|m|Vorwände|37|pretekst,wymówka=Ausrede
 Vorwegnahme|n|f|Vorwegnahmen|22|antycypacja
-Vorwerk|n|||31|folwark
+Vorwerk|n|n|Vorwerke|31|folwark
 Vorwort|n|n|Vorworte|38|przedmowa=Einleitung,Prolog,Geleitwort
 Vorwurf|n|m|Vorwürfe|43|zarzut
 Vorzeichen|n|n|=|35|oznaka
@@ -26161,7 +26161,7 @@ WJT|n|||11|ŚDM
 WM|n|f|=|46|MŚ
 WWW|n|n||36|WWW,Web
 Waag|n|f||22|Wag
-Waage|n|||38|Waga;waga
+Waage|n|f|Waagen|38|Waga;waga
 Waagschale|n|f|Waagschalen|28|szalka
 Waals-Brabant|n|||20|Brabancja Walońska
 Wabe|n|f|Waben|25|plaster pszczeli
@@ -26181,7 +26181,7 @@ Wachtelkönig|n|m|Wachtelkönige|17|derkacz
 Wachtelweizen|n|m|=|0|pszeniec
 Wachtturm|n|m|Wachttürme|23|strażnica=Wachturm
 Wachturm|n|m|Wachtürme|28|strażnica=Wachtturm
-Wade|n|||34|łydka
+Wade|n|f|Waden|34|łydka
 Wadenbein|n|n|Wadenbeine|22|kość strzałkowa,strzałka
 Wadi|n|n|Wadis|28|suche koryto,ued,wadi
 Wadowitz|n|m|Wadowitze|0|Wadowice
@@ -26201,7 +26201,7 @@ Wagenkasten|n|m|Wagenkästen|19|pudło
 Wagenrad|n|n|Wagenräder|22|koło,wozu
 Wagenverdeck|n|n|Wagenverdecke|0|buda
 Waggon|n|m|Waggons|32|wagon
-Wagner|n|||44|kołodziej,stelmach;furman,woźnica
+Wagner|n|m|=|44|kołodziej,stelmach;furman,woźnica
 Wagnis|n|n|Wagnisse|30|ryzykowne przedsięwzięcie
 Wagrien|n|||17|Wagria
 Wahhabit|n|m|Wahhabiten|0|wahabita,wahhabita
@@ -26230,7 +26230,7 @@ Wakeboarding|n|n||11|wakeboarding
 Wal|n|m|Wale|35|wal,wieloryb,waleń=Walfisch
 Walachei|n|f||26|Wołoszczyzna
 Walburga|n|||26|Walburga
-Wald|n|||48|las=Forst
+Wald|n|m|Wälder|48|las=Forst
 Wald-Vergissmeinnicht|n|n|Wald-vergissmeinnicht|25|niezapominajka leśna
 Waldai|n|||14|Wałdaj
 Waldbeere|n|f|Waldbeeren|14|czarna jagoda=Heidelbeere,Wildbeere
@@ -26264,7 +26264,7 @@ Walfischbucht|n|f||0|Zatoka Wielorybia
 Walhalla|n|||29|Walhalla
 Waliser|n|m|=|27|Walijczyk
 Walisisch|n|n||22|walijski,Walijski
-Walke|n|||23|folusz
+Walke|n|f|Walken|23|folusz
 Walkie-Talkie|n|n|Walkie-Talkies|19|walkie-talkie
 Walküre|n|f|Walküren|29|walkiria
 Wall|n|m|Wälle|41|wał=Damm
@@ -26272,7 +26272,7 @@ Wallaby|n|n|Wallabys|20|walabia
 Wallach|n|m|Wallache|31|wałach
 Wallfahrer|n|m|=|25|pielgrzym=Pilger
 Wallfahrt|n|f|Wallfahrten|32|pielgrzymka=Pilgerfahrt
-Wallis|n|||35|Valais
+Wallis|n|n||35|Valais
 Wallonie|n|f||22|Walonia=Wallonien
 Wallonien|n|||20|Walonia=Wallonie
 Wallonisch|n|m||15|waloński,waloński
@@ -26376,7 +26376,7 @@ Wasserbruch|n|m|Wasserbrüche|0|wodniak jądra
 Wasserbüffel|n|m|=|24|bawół domowy
 Wasserdampf|n|m|Wasserdämpfe|32|para wodna;para
 Wasserfahrzeug|n|n|Wasserfahrzeuge|19|jednostka pływająca
-Wasserfall|n|||36|wodospad
+Wasserfall|n|m|Wasserfälle|36|wodospad
 Wasserfarbe|n|f|Wasserfarben|20|farba wodna,akwarela,farba akwarelowa
 Wasserfedern|n|||0|okrężnica
 Wasserfloh|n|m|Wasserflöhe|14|rozwielitka,dafnia
@@ -26440,7 +26440,7 @@ Wattenmeer|n|n|Wattenmeere|31|Morze Wattowe
 Wattmeter|n|n|=|0|watomierz
 Wauwau|n|m|Wauwaus|22|hau-hau
 Wawelberg|n|m|Wawelberge|0|Wawel
-Weber|n|||44|tkacz
+Weber|n|m|=|44|tkacz
 Weberei|n|f|Webereien|28|tkalnia
 Weberin|n|f|Weberinnen|20|tkaczka
 Weberknecht|n|m|Weberknechte|17|kosarz
@@ -26460,7 +26460,7 @@ Wechselkröte|n|f|Wechselkröten|13|ropucha zielona europejska
 Wechselstrom|n|m|Wechselströme|30|prąd zmienny,prąd przemienny
 Wechselstube|n|f|Wechselstuben|21|kantor
 Wechsler|n|m|=|27|cinkciarz
-Wecker|n|||38|budzik
+Wecker|n|m|=|38|budzik
 Weckglas|n|n|Weckgläser|13|słoik=Einmachglas
 Weckmehl|n|n|Weckmehle|0|bułka tarta
 Weckruf|n|m|Weckrufe|31|pobudka
@@ -26572,7 +26572,7 @@ Weitsprung|n|m|Weitsprünge|33|skok w dal
 Weizen|n|m|=|38|pszenica
 Weizen-|n|||38|pszenny
 Weizenmehl|n|n|Weizenmehle|27|mąka pszenna
-Weiß|n|||58|biel,białość;biel;biały;białko
+Weiß|n|n||58|biel,białość;biel;biały;białko
 Weißbier|n|n|Weißbiere|29|piwo pszeniczne
 Weißbirke|n|f|Weißbirken|0|brzoza brodawkowata=Hänge-Birke,Sandbirke,Warzenbirke
 Weißbuch|n|n|Weißbücher|27|biała księga
@@ -26595,7 +26595,7 @@ Weißrückenspecht|n|m|Weißrückenspechte|0|dzięcioł białogrzbiety
 Weißstorch|n|m|Weißstörche|21|bocian biały,bocian biały=Klapperstorch
 Weißwein|n|m|Weißweine|33|białe wino
 Welikaja|n|||0|Wielikaja
-Welle|n|||43|fala=Woge
+Welle|n|f|Wellen|43|fala=Woge
 Wellenbrecher|n|m|=|22|falochron
 Wellenkamm|n|m|Wellenkämme|12|grzebień fali
 Wellenkraftwerk|n|n|Wellenkraftwerke|0|elektrownia falowa
@@ -26770,8 +26770,8 @@ Wiegemesser|n|n|=|13|tasak
 Wiegendruck|n|m|Wiegendrücke|0|inkunabuł=Inkunabel
 Wiegenlied|n|n|Wiegenlieder|25|kołysanka=Schlaflied
 Wiehern|n|||24|rżenie
-Wien|n|||52|Wiedeń
-Wiener|n|||48|wiedeński
+Wien|n|n||52|Wiedeń
+Wiener|n|m|=|48|wiedeński
 Wienerin|n|f|Wienerinnen|27|wiedenka
 Wienerwald|n|m||28|Las Wiedeński
 Wieprz|n|||10|Wieprz
@@ -26866,7 +26866,7 @@ Winkelmesser|n|n|=|18|kątomierz
 Winkelschleifer|n|m|=|25|szlifierka kątowa
 Winkelzug|n|m|Winkelzüge|15|manewr
 Winnyzja|n|n||0|Winnica
-Winter|n|||48|zima
+Winter|n|m|=|48|zima
 Winterdepression|n|f|Winterdepressionen|21|depresja zimowa
 Winterduftgeißblatt|n|n|Winterduftgeißblätter|0|suchodrzew Purpusa
 Winterferienlager|n|n|=|0|zimowisko
@@ -26902,7 +26902,7 @@ Wirkungskraft|n|f|Wirkungskräfte|19|wpływ
 Wirren|n|n||34|zamęt
 Wirrwarr|n|m||28|chaos,syf,gmatwanina=Chaos,Gewirr
 Wirsingkohl|n|m|Wirsingkohle|12|kapusta włoska,kapusta warzywna włoska
-Wirt|n|||39|gospodarz;gospodarz,żywiciel
+Wirt|n|m|Wirte|39|gospodarz;gospodarz,żywiciel
 Wirtschaft|n|f|Wirtschaften|50|gospodarka,ekonomia=Ökonomie
 Wirtschaftsgebäude|n|n|=|26|budynek gospodarczy
 Wirtschaftskrise|n|f|Wirtschaftskrisen|36|kryzys ekonomiczny
@@ -26914,7 +26914,7 @@ Wirtschaftswissenschaftler|n|m|=|30|ekonomista
 Wirtshaus|n|n|Wirtshäuser|34|karczma,gospoda=Gasthaus,Gasthof,Beiz
 Wischera|n|f||0|Wiszera
 Wischmopp|n|m|Wischmopps|21|mop
-Wisconsin|n|||32|Wisconsin
+Wisconsin|n|m||32|Wisconsin
 Wisent|n|m|Wisente|24|żubr
 Wisla|n|||17|Wisła
 Wislitz|n|||0|Wiślica
@@ -26987,9 +26987,9 @@ Woiwode|n|m|Woiwoden|18|wojewoda
 Woiwodschaft|n|f|Woiwodschaften|22|województwo
 Wojewodschaft|n|f|Wojewodschaften|20|województwo,wojewódzki
 Wok|n|m|Woks|30|wok
-Wolf|n|||46|wilk;wilk,toczeń;Wilk;maszynka do mielenia mięsa
+Wolf|n|m|Wölfe|46|wilk;wilk,toczeń;Wilk;maszynka do mielenia mięsa
 Wolf im Schafspelz|n|m|Wolf im schafspelze|26|wilk w owczej skórze
-Wolfram|n|||37|wolfram
+Wolfram|n|n||37|wolfram
 Wolframat|n|n|Wolframate|0|wolframian
 Wolframit|n|n||14|wolframit
 Wolfsburg|n|n|Wolfsburgen|42|Wolfsburg
@@ -27016,7 +27016,7 @@ Wolsk|n|||0|Wolsk
 Wombat|n|m|Wombats|21|wombat
 Wonnemond|n|m|Wonnemonde|11|maj=Mai
 Worms|n|n||37|Wormacja
-Wormser|n|||31|wormacki
+Wormser|n|m|=|31|wormacki
 Woronesch|n|n||20|Woroneż
 Wort|n|n|Wörter|52|słowo,wyraz
 Wortart|n|f|Wortarten|24|część mowy
@@ -27065,7 +27065,7 @@ Wunschdenken|n|n||31|myślenie życzeniowe
 Wunschkonzert|n|n|Wunschkonzerte|28|koncert życzeń
 Wunschtraum|n|m|Wunschträume|27|marzenie
 Wunschvorstellung|n|f|Wunschvorstellungen|24|iluzja,mrzonka=Illusion
-Wuppertal|n|||42|Wuppertal
+Wuppertal|n|n||42|Wuppertal
 Wuppertaler|n|m|=|34|wuppertalski
 Wurf|n|m|Würfe|38|rzut
 Wurfgeschütz|n|n|Wurfgeschütze|0|wyrzutnia
@@ -27144,7 +27144,7 @@ X-Beine|n|n|=|45|nogi w iks,nogi iksowate
 X-Chromosom|n|n|X-Chromosomen|30|chromosom X
 Xai-Xai|n|n||17|Xai-Xai
 Xanthin|n|n||14|ksantyna
-Xanthippe|n|||19|ksantypa,awanturnica,sekutnica
+Xanthippe|n|f|Xanthippen|19|ksantypa,awanturnica,sekutnica
 Xanthophyll|n|n|Xanthophylle|11|ksantofil
 Xanthopsie|n|f|Xanthopsien|0|ksantopsja
 Xaver|n|||36|Ksawery,Xawery
@@ -27266,7 +27266,7 @@ Zahnwal|n|m|Zahnwale|0|zębowiec
 Zaire|n|n||26|Zair
 Zakat|n|f||17|zakat
 Zakopane|n|n||23|Zakopane
-Zander|n|||33|sandacz,sandarz=Sander
+Zander|n|m|=|33|sandacz,sandarz=Sander
 Zandschan|n|m|Zandschane|0|Zandżan
 Zange|n|f|Zangen|33|szczypce,obcęgi,kleszcz,cęgi
 Zank|n|m||25|kłótnia
@@ -27333,7 +27333,7 @@ Zeile|n|f|Zeilen|40|wiersz
 Zeilenabstand|n|m|Zeilenabstände|22|interlinia
 Zeilenumbruch|n|m|Zeilenumbrüche|22|koniec linii
 Zeisig|n|m|Zeisige|21|czyżyk,czyż;szczygieł
-Zeit|n|||60|czas=Uhrzeit,Zeitform;pora,okres=Zeitraum,Frist,Periode
+Zeit|n|f|Zeiten|60|czas=Uhrzeit,Zeitform;pora,okres=Zeitraum,Frist,Periode
 Zeit heilt die Wunden|n|||33|czas leczy rany
 Zeit ist Geld|o|||54|czas to pieniądz
 Zeit totschlagen|n|||28|zabijać czas
@@ -27360,7 +27360,7 @@ Zeitungsverkäufer|n|m|=|20|gazeciarz
 Zeitungswesen|n|n||17|dziennikarstwo
 Zeitwort|n|n|Zeitwörter|22|czasownik
 Zellbiologie|n|f||23|cytologia=Zytologie,Zellenlehre
-Zelle|n|||41|cela,komórka;komórka
+Zelle|n|f|Zellen|41|cela,komórka;komórka
 Zellenlehre|n|f|Zellenlehren|0|cytologia=Zellbiologie,Zytologie
 Zellgewebe|n|n|=|17|tkanka
 Zellglas|n|n|Zellgläser|11|celofan
@@ -27422,9 +27422,9 @@ Zerstörung|n|f|Zerstörungen|42|zniszczenie
 Zerstücklung|n|||0|rąbanie
 Zession|n|f|Zessionen|18|przelew,cesja
 Zeta|n|n|Zetas|26|dzeta
-Zettel|n|||41|kartka papieru
+Zettel|n|m|=|41|kartka papieru
 Zeug|n|n|Zeuge|46|narzędzie;ciuchy;bzdury=Mist
-Zeuge|n|||42|świadek
+Zeuge|n|m|Zeugen|42|świadek
 Zeugenberg|n|m|Zeugenberge|0|ostaniec
 Zeughaus|n|n|Zeughäuser|27|cekhauz
 Zeugin|n|f|Zeuginnen|36|świadek
@@ -27487,11 +27487,11 @@ Zigeunerkunde|n|m|Zigeunerkunden|0|cyganologia
 Zigeunerwissenschaft|n|f|Zigeunerwissenschaften|0|cyganologia
 Zilpzalp|n|m|Zilpzalpe|20|pierwiosnek=Weidenlaubsänger
 Zimbelstern|n|m|Zimbelsterne|0|cymbelstern
-Zimmer|n|||50|pokój,izba=Kammer,Stube
+Zimmer|n|n|=|50|pokój,izba=Kammer,Stube
 Zimmerdecke|n|f|Zimmerdecken|25|sufit=Decke
 Zimmerer|n|m|=|28|cieśla=Zimmermann
 Zimmerfrau|n|f|Zimmerfrauen|11|pokojówka
-Zimmermann|n|||40|cieśla=Zimmerer
+Zimmermann|n|m|Zimmermänner|40|cieśla=Zimmerer
 Zimmermädchen|n|n|=|28|pokojówka
 Zimmerpflanze|n|f|Zimmerpflanzen|24|roślina doniczkowa=Topfpflanze
 Zimmertemperatur|n|f|Zimmertemperaturen|29|temperatura pokojowa=Raumlufttemperatur
@@ -27502,7 +27502,7 @@ Zingulum|n|||11|cingulum
 Zink|n|m||36|cynk
 Zinkblende|n|f|Zinkblenden|18|sfaleryt
 Zinkweiß|n|n||12|biel cynkowa
-Zinn|n|||33|cyna
+Zinn|n|n||33|cyna
 Zinne|n|f|Zinnen|22|blanka,blank,blanki
 Zinnfolie|n|f|Zinnfolien|12|cynfolia
 Zinnie|n|||0|cynia
@@ -27571,7 +27571,7 @@ Znüni|n|||17|drugie śniadanie=zweites Frühstück,Gabelfrühstück
 Zobel|n|m|=|29|soból
 Zoe|n|||34|Zoja
 Zoisit|n|||13|zoisyt
-Zoll|n|||44|cal;cło;myto=Maut
+Zoll|n|m|Zölle|44|cal;cło;myto=Maut
 Zollbeamtin|n|f|Zollbeamtinnen|12|celniczka
 Zollstock|n|m|Zollstöcke|27|calówka
 Zollunion|n|f|Zollunionen|28|unia celna
@@ -27614,7 +27614,7 @@ Zuckerrübe|n|f|Zuckerrüben|22|burak cukrowy
 Zuckerschale|n|f|Zuckerschalen|10|cukiernica
 Zuckerwatte|n|f|Zuckerwatten|28|wata cukrowa
 Zuckerwerk|n|n||16|słodycze
-Zufall|n|||45|przypadek,zbieg okoliczności
+Zufall|n|m|Zufälle|45|przypadek,zbieg okoliczności
 Zuflucht|n|f||36|schronienie=Asyl,Zufluchtsort
 Zufluchtsort|n|m|Zufluchtsorte|30|schronienie=Asyl,Zuflucht
 Zufluss|n|m|Zuflüsse|30|dopływ,dopływ
@@ -27774,7 +27774,7 @@ Zwiegespräch|n|n|Zwiegespräche|26|dialog=Dialog
 Zwielaut|n|m|Zwielaute|10|dyftong=Diphthong
 Zwiesel|n|m|=|27|łęk
 Zwietracht|n|f|Zwietrachten|28|niezgoda
-Zwilling|n|||33|bliźniak
+Zwilling|n|m|Zwillinge|33|bliźniak
 Zwillinge|n|p||38|Bliźnięta
 Zwirn|n|m|Zwirne|28|nić=Faden,Garn
 Zwischenablage|n|f|Zwischenablagen|24|schowek
@@ -27861,7 +27861,7 @@ Zündschalter|n|m|=|0|stacyjka
 Zündschloss|n|n|Zündschlösser|25|stacyjka
 Zündschnur|n|f|Zündschnüre|24|lont=Lunte
 Zündung|n|f|Zündungen|32|zapłon
-Zürcher|n|||39|zuryski=Züricher
+Zürcher|n|m|=|39|zuryski=Züricher
 Zürcherin|n|f|Zürcherinnen|14|zuryszanka
 Zürich|n|n||46|Zurych
 Züricher|n|m|=|29|zuryszanin,zuryski=Zürcher
@@ -38624,7 +38624,7 @@ zutreten|v|||19|kopać;podejść
 zuunterst|o|||20|na samym dole,na samym spodzie
 zuverlässig|a|||39|niezawodny,wiarygodny;pewny,słowny=sicher,verlässlich
 zuversichtlich|a|||36|pełen wiary,optymistyczny=optimistisch
-zuvor|o|||50|wcześniej,przedtem=eher,vorher,vorher,davor
+zuvor|o|||50|wcześniej,przedtem=eher,vorher,davor
 zuvorkommen|v|||26|uprzedzać
 zuwandern|v|||18|przywędrować
 zuweilen|o|||37|czasem=ab und zu,ab und an,gelegentlich,bisweilen;sporadycznie
@@ -38843,7 +38843,7 @@ zürnen|v|||21|gniewać się
 Ösophagus|n|m|Ösophagi|20|przełyk=Speiseröhre
 Österreich|n|n|Österreiche|52|Austria,Rakusy
 Österreich-Ungarn|n|n|Österreich-Ungarne|44|Austro-Węgry
-Österreicher|n|||43|Austriak
+Österreicher|n|m|=|43|Austriak
 Österreicherin|n|f|Österreicherinnen|30|Austriaczka
 Östrogen|n|n|Östrogene|27|estrogen
 ÜNB|n|||14|OSP

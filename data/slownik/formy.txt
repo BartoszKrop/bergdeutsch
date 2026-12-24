@@ -2404,7 +2404,6 @@ amputationen|Amputation
 amputierte|amputieren
 amputierten|amputieren
 amritas|Amrita
-amselfelds|Amselfeld
 amseln|Amsel
 amsterdamerinnen|Amsterdamerin
 amsterdamern|Amsterdamer
@@ -3027,7 +3026,6 @@ anmeldete|anmelden
 anmeldeten|anmelden
 anmeldungen|Anmeldung
 anmerkungen|Anmerkung
-annabergs|Annaberg
 annahm|annehmen
 annahmen|annehmen,Annahme
 annas|Anna
@@ -3655,7 +3653,6 @@ aorists|Aorist
 aorten|Aorta
 aortenbogens|Aortenbogen
 aortenbögen|Aortenbogen
-aostatals|Aostatal
 apachen|Apache
 apachinnen|Apachin
 apartmenthause|Apartmenthaus
@@ -10324,9 +10321,6 @@ burenkriegen|Burenkrieg
 burenkrieges|Burenkrieg
 burenkriegs|Burenkrieg
 burgen|Burg
-burgenlande|Burgenland
-burgenlandes|Burgenland
-burgenlands|Burgenland
 burggrafen|Burggraf
 burguls|Burgul
 burgundern|Burgunder
@@ -11177,7 +11171,6 @@ dankst|danken
 dankt|danken
 dankte|danken
 dankten|danken
-daphnes|Daphne
 darb|darben
 darbt|darben
 darf|dürfen
@@ -11640,12 +11633,9 @@ deutschbrasilianern|Deutschbrasilianer
 deutschbrasilianers|Deutschbrasilianer
 deutschen|Deutsche
 deutscher|Deutsche
-deutschlands|Deutschland
 deutschlehrerinnen|Deutschlehrerin
 deutschlehrern|Deutschlehrer
 deutschlehrers|Deutschlehrer
-deutschländer|Deutschland
-deutschländern|Deutschland
 deutungen|Deutung
 devisen|Devise
 devons|Devon
@@ -12096,7 +12086,6 @@ doms|Dom
 domänen|Domäne
 donauufern|Donauufer
 donauufers|Donauufer
-donezbeckens|Donezbecken
 donner|donnern
 donnere|donnern
 donnern|Donner
@@ -13980,7 +13969,6 @@ elamern|Elamer
 elamers|Elamer
 elans|Elan
 elben|Elbe
-elbsandsteingebirges|Elbsandsteingebirge
 elche|Elch
 elchen|Elch
 elches|Elch
@@ -14086,8 +14074,6 @@ ellipsen|Ellipse
 elmsfeuern|Elmsfeuer
 elmsfeuers|Elmsfeuer
 elohisten|Elohist
-elsasse|Elsass
-elsasses|Elsass
 elsbeeren|Elsbeere
 elstern|Elster
 elsässern|Elsässer
@@ -15590,7 +15576,6 @@ erzeugt|erzeugen
 erzeugte|erzeugen
 erzeugten|erzeugen
 erzeugungen|Erzeugung
-erzgebirges|Erzgebirge
 erzherzoge|Erzherzog
 erzherzogen|Erzherzog
 erzherzoges|Erzherzog
@@ -21457,8 +21442,6 @@ grönlandhaie|Grönlandhai
 grönlandhaien|Grönlandhai
 grönlandhaies|Grönlandhai
 grönlandhais|Grönlandhai
-grönlandmeeres|Grönlandmeer
-grönlandmeers|Grönlandmeer
 grönländerinnen|Grönländerin
 grönländern|Grönländer
 grönländers|Grönländer
@@ -24473,7 +24456,6 @@ industrialisierten|industrialisieren
 industrialisierungen|Industrialisierung
 industrieminuten|Industrieminute
 industrien|Industrie
-industrieviertels|Industrieviertel
 infanten|Infant
 infanterien|Infanterie
 infantizide|Infantizid
@@ -25173,7 +25155,6 @@ jemenitinnen|Jemenitin
 jenem|jener
 jenen|jener
 jeremiaden|Jeremiade
-jesajas|Jesaja
 jeschkens|Jeschken
 jesidinnen|Jesidin
 jesuiten|Jesuit
@@ -27731,7 +27712,6 @@ kordeln|Kordel
 koreanerinnen|Koreanerin
 koreanern|Koreaner
 koreaners|Koreaner
-koreas|Korea
 koriandern|Koriander
 korianders|Koriander
 koriandolis|Koriandoli
@@ -30523,7 +30503,7 @@ mailinglisten|Mailingliste
 mailänderinnen|Mailänderin
 mailändern|Mailänder
 mailänders|Mailänder
-maines|Main,Maine
+maines|Main
 mains|Main
 mainzerinnen|Mainzerin
 mainzern|Mainzer
@@ -30747,8 +30727,6 @@ marktplätze|Marktplatz
 marktplätzen|Marktplatz
 markts|Markt
 marktwirtschaften|Marktwirtschaft
-marmarameeres|Marmarameer
-marmarameers|Marmarameer
 marmeladen|Marmelade
 marmore|Marmor
 marmoren|Marmor
@@ -30773,8 +30751,6 @@ marschälle|Marschall
 marschällen|Marschall
 marse|Mars
 marsen|Mars
-marsfeldes|Marsfeld
-marsfelds|Marsfeld
 marstalle|Marstall
 marstalles|Marstall
 marstalls|Marstall
@@ -30904,7 +30880,6 @@ matts|Matt
 maturafeiern|Maturafeier
 maturen|Matura
 matzen|Matze
-matzes|Matze
 matzewas|Matzewa
 mauer|mauern
 mauereidechsen|Mauereidechse
@@ -31351,7 +31326,6 @@ mezzanins|Mezzanin
 miaut|miauen
 miaute|miauen
 mice|Mouse
-michigans|Michigan
 mied|meiden
 miede|meiden
 mieden|meiden
@@ -32746,7 +32720,7 @@ nachtzuges|Nachtzug
 nachtzugs|Nachtzug
 nachtzüge|Nachtzug
 nachtzügen|Nachtzug
-nachweise|Nachweis,nachweisen
+nachweise|nachweisen,Nachweis
 nachweisen|Nachweis
 nachweises|Nachweis
 nachweist|nachweisen
@@ -33493,9 +33467,6 @@ nordküsten|Nordküste
 nordmeeres|Nordmeer
 nordmeers|Nordmeer
 nordostens|Nordosten
-nordpolarmeere|Nordpolarmeer
-nordpolarmeeres|Nordpolarmeer
-nordpolarmeers|Nordpolarmeer
 nords|Nord
 nordsterne|Nordstern
 nordsternes|Nordstern
@@ -34710,7 +34681,6 @@ pastors|Pastor
 pastramis|Pastrami
 pastöre|Pastor
 pastören|Pastor
-patagoniens|Patagonien
 patchworkfamilien|Patchworkfamilie
 paten|Pate
 patenkinde|Patenkind
@@ -35314,7 +35284,6 @@ pickeln|Pickel
 pickels|Pickel
 pidginsprachen|Pidginsprache
 piefkes|Piefke
-piemonts|Piemont
 piepern|Pieper
 piepers|Pieper
 pieperwaldsängern|Pieperwaldsänger
@@ -38009,7 +37978,6 @@ riesenalks|Riesenalk
 riesenboviste|Riesenbovist
 riesenbovisten|Riesenbovist
 riesenbovists|Riesenbovist
-riesengebirges|Riesengebirge
 riesengross|riesengroß
 riesengrosse|riesengroß
 riesengrossen|riesengroß
@@ -38352,8 +38320,6 @@ ruhme|Ruhm
 ruhmes|Ruhm
 ruhms|Ruhm
 ruhren|Ruhr
-ruhrgebietes|Ruhrgebiet
-ruhrgebiets|Ruhrgebiet
 ruhst|ruhen
 ruht|ruhen
 ruhte|ruhen
@@ -38642,9 +38608,6 @@ rüttle|rütteln
 s-bahnen|S-Bahn
 saales|Saal
 saals|Saal
-saarlande|Saarland
-saarlandes|Saarland
-saarlands|Saarland
 saarländern|Saarländer
 saarländers|Saarländer
 saatbandes|Saatband
@@ -40755,9 +40718,6 @@ schutzengels|Schutzengel
 schutzes|Schutz
 schutzgelderpressungen|Schutzgelderpressung
 schutzimpfungen|Schutzimpfung
-schwabenlande|Schwabenland
-schwabenlandes|Schwabenland
-schwabenlands|Schwabenland
 schwachstellen|Schwachstelle
 schwadens|Schwaden
 schwafelst|schwafeln
@@ -41204,7 +41164,7 @@ schärfte|schärfen
 schärften|schärfen
 schärpen|Schärpe
 schätz|schätzen
-schätze|Schatz,schätzen
+schätze|schätzen,Schatz
 schätzen|Schatz
 schätzt|schätzen
 schätzte|schätzen
@@ -41528,7 +41488,7 @@ seinem|sein
 seinen|sein
 seiner|sein
 seines|sein
-seins|Sein,sein
+seins|sein,Sein
 seismografen|Seismograf
 seismographen|Seismograph
 seismologen|Seismologe
@@ -42309,9 +42269,6 @@ solltest|sollen
 solltet|sollen
 solstitien|Solstitium
 solstitiums|Solstitium
-somalilande|Somaliland
-somalilandes|Somaliland
-somalilands|Somaliland
 sombreros|Sombrero
 sommergoldhähnchens|Sommergoldhähnchen
 sommerjasmine|Sommerjasmin
@@ -44579,9 +44536,6 @@ sudetendeutschen|Sudetendeutsche
 sudetendeutscher|Sudetendeutsche
 sudetengaues|Sudetengau
 sudetengaus|Sudetengau
-sudetenlande|Sudetenland
-sudetenlandes|Sudetenland
-sudetenlands|Sudetenland
 sudokus|Sudoku
 sudors|Sudor
 suffes|Suff
@@ -44895,8 +44849,6 @@ südlichster|südlich
 südländern|Südländer
 südländers|Südländer
 südostens|Südosten
-südpolarmeeres|Südpolarmeer
-südpolarmeers|Südpolarmeer
 südslawen|Südslawe
 südwestens|Südwesten
 sühne|sühnen
@@ -50793,9 +50745,6 @@ wartezimmern|Wartezimmer
 wartezimmers|Wartezimmer
 warthegaues|Warthegau
 warthegaus|Warthegau
-warthelande|Wartheland
-warthelandes|Wartheland
-warthelands|Wartheland
 wartungen|Wartung
 warven|Warve
 warzen|Warze
@@ -51596,8 +51545,6 @@ wesensarten|Wesensart
 wesentlichere|wesentlich
 wesentlichste|wesentlich
 wesentlichsten|wesentlich
-weserberglandes|Weserbergland
-weserberglands|Weserbergland
 wesfalles|Wesfall
 wesfalls|Wesfall
 wesfälle|Wesfall
@@ -51614,8 +51561,6 @@ westens|Westen
 westerns|Western
 westes|West
 westgoten|Westgote
-westjordanlandes|Westjordanland
-westjordanlands|Westjordanland
 westküsten|Westküste
 westlichere|westlich
 westlicheren|westlich
@@ -52134,11 +52079,11 @@ wodkas|Wodka
 wog|wiegen
 wogen|Woge
 wohlbefindens|Wohlbefinden
-wohle|Wohl,wohl
+wohle|wohl,Wohl
 wohlen|wohl
 wohler|wohl
 wohlergehens|Wohlergehen
-wohles|Wohl,wohl
+wohles|wohl,Wohl
 wohls|Wohl
 wohlstande|Wohlstand
 wohlstandes|Wohlstand
@@ -52310,8 +52255,6 @@ wunschträumen|Wunschtraum
 wunschvorstellungen|Wunschvorstellung
 wuppertalern|Wuppertaler
 wuppertalers|Wuppertaler
-wuppertales|Wuppertal
-wuppertals|Wuppertal
 wurde|werden
 wurden|werden
 wurdest|werden
@@ -52595,7 +52538,6 @@ ytterbiums|Ytterbium
 yttriums|Yttrium
 yuans|Yuan
 yuccas|Yucca
-yukon-territoriums|Yukon-Territorium
 yuppies|Yuppie
 z-bosonen|Z-Boson
 z-bosons|Z-Boson
@@ -52937,7 +52879,6 @@ zentraleren|zentral
 zentralheizungen|Zentralheizung
 zentralisierte|zentralisieren
 zentralisierten|zentralisieren
-zentralmassivs|Zentralmassiv
 zentralste|zentral
 zentralsten|zentral
 zentren|Zentrum
@@ -54415,7 +54356,6 @@ zürnte|zürnen
 äser|Aas
 äsern|Aas
 äskulapnattern|Äskulapnatter
-äsops|Äsop
 ässe|essen
 ässen|essen
 ässer|Ass

@@ -54,17 +54,19 @@ def opis(s):
 
 # ---------- wczytanie ----------
 DP, PD = freedict('deu-pol'), freedict('pol-deu')
-BEZ = set(); G = {}; FN = collections.defaultdict(set); PRZYM = {}               # PRZYM: rzeczownik odmieniany jak przymiotnik (Deutscher → der Deutsche)
+BEZ = set(); ZWYKLE = set(); G = {}; FN = collections.defaultdict(set); PRZYM = {}               # PRZYM: rzeczownik odmieniany jak przymiotnik (Deutscher → der Deutsche)
 for r in csv.DictReader(open(next(DANE.glob('gn/*/german_nouns/nouns.csv')), encoding='utf8')):
     w = r['lemma']; g = r['genus'] or r['genus 1']; mn = r['nominativ plural'] or r['nominativ plural 1']; lp = r['nominativ singular'] or r['nominativ singular 1']
     if ' ' in w or w.startswith('-'): continue
     slaba = r.get('nominativ singular schwach', '')
     if slaba and slaba != w: PRZYM[w] = slaba
     # nazwy własne: Berlin, Hans bez rodzajnika, ale die Schweiz, der Rhein, die USA z rodzajnikiem
-    if re.search('Vorname|Nachname', r['pos']) and 'Toponym' not in r['pos'] or 'Toponym' in r['pos'] and g == 'n': BEZ.add(w)
+    if re.search('Vorname|Nachname', r['pos']) and 'Toponym' not in r['pos'] or 'Toponym' in r['pos'] and g == 'n': BEZ.add(w); continue
+    ZWYKLE.add(w)
     if w not in G and (g in ('m', 'f', 'n') or (mn and not lp)): G[w] = (g if g in ('m', 'f', 'n') else 'p', '' if mn == w and g not in ('m', 'f', 'n') else mn)
     for k, v in r.items():
         if v and k not in ('lemma', 'pos') and not k.startswith('genus') and v != w: FN[v].add(w)
+BEZ -= ZWYKLE                                    # Winter, Müller: nazwisko, ale przede wszystkim zwykłe słowo
 KON = sorted({w for w in G if len(w) > 3}, key=len)
 KON_L = {low(w): w for w in KON}
 
