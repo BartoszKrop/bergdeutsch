@@ -319,6 +319,16 @@ Nauka:
 - [ ] R15. Rozmowa na dwa telefony z różnymi informacjami (życzenie właściciela).
 - [ ] R16. Osiem powtórzonych słówek między taliami (`node tests/content.js`).
 
+## S. Słownik w apce (projekt i pomiary: docs/SLOWNIK.md)
+
+- [ ] S1. `[opus]` `tools/slownik/`: budowa paczki `data/slownik/` z FreeDict, german-nouns i OpenThesaurus; ranking znaczeń, potwierdzone synonimy, formy → lematy, licencje. Gotowe, gdy paczka ma do 1 MB po kompresji.
+- [ ] S2. `[opus]` `tests/slownik.json` (ok. 200 przypadków) i wynik w `tests/run.py`. Robić razem z S1, przed zmianą apki.
+- [ ] S3. `[opus]` `js/slownik.js`: najpierw paczka, sieć tylko przy braku; słówko pamięta wybrane znaczenie; mała litera nie przesądza o czasowniku (reihen → die Reihe).
+- [ ] S4. `[sonnet high]` Podpowiedzi w trakcie pisania, w obu językach, dotknięcie dodaje.
+- [ ] S5. `[opus]` Supabase: tabele poprawek i braków zamiast pamięci zapytań, wyczyszczenie `bergdeutsch_slownik`, przyjmowanie poprawek u admina.
+- [ ] S6. `[sonnet high]` Zdania: najpierw z treści apki, z tłumaczeniem i nagraniem.
+- [ ] S7. `[opus]` Uzupełnienie: zrzut pl.wiktionary i lista z `slownik_braki`; partia 3000 najczęstszych słów ze zdaniem i opisem znaczenia, przejrzana.
+
 ## O. Niemiecki biznesowy i egzaminy SGH
 
 - [x] 2026-12-18 O1. Zakładka „SGH i biznes”: licencjat i magisterka, struktura według zasad CNJO 2025/26.

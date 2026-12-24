@@ -63,6 +63,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Gry (pary, pojedynek, bomba, tabu...) | `js/games.js`, `js/games2.js`, `js/game.js` (ranking, test dnia) |
 | Nawyki, seria, przypomnienia | `js/habit.js`, `js/streak.js` |
 | Dodawanie / import własnych słówek | `js/dodaj.js`, `js/import.js`, `js/sync.js` (zapis do GitHub) |
+| Projekt słownika w apce, pomiary, czego nie robić | `docs/SLOWNIK.md`, zadania S1–S7 w `ROADMAP.md` |
 | Polskie słowo → niemieckie odpowiedniki (talie apki, potem pl.wiktionary) | `js/slownik.js` `@@PO-POLSKU` (`zPolskiego`), karta wyboru w `js/dodaj.js` |
 | Para lub zestaw w polu dodawania, rozpoznawanie kierunku | `js/dodaj.js` `@@PARA` (`para`, `wpisz`, `zestaw`) |
 | Wspólny słownik wszystkich profili (Supabase + kopia na urządzeniu) | `js/baza.js` `@@WSPOLNY-SLOWNIK` (`BAZA.get`, `put`, `naraz`), funkcje `bergdeutsch_slownik_*` w `docs/supabase.sql` |
