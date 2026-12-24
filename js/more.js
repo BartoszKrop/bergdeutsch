@@ -231,7 +231,7 @@ const grupaDlg=d=>DLG_GRUPY.find(([,rx])=>rx.test(d.where+' '+d.title))[0];
 const otwarteDlg=new Set();
 const vDialogi=id=>{
   const d=DLG.find(x=>x.id===id);
-  if(!d){ const gr=DLG_GRUPY.map(([n])=>[n,DLG.filter(x=>grupaDlg(x)===n)]).filter(([,a])=>a.length);
+  if(!d){ const gr=[...DLG_GRUPY.slice(1,-1),DLG_GRUPY[0],DLG_GRUPY.at(-1)].map( /* randka tylko dopasowuje się pierwsza, na liście jest pod koniec */([n])=>[n,DLG.filter(x=>grupaDlg(x)===n)]).filter(([,a])=>a.length);
     view.innerHTML=head('Dialogi','Posłuchaj, a potem zagraj swoją rolę.')+
     (d=>lead('#/dialogi/'+d.id,'Dialog na dziś',`${d.title} · ${d.where}`,'Otwórz'))(DLG[new Date().getDate()%DLG.length])+
     gr.map(([n,a])=>`<details class="card dgr" data-g="${n}" ${otwarteDlg.has(n)?'open':''}><summary><b>${n}</b> <small>${a.length}</small></summary><div class="list">${a.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where.replace(/, randka$/,'')} · ${d.lines.length} kwestii`)).join('')}</div></details>`).join('');

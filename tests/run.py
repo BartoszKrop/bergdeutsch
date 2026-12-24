@@ -942,7 +942,7 @@ def dodawanie_slowek(new):
 def grupy_dialogow(new):
     app = new(); app.go('dialogi')
     g = app.js("[...document.querySelectorAll('.dgr')].map(x=>x.dataset.g)")
-    assert 'Randka' in g and 'Mieszkanie' in g and 'Góry i sport' in g and app.js("DLG.filter(d=>grupaDlg(d)==='Inne').length") <= 3, (g, app.js("DLG.filter(d=>grupaDlg(d)==='Inne').map(d=>d.title+'|'+d.where)"))
+    assert g.index('Randka') >= len(g) - 2 and 'Mieszkanie' in g and 'Góry i sport' in g and app.js("DLG.filter(d=>grupaDlg(d)==='Inne').length") <= 3, (g, app.js("DLG.filter(d=>grupaDlg(d)==='Inne').map(d=>d.title+'|'+d.where)"))
     assert app.js("document.querySelectorAll('.dgr a.tile').length===DLG.length")
 
 
@@ -1376,7 +1376,11 @@ def usuwanie_tylko_admin(new):
 def randka(new):
     app = new()
     app.go('rozmowki')
-    assert 'Randka' in app.text() and 'Co odpowiesz?' in app.text() and app.page.locator('details.card').count() == 13
+    assert app.js("[...document.querySelectorAll('details.card summary')].filter(x=>x.innerText.trim()==='Randka').length") == 1 and app.page.locator('.menuh, .tile').count() == 0
+    assert app.page.locator('details.card').count() == app.js('PHRASES.length') + 1
+    app.page.locator('details.card').last.locator('summary').click(); app.page.wait_for_timeout(100); app.page.screenshot(path=str(OUT / 'randka.png'), full_page=True)
+    app.page.fill('#q', 'ansteckend'); assert app.page.locator('details.card[open]').count() >= 1; app.page.fill('#q', '')
+    app.page.locator('details.card').last.locator('summary').click(); app.click('a[href="#/randka/odpowiedzi"]'); app.go('rozmowki')
     assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 20
     app.go('randka/odpowiedzi')
     for _ in range(8):

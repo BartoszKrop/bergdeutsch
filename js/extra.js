@@ -68,14 +68,16 @@ function bigShow(de,pl){
   o.innerHTML=`<div><p class="bs-de">${esc(de)}</p><p class="muted">${esc(pl)}</p><div class="row center">${say(de,'Odtwórz')}<button class="btn">Zamknij</button></div></div>`;
   document.body.append(o); $('.btn',o).onclick=()=>o.remove();
 }
-// @@PHRASES: Rozmówki w dwóch działach: Na miejscu i Randka
+// @@PHRASES: Rozmówki: jedna lista tematów; randka to zwykły temat na końcu, w środku podzielony na etapy
 const vPhrases=()=>{
-  const dz=[['Na co dzień',PHRASES.map(([n,t])=>[n,lines(t)])],['Randka',window.RANDKA_GRUPY||[]]];
+  const tematy=[...PHRASES.map(([n,t])=>[n,[['',lines(t)]]]),['Randka',window.RANDKA_GRUPY||[]]];
   view.innerHTML=head('Rozmówki','Gotowe zdania na szybko. „Pokaż” wyświetla zdanie na cały ekran. Alarmowe: 112, pogotowie 144.')+
   `<input class="search" id="q" placeholder="Szukaj…" aria-label="Szukaj zwrotu"><div id="list"></div>`;
+  const zwrot=([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`;
   const draw=()=>{const q=fold($('#q').value);
-    $('#list').innerHTML=dz.map(([t,gr])=>{ const x=gr.map(([n,ls])=>{const f=ls.filter(([a,b])=>fold(a+' '+b).includes(q)); return f.length?`<details class="card" ${q?'open':''}><summary><b>${n}</b></summary><ul class="words">${f.map(([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`).join('')}</ul></details>`:'';}).join('');
-      return x?`<h2 class="menuh">${t}</h2>${x}${t==='Randka'&&!q?`<div class="list">${tile('#/randka/odpowiedzi','Co odpowiesz?','Ktoś coś mówi, wybierasz odpowiedź')}${tile('#/dialogi/randka-kawa','Dialog: pierwsza randka','Rozmowa z podziałem na role')}</div>`:''}`:''; }).join('')||'<p class="muted">Nic nie znalazłem.</p>';
+    $('#list').innerHTML=tematy.map(([n,czesci])=>{
+      const x=czesci.map(([c,ls])=>{ const f=ls.filter(([a,b])=>fold(a+' '+b).includes(q)); return f.length?`${c?`<h3>${esc(c)}</h3>`:''}<ul class="words">${f.map(zwrot).join('')}</ul>`:''; }).join('');
+      return x?`<details class="card" ${q?'open':''}><summary><b>${n}</b></summary>${x}${n==='Randka'&&!q?'<a class="btn" href="#/randka/odpowiedzi">Ćwicz odpowiedzi</a>':''}</details>`:''; }).join('')||'<p class="muted">Nic nie znalazłem.</p>';
     $$('[data-big]').forEach(x=>x.onclick=()=>bigShow(x.dataset.big,x.dataset.pl));};
   $('#q').oninput=draw; draw();
 };
