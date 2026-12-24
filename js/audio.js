@@ -35,44 +35,47 @@ const score=(said,model)=>{ const a=tokens(said).map(fold), b=tokens(model); con
   const marks=b.map(w=>{ const i=pool.indexOf(fold(w)); if(i<0) return false; pool.splice(i,1); return true; });
   return {pct:Math.round(marks.filter(Boolean).length/b.length*100), html:b.map((w,i)=>`<span class="${marks[i]?'ok':'bad'}">${esc(w)}</span>`).join(' ')}; };
 const logPron=p=>{ const d=(S.pron ||= {}), k=today(), [sum,n]=d[k]||[0,0]; d[k]=[sum+p,n+1]; save(); };
-let recorder=null;
-const stopRec=()=>{ if(recorder&&recorder.state!=='inactive') recorder.stop(); recorder=null; };
+let recorder=null, proba=0;
+const stopRec=()=>{ proba++; if(recorder&&recorder.state!=='inactive') recorder.stop(); recorder=null; };
 on('route',stopRec);
+/* zwraca false, gdy w czasie pytania o zgodę ktoś wyszedł z ekranu: mikrofon od razu się wyłącza */
 async function record(onDone){
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true}), chunks=[];
-  recorder=new MediaRecorder(stream); recorder.ondataavailable=e=>chunks.push(e.data);
-  recorder.onstop=()=>{ stream.getTracks().forEach(t=>t.stop()); onDone(new Blob(chunks,{type:chunks[0]?.type})); };
-  recorder.start();
+  const nr=++proba, stream=await MIK.strumien(), chunks=[], zamknij=()=>stream.getTracks().forEach(t=>t.stop());
+  if(nr!==proba){ zamknij(); return false; }
+  try{ const r=recorder=new MediaRecorder(stream); r.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+    r.onstop=()=>{ zamknij(); if(recorder===r) recorder=null; onDone(new Blob(chunks,{type:chunks[0]?.type||r.mimeType})); }; r.start(); }
+  catch(e){ zamknij(); recorder=null; throw e; }
+  return true;
 }
 const TABS=[['wymowa','Wymowa'],['shadow','Powtarzanie'],['pytania','Pytania']];
 function speaking(tab='wymowa'){
   const frame=body=>{ view.innerHTML=head('Wymowa','Mów, porównuj, poprawiaj.','mow')+`<div class="seg">${TABS.map(([id,n])=>`<button data-tab="${id}" class="${id===tab?'on':''}">${n}</button>`).join('')}</div><div class="card">${body}</div>`;
-    $$('[data-tab]').forEach(b=>b.onclick=()=>speaking(b.dataset.tab)); };
+    $$('[data-tab]').forEach(b=>b.onclick=()=>{ stopRec(); MIK.stop(); speaking(b.dataset.tab); }); };
   if(tab==='shadow'){
     const [de,pl]=one(shortSentences());
     frame(`<p class="prompt">${esc(de)}</p><p class="muted">${esc(pl)}</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Wzór</button><button class="btn primary" id="rec">● Nagraj</button><button class="btn" id="next">Następne</button></div><div id="out"></div>`);
-    speak(de); $('#next').onclick=()=>speaking(tab);
-    $('#rec').onclick=async()=>{ const b=$('#rec'); if(recorder) return stopRec();
-      try{ await record(blob=>{ if(!b.isConnected) return; b.textContent='● Nagraj';
+    speak(de); $('#next').onclick=()=>{ stopRec(); MIK.stop(); speaking(tab); };
+    $('#rec').onclick=async()=>{ const b=$('#rec'); if(recorder) return stopRec(); b.disabled=true;
+      try{ const ok=await record(blob=>{ if(!b.isConnected) return; b.textContent='● Nagraj'; b.classList.remove('slucham'); if(!blob.size){ $('#out').innerHTML='<p class="note">Nagranie jest puste. Spróbuj jeszcze raz.</p>'; return; }
         const url=URL.createObjectURL(blob); $('#out').innerHTML=`<audio controls src="${url}"></audio><button class="btn" id="both">▶ Wzór, potem ja</button>`;
-        $('#both').onclick=()=>{ stopSpeak(); say1(de,false,()=>new Audio(url).play()); };
-        track(1); }); b.textContent='■ Stop'; }
-      catch(e){ $('#out').innerHTML='<p class="note">Brak dostępu do mikrofonu.</p>'; } };
+        $('#both').onclick=()=>{ stopSpeak(); say1(de,false,()=>{ const au=$('#out audio'); if(au){ au.currentTime=0; au.play().catch(()=>toast('Dotknij ▶ przy nagraniu.')); } }); };
+        track(1); }); if(ok){ b.textContent='■ Stop'; b.classList.add('slucham'); } }
+      catch(e){ if(b.isConnected) $('#out').innerHTML=`<p class="note">${MIK.blad(e)}</p>`; } b.disabled=false; };
     return;
   }
   if(tab==='pytania'){
     const [q,pl]=one(allQuestions());
     frame(`<p class="prompt">${esc(q)} ${say(q)}</p><p class="muted">${esc(pl)}</p><textarea id="ans" lang="de" rows="4" aria-label="Twoja odpowiedź"></textarea>
       <div class="row">${SR?'<button class="btn primary" id="mic">Odpowiedz głosem</button>':''}<button class="btn" id="send">Skopiuj do oceny</button><button class="btn" id="next">Następne</button></div>`);
-    speak(q); $('#next').onclick=()=>speaking(tab);
-    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ const a=$('#ans'); a.value=(a.value?a.value+' ':'')+t; track(2); });
+    speak(q); $('#next').onclick=()=>{ stopRec(); MIK.stop(); speaking(tab); };
+    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ const a=$('#ans'); a.value=(a.value?a.value+' ':'')+t; track(2); },{dlugo:true});
     $('#send').onclick=()=>$('#ans').value.trim()?copy(`Oceń moją odpowiedź po niemiecku (small talk), popraw błędy i podaj, jak powiedziałby to native.\nPytanie: ${q}\nOdpowiedź: ${$('#ans').value}`):toast('Najpierw odpowiedz.');
     return;
   }
   const [de,pl]=one(shortSentences());
   frame(`<p class="prompt">${esc(de)}</p><p class="muted">${esc(pl)}</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Posłuchaj</button>${SR?'<button class="btn primary" id="mic">Powiedz</button>':''}<button class="btn" id="next">Następne</button></div>
     <div id="out">${SR?'':'<p class="note">Ta przeglądarka nie rozpoznaje mowy. Spróbuj w Chrome albo użyj zakładki „Powtarzanie”.</p>'}</div>`);
-  $('#next').onclick=()=>speaking(tab);
+  $('#next').onclick=()=>{ stopRec(); MIK.stop(); speaking(tab); };
   const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ const r=score(t,de); logPron(r.pct); track(1); emit('answer',r.pct>=80);
     $('#out').innerHTML=`<p class="gain">${r.pct}%</p><p>${r.html}</p><p class="muted">Usłyszane: ${esc(t)}</p>`; });
 }

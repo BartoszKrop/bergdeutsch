@@ -648,3 +648,6 @@ html{overflow-x:clip}
 @keyframes puls{from{transform:scale(.88)}}
 @keyframes drgnij{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 @keyframes wjazd{from{opacity:0;transform:translateY(12px)}}
+.btn.slucham,.mini.slucham{background:var(--bad,#c02b3c);border-color:transparent;color:#fff}
+@media(prefers-reduced-motion:no-preference){.slucham{animation:slucham 1.2s ease-in-out infinite}}
+@keyframes slucham{50%{opacity:.72}}

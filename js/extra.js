@@ -144,10 +144,10 @@ const vTalk=()=>{
   const start=async()=>{
     const btn=$('#rec'), out=$('#out'); let stream=null; const chunks=[];
     btn.disabled=true;
-    try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ out.innerHTML='<p class="note">Brak dostępu do mikrofonu. Licznik działa, nagraj się dyktafonem.</p>'; }
+    try{ stream=await MIK.strumien(); }catch(e){ out.innerHTML=`<p class="note">${MIK.blad(e)} Licznik i tak działa.</p>`; }
     if(!btn.isConnected){ stream?.getTracks().forEach(x=>x.stop()); return; }
     if(stream&&window.MediaRecorder){
-      rec=new MediaRecorder(stream); rec.ondataavailable=e=>chunks.push(e.data);
+      rec=new MediaRecorder(stream); rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
       rec.onstop=()=>{ stream.getTracks().forEach(x=>x.stop()); if(!out.isConnected) return;
         const blob=new Blob(chunks,{type:chunks[0]?.type});
         out.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio><p class="muted">Zapisane na tym urządzeniu.</p><div id="old"></div><button class="btn primary" id="ok">Zaliczone</button>`;

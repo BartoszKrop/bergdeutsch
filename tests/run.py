@@ -164,6 +164,31 @@ def fiszki_na_glos(new):
 
 
 @scenario
+def mikrofon(new):
+    """rozpoznawanie: apka milknie, przycisk pokazuje słuchanie, błędy po ludzku, wyjście wyłącza; nagrywanie nie zostawia włączonego mikrofonu"""
+    app = new(); P = app.page
+    P.add_init_script("""window.R=[]; window.webkitSpeechRecognition=window.SpeechRecognition=class{ constructor(){R.push(this)} start(){this.on=1} stop(){this.on=0;setTimeout(()=>this.onend(),5)} abort(){this.on=0;this.ab=1;this.onerror({error:'aborted'});this.onend()} };
+      window.wynik=(t,f=true)=>R.at(-1).onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:f})]});
+      window.TR=[]; window.puscic=null; navigator.mediaDevices.getUserMedia=()=>new Promise((ok,nie)=>{ window.puscic=()=>{ const t={on:1,stop(){this.on=0}}; TR.push(t); ok({getTracks:()=>[t]}); }; window.odmow=()=>nie(new DOMException('','NotAllowedError')); });
+      window.MediaRecorder=class{ constructor(){this.state='inactive'} start(){this.state='recording'} stop(){this.state='inactive';setTimeout(()=>{this.ondataavailable({data:new Blob(['x'],{type:'audio/webm'})});this.onstop()},5)} };""")
+    P.reload(); P.wait_for_timeout(300); app.go('wymowa'); napis = app.text('#mic')
+    app.js("window.CI=0; const s=stopSpeak; stopSpeak=()=>{CI++; s();}"); app.click('#mic'); assert app.js('CI') > 0 and 'Słucham' in app.text('#mic')
+    app.js("wynik(document.querySelector('.prompt').textContent)"); P.wait_for_timeout(50); assert '100%' in app.text('#out') and app.text('#mic') == napis
+    app.click('#mic'); app.js("wynik('Hallo',false); R.at(-1).onend()"); assert 'Hallo' in app.text('#out')  # Safari: bez wyniku końcowego
+    for kod, slowo in (('not-allowed', 'zgody'), ('network', 'internetu'), ('no-speech', 'Nic nie')):
+        app.click('#mic'); app.js(f"R.at(-1).onerror({{error:'{kod}'}}); R.at(-1).onend()"); assert slowo in app.text('#toast') and app.text('#mic') == napis
+    app.click('#mic'); app.click('#mic'); P.wait_for_timeout(50); assert not app.js('MIK.slucha')
+    app.click('#mic'); app.js("speak('Hallo')"); assert app.js('R.at(-1).ab') == 1 and not app.js('MIK.slucha')
+    app.click('#mic'); app.go('start'); assert app.js('R.at(-1).ab') == 1 and not app.js('MIK.slucha')
+    app.go('wymowa'); app.click('[data-tab=pytania]'); app.click('#mic'); app.js("wynik('Ja')"); app.js("wynik('gern')"); assert app.js("document.querySelector('#ans').value") == 'Ja gern' and app.js('MIK.slucha')
+    app.click('[data-tab=shadow]'); assert not app.js('MIK.slucha')
+    app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec'); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
+    app.click('#rec'); app.go('start'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js('TR.length') == 2 and app.js('TR.every(t=>!t.on)'), 'mikrofon został włączony'
+    app.go('wymowa'); app.click('[data-tab=shadow]'); app.click('#rec'); app.js('odmow()'); P.wait_for_timeout(30); assert 'zgody' in app.text('#out') and P.locator('#rec').is_enabled()
+    app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
+
+
+@scenario
 def tlumaczenie(new):
     app = new()
     app.go('tlumacz/mix')

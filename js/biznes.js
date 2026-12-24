@@ -34,7 +34,7 @@ const draftBox=(key,label)=>`<textarea id="draft" lang="de" rows="10" aria-label
 function bindDraft(key,task){
   const t=$('#draft'); const upd=()=>{ $('#count').textContent='Słów: '+words(t.value); };
   t.oninput=()=>{ B().d[key]=t.value; save(); upd(); }; upd();
-  const m=$('#mic'); if(m) m.onclick=()=>listen(x=>{ t.value=(t.value?t.value+' ':'')+x; t.oninput(); });
+  const m=$('#mic'); if(m) m.onclick=()=>listen(x=>{ t.value=(t.value?t.value+' ':'')+x; t.oninput(); },{dlugo:true});
   $('#send').onclick=()=>{ if(!t.value.trim()) return toast('Najpierw coś napisz.');
     copy(`Sprawdź mój tekst${S.mode==='sgh'?' jak na egzaminie z niemieckiego biznesowego na SGH':' po niemiecku'}. Popraw błędy, krótko je wyjaśnij i oceń.\n\nZadanie: ${task}\n\nMój tekst:\n${t.value}`); };
 }

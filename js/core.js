@@ -152,6 +152,7 @@ function stopSpeak(){ SPK.tok++; if(SPK.audio){ SPK.audio.pause(); SPK.audio=nul
 const isWord=t=>t.split(' ').length<=2&&!/[.!?]/.test(t);
 /* czyta jedno zdanie; onend wywoła się po zakończeniu (także przy błędzie) */
 function say1(text, slow, onend, lang){
+  if(typeof MIK!=='undefined') MIK.stop(); /* mikrofon nie ma słyszeć apki */
   const my=SPK.tok, t=vnorm(text), end=()=>{ if(SPK.tok===my&&onend) onend(); };
   if(!lang||lang==='de-DE'){
     if(typeof VOICE_HASH!=='undefined' && !isWord(t) && VOICE_HASH.has(vhash(t))){
