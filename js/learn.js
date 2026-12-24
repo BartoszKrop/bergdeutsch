@@ -23,6 +23,15 @@ function judgeWord(val,w){
   return {state:r, article:false};
 }
 
+/* @@SYNONIMY: inne słówko o tym samym polskim znaczeniu. Nie jest błędem: prosimy o to właściwe i pytamy jeszcze raz. */
+const znaczenia=pl=>String(pl||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(x=>x.length>1);
+function synonim(val,w){
+  if(!val.trim()) return null; const z=new Set(znaczenia(w.pl));
+  const zeSlownika=(w.syn||[]).find(x=>norm(x)!==norm(w.de.replace(/^(der|die|das|sich) /,''))&&judge(val.trim().replace(/^(der|die|das)\s+/i,''),[x])); if(zeSlownika) return {de:zeSlownika};
+  return allWords().find(x=>x.de&&norm(x.de)!==norm(w.de)&&znaczenia(x.pl).some(p=>z.has(p))&&judgeWord(val,x).state)||null;
+}
+const synonimHTML=(x,w)=>{ const g=w.de.replace(/^(der|die|das|sich) /,''); return `<b lang="de">${esc(x.de)}</b> też pasuje. Tu chodzi o inne słowo: zaczyna się na „${esc(g[0])}”, liter: ${g.length}.`; };
+
 /* ---------- zdania z przykładów do słówek, które już przerabiasz ---------- */
 const exampleSentences=()=>allWords().filter(w=>inPile(w) && S.srs[w.id] && w.ex && w.expl)
   .map(w=>({id:'s:'+w.expl, set:'ex', level:1, pl:w.expl, de:[w.ex.replace(/[\[\]]/g,'')], hint:w.de}));

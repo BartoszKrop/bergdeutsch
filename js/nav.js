@@ -63,7 +63,9 @@
   const menu=list=>`<div class="menu">${list.map(([id,d])=>
     `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
-    const all=itemsOf(g), parts=g==='ucz'&&S.mode==='sgh'?[['Biznesowe',['slowka','dodaj','cwicz','slabe']],['Z codziennego niemieckiego',['tlumacz','regio']]]:x.parts;
+    const all=itemsOf(g), cicho=g==='mow'?all.map(([id])=>id).filter(id=>!wolno(CISZA.trasy[id])):[], parts0=g==='ucz'&&S.mode==='sgh'?[['Biznesowe',['slowka','dodaj','cwicz','slabe']],['Z codziennego niemieckiego',['tlumacz','regio']]]:x.parts,
+      /* wyłączone słuchanie lub mówienie: kafle na dole, nadal do otwarcia */
+      parts=cicho.length?[...parts0.map(([n,ids])=>[n,ids.filter(id=>!cicho.includes(id))]).filter(([,ids])=>ids.length),['Wyłączone teraz',cicho]]:parts0;
     view.innerHTML=head(x.name,g==='profil'&&S.mode==='sgh'?'Tryb nauki i ustawienia.':x.sub)+(parts
       ? parts.map(([name,ids])=>`<h2 class="menuh">${name}</h2>`+menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))).join('')
       : menu(all));

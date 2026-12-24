@@ -26,7 +26,7 @@ for (const d of VOCAB) lines(d.text).forEach((f, i) => {
   const where = `słówka ${d.id}:${i + 1}`;
   if (f.length < 2 || f.length > 4) errors.push(`${where}: zła liczba pól: ${f.join('|')}`);
   if (!f[0]?.trim() || !f[1]?.trim()) errors.push(`${where}: brak słowa lub tłumaczenia: ${f.join('|')}`);
-  unique('w:' + f[0].split('~')[0] + ' = ' + f[1], where);
+  unique('w:' + f[0].split('~')[0] + ' = ' + f[1] + (d.grupa === 'sgh' ? ' (biznesowe)' : ''), where);  // stos codzienny i biznesowy są osobne
   brackets(f[2], where);
 });
 for (const g of SENTENCES) lines(g.text).forEach((f, i) => {

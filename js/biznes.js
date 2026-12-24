@@ -48,7 +48,7 @@ function bindReveal(okKey){
 
 /* ---------- strony główne ---------- */
 function hub(){
-  view.innerHTML=head('SGH i biznes','Niemiecki biznesowy i przygotowanie do egzaminów.')+
+  view.innerHTML=head('SGH i biznes','Niemiecki biznesowy i egzaminy.')+
   grid(tile('#/biznes/lic','Egzamin licencjacki','Słuchanie, luki, streszczenie, pisma, ustny')+
     tile('#/biznes/mgr','Egzamin magisterski','To samo plus słówka, tabele i tłumaczenia'));
 }
@@ -372,6 +372,7 @@ function sghPart(kind){
 }
 /* @@ARTICLES: Artykuły w części ogólnej: czytanie z dotykaniem słów, słuchanie, pytania z odpowiedziami */
 const ART_GRUPY=[['Góry i pogoda',/berg|ski|wander|wetter|winter|alp|hütte|seilbahn|gór/i],['W drodze',/bus|bahn|zug|züge|zugs|park|rad|brücke|straße|\bE-Bike|elektrobus/i],['Miasto i ludzie',/./]];
+const ART_IK={'Góry i pogoda':'mount','W drodze':'bus','Miasto i ludzie':'people'};
 const grupaArt=x=>ART_GRUPY.find(([,rx])=>rx.test(x.title))[0], artyk=()=>[...dla('og','press'),...dla('og','listening')], otwarteArt=new Set();
 function artykul(id){
   const x=artyk().find(l=>l.id===id); if(!x) return location.replace('#/artykuly');
@@ -390,7 +391,7 @@ function artykuly(){
   const a=artyk(), nowe=a.filter(x=>!S.art?.[x.id]), dz=(nowe.length?nowe:a)[new Date().getDate()%(nowe.length||a.length)], t=x=>tile('#/artykuly/czytaj/'+x.id,esc(x.title),(S.art?.[x.id]?'przeczytane · ':'')+(x.qs?'pytania: '+x.qs.length:'do rozmowy'));
   const zad=[['luki','gaps','Uzupełnij luki'],['stresz','summaries','Streść po niemiecku'],['tlum','translations','Przetłumacz na niemiecki']].flatMap(([k,e,n])=>dla('og',e).map(x=>tile(`#/artykuly/${k}/${x.id}`,esc(x.title),n)));
   view.innerHTML=head('Artykuły','Krótkie teksty do czytania i słuchania.','ucz')+lead('#/artykuly/czytaj/'+dz.id,'Artykuł na dziś',esc(dz.title),'Czytaj')+
-    ART_GRUPY.map(([n])=>[n,a.filter(x=>grupaArt(x)===n)]).filter(([,l])=>l.length).map(([n,l])=>`<details class="card dgr" data-g="${n}" ${otwarteArt.has(n)?'open':''}><summary><b>${n}</b> <small>${l.filter(x=>S.art?.[x.id]).length}/${l.length}</small></summary><div class="list">${l.map(t).join('')}</div></details>`).join('')+
+    ART_GRUPY.map(([n])=>[n,a.filter(x=>grupaArt(x)===n)]).filter(([,l])=>l.length).map(([n,l])=>`<details class="card dgr" data-g="${n}" ${otwarteArt.has(n)?'open':''}>${grupa(ART_IK[n],n,ileCzego(l.length,['tekst','teksty','tekstów'])+(p=>p?` · przeczytane: ${p}`:'')(l.filter(x=>S.art?.[x.id]).length))}<div class="list">${l.map(t).join('')}</div></details>`).join('')+
     (zad.length?`<h2 class="menuh">Zadania z tekstem</h2>${grid(zad.join(''))}`:'');
   $$('.dgr').forEach(x=>x.ontoggle=()=>x.open?otwarteArt.add(x.dataset.g):otwarteArt.delete(x.dataset.g));
 }

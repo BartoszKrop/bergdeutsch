@@ -44,16 +44,12 @@ es langsam angehen lassen|nie spieszyć się|[Lassen] wir [es langsam angehen].|
 addDeck('czat','Wiadomości i umawianie się','',`
 anschreiben|napisać do kogoś|Ich habe sie gestern [angeschrieben].|Wczoraj do niej napisałem.
 zurückschreiben|odpisać|Er [schreibt] nie [zurück].|On nigdy nie odpisuje.
-sich melden|odezwać się|[Melde dich], wenn du da bist!|Odezwij się, jak będziesz na miejscu!
 auf gelesen lassen|zostawić na „wyświetlono”|Sie [hat] mich [auf gelesen gelassen].|Wyświetliła i nie odpisała.
 der Tippfehler~Tippfehler|literówka|Sorry, das war ein [Tippfehler].|Wybacz, to była literówka.
-die Sprachnachricht~Sprachnachrichten|wiadomość głosowa|Ich höre deine [Sprachnachricht] gleich ab.|Zaraz odsłucham twoją głosówkę.
 der Treffpunkt~Treffpunkte|miejsce spotkania|Der [Treffpunkt] ist am Rathaus.|Miejsce spotkania jest przy ratuszu.
-Bescheid geben|dać znać|Ich [gebe] dir morgen [Bescheid].|Jutro dam ci znać.
 dazwischenkommen|wypaść (o przeszkodzie)|Mir [ist] leider etwas [dazwischengekommen].|Niestety coś mi wypadło.
 passen|pasować (o terminie)|[Passt] dir Freitag um sieben?|Pasuje ci piątek o siódmej?
 es eilig haben|spieszyć się|Ich [habe es] nicht [eilig].|Nie spieszy mi się.
-sich verspäten|spóźnić się|Ich [verspäte mich] um zehn Minuten.|Spóźnię się dziesięć minut.
 unterwegs sein|być w drodze|Ich [bin] schon [unterwegs].|Jestem już w drodze.
 nach Hause bringen|odprowadzić do domu|Soll ich dich [nach Hause bringen]?|Odprowadzić cię do domu?
 das Wiedersehen|ponowne spotkanie|Ich freue mich auf unser [Wiedersehen].|Cieszę się na nasze kolejne spotkanie.

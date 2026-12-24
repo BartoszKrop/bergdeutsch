@@ -3,9 +3,9 @@
    Jedno wyrażenie ze zdaniem daje kilka różnych zadań (znaczenie, odwrotnie, luka, szyk, neutralny odpowiednik, rodzajnik, bezokolicznik, słuchanie). */
 (()=>{
   const TAGS={
-    s:{tag:'S', name:'Slang', sub:'Jak naprawdę mówi się na co dzień: młodzieżowo, potocznie, w internecie i na stoku.', src:()=>REGIO_S},
-    a:{tag:'A', name:'Austria', sub:'Austriacki niemiecki: słownictwo, powitania i drobne różnice w gramatyce.', src:()=>REGIO_A},
-    ch:{tag:'CH', name:'Szwajcaria', sub:'Helvetismen (standard szwajcarski) i dialekt, który usłyszysz w Liechtensteinie.', src:()=>REGIO_CH}
+    s:{tag:'S', name:'Slang', sub:'Jak mówi się na co dzień, w sieci i na stoku.', src:()=>REGIO_S},
+    a:{tag:'A', name:'Austria', sub:'Słownictwo, powitania i drobne różnice.', src:()=>REGIO_A},
+    ch:{tag:'CH', name:'Szwajcaria', sub:'Szwajcarski standard i dialekt z Liechtensteinu.', src:()=>REGIO_CH}
   };
   const key=s=>fold(String(s).replace(/[!?.,]/g,'').replace(/^(der|die|das|de|s)\s+/i,'').trim());
   const ALL=[];
@@ -33,29 +33,25 @@
 
   /* ---------- strona główna działu ---------- */
   function hub(){
-    view.innerHTML=head('Slang i dialekty','Trzy rzeczy, które sprawiają, że rozumiesz, jak mówią naprawdę: slang (S), Austria (A), Szwajcaria (CH).','ucz')+
+    view.innerHTML=head('Slang i dialekty','Slang (S), Austria (A) i Szwajcaria (CH).','ucz')+
       lead('#/regio/all/cwicz','Wszystko naraz','Slang, Austria i Szwajcaria wymieszane.','Ćwicz')+`<div class="list">${Object.entries(TAGS).map(([t,x])=>`<section class="tile"><div><h3>${x.name} <em class="tag">(${x.tag})</em></h3><p>${x.sub}</p><p class="muted">${ofTag(t).length} wyrażeń w ${cats(t).length} grupach</p>
         <div class="row"><a class="btn" href="#/regio/${t}/cwicz">Ćwicz</a><a class="btn" href="#/regio/${t}">Lista</a></div></div></section>`).join('')}</div>
       <p class="note">Etykiety: (S) slang, (A) Austria, (CH) Szwajcaria. Wiele wyrażeń ma obok neutralny odpowiednik, więc widzisz, co wypiera co. Zapis dialektu szwajcarskiego jest przybliżony i różni się między miejscowościami.</p>`;
   }
 
   /* ---------- lista ---------- */
-  function list(t){
-    const x=TAGS[t]; if(!x) return hub();
-    let cat='', q='';
-    view.innerHTML=head(`${x.name} (${x.tag})`,x.sub,'regio')+
-      `<div class="row"><input id="q" class="search" placeholder="Szukaj…"><a class="btn primary" href="#/regio/${t}/cwicz">Ćwicz</a></div>
-       <div class="seg" id="cats"><button data-c="" class="on">wszystko</button>${cats(t).map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div id="out"></div>`;
-    const draw=()=>{
-      const items=ofTag(t).filter(e=>(!cat||e.cat===cat)&&(!q||fold(e.de+' '+e.pl+' '+e.std).includes(q)));
-      const groups=[...new Set(items.map(e=>e.cat))];
-      $('#out').innerHTML=groups.map(g=>`<h2>${esc(g)} <small class="muted">(${items.filter(e=>e.cat===g).length})</small></h2><ul class="words">${items.filter(e=>e.cat===g).map(e=>
-        `<li><div>${dialect(e)?'':say(e.de)}<span><b lang="de">${esc(e.de)}</b> <em class="tag">(${TAGS[e.t].tag})</em><br>${esc(e.pl)}${e.ex?`<small lang="de">${bold(e)}${e.exPl?` · <span class="muted">${esc(e.exPl)}</span>`:''}</small>`:''}${e.std?`<small class="muted">neutralnie: ${esc(e.std)}</small>`:''}</span></div><button class="mini star" data-rg="${esc(e.id)}" title="Do moich słówek">★</button></li>`).join('')}</ul>`).join('')||'<p class="muted">Nic nie pasuje.</p>';
-      $$('[data-rg]').forEach(b=>b.onclick=()=>{ const e=ALL.find(z=>z.id===b.dataset.rg); addCustom(e.de,e.pl,e.ex); b.classList.add('on'); toast('W Twoich słówkach: '+e.de); });
+  /* najpierw kategorie, po wyborze hasła tej kategorii (adres regio/s/k2, więc „wstecz” telefonu działa); szukanie po całości działa na obu ekranach */
+  function list(t,k){
+    const x=TAGS[t]; if(!x) return hub(); const kat=cats(t), cat=k===undefined?null:kat[k]; if(k!==undefined&&!cat) return location.replace('#/regio/'+t);
+    view.innerHTML=head(cat?esc(cat):`${x.name} (${x.tag})`,cat?`${x.name}: ${ileCzego(ofTag(t).filter(e=>e.cat===cat).length,['wyrażenie','wyrażenia','wyrażeń'])}`:x.sub,cat?'regio/'+t:'regio')+
+      `<div class="row regq"><input id="q" class="search" placeholder="Szukaj w całej liście…" aria-label="Szukaj w całej liście"><a class="btn primary" href="#/regio/${t}/cwicz">Ćwicz</a></div><div id="out"></div>`;
+    const wiersz=e=>`<li><div>${dialect(e)?'':say(e.de)}<span><b lang="de">${esc(e.de)}</b><br>${esc(e.pl)}${e.ex?`<small lang="de">${bold(e)}${e.exPl?` · <span class="muted">${esc(e.exPl)}</span>`:''}</small>`:''}${e.std?`<small class="muted">neutralnie: ${esc(e.std)}</small>`:''}</span></div><button class="mini star ${S.custom.some(c=>c.de===e.de)?'on':''}" data-rg="${esc(e.id)}" title="Do moich słówek" aria-label="Do moich słówek: ${esc(e.de)}">★</button></li>`;
+    const draw=q=>{ const out=$('#out');
+      if(!q&&!cat){ out.innerHTML=`<div class="list" id="cats">${kat.map((c,i)=>`<a class="tile" data-c="${i}" href="#/regio/${t}/k${i}"><div><h3>${esc(c)}</h3><p>${ileCzego(ofTag(t).filter(e=>e.cat===c).length,['wyrażenie','wyrażenia','wyrażeń'])}</p></div></a>`).join('')}</div>`; return; }
+      out.innerHTML='<ul class="words"></ul>'; wPorcjach($('ul',out),ofTag(t).filter(e=>q?fold(e.de+' '+e.pl+' '+e.std).includes(q):e.cat===cat),wiersz,'<li>Nic nie pasuje.</li>');
     };
-    $('#q').oninput=e=>{ q=fold(e.target.value); draw(); };
-    $$('#cats [data-c]').forEach(b=>b.onclick=()=>{ cat=b.dataset.c; $$('#cats [data-c]').forEach(z=>z.classList.toggle('on',z===b)); draw(); });
-    draw();
+    $('#out').onclick=e=>{ const b=e.target.closest('[data-rg]'); if(!b) return; const x=ALL.find(z=>z.id===b.dataset.rg); addCustom(x.de,x.pl,x.ex); b.classList.add('on'); toast('W Twoich słówkach: '+x.de); };
+    $('#q').oninput=e=>draw(fold(e.target.value.trim())); draw('');
   }
 
   /* ---------- zadania: z jednego wyrażenia i zdania wychodzi kilka różnych ćwiczeń ---------- */
@@ -118,7 +114,7 @@
   const draw1=(pool,used)=>{ const c=pool.filter(e=>!used.has(e.id)), arr=c.length?c:pool; let tot=arr.reduce((a,e)=>a+weight(e),0), r=Math.random()*tot; for(const e of arr){ r-=weight(e); if(r<=0) return e; } return arr[0]; };
   function makeTasks(t,cat,kind,n){
     const pool=ofTag(t).filter(e=>!cat||e.cat===cat), big=ofTag(t), used=new Set(), out=[];
-    const kinds=kind==='mix'?Object.keys(KINDS):[kind];
+    const kinds=kind==='mix'?Object.keys(KINDS).filter(k=>k!=='listen'||wolno('sluch')):[kind];
     for(let i=0;i<n*3&&out.length<n;i++){
       const e=draw1(pool.filter(x=>kinds.some(k=>can[k](x))),used); if(!e) break;
       const ok=kinds.filter(k=>can[k](e)); const last=out.length?out[out.length-1].kind:'';
@@ -128,7 +124,7 @@
   }
   function practice(t){
     const x=TAGS[t]||{name:'Wszystko razem',tag:'S/A/CH'}; let cat='', kind='mix';
-    view.innerHTML=head(`Ćwiczenia: ${x.name}`,'Jedno wyrażenie wraca w różnych zadaniach: znaczenie, luka, szyk zdania i inne.',t==='all'?'regio':'regio/'+t)+
+    view.innerHTML=head(`Ćwiczenia: ${x.name}`,'Jedno wyrażenie, różne zadania.',t==='all'?'regio':'regio/'+t)+
       `<div class="card"><h2>Rodzaj zadań</h2><div class="seg" id="kinds"><button data-k="mix" class="on">mieszane</button>${Object.entries(KINDS).map(([k,[n]])=>`<button data-k="${k}">${n}</button>`).join('')}</div>
        <p class="muted" id="kd">Wszystkie rodzaje po kolei.</p>
        <h2>Grupa</h2><select id="cat" aria-label="Grupa"><option value="">wszystkie grupy</option>${cats(t).map(c=>`<option>${esc(c)}</option>`).join('')}</select>
@@ -142,7 +138,7 @@
         RENDER[task.kind](box,task.e,(ok,inf)=>{ rec(task.e.id,!!ok); end(ok,inf); },task.pool)}); };
   }
 
-  ROUTES.regio=(t,mode)=>{ if(!t) return hub(); if(mode==='cwicz') return practice(t); return list(t); };
+  ROUTES.regio=(t,mode)=>{ if(!t) return hub(); if(mode==='cwicz') return practice(t); return list(t,/^k\d+$/.test(mode||'')?+mode.slice(1):undefined); };
   ROUTES.slang=()=>{ location.replace('#/regio/s'); };
   ROUTES.swiss=()=>{ location.replace('#/regio/ch'); };
 })();

@@ -9,10 +9,7 @@
     return w&&w.pl?w.pl:''; }
   async function remote(t){
     if(cache[t]) return cache[t];
-    const r=await fetch('https://api.mymemory.translated.net/get?langpair=de|pl&q='+encodeURIComponent(t));
-    const j=await r.json(); const out=(j.responseData&&j.responseData.translatedText||'').trim();
-    if(!out||/MYMEMORY WARNING|QUERY LENGTH/i.test(out)) throw 0;
-    return cache[t]=out;
+    return cache[t]=await tlumMasz(t);
   }
   function hide(){ chip?.remove(); chip=null; }
   function closePanel(){ panel?.remove(); panel=null; }
@@ -25,18 +22,25 @@
     panel.innerHTML=`<button class="x" aria-label="Zamknij">×</button><p class="de"></p><p class="pl muted">Tłumaczę…</p><div class="row"><button class="btn" id="trsay">▶ Posłuchaj</button><button class="btn primary" id="tradd" hidden>Dodaj do słówek</button></div>`;
     $('.de',panel).textContent=t; document.body.appendChild(panel);
     $('.x',panel).onclick=closePanel; $('#trsay',panel).onclick=()=>speak(t);
-    let tr=own(t), src=tr?'z Twoich słówek':'';
-    try{ if(!tr){ tr=await remote(t); src='tłumaczenie maszynowe'; } }catch(e){ tr=''; }
+    /* pojedyncze słowo: najpierw słownik, tłumacz tylko gdy go tam nie ma */
+    let tr=own(t), src=tr?'z Twoich słówek':'', d=!tr&&!/\s/.test(t)?await dictCheck(t):null;
+    try{ if(!tr&&d?.pl){ tr=d.pl; src='słownik'; } if(!tr){ tr=await remote(t); src='tłumaczenie maszynowe'; } }catch(e){ tr=''; }
     if(!panel||$('.de',panel).textContent!==t) return;
     const p=$('.pl',panel);
     if(!tr){ p.textContent='Brak tłumaczenia (sprawdź internet).'; return; }
     p.classList.remove('muted'); p.innerHTML=''; const b=document.createElement('b'); b.textContent=tr; p.appendChild(b);
     const s=document.createElement('small'); s.className='muted'; s.textContent=' · '+src; p.appendChild(s);
     let word=t;
-    if(!/\s/.test(t) && typeof dictCheck==='function'){ const d=await dictCheck(t); if(!panel||$('.de',panel).textContent!==t) return;
+    if(!/\s/.test(t) && typeof dictCheck==='function'){ d||=await dictCheck(t); if(!panel||$('.de',panel).textContent!==t) return;
       if(d.state==='ok'){ word=d.de; $('.de',panel).textContent=word; if(d.pl){ tr=d.pl; b.textContent=tr; s.textContent=' · słownik'; } }
       else if(d.state==='none') s.textContent+=' · nie znalazłem takiego słowa w słowniku'+(d.suggest?' (czy chodziło o: '+d.suggest+'?)':''); }
-    if(t.split(/\s+/).length<=4){ const add=$('#tradd',panel); add.hidden=false; add.onclick=()=>{ addCustom(word,tr,ctx); toast('Dodano do Moich słówek'); add.disabled=true; }; }
+    if(t.split(/\s+/).length<=4){ const add=$('#tradd',panel); add.hidden=false; add.onclick=()=>{
+        const zapisz=(pl,pewne,skad)=>{ const r=quickAdd(word,pl,ctx,'',pewne,skad); toast(r.dup?'Już masz to słówko':'Dodane'); add.disabled=true; };
+        if(!s.textContent.includes('maszynowe')) return zapisz(tr,true,'');
+        /* znaczenie z tłumacza zapisuje się dopiero po zatwierdzeniu */
+        add.hidden=true; add.closest('.row').insertAdjacentHTML('beforebegin','<form class="dedit" id="trform"><input name="pl" aria-label="tłumaczenie po polsku"><div class="row"><button class="btn primary">Zapisz</button></div></form>');
+        const f=$('#trform',panel); f.pl.value=tr; f.pl.focus(); f.onsubmit=e=>{ e.preventDefault(); const v=f.pl.value.trim(); if(!v) return f.pl.focus(); zapisz(v,v!==tr,v===tr?'maszyna':'reczne'); f.remove(); add.hidden=false; };
+      }; }
   }
   document.addEventListener('selectionchange',()=>{
     clearTimeout(document._trt); document._trt=setTimeout(()=>{

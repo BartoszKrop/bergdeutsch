@@ -205,5 +205,5 @@ const CHMURA=(()=>{
     addEventListener('online',()=>sync());
     if(await sync(true)) lista().catch(()=>{});
   }
-  return {start,sync,pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,usun,daneObcego,usunObcy,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
+  return {start,sync,slownik:(f,a)=>rpc(f,a),pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,usun,daneObcego,usunObcy,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
 })();

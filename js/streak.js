@@ -25,7 +25,7 @@ function remindTick(){
   const [h,m]=remindAt().split(':').map(Number);
   if(new Date() < new Date().setHours(h,m,0,0)) return;
   S.reminded=today(); save();
-  const text=streak()?`Seria ${streak()} dni czeka. Zrób dzisiejszy cel przed północą!`:'Zrób dziś cel i zacznij serię.';
+  const text=streak()?`Twoja seria (${ileCzego(streak(),['dzień','dni','dni'])}) czeka. Zrób dzisiejszy cel przed północą!`:'Zrób dziś cel i zacznij serię.';
   toast(text);
   if(window.Notification?.permission==='granted') notify(text);
 }

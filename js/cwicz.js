@@ -83,7 +83,7 @@
       if(!good) b.classList.add('wrong');
       panelFb({state:good,html:'<p class="model" id="cwfull" lang="de"></p>',buttons:'<button class="btn primary" id="next">Dalej</button>',onNext:render});
       const m=$('#cwfull'); m.textContent=t; window.paintColors&&window.paintColors(m);
-      speak(t);
+      samo(t);
     };
     $$('#cwo button').forEach(b=>press(b,()=>handle(b)));
   }

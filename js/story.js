@@ -23,7 +23,7 @@ function reward(sc){
 }
 function mapView(){
   const st=ST();
-  view.innerHTML=head('Historia','Pierwszy semestr w Liechtensteinie. Odpowiedzi zmieniają przebieg rozmów.','mow')+'<div class="list">'+
+  view.innerHTML=head('Historia','Twoje odpowiedzi zmieniają przebieg rozmów.','mow')+'<div class="list">'+
     STORY.map((sc,i)=>{ const s=state(i);
       const info=s==='done'?`Zrobione, rozmowy: ${toneLabel(st.tone[sc.id]||0)}`:s==='open'?'Gotowa do gry':s==='wait'?'Otworzy się po celu dziennym, najwcześniej dzień po poprzedniej':'Zablokowana';
       const inner=`<h3>${i+1}. ${esc(sc.title)}</h3><p>${info}</p>`;

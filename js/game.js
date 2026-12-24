@@ -119,7 +119,7 @@ ROUTES.test=()=>{
       if(i>=TESTN) return testResult(d);
       const q=qs[i], sec=q.kind==='type'?SEC*2:SEC, end=Date.now()+sec*1000;
       view.innerHTML=exHead('Test dnia','start',i,TESTN)+`<div class="bar timer"><i id="tl"></i></div><div class="card center">${testPrompt(q)}</div>`;
-      if(q.kind==='ear') speak(q.w.de);
+      if(q.kind==='ear') samo(q.w.de);
       const btns=$$('[data-o]');
       let answeredQ=false;
       const pickOpt=b=>{ if(answeredQ) return; answeredQ=true; clearInterval(testTimer);
@@ -141,7 +141,7 @@ ROUTES.test=()=>{
 function testPrompt(q){
   const opts=`<div class="opts">${q.opts.map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   if(q.kind==='art') return `<p class="prompt">___ ${esc(q.w.de.slice(4))}</p><p class="muted">${esc(q.w.pl)}</p>${opts}`;
-  if(q.kind==='ear') return `<p class="muted">Co słyszysz?</p>${say(q.w.de)}${opts}`;
+  if(q.kind==='ear') return wolno('sluch')?`<p class="muted">Co słyszysz?</p>${say(q.w.de)}${opts}`:`<p class="muted">Co to znaczy?</p><p class="prompt">${esc(q.w.de)}</p>${opts}`;
   if(q.kind==='type') return `<p class="prompt">${esc(q.w.pl)}</p><input id="tt" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Po niemiecku"><p class="muted" id="tres"></p><div class="row exact"><button class="btn primary" id="tgo">Sprawdź</button></div>`;
   return `<p class="prompt">${esc(q.w.pl)}</p>${opts}`;
 }

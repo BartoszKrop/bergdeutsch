@@ -7,7 +7,8 @@ function newQueue(n){
   if(S.focus) pool=pool.filter(w=>w.deck===S.focus||w.deck==='my');
   // przeplatamy talie, żeby nie uczyć się 20 słów z jednej kategorii naraz
   const by={}; pool.sort((a,b)=>rank(a)-rank(b)).forEach(w=>(by[w.deck]??=[]).push(w));
-  const out=[], groups=Object.values(by);
+  /* własne słówka mają pierwszeństwo: do 7 z 10 nowych, reszta z talii */
+  const out=(by.my||[]).splice(0,Math.ceil(n*.7)), groups=Object.values(by);
   for(let i=0; out.length<n && groups.some(g=>g[i]); i++) for(const g of groups.slice(0,8)) if(g[i]&&out.length<n) out.push(g[i]);
   return out;
 }
@@ -16,38 +17,47 @@ function newQueue(n){
 /* ====== prowadzona sesja ====== */
 const SES_KEY='bergdeutsch.ses';
 function planSteps(mins){
-  const d=DLG[new Date().getDate()%DLG.length].id, ex=['szyk','rodzaj','luki','trenn','sluch','liczby'][new Date().getDay()%6];
+  const d=DLG[new Date().getDate()%DLG.length].id, typy=['szyk','rodzaj','luki','trenn',...(wolno('sluch')?['sluch','liczby']:[])], ex=typy[new Date().getDay()%typy.length];
   const steps=[];
   if(dueWords().length) steps.push(['fiszki/due','Powtórki']);
   steps.push(['fiszki/new','Nowe słówka']);
   if(mins>=15) steps.push(['tlumacz/mix','Tłumaczenia']);
   steps.push([ex==='liczby'?'liczby':ex==='sluch'?'dyktando':'cwicz/'+ex,'Ćwiczenie']);
   if(mins>=20) steps.push(['dialogi/'+d,'Dialog']);
-  if(mins>=40) steps.push(['sym','Symulacja rozmowy'],['mowienie','Mówienie']);
+  if(mins>=40) steps.push(['sym','Symulacja rozmowy'],...(wolno('mowa')?[['mowienie','Mówienie']]:[]));
   return steps;
 }
-let SES=null;
-try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; } }catch(e){}
-function keepSession(){ try{ SES?sessionStorage.setItem(SES_KEY,JSON.stringify(SES)):sessionStorage.removeItem(SES_KEY); }catch(e){} }
-function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,xp0:S.xp,miss:[],fewNew:dueWords().length>60}; keepSession(); go(SES.steps[0][0]); }
-function resumeSession(){ go(SES.steps[SES.i][0]); }
+/* trening przeżywa odświeżenie i zamknięcie apki przez telefon (localStorage, tylko dziś i tylko ta osoba).
+   k = odpowiedzi w bieżącym etapie, nowe = przerobione w nim słówka, fin = etap skończony, pom = numery pominiętych */
+let SES=null, wznow=0;
+try{ const x=JSON.parse(localStorage.getItem(SES_KEY)); if(Array.isArray(x?.steps)&&x.steps[x.i]&&x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; wznow=x.k||0; } }catch(e){}
+function keepSession(){ try{ SES?localStorage.setItem(SES_KEY,JSON.stringify(SES)):localStorage.removeItem(SES_KEY); }catch(e){} }
+function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,xp0:S.xp,miss:[],fewNew:dueWords().length>60}; wznow=0; keepSession(); go(SES.steps[0][0]); }
+function resumeSession(){ if(SES.fin) return sessionNext(); wznow=SES.k||0; go(SES.steps[SES.i][0]); }
+/* czy otwarty ekran to bieżący etap, a nie wycieczka w bok w trakcie treningu */
+const wEtapie=()=>{ const seg=h=>h.replace(/^#?\/?/,'').split('/')[0]; return !!SES&&seg(location.hash)===seg(SES.steps[SES.i][0]); };
+/* ile odpowiedzi etapu już było przed odświeżeniem albo wyjściem; bierze się raz */
+const odKtorego=ile=>{ const n=wEtapie()?wznow:0; wznow=0; return n>0&&n<ile?n:0; };
+on('answer',()=>{ if(wEtapie()&&!SES.fin){ SES.k=(SES.k||0)+1; keepSession(); } });
+on('rated',id=>{ if(wEtapie()&&!SES.fin){ SES.nowe=[...new Set([...(SES.nowe||[]),id])]; keepSession(); } });
 function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
   if(!SES) return go('start');
-  SES.i++; keepSession();
+  SES.i++; SES.k=0; wznow=0; delete SES.nowe; delete SES.fin; keepSession();
   if(SES.i>=SES.steps.length){ const {xp0=S.xp,miss=[]}=SES; endSession(); $('#sbar')?.remove();
-    view.innerHTML=finish('Trening zrobiony',`<p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><p class="gain">+${S.xp-xp0} pkt</p>`,
+    view.innerHTML=finish('Trening zrobiony',`<p>Seria: ${ileCzego(streak(),['dzień','dni','dni'])}. Dziś: ${S.days[today()]||0} odpowiedzi.</p><p class="gain">+${S.xp-xp0} pkt</p>`,
       `<div class="row center"><a class="btn primary" href="#/start">Na start</a>${S.tests[today()]?'':'<a class="btn" href="#/test">Test dnia</a>'}</div>`)+missedList(miss.slice(0,12));
     window.scrollTo(0,0); return; }
   go(SES.steps[SES.i][0]);
 }
 on('missed',list=>{ if(SES){ SES.miss=[...(SES.miss||[]),...list].filter((x,i,a)=>a.findIndex(y=>y.de===x.de)===i); keepSession(); } });
 on('done',()=>{
-  if(SES){ $('#view .card .row').innerHTML='<button class="btn primary" id="snext">Następny etap →</button>'; $('#snext').onclick=sessionNext; }
+  if(!SES) return; const w=wEtapie(), r=$('#view .card .row'); if(w){ SES.fin=1; keepSession(); }
+  if(r){ r.innerHTML=`<button class="btn primary" id="snext">${w?(SES.i+1<SES.steps.length?'Następny etap →':'Zakończ trening →'):'Wróć do treningu →'}</button>`; $('#snext').onclick=w?sessionNext:resumeSession; }
 });
 function sessionBar(){
   $('#sbar')?.remove(); $('#view .exstep')?.remove(); if(!SES || !$('#view .ph')) return;
-  const seg=h=>h.replace(/^#?\/?/,'').split('/')[0], away=seg(location.hash)!==seg(SES.steps[SES.i][0]);
+  const away=!wEtapie();
   const ex=$('#view .ph.exh'), n=SES.steps.length;
   if(ex){ /* w ćwiczeniu z serią nie ma drugiego paska: trening siedzi w menu „…” nagłówka */
     if(!$('.exmenu',ex)) $('.exrow',ex).insertAdjacentHTML('beforeend',exMenu(''));
@@ -58,7 +68,7 @@ function sessionBar(){
   view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span class="sname">${SES.i+1}/${SES.steps.length} ${SES.steps[SES.i][1]}</span><button class="mini" id="sskip">pomiń</button><details class="menu-more"><summary class="mini" aria-label="Więcej opcji treningu">…</summary><div>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="squit">zakończ trening</button></div></details></div>`);
   }
   if(away) $('#sback').onclick=resumeSession;
-  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
+  $('#sskip').onclick=()=>{ if(!SES.fin) (SES.pom||=[]).push(SES.i); sessionNext(); }; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
     const m=$('#view .exmenu'); if(m&&!$('div',m).children.length) m.remove(); };
 }
 
@@ -71,7 +81,7 @@ function bigShow(de,pl){
 // @@PHRASES: Rozmówki: jedna lista tematów; randka to zwykły temat na końcu, w środku podzielony na etapy
 const vPhrases=()=>{
   const tematy=[...PHRASES.map(([n,t])=>[n,[['',lines(t)]]]),['Randka',window.RANDKA_GRUPY||[]]];
-  view.innerHTML=head('Rozmówki','Gotowe zdania na szybko. „Pokaż” wyświetla zdanie na cały ekran. Alarmowe: 112, pogotowie 144.')+
+  view.innerHTML=head('Rozmówki','Alarmowe: 112, pogotowie 144.')+
   `<input class="search" id="q" placeholder="Szukaj…" aria-label="Szukaj zwrotu"><div id="list"></div>`;
   const zwrot=([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`;
   const draw=()=>{const q=fold($('#q').value);
@@ -86,14 +96,14 @@ const vPhrases=()=>{
 const vSim=id=>{
   const sim=SIMS.find(s=>s.id===id);
   if(!sim){
-    view.innerHTML=head('Symulacje rozmów','Ktoś coś mówi, Ty wybierasz odpowiedź. Złe opcje to typowe błędy.')+`<div class="list">${SIMS.map(s=>tile('#/sym/'+s.id,s.title,s.turns.length+' wymiany',S.checks['sim:'+s.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}</div>`;
+    view.innerHTML=head('Symulacje rozmów','Wybierasz odpowiedź. Złe to typowe błędy.')+`<div class="list">${SIMS.map(s=>tile('#/sym/'+s.id,s.title,s.turns.length+' wymiany',S.checks['sim:'+s.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}</div>`;
     if(SES){ const pick=SIMS.find(s=>!S.checks['sim:'+s.id])||SIMS[new Date().getDate()%SIMS.length]; go('sym/'+pick.id); }
     return;
   }
   let good=0;
   quizRun({title:sim.title,back:'sym',items:sim.turns,render:(box,[q,opts],end)=>{
     box.innerHTML=`<p class="muted">Słyszysz:</p><p class="prompt">${tap(q)} ${say(q)}</p><div class="opts">${shuffle(opts.map((o,i)=>i)).map(i=>`<button class="btn" data-i="${i}">${esc(opts[i][0])}</button>`).join('')}</div>`;
-    speak(q);
+    samo(q);
     $$('[data-i]',box).forEach(b=>press(b,()=>{ if(b.disabled) return; const o=opts[+b.dataset.i], right=opts.find(x=>x[1]);
       $$('[data-i]',box).forEach(x=>{x.disabled=true; if(opts[+x.dataset.i][1]) x.classList.add('right');});
       if(o[1]){ if(++good===sim.turns.length){S.checks['sim:'+sim.id]=true;save();} } else b.classList.add('wrong');
@@ -121,7 +131,7 @@ const vTalk=()=>{
   const topics=lines(TOPICS); let t=topics[Math.floor(Math.random()*topics.length)], len=60;
   const draw=()=>{
     stopMedia();
-    view.innerHTML=head('Mówienie','Mów na głos przez cały czas, nawet z błędami. Potem odsłuchaj siebie.')+`
+    view.innerHTML=head('Mówienie','Mów cały czas, nawet z błędami.')+`
     <div class="card center"><p class="prompt">${esc(t[0])}</p><p class="muted">Na start: ${esc(t[1])}</p>
     <div class="seg">${[60,120,180].map(s=>`<button data-len="${s}" class="${s===len?'on':''}">${s/60} min</button>`).join('')}</div>
     <p class="clock" id="clock">${len/60}:00</p>
@@ -220,26 +230,27 @@ const hardWords=()=>allWords().filter(w=>inPile(w) && S.srs[w.id]?.lapses>0 && S
 const vWeak=()=>{
   const hw=hardWords(), log=(S.log||[]).slice().reverse();
   const per=VOCAB.map(d=>{const ws=deckWords(d.id); return [d,ws.filter(w=>S.srs[w.id]).length,ws.length];}).filter(x=>x[1]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
-  view.innerHTML=head('Słabe punkty','Rzeczy, które Ci uciekają. Warto tu zajrzeć raz na kilka dni.')+`
+  view.innerHTML=head('Słabe punkty','Rzeczy, które Ci uciekają.')+`
   <section class="card"><h2>Trudne słówka (${hw.length})</h2>${hw.length?`<div class="row"><a class="btn primary" href="#/fiszki/hard">Fiszki</a><a class="btn" href="#/cwicz/pisz/hard">Pisanie</a><a class="btn" href="#/cwicz/luki/hard">Luki</a></div><ul class="words">${hw.slice(0,15).map(wordRow).join('')}</ul>`:'<p class="muted">Jeszcze nic. Pojawią się po pierwszych „Nie wiem”.</p>'}</section>
   <section class="card"><h2>Ostatnie potknięcia w tłumaczeniach</h2>${log.length?`<button class="btn" id="copylog">Skopiuj do analizy przez Claude’a</button>${log.slice(0,20).map(x=>`<div class="errlog"><p>${esc(x.pl)}</p><p class="bad">${esc(x.you||'—')}</p><p class="ok">${esc(x.de)}</p></div>`).join('')}`:'<p class="muted">Pusto.</p>'}</section>
-  <section class="card"><h2>Postęp w taliach</h2>${per.length?per.map(([d,k,n])=>`<a href="#/slowka/${d.id}">${esc(d.name)}</a> <span class="muted">${k}/${n}</span><div class="bar"><i style="width:${k/n*100}%"></i></div>`).join(''):'<p class="muted">Zacznij od fiszek.</p>'}</section>`;
+  <section class="card"><h2>Postęp w taliach</h2>${per.length?per.map(([d,k,n])=>`<a class="wtal" href="#/slowka/${d.id}"><b>${esc(d.name)}</b> <span class="muted">${k}/${n}</span><div class="bar"><i style="width:${k/n*100}%"></i></div></a>`).join(''):'<p class="muted">Zacznij od fiszek.</p>'}</section>`;
   const c=$('#copylog'); if(c) c.onclick=()=>copy('Przeanalizuj moje błędy w niemieckim, znajdź 3 powtarzające się wzorce i daj mi po 3 zdania do przećwiczenia każdego (bez pogrubień).\n\n'+log.slice(0,20).map(x=>`PL: ${x.pl}\nJa: ${x.you}\nWzorzec: ${x.de}`).join('\n\n'));
 };
 
 /* ====== wyszukiwarka wszystkiego ====== */
 const vSearch=()=>{
-  view.innerHTML=head('Szukaj','Po polsku lub niemiecku: słówka, zdania, rozmówki, slang, dialogi.')+'<input class="search" id="q" placeholder="np. klucz, Schlüssel"><ul class="words" id="res"></ul>';
+  view.innerHTML=head('Szukaj','Po polsku lub niemiecku, w całej apce.')+'<input class="search" id="q" placeholder="np. klucz, Schlüssel"><ul class="words" id="res"></ul>';
   const pool=[...allWords().map(w=>[w.de,w.pl,'słówko']),...SENT.map(s=>[s.de[0],s.pl,'zdanie']),...PHRASES.flatMap(([,t])=>lines(t).map(([a,b])=>[a,b,'rozmówki'])),...SLANGS.map(s=>[s.de,s.pl,'slang']),...DLG.flatMap(d=>d.lines.map(l=>[l.de,l.pl,'dialog']))];
   const i=$('#q'); i.focus();
   i.oninput=()=>{const q=fold(i.value.trim()); const hit=q.length<2?[]:pool.filter(([a,b])=>fold(a+' '+b).includes(q)).sort((a,b)=>a[0].length-b[0].length).slice(0,40);
-    $('#res').innerHTML=hit.map(([a,b,k])=>`<li><div>${say(a)}<span><b>${tap(a)}</b> <em class="tag">${k}</em><br>${esc(b)}</span></div></li>`).join('')||(q.length<2?'':'<li>Nic nie znalazłem.</li>');};
+    $('#res').innerHTML=hit.map(([a,b,k])=>`<li><div>${say(a)}<span><b>${tap(a)}</b> <em class="tag">${k}</em><br>${esc(b)}</span></div></li>`).join('')||(q.length<2?'':'<li>Nic nie znalazłem.</li>');
+    if(q.length>1) $('#res').insertAdjacentHTML('beforeend',`<li><a href="#/dodaj/${encodeURIComponent(i.value.trim())}">Dodaj „${esc(i.value.trim())}” do słówek</a></li>`);};
 };
 
 /* ====== podpięcie do apki ====== */
 Object.assign(ROUTES,{rozmowki:vPhrases,sym:vSim,mowienie:vTalk,sluchanie:vListen,liczby:vNumbers,slabe:vWeak,szukaj:vSearch});
 on('render:start',()=>{
-  if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) {
+  if(!CHMURA.kod && Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) {
     view.insertAdjacentHTML('beforeend','<button class="btn wide" id="bknow">Pobierz kopię</button>');
     $('#bknow').onclick=e=>{ downloadBackup(); e.target.remove(); toast('Kopia zapisana w pobranych plikach.'); }; }
 });
@@ -257,3 +268,5 @@ on('render:settings',()=>{
 new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
 on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });
 on('routed',sessionBar);
+/* odświeżenie na ekranie skończonego etapu: od razu następny */
+let pierwszy=true; on('routed',()=>{ if(pierwszy){ pierwszy=false; if(SES?.fin&&wEtapie()) sessionNext(); } });

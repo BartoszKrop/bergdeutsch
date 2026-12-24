@@ -18,8 +18,34 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def serve():
     handler = functools.partial(Quiet, directory=str(ROOT))
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    srv.handle_error = lambda *a: None  # przeglądarka przerwała pobieranie
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return f'http://127.0.0.1:{srv.server_address[1]}/'
+
+
+WYCIEKI = []  # (scenariusz, adres), który minął podstawione odpowiedzi i naprawdę chciał wyjść z przeglądarki
+
+
+class Zapora(http.server.BaseHTTPRequestHandler):
+    """Pośrednik przeglądarki testowej: odrzuca i zapisuje każde połączenie na zewnątrz (także przy zamykaniu karty)."""
+    teraz = ''
+
+    def log_message(self, *args):
+        pass
+
+    def odmow(self):
+        host = self.path if self.command == 'CONNECT' else self.path.split('/')[2]
+        if not host.split(':')[0].endswith(('google.com', 'googleapis.com', 'gvt1.com')):  # sam Chromium, nie apka
+            WYCIEKI.append((Zapora.teraz, host))
+        self.send_error(403)
+
+    do_CONNECT = do_GET = do_POST = do_HEAD = do_OPTIONS = odmow
+
+
+def zapora():
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Zapora)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return {'server': f'http://127.0.0.1:{srv.server_address[1]}', 'bypass': '127.0.0.1'}
 
 
 # zastępcza lista audycji radia: testy nie łączą się z katalogiem; drugi odcinek ma zły adres i ma odpaść
@@ -46,6 +72,9 @@ class App:
           {f"sessionStorage.setItem('bergdeutsch.user','{profiles[0]['id']}');" if login else ''}
           {f"localStorage.setItem('{KEY}',{json.dumps(json.dumps(save))});" if save is not None else ''} }}"""
         self.ctx.add_init_script(init)
+        # testy nie łączą się z niczym prawdziwym: adres, którego scenariusz sam nie podstawił (route), jest błędem
+        self.siec = []; self.zamkniete = False
+        self.ctx.route(lambda u: not u.startswith((url, 'blob:', 'data:', 'about:')), lambda r: (self.siec.append(r.request.url), r.abort()))
         self.ctx.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body=RADIO, content_type='text/javascript'))
         self.page = self.ctx.new_page()
         self.page.on('pageerror', lambda e: 'sandboxed' not in str(e) and self.errors.append(str(e)))  # skrypt startowy testów nie działa w ramce radia
@@ -69,6 +98,8 @@ class App:
         return self.page.locator(selector).first.inner_text()
 
     def close(self):
+        if self.zamkniete: return
+        self.zamkniete = True; self.ctx.set_offline(True)  # zapis przy zamykaniu karty ma nie wyjść na zewnątrz
         self.ctx.close()
 
 
@@ -90,6 +121,19 @@ def wszystkie_trasy(new):
         assert app.js('document.documentElement.scrollWidth') <= 390, f'poziome przewijanie: {name}'
         app.page.screenshot(path=OUT / f'trasa-{name}.png')
     return app
+
+
+@scenario
+def naglowki_i_cele(new):
+    """podstrony na telefonie: treść od 170 px, opis najwyżej w jednej linii; przyciski poza tekstem mają co najmniej 40 px"""
+    for mode in ('ogolny', 'sgh'):
+        app = new(mode=mode)
+        for name in app.js('Object.keys(ROUTES)') + ['slowka/alltag', 'regio/s', 'gramatyka/przymiotnik', 'dialogi/' + app.js('DLG[0].id')]:
+            app.go(name)
+            h, p = app.js("(()=>{const h=document.querySelector('#view .ph:not(.exh)'); if(!h||!h.children.length) return [0,0]; const p=h.querySelector('p'); return [h.getBoundingClientRect().bottom,p?p.offsetHeight:0]})()")
+            assert h <= 170 and p <= 26, (mode, name, h, p)
+            male = app.js("[...document.querySelectorAll('#view button, #view summary, #view select, #view .btn')].filter(e=>e.offsetParent&&(e.offsetHeight<40||e.offsetWidth<40)).map(e=>e.outerHTML.slice(0,80))")
+            assert not male, (mode, name, male[:3])
 
 
 @scenario
@@ -317,14 +361,118 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 9
+    assert app.js('S.v') == 10
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 9
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 10
+
+
+@scenario
+def powtorzone_slowka(new):
+    """v10: postęp słówek usuniętych z drugiej talii przechodzi na pierwszą, lepiej utrwalona karta wygrywa; gwiazdki i ustawienia też"""
+    k = lambda ivl, reps: {'ivl': ivl, 'ease': 2.4, 'reps': reps, 'lapses': 0, 'due': 1}
+    app = new(save={'v': 9, 'mode': 'ogolny', 'days': {'2026-12-01': 5}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 7, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'artq': {'biz-tematy:der Standort': 1}, 'stars': {'czat:sich melden': 1},
+                    'srs': {'czat:sich melden': k(20, 5), 'start:sich melden': k(3, 2), 'czat:Bescheid geben': k(1, 1), 'kolok:Bescheid geben': k(8, 4), 'biz-tematy:die Werbung': k(5, 3)}})
+    s = app.js('S'); ile = {x: c['reps'] for x, c in s['srs'].items()}
+    assert ile == {'start:sich melden': 5, 'kolok:Bescheid geben': 4, 'biz-tematy:die Werbung': 3}, ile
+    assert s['v'] == 10 and s['xp'] == 7 and s['artq'] == {'biz-tematy:der Standort': 1} and s['stars'] == {'start:sich melden': 1} and s['sluch'] and s['mowa']
+    assert all(app.js(f"!!BY_ID[{json.dumps(x)}]") for x in ile), 'postęp wskazuje na istniejące słówka'
+    assert app.js("Object.entries(POWTORZONE).every(([a,t])=>!BY_ID[a]&&!!BY_ID[t+a.slice(a.indexOf(':'))])")
+    app.page.reload(); app.page.wait_for_timeout(300); assert app.js('Object.keys(S.srs).length') == 3
+
+
+@scenario
+def cisza(new):
+    """wyłącznik słuchania i mówienia: plan, Mów, fiszki, test dnia; skrót w menu zadania pomija etap i działa do końca dnia"""
+    app = new(); P = app.page; mowi = "(window.POW=[],stopSpeak(),tts=(t)=>POW.push(t),0)"
+    app.go('wiecej'); app.click('.sgroup[data-s=dzwiek]>summary'); app.page.locator('#sluchok').uncheck(); app.page.locator('#mowaok').uncheck()
+    assert app.js('[S.sluch,S.mowa]') == [False, False] and 'bez słuchania' in app.text('.sgroup[data-s=dzwiek]>summary')
+    app.js("window.D0=Date"); plany = app.js("[...Array(14)].map((_,i)=>{ const G=Date.prototype.getDay; Date.prototype.getDay=()=>i%7; const p=planSteps(40).map(s=>s[0]); Date.prototype.getDay=G; return p; }).flat()")
+    assert not {'dyktando', 'liczby', 'mowienie'} & set(plany) and 'sym' in plany, set(plany)
+    app.go('mow'); assert app.js("[...document.querySelectorAll('.menuh')].at(-1).textContent") == 'Wyłączone teraz' and P.locator('#view .menu a.tile').count() == 12
+    app.click('#view .menu a[href="#/dyktando"]'); assert P.locator('#ti').count() == 1, 'ręcznie nadal można'
+    app.js(mowi); app.go('fiszki/new'); P.keyboard.press(' '); P.wait_for_timeout(100); assert app.js('POW.length') == 0
+    # skrót w trwającym zadaniu treningu
+    app.js("S.sluch=S.mowa=true; S.ciszaDo={}; save(); SES={who:ME.id,day:today(),steps:[['dyktando','Ćwiczenie'],['tlumacz/mix','Tłumaczenia'],['liczby','Ćwiczenie']],i:0,xp0:0,miss:[]}; go('dyktando')"); P.wait_for_timeout(150)
+    app.click('.exmenu>summary'); assert 'Teraz nie mogę słuchać' in app.text('.exmenu'); app.click('#cisza'); P.wait_for_timeout(100)
+    assert app.js("[location.hash,SES.i,SES.steps.length,S.sluch,wolno('sluch'),wolno('mowa')]") == ['#/tlumacz/mix', 1, 2, True, False, True]
+    app.js("S.ciszaDo={sluch:'2020-01-01'}"); assert app.js("wolno('sluch')"), 'następnego dnia wraca'
+    app.js("endSession(); S.ciszaDo={sluch:today()}; save()"); app.go('wiecej'); app.click('#ciszakon'); assert app.js("wolno('sluch')")
+
+
+@scenario
+def start_linia_i_porcja(new):
+    """linia stanu nie powtarza kafla testu dnia przed 18; zaległe powtórki jako porcja"""
+    app = new(); app.js("WORDS.slice(0,174).forEach((w,i)=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:1}); save(); window.G0=Date.prototype.getHours; Date.prototype.getHours=()=>10; Date.prototype.getDay=()=>3; 0")
+    app.go('ucz'); app.go('start'); assert 'Test dnia' not in app.text('#status') and '1 próba' in app.text('.tiles3') and '20 z 174 słówek' in app.text('.kroki')
+    app.js("Date.prototype.getHours=()=>19; 0"); app.go('ucz'); app.go('start'); assert 'Test dnia czeka' in app.text('#status')
+    app.js("Date.prototype.getHours=G0; 0"); app.go('slowka'); assert 'Do powtórki: 20' in app.text('.lead') and 'zaległe 174' in app.text('.lead') and 'Powtórki (20)' in app.text('.lead')
+    app.js("S.dueN=0; route()"); assert 'Do powtórki: 174' in app.text('.lead') and 'zaległe' not in app.text('.lead')
+
+
+def odpowiedz(app):
+    """jedna czynność w dowolnym zadaniu treningu; False = nie ma czego kliknąć"""
+    P = app.page; ma = lambda s: P.locator(s).count() and P.locator(s).first.is_visible() and P.locator(s).first.is_enabled()
+    if ma('#fb .btn.primary'): app.click('#fb .btn.primary')
+    elif ma('#rdal'): app.click('#rdal')
+    elif ma('[data-g="2"]'): app.click('[data-g="2"]')
+    elif ma('#flash'): app.click('#flash')
+    elif ma('#ans'): P.fill('#ans', 'Ich weiß nicht.'); app.click('#check')
+    elif ma('#dunno'): app.click('#dunno')
+    elif ma('#ni'): P.fill('#ni', '1'); app.click('#go')
+    elif ma('#ti'): P.fill('#ti', 'x'); app.click('#go')
+    elif ma('.opts [data-o]'): app.click('.opts [data-o]')
+    elif ma('.opts [data-i]'): app.click('.opts [data-i]')
+    elif ma('[data-b]'): app.click('[data-b]')
+    elif ma('#fin'): app.click('#fin')
+    elif ma('#ok'): app.click('#ok')
+    elif ma('#rec'): app.click('#rec'); P.wait_for_timeout(150)
+    else: return False
+    return True
+
+
+@scenario
+def trening_do_konca(new):
+    """trening dnia od „Zaczynamy” do ukończenia: każdy rodzaj ćwiczenia, pominięcie, wyjście i powrót, wycieczka w bok, odświeżenie w środku i na końcu etapu; oba motywy"""
+    for th, dzien in (('light', 0), ('dark', 3), ('light', 5)):
+        app = new(save={'theme': th, 'sesLen': 40}); P = app.page
+        app.ctx.add_init_script(f"{{const G=Date.prototype.getDay; Date.prototype.getDay=function(){{return {dzien}}}}}")
+        app.js("WORDS.slice(0,6).forEach(w=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:1}); save()"); app.page.reload(); P.wait_for_timeout(300)
+        app.go('ucz'); app.go('start'); app.click('#start'); assert app.js("[SES.i,location.hash]") == [0, '#/fiszki/due']
+        nr = lambda: app.js('SES?SES.i:-1')
+        while not P.locator('#snext').count(): assert odpowiedz(app)
+        P.reload(); P.wait_for_timeout(300); assert nr() == 1 and app.js('location.hash') == '#/fiszki/new', 'skończony etap nie zaczyna się od nowa'
+        # odświeżenie w środku nowych słówek: zostaje reszta porcji
+        for _ in range(8): odpowiedz(app)
+        n = app.js('SES.nowe.length'); assert n == 4, n; P.reload(); P.wait_for_timeout(300); assert '1 z 6' in app.text('.cnt') and nr() == 1, app.text('.cnt')
+        while not P.locator('#snext').count(): assert odpowiedz(app)
+        app.click('#snext'); assert app.js('location.hash') == '#/tlumacz/mix'
+        for _ in range(4): odpowiedz(app)
+        # wyjście na start, wycieczka w bok (nie zalicza etapu) i powrót
+        app.go('start'); assert app.text('#start') == 'Kontynuuj' and app.text('.kroki').count('zrobione') == 2
+        app.js("location.hash='#/cwicz/rodzaj'"); P.wait_for_timeout(100)
+        if app.js("SES.steps.some(s=>s[0]==='cwicz/rodzaj')") is False:
+            while not P.locator('#snext').count(): assert odpowiedz(app)
+            assert 'Wróć do treningu' in app.text('#snext') and nr() == 2; app.click('#snext')
+        else: app.go('start'); app.click('#start')
+        assert app.js('location.hash') == '#/tlumacz/mix' and '1 z 6' in app.text('.cnt'), app.text('.cnt')
+        while not P.locator('#snext').count(): assert odpowiedz(app)
+        app.click('#snext'); assert nr() == 3; P.wait_for_timeout(100)
+        while not P.locator('#snext').count(): assert odpowiedz(app), app.js('location.hash')
+        app.click('#snext'); assert app.js('location.hash').startswith('#/dialogi/')
+        app.click('#sskip'); assert app.js('location.hash').startswith('#/sym'); P.wait_for_timeout(100)
+        app.go('start'); assert app.text('.kroki').count('pominięte') == 1; app.click('#start'); P.wait_for_timeout(150)
+        while not P.locator('#snext').count(): assert odpowiedz(app), app.js('location.hash')
+        app.click('#snext'); assert app.js('location.hash') == '#/mowienie'
+        for _ in range(12):
+            if app.js('!SES'): break
+            assert odpowiedz(app)
+        assert 'Trening zrobiony' in app.text() and app.js('SES') is None; P.screenshot(path=str(OUT / f'trening-{th}.png'))
+        dni = app.js('S.days[today()]'); P.reload(); P.wait_for_timeout(300); app.go('start'); assert app.text('#start') == 'Zaczynamy' and app.js('S.days[today()]') == dni > 25
 
 
 @scenario
@@ -735,10 +883,14 @@ def slang_dialekty(new):
     assert app.js("document.querySelectorAll('.tile').length") == 3
     assert app.js("['s','a','ch'].every(t=>REGIO_ALL.filter(e=>e.t===t).length>=100)")
     for t in ('s', 'a', 'ch'):
-        app.go('regio/' + t); app.page.wait_for_selector('.words li')
-        assert app.js("document.querySelectorAll('#cats [data-c]').length") >= 4
+        # na wejściu kategorie, hasła dopiero po wyborze; szukanie po całej liście
+        app.go('regio/' + t); app.page.wait_for_selector('#cats [data-c]')
+        assert app.js("document.querySelectorAll('#cats [data-c]').length") >= 4 and app.page.locator('.words li').count() == 0 and app.js('document.documentElement.scrollHeight') < 844 * 2.5
+        n = app.js(f"REGIO_ALL.filter(e=>e.t==='{t}'&&e.cat===REGIO_ALL.find(e=>e.t==='{t}').cat).length"); app.click('#cats [data-c="0"]'); app.page.wait_for_selector('.words li')
+        assert app.page.locator('.words li').count() == min(n, 60) and app.js('location.hash') == f'#/regio/{t}/k0'
+        ost = app.js(f"REGIO_ALL.filter(e=>e.t==='{t}').at(-1).de"); app.page.fill('#q', ost); assert ost in app.text('.words')
     # stare adresy kierują do nowego działu
-    app.go('slang'); app.page.wait_for_selector('.words li'); assert app.js("location.hash") == '#/regio/s'
+    app.go('slang'); app.page.wait_for_selector('#cats [data-c]'); assert app.js("location.hash") == '#/regio/s'
     # zadania: każdy rodzaj daje coś do kliknięcia albo wpisania, w obu trybach
     for kind in ('mean', 'rev', 'gap', 'szyk', 'std', 'art', 'listen'):
         for hard in ('false', 'true'):
@@ -819,6 +971,21 @@ def synchronizacja_repo(new):
 
 
 @scenario
+def maszynowe_czeka(new):
+    """tłumaczenie maszynowe nie zapisuje się samo: ani po dwóch dotknięciach słowa, ani z okna tłumacza; słowo z paczki tak"""
+    app = new(); slowniki(app, 'kwaksik'); app.js("PACZKA_GOTOWA()"); P = app.page
+    app.js("document.querySelector('#view').innerHTML='<p>'+tap('Der Quirl und das Quaxwort sind hier.')+'</p>'")
+    P.locator('.w', has_text='Quaxwort').dblclick(); P.wait_for_selector('#pform'); assert app.js('S.custom.length') == 0 and P.input_value('#pform [name=pl]') == 'kwaksik'
+    app.click('#pform .btn.primary'); assert app.js("S.custom.map(w=>[w.pl,w.u])") == [['kwaksik', 1]]
+    app.click('#pop .x'); P.wait_for_timeout(500); P.locator('.w', has_text='Quirl').dblclick(); P.wait_for_function("S.custom.some(w=>w.de==='der Quirl'&&w.pl&&!w.u)"); assert P.locator('#pform').count() == 0
+    # okno tłumacza po zaznaczeniu
+    app.click('#pop .x'); app.js("S.custom=[]; const p=document.querySelector('#view p'); p.textContent='Wir quaxen gern heute.'; const r=document.createRange(); r.setStart(p.firstChild,4); r.setEnd(p.firstChild,10); getSelection().removeAllRanges(); getSelection().addRange(r)")
+    P.wait_for_selector('#trchip'); app.click('#trchip'); P.wait_for_selector('#tradd:not([hidden])'); app.click('#tradd'); assert app.js('S.custom.length') == 0 and P.input_value('#trform [name=pl]') == 'kwaksik'
+    P.fill('#trform [name=pl]', 'kwakać'); app.click('#trform .btn.primary'); assert app.js("S.custom.map(w=>[w.de,w.pl,w.u||0])") == [['quaxen', 'kwakać', 0]]
+    app.errors.clear()
+
+
+@scenario
 def tlumacz(new):
     app = new()
     app.go('start')
@@ -856,10 +1023,22 @@ WIKI = {
     'gut': inne('gut', 'Adjektiv', '|Positiv=gut\n|Komparativ=besser', 90), 'besser': forma('besser', 'gut', 'Komparativ', hasla=inne('besser', 'Adjektiv', '|Positiv=besser\n|Komparativ=—', 15)),
     'leer': inne('leer', 'Adjektiv', '|Positiv=leer', 80), 'leeren': forma('leeren', 'leer', hasla=inne('leeren', 'Verb', '|Präsens_ich=leere', 20)),
     'Studierender': "== Studierender ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{adjektivische Deklination}} ===\n\n{{Deutsch adjektivisch Übersicht\n|Genus=m\n|Stamm=Studierende}}\n",
+    'Quaxel': rzeczownik('Quaxel', 'f', 'Quaxeln', 'kwaksel'), 'Quaxeln': forma('Quaxeln', 'Quaxel'),
     'Ski': rzeczownik('Ski', 'm', 'Ski'), 'Tour': rzeczownik('Tour', 'f', 'Touren'), 'Touren': forma('Touren', 'Tour'), 'Nudel': rzeczownik('Nudel', 'f', 'Nudeln', 'makaron'), 'Nudeln': forma('Nudeln', 'Nudel'),
 }
 WIKI_PL = {'Haus': ('rzeczownik', '[[dom]]'), 'Hund': ('rzeczownik', '[[pies]]'), 'schön': ('przymiotnik', '[[ładny]], [[piękny]]'), 'schonen': ('czasownik', '[[oszczędzać]] ([[się]])'),
            'Leute': ('rzeczownik', '[[ludzie]]'), 'gehen': ('czasownik', '[[iść]], [[chodzić|chodzić]]'), 'gemütlich': ('przymiotnik', '{{książk}} [[przytulny]]<ref>x</ref>'), 'Mädchen': ('rzeczownik', '[[dziewczyna]]')}
+
+
+# układ haseł jak w pl.wiktionary (sprawdzony 2026-12-24)
+def polskie(t, znaczenia, niemiecki): return f"== {t} ({{{{język polski}}}}) ==\n{{{{wymowa}}}}\n{{{{znaczenia}}}}\n''rzeczownik''\n{znaczenia}\n{{{{odmiana}}}}\n{{{{tłumaczenia}}}}\n* angielski: (1.1) [[x]]\n* niemiecki: {niemiecki}\n* włoski: (1.1) [[y]] {{{{m}}}}\n"
+
+
+WIKI_POL = {
+    'zamek': polskie('zamek', ': (1.1) {{archit}} {{bud}} [[budynek]] [[warowny]]; {{wikipedia}}\n: (1.2) {{techn}} [[mechanizm]] [[zamykać|zamykający]] [[drzwi]]', '(1.1) [[Burg]] {{ż}}, [[Schloss]] {{n}}; (1.2) [[Schloss]] {{n}}; (1.3) [[Reißverschluss]] {{m}}'),
+    'książka': polskie('książka', ': (1.1) [[dokument]]', '(1.1) [[Buch]] {{n}}'), 'odebrać': "== odebrać ({{język polski}}) ==\n{{znaczenia}}\n: (1.1) {{dokonany od|odbierać}}\n{{odmiana}}\n{{tłumaczenia}}\n: (1.1) {{zobtłum aspekt|odbierać}}\n",
+    'kwaksel żółty': polskie('kwaksel żółty', ': (1.1) [[x]]', '(1.1) [[Quaxel]] {{ż}}'), 'odbierać': polskie('odbierać', ': (1.1) [[brać]]', '(1.1) [[abholen]]'), 'umawiać się': '#PATRZ[[umawiać]]', 'umawiać': polskie('umawiać', ': (1.1) [[x]]', '(1.1) [[vereinbaren]]; (2.1) [[sich]] [[verabreden]]'),
+}
 
 
 def slowniki(app, tlumacz='tekst'):
@@ -871,7 +1050,8 @@ def slowniki(app, tlumacz='tekst'):
             return route.fulfill(json=[q['search'], ['Fahrrad', 'farad'] if q['search'].lower().startswith('fahr') else [], [], []])
         pages = []
         for t in q['titles'].split('|'):
-            if u.netloc.startswith('pl.'):
+            if u.netloc.startswith('pl.') and t in WIKI_POL: txt = WIKI_POL[t]
+            elif u.netloc.startswith('pl.'):
                 x = WIKI_PL.get(t); txt = x and f"== {t} ({{{{język niemiecki}}}}) ==\n{{{{wymowa}}}}\n{{{{znaczenia}}}}\n''{x[0]}''\n: (1.1) {x[1]}\n{{{{odmiana}}}}\n"
             else: txt = WIKI.get(t)
             pages.append({'title': t, 'revisions': [{'slots': {'main': {'content': txt}}}]} if txt else {'title': t, 'missing': True})
@@ -882,8 +1062,8 @@ def slowniki(app, tlumacz='tekst'):
 
 @scenario
 def slownik_formy(new):
-    """każda forma wraca do podstawowej, rzeczownik zawsze z rodzajnikiem, umlauty się nie mylą"""
-    app = new(); slowniki(app)
+    """każda forma wraca do podstawowej, rzeczownik zawsze z rodzajnikiem, umlauty się nie mylą; droga przez Wikisłownik, bez paczki"""
+    app = new(); slowniki(app); app.js("PACZKA_CZEKAJ=()=>Promise.resolve(false)")
     for wpis, de, pl in (('haus', 'das Haus', 'dom'), ('Häuser', 'das Haus', 'dom'), ('die Hunde', 'der Hund', 'pies'), ('hunde', 'der Hund', 'pies'), ('Leute', 'die Leute', 'ludzie'), ('schönen', 'schön', 'ładny, piękny'),
                          ('schonen', 'schonen', 'oszczędzać'), ('ging', 'gehen', 'iść, chodzić'), ('gemütliches', 'gemütlich', 'przytulny'), ('Mädchen', 'das Mädchen', 'dziewczyna'), ('Fahrräder', 'das Fahrrad', 'rower')):
         r = app.js(f"slowo({json.dumps(wpis)})")
@@ -898,6 +1078,100 @@ def slownik_formy(new):
 
 
 @scenario
+def slownik_paczka(new):
+    """paczka w apce: bez Wikisłownika i tłumacza, zero zapytań; zawieszone pobieranie nie blokuje dodawania"""
+    app = new(); siec = []
+    for u in ('https://*.wiktionary.org/**', 'https://api.mymemory.translated.net/**'):
+        app.page.route(u, lambda r: (siec.append(r.request.url), r.abort()))
+    app.go('dodaj'); r = app.js("slowo('Hunde')"); assert r['de'] == 'der Hund' and r['pl'] == 'pies' and r['src'] == 'słownik' and not siec, (r, siec)
+    def wpisz(t): app.page.fill('#dde', t); app.page.keyboard.press('Enter')
+    for wpis, de in (('Hunde', 'der Hund'), ('ging', 'gehen'), ('umówić się', 'sich verabreden'), ('Madchen', 'das Mädchen'), ('ksiazka', 'das Buch')):
+        wpisz(wpis); app.page.wait_for_function(f"S.custom.some(w=>w.de==='{de}'&&w.pl&&!w.u)")
+        assert app.js("document.activeElement.id") == 'dde' and app.page.input_value('#dde') == ''
+    wpisz('zamek'); app.page.wait_for_selector('[data-pol]'); app.page.locator('[data-pol]', has_text='Burg').click(); app.page.wait_for_function("S.custom.some(w=>w.de==='die Burg')"); app.click('[data-pomin]')
+    assert not siec, siec
+    wpisz('Fahrad'); app.page.wait_for_selector('[data-fix="Fahrrad"]'); app.click('[data-fix="Fahrrad"]'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Fahrrad'&&w.pl==='rower')")
+    # inna możliwość zamienia słówko, a zamienione zostaje pod ręką
+    app.js("S.custom=[]; route()"); wpisz('odebrać'); app.page.wait_for_selector('[data-alt]'); app.click('[data-alt="0"]')
+    assert app.js("S.custom.map(w=>w.de)") == ['entgegennehmen'] and 'abholen' in app.text('.dalt')
+    # złożenie: domysł czeka na polskie znaczenie
+    wpisz('Dorfladen'); app.page.wait_for_selector('.dnowe'); assert '+' in app.text('#dbrak') and app.page.input_value('.dnowe [name=de]').startswith('der ') and len(app.js('S.custom')) == 1, app.text('#dbrak'); app.click('[data-pomin]')
+    # w edycji wybiera się znaczenie, a z nim synonimy
+    app.js("S.custom=[]; route()"); wpisz('Haus'); app.page.wait_for_selector('[data-edytuj]'); app.click('[data-edytuj]')
+    app.page.locator('[data-zn]', has_text='budynek').click(); app.page.locator('.dedit .btn.primary').first.click()
+    w = app.js("S.custom.find(w=>w.de==='das Haus')"); assert w['pl'].startswith('budynek') and 'syn' not in w, w
+    app.errors.clear()
+    # wczytywanie porcjami: literówka zapytana, zanim skończy się praca w tle, daje to samo co po niej; ekran oddychał w trakcie
+    p = new(); r = p.js("""(async()=>{ let tik=0; const t=setInterval(()=>tik++,5); await PACZKA_GOTOWA(); const wcz=PACZKA.pelna, a=JSON.stringify([PACZKA.szukaj('Fahrad'),PACZKA.podpowiedz('zam')]); await PACZKA_PELNA(); clearInterval(t);
+      return [wcz,PACZKA.pelna,a===JSON.stringify([PACZKA.szukaj('Fahrad'),PACZKA.podpowiedz('zam')]),PACZKA.szukaj('Fahrad')[0].de,tik]; })()"""); assert r[:4] == [False, True, True, 'das Fahrrad'] and r[4] > 5, r
+    # paczka nie przychodzi: po 4 s stara droga
+    wolna = new(); slowniki(wolna); czeka = []; wolna.page.route('**/data/slownik/*.txt*', lambda r: czeka.append(r))
+    wolna.go('dodaj'); wolna.page.fill('#dde', 'Hunde'); wolna.page.keyboard.press('Enter')
+    wolna.page.wait_for_function("S.custom.some(w=>w.de==='der Hund'&&w.pl==='pies')", timeout=9000)
+    for r in czeka: r.abort()
+    wolna.page.wait_for_timeout(200); wolna.errors.clear()
+
+
+@scenario
+def podpowiedzi_slowek(new):
+    """podpowiedzi w trakcie pisania: jedno dotknięcie dodaje, kursor zostaje; strzałki i Enter; nie zasłaniają paska z umlautami"""
+    app = new(); slowniki(app); app.go('dodaj'); app.js('PACZKA_GOTOWA()'); P = app.page
+    pisz = lambda t: (P.fill('#dde', ''), P.type('#dde', t), P.wait_for_timeout(150))
+    pisz('zam'); t = [x.split('\n')[0] for x in P.locator('#dpod li').all_inner_texts()]
+    assert len(t) == 6 and all(any(d in x for x in t) for d in ('das Schloss', 'die Burg', 'der Reißverschluss')), t
+    m = app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(); return {dol:r('#dpod').bottom, uml:r('#umlbar').top, min:Math.min(...[...document.querySelectorAll('#dpod li')].map(l=>l.offsetHeight)), pole:r('#dde').top, gora:r('#top').bottom}})()")
+    assert m['dol'] <= m['uml'] and m['min'] >= 48 and m['pole'] >= m['gora'], m
+    P.locator('#dpod li', has_text='die Burg').click()
+    assert app.js("S.custom.map(w=>w.de)") == ['die Burg'] and app.js("document.activeElement.id") == 'dde' and P.input_value('#dde') == '' and P.locator('#dpod').is_hidden()
+    pisz('ging'); assert 'gehen' in app.text('#dpod li') and 'forma: ging' in app.text('#dpod li')
+    pisz('Burg'); assert 'masz' in app.text('#dpod li')
+    pisz('Hun'); P.keyboard.press('ArrowDown'); P.keyboard.press('ArrowDown'); assert app.js("document.querySelector('#dde').getAttribute('aria-activedescendant')") == 'dp1'
+    de = app.text('#dp1 b'); P.keyboard.press('Enter'); assert de in app.js("S.custom.map(w=>w.de)")
+    # Enter bez zaznaczenia jak dawniej; Escape chowa listę; para nie ma podpowiedzi
+    pisz('Hunde'); P.keyboard.press('Enter'); P.wait_for_function("S.custom.some(w=>w.de==='der Hund')"); assert P.locator('#dpod').is_hidden()
+    pisz('zam'); P.keyboard.press('Escape'); assert P.locator('#dpod').is_hidden()
+    pisz('pies = Hund'); assert P.locator('#dpod').is_hidden()
+    # wejście z ekranu Słówka
+    app.go('slowka'); app.click('.decktop a[href="#/dodaj"]'); assert P.locator('#dde').count() == 1
+    # złośliwy wpis ze wspólnej bazy nie wykona się
+    app.js("PACZKA.wspolne([{k:'xhack',src:'reczne',w:{de:'xhack<img src=x onerror=window.zle=1>',pl:'yhack<img src=x onerror=window.zle=1>',plural:'',pos:'o',syn:[],ex:''}}])"); pisz('xhack'); P.locator('#dpod li').first.click(); P.wait_for_timeout(200); assert not app.js('window.zle')
+
+
+@scenario
+def zdania_z_apki(new):
+    """słówko dostaje zdanie z treści apki z polskim tłumaczeniem i działa w Lukach; własnego zdania nic nie zmienia"""
+    app = new(); slowniki(app)
+    app.js("S.custom=[['der Schlüssel','klucz',''],['die Tür','drzwi','Meine [Tür].']].map(([de,pl,ex])=>({id:'my:'+de,deck:'my',de,pl,ex,expl:'',plural:''})); save()")
+    app.go('dodaj'); app.page.wait_for_function("S.custom.find(w=>w.de==='der Schlüssel')?.ex")
+    w = app.js("S.custom.find(w=>w.de==='der Schlüssel')"); assert '[Schlüssel' in w['ex'] and 'klucz' in w['expl'].lower(), w
+    assert app.js("S.custom.find(w=>w.de==='die Tür').ex") == 'Meine [Tür].'
+    app.page.fill('#dde', 'gehen'); app.page.keyboard.press('Enter'); app.page.wait_for_function("S.custom.some(w=>w.de==='gehen'&&/\\[.+\\]/.test(w.ex)&&w.expl)")
+    f = lambda g, n, t: app.js(f"PACZKA.formy({json.dumps(g)},{n})({json.dumps(t)})")
+    assert f('gehen', 'false', 'ging') and f('Haus', 'true', 'Häuser') and f('schön', 'false', 'schönen') and not f('schönen', 'false', 'schöne') and not f('Haus', 'true', 'aus')
+    app.js("S.custom=S.custom.filter(w=>w.de==='der Schlüssel'); save()"); app.go('cwicz/luki/my'); assert '_____' in app.text() and 'klucz' in app.text()
+
+
+@scenario
+def moje_edycja_i_zaznaczanie(new):
+    """„Moje”: edycja w miejscu jak na ekranie Dodaj, wiele słówek naraz do folderu albo do usunięcia z „Cofnij”, folder bez okienka przeglądarki"""
+    app = new(); P = app.page; slowniki(app); app.js("window.prompt=()=>{throw Error('okienko')}; for(let i=0;i<70;i++) addCustom('Wort'+i,'słowo'+i); addCustom('das Haus','dom'); save()")
+    app.go('slowka/my'); assert P.locator('#talia li').count() == 60; app.click('.wiecej'); assert P.locator('#talia li').count() == 71 and P.locator('.wiecej').count() == 0
+    app.click('[data-edit="my:das Haus"]'); P.locator('.edyt [data-zn]', has_text='budynek').click(); app.click('.edyt .btn.primary')
+    assert app.js("S.custom.find(w=>w.de==='das Haus').pl").startswith('budynek') and P.locator('.edyt').count() == 0 and P.locator('#talia li').count() == 71 and 'budynek' in app.text('#talia')
+    app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
+    app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
+    # zaznaczone do nowego folderu, cofnięcie
+    app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('#zazn'); app.click('.zw b >> nth=0'); app.click('.zw b >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile') and P.locator('#pop').is_hidden(), 'zaznaczanie nie otwiera tłumaczenia'
+    P.select_option('#zfold', '+'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); P.wait_for_timeout(80)
+    assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['Wort0', 'Wort1']; app.click('#snack button'); assert app.js("S.custom.some(w=>w.f)") is False
+    # usunięcie i „Cofnij” oddaje słówka z postępem
+    app.click('#zazn'); app.click('.zw >> nth=0'); app.click('.zw >> nth=1'); app.click('#zusun'); assert app.js("[S.custom.length,!!S.srs['my:Wort0'],S.gone['wort0']]") == [69, False, 1]
+    app.click('#snack button'); assert app.js("[S.custom.length,S.srs['my:Wort0'].ivl,!!S.gone['wort0'],!!BY_ID['my:Wort1']]") == [71, 9, False, True]
+    app.click('#zazn'); app.click('#zwsz'); assert 'Zaznaczone: 71' in app.text('#zile'); app.click('#zkon'); assert P.locator('#zbar').count() == 0
+    app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'Praca'); P.keyboard.press('Enter'); P.wait_for_timeout(100); assert 'Praca' in app.text('#view h1')
+
+
+@scenario
 def dodawanie_slowek(new):
     app = new(); slowniki(app)
     app.go('dodaj'); S = "S.custom.filter(w=>!w.wsp).map(w=>w.de)"
@@ -905,10 +1179,10 @@ def dodawanie_slowek(new):
     def wpisz(t):
         app.page.fill('#dde', t); app.page.keyboard.press('Enter')
     wpisz('schönen'); app.page.wait_for_function("S.custom.some(w=>w.de==='schön'&&w.pl)")
-    assert 'schonen' not in app.js(S) and 'ładny' in app.text('#dlist') and 'z „schönen”' in app.text('#dlist')
+    assert 'schonen' not in app.js(S) and 'piękny' in app.text('#dlist') and 'z „schönen”' in app.text('#dlist')
     # jednym dotknięciem na drugie znaczenie
     app.click('[data-alt="0"]'); app.page.wait_for_function("S.custom.some(w=>w.de==='schönen')"); assert app.js(S) == ['schönen']
-    wpisz('Häuser'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Haus'&&w.pl==='dom'&&w.plural==='Häuser')")
+    wpisz('Häuser'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Haus'&&w.pl==='dom, budynek'&&w.plural==='Häuser')")
     wpisz('haus'); app.page.wait_for_timeout(400); assert app.js(S).count('das Haus') == 1, app.js(S)
     # literówka nie zaśmieca listy, podpowiedź dodaje właściwe słowo
     wpisz('Fahrad'); app.page.wait_for_selector('[data-fix="Fahrrad"]'); assert 'Fahrad' not in app.js(S)
@@ -922,20 +1196,118 @@ def dodawanie_slowek(new):
     n = len(app.js(S)); app.click('[data-usun="my:das Fahrrad"]'); assert len(app.js(S)) == n - 1 and app.js("S.gone['das fahrrad']") == 1
     app.click('#snack button'); assert len(app.js(S)) == n and not app.js("S.gone['das fahrrad']")
     # poprawka w miejscu
-    app.click('[data-edytuj="my:das Haus"]'); app.page.fill('.dedit [name=pl]', 'dom, budynek'); app.page.keyboard.press('Enter')
-    assert app.js("S.custom.find(w=>w.de==='das Haus').pl") == 'dom, budynek'
+    app.click('[data-edytuj="my:das Haus"]'); app.page.fill('.dedit [name=pl]', 'dom, chata'); app.page.keyboard.press('Enter')
+    assert app.js("S.custom.find(w=>w.de==='das Haus').pl") == 'dom, chata'
     # lista słówek: usuwanie bez pytania
     app.go('slowka/my'); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
     # bez internetu słówko zostaje i sprawdza się później
-    app.page.unroute('https://*.wiktionary.org/**'); app.ctx.set_offline(True); app.go('dodaj'); wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.n)")
-    app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&!w.n)"); app.errors.clear()
+    app.page.unroute('https://*.wiktionary.org/**'); app.page.route('https://*.wiktionary.org/**', lambda r: r.abort()); app.ctx.set_offline(True); app.go('dodaj'); wpisz('Quaxel'); app.click('[data-potem]'); app.page.wait_for_function("S.custom.some(w=>w.n)")
+    wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&w.pl&&!w.n)")  # paczka działa bez internetu
+    app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='die Quaxel'&&w.pl==='kwaksel'&&!w.n)"); app.errors.clear()
     # starszy błędny wpis poprawia się sam
     app.js("S.custom.push({id:'my:schonen',deck:'my',de:'schonen',pl:'skania',ex:'',expl:'',plural:'',u:1},{id:'my:Hund',deck:'my',de:'Hund',pl:'pies',ex:'',expl:'',plural:''})"); app.go('start'); app.go('dodaj')
-    app.page.wait_for_function("S.custom.some(w=>w.de==='schonen'&&w.pl==='oszczędzać')&&S.custom.some(w=>w.de==='der Hund')&&!S.custom.some(w=>w.de==='Hund')")
+    app.page.wait_for_function("S.custom.some(w=>w.de==='schonen'&&w.pl==='chronić, oszczędzać')&&S.custom.some(w=>w.de==='der Hund')&&!S.custom.some(w=>w.de==='Hund')")
     # słowo z talii apki: jedno, z gotowym znaczeniem
     wpisz('Seilbahn'); app.page.wait_for_timeout(300)
     # dotknięcie słowa nie myli umlautów
     assert app.js("lookup('schönen')?.de!=='schon'")
+
+
+@scenario
+def dodawanie_po_polsku(new):
+    """polskie słowa, pary w jednym polu i wklejone zestawy; limit tłumacza"""
+    app = new(); slowniki(app, 'der Quirl')
+    app.go('dodaj'); maja = "S.custom.map(w=>w.de+'='+w.pl)"
+    def wpisz(t): app.page.fill('#dde', t); app.page.keyboard.press('Enter')
+    czeka = lambda x: app.page.wait_for_function(f"S.custom.some(w=>w.de+'='+w.pl==={json.dumps(x)})")
+    wpisz('książka'); czeka('das Buch=książka')
+    wpisz('odebrać'); app.page.wait_for_function("S.custom.some(w=>/^abholen=/.test(w.de+'='+w.pl))")
+    assert app.js("zPolskiego('umawiać się').then(r=>r.lista.map(x=>x.de))")[-1:] == ['sich verabreden']
+    wpisz('kwaksel żółty'); czeka('die Quaxel=kwaksel żółty')  # spoza paczki: pl.wiktionary
+    # kilka znaczeń: wybór na karcie, można wziąć więcej niż jedno
+    wpisz('zamek'); app.page.wait_for_selector('[data-pol]')
+    t = app.text('#dbrak'); assert 'die Burg' in t and 'das Schloss' in t and 'der Reißverschluss' in t and 'budynek warowny' in t, t
+    app.page.locator('[data-pol]', has_text='Reißverschluss').click(); czeka('der Reißverschluss=zamek błyskawiczny, zamek'); assert app.page.locator('[data-pol]').count() >= 2
+    app.click('[data-pomin]'); assert app.page.locator('.dnie').count() == 0
+    # nieznane: podpowiedź tłumacza czeka na zatwierdzenie, nic nie wchodzi samo
+    n = app.js('S.custom.length'); wpisz('mąteweczka'); app.page.wait_for_selector('.dnowe'); assert app.js('S.custom.length') == n
+    assert app.page.input_value('.dnowe [name=de]') == 'der Quirl' and app.page.input_value('.dnowe [name=pl]') == 'mąteweczka'
+    app.click('.dnowe .btn.primary'); czeka('der Quirl=mąteweczka'); assert app.js("S.custom.find(w=>w.de==='der Quirl').u") == 1
+    # tłumaczenie maszynowe niemieckiego zwrotu też czeka na zatwierdzenie
+    n = app.js('S.custom.length'); wpisz('auf Quax sein'); app.page.wait_for_selector('.dnowe'); assert app.js('S.custom.length') == n and app.page.input_value('.dnowe [name=pl]') == 'der Quirl'
+    app.click('[data-pomin]'); assert app.js('S.custom.length') == n and app.page.locator('.dnie').count() == 0
+    # pary i listy w zwykłym polu
+    app.js("S.custom=[]; route()")
+    for wpis, ma in (('aufgeben = poddawać się', 'aufgeben=poddawać się'), ('różdżka - der Zauberstab', 'der Zauberstab=różdżka')): wpisz(wpis); czeka(ma)
+    app.js("S.custom=[]; route()"); wpisz('Hunde, gehen'); app.page.wait_for_function("['der Hund','gehen'].every(d=>S.custom.some(w=>w.de===d))")
+    # zestaw polski → niemiecki, linia bez znaków szczególnych idzie za większością
+    app.js("S.custom=[]; route(); document.querySelector('#dbulk').closest('details').open=true")
+    app.page.fill('#dbulk', 'kość;der Knochen\ntaniec;Tanz\nżaba;der Frosch'); app.click('#dgo'); app.page.wait_for_timeout(700)
+    assert 'taniec' in app.js("S.custom.map(w=>w.pl)") and not app.js("S.custom.some(w=>/taniec|kość|żaba/.test(w.de))"), app.js(maja)
+    # limit: jedno pytanie, potem spokój do jutra; karta mówi o limicie i czeka na własne tłumaczenie
+    ile = []; app.page.unroute('https://api.mymemory.translated.net/**')
+    app.page.route('https://api.mymemory.translated.net/**', lambda r: (ile.append(1), r.fulfill(json={'responseData': {'translatedText': 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY.'}, 'matches': ''})))
+    app.js("S.custom=[]; route()"); wpisz('auf Qualle sein'); app.page.wait_for_function("document.querySelector('#dbrak').textContent.includes('limit')")
+    wpisz('ins Quax hinein'); app.page.wait_for_function("document.querySelectorAll('.dnowe').length===2"); assert len(ile) == 1 and app.js("S.custom.length") == 0, (ile, app.js('S.custom'))
+    app.go('szukaj'); app.page.fill('#q', 'Zauberstab'); app.page.locator('#res a').click(); app.page.wait_for_timeout(100); assert app.page.input_value('#dde') == 'Zauberstab'
+
+
+@scenario
+def wspolny_slownik(new):
+    """słowo spoza paczki zapisane przez jedną osobę druga dostaje bez Wikisłownika i tłumacza; braki trafiają na listę"""
+    baza = Baza()
+    def osoba(kod=True, **kw):
+        app = new(**kw); baza.podlacz(app); slowniki(app, 'rzecz')
+        if kod: app.js("CHMURA.dolacz('tajny kod')"); app.page.wait_for_timeout(200)
+        app.go('dodaj'); app.js('PACZKA_GOTOWA()'); return app
+    def wpisz(app, t): app.page.fill('#dde', t); app.page.keyboard.press('Enter')
+    ma = lambda app, de, pl: app.page.wait_for_function(f"S.custom.some(w=>w.de==={json.dumps(de)}&&w.pl==={json.dumps(pl)})")
+    WIKI['Quabbel'] = rzeczownik('Quabbel', 'm', 'Quabbel', 'kwabel') + "\n\n{{Synonyme}}\n:[1] [[Sack]], [[Tasche|Tasche]]\n:[2] [[Falsch]]\n\n{{Sinnverwandte Wörter}}\n:[1] [[Tüte]]\n\n{{Beispiele}}\n:[1] „Er nahm den ''Quabbel''.“<ref>Buch</ref>\n:[1] Er trägt einen ''Quabbel'' nach Hause.\n\n"
+    a = osoba(); wpisz(a, 'Quabbel'); ma(a, 'der Quabbel', 'kwabel')
+    w = a.js("S.custom.find(w=>w.de==='der Quabbel')"); assert w['syn'] == ['Sack', 'Tasche', 'Tüte'] and w['ex'] == 'Er trägt einen [Quabbel] nach Hause.', w
+    wpisz(a, 'Hunde'); ma(a, 'der Hund', 'pies')
+    # ręczne tłumaczenie nieznanego słowa i zatwierdzone bez zmian tłumaczenie maszynowe
+    wpisz(a, 'Blubberding'); a.page.wait_for_selector('[data-mimo]'); a.click('[data-mimo]'); a.page.wait_for_timeout(200); a.page.fill('.dnowe [name=pl]', 'ustrojstwo'); a.page.keyboard.press('Enter')
+    wpisz(a, 'auf Quax sein'); a.page.wait_for_selector('.dnowe'); a.click('.dnowe .btn.primary')
+    a.page.wait_for_timeout(1600); assert {k: x['src'] for k, x in baza.h.items()} == {'quabbel': 'wikislownik', 'blubberding': 'reczne', 'auf quax sein': 'maszyna'}, baza.h
+    a.page.wait_for_timeout(1200); assert {'blubberding', 'auf quax sein'} == set(baza.braki), baza.braki
+    # druga osoba: słowniki nie odpowiadają
+    b = osoba(); siec = []; b.page.wait_for_function("PACZKA.szukaj('Blubberding')[0]?.pl==='ustrojstwo'")
+    for u in ('https://*.wiktionary.org/**', 'https://api.mymemory.translated.net/**'):
+        b.page.unroute(u); b.page.route(u, lambda r: (siec.append(r.request.url), r.abort()))
+    wpisz(b, 'quabbel'); b.page.wait_for_function("S.custom.some(w=>w.de==='der Quabbel'&&w.pl==='kwabel'&&w.syn&&w.ex)")
+    wpisz(b, 'ustrojstwo'); ma(b, 'Blubberding', 'ustrojstwo'); assert not siec, siec
+    assert 'podobne: Sack' in b.text('#dlist'), b.text('#dlist')
+    assert b.js("synonim('die Tüte',S.custom.find(w=>w.de==='der Quabbel'))?.de") == 'Tüte'
+    # kopia na urządzeniu działa po odświeżeniu; uszkodzona nie psuje startu
+    b.page.reload(); b.page.wait_for_timeout(300); assert b.js("PACZKA_GOTOWA().then(()=>PACZKA.szukaj('Blubberding')[0].pl)") == 'ustrojstwo'
+    b.js("localStorage.setItem('bergdeutsch.wspolne','{\"m\":{\"x\":5,\"yy\":{\"src\":\"reczne\",\"w\":{\"de\":7}}},\"od\":[1]}'); localStorage.setItem('bergdeutsch.wspolne.kolejka','{}')"); b.page.reload(); b.page.wait_for_timeout(300); b.go('dodaj'); assert b.page.locator('#dde').count() == 1
+    # profil z PIN-em nic nie wysyła
+    n = dict(baza.h); c = osoba(profiles=[{'id': 'tajny', 'name': 'Tajny', 'key': 'bergdeutsch.tajny', 'pin': 'x'}]); c.js("addCustom('Xgeheim','sekret'); WSPOLNE.dodaj(S.custom[0],'reczne'); WSPOLNE.brak('xgeheim')"); c.page.wait_for_timeout(2300); assert baza.h == n and 'xgeheim' not in baza.braki
+    # bez kodu: kolejka czeka, dodawanie jak zwykle; po połączeniu wychodzi
+    d = osoba(kod=False); wpisz(d, 'Xsache = sprawka'); ma(d, 'Xsache', 'sprawka'); wpisz(d, 'zażółcony = xgelb'); ma(d, 'xgelb', 'zażółcony'); d.page.wait_for_timeout(1500); assert baza.h == n
+    d.js("CHMURA.dolacz('tajny kod').then(()=>WSPOLNE.wyslij())"); d.page.wait_for_timeout(300); assert baza.h['xsache']['src'] == 'reczne' and baza.h['xgelb']['w']['pl'] == 'zażółcony'
+    for x in (a, b, c, d): x.errors.clear()
+
+
+@scenario
+def ocena_umlaut_i_synonim(new):
+    app = new()
+    j = lambda u, m: app.js(f"judge({json.dumps(u)},[{json.dumps(m)}])")
+    assert j('Ich konnte kommen', 'Ich könnte kommen') is False and j('Ich koennte kommen', 'Ich könnte kommen') is True
+    assert j('eine neu Wohnung', 'eine neue Wohnung') is False and j('schon', 'schön') is False and j('die Tur', 'die Tür') == 'almost'
+    assert app.js("same('die blau Jacke','die blaue Jacke')") is False
+    assert 'Umlaut: könnte' in app.js("diff('Ich konnte morgen kommen','Ich könnte morgen kommen').notes")
+    assert 'Zła końcówka: neue' in app.js("diff('Ich habe eine neu Wohnung','Ich habe eine neue Wohnung').notes")
+    # synonim: drugie podejście bez kary
+    app.js("S.srs={}; {const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,due:1};} save(); go('fiszki/due')")
+    app.page.wait_for_selector('#writebox'); app.page.fill('#ti', 'der Geldbeutel'); app.click('#go')
+    assert 'też pasuje' in app.text('#syn') and app.page.locator('#fb').count() == 0 and not app.js("Object.values(S.srs)[0].lapses")
+    app.page.fill('#ti', 'das Portemonnaie'); app.click('#go'); assert 'Dobrze' in app.text('#fb')
+    app.js("S.srs={}; S.custom=[]; addCustom('das Buch','książka')"); assert app.js("[deckWords('my').length, newWords().filter(w=>w.de==='das Buch').length]") == [1, 1]
+    # własne słówka pierwsze w nowych, ale nie jedyne
+    app.js("S.srs={}; S.custom=[]; for(let i=0;i<20;i++) addCustom('Wort'+i,'slowo'+i)")
+    assert app.js("newQueue(10).filter(w=>w.deck==='my').length") >= 7 and app.js("newQueue(10).some(w=>w.deck!=='my')")
 
 
 @scenario
@@ -971,9 +1343,9 @@ def materialy_wygenerowane(new):
     # Quizlet: przycisk eksportu w talii i import wklejoną listą z tabulatorami
     app.go('slowka/my')
     assert app.page.locator('#qz').count() == 1
-    app.page.locator('details summary', has_text='Wklej listę').click()
-    app.page.locator('#bulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
-    app.click('#bulkGo')
+    app.click('#szybko'); app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
+    app.page.locator('#dbulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
+    app.click('#dgo')
     assert app.js("S.custom.filter(w=>w.de==='der Tisch'&&w.pl==='stół').length") == 1
 
 
@@ -1247,7 +1619,7 @@ class Baza:
     """Udawany Supabase: te same reguły co docs/supabase.sql."""
 
     def __init__(self):
-        self.p = {}
+        self.p = {}; self.h = {}; self.braki = {}; self.zegar = 0
 
     def podlacz(self, app):
         app.ctx.route('**/rest/v1/rpc/*', self.obsluz)
@@ -1267,6 +1639,18 @@ class Baza:
                 w = self.p[a['profil']] = {'name': a['nazwa'], 'pin': a['pin_'], 'rev': 0}
             if w and w['rev'] == a['znana']:
                 w['data'] = json.dumps(a['dane'], sort_keys=True); w['rev'] += 1; out = w['rev']
+        elif f == 'hasla_od':
+            out = sorted(({'k': k, **x} for k, x in self.h.items() if x['updated_at'] > (a['od'] or '')), key=lambda x: x['updated_at'])
+        elif f == 'hasla_dodaj':
+            assert len(a['wpisy']) <= 100; rangi = ['maszyna', 'wikislownik', 'reczne']
+            for x in a['wpisy']:
+                st = self.h.get(x['k'])
+                if not (2 <= len(x['k']) <= 80 and x['w'].get('de') and x['w'].get('pl') and x['src'] in rangi): continue
+                if st is None or (st['w'] != x['w'] and (x['src'] == 'reczne' or rangi.index(x['src']) > rangi.index(st['src']))):
+                    self.zegar += 1; self.h[x['k']] = {'w': x['w'], 'src': x['src'], 'updated_at': f'2026-12-24T10:00:{self.zegar:06d}+00:00'}
+            out = len(a['wpisy'])
+        elif f == 'braki_dodaj':
+            for q in a['slowa'][:50]: self.braki[q] = self.braki.get(q, 0) + 1
         elif f == 'pin':
             w['pin'] = a['pin_']
         elif f == 'usun':
@@ -1352,6 +1736,7 @@ def chmura_auto_kod(new):
 
 @scenario
 def usuwanie_tylko_admin(new):
+    # zapis przy zamykaniu strony omija podstawione odpowiedzi testu, dlatego przed odświeżeniem CHMURA.sync()
     b = Baza(); auto = "window.AUTO_KOD='tajny kod'"; otworz = "document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"
     # zwykła osoba: bez zerowania i usuwania
     o = new(save={'days': {'2026-01-02': 4}, 'xp': 4}); b.podlacz(o); o.ctx.add_init_script(auto); o.page.reload()
@@ -1361,13 +1746,13 @@ def usuwanie_tylko_admin(new):
     # admin: zeruje i usuwa cudzy profil, zawsze z kopią
     a = new(profiles=[{'id': 'b', 'name': 'Bartek', 'key': 'bergdeutsch.b'}], save={}); b.podlacz(a); a.ctx.add_init_script(auto); a.page.reload()
     a.page.wait_for_function("window.route&&CHMURA.kod"); a.page.wait_for_timeout(500)
-    a.js("S.mode='ogolny'; save()"); a.page.reload(); a.page.wait_for_timeout(500); a.go('wiecej'); a.page.evaluate(otworz); a.page.wait_for_timeout(300)
+    a.js("S.mode='ogolny'; save(); CHMURA.sync()"); a.page.reload(); a.page.wait_for_timeout(500); a.go('wiecej'); a.page.evaluate(otworz); a.page.wait_for_timeout(300)
     assert a.page.locator('#reset').count() == 1 and a.page.locator('#delme').count() == 1 and a.page.locator('[data-skasuj]').count() == 1
     with a.page.expect_download() as d: a.click('[data-zeruj="t"]')
     assert '2026-01-02' in pathlib.Path(d.value.path()).read_text(); a.page.wait_for_timeout(400)
     assert '2026-01-02' not in b.p['t']['data']
     o.js('CHMURA.sync()'); assert o.js("S.days['2026-01-02']||0") == 0 and o.js('S.xp||0') == 0
-    o.js("track(1)"); o.go('start'); o.go('slowka'); o.page.reload(); o.page.wait_for_timeout(500); assert o.js('S.days[today()]') == 1
+    o.js("track(1)"); o.go('start'); o.go('slowka'); o.page.wait_for_timeout(200); o.js('CHMURA.sync()'); o.page.reload(); o.page.wait_for_timeout(500); assert o.js('S.days[today()]') == 1
     with a.page.expect_download(): a.click('[data-skasuj="t"]')
     a.page.wait_for_timeout(400); assert 't' not in b.p and 'b' in b.p; a.page.screenshot(path=str(OUT / 'admin.png'), full_page=True); o.go('wiecej'); o.page.evaluate(otworz); o.page.screenshot(path=str(OUT / 'osoba.png'), full_page=True)
 
@@ -1381,7 +1766,7 @@ def randka(new):
     app.page.locator('details.card').last.locator('summary').click(); app.page.wait_for_timeout(100); app.page.screenshot(path=str(OUT / 'randka.png'), full_page=True)
     app.page.fill('#q', 'ansteckend'); assert app.page.locator('details.card[open]').count() >= 1; app.page.fill('#q', '')
     app.page.locator('details.card').last.locator('summary').click(); app.click('a[href="#/randka/odpowiedzi"]'); app.go('rozmowki')
-    assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 20
+    assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 16
     app.go('randka/odpowiedzi')
     for _ in range(8):
         de = app.page.locator('#view .prompt').inner_text().strip()
@@ -1437,11 +1822,11 @@ def main():
     failed = 0
     only = sys.argv[1:]
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(proxy=zapora())
         for f in SCENARIOS:
             if only and f.__name__ not in only:
                 continue
-            apps = []
+            apps = []; Zapora.teraz = f.__name__
 
             def new(**kw):
                 apps.append(App(browser, url, **kw))
@@ -1450,15 +1835,18 @@ def main():
             try:
                 f(new)
                 errors = [e for a in apps for e in a.errors]
+                siec = sorted({u.split('?')[0] for a in apps for u in a.siec}); assert not siec, f'prawdziwe adresy: {siec}'
                 assert not errors, errors
                 print('ok  ', f.__name__)
             except Exception as e:
                 failed += 1
-                import traceback; line=[x.lineno for x in traceback.extract_tb(e.__traceback__) if x.filename==__file__][-1]
+                import traceback; line='>'.join(str(x.lineno) for x in traceback.extract_tb(e.__traceback__) if x.filename==__file__)
                 print('BŁĄD', f.__name__, f'(linia {line})', str(e).split('\n')[0])
             for a in apps:
                 a.close()
         browser.close()
+    for x in sorted(set(WYCIEKI)):
+        failed += 1; print('BŁĄD', x[0], 'łączy się z', x[1])
     print('OK' if not failed else f'Nieudane: {failed}')
     sys.exit(1 if failed else 0)
 
@@ -1475,10 +1863,9 @@ def wlasne_i_foldery(new):
         'srs': {'my:das Velo (CH)': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}})
     assert old.js("[S.custom.map(w=>w.de), Object.keys(S.srs)]") == [['der Zauberstab'], ['verkehr:das Velo']]
     # folder: nowy folder, słówka dodane przy nim trafiają do niego, osobna talia
-    app.go('dodaj'); app.js("window.prompt=()=>'HP'")
-    app.click('#dfold [data-nowy]')
+    app.go('dodaj'); app.click('#dfold [data-nowy]'); app.page.fill('.nowyf input', 'HP'); app.page.keyboard.press('Enter')
     app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
-    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.page.locator('#dsep').select_option('tab'); app.click('#dgo')
+    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.click('#dgo')
     f = app.js("S.folders[0].id")
     assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['der Besen']
     app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1

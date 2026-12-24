@@ -4,7 +4,10 @@
 /* ---------- ocena wpisanej odpowiedzi: true / 'almost' / false ---------- */
 const plain=s=>tokens(s).join(' ').toLowerCase();
 const spelled=s=>plain(s).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue');
-const bare_=s=>plain(s).replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss');
+const bare_=s=>bezUml(plain(s));
+/* pary, w których sam umlaut zmienia znaczenie: to błąd, nie literówka */
+const UMLAUT_PARY=new Set('konnte konntest konnten konntet wurde wurdest wurden wurdet hatte hattest hatten hattet mochte mochtest mochten mochtet musste musstest mussten musstet durfte durftest durften durftet war warst waren wart ware warest schon'.split(' '));
+const innyUmlaut=(a,b)=>{ const x=plain(a).split(' '), y=plain(b).split(' '); return x.length===y.length&&x.some((w,i)=>norm(w)!==norm(y[i])&&bezUml(w)===bezUml(y[i])&&UMLAUT_PARY.has(bezUml(w))); };
 /* literówka nie obejmuje rodzajników, zaimków ani końcówek: tam jedna litera to błąd gramatyczny */
 const GRAMMAR_WORDS=new Set('der die das den dem des ein eine einen einem einer eines kein keine keinen mein meine meinen dein deine sein seine ich du er sie es wir ihr mir dir mich dich ihm ihn uns euch bin bist ist sind seid war hat habe hast haben'.split(' '));
 function oneEdit(a,b){
@@ -25,7 +28,7 @@ function typo(a,b){
 // @@JUDGE: ocena odpowiedzi (true / almost / false)
 function judge(val, models){
   if(models.some(m=>spelled(val)===spelled(m))) return true;
-  if(models.some(m=>bare_(val)===bare_(m) || typo(bare_(val),bare_(m)))) return 'almost';
+  if(models.some(m=>!innyUmlaut(val,m) && (bare_(val)===bare_(m) || typo(bare_(val),bare_(m))))) return 'almost';
   return false;
 }
 
@@ -54,12 +57,12 @@ const progress=(i,n)=>`<div class="progress" role="progressbar" aria-valuenow="$
 // @@EX-HEADER: exHead() = jeden wiersz w ćwiczeniach z serią: wróć, pasek postępu, „3 z 10”, menu „…” (do niego trafia też trening)
 const exMenu=body=>`<details class="menu-more exmenu"><summary class="mini" aria-label="Więcej opcji">…</summary><div>${body}</div></details>`;
 /* postęp jako droga: szlak po grani, w trybie Biznesowym zwykły pasek */
-const GRAN=[[0,70],[34,58],[76,64],[120,44],[166,52],[214,30],[262,40],[312,20],[352,26]];
+const GRAN=[[0,72],[34,62],[76,67],[120,55],[166,60],[214,50],[262,56],[312,46],[352,50]];
 function droga(i,n){
   if(S.mode==='sgh') return '';
   const p=n?i/n:0;
   const x0=GRAN[1][0], x1=GRAN[7][0], x=x0+(x1-x0)*p, k=GRAN.findIndex((q,j)=>j&&q[0]>=x), [a,b]=[GRAN[k-1],GRAN[k]], y=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]), L=q=>q.map(z=>z.join(' ')).join('L');
-  return `<svg class="droga" viewBox="0 0 390 84" preserveAspectRatio="none" aria-hidden="true"><path class="g1" d="M0 44l60-28 44 18 66-32 52 28 58-24 50 22 60-20v76H0z"/><path class="g3" d="M${L(GRAN)}L390 40V84H0z"/><path class="todo" d="M${L([[x,y],...GRAN.slice(k,8)])}"/><path class="walked" d="M${L([GRAN[1],...GRAN.slice(2,k),[x,y]])}"/><path class="tu0" d="M${x} ${y}h.01"/><path class="tu" d="M${x} ${y}h.01"/><path class="flagp" d="M312 20V4"/><path class="flagf" d="M312 4l14 4-14 5z"/></svg>`;
+  return `<svg class="droga" viewBox="0 0 390 84" preserveAspectRatio="none" aria-hidden="true"><path class="g1" d="M0 44l60-28 44 18 66-32 52 28 58-24 50 22 60-20v76H0z"/><path class="g3" d="M${L(GRAN)}L390 40V84H0z"/><path class="todo" d="M${L([[x,y],...GRAN.slice(k,8)])}"/><path class="walked" d="M${L([GRAN[1],...GRAN.slice(2,k),[x,y]])}"/><path class="tu0" d="M${x} ${y}h.01"/><path class="tu" d="M${x} ${y}h.01"/><path class="flagp" d="M312 46V31"/><path class="flagf" d="M312 31l13 4-13 4z"/></svg>`;
 }
 const exHead=(title,back,i,n,menu='')=>`<header class="ph exh">${droga(i,n)}<h1 class="sr">${title}</h1><div class="exrow"><a class="back" href="#/${back}">← wróć</a>${progress(i,n)}<span class="cnt">${i+1} z ${n}</span>${menu?exMenu(menu):''}</div></header>`;
 

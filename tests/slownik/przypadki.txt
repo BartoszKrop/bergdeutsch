@@ -1,0 +1,208 @@
+# wpisane | oczekiwane niemieckie (dowolne z /) | oczekiwane polskie (fragment, dowolny z /; puste = nie sprawdzaj)
+# Spisane 2026-12-24 przed strojeniem. Linie parzyste (licząc przypadki) to część kontrolna: nie stroić pod nie.
+## de-podstawowe
+Schlüssel|der Schlüssel|klucz
+müde|müde|zmęczony
+abholen|abholen|odebrać/odbierać
+lecker|lecker|smaczny/pyszny
+Nachbar|der Nachbar|sąsiad
+billig|billig|tani
+Kater|der Kater|kac/kocur
+verschlafen|verschlafen|zaspać
+Steckdose|die Steckdose|gniazdko
+Führerschein|der Führerschein|prawo jazdy
+Umleitung|die Umleitung|objazd
+Lawine|die Lawine|lawina
+neugierig|neugierig|ciekawy/ciekawski
+quatschen|quatschen|gadać/plotkować/paplać
+Müll|der Müll|śmieci
+Handtuch|das Handtuch|ręcznik
+Heizung|die Heizung|ogrzewanie
+Quittung|die Quittung|paragon/pokwitowanie
+Bahnhof|der Bahnhof|dworzec
+Gabel|die Gabel|widelec
+Messer|das Messer|nóż
+gemütlich|gemütlich|przytulny
+Umzug|der Umzug|przeprowadzka
+feiern|feiern|świętować/imprezować
+Rucksack|der Rucksack|plecak
+Kopfhörer|der Kopfhörer|słuchawk
+Decke|die Decke|koc/kołdra/sufit
+bequem|bequem|wygodny
+Schere|die Schere|nożyczki
+beschweren|beschweren/sich beschweren|skarżyć/narzekać/obciąż
+regnen|regnen|padać
+Gebiet|das Gebiet|obszar/teren
+Termin|der Termin|termin
+Kissen|das Kissen|poduszka
+heiß|heiß|gorący
+ehrlich|ehrlich|szczery/uczciwy
+unterwegs|unterwegs|w drodze/po drodze
+Schnee|der Schnee|śnieg
+Gipfel|der Gipfel|szczyt
+langweilig|langweilig|nudny
+## de-odmienione
+Hunde|der Hund|pies
+häuser|das Haus|dom
+ging|gehen|iść
+angerufen|anrufen|dzwonić/zadzwonić/telefonować
+gegessen|essen|jeść
+schönen|schön|ładny/piękny
+Kindern|das Kind|dziecko
+mitgenommen|mitnehmen|zabrać/zabierać/wziąć
+bessere|gut/besser|dobry/lepszy
+älter|alt/älter|stary/starszy
+Prüfungen|die Prüfung|egzamin
+Steckdosen|die Steckdose|gniazdko
+reihen|die Reihe|rząd/szereg
+fuhr|fahren|jechać
+kleines|klein|mały
+Nachbarn|der Nachbar|sąsiad
+geschlafen|schlafen|spać
+Bücher|das Buch|książka
+Zähne|der Zahn|ząb
+teuren|teuer|drogi
+trägt|tragen|nosić/nieść
+schneidet|schneiden|ciąć/kroić
+Städte|die Stadt|miasto
+hieß|heißen|nazywać
+Schuhe|der Schuh|but
+hund|der Hund|pies
+fenster|das Fenster|okno
+Brüder|der Bruder|brat
+ausgestiegen|aussteigen|wysiadać/wysiąść
+größte|groß|duży/wielki
+rufe an|anrufen|dzwonić/telefonować
+die Autos|das Auto|samochód/auto
+gelaufen|laufen|biec/biegać/chodzić
+Ärzte|der Arzt|lekarz
+Fotos|das Foto|zdjęcie
+## pl-podstawowe
+klucz|der Schlüssel|
+pralka|die Waschmaschine|
+sąsiad|der Nachbar|
+paragon|die Quittung/der Kassenbon/der Kassenzettel/der Bon|
+kaucja|die Kaution/der Pfand/das Pfand|
+gniazdko|die Steckdose|
+ręcznik|das Handtuch|
+łóżko|das Bett|
+okno|das Fenster|
+lodówka|der Kühlschrank|
+widelec|die Gabel|
+łyżka|der Löffel|
+śnieg|der Schnee|
+lawina|die Lawine|
+narty|der Ski/die Ski/die Skier|
+plecak|der Rucksack|
+kurtka|die Jacke|
+czapka|die Mütze|
+rękawiczka|der Handschuh|
+góra|der Berg|
+szczyt|der Gipfel|
+dolina|das Tal|
+jezioro|der See|
+stok|der Hang/die Piste/der Abhang|
+egzamin|die Prüfung/das Examen|
+wykład|die Vorlesung/der Vortrag|
+legitymacja|der Ausweis|
+umowa|der Vertrag|
+czynsz|die Miete|
+śmieci|der Müll/der Abfall|
+smaczny|lecker/schmackhaft|
+zmęczony|müde|
+głodny|hungrig|
+nudny|langweilig|
+wygodny|bequem/gemütlich|
+drogi|teuer/lieb|
+szybki|schnell|
+brudny|schmutzig|
+zimny|kalt|
+wesoły|fröhlich/lustig/heiter|
+piwo|das Bier|
+chleb|das Brot|
+mleko|die Milch|
+ser|der Käse|
+jajko|das Ei|
+ziemniak|die Kartoffel|
+autostrada|die Autobahn|
+rower|das Fahrrad|
+wypadek|der Unfall|
+lekarz|der Arzt|
+apteka|die Apotheke|
+gorączka|das Fieber|
+zdjęcie|das Foto/das Bild|
+nagranie|die Aufnahme|
+pogoda|das Wetter|
+wiatr|der Wind|
+schody|die Treppe|
+drzwi|die Tür|
+kac|der Kater|
+przeprowadzka|der Umzug|
+## pl-czasowniki
+odebrać|abholen/abnehmen|
+zadzwonić|anrufen|
+zapomnieć|vergessen|
+skręcić|abbiegen|
+umówić się|sich verabreden/verabreden/vereinbaren/sich treffen|
+spóźnić się|sich verspäten/zu spät kommen/verpassen|
+pożyczyć|leihen/ausleihen/borgen|
+wynająć|mieten/vermieten|
+narzekać|sich beschweren/beschweren/meckern/klagen|
+wrzucić|einwerfen/werfen/hineinwerfen/reinwerfen|
+kupić|kaufen|
+zrobić|machen/tun|
+zobaczyć|sehen/erblicken|
+wrócić|zurückkommen/zurückkehren/zurückgehen|
+przestać|aufhören|
+zacząć|anfangen/beginnen|
+obudzić się|aufwachen/erwachen|
+zamówić|bestellen|
+zapłacić|zahlen/bezahlen|
+pomóc|helfen|
+posprzątać|aufräumen/putzen/sauber machen|
+ugotować|kochen|
+pokłócić się|sich streiten/streiten|
+zgubić|verlieren|
+znaleźć|finden|
+ubrać się|sich anziehen/anziehen|
+odpocząć|sich ausruhen/ausruhen/sich erholen/sich erholen von D|
+wstać|aufstehen|
+wysiąść|aussteigen|
+otworzyć|öffnen/aufmachen|
+zamknąć|schließen/zumachen/abschließen|
+wyjaśnić|erklären|
+naprawić|reparieren|
+przygotować|vorbereiten|
+wytrzymać|aushalten|
+## literowki
+Schlusel|der Schlüssel|
+gemutlich|gemütlich|
+Fahrad|das Fahrrad|
+Fruhstuck|das Frühstück|
+Kuhlschrank|der Kühlschrank|
+Strasse|die Straße|
+Bannhof|der Bahnhof|
+nachste|nächste/nah/der Nächste|
+Madchen|das Mädchen|
+schwirig|schwierig|
+Universitat|die Universität|
+Gluck|das Glück|
+interesant|interessant|
+Brotchen|das Brötchen|
+Wohnug|die Wohnung|
+sasiad|der Nachbar|
+ksiazka|das Buch|
+zolty|gelb|
+lozko|das Bett|
+zadzwonic|anrufen|
+## potoczne-zlozenia
+krass|krass|niesamowity/mocny/ostry/odjazdowy/jaskrawy/rażący
+chillen|chillen|odpoczywać/relaksować/wyluzować
+ogarnąć|erledigen/aufräumen/umfassen/klarkommen/erfassen/kapieren/begreifen|
+wkurzony|sauer/genervt/verärgert/wütend|
+super|super/toll/prima|
+Skigebiet|das Skigebiet|
+Tiefschnee|der Tiefschnee|
+Hausschuhe|der Hausschuh/die Hausschuhe|
+Mülltrennung|die Mülltrennung|
+Parkhaus|das Parkhaus|parking

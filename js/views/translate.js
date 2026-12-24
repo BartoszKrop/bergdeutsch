@@ -3,7 +3,7 @@
 // @@TRANSLATE-VIEW: ekran Tłumaczenia (Sprawdź, Podpowiedź, Odpowiedz, wynik w karcie #inp)
 const vTlumacz=(set,dir)=>{
   if(!set){
-    view.innerHTML=head('Tłumaczenia','Napisz po niemiecku. Brakuje Ci słowa? Wpisz je po polsku w nawiasie, np. „Ich gehe (gdzieś)”, a trafi do Twoich braków.')+
+    view.innerHTML=head('Tłumaczenia','Brakuje słowa? Wpisz je po polsku w nawiasie.')+
     `${lead('#/tlumacz/mix','Mieszanka dnia','8 zdań: powtórki, potknięcia i nowe','Zaczynamy')}<div class="list">
     ${tile('#/tlumacz/due','Powtórki zdań', dueSentences().length?dueSentences().length+' czeka':'nic zaległego')}
     ${SENTENCES.map(g=>tile('#/tlumacz/'+g.id, g.name, `${SENT.filter(s=>s.set===g.id).length} zdań · poziom ${g.level}`)).join('')}
@@ -20,7 +20,7 @@ const vTlumacz=(set,dir)=>{
   else if(set==='dlg') q=shuffle(DLG.flatMap(d=>d.lines)).slice(0,10).map(l=>({id:'r:'+l.de,pl:l.de,de:[l.pl],hint:'',back:true}));
   else q=shuffle(SENT.filter(s=>s.set===set));
   if(!q.length) return done('Jeszcze nic tu nie ma','Oznacz słówka gwiazdką albo dodaj własne.','tlumacz');
-  let i=0, pts=0; const missed=[]; /* zdania z błędem, każde raz */
+  if(!Array.isArray(set)) q=q.slice(odKtorego(q.length)); let i=0, pts=0; const missed=[]; /* zdania z błędem, każde raz */
   const draw=()=>{
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz',{missed:missed.map(s=>s.back?{de:s.pl,pl:s.de[0]}:{de:s.de[0],pl:s.pl}),retry:()=>vTlumacz([...missed])});
     const s=q[i];

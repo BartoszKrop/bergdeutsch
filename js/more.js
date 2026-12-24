@@ -2,7 +2,7 @@
 /* ================= ĆWICZENIA ================= */
 // @@QUIZ-RUNNER: quizRun() = wspólna pętla ćwiczeń z pytaniami
 function quizRun({title,back,items,render,miss}){
-  let i=0,pts=0; const missed=[], again=[];
+  items=items.slice(odKtorego(items.length)); let i=0,pts=0; const missed=[], again=[];
   const draw=()=>{
     if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss}):null});
     view.innerHTML=exHead(title,back,i,items.length)+'<div class="card slide" id="box"></div>';
@@ -99,12 +99,15 @@ const choice=(box,html,opts,right,end,info,pl)=>{
   }));
   if(box.hasAttribute('data-cale')) dsw(box,znow);
 };
-const typed=(box,html,right,end,info,pl)=>{
-  const znow=()=>typed(box,html,right,end,info,pl);
+const typed=(box,html,right,end,info,pl,slowko)=>{
+  const znow=()=>typed(box,html,right,end,info,pl,slowko); let pytany=false;
   if(probujCale(box,html,right,pl,end,info,znow,true)) return;
   box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
   const t=$('#ti'); t.focus();
-  const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
+  const run=()=>{ if($('#go').disabled) return;
+    const syn=slowko&&!pytany&&!judge(t.value,right)&&synonim(t.value,slowko);
+    if(syn){ pytany=true; t.insertAdjacentHTML('afterend',`<p class="note" id="syn" role="status">${synonimHTML(syn,slowko)}</p>`); t.value=''; t.focus(); return; }
+    $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
     end(judge(t.value,right), `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} };
   if(box.hasAttribute('data-cale')) dsw(box,znow,'afterbegin',true);
@@ -161,7 +164,7 @@ const EX={
   }},
   pisz:{n:'Pisanie słówek',d:'widzisz po polsku, piszesz po niemiecku',run:deck=>{
     quizRun({title:'Pisanie',back:'cwicz',items:pick(deck,w=>true,10),render:(box,w,end)=>{
-      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{rate(w.id,ok?2:0,true);end(ok,i);},()=>say(w.de));
+      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{rate(w.id,ok?2:0,true);end(ok,i);},()=>say(w.de),undefined,w);
     }});
   }},
   trenn:{n:'Rozdzielne i Perfekt',d:'czasowniki, które się rozpadają i zmieniają w przeszłości',run:()=>{
@@ -220,13 +223,14 @@ const CWICZ_MOVED={sluch:'dyktando',mowa:'wymowa'};
 const vCwicz=(id,deck)=>{
   if(CWICZ_MOVED[id]) return location.replace('#/'+CWICZ_MOVED[id]);
   if(id&&EX[id]) return EX[id].run(deck);
-  view.innerHTML=head('Ćwiczenia','Wszystkie korzystają z Twoich słówek i najpierw dają to, co sprawia kłopot.')+
+  view.innerHTML=head('Ćwiczenia','Najpierw to, co sprawia Ci kłopot.')+
     `<div class="list">${Object.entries(EX).map(([k,e])=>tile('#/cwicz/'+k,e.n,e.d)).join('')}</div>`;
 };
 
 /* ================= DIALOGI ================= */
 // @@DLG-GROUPS: grupa dialogu z miejsca i tytułu (także dla dialogów z importu); pierwsze trafienie wygrywa
 const DLG_GRUPY=[['Randka',/randk/i],['Mieszkanie',/akademik|mieszk|\bwg\b|pralni|zepsuł|prąd|wynajem pokoju/i],['Góry i sport',/stok|ski|nart|szlak|gór|schronisk|fitness|siłowni|biega|sport|wyciąg|dolnej stacji/i],['W drodze',/autobus|przystan|pociąg|dworz|prom|lotnisk|samoch|rower|drog|bilet/i],['Zdrowie',/lekarz|przychod|aptek|szpital/i],['Zakupy i jedzenie',/sklep|super|coop|kasa|kasie|piekar|restaur|kawiar|kawa|knajp|stolik/i],['Urzędy i usługi',/urząd|gmin|poczt|bank|fryzjer|warsztat|meldun/i],['Uczelnia i znajomi',/uczel|wykład|stołówk|zajęć|imprez|znajom|czat|wieczór/i],['Inne',/./]];
+const DLG_IK={Randka:'heart',Mieszkanie:'key','Góry i sport':'mount','W drodze':'bus',Zdrowie:'health','Zakupy i jedzenie':'bag','Urzędy i usługi':'bank','Uczelnia i znajomi':'cap'};
 const grupaDlg=d=>DLG_GRUPY.find(([,rx])=>rx.test(d.where+' '+d.title))[0];
 const otwarteDlg=new Set();
 const vDialogi=id=>{
@@ -234,7 +238,7 @@ const vDialogi=id=>{
   if(!d){ const gr=[...DLG_GRUPY.slice(1,-1),DLG_GRUPY[0],DLG_GRUPY.at(-1)].map( /* randka tylko dopasowuje się pierwsza, na liście jest pod koniec */([n])=>[n,DLG.filter(x=>grupaDlg(x)===n)]).filter(([,a])=>a.length);
     view.innerHTML=head('Dialogi','Posłuchaj, a potem zagraj swoją rolę.')+
     (d=>lead('#/dialogi/'+d.id,'Dialog na dziś',`${d.title} · ${d.where}`,'Otwórz'))(DLG[new Date().getDate()%DLG.length])+
-    gr.map(([n,a])=>`<details class="card dgr" data-g="${n}" ${otwarteDlg.has(n)?'open':''}><summary><b>${n}</b> <small>${a.length}</small></summary><div class="list">${a.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where.replace(/, randka$/,'')} · ${d.lines.length} kwestii`)).join('')}</div></details>`).join('');
+    gr.map(([n,a])=>`<details class="card dgr" data-g="${n}" ${otwarteDlg.has(n)?'open':''}>${grupa(DLG_IK[n]||'chat',n,ileCzego(a.length,['dialog','dialogi','dialogów']))}<div class="list">${a.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where.replace(/, randka$/,'')} · ${d.lines.length} kwestii`)).join('')}</div></details>`).join('');
     $$('.dgr').forEach(x=>x.ontoggle=()=>x.open?otwarteDlg.add(x.dataset.g):otwarteDlg.delete(x.dataset.g)); return; }
   let mode='read', shown=new Set();
   /* widzisz polskie kwestie swojej postaci, mówisz albo piszesz po niemiecku */
