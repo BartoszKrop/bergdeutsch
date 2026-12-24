@@ -106,7 +106,7 @@ const PACZKA=(()=>{
       const blisko=x=>!tylkoPewne&&x[0].f<3&&(x[0].plf??0)<3.2?literowki(q,ogon).filter(y=>y.f>=3.8&&y.p>3).slice(0,2):[];
       if(!nd.length) return bez([pl[0],...blisko(pl),...pl.slice(1)]); if(!pl.length) return bez([nd[0],...blisko(nd),...nd.slice(1)]);
       /* to samo słowo w obu językach (los, most, stok): duża litera, rodzajnik i częstość decydują, drugie zostaje na liście */
-      const de1=/^[A-ZÄÖÜ]/.test(q)||/^(der|die|das|sich) /i.test(q)||nd[0].typ!=='forma'&&nd[0].f+.7>=pl[0].plf;
+      const de1=/^[A-ZÄÖÜ]/.test(q)||/^(der|die|das|sich) /i.test(q)||nd[0].typ!=='forma'&&nd[0].f+(nd[0].pos==='n'?-.7:.7)>=pl[0].plf; /* rzeczownik małą literą rzadziej jest niemiecki (most) */
       return bez(de1?[...nd.slice(0,3),...pl]:[...pl.slice(0,3),...nd]);
     }
     if(tylkoPewne) return [];
@@ -133,7 +133,7 @@ const PACZKA=(()=>{
 /* @@PACZKA-SIEC: pobranie danych. Jedna wspólna obietnica; po błędzie następne wywołanie próbuje znowu.
    PACZKA_CZEKAJ() to samo, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.
    Po przebudowie paczki podbij WERSJA_PACZKI (pamięć plików: sw.js, slownik-bergdeutsch). */
-const WERSJA_PACZKI='20261224';
+const WERSJA_PACZKI='20261224b';
 const PACZKA_PLIKI=['hasla','pl','formy','formy-pl'].map(n=>`data/slownik/${n}.txt?w=${WERSJA_PACZKI}`);
 let PACZKA_GOTOWA, PACZKA_CZEKAJ;
 (()=>{

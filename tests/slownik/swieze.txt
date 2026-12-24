@@ -1,0 +1,83 @@
+# Zestaw świeży: spisany 2026-12-24 po zbudowaniu słownika, bez zaglądania do danych. Mierzyć, nie stroić.
+## de
+Regenschirm|der Regenschirm|parasol
+Kissenbezug|der Kissenbezug|poszewk
+Staubsauger|der Staubsauger|odkurzacz
+Briefkasten|der Briefkasten|skrzynk
+aufwachen|aufwachen|budzić/obudzić
+versprochen|versprechen|obiec
+Zahnbürste|die Zahnbürste|szczoteczk
+geputzt|putzen|czyścić/sprzątać/myć
+eifersüchtig|eifersüchtig|zazdrosny
+Feuerzeug|das Feuerzeug|zapalniczk
+schwanger|schwanger|ciąż
+Löffel|der Löffel|łyżk
+Bürgersteig|der Bürgersteig|chodnik
+Ampel|die Ampel|światł/sygnaliz
+pünktlich|pünktlich|punktualn
+Fahrkarten|die Fahrkarte|bilet
+umgestiegen|umsteigen|przesiad/przesią
+Erkältung|die Erkältung|przeziębieni
+Rechnungen|die Rechnung|rachun
+schüchtern|schüchtern|nieśmiał
+Gewitter|das Gewitter|burz
+Wanderung|die Wanderung|wędrówk/wycieczk
+rutschig|rutschig|ślisk
+Seilbahn|die Seilbahn|kolejk
+Hütte|die Hütte|chat/schronisk
+verrückt|verrückt|szalon/zwariowan
+kündigen|kündigen|wypowi
+Bewerbung|die Bewerbung|podani/zgłosz/aplikac
+Taschentücher|das Taschentuch|chustecz
+hungrig|hungrig|głodn
+Stau|der Stau|kork/korek
+Wecker|der Wecker|budzik
+Pfanne|die Pfanne|patelni
+scharf|scharf|ostr
+Verspätung|die Verspätung|opóźnieni/spóźnieni
+Kaffeemaschine|die Kaffeemaschine|ekspres
+streiten|streiten/sich streiten|kłóc
+Bettwäsche|die Bettwäsche|pościel
+Spülmaschine|die Spülmaschine|zmywark
+gemietet|mieten|wynaj/najmować/nająć
+## pl
+parasol|der Regenschirm/der Schirm/der Sonnenschirm|
+odkurzacz|der Staubsauger|
+patelnia|die Pfanne|
+garnek|der Topf/der Kochtopf|
+nóż|das Messer|
+talerz|der Teller|
+szklanka|das Glas|
+poduszka|das Kissen/das Kopfkissen|
+kołdra|die Decke/die Bettdecke|
+szafa|der Schrank/der Kleiderschrank|
+krzesło|der Stuhl|
+światło|das Licht|
+burza|das Gewitter/der Sturm|
+chmura|die Wolke|
+deszcz|der Regen|
+most|die Brücke|
+las|der Wald|
+schronisko|die Berghütte/die Hütte/die Schutzhütte/das Tierheim/die Jugendherberge|
+kijki|die Stöcke/der Stock/der Skistock/die Skistöcke|
+buty narciarskie|der Skischuh/die Skischuhe/die Skistiefel/der Skistiefel|
+wypożyczalnia|der Verleih/die Ausleihe/der Skiverleih|
+bilet|die Fahrkarte/das Ticket|
+przesiadka|das Umsteigen/der Umstieg|
+opóźnienie|die Verspätung|
+korek|der Stau/der Korken|
+rachunek|die Rechnung|
+napiwek|das Trinkgeld|
+kelner|der Kellner/der Ober|
+przystawka|die Vorspeise|
+zazdrosny|eifersüchtig/neidisch|
+nieśmiały|schüchtern|
+szalony|verrückt|
+śliski|rutschig/glatt|
+ostry|scharf|
+obiecać|versprechen|
+obudzić|wecken|
+wyrzucić|wegwerfen/wegschmeißen/rausschmeißen/hinauswerfen/rauswerfen|
+podpisać|unterschreiben/unterzeichnen|
+przymierzyć|anprobieren|
+zatankować|tanken|
