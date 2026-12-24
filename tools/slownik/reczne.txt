@@ -167,7 +167,190 @@ de|Fan|n|m|Fans|kibic,fan
 de|heben|v|||podnosić,podnieść
 de|mitnehmen|v|||zabierać,zabrać ze sobą
 de|nützlich sein|v|||przydać się,przydawać się
+de|alle|o|||wszyscy,wszystkie
+de|weg|o|||precz,nie ma;daleko
+de|stimmen|v|||zgadzać się;głosować
+de|schonen|v|||oszczędzać,chronić
+de|weh|o|||boli,bolący
+de|wahr|a|||prawdziwy
+de|geil|a|||zajebisty,super;napalony
+de|mal|o|||raz,kiedyś;(łagodzi prośbę)
+de|echt|a|||prawdziwy,naprawdę
+de|schlimm|a|||zły,straszny
+de|Schatz|n|m|Schätze|skarb;kochanie
+de|Bock|n|m|Böcke|ochota;kozioł
+de|Bude|n|f|Buden|budka,kanciapa;mieszkanie
+de|umgehen|v|||obchodzić się,traktować;omijać
+de|runter|o|||na dół,w dół
+de|miteinander|o|||ze sobą,razem
+de|unbedingt|o|||koniecznie
+de|regelmäßig|a|||regularny,regularnie
+de|bewusst|a|||świadomy,świadomie
+de|überzeugt|a|||przekonany
+de|unabhängig|a|||niezależny
+de|Erklärung|n|f|Erklärungen|wyjaśnienie;oświadczenie
+de|Vorstellung|n|f|Vorstellungen|wyobrażenie;przedstawienie
+de|Behörde|n|f|Behörden|urząd
+de|Gegensatz|n|m|Gegensätze|przeciwieństwo,kontrast
+de|Leiter|n|f|Leitern|drabina
+de|erfahren|v|||dowiedzieć się,dowiadywać się;doświadczać
+de|befinden|v|||znajdować się
+de|verhalten|v|||zachowywać się
+de|vertragen|v|||znosić,tolerować;godzić się
+de|verlassen|v|||opuszczać,opuścić,zostawić;polegać
+de|treten|v|||kopać;nadepnąć,wejść
+de|fassen|v|||chwytać,złapać;pojąć
+de|sorgen|v|||troszczyć się,dbać;martwić się
+de|kümmern|v|||zajmować się,troszczyć się
+de|genießen|v|||cieszyć się,rozkoszować się
+de|heiraten|v|||wziąć ślub,ożenić się,wyjść za mąż
+de|Annahme|n|f|Annahmen|przypuszczenie;przyjęcie
+de|Anlage|n|f|Anlagen|załącznik;instalacja,obiekt;inwestycja
+de|Wahnsinn|n|m||szaleństwo,obłęd
+de|Überblick|n|m|Überblicke|przegląd,orientacja
+de|Verfassung|n|f|Verfassungen|konstytucja;samopoczucie,stan
+de|locker|a|||luźny,wyluzowany
+de|Mist|n|m||cholera,kicha;gnój
+de|fein|a|||delikatny,drobny;świetnie
+de|spannen|v|||napinać,naciągać
+de|spannend|a|||ciekawy,trzymający w napięciu
+de|richten|v|||kierować;naprawiać
+de|treiben|v|||uprawiać,robić;pędzić,gnać
+de|einrichten|v|||urządzać,urządzić;założyć
+de|vorgehen|v|||postępować;iść naprzód
+de|anlegen|v|||zakładać;inwestować
+de|angehen|v|||dotyczyć;włączać się
+de|ausziehen|v|||zdejmować,rozbierać;wyprowadzać się
+de|anziehen|v|||zakładać,ubierać;przyciągać
+de|übergeben|v|||przekazywać,przekazać;wymiotować
+de|schick|a|||elegancki,szykowny
+de|träge|a|||ospały,leniwy
+de|einander|o|||siebie nawzajem,sobie
+de|Studium|n|n|Studien|studia
+de|möglicherweise|o|||być może
+de|platz|o|||miejsce;(do psa) waruj
+de|Platz|n|m|Plätze|miejsce;plac
+de|Test|n|m|Tests|test
+de|wecken|v|||budzić,obudzić
+de|wegwerfen|v|||wyrzucać,wyrzucić
+de|tanken|v|||tankować,zatankować
+de|Verleih|n|m|Verleihe|wypożyczalnia
+de|Umstieg|n|m|Umstiege|przesiadka
+de|Umsteigen|n|n||przesiadka,przesiadanie się
+de|Bezug|n|m|Bezüge|poszewka;odniesienie
+de|Stock|n|m|Stöcke|kij,kijek,laska;piętro
+de|Skistock|n|m|Skistöcke|kijek narciarski
+de|Kumpel|n|m|Kumpels|kumpel,koleś
+de|zuhören|v|||słuchać,przysłuchiwać się
+de|zugucken|v|||przyglądać się,patrzeć
+de|Vermutung|n|f|Vermutungen|przypuszczenie
+de|Voraussetzung|n|f|Voraussetzungen|warunek,założenie
+de|rauswerfen|v|||wyrzucać,wyrzucić
+de|hinauswerfen|v|||wyrzucać,wyrzucić
+de|versichern|v|||zapewniać,zapewnić;ubezpieczać
+de|umkommen|v|||zginąć,ginąć
+de|durchgehen|v|||przechodzić,przejść
+de|weggehen|v|||odchodzić,odejść,wychodzić
+de|nachschauen|v|||sprawdzić,sprawdzać
+de|verletzt|a|||ranny,kontuzjowany
+de|Management|n|n|Managements|zarządzanie
+de|Set|n|n|Sets|zestaw,komplet
+de|Prüfungsphase|n|f|Prüfungsphasen|sesja,sesja egzaminacyjna
+de|später|o|||później,potem
+de|älter|a|||starszy
+de|fertig machen|v|||skończyć,dokończyć
 # ---------- kolejność tłumaczeń z polskiego ----------
+pl|wszyscy|alle
+pl|przyjść|kommen,vorbeikommen
+pl|wyrzucić|wegwerfen,rauswerfen,hinauswerfen
+pl|wyrzucać|wegwerfen,rauswerfen,hinauswerfen
+pl|zatankować|tanken
+pl|tankować|tanken
+pl|wypożyczalnia|Verleih
+pl|przesiadka|Umsteigen,Umstieg
+pl|kijek|Stock,Skistock
+pl|kij|Stock
+pl|obudzić|wecken
+pl|budzić|wecken
+pl|konkurs|Wettbewerb,Ausschreibung
+pl|jedyny|einzig
+pl|kolega|Kollege,Freund,Kumpel
+pl|koleś|Typ,Kumpel,Kerl
+pl|obejrzeć|ansehen,anschauen
+pl|oglądać|ansehen,anschauen,betrachten
+pl|skończyć|beenden,fertig machen,aufhören
+pl|zakończyć|beenden,abschließen
+pl|północ|Norden,Mitternacht
+pl|południe|Süden,Mittag
+pl|wschód|Osten
+pl|starać się|bemühen,versuchen
+pl|kawałek|Stück
+pl|prosto|geradeaus,gerade
+pl|rak|Krebs
+pl|śmieci|Müll,Abfall
+pl|dół|Loch,Grube
+pl|na dół|runter,nach unten
+pl|uczelnia|Hochschule,Universität
+pl|właściciel|Besitzer,Eigentümer,Vermieter
+pl|zapewnić|sichern,versichern
+pl|auto|Auto,Wagen
+pl|maj|Mai
+pl|dostawać|bekommen,kriegen,erhalten
+pl|zjeść|essen,aufessen
+pl|ślub|Hochzeit,Trauung
+pl|lek|Medikament,Medizin
+pl|lekarstwo|Medikament,Medizin
+pl|starszy|älter
+pl|trafić|treffen,finden
+pl|zarządzanie|Management,Verwaltung
+pl|wyobrazić sobie|vorstellen
+pl|bawić się|spielen,feiern
+pl|zginąć|umkommen,sterben
+pl|usunąć|entfernen,löschen
+pl|stracić|verlieren
+pl|tracić|verlieren
+pl|sesja|Prüfungsphase,Sitzung
+pl|żal|Bedauern,Trauer
+pl|przejść|durchgehen,überqueren
+pl|przechodzić|durchgehen,überqueren
+pl|zestaw|Set,Satz
+pl|spodziewać się|erwarten
+pl|ładnie|schön
+pl|pomyśleć|denken,nachdenken
+pl|umierać|sterben
+pl|umrzeć|sterben
+pl|powieść|Roman
+pl|waga|Gewicht,Waage
+pl|zabijać|töten,umbringen
+pl|dotrzeć|ankommen,erreichen
+pl|wytłumaczyć|erklären,erläutern
+pl|tłumaczyć|übersetzen,erklären
+pl|pozbyć się|loswerden
+pl|brzeg|Ufer,Rand
+pl|opuścić|verlassen,auslassen
+pl|jeździć|fahren
+pl|jechać|fahren
+pl|wydarzyć się|passieren,ereignen
+pl|zdarzyć się|passieren,ereignen
+pl|padać|regnen
+pl|wino|Wein
+pl|uciec|weglaufen,fliehen,abhauen
+pl|uciekać|weglaufen,fliehen,abhauen
+pl|cholernie|verdammt
+pl|ranny|verletzt
+pl|być|sein
+pl|ten|dieser,der
+pl|się|sich
+pl|żywność|Lebensmittel
+pl|odejść|weggehen,gehen
+pl|zdobyć|bekommen,erobern
+pl|przeżyć|erleben,überleben
+pl|zwiedzać|besichtigen
+pl|zwiedzić|besichtigen
+pl|poprosić|bitten
+pl|pocieszyć|trösten
+pl|sprawdzić|prüfen,nachschauen,überprüfen
+pl|potem|dann,danach,später
 pl|nadzieja|Hoffnung
 pl|my|wir
 pl|ktoś|jemand
@@ -241,7 +424,6 @@ pl|działać|funktionieren,wirken
 pl|kaucja|Kaution,Pfand
 pl|karnet|Skipass,Dauerkarte,Abo
 pl|ważny|wichtig,gültig
-pl|jechać|fahren
 pl|podnieść|aufheben,heben,erhöhen
 pl|podnosić|aufheben,heben,erhöhen
 pl|umówić|vereinbaren,verabreden

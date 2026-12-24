@@ -163,6 +163,13 @@ czest = {w: zf(re.sub(r'^sich ', '', w), 'de') for w in H}
 for w, h in H.items():
     for z in h['zn']: z[0] = sorted(z[0], key=lambda t: -(min(PARY[t][w], 5) + zf(t, 'pl')))[:4]
     if w not in SICH: h['zn'].sort(key=lambda z: -max(min(PARY[t][w], 5) + .6 * zf(t, 'pl') for t in z[0]) if z[0] else 0)
+    # to samo polskie słowo tylko raz: w pierwszym znaczeniu, w którym się pojawia
+    byly = {}
+    for z in h['zn']:
+        z[0] = list(dict.fromkeys(z[0])); pow_ = [t for t in z[0] if t in byly]
+        if pow_ and len(pow_) == len(z[0]): byly[pow_[0]][1] += [x for x in z[1] if x not in byly[pow_[0]][1]]
+        z[0] = [t for t in z[0] if t not in byly]
+        for t in z[0]: byly[t] = z
     h['zn'] = [z for z in h['zn'] if z[0]][:5]
 H = {w: h for w, h in H.items() if h['zn']}
 for p, l in RECZNE_PL.items():
