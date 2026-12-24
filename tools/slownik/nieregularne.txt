@@ -1,0 +1,122 @@
+# bezokolicznik i formy nieregularne (er-forma, Präteritum, Partizip II); przedrostki dokłada build.py
+backen backt bäckt backte gebacken
+beginnen begann begannen begonnen
+beißen beißt biss bissen gebissen
+biegen bog bogen gebogen
+bieten bot boten geboten
+binden band banden gebunden
+bitten bat baten gebeten
+blasen bläst blies geblasen
+bleiben blieb blieben geblieben
+braten brät briet gebraten
+brechen bricht brichst brach brachen gebrochen
+brennen brannte brannten gebrannt
+bringen brachte brachten gebracht
+denken dachte dachten gedacht
+dürfen darf darfst durfte durften gedurft
+essen isst iss aß aßen gegessen
+fahren fährt fährst fuhr fuhren gefahren
+fallen fällt fällst fiel fielen gefallen
+fangen fängt fing fingen gefangen
+finden fand fanden gefunden
+fliegen flog flogen geflogen
+fliehen floh flohen geflohen
+fließen floss flossen geflossen
+fressen frisst fraß gefressen
+frieren fror gefroren
+geben gibt gibst gab gaben gegeben
+gehen geht gehst ging gingen gegangen
+gelingen gelang gelungen
+gelten gilt galt galten gegolten
+genießen genoss genossen
+geschehen geschieht geschah
+gewinnen gewann gewannen gewonnen
+gießen goss gegossen
+graben gräbt grub gegraben
+greifen griff griffen gegriffen
+haben hat hast hatte hatten gehabt
+halten hält hältst hielt hielten gehalten
+hängen hing hingen gehangen
+heben hob hoben gehoben
+heißen heißt hieß hießen geheißen
+helfen hilft hilfst half halfen geholfen
+kennen kannte kannten gekannt
+klingen klang klangen geklungen
+kommen kam kamen gekommen
+können kann kannst konnte konnten gekonnt
+kriechen kroch gekrochen
+laden lädt lud luden geladen
+lassen lässt ließ ließen gelassen
+laufen läuft läufst lief liefen gelaufen
+leiden litt litten gelitten
+leihen lieh liehen geliehen
+lesen liest las lasen gelesen
+liegen lag lagen gelegen
+lügen log gelogen
+meiden mied gemieden
+messen misst maß gemessen
+mögen mag magst mochte mochten gemocht
+müssen muss musst musste mussten gemusst
+nehmen nimmt nimmst nahm nahmen genommen
+nennen nannte nannten genannt
+pfeifen pfiff gepfiffen
+raten rät riet geraten
+reiben rieb gerieben
+reißen riss rissen gerissen
+reiten ritt geritten
+rennen rannte gerannt
+riechen roch gerochen
+rufen rief riefen gerufen
+saufen säuft soff gesoffen
+schaffen schuf geschaffen
+scheinen schien schienen geschienen
+schieben schob schoben geschoben
+schießen schoss geschossen
+schlafen schläft schlief schliefen geschlafen
+schlagen schlägt schlug schlugen geschlagen
+schließen schloss schlossen geschlossen
+schmeißen schmiss geschmissen
+schmelzen schmilzt schmolz geschmolzen
+schneiden schnitt schnitten geschnitten
+schreiben schrieb schrieben geschrieben
+schreien schrie geschrien
+schweigen schwieg geschwiegen
+schwimmen schwamm geschwommen
+sehen sieht siehst sah sahen gesehen
+sein bin bist ist sind seid war waren gewesen
+senden sandte gesandt
+singen sang sangen gesungen
+sinken sank sanken gesunken
+sitzen saß saßen gesessen
+sprechen spricht sprichst sprach sprachen gesprochen
+springen sprang sprangen gesprungen
+stechen sticht stach gestochen
+stehen stand standen gestanden
+stehlen stiehlt stahl gestohlen
+steigen stieg stiegen gestiegen
+sterben stirbt starb starben gestorben
+stinken stank gestunken
+stoßen stößt stieß gestoßen
+streichen strich gestrichen
+streiten stritt gestritten
+tragen trägt trägst trug trugen getragen
+treffen trifft triffst traf trafen getroffen
+treiben trieb trieben getrieben
+treten tritt trat traten getreten
+trinken trank tranken getrunken
+tun tut tat taten getan
+vergessen vergisst vergaß vergaßen vergessen
+verlieren verlor verloren
+verzeihen verzieh verziehen
+wachsen wächst wuchs gewachsen
+waschen wäscht wusch gewaschen
+weisen wies wiesen gewiesen
+wenden wandte gewandt
+werben wirbt warb geworben
+werden wird wirst wurde wurden geworden
+werfen wirft wirfst warf warfen geworfen
+wiegen wog gewogen
+wissen weiß weißt wusste wussten gewusst
+wollen will willst wollte wollten gewollt
+ziehen zog zogen gezogen
+zwingen zwang gezwungen
