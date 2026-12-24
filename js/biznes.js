@@ -358,18 +358,21 @@ function sghHome(){
     `<details class="card"><summary>Jak wygląda egzamin</summary><p>${esc(f.note)}</p>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details><button class="btn wide" id="modeback">Wróć do niemieckiego codziennego</button>`;
 }
 /* kategoria otwiera listę przykładów; losowanie jest przyciskiem na tej liście, nigdy od razu po wejściu */
-function sghPart(kind){
+function sghCzesci(){
   const lv=sghLv(), b=`biznes/${lv}`, r=(k,t,d)=>[`${b}/${k}`,t,d];
-  const T={
+  return {
     ustna:['Część ustna','Wybierz rodzaj, potem konkretny przykład.',
       [[`${b}/auto`,'Autoprezentacja','Ułóż swoją i przećwicz'],...(lv==='lic'?[r('prasa','Tekst prasowy','Przeczytaj, zrelacjonuj i omów')]:[]),r('tematy',lv==='lic'?'Temat z programu':'Pytanie problemowe',E.topics.length+' tematów gospodarczych'),...(lv==='mgr'?[r('tlum','Tłumaczenie','Z polskiego na niemiecki')]:[])]],
     pisemna:['Część pisemna','Wybierz rodzaj, potem konkretny przykład.',
       [r('luki','Luki w tekście','10 luk, 15 słów do wyboru'),r('stresz','Streszczenie','Polski artykuł, niemiecki tekst'),r('pisma','Pisma',lv==='lic'?'Anfrage, Angebot i Mängelrüge':'Anfrage, Angebot, Mängelrüge, Lieferverzug i inne'),[`${b}/proba`,'Próbny egzamin','Całość na czas, jeśli masz ochotę']]],
     slucha:['Słuchanie','Wybierz rodzaj, potem konkretny przykład.',
       [r('sluch','Zadania ze słuchania','Nagranie i pytania'),[`${b}/nagr`,'Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami i Twoje własne mp3'],['radio','Radio','Krótkie audycje Deutschlandfunk']]]
-  }[kind];
-  view.innerHTML=head(T[0],T[1],'sghstart')+`<div class="list">${T[2].map(([h,t,d])=>ptile('#/'+h,t,d)).join('')}</div>`;
+  };
 }
+const czescLista=T=>`<div class="list">${T[2].map(([h,t,d])=>ptile('#/'+h,t,d)).join('')}</div>`;
+function sghPart(kind){ const T=sghCzesci()[kind]; view.innerHTML=head(T[0],T[1],'egzamin')+czescLista(T); }
+/* @@EGZAMIN: zakładka z wszystkimi zadaniami egzaminu, w trzech częściach */
+function sghEgzamin(){ view.innerHTML=head('Egzamin',esc(E.formats[sghLv()].name)+': wybierz zadanie.')+Object.values(sghCzesci()).map(T=>`<h2 class="sec">${T[0]}</h2>`+czescLista(T)).join(''); }
 /* @@ARTICLES: Artykuły w części ogólnej: czytanie z dotykaniem słów, słuchanie, pytania z odpowiedziami */
 const ART_GRUPY=[['Góry i pogoda',/berg|ski|wander|wetter|winter|alp|hütte|seilbahn|gór/i],['W drodze',/bus|bahn|zug|züge|zugs|park|rad|brücke|straße|\bE-Bike|elektrobus/i],['Miasto i ludzie',/./]];
 const ART_IK={'Góry i pogoda':'mount','W drodze':'bus','Miasto i ludzie':'people'};
@@ -396,7 +399,7 @@ function artykuly(){
   $$('.dgr').forEach(x=>x.ontoggle=()=>x.open?otwarteArt.add(x.dataset.g):otwarteArt.delete(x.dataset.g));
 }
 ROUTES.artykuly=(k,id)=>k==='czytaj'?artykul(id):{luki:gapsView,stresz:summaryView,tlum:translView}[k]&&id?({luki:gapsView,stresz:summaryView,tlum:translView}[k])('og',id):artykuly();
-ROUTES.sghstart=sghHome; ROUTES.ustna=()=>sghPart('ustna'); ROUTES.pisemna=()=>sghPart('pisemna'); ROUTES.slucha=()=>sghPart('slucha');
+ROUTES.sghstart=sghHome; ROUTES.egzamin=()=>S.mode==='sgh'?sghEgzamin():location.replace('#/biznes'); ROUTES.ustna=()=>sghPart('ustna'); ROUTES.pisemna=()=>sghPart('pisemna'); ROUTES.slucha=()=>sghPart('slucha');
 /* „wróć” z podstrony egzaminu prowadzi do właściwej części, nie do starego spisu */
 const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
 document.addEventListener('click',e=>{

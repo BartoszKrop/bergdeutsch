@@ -626,3 +626,25 @@ details.card details>summary{padding:10px 0;min-height:44px}.words li.phgroup{gr
 .today a[data-sopen]{display:inline-block;padding:12px 10px;margin:-12px -10px}
 .ph.exh .back{color:var(--ink)}
 .note:empty{display:none}::placeholder{color:var(--mut);opacity:.85}
+
+/* @@NAV-DODAJ: „Dodaj” na środku dolnego paska, wyróżnione */
+#nav a.tab[data-id=dodaj] svg{background:var(--acc);color:var(--card);border-radius:8px;width:34px;height:24px;padding:2px 7px;box-sizing:border-box}
+body.typing.znav #nav{visibility:visible}
+/* @@CSS-RUCH: reakcje na dotyk i wejścia elementów; ekrany i fiszki animuje js/ruch.js. Bez transform na przodkach przycisków fixed */
+.kopia{position:fixed;margin:0;z-index:15;pointer-events:none;overflow:hidden;backface-visibility:hidden}
+html{overflow-x:clip}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.tile,.opts button,#nav svg,#umlbar button,.switch input{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,color .2s,opacity .2s}
+  .btn:active,.opts button:active,#umlbar button:active{transform:scale(.96)}
+  .menu .tile:active,.tiles3 .tile:active{transform:scale(.97)}.list .tile:active{transform:none;background:color-mix(in srgb,var(--acc) 7%,transparent)}
+  #nav a.tab:active svg{transform:scale(.86)}#nav a.tab.on svg{animation:puls .32s cubic-bezier(.3,1.6,.5,1)}
+  .right{animation:puls .32s cubic-bezier(.3,1.6,.5,1)}.wrong{animation:drgnij .3s ease-out}
+  #fb .verdict{animation:wjazd .26s cubic-bezier(.2,.8,.2,1)}
+  #pop:not([hidden]),#snack{animation:wjazd .24s cubic-bezier(.2,.8,.2,1)}#login{animation:fadein .2s}
+  .grades{animation:fadein .2s .12s backwards}
+  details[open]>:not(summary){animation:fadein .22s}
+  .progress i,#goalbar{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes puls{from{transform:scale(.88)}}
+@keyframes drgnij{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes wjazd{from{opacity:0;transform:translateY(12px)}}

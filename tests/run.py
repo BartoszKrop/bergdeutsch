@@ -59,11 +59,11 @@ RADIO = 'cb(' + json.dumps({'results': [
 class App:
     """Świeża przeglądarka z profilem testowym; zbiera błędy strony i konsoli."""
 
-    def __init__(self, browser, url, save=None, login=True, width=390, height=844, scheme='light', profiles=PROFILE, mode='ogolny'):
+    def __init__(self, browser, url, save=None, login=True, width=390, height=844, scheme='light', profiles=PROFILE, mode='ogolny', ruch=False):
         self.url = url
         self.errors = []
         if mode: save = dict(save or {}, mode=mode)
-        self.ctx = browser.new_context(viewport={'width': width, 'height': height}, color_scheme=scheme,
+        self.ctx = browser.new_context(viewport={'width': width, 'height': height}, color_scheme=scheme, reduced_motion='no-preference' if ruch else 'reduce',  # pomiary bez animacji
                                        service_workers='block',
                                        # po 21 start pokazuje „Ostatnią szansę”; późnym wieczorem testy biorą strefę z wcześniejszą godziną
                                        timezone_id='America/New_York' if datetime.datetime.now().hour >= 20 else None)
@@ -149,6 +149,18 @@ def fiszki(new):
     app.page.wait_for_timeout(300)
     assert app.js('Object.keys(S.srs).length') == 3, 'postęp nie przetrwał odświeżenia'
     return app
+
+
+@scenario
+def fiszki_na_glos(new):
+    """przód czytany po polsku, tył po niemiecku; bez pisania karta z etapu pisania jest zwykłą fiszką"""
+    app = new(ruch=True); app.js("window.CZYT=[]; tts=(t,s,e,l)=>CZYT.push([l,t]); S.rev=true; const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs={[w.id]:{ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,due:1}}; save(); go('fiszki/due')"); app.page.wait_for_timeout(100)
+    assert app.page.locator('#writebox').count() == 1 and app.js("CZYT.map(x=>x[0])") == ['pl-PL']
+    app.js("document.querySelector('#bezp').click()"); assert app.page.locator('#flash').count() == 1 and app.js("CZYT.at(-1)[0]") == 'pl-PL'
+    app.click('#flash'); assert app.js("CZYT.at(-1)") == ['de-DE', 'das Portemonnaie']
+    app.page.wait_for_timeout(500); assert app.page.locator('.kopia').count() == 0
+    r = app.page.locator('#flash').bounding_box(); m = app.page.mouse; y = r['y'] + 20; m.move(200, y); m.down(); m.move(330, y, steps=4); m.up()
+    assert app.js("Object.values(S.srs)[0].ivl") > 3
 
 
 @scenario
@@ -669,16 +681,17 @@ def fill_gaps(app, answers):
 def nawigacja(new):
     app = new()
     visible = "[...document.querySelectorAll('#nav a')].filter(a=>a.offsetParent).map(a=>a.dataset.id)"
-    assert app.js(visible) == ['start', 'ucz', 'gramatyka', 'mow', 'gry']
+    assert app.js(visible) == ['start', 'ucz', 'dodaj', 'gramatyka', 'gry']
     # każda trasa w najwyżej 2 stuknięciach od dowolnego ekranu
     reach = set()
     app.click('#avatar')
     assert app.js("location.hash") == '#/profil'
     reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {'profil'}
-    for tab in ['start', 'ucz', 'gramatyka', 'mow', 'gry']:
-        app.click(f'#nav a[data-id={tab}]')
+    for tab in ['start', 'ucz', 'dodaj', 'gramatyka', 'gry', 'mow']:
+        app.click('#nav a[data-id=ucz]' if tab == 'mow' else f'#nav a[data-id={tab}]')
+        if tab == 'mow': app.click('#view a[href="#/mow"]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -686,13 +699,15 @@ def nawigacja(new):
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['gramatyka']
     app.click('#nav a[data-id=ucz]')
     items = app.js("[...document.querySelectorAll('#view .menu a')].map(a=>a.getAttribute('href'))")
-    assert '#/slowka' in items and '#/dodaj' in items and '#/biznes' not in items, items
+    assert '#/slowka' in items and '#/mow' in items and '#/biznes' not in items, items
     wide = new(width=1280, height=900)
     wide.go('dialogi'); widac = wide.js(visible); assert 'profil' in str(widac) and 'dyktando' in str(widac) and 'slowka' not in str(widac), widac
-    wide.go('profil'); assert wide.js(visible) == ['start', 'ucz', 'gramatyka', 'mow', 'gry', 'profil'] and not wide.page.locator('.ph .back').is_visible(), wide.js(visible)
-    wide.click('#modechip'); r = wide.js("[...document.querySelectorAll('#login [data-m]')].map(b=>[b.offsetWidth, b.querySelector('small').offsetTop-b.firstChild.parentNode.offsetTop, b.offsetHeight])")
+    wide.go('profil'); assert wide.js(visible) == ['start', 'ucz', 'dodaj', 'gramatyka', 'gry', 'profil'] and not wide.page.locator('.ph .back').is_visible(), wide.js(visible)
+    wide.js('pickMode(false)'); r = wide.js("[...document.querySelectorAll('#login [data-m]')].map(b=>[b.offsetWidth, b.querySelector('small').offsetTop-b.firstChild.parentNode.offsetTop, b.offsetHeight])")
     assert r[0][0] == r[1][0] and all(h > 60 for _, _, h in r), r
     wide.click('#mclose')
+    wide.js("S.sghLv='lic'"); wide.click('#modechip'); assert wide.js('S.mode') == 'sgh' and wide.page.locator('#login').count() == 0  # od razu drugi tryb
+    wide.js("document.querySelector('#avatar').click()"); wide.page.wait_for_timeout(100); wide.click('#modechip'); assert wide.js('S.mode') == 'ogolny'
     wide.go('slowka'); widac = str(wide.js(visible)); assert 'dodaj' in widac and 'dyktando' not in widac, widac
     wide.go('gramatyka/przypadki/powtorka/wybor'); wide.page.keyboard.press('2'); wide.page.wait_for_selector('#fb')
     b = wide.page.locator('#fb .btn.primary').bounding_box(); assert b['y'] < 760, b
@@ -1393,7 +1408,9 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
     assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.js("document.querySelector('.logo').textContent")
-    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','ustna','pisemna','slucha','gramatyka','ucz']
+    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','egzamin','dodaj','gramatyka','ucz']
+    app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='egzamin'
+    app.go('ucz'); assert app.page.locator('#view a.tile[href="#/mow"]').count()==1; app.go('sghstart')
     assert app.page.locator('#lvseg').count()==0
     assert app.page.locator('#view a.ptile').count()==3
     app.go('start'); app.page.wait_for_timeout(200); assert 'sghstart' in app.js('location.hash')
@@ -1407,7 +1424,7 @@ def tryb_nauki(new):
     app.go('ustna'); assert app.page.locator('#view a.ptile[href$="/tlum"]').count()==1
     app.go('profil')
     assert '⇄' in app.text('#modechip')
-    app.go('sghstart'); app.click('#modeback'); app.click('#login [data-m=ogolny]')
+    app.go('sghstart'); app.click('#modeback')
     assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=gramatyka]').count()==1
     assert 'Bergdeutsch' in app.js("document.querySelector('.logo').textContent")
     app.page.reload(); app.page.wait_for_selector('#view h1')
