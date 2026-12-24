@@ -297,7 +297,7 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 Zrobione od razu: polski w polu dodawania, pary i zestawy bez wybierania separatora, limit tłumacza, synonimy, umlauty i końcówki w ocenie, własne słówka pierwsze w nowych, bez podwójnych w „Moich”.
 
 Słówka:
-- [x] 2026-12-24 Wspólny słownik (`js/baza.js`): każde sprawdzone słowo z synonimami i zdaniem zostaje w bazie dla wszystkich.
+- [x] 2026-12-24 Wspólny słownik (zastąpiony przez `js/wspolne.js`, zadanie S5): każde sprawdzone słowo z synonimami i zdaniem zostaje w bazie dla wszystkich.
 - [ ] R1. Zdanie przykładowe: krótkie zdania z de.wiktionary już się dopisują, gdy są. Zostaje: sprawdzić na 30 słowach, czy są codzienne, i dodać tłumaczenie zdania.
 - [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
 - [ ] R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
@@ -308,7 +308,7 @@ Słówka:
 Układ i wygląd:
 - [ ] R7. Niższy nagłówek na podstronach: tytuł i góry zajmują ok. 220–270 px z 844, treść zaczyna się za nisko. Pełna scena tylko na starcie i w zakładkach.
 - [ ] R8. Start: „Test dnia” jest dwa razy (linia stanu i kafel).
-- [ ] R9. Słówka: „Dodaj” na górze ekranu, obok Powtórek; dziś trzeba wejść w Moje albo w osobny kafel.
+- [x] 2026-12-24 R9. Słówka: „Dodaj” na górze ekranu, obok Powtórek; dziś trzeba wejść w Moje albo w osobny kafel.
 - [ ] R10. Jeden wzór listy: Dialogi i Artykuły mają wiersze po 80 px bez ikon, reszta list ma ikony i podpis.
 - [ ] R11. Wysokość kafli w Ucz się i Mów: 7 i 11 kafli to ponad ekran. Lista jak na komputerze zmieści wszystko.
 - [ ] R12. Małe cele dotykowe: „zmień” na starcie (18 px), linia o teście (24 px), „Ćwicz zdania” i „Mój zestaw” (32 px).
@@ -323,10 +323,10 @@ Nauka:
 
 - [x] 2026-12-24 S1. `[opus]` `tools/slownik/`: budowa paczki `data/slownik/` z FreeDict, german-nouns i OpenThesaurus; ranking znaczeń, potwierdzone synonimy, formy → lematy, licencje. Paczka ma 1,5 MB po kompresji (z polskim indeksem i formami).
 - [x] 2026-12-24 S2. `[opus]` `tests/slownik.json` (ok. 200 przypadków) i wynik w `tests/run.py`. Robić razem z S1, przed zmianą apki.
-- [ ] S3. `[opus]` `js/slownik.js`: najpierw paczka, sieć tylko przy braku; słówko pamięta wybrane znaczenie; mała litera nie przesądza o czasowniku (reihen → die Reihe).
-- [ ] S4. `[sonnet high]` Podpowiedzi w trakcie pisania, w obu językach, dotknięcie dodaje.
-- [ ] S5. `[opus]` Supabase: wspólne uzupełnienia i lista braków zamiast pamięci zapytań (tabele są gotowe).
-- [ ] S6. `[sonnet high]` Zdania: najpierw z treści apki, z tłumaczeniem i nagraniem.
+- [x] 2026-12-24 S3. `[opus]` `js/slownik.js`: najpierw paczka, sieć tylko przy braku; słówko pamięta wybrane znaczenie; mała litera nie przesądza o czasowniku (reihen → die Reihe).
+- [x] 2026-12-24 S4. `[sonnet high]` Podpowiedzi w trakcie pisania, w obu językach, dotknięcie dodaje.
+- [x] 2026-12-24 S5. `[opus]` Supabase: wspólne uzupełnienia i lista braków zamiast pamięci zapytań (tabele są gotowe).
+- [x] 2026-12-24 S6. `[sonnet high]` Zdania: najpierw z treści apki, z tłumaczeniem i nagraniem.
 - [ ] S7. `[opus]` Uzupełnienie: zrzut pl.wiktionary i lista z `slownik_braki`; partia 3000 najczęstszych słów ze zdaniem i opisem znaczenia, przejrzana.
 
 ## O. Niemiecki biznesowy i egzaminy SGH

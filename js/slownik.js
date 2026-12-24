@@ -218,5 +218,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     }catch(e){ siec=false; }
     return {siec,lista:[...moje,...zdalne.filter(x=>!moje.some(m=>low(m.de)===low(x.de)))].slice(0,6)};
   }
-  Object.assign(window,{slowo,zPolskiego,szukajP,zPaczki,synDla,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
+  /* zdania z Wikisłownika dla słów, których zdania nie ma w apce: [tytuły] → Map tytuł → zdanie */
+  async function zdaniaWiki(t){ const o=new Map(); t=t.slice(0,20); try{ (await hasla(t)).forEach((l,i)=>{ const e=l.find(e=>!e.forma&&e.ex); if(e) o.set(t[i],e.ex); }); }catch(e){} return o; }
+  Object.assign(window,{zdaniaWiki,slowo,zPolskiego,szukajP,zPaczki,synDla,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
 })();

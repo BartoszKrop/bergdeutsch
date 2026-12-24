@@ -89,6 +89,12 @@ const PACZKA=(()=>{
     for(const x of PL.values()){ if(x.f<2.5) continue; const d=odl(kp,bezOg(x.p),1); if(d<=1){ const y=polskie(x.p)[0]; if(y) out.push([{...y,typ:'literowka',jak:x.p,pewne:false},x.f-d*3+(polski?2:0)-1+(bezOg(x.p)[0]===kp[0]?1.5:0)]); } }
     return out.sort((a,b)=>b[1]-a[1]).slice(0,5).map(([y,s])=>({...y,p:s}));
   }
+  /* formy('gehen') → funkcja: czy słowo z tekstu (ging, gegangen) należy do tego hasła; rozstrzyga najlepszy odczyt, więc „schönen” to schön, nie schönen */
+  function formy(goly,rzecz){ const k=low(goly), t=TDE.get(k), mn=low(t&&t.mn||(DE.get(k)||[]).find(h=>!!rzecz===(h.pos==='n'))?.mn||''), r0=low(rdzen3(k));
+    return s=>{ const x=low(s); if(rzecz&&!/^[A-ZÄÖÜ]/.test(s)) return false; if(x===k||rzecz&&x===mn) return true;
+      const f=FORMY.get(x); if(f?!f.split(',').includes(goly):!x.startsWith(r0)&&bezUml(x).slice(0,3)!==bezUml(r0)) return false; if(!f&&rzecz) return false;
+      const b=niemieckie(rzecz?s:x)[0]; return !!b&&low(b.title)===k&&(b.pos==='n')===!!rzecz; }; }
+  const rdzen3=s=>s.slice(0,3);
   const OGON=/[ąćęłńóśźż]/i;
   function szukaj(q,tylkoPewne){
     q=String(q||'').trim().slice(0,80).replace(/[.,!?;:]+$/,'').replace(/\s+/g,' '); if(q.length<2) return [];
@@ -122,7 +128,7 @@ const PACZKA=(()=>{
     const reszta=[...de,...pl].sort((a,b)=>b[1]-a[1]).slice(0,n*2).map(([f])=>f()).filter(Boolean);
     return bez([...pelne,...reszta],n);
   }
-  return {wczytaj,talie,wspolne,zna,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
+  return {wczytaj,talie,wspolne,zna,formy,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
 })();
 /* @@PACZKA-SIEC: pobranie danych. Jedna wspólna obietnica; po błędzie następne wywołanie próbuje znowu.
    PACZKA_CZEKAJ() to samo, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.

@@ -27,15 +27,20 @@
   const fit=(de,pl)=>/^[A-ZÄÖÜ]/.test(goly(de))&&!/^(der|die|das) /.test(de)?pl:pl.charAt(0).toLowerCase()+pl.slice(1);
   function wstaw(de,pl='',ex=''){ if(S.gone) delete S.gone[low(de)]; addCustom(de,pl,ex); return S.custom.find(w=>low(w.de)===low(de)); }
   /* słowo z talii apki: nie tworzymy drugiego, tylko trafia do „Moich” */
-  function zTalii(k){ const w=S.custom.find(x=>low(x.de)===low(k.de))||(wstaw(k.de,k.pl,(k.ex||'').replace(/[\[\]]/g,''))); if(w){ if(k.plural) w.plural=k.plural; w.expl||=k.expl; } save(); return w; }
+  function zTalii(k){ const w=S.custom.find(x=>low(x.de)===low(k.de))||(wstaw(k.de,k.pl,(k.ex||'').replace(/[\[\]]/g,''))); if(w){ if(k.plural) w.plural=k.plural; if(k.ex&&w.ex.replace(/[\[\]]/g,'')===k.ex.replace(/[\[\]]/g,'')) w.ex=k.ex; w.expl||=k.expl; } save(); return w; }
   const zLuka=(ex,de)=>{ const g=goly(de).replace(/^sich /,''), k=ex.toLowerCase().indexOf(g.toLowerCase()); return k<0?ex:ex.slice(0,k)+'['+ex.slice(k,k+g.length)+']'+ex.slice(k+g.length); };
   const dopisz=(n,r)=>{ if(r.syn?.length) n.syn=r.syn.filter(x=>typeof x==='string').slice(0,5); if(!n.ex&&typeof r.ex==='string'&&r.ex) n.ex=zLuka(r.ex,n.de); };
+  /* zdanie: najpierw z apki, z polskim tłumaczeniem (js/zdania.js), potem w tle z Wikisłownika; własnego nie ruszamy */
+  const zApki=w=>{ if(w.ex||!w.de) return false; const z=zdanieDo(w.de,w.pl); if(z){ w.ex=z.ex; w.expl=z.expl; } return !!z; };
+  let bezZdania=[], tz=null;
+  const zSieci=w=>{ if(w.ex||/\s/.test(goly(w.de).replace(/^sich /,''))) return; bezZdania.push(w.id); clearTimeout(tz); tz=setTimeout(async()=>{ const l=bezZdania.splice(0,20).map(poId).filter(w=>w&&!w.ex), t=w=>goly(w.de).replace(/^sich /,''); if(!l.length||navigator.onLine===false) return;
+    const m=await zdaniaWiki(l.map(t)); let n=0; l.forEach(w=>{ const ex=m.get(t(w)); if(ex&&!w.ex&&poId(w.id)===w){ w.ex=zLuka(ex,w.de); n++; } }); if(n) save(); if(bezZdania.length) zSieci({id:bezZdania.pop(),de:'x'}); },1500); };
   /* wynik słownika (kształt ze slowo() i szukajP()) → słówko użytkownika; alts = inne możliwości pod słówkiem */
   function dodajWynik(x,{wpisane='',f='',alts=x.alts||[]}={}){
     const inne=alts.filter(a=>a?.de&&low(a.de)!==low(x.de)).slice(0,3), jest=S.custom.find(w=>low(w.de)===low(x.de));
     if(jest){ if(f) jest.f=f; if(!jest.pl&&x.pl) jest.pl=x.pl; info.set(jest.id,{note:f?'już było, teraz w folderze '+folderName(f):'już było',alts:inne,byl:true}); naGore(jest); save(); return jest; }
     const k=wApce(x.de), talia=k&&low(k.de)===low(x.de), w=talia?zTalii(k):wstaw(x.de,x.pl); if(!w) return null;
-    if(!talia&&x.plural) w.plural=x.plural; dopisz(w,talia?{syn:synDla(x.zn,w.pl)}:x); w.s=1; if(f) w.f=f;
+    if(!talia&&x.plural) w.plural=x.plural; zApki(w); dopisz(w,talia?{syn:synDla(x.zn,w.pl)}:x); if(x.src==='słownik') zSieci(w); w.s=1; w.z=1; if(f) w.f=f;
     const z=wpisane&&low(goly(wpisane))!==low(goly(w.de)).replace(/^sich /,'')&&low(wpisane)!==low(w.de)&&!low(w.pl).split(/[,;/]/).some(p=>p.trim()===low(wpisane))?`z „${wpisane}”`:'';
     info.set(w.id,{note:[z,x.note==='poprawiony rodzajnik'||/^możliwe/.test(x.note||'')?x.note:''].filter(Boolean).join(', '),alts:inne,zn:x.zn}); indexWord(w); naGore(w); save(); return w;
   }
@@ -75,12 +80,12 @@
     if(r.state==='offline'){ info.set(w.id,{note:w.n?'sprawdzę, gdy będzie internet':''}); return; }
     w.s=1; const bylo=w.de;
     if(r.state!=='ok'&&!w.pl){ const x=l[0]?.pewne&&l[0].lang==='pl'?l[0]:(await zPolskiego(w.de)).lista[0]; if(x){ removeCustom(w,false); zListy(x,bylo,w.f); return; } }
-    let n=w; if(r.state==='ok'){ if(w.u&&r.pl){ w.pl=''; delete w.u; } if(r.de!==w.de) n=renameCustom(w,r.de); if(r.plural) n.plural=r.plural; if(!n.pl) n.pl=r.pl||own(r.de); dopisz(n,{...r,syn:r.zn?synDla(r.zn,n.pl):r.syn}); }
+    let n=w; if(r.state==='ok'){ if(w.u&&r.pl){ w.pl=''; delete w.u; } if(r.de!==w.de) n=renameCustom(w,r.de); if(r.plural) n.plural=r.plural; if(!n.pl) n.pl=r.pl||own(r.de); zApki(n); dopisz(n,{...r,syn:r.zn?synDla(r.zn,n.pl):r.syn}); }
     delete n.n; const i={note:n.de!==bylo?`z „${bylo}”`:'',alts:r.alts}; if(!n.pl){ const m=await podpowiedzMT(goly(n.de)); i.mt=m.mt; if(m.limit){ n.n=1; i.note='dzienny limit tłumacza, spróbuję jutro'; } else if(!m.mt) i.note='brak tłumaczenia, dopisz własne'; }
     info.set(n.id,i); indexWord(n); save();
   }
   /* z listy z tłumaczeniami bierzemy tylko rodzajnik i liczbę mnogą, forma zostaje jak w zestawie */
-  async function para1({w,de}){ const r=await slowo(de); if(r.state==='ok'&&r.art&&low(r.title)===bezArt(de)){ const n=/^(der|die|das) /i.test(de)?w:renameCustom(w,r.de); if(r.plural&&low(n.de)===low(r.de)) n.plural||=r.plural; info.delete(n.id); save(); w=n; } WSPOLNE.dodaj(w,'reczne'); }
+  async function para1({w,de}){ const r=await slowo(de); if(r.state==='ok'&&r.art&&low(r.title)===bezArt(de)){ const n=/^(der|die|das) /i.test(de)?w:renameCustom(w,r.de); if(r.plural&&low(n.de)===low(r.de)) n.plural||=r.plural; info.delete(n.id); save(); w=n; } if(zApki(w)) save(); WSPOLNE.dodaj(w,'reczne'); }
   function pump(){
     if(busy) return; const job=queue.shift(); if(!job) return; busy=true; biezacy=job;
     (async()=>{ try{ if(job.nowe) await nowe(job); else if(S.custom.includes(job.w)) await (job.para?para1:popraw)(job); }catch(e){ console.warn(e); }
@@ -179,7 +184,9 @@
       <details class="card"><summary>Wklej cały zestaw (np. z Quizleta)</summary><p class="muted">Jedna para albo jedno słówko w linii. Rozdzielenie (tabulator, średnik, = lub myślnik) i języki apka rozpozna sama.</p>
         <label>Która strona jest niemiecka<select id="dord"><option value="">rozpoznaj sam</option><option value="de">pierwsza</option><option value="pl">druga</option></select></label>
         <textarea id="dbulk" rows="6" placeholder="jedna para w linii"></textarea><button class="btn primary" id="dgo" type="button">Dodaj zestaw</button></details><div id="dluz"></div>`;
-    PACZKA_GOTOWA().then(()=>WSPOLNE.pobierz(true)); const inp=$('#dde'); inp.focus();
+    PACZKA_GOTOWA().then(ok=>{ WSPOLNE.pobierz(true);
+      /* starsze słówka bez zdania: jedno szukanie w treści apki (z:1) */
+      if(ok){ const l=S.custom.filter(w=>w.de&&!w.ex&&!w.z); if(l.length){ l.forEach(w=>{ zApki(w); w.z=1; }); save(); } } }); const inp=$('#dde'); inp.focus();
     const zamknij=podpowiedzi(inp,()=>{ draw(); window.syncPush&&syncPush(); }); $('#dform .btn').onpointerdown=e=>e.preventDefault();
     if(start){ inp.value=start; inp.oninput(); }
     /* wklejone kilka linii w zwykłe pole: od razu cały zestaw */
@@ -200,7 +207,7 @@
     $('#dbrak').onsubmit=e=>{ e.preventDefault(); const f=e.target, x=brak[+f.dataset.i]; if(!x) return; const de=f.de.value.trim().replace(/\s+/g,' ')||(x.co==='polski'||x.polski?'':x.de), pl=f.pl.value.trim();
       if(!de){ f.de.focus(); toast('Wpisz słowo po niemiecku'); return; }
       if(!pl){ f.pl.focus(); toast('Wpisz tłumaczenie'); return; }
-      const w=wlasne(de)||wstaw(de,pl); if(!w) return; w.pl=pl; w.s=1; delete w.n; if(x.mt&&pl===x.mt||x.mde&&de===x.mde) w.u=1; else delete w.u; if(low(de)===low(x.nde0)){ if(x.plural) w.plural=x.plural; dopisz(w,x); } WSPOLNE.dodaj(w,w.u?'maszyna':'reczne');
+      const w=wlasne(de)||wstaw(de,pl); if(!w) return; w.pl=pl; w.s=1; delete w.n; if(x.mt&&pl===x.mt||x.mde&&de===x.mde) w.u=1; else delete w.u; zApki(w); if(low(de)===low(x.nde0)){ if(x.plural) w.plural=x.plural; dopisz(w,x); } WSPOLNE.dodaj(w,w.u?'maszyna':'reczne');
       if(x.f||folder()) w.f=x.f||folder(); info.set(w.id,{note:w.u?'tłumaczenie maszynowe':''}); naGore(w); save(); brak.splice(+f.dataset.i,1); draw(); window.syncPush&&syncPush(); $('#dde').focus(); };
     $('#dlist').onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
       if(d.usun){ const w=poId(d.usun); if(w) usunSlowko(w,()=>{ draw(); window.syncPush&&syncPush(); }); }
@@ -222,7 +229,7 @@
   window.wordMeaning=async form=>{ const t=own(form); if(t) return {pl:t,src:'z Twoich słówek'}; const x=(await szukajP(form)).find(x=>x.lang==='de'&&x.pewne&&x.typ!=='literowka'&&x.pl); if(x) return {pl:x.pl,src:'słownik'}; try{ return {pl:fit(form,await remote(form)),src:'tłumaczenie maszynowe'}; }catch(e){ return {pl:'',src:''}; } };
   window.quickAdd=(de,pl,ex='',plural='',pewne=false,skad='')=>{ const had=S.custom.find(w=>low(w.de)===low(de)); if(had) return {w:had,dup:true}; const k=wApce(de);
     if(k){ const w=zTalii(k); if(ex&&!w.ex){ w.ex=ex; save(); } return {w,dup:false,known:true}; }
-    const w=wstaw(de,pl||'',ex); if(w){ if(plural) w.plural=plural; if(!pewne) w.u=1; else { const zn=znacz(w); if(zn.length) dopisz(w,{syn:synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),w.pl)}); } save(); if(pewne&&skad) WSPOLNE.dodaj({...w,ex:''},skad); } window.syncPush&&syncPush(); return {w,dup:false}; };
+    const w=wstaw(de,pl||'',ex); if(w){ if(plural) w.plural=plural; if(!pewne) w.u=1; else { const zn=znacz(w); if(zn.length) dopisz(w,{syn:synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),w.pl)}); } zApki(w); save(); if(pewne&&skad) WSPOLNE.dodaj({...w,ex:''},skad); } window.syncPush&&syncPush(); return {w,dup:false}; };
   /* e-mail tylko w tej przeglądarce: nie trafia do profilu, chmury ani repozytorium */
   on('render:settings',()=>{ $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend',`<section class="card"><h2>Tłumacz</h2><p class="muted">Tłumacz maszynowy ma dzienny limit. Z e-mailem jest większy. Adres zostaje na tym urządzeniu i idzie tylko do serwisu MyMemory.</p><label>E-mail (opcjonalnie)<input type="email" id="tmail" autocomplete="email" value="${esc(localStorage.getItem('bergdeutsch.mail')||'')}"></label>${limit()?'<p class="muted">Dzisiejszy limit jest wyczerpany.</p>':''}</section>
     <section class="card"><h2>Słownik</h2><p class="muted">Słownik w apce powstał z FreeDict, german-nouns i OpenThesaurus. <a href="data/slownik/LICENCJA.md" target="_blank" rel="noopener">Źródła i licencja</a></p></section>`);

@@ -945,7 +945,7 @@ def slownik_paczka(new):
 @scenario
 def podpowiedzi_slowek(new):
     """podpowiedzi w trakcie pisania: jedno dotknięcie dodaje, kursor zostaje; strzałki i Enter; nie zasłaniają paska z umlautami"""
-    app = new(); app.go('dodaj'); app.js('PACZKA_GOTOWA()'); P = app.page
+    app = new(); slowniki(app); app.go('dodaj'); app.js('PACZKA_GOTOWA()'); P = app.page
     pisz = lambda t: (P.fill('#dde', ''), P.type('#dde', t), P.wait_for_timeout(150))
     pisz('zam'); t = [x.split('\n')[0] for x in P.locator('#dpod li').all_inner_texts()]
     assert len(t) == 6 and all(any(d in x for x in t) for d in ('das Schloss', 'die Burg', 'der Reißverschluss')), t
@@ -965,6 +965,19 @@ def podpowiedzi_slowek(new):
     app.go('slowka'); app.click('.decktop a[href="#/dodaj"]'); assert P.locator('#dde').count() == 1
     # złośliwy wpis ze wspólnej bazy nie wykona się
     app.js("PACZKA.wspolne([{k:'xhack',src:'reczne',w:{de:'xhack<img src=x onerror=window.zle=1>',pl:'yhack<img src=x onerror=window.zle=1>',plural:'',pos:'o',syn:[],ex:''}}])"); pisz('xhack'); P.locator('#dpod li').first.click(); P.wait_for_timeout(200); assert not app.js('window.zle')
+
+
+@scenario
+def zdania_z_apki(new):
+    """słówko dostaje zdanie z treści apki z polskim tłumaczeniem i działa w Lukach; własnego zdania nic nie zmienia"""
+    app = new(save={'custom': [{'id': 'my:der Schlüssel', 'deck': 'my', 'de': 'der Schlüssel', 'pl': 'klucz', 'ex': '', 'expl': '', 'plural': ''}, {'id': 'my:die Tür', 'deck': 'my', 'de': 'die Tür', 'pl': 'drzwi', 'ex': 'Meine [Tür].', 'expl': '', 'plural': ''}]}); slowniki(app)
+    app.go('dodaj'); app.page.wait_for_function("S.custom.find(w=>w.de==='der Schlüssel')?.ex")
+    w = app.js("S.custom.find(w=>w.de==='der Schlüssel')"); assert '[Schlüssel' in w['ex'] and 'klucz' in w['expl'].lower(), w
+    assert app.js("S.custom.find(w=>w.de==='die Tür').ex") == 'Meine [Tür].'
+    app.page.fill('#dde', 'gehen'); app.page.keyboard.press('Enter'); app.page.wait_for_function("S.custom.some(w=>w.de==='gehen'&&/\\[.+\\]/.test(w.ex)&&w.expl)")
+    f = lambda g, n, t: app.js(f"PACZKA.formy({json.dumps(g)},{n})({json.dumps(t)})")
+    assert f('gehen', 'false', 'ging') and f('Haus', 'true', 'Häuser') and f('schön', 'false', 'schönen') and not f('schönen', 'false', 'schöne') and not f('Haus', 'true', 'aus')
+    app.js("S.custom=S.custom.filter(w=>w.de==='der Schlüssel'); save()"); app.go('cwicz/luki/my'); assert '_____' in app.text() and 'klucz' in app.text()
 
 
 @scenario
