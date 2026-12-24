@@ -15,7 +15,6 @@
   }
   const target=x=>/\*\*([^*]+)\*\*/.exec(x.de)[1];
   const gap=(x,w)=>strip(x.de.replace(/\*\*[^*]+\*\*/,w));
-  const one=a=>a[Math.floor(Math.random()*a.length)];
   const wordsOf=x=>strip(x.de).split(/\s+/);
   const TYPES={
     wybor:{n:'Wybierz',from:id=>sents(id).filter(x=>x.bad.length>1),q:(box,x,end)=>{ const t=target(x);
@@ -29,13 +28,6 @@
         $$('[data-r]',box).forEach(b=>b.onclick=()=>{ const c=line.find(z=>z.i==b.dataset.r); line=line.filter(z=>z!==c); left.push(c); draw(); });
         $('#go',box).onclick=()=>{ const ok=line.map(c=>c.w).join(' ')===ws.join(' '); $$('button',box).forEach(b=>b.disabled=true); end(ok,`<p class="model">${esc(full)} ${say(full)}</p>${ok?'':'<p class="muted">Czasem poprawna jest też inna kolejność. Porównaj miejsce czasownika.</p>'}`); }; };
       draw(); }},
-    blad:{n:'Znajdź błąd',from:id=>sents(id).filter(x=>!target(x).includes(' ')&&x.bad.some(b=>!b.includes(' '))),q:(box,x,end)=>{
-      const t=target(x), wrong=one(x.bad.filter(b=>!b.includes(' '))), at=x.de.slice(0,x.de.indexOf('**')).trim(), k=at?at.split(/\s+/).length:0, ws=gap(x,wrong).split(/\s+/);
-      /* gdy cel jest częścią słowa, numer słowa się zgadza, bo liczymy tylko pełne słowa przed nim */
-      const pos=at&&!/\s$/.test(x.de.slice(0,x.de.indexOf('**')))?k-1:k;
-      box.innerHTML=`<p class="muted">Jedno słowo jest złe. Dotknij go.</p><p class="prompt">${esc(x.pl)}</p><div class="chips err">${ws.map((w,i)=>`<button data-e="${i}">${esc(w)}</button>`).join('')}</div>`;
-      $$('[data-e]',box).forEach(b=>b.onclick=()=>{ const ok=+b.dataset.e===pos; $$('[data-e]',box).forEach(z=>{ z.disabled=true; if(+z.dataset.e===pos) z.classList.add('hit'); });
-        end(ok,`<p>${esc(wrong)} → <b>${esc(t)}</b></p><p class="model">${esc(strip(x.de))} ${say(strip(x.de))}</p>`); }); }},
     zmien:{n:'Przekształć',from:id=>rows(window.GRAMTRANS,id).map(([,task,src,res])=>({task,src,res:res.split('##')})),q:(box,x,end)=>{
       box.innerHTML=`<p class="muted">${esc(x.task)}</p><p class="prompt">${esc(x.src)}</p><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Twoja odpowiedź"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
       const t=$('#ti'); t.focus();
