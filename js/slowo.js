@@ -30,7 +30,7 @@
     /* słowa nie ma w słowniku: przed dodaniem można wpisać własne tłumaczenie */
     const ask=()=>{ $('#pn').innerHTML=`<form class="dedit" id="pform"><input name="pl" aria-label="tłumaczenie po polsku" placeholder="tłumaczenie po polsku"><div class="row"><button class="btn primary">Zapisz</button></div></form>`;
       const f=$('#pform'); f.pl.value=pl; f.pl.focus(); f.onsubmit=e=>{ e.preventDefault(); const v=f.pl.value.trim(); if(!v){ f.pl.focus(); return; } pewne=v!==pl; if(pewne) src='Twoje tłumaczenie'; pl=v; nieznane=false; shown(); doAdd(); }; };
-    const doAdd=()=>{ if(nieznane) return ask(); const r=quickAdd(base,pl,sentence,mn,pewne); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do Twoich słówek.'; toast(r.dup?'Już masz to słówko':'Dodane'); };
+    const doAdd=()=>{ if(nieznane) return ask(); const r=quickAdd(base,pl,sentence,mn,pewne,src==='Twoje tłumaczenie'?'reczne':src==='słownik'?'wikislownik':''); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do Twoich słówek.'; toast(r.dup?'Już masz to słówko':'Dodane'); };
     $('#padd').onclick=doAdd;
     if(pl) shown();
     /* słowa spoza apki i trafienia „po końcówce” sprawdza słownik: forma podstawowa, rodzajnik, znaczenie */

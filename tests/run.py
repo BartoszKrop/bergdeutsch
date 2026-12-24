@@ -1025,28 +1025,40 @@ def dodawanie_po_polsku(new):
 
 @scenario
 def wspolny_slownik(new):
-    """drugi profil dostaje słowo z bazy: bez Wiktionary i bez tłumacza; synonimy i zdanie idą razem"""
+    """słowo spoza paczki zapisane przez jedną osobę druga dostaje bez Wikisłownika i tłumacza; braki trafiają na listę"""
     baza = Baza()
-    def osoba(wpisy=None):
-        app = new(); baza.podlacz(app); slowniki(app, 'rzecz'); app.js("CHMURA.dolacz('tajny kod')"); app.page.wait_for_timeout(200); app.go('dodaj'); return app
+    def osoba(kod=True, **kw):
+        app = new(**kw); baza.podlacz(app); slowniki(app, 'rzecz')
+        if kod: app.js("CHMURA.dolacz('tajny kod')"); app.page.wait_for_timeout(200)
+        app.go('dodaj'); app.js('PACZKA_GOTOWA()'); return app
     def wpisz(app, t): app.page.fill('#dde', t); app.page.keyboard.press('Enter')
-    WIKI['Beutel'] = rzeczownik('Beutel', 'm', 'Beutel', 'worek') + "\n\n{{Synonyme}}\n:[1] [[Sack]], [[Tasche|Tasche]]\n:[2] [[Falsch]]\n\n{{Sinnverwandte Wörter}}\n:[1] [[Tüte]]\n\n{{Beispiele}}\n:[1] „Er nahm den ''Beutel''.“<ref>Buch</ref>\n:[1] Er trägt einen ''Beutel'' nach Hause.\n\n"
-    a = osoba(); wpisz(a, 'Beutel'); a.page.wait_for_function("S.custom.some(w=>w.de==='der Beutel'&&w.pl==='worek')")
-    w = a.js("S.custom.find(w=>w.de==='der Beutel')"); assert w['syn'] == ['Sack', 'Tasche', 'Tüte'] and w['ex'] == 'Er trägt einen [Beutel] nach Hause.', w
-    wpisz(a, 'zamek'); a.page.wait_for_selector('[data-pol]'); a.click('[data-pomin]')
-    # ręczne tłumaczenie nieznanego słowa
+    ma = lambda app, de, pl: app.page.wait_for_function(f"S.custom.some(w=>w.de==={json.dumps(de)}&&w.pl==={json.dumps(pl)})")
+    WIKI['Quabbel'] = rzeczownik('Quabbel', 'm', 'Quabbel', 'kwabel') + "\n\n{{Synonyme}}\n:[1] [[Sack]], [[Tasche|Tasche]]\n:[2] [[Falsch]]\n\n{{Sinnverwandte Wörter}}\n:[1] [[Tüte]]\n\n{{Beispiele}}\n:[1] „Er nahm den ''Quabbel''.“<ref>Buch</ref>\n:[1] Er trägt einen ''Quabbel'' nach Hause.\n\n"
+    a = osoba(); wpisz(a, 'Quabbel'); ma(a, 'der Quabbel', 'kwabel')
+    w = a.js("S.custom.find(w=>w.de==='der Quabbel')"); assert w['syn'] == ['Sack', 'Tasche', 'Tüte'] and w['ex'] == 'Er trägt einen [Quabbel] nach Hause.', w
+    wpisz(a, 'Hunde'); ma(a, 'der Hund', 'pies')
+    # ręczne tłumaczenie nieznanego słowa i zatwierdzone bez zmian tłumaczenie maszynowe
     wpisz(a, 'Blubberding'); a.page.wait_for_selector('[data-mimo]'); a.click('[data-mimo]'); a.page.wait_for_timeout(200); a.page.fill('.dnowe [name=pl]', 'ustrojstwo'); a.page.keyboard.press('Enter')
-    a.page.wait_for_timeout(1500); assert {'de:Beutel', 'pl:zamek', 'r:blubberding'} <= set(baza.s), baza.s.keys()
+    wpisz(a, 'auf Quax sein'); a.page.wait_for_selector('.dnowe'); a.click('.dnowe .btn.primary')
+    a.page.wait_for_timeout(1600); assert {k: x['src'] for k, x in baza.h.items()} == {'quabbel': 'wikislownik', 'blubberding': 'reczne', 'auf quax sein': 'maszyna'}, baza.h
+    a.page.wait_for_timeout(1200); assert {'blubberding', 'auf quax sein'} == set(baza.braki), baza.braki
     # druga osoba: słowniki nie odpowiadają
-    b = osoba(); siec = []
+    b = osoba(); siec = []; b.page.wait_for_function("PACZKA.szukaj('Blubberding')[0]?.pl==='ustrojstwo'")
     for u in ('https://*.wiktionary.org/**', 'https://api.mymemory.translated.net/**'):
         b.page.unroute(u); b.page.route(u, lambda r: (siec.append(r.request.url), r.abort()))
-    wpisz(b, 'Beutel'); b.page.wait_for_function("S.custom.some(w=>w.de==='der Beutel'&&w.pl==='worek'&&w.syn&&w.ex)")
-    wpisz(b, 'zamek'); b.page.wait_for_timeout(600); assert not [u for u in siec if 'pl.wiktionary' in u], siec
-    assert b.js("tlumMasz('Blubberding')") == 'ustrojstwo' and 'podobne: Sack' in b.text('#dlist')
-    # synonim ze słownika daje drugie podejście
-    assert b.js("synonim('die Tüte',S.custom.find(w=>w.de==='der Beutel'))?.de") == 'Tüte'
-    a.errors.clear(); b.errors.clear()
+    wpisz(b, 'quabbel'); b.page.wait_for_function("S.custom.some(w=>w.de==='der Quabbel'&&w.pl==='kwabel'&&w.syn&&w.ex)")
+    wpisz(b, 'ustrojstwo'); ma(b, 'Blubberding', 'ustrojstwo'); assert not siec, siec
+    assert 'podobne: Sack' in b.text('#dlist'), b.text('#dlist')
+    assert b.js("synonim('die Tüte',S.custom.find(w=>w.de==='der Quabbel'))?.de") == 'Tüte'
+    # kopia na urządzeniu działa po odświeżeniu; uszkodzona nie psuje startu
+    b.page.reload(); b.page.wait_for_timeout(300); assert b.js("PACZKA_GOTOWA().then(()=>PACZKA.szukaj('Blubberding')[0].pl)") == 'ustrojstwo'
+    b.js("localStorage.setItem('bergdeutsch.wspolne','{\"m\":{\"x\":5,\"yy\":{\"src\":\"reczne\",\"w\":{\"de\":7}}},\"od\":[1]}'); localStorage.setItem('bergdeutsch.wspolne.kolejka','{}')"); b.page.reload(); b.page.wait_for_timeout(300); b.go('dodaj'); assert b.page.locator('#dde').count() == 1
+    # profil z PIN-em nic nie wysyła
+    n = dict(baza.h); c = osoba(profiles=[{'id': 'tajny', 'name': 'Tajny', 'key': 'bergdeutsch.tajny', 'pin': 'x'}]); c.js("addCustom('Xgeheim','sekret'); WSPOLNE.dodaj(S.custom[0],'reczne'); WSPOLNE.brak('xgeheim')"); c.page.wait_for_timeout(2300); assert baza.h == n and 'xgeheim' not in baza.braki
+    # bez kodu: kolejka czeka, dodawanie jak zwykle; po połączeniu wychodzi
+    d = osoba(kod=False); wpisz(d, 'Xsache = sprawka'); ma(d, 'Xsache', 'sprawka'); wpisz(d, 'zażółcony = xgelb'); ma(d, 'xgelb', 'zażółcony'); d.page.wait_for_timeout(1500); assert baza.h == n
+    d.js("CHMURA.dolacz('tajny kod').then(()=>WSPOLNE.wyslij())"); d.page.wait_for_timeout(300); assert baza.h['xsache']['src'] == 'reczne' and baza.h['xgelb']['w']['pl'] == 'zażółcony'
+    for x in (a, b, c, d): x.errors.clear()
 
 
 @scenario
@@ -1378,7 +1390,7 @@ class Baza:
     """Udawany Supabase: te same reguły co docs/supabase.sql."""
 
     def __init__(self):
-        self.p = {}; self.s = {}
+        self.p = {}; self.h = {}; self.braki = {}; self.zegar = 0
 
     def podlacz(self, app):
         app.ctx.route('**/rest/v1/rpc/*', self.obsluz)
@@ -1398,11 +1410,18 @@ class Baza:
                 w = self.p[a['profil']] = {'name': a['nazwa'], 'pin': a['pin_'], 'rev': 0}
             if w and w['rev'] == a['znana']:
                 w['data'] = json.dumps(a['dane'], sort_keys=True); w['rev'] += 1; out = w['rev']
-        elif f == 'slownik_czytaj':
-            out = [{'k': k, 'w': self.s[k]} for k in a['klucze'] if k in self.s]
-        elif f == 'slownik_dodaj':
-            for k, x in a['wpisy'].items():
-                if k not in self.s or k.startswith('r:'): self.s[k] = x
+        elif f == 'hasla_od':
+            out = sorted(({'k': k, **x} for k, x in self.h.items() if x['updated_at'] > (a['od'] or '')), key=lambda x: x['updated_at'])
+        elif f == 'hasla_dodaj':
+            assert len(a['wpisy']) <= 100; rangi = ['maszyna', 'wikislownik', 'reczne']
+            for x in a['wpisy']:
+                st = self.h.get(x['k'])
+                if not (2 <= len(x['k']) <= 80 and x['w'].get('de') and x['w'].get('pl') and x['src'] in rangi): continue
+                if st is None or (st['w'] != x['w'] and (x['src'] == 'reczne' or rangi.index(x['src']) > rangi.index(st['src']))):
+                    self.zegar += 1; self.h[x['k']] = {'w': x['w'], 'src': x['src'], 'updated_at': f'2026-12-24T10:00:{self.zegar:06d}+00:00'}
+            out = len(a['wpisy'])
+        elif f == 'braki_dodaj':
+            for q in a['slowa'][:50]: self.braki[q] = self.braki.get(q, 0) + 1
         elif f == 'pin':
             w['pin'] = a['pin_']
         elif f == 'usun':

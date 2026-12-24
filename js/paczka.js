@@ -10,7 +10,7 @@ const PACZKA=(()=>{
   const bezUml=s=>low(s).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
   const PLZ={ą:'a',ć:'c',ę:'e',ł:'l',ń:'n',ó:'o',ś:'s',ź:'z',ż:'z'}, bezOg=s=>low(s).replace(/[ąćęłńóśźż]/g,c=>PLZ[c]);
   const PRZEDR=/^(ab|an|auf|aus|bei|ein|fest|her|hin|los|mit|nach|vor|weg|weiter|zu|zurück|zusammen|um|durch|über|unter|statt|teil|fern|frei|hoch|kennen|raus|rein|runter|rauf|vorbei)$/;
-  let H=null, DE=new Map(), FOLD=new Map(), PL=new Map(), PLFOLD=new Map(), FORMY=new Map(), FORMYPL=new Map(), POSORT=[], PLSORT=[], TDE=new Map(), TPL=new Map();
+  let H=null, DE=new Map(), FOLD=new Map(), PL=new Map(), PLFOLD=new Map(), FORMY=new Map(), FORMYPL=new Map(), POSORT=[], PLSORT=[], TDE=new Map(), TPL=new Map(), WDE=new Map(), WPL=new Map();
   const dodaj=(m,k,v)=>{ const a=m.get(k); if(a) a.push(v); else m.set(k,[v]); };
   const linie=t=>t.split('\n').filter(Boolean);
   function wczytaj({hasla,pl,formy,formyPl}){
@@ -25,12 +25,19 @@ const PACZKA=(()=>{
   /* słówka z talii apki: sprawdzone ręcznie, więc wygrywają */
   function talie(ws){ TDE=new Map(); TPL=new Map(); for(const w of ws){ if(!w.de||!w.pl) continue; const m=/^(der|die|das) (.+)$/.exec(w.de), goly=(m?m[2]:w.de).replace(/^sich /,'');
       const x={de:w.de,goly,art:m?m[1]:'',mn:w.plural||'',pl:w.pl}; if(!TDE.has(low(goly))) TDE.set(low(goly),x); znacz(w.pl).forEach(p=>dodaj(TPL,p,x)); } }
+  /* wspólne uzupełnienia (js/wspolne.js): [{k,src,w:{de,pl,plural,pos,syn,ex}}]. Tylko gdy słowa nie ma w taliach ani w paczce; ręczne poprawia znaczenie tego samego hasła. */
+  function wspolne(l){ WDE=new Map(); WPL=new Map(); for(const {src,w} of l){ const m=/^(der|die|das) (.+)$/i.exec(w.de), goly=(m?m[2]:w.de).replace(/^sich /,''), pl=znacz(w.pl), x={goly,art:m?low(m[1]):'',src,pl,
+      r:{de:w.de,title:goly,art:m?low(m[1]):'',plural:w.plural,pos:w.pos,zn:[{pl,syn:w.syn}],pl:w.pl,ex:w.ex,opis:'',jak:'',typ:'haslo',lang:'de',f:2.5,pewne:true,talia:false,wsp:true}};
+      dodaj(WDE,low(goly),x); pl.forEach(p=>dodaj(WPL,p,x)); } }
+  /* czy hasło jest w taliach albo w paczce */
+  const zna=de=>{ const k=low(de).replace(/^(der|die|das|sich) /,''); return TDE.has(k)||DE.has(k); };
   const znacz=pl=>low(pl).replace(/\([^)]*\)/g,'').split(/[,;/]/).map(x=>x.trim()).filter(Boolean);
   const znaczenia=h=>h.zn.split(';').map(z=>{ const [a,b]=z.split('='); return {pl:a.split(','),syn:b?b.split(','):[]}; });
   /* do pokazania i zapisania: pierwsze słowo z każdego znaczenia, najwyżej trzy; przy jednym znaczeniu dwa słowa */
   function krotko(zn){ const o=[]; const daj=x=>{ if(x&&!o.includes(x)&&o.length<3) o.push(x); }; if(zn.length===1) zn[0].pl.slice(0,2).forEach(daj); else { zn.slice(0,3).forEach(z=>daj(z.pl[0])); if(o.length<2) zn.slice(0,2).forEach(z=>daj(z.pl[1])); } return o.join(', '); }
-  function wynik(h,d={}){ const zn=znaczenia(h), t=TDE.get(low(h.goly)), art=h.pos==='n'?ART[h.g]||'':''; const zTalii=t&&(!!t.art===(h.pos==='n'));
-    return {de:zTalii?t.de:(art?art+' ':'')+h.w,title:h.goly,art,plural:h.g==='p'?'':zTalii&&t.mn||h.mn,pos:h.pos,zn,pl:zTalii?t.pl:krotko(zn),opis:'',jak:'',typ:'haslo',lang:'de',f:h.f,pewne:true,talia:!!zTalii,...d}; }
+  function wynik(h,d={}){ const zn=znaczenia(h), t=TDE.get(low(h.goly)), art=h.pos==='n'?ART[h.g]||'':''; const zTalii=t&&(!!t.art===(h.pos==='n')), popr=!zTalii&&(WDE.get(low(h.goly))||[]).find(x=>x.src==='reczne'&&!!x.art===(h.pos==='n'));
+    if(popr) zn.unshift(popr.r.zn[0]);
+    return {de:zTalii?t.de:(art?art+' ':'')+h.w,title:h.goly,art,plural:h.g==='p'?'':zTalii&&t.mn||h.mn,pos:h.pos,zn,pl:zTalii?t.pl:popr?popr.r.pl:krotko(zn),opis:'',jak:'',typ:'haslo',lang:'de',f:h.f,pewne:true,talia:!!zTalii,...d}; }
   const zTali=(t,d={})=>({de:t.de,title:t.goly,art:t.art,plural:t.mn,pos:t.art?'n':/en$|ln$|rn$/.test(t.goly)?'v':'o',zn:[{pl:znacz(t.pl),syn:[]}],pl:t.pl,opis:'',jak:'',typ:'talia',lang:'de',f:4,pewne:true,talia:true,...d});
   const klucz=x=>low(x.de);
   /* bez powtórek; dawna pisownia bez rodzaju (Schloß) odpada, gdy na liście jest dzisiejsza (das Schloss) */
@@ -48,6 +55,7 @@ const PACZKA=(()=>{
     form.forEach(h=>out.push([wynik(h,{typ:'forma',jak:w}),h.f+2+(duze===(h.pos==='n')?2:0)]));
     pr.forEach(h=>out.push([wynik(h,{typ:'forma',jak:w}),h.f+1.5+(duze?0:1)]));
     const t=TDE.get(k); if(t&&!has.some(h=>!!t.art===(h.pos==='n'))) out.push([zTali(t),9]);
+    if(!has.length&&!t) for(const x of WDE.get(k)||[]) out.push([{...x.r},6]);
     if(!out.length){ const s=k.split(' '); if(s.length===2&&PRZEDR.test(s[1])){ const b=(FORMY.get(s[0])||s[0]+(s[0].endsWith('e')?'n':'en')).split(','); for(const x of b){ const v=(DE.get(s[1]+low(x))||[])[0]; if(v) out.push([wynik(v,{typ:'forma',jak:w}),5]); else { const tt=TDE.get(s[1]+low(x)); if(tt) out.push([zTali(tt,{typ:'forma',jak:w}),5]); } } } }
     /* przy podanym rodzajniku liczą się tylko rzeczowniki, jeśli jakiś pasuje */
     const rz=m?out.filter(([x])=>x.art):[]; return (rz.length?rz:out).sort((a,b)=>b[1]-a[1]).map(([x,s])=>({...x,p:s}));
@@ -68,6 +76,7 @@ const PACZKA=(()=>{
     if(!x&&!sie&&!TPL.has(k)&&PL.has(k+' się')){ x=PL.get(k+' się'); jak=x.p; }
     (TPL.get(k)||TPL.get(jak)||[]).forEach((t,i)=>{ const h=(DE.get(low(t.goly))||[]).find(h=>!!t.art===(h.pos==='n')); out.push([h?wynik(h,{lang:'pl',de:t.de,pl:t.pl,talia:true}):zTali(t,{lang:'pl'}),9-i*.1+(h?h.f*.3:0)]); });
     if(x) x.de.split(';').forEach((d,i)=>{ const [w,opis='']=d.split('~'), h=(DE.get(low(w.replace(/^sich /,'')))||[]).find(h=>h.goly===w.replace(/^sich /,'')); if(h) out.push([wynik(h,{lang:'pl',opis,jak:jak||x.z}),8.8-i*.6]); });
+    for(const y of WPL.get(k)||[]) if(!zna(y.goly)) out.push([{...y.r,lang:'pl'},4]);
     return out.sort((a,b)=>b[1]-a[1]).map(([y,s])=>({...y,p:s,plf:x?x.f:4}));
   }
   /* ---------- literówki: brak umlautu lub ogonka, potem jedna–dwie litery ---------- */
@@ -82,7 +91,9 @@ const PACZKA=(()=>{
   }
   const OGON=/[ąćęłńóśźż]/i;
   function szukaj(q,tylkoPewne){
-    q=String(q||'').trim().slice(0,80).replace(/[.,!?;:]+$/,'').replace(/\s+/g,' '); if(!H||q.length<2) return [];
+    q=String(q||'').trim().slice(0,80).replace(/[.,!?;:]+$/,'').replace(/\s+/g,' '); if(q.length<2) return [];
+    /* bez paczki odpowiadają tylko wspólne uzupełnienia, resztę sprawdza sieć */
+    if(!H) return [...(WDE.get(low(q).replace(/^(der|die|das|sich) /,''))||[]).map(x=>({...x.r})),...(WPL.get(low(q))||[]).map(x=>({...x.r,lang:'pl'}))];
     const ogon=OGON.test(q), nd=ogon?[]:niemieckie(q), pl=polskie(q);
     if(nd.length||pl.length){
       /* rzadkie trafienie bywa literówką częstego słowa (interesant, a miało być interessant): bliskie częste słowo dokładamy na drugie miejsce */
@@ -107,10 +118,11 @@ const PACZKA=(()=>{
     const pl=duze?[]:zakres(PLSORT,k).map(x=>[()=>{ const y=polskie(x.p)[0]; return y&&{...y,wpis:x.p}; },x.f+(TPL.has(low(x.p))?1.2:0)]);
     /* pierwsze polskie słowo z kilkoma znaczeniami (zamek) pokazuje do trzech odpowiedników, reszta po jednym */
     if(pl.length&&!pelne.length){ const x=pl.reduce((a,b)=>b[1]>a[1]?b:a), z=x[0](), l=z?bez(polskie(z.wpis),3):[]; if(new Set(l.map(y=>y.opis).filter(Boolean)).size>1) pl.push(...l.slice(1).map((y,i)=>[()=>({...y,wpis:z.wpis}),x[1]-.01*(i+1)])); }
+    if(k.length>2) WDE.forEach(l=>l.forEach(x=>{ if(zna(x.goly)) return; if(low(x.goly).startsWith(k)) de.push([()=>({...x.r}),3]); else { const p=x.pl.find(p=>p.startsWith(k)); if(p) pl.push([()=>({...x.r,lang:'pl',wpis:p}),3]); } }));
     const reszta=[...de,...pl].sort((a,b)=>b[1]-a[1]).slice(0,n*2).map(([f])=>f()).filter(Boolean);
     return bez([...pelne,...reszta],n);
   }
-  return {wczytaj,talie,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
+  return {wczytaj,talie,wspolne,zna,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
 })();
 /* @@PACZKA-SIEC: pobranie danych. Jedna wspólna obietnica; po błędzie następne wywołanie próbuje znowu.
    PACZKA_CZEKAJ() to samo, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.

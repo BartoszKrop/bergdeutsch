@@ -151,7 +151,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   function zPaczki(x,q=''){
     const am=/^(der|die|das)\s/i.exec(q), sich=/^sich\s/i.test(q)&&x.lang==='de'&&x.pos==='v'&&!/^sich /.test(x.de), pl=plDla(x,q);
     const note=am&&x.art&&x.typ!=='forma'&&low(am[1])!==x.art?'poprawiony rodzajnik':x.typ==='forma'?(x.pos==='n'?'z liczby mnogiej lub odmiany':'forma podstawowa'):'';
-    return {state:'ok',de:sich?'sich '+x.title:x.de,title:x.title,art:x.art,alt:[],plural:x.plural,pl,src:'słownik',note,opis:x.opis,syn:synDla(x.zn,pl),zn:x.zn,ex:x.ex||'',lang:x.lang,pewne:x.pewne,typ:x.typ,talia:x.talia};
+    return {state:'ok',de:sich?'sich '+x.title:x.de,title:x.title,art:x.art,alt:[],plural:x.plural,pl,src:'słownik',note,opis:x.opis,syn:synDla(x.zn,pl),zn:x.zn,ex:x.ex||'',lang:x.lang,pewne:x.pewne,typ:x.typ,talia:x.talia,wsp:x.wsp};
   }
   /* wszystkie wyniki paczki po kolei; bez paczki (jeszcze się pobiera, brak sieci) pusta lista */
   async function szukajP(q){ await PACZKA_CZEKAJ(); return PACZKA.szukaj(q).map(x=>zPaczki(x,q)); }
