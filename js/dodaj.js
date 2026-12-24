@@ -142,21 +142,49 @@
     ul.innerHTML=[...queue,...(biezacy?[biezacy]:[])].filter(q=>q.nowe).slice(0,5).map(q=>`<li class="dw"><span class="dtxt"><b>${esc(q.zpl||q.de)}</b><span>szukam…</span></span></li>`).join('')+m.slice(0,ile).map(wiersz).join('')||`<li class="muted">${f?'Ten folder jest jeszcze pusty.':'Tu pojawią się Twoje słówka.'}</li>`;
     $('#dile').textContent=m.length; const wi=$('#dwiecej'); wi.hidden=m.length<=ile;
   }
+  /* @@PODPOWIEDZI: lista pod polem w trakcie pisania. Dotknięcie dodaje i zostawia kursor w polu (klawiatura się nie chowa);
+     na komputerze strzałki i Enter. Bez zaznaczenia Enter działa jak zwykłe „Dodaj”. */
+  function podpowiedzi(inp,dodane){
+    const ul=$('#dpod'); let lista=[], ktory=-1, t=null;
+    const skad=x=>{ const s=x.opis||(x.typ==='forma'&&x.jak?'forma: '+x.jak:x.lang==='pl'&&x.jak&&!low(x.pl).includes(low(x.jak))?'jak: '+x.jak:''); return s.length>70?s.slice(0,67).trim()+'…':s; };
+    const mam=x=>S.custom.some(w=>low(w.de)===low(x.de));
+    const zaznacz=k=>{ ktory=k; $$('li',ul).forEach((l,i)=>l.setAttribute('aria-selected',i===k)); if(k<0) inp.removeAttribute('aria-activedescendant'); else { inp.setAttribute('aria-activedescendant','dp'+k); ul.children[k]?.scrollIntoView({block:'nearest'}); } };
+    const zamknij=()=>{ clearTimeout(t); lista=[]; zaznacz(-1); ul.hidden=true; ul._h=''; inp.setAttribute('aria-expanded','false'); };
+    function pokaz(){
+      const v=inp.value; if(!inp.isConnected) return;
+      const w=v.trim().length<2||para(v)||/[,\n]/.test(v)?[]:PACZKA.podpowiedz(v); if(!w.length) return zamknij();
+      lista=w.map(x=>zPaczki(x,x.wpis||v.trim()));
+      const h=lista.map((x,i)=>`<li id="dp${i}" role="option" aria-selected="false" data-k="${i}"><span><b lang="de" class="${gender(x.de)}">${esc(x.de)}</b> ${esc(x.pl)}${skad(x)?`<small>${esc(skad(x))}</small>`:''}</span>${mam(x)?'<em>masz</em>':''}</li>`).join('');
+      if(ul._h!==h){ ul._h=h; ul.innerHTML=h; ul.scrollTop=0; } zaznacz(-1); const byl=ul.hidden; ul.hidden=false; inp.setAttribute('aria-expanded','true'); if(byl) miejsce(); else wysokosc();
+    }
+    /* lista ma się zmieścić nad klawiaturą i paskiem z umlautami: gdy brakuje miejsca, pole podjeżdża pod górny pasek */
+    const dol=()=>{ const b=$('#umlbar'), kb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb'))||0; return innerHeight-kb-(b&&!b.hidden?b.offsetHeight+(innerWidth>=960?28:0):0)-8; };
+    const wysokosc=()=>{ ul.style.maxHeight=Math.max(104,dol()-ul.getBoundingClientRect().top)+'px'; };
+    function miejsce(){ ul.style.maxHeight=''; if(ul.getBoundingClientRect().bottom>dol()&&innerWidth<960){ $('#dluz').style.height='60vh'; const g=$('#top'); scrollBy(0,inp.getBoundingClientRect().top-(g&&getComputedStyle(g).display!=='none'?g.getBoundingClientRect().bottom:0)-10); } wysokosc(); }
+    const wez=k=>{ const x=lista[k]; if(!x) return; const v=inp.value.trim(); inp.value=''; zamknij(); dodajWynik(x,{wpisane:x.typ==='forma'?v:'',f:folder(),alts:[]}); inp.focus({preventScroll:true}); dodane(); };
+    inp.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>PACZKA.gotowa?pokaz():PACZKA_GOTOWA().then(ok=>ok&&pokaz()),40); };
+    inp.onkeydown=e=>{ if(ul.hidden||e.isComposing) return; if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); const n=lista.length, d=e.key==='ArrowDown'?1:-1; zaznacz(ktory<0?(d>0?0:n-1):(ktory+d+n)%n); } else if(e.key==='Enter'&&ktory>=0){ e.preventDefault(); wez(ktory); } else if(e.key==='Escape'){ e.preventDefault(); zamknij(); } };
+    inp.onblur=zamknij; inp.onfocus=()=>{ if(inp.value.trim()) inp.oninput(); };
+    ul.onpointerdown=ul.onmousedown=e=>e.preventDefault();
+    ul.onclick=e=>{ const l=e.target.closest('li'); if(l) wez(+l.dataset.k); };
+    return zamknij;
+  }
   const poId=id=>S.custom.find(w=>w.id===id);
   function page(start=''){
     edyt=''; ile=30;
     view.innerHTML=head('Dodaj słówka','Po niemiecku albo po polsku, w dowolnej formie.'+(S.mode==='sgh'?' Trafi do słówek biznesowych.':''),'slowka')+
-      `<div class="foldery" id="dfold" role="group" aria-label="Folder"></div><form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hunde albo pies" aria-label="Słówko po niemiecku lub po polsku"><button class="btn primary">Dodaj</button></form>
+      `<div class="foldery" id="dfold" role="group" aria-label="Folder"></div><form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dpod" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hunde albo pies" aria-label="Słówko po niemiecku lub po polsku"><button class="btn primary">Dodaj</button><ul id="dpod" role="listbox" aria-label="Podpowiedzi" hidden></ul></form>
       <div id="dbrak"></div><h2 class="deckh"><span id="dnazwa">Twoje słówka</span> <small class="muted" id="dile"></small></h2><p class="muted dpod" id="dgdzie"></p>
       <ul class="words" id="dlist"></ul><button class="btn wide" id="dwiecej" hidden>Pokaż więcej</button>
       <details class="card"><summary>Wklej cały zestaw (np. z Quizleta)</summary><p class="muted">Jedna para albo jedno słówko w linii. Rozdzielenie (tabulator, średnik, = lub myślnik) i języki apka rozpozna sama.</p>
         <label>Która strona jest niemiecka<select id="dord"><option value="">rozpoznaj sam</option><option value="de">pierwsza</option><option value="pl">druga</option></select></label>
-        <textarea id="dbulk" rows="6" placeholder="jedna para w linii"></textarea><button class="btn primary" id="dgo" type="button">Dodaj zestaw</button></details>`;
+        <textarea id="dbulk" rows="6" placeholder="jedna para w linii"></textarea><button class="btn primary" id="dgo" type="button">Dodaj zestaw</button></details><div id="dluz"></div>`;
     PACZKA_GOTOWA().then(()=>WSPOLNE.pobierz(true)); const inp=$('#dde'); inp.focus();
-    if(start) inp.value=start;
+    const zamknij=podpowiedzi(inp,()=>{ draw(); window.syncPush&&syncPush(); }); $('#dform .btn').onpointerdown=e=>e.preventDefault();
+    if(start){ inp.value=start; inp.oninput(); }
     /* wklejone kilka linii w zwykłe pole: od razu cały zestaw */
     inp.onpaste=e=>{ const t=e.clipboardData?.getData('text')||''; if(!/\n/.test(t.trim())) return; e.preventDefault(); const [n,z]=zestaw(t); toast(`Dodano ${n} z ${z}`); draw(); };
-    $('#dform').onsubmit=e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v) return; wpisz(v); inp.value=''; inp.focus(); draw(); };
+    $('#dform').onsubmit=e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v) return; zamknij(); wpisz(v); inp.value=''; inp.focus({preventScroll:true}); draw(); };
     $('#dgo').onclick=()=>{ const [n,t]=zestaw($('#dbulk').value,$('#dord').value); if(!t) return toast('Najpierw wklej zestaw');
       $('#dbulk').value=''; toast(`Dodano ${n} z ${t}`); draw(); if(!queue.length) window.syncPush&&syncPush(); };
     $('#dwiecej').onclick=()=>{ ile+=50; draw(); };

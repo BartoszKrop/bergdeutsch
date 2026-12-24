@@ -943,6 +943,31 @@ def slownik_paczka(new):
 
 
 @scenario
+def podpowiedzi_slowek(new):
+    """podpowiedzi w trakcie pisania: jedno dotknięcie dodaje, kursor zostaje; strzałki i Enter; nie zasłaniają paska z umlautami"""
+    app = new(); app.go('dodaj'); app.js('PACZKA_GOTOWA()'); P = app.page
+    pisz = lambda t: (P.fill('#dde', ''), P.type('#dde', t), P.wait_for_timeout(150))
+    pisz('zam'); t = [x.split('\n')[0] for x in P.locator('#dpod li').all_inner_texts()]
+    assert len(t) == 6 and all(any(d in x for x in t) for d in ('das Schloss', 'die Burg', 'der Reißverschluss')), t
+    m = app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(); return {dol:r('#dpod').bottom, uml:r('#umlbar').top, min:Math.min(...[...document.querySelectorAll('#dpod li')].map(l=>l.offsetHeight)), pole:r('#dde').top, gora:r('#top').bottom}})()")
+    assert m['dol'] <= m['uml'] and m['min'] >= 48 and m['pole'] >= m['gora'], m
+    P.locator('#dpod li', has_text='die Burg').click()
+    assert app.js("S.custom.map(w=>w.de)") == ['die Burg'] and app.js("document.activeElement.id") == 'dde' and P.input_value('#dde') == '' and P.locator('#dpod').is_hidden()
+    pisz('ging'); assert 'gehen' in app.text('#dpod li') and 'forma: ging' in app.text('#dpod li')
+    pisz('Burg'); assert 'masz' in app.text('#dpod li')
+    pisz('Hun'); P.keyboard.press('ArrowDown'); P.keyboard.press('ArrowDown'); assert app.js("document.querySelector('#dde').getAttribute('aria-activedescendant')") == 'dp1'
+    de = app.text('#dp1 b'); P.keyboard.press('Enter'); assert de in app.js("S.custom.map(w=>w.de)")
+    # Enter bez zaznaczenia jak dawniej; Escape chowa listę; para nie ma podpowiedzi
+    pisz('Hunde'); P.keyboard.press('Enter'); P.wait_for_function("S.custom.some(w=>w.de==='der Hund')"); assert P.locator('#dpod').is_hidden()
+    pisz('zam'); P.keyboard.press('Escape'); assert P.locator('#dpod').is_hidden()
+    pisz('pies = Hund'); assert P.locator('#dpod').is_hidden()
+    # wejście z ekranu Słówka
+    app.go('slowka'); app.click('.decktop a[href="#/dodaj"]'); assert P.locator('#dde').count() == 1
+    # złośliwy wpis ze wspólnej bazy nie wykona się
+    app.js("PACZKA.wspolne([{k:'xhack',src:'reczne',w:{de:'xhack<img src=x onerror=window.zle=1>',pl:'yhack<img src=x onerror=window.zle=1>',plural:'',pos:'o',syn:[],ex:''}}])"); pisz('xhack'); P.locator('#dpod li').first.click(); P.wait_for_timeout(200); assert not app.js('window.zle')
+
+
+@scenario
 def dodawanie_slowek(new):
     app = new(); slowniki(app)
     app.go('dodaj'); S = "S.custom.filter(w=>!w.wsp).map(w=>w.de)"
