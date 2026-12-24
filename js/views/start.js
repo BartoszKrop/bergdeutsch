@@ -55,7 +55,7 @@ const vStart=()=>{
     <div class="hero">${hills(tr.p)}<p class="odl"><b>${esc(tr.big)}</b><span>${esc(tr.small)}</span></p></div>
     <div class="arkusz">
       <div class="dzis"><h1>Dziś</h1><span>${S.days[today()]||0} z ${S.goal}${streak()?`, seria ${streak()} dni`:''}</span></div>
-      <ol class="kroki">${(SES?SES.steps:planSteps(S.sesLen)).map(([r,n],i)=>`<li class="${SES&&i<SES.i?'juz':SES&&i===SES.i?'teraz':''}"><span>${esc(n)}</span><span>${SES&&i<SES.i?'zrobione':esc(stepInfo(r))}</span></li>`).join('')}</ol>
+      <ol class="kroki">${(SES?SES.steps:planSteps(S.sesLen)).map(([r,n],i)=>`<li class="${SES&&i<SES.i?'juz':SES&&i===SES.i?'teraz':''}"><span>${esc(n)}</span><span>${SES&&i<SES.i?(SES.pom?.includes(i)?'pominięte':'zrobione'):esc(stepInfo(r))}</span></li>`).join('')}</ol>
       <button class="btn primary big" id="start">${SES?'Kontynuuj':'Zaczynamy'}</button>
       <p class="muted center">${SES?`etap ${SES.i+1}/${SES.steps.length} · <button class="linklike" id="restart">zacznij od nowa</button>`:`ok. ${S.sesLen} min · <a href="#/wiecej" data-sopen="nauka">zmień</a>`}</p>
     </div>

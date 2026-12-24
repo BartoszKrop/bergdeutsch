@@ -50,6 +50,8 @@ const vDeck=id=>{
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
   const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
+  /* po odświeżeniu w treningu tylko reszta z porcji, nie kolejna cała */
+  const zrobione=src==='new'&&odKtorego(1e9)?(SES.nowe||[]).length:0;
   const extra=Array.isArray(src), missed=[]; /* extra: „powtórz te” po sesji, bez zmiany terminów powtórek */
   /* do postępu liczy się pierwsza odpowiedź. Powtórka po rundzie jej nie poprawia: pomyłka zostaje zapisana,
      dobra powtórka tylko odkłada słówko na jutro, zła albo pominięta zostawia je w dzisiejszych powtórkach */
@@ -59,7 +61,7 @@ const vFiszki=(src='due')=>{
     const c=S.srs[w.id]; if(powt&&c&&c.ivl===0){ c.due=g?new Date().setHours(3,0,0,0)+DAY:Date.now()+6e5; c.t=Date.now(); }
     track(1);
   };
-  let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(newN)
+  let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(Math.max(1,newN-zrobione))
         : freeMode() ? shuffle(deckWords(src).filter(w=>w.de&&w.pl)).slice(0,20)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);

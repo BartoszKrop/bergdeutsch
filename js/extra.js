@@ -27,15 +27,23 @@ function planSteps(mins){
   if(mins>=40) steps.push(['sym','Symulacja rozmowy'],...(wolno('mowa')?[['mowienie','Mówienie']]:[]));
   return steps;
 }
-let SES=null;
-try{ const x=JSON.parse(sessionStorage.getItem(SES_KEY)); if(x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; } }catch(e){}
-function keepSession(){ try{ SES?sessionStorage.setItem(SES_KEY,JSON.stringify(SES)):sessionStorage.removeItem(SES_KEY); }catch(e){} }
-function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,xp0:S.xp,miss:[],fewNew:dueWords().length>60}; keepSession(); go(SES.steps[0][0]); }
-function resumeSession(){ go(SES.steps[SES.i][0]); }
+/* trening przeżywa odświeżenie i zamknięcie apki przez telefon (localStorage, tylko dziś i tylko ta osoba).
+   k = odpowiedzi w bieżącym etapie, nowe = przerobione w nim słówka, fin = etap skończony, pom = numery pominiętych */
+let SES=null, wznow=0;
+try{ const x=JSON.parse(localStorage.getItem(SES_KEY)); if(Array.isArray(x?.steps)&&x.steps[x.i]&&x&&x.who===ME?.id&&x.day===today()){ x.steps.forEach(s=>{ if(s[0]==='cwicz/sluch') s[0]='dyktando'; }); SES=x; wznow=x.k||0; } }catch(e){}
+function keepSession(){ try{ SES?localStorage.setItem(SES_KEY,JSON.stringify(SES)):localStorage.removeItem(SES_KEY); }catch(e){} }
+function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,xp0:S.xp,miss:[],fewNew:dueWords().length>60}; wznow=0; keepSession(); go(SES.steps[0][0]); }
+function resumeSession(){ if(SES.fin) return sessionNext(); wznow=SES.k||0; go(SES.steps[SES.i][0]); }
+/* czy otwarty ekran to bieżący etap, a nie wycieczka w bok w trakcie treningu */
+const wEtapie=()=>{ const seg=h=>h.replace(/^#?\/?/,'').split('/')[0]; return !!SES&&seg(location.hash)===seg(SES.steps[SES.i][0]); };
+/* ile odpowiedzi etapu już było przed odświeżeniem albo wyjściem; bierze się raz */
+const odKtorego=ile=>{ const n=wEtapie()?wznow:0; wznow=0; return n>0&&n<ile?n:0; };
+on('answer',()=>{ if(wEtapie()&&!SES.fin){ SES.k=(SES.k||0)+1; keepSession(); } });
+on('rated',id=>{ if(wEtapie()&&!SES.fin){ SES.nowe=[...new Set([...(SES.nowe||[]),id])]; keepSession(); } });
 function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
   if(!SES) return go('start');
-  SES.i++; keepSession();
+  SES.i++; SES.k=0; wznow=0; delete SES.nowe; delete SES.fin; keepSession();
   if(SES.i>=SES.steps.length){ const {xp0=S.xp,miss=[]}=SES; endSession(); $('#sbar')?.remove();
     view.innerHTML=finish('Trening zrobiony',`<p>Seria: ${streak()} dni. Dziś: ${S.days[today()]||0} odpowiedzi.</p><p class="gain">+${S.xp-xp0} pkt</p>`,
       `<div class="row center"><a class="btn primary" href="#/start">Na start</a>${S.tests[today()]?'':'<a class="btn" href="#/test">Test dnia</a>'}</div>`)+missedList(miss.slice(0,12));
@@ -44,11 +52,12 @@ function sessionNext(){
 }
 on('missed',list=>{ if(SES){ SES.miss=[...(SES.miss||[]),...list].filter((x,i,a)=>a.findIndex(y=>y.de===x.de)===i); keepSession(); } });
 on('done',()=>{
-  if(SES){ $('#view .card .row').innerHTML='<button class="btn primary" id="snext">Następny etap →</button>'; $('#snext').onclick=sessionNext; }
+  if(!SES) return; const w=wEtapie(), r=$('#view .card .row'); if(w){ SES.fin=1; keepSession(); }
+  if(r){ r.innerHTML=`<button class="btn primary" id="snext">${w?(SES.i+1<SES.steps.length?'Następny etap →':'Zakończ trening →'):'Wróć do treningu →'}</button>`; $('#snext').onclick=w?sessionNext:resumeSession; }
 });
 function sessionBar(){
   $('#sbar')?.remove(); $('#view .exstep')?.remove(); if(!SES || !$('#view .ph')) return;
-  const seg=h=>h.replace(/^#?\/?/,'').split('/')[0], away=seg(location.hash)!==seg(SES.steps[SES.i][0]);
+  const away=!wEtapie();
   const ex=$('#view .ph.exh'), n=SES.steps.length;
   if(ex){ /* w ćwiczeniu z serią nie ma drugiego paska: trening siedzi w menu „…” nagłówka */
     if(!$('.exmenu',ex)) $('.exrow',ex).insertAdjacentHTML('beforeend',exMenu(''));
@@ -59,7 +68,7 @@ function sessionBar(){
   view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span class="sname">${SES.i+1}/${SES.steps.length} ${SES.steps[SES.i][1]}</span><button class="mini" id="sskip">pomiń</button><details class="menu-more"><summary class="mini" aria-label="Więcej opcji treningu">…</summary><div>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="squit">zakończ trening</button></div></details></div>`);
   }
   if(away) $('#sback').onclick=resumeSession;
-  $('#sskip').onclick=sessionNext; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
+  $('#sskip').onclick=()=>{ if(!SES.fin) (SES.pom||=[]).push(SES.i); sessionNext(); }; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
     const m=$('#view .exmenu'); if(m&&!$('div',m).children.length) m.remove(); };
 }
 
@@ -259,3 +268,5 @@ on('render:settings',()=>{
 new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
 on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });
 on('routed',sessionBar);
+/* odświeżenie na ekranie skończonego etapu: od razu następny */
+let pierwszy=true; on('routed',()=>{ if(pierwszy){ pierwszy=false; if(SES?.fin&&wEtapie()) sessionNext(); } });

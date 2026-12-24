@@ -13,7 +13,7 @@ const samo=(...a)=>{ if(wolno('sluch')) speak(...a); };
 (()=>{
   function wylacz(k){
     S.ciszaDo={...(S.ciszaDo||{}),[k]:today()}; save(); stopSpeak(); toast(k==='sluch'?'Bez zadań ze słuchu do końca dnia':'Bez zadań z mówieniem do końca dnia');
-    if(SES&&CISZA.rodzaj(SES.steps[SES.i][0])===k){ SES.steps=SES.steps.filter((s,i)=>i<=SES.i||CISZA.rodzaj(s[0])!==k); sessionNext(); }
+    if(SES&&CISZA.rodzaj(SES.steps[SES.i][0])===k){ SES.steps=SES.steps.filter((s,i)=>i<=SES.i||CISZA.rodzaj(s[0])!==k); (SES.pom||=[]).push(SES.i); sessionNext(); }
     else { if(SES){ SES.steps=SES.steps.filter((s,i)=>i<=SES.i||CISZA.rodzaj(s[0])!==k); keepSession(); } go(SES?SES.steps[SES.i][0]:'mow'); }
   }
   /* przycisk w menu „…” zadania; gdy ekran nie ma menu ani treningu, nie ma czego pomijać */

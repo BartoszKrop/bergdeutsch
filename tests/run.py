@@ -399,6 +399,67 @@ def start_linia_i_porcja(new):
     app.js("S.dueN=0; route()"); assert 'Do powtórki: 174' in app.text('.lead') and 'zaległe' not in app.text('.lead')
 
 
+def odpowiedz(app):
+    """jedna czynność w dowolnym zadaniu treningu; False = nie ma czego kliknąć"""
+    P = app.page; ma = lambda s: P.locator(s).count() and P.locator(s).first.is_visible() and P.locator(s).first.is_enabled()
+    if ma('#fb .btn.primary'): app.click('#fb .btn.primary')
+    elif ma('#rdal'): app.click('#rdal')
+    elif ma('[data-g="2"]'): app.click('[data-g="2"]')
+    elif ma('#flash'): app.click('#flash')
+    elif ma('#ans'): P.fill('#ans', 'Ich weiß nicht.'); app.click('#check')
+    elif ma('#dunno'): app.click('#dunno')
+    elif ma('#ni'): P.fill('#ni', '1'); app.click('#go')
+    elif ma('#ti'): P.fill('#ti', 'x'); app.click('#go')
+    elif ma('.opts [data-o]'): app.click('.opts [data-o]')
+    elif ma('.opts [data-i]'): app.click('.opts [data-i]')
+    elif ma('[data-b]'): app.click('[data-b]')
+    elif ma('#fin'): app.click('#fin')
+    elif ma('#ok'): app.click('#ok')
+    elif ma('#rec'): app.click('#rec'); P.wait_for_timeout(150)
+    else: return False
+    return True
+
+
+@scenario
+def trening_do_konca(new):
+    """trening dnia od „Zaczynamy” do ukończenia: każdy rodzaj ćwiczenia, pominięcie, wyjście i powrót, wycieczka w bok, odświeżenie w środku i na końcu etapu; oba motywy"""
+    for th, dzien in (('light', 0), ('dark', 3), ('light', 5)):
+        app = new(save={'theme': th, 'sesLen': 40}); P = app.page
+        app.ctx.add_init_script(f"{{const G=Date.prototype.getDay; Date.prototype.getDay=function(){{return {dzien}}}}}")
+        app.js("WORDS.slice(0,6).forEach(w=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:1}); save()"); app.page.reload(); P.wait_for_timeout(300)
+        app.go('ucz'); app.go('start'); app.click('#start'); assert app.js("[SES.i,location.hash]") == [0, '#/fiszki/due']
+        nr = lambda: app.js('SES?SES.i:-1')
+        while not P.locator('#snext').count(): assert odpowiedz(app)
+        P.reload(); P.wait_for_timeout(300); assert nr() == 1 and app.js('location.hash') == '#/fiszki/new', 'skończony etap nie zaczyna się od nowa'
+        # odświeżenie w środku nowych słówek: zostaje reszta porcji
+        for _ in range(8): odpowiedz(app)
+        n = app.js('SES.nowe.length'); assert n == 4, n; P.reload(); P.wait_for_timeout(300); assert '1 z 6' in app.text('.cnt') and nr() == 1, app.text('.cnt')
+        while not P.locator('#snext').count(): assert odpowiedz(app)
+        app.click('#snext'); assert app.js('location.hash') == '#/tlumacz/mix'
+        for _ in range(4): odpowiedz(app)
+        # wyjście na start, wycieczka w bok (nie zalicza etapu) i powrót
+        app.go('start'); assert app.text('#start') == 'Kontynuuj' and app.text('.kroki').count('zrobione') == 2
+        app.js("location.hash='#/cwicz/rodzaj'"); P.wait_for_timeout(100)
+        if app.js("SES.steps.some(s=>s[0]==='cwicz/rodzaj')") is False:
+            while not P.locator('#snext').count(): assert odpowiedz(app)
+            assert 'Wróć do treningu' in app.text('#snext') and nr() == 2; app.click('#snext')
+        else: app.go('start'); app.click('#start')
+        assert app.js('location.hash') == '#/tlumacz/mix' and '1 z 6' in app.text('.cnt'), app.text('.cnt')
+        while not P.locator('#snext').count(): assert odpowiedz(app)
+        app.click('#snext'); assert nr() == 3; P.wait_for_timeout(100)
+        while not P.locator('#snext').count(): assert odpowiedz(app), app.js('location.hash')
+        app.click('#snext'); assert app.js('location.hash').startswith('#/dialogi/')
+        app.click('#sskip'); assert app.js('location.hash').startswith('#/sym'); P.wait_for_timeout(100)
+        app.go('start'); assert app.text('.kroki').count('pominięte') == 1; app.click('#start'); P.wait_for_timeout(150)
+        while not P.locator('#snext').count(): assert odpowiedz(app), app.js('location.hash')
+        app.click('#snext'); assert app.js('location.hash') == '#/mowienie'
+        for _ in range(12):
+            if app.js('!SES'): break
+            assert odpowiedz(app)
+        assert 'Trening zrobiony' in app.text() and app.js('SES') is None; P.screenshot(path=str(OUT / f'trening-{th}.png'))
+        dni = app.js('S.days[today()]'); P.reload(); P.wait_for_timeout(300); app.go('start'); assert app.text('#start') == 'Zaczynamy' and app.js('S.days[today()]') == dni > 25
+
+
 @scenario
 def start(new):
     app = new()

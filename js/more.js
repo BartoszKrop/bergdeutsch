@@ -2,7 +2,7 @@
 /* ================= ĆWICZENIA ================= */
 // @@QUIZ-RUNNER: quizRun() = wspólna pętla ćwiczeń z pytaniami
 function quizRun({title,back,items,render,miss}){
-  let i=0,pts=0; const missed=[], again=[];
+  items=items.slice(odKtorego(items.length)); let i=0,pts=0; const missed=[], again=[];
   const draw=()=>{
     if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss}):null});
     view.innerHTML=exHead(title,back,i,items.length)+'<div class="card slide" id="box"></div>';
