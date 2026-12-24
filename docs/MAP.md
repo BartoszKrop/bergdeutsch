@@ -88,7 +88,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Układ na komputer | `css/style.css` `@@CSS-DESKTOP`, menu boczne `js/nav.js` (`boczne`, `mark`) |
 | Grupy dialogów | `js/more.js` `@@DLG-GROUPS` |
 | Aktualizacja apki (nowa wersja sama się wczytuje) | `sw.js`, `js/plan.js` `@@UPDATE` |
-| Mikrofon: rozpoznawanie mowy, nagrywanie, komunikaty błędów | `js/mikrofon.js` `@@MIKROFON` |
+| Mikrofon: rozpoznawanie mowy, nagrywanie, komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`; w Dodaj przycisk `#dmic` |
 | Animacje: ekrany, fiszki, reakcje | `js/ruch.js` `@@RUCH`, `@@CSS-RUCH` |
 | Nawigacja, zakładki (`TABS_BY`; „Dodaj” na środku w obu trybach, „Mów” w „Ucz się”) | `js/nav.js`, `@@NAV-DODAJ` w `css/style.css`, `@@EGZAMIN` w `js/biznes.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |

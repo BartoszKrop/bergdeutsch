@@ -103,5 +103,36 @@ window.SIMS = [
 {id:'piste2',title:'Ktoś upadł na stoku',turns:[
  ['Au! Mein Bein!',[['Alles okay? Kannst du aufstehen?',1,'Krótko i konkretnie'],['Alles klar? Kannst du stehen auf?',0,'W pytaniu z können cały czasownik na końcu: aufstehen.'],['Bist du gut? Kannst du aufstehen?',0,'Kalka z angielskiego. Alles okay?']]],
  ['Nein, es tut total weh.',[['Bleib liegen, ich rufe Hilfe.',1,'Dobra reakcja'],['Bleib liegen, ich rufe dich Hilfe.',0,'"Wezwę pomoc" bez dich.'],['Bleib legen, ich rufe Hilfe.',0,'legen = kłaść, liegen = leżeć.']]],
- ['Wo sind wir überhaupt?',[['An der roten Piste, kurz unter der Bergstation.',1,'an + Dativ'],['Auf die rote Piste.',0,'Położenie (wo?) wymaga celownika.'],['Bei rote Piste.',0,'Brakuje rodzajnika i końcówki: bei der roten Piste.']]]]}
+ ['Wo sind wir überhaupt?',[['An der roten Piste, kurz unter der Bergstation.',1,'an + Dativ'],['Auf die rote Piste.',0,'Położenie (wo?) wymaga celownika.'],['Bei rote Piste.',0,'Brakuje rodzajnika i końcówki: bei der roten Piste.']]]]},
+{id:'coop',title:'Przy kasie',turns:[
+ ['Haben Sie eine Supercard?',[['Nein, leider nicht.',1,'Krótko i grzecznie. Supercard to karta lojalnościowa Coopa.'],['Nein, ich habe nicht Supercard.',0,'Przed rzeczownikiem: keine Supercard.'],['Nein, ich bin keine.',0,'Pytanie o posiadanie: ich habe keine.']]],
+ ['Brauchen Sie einen Sack?',[['Ja, einen kleinen, bitte.',1,'der Sack → einen kleinen (Akkusativ)'],['Ja, ein klein, bitte.',0,'der Sack w bierniku: einen kleinen.'],['Ja, ich brauche Tasche nehmen.',0,'brauchen łączy się tu z samym rzeczownikiem: Ja, eine Tasche, bitte.']]],
+ ['Zahlen Sie bar oder mit Karte?',[['Mit Karte, bitte.',1,'mit Karte, bez rodzajnika'],['Bei Karte, bitte.',0,'Płaci się mit Karte.'],['Ich zahle die Karte.',0,'To znaczy, że płacisz za kartę. Poprawnie: mit Karte.']]],
+ ['Möchten Sie den Kassenzettel?',[['Nein danke, brauche ich nicht.',1,'W mowie „das” na początku często znika.'],['Nein danke, ich möchte nicht ihn.',0,'nicht stoi za zaimkiem: ich möchte ihn nicht.'],['Nein danke, ich will keinen Zettel nicht.',0,'Po niemiecku jest tylko jedno przeczenie.']]]]},
+{id:'gemeinde',title:'Meldunek w gminie',turns:[
+ ['Grüezi, was kann ich für Sie tun?',[['Ich möchte mich gern anmelden.',1,'sich anmelden = zameldować się'],['Ich möchte gern anmelden.',0,'Brakuje mich: sich anmelden.'],['Ich will mich melden.',0,'sich melden = odezwać się, zgłosić się.']]],
+ ['Seit wann wohnen Sie hier?',[['Seit dem ersten Februar.',1,'seit + Dativ: dem ersten'],['Seit den ersten Februar.',0,'Po seit jest celownik: dem ersten.'],['Vor dem ersten Februar.',0,'vor = przed. Pytanie jest „od kiedy”.']]],
+ ['Haben Sie den Mietvertrag dabei?',[['Ja, hier bitte.',1,'dabeihaben = mieć przy sobie'],['Ja, ich habe es dabei.',0,'der Mietvertrag → ihn: ich habe ihn dabei.'],['Ja, ich bin dabei.',0,'To znaczy „piszę się na to”.']]],
+ ['Sie müssen hier noch unterschreiben.',[['Klar. Wo genau?',1,'Naturalnie i krótko'],['Klar. Wohin genau?',0,'Miejsce podpisu: wo.'],['Klar. Ich schreibe unter.',0,'unterschreiben jest nierozdzielne: ich unterschreibe.']]]]},
+{id:'arzt2',title:'Telefon do lekarza',turns:[
+ ['Praxis Doktor Marxer, guten Tag.',[['Guten Tag, ich hätte gern einen Termin.',1,'Uprzejme hätte gern'],['Guten Tag, ich will Termin.',0,'Zbyt ostro i brakuje rodzajnika: einen Termin.'],['Guten Tag, ich habe gern einen Termin.',0,'Prośba wymaga hätte: ich hätte gern.']]],
+ ['Worum geht es denn?',[['Ich habe seit drei Tagen Halsschmerzen.',1,'seit + Dativ, czas teraźniejszy'],['Ich habe seit drei Tage Halsschmerzen.',0,'Celownik liczby mnogiej: drei Tagen.'],['Mein Hals macht weh seit drei Tagen.',0,'Mówi się: Mein Hals tut weh.']]],
+ ['Passt es Ihnen morgen um zehn?',[['Ja, das passt mir gut.',1,'passen + Dativ'],['Ja, das passt mich gut.',0,'passen łączy się z celownikiem: mir.'],['Ja, ich passe gut.',0,'To termin pasuje, nie ty: das passt mir.']]]]},
+{id:'wg2',title:'Współlokator i sprzątanie',turns:[
+ ['Du, die Küche sieht schlimm aus.',[['Stimmt, sorry. Ich räume gleich auf.',1,'aufräumen: ich räume auf'],['Stimmt, sorry. Ich aufräume gleich.',0,'aufräumen się rozdziela: ich räume auf.'],['Stimmt, sorry. Ich räume gleich aus.',0,'ausräumen = opróżnić, np. zmywarkę.']]],
+ ['Wer ist eigentlich mit dem Müll dran?',[['Ich glaube, ich bin dran.',1,'dran sein = mieć swoją kolej'],['Ich glaube, ich habe dran.',0,'Zwrot ma czasownik sein: ich bin dran.'],['Ich glaube, es ist mein Reihe.',0,'die Reihe, a zwrot to: ich bin an der Reihe.']]],
+ ['Kochen wir heute zusammen?',[['Gern, worauf hast du Lust?',1,'Lust haben auf → worauf'],['Gern, was hast du Lust?',0,'Lust haben auf, więc pytasz: worauf.'],['Gern, auf wen hast du Lust?',0,'auf wen pyta o osobę.']]]]},
+{id:'verleih',title:'Wypożyczalnia nart',turns:[
+ ['Hoi, was darf es sein?',[['Ich würde gern Ski ausleihen.',1,'ausleihen = wypożyczyć od kogoś'],['Ich würde gern Ski verleihen.',0,'verleihen = wypożyczać komuś.'],['Ich würde gern Ski ausgeliehen.',0,'Po würde stoi bezokolicznik: ausleihen.']]],
+ ['Für wie lange?',[['Für das ganze Wochenende.',1,'für + Akkusativ'],['Für dem ganzen Wochenende.',0,'Po für jest biernik: das ganze.'],['Seit dem Wochenende.',0,'seit = od. Pytanie jest „na jak długo”.']]],
+ ['Wie gut fährst du denn?',[['Ziemlich gut, meistens schwarze Pisten.',1,'Konkretnie, od razu wiadomo, jakie narty'],['Ziemlich Gute, meistens schwarze Pisten.',0,'Pytanie „jak?”: gut, bez końcówki.'],['Ich kann gut Ski zu fahren.',0,'Po können nie ma zu.']]],
+ ['Drückt der Schuh irgendwo?',[['Ja, vorne an den Zehen.',1,'an + Dativ: an den Zehen'],['Ja, vorne an die Zehen.',0,'Gdzie? Celownik: an den Zehen.'],['Ja, er drückt mich vor.',0,'vor to przyimek. Z przodu to vorne.']]]]},
+{id:'date2',title:'Umawianie się',turns:[
+ ['Hast du am Freitag schon was vor?',[['Nein, noch nichts. Warum?',1,'etwas vorhaben = mieć plany'],['Nein, ich habe nicht vor. Warum?',0,'Brakuje nichts: ich habe nichts vor.'],['Nein, noch nicht was.',0,'„Jeszcze nic” to noch nichts.']]],
+ ['Wollen wir was essen gehen?',[['Ja, total gern! Wohin denn?',1,'Dokąd: wohin'],['Ja, total gern! Wo gehen wir hin zu?',0,'Samo wohin albo wo … hin wystarczy.'],['Ja, ich will essen dich.',0,'To znaczy „chcę cię zjeść”. Powiedz: mit dir essen.']]],
+ ['Ich hol dich um sieben ab, okay?',[['Super, ich freue mich!',1,'sich freuen = cieszyć się'],['Super, ich freue!',0,'Brakuje mich: ich freue mich.'],['Super, ich bin froh dich.',0,'Mówi się: ich freue mich auf dich.']]]]},
+{id:'zug2',title:'Spóźniony pociąg',turns:[
+ ['Entschuldigung, ist das der Zug nach Buchs?',[['Ja, aber er hat Verspätung.',1,'Verspätung haben = być opóźnionym'],['Ja, aber er ist Verspätung.',0,'Verspätung łączy się z haben.'],['Ja, aber er ist spät Verspätung.',0,'Albo er hat Verspätung, albo er ist zu spät.']]],
+ ['Oh nein. Wie viel denn?',[['Etwa zwanzig Minuten.',1,'etwa = około'],['Etwas zwanzig Minuten.',0,'etwas = coś, trochę. Około to etwa.'],['Um zwanzig Minuten.',0,'Um podaje godzinę. Około to etwa albo ungefähr.']]],
+ ['Dann verpasse ich meinen Anschluss.',[['Frag mal den Schaffner, der weiß das bestimmt.',1,'fragen + Akkusativ'],['Frag mal dem Schaffner, der weiß das bestimmt.',0,'fragen łączy się z biernikiem: den Schaffner.'],['Bitte mal den Schaffner, der kennt das bestimmt.',0,'bitten = prosić. Pytać to fragen, wiedzieć to wissen.']]]]}
 ];

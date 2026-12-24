@@ -8,10 +8,10 @@ const shortSentences=()=>[...SENT.map(s=>[s.de[0],s.pl]),...DLG.flatMap(d=>d.lin
 function dictation(){
   const items=shuffle(shortSentences()).slice(0,8);
   quizRun({title:'Dyktando zdań',back:'mow',items,miss:([de,pl])=>({de,pl}),render:(box,[de,pl],end)=>{
-    box.innerHTML=`<div class="row"><button class="btn primary" data-say="${esc(de)}">▶ Normalnie</button><button class="btn" data-say="${esc(de)}" data-slow="1">Wolno</button></div>
-      <textarea id="ti" lang="de" rows="3" autocomplete="off" spellcheck="false" aria-label="Co słyszysz"></textarea><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
-    speak(de);
-    $('#go').onclick=()=>{ const v=$('#ti').value; $('#go').disabled=$('#ti').disabled=true;
+    box.innerHTML=`<p class="prompt">Napisz, co słyszysz</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(de)}" data-slow="1">Wolno</button></div>
+      <textarea id="ti" lang="de" rows="3" autocomplete="off" spellcheck="false" placeholder="Po niemiecku…" aria-label="Co słyszysz"></textarea><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
+    speak(de); $('#ti').focus({preventScroll:true}); $('#ti').onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); $('#go').click(); } };
+    $('#go').onclick=()=>{ const v=$('#ti').value; if(!v.trim()) return toast('Najpierw napisz, co słyszysz.'); $('#go').disabled=$('#ti').disabled=true;
       const ok=judge(v,[de]); end(ok,(ok===true?`<p class="model">${tap(de)} ${say(de)}</p>`:modelHTML(diff(v,de),v,de))+`<p class="muted">${esc(pl)}</p>`); };
   }});
 }

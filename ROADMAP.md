@@ -300,7 +300,7 @@ Słówka:
 - [x] 2026-12-24 Wspólny słownik (zastąpiony przez `js/wspolne.js`, zadanie S5): każde sprawdzone słowo z synonimami i zdaniem zostaje w bazie dla wszystkich.
 - [ ] R1. Zdanie przykładowe: krótkie zdania z de.wiktionary już się dopisują, gdy są. Zostaje: sprawdzić na 30 słowach, czy są codzienne, i dodać tłumaczenie zdania.
 - [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
-- [ ] R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
+- [x] 2026-12-24 R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
 - [ ] R4. Podgląd wklejonego zestawu przed zapisem: tabela par, możliwość odznaczenia.
 - [x] 2026-12-24 R5. „edytuj” w „Moich” używa okienek `prompt`; ma być ta sama edycja w miejscu co na ekranie Dodaj.
 - [x] 2026-12-24 R6. Zaznaczanie wielu słówek: przenieś do folderu, usuń.
@@ -343,3 +343,11 @@ Nauka:
 
 Teksty prasowe z pliku powtórki nie są w repo (jest publiczne); wczytuje się je lokalnie w aplikacji.
 Nowe materiały: kolejne obiekty w `data/exam.js`.
+
+## T. Po przeglądzie 24.12.2026 (wieczór)
+
+- [ ] T1. Szyk zdania: przyjmować inne poprawne kolejności (okolicznik na początku, przestawione okoliczniki), dziś zalicza tylko zapisane warianty.
+- [ ] T2. Symulacje: rozwidlenia, czyli odpowiedź zmienia dalszą rozmowę; więcej wymian.
+- [ ] T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
+- [ ] T4. Rozmówki: ikony tematów jak na innych listach.
+- [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).

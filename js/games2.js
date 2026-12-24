@@ -192,7 +192,7 @@ ROUTES.skad=()=>{
   const all=shuffle(DLG.flatMap(d=>d.lines.filter(l=>tokens(l.de).length>=4).map(l=>({...l,d})))), seen=new Set(), items=[];
   for(const l of all){ if(!seen.has(l.d.id)){ seen.add(l.d.id); items.push(l); } if(items.length===8) break; }
   quizRun({title:'Gdzie to padło?',back:'gry',items,render:(box,l,end)=>{
-    choice(box,`<p class="prompt">${esc(l.de)} ${say(l.de)}</p><p class="muted">W której sytuacji?</p>`,[l.d.title,...shuffle(DLG.filter(d=>d.id!==l.d.id)).slice(0,3).map(d=>d.title)],l.d.title,end,()=>`<p class="muted">${esc(l.pl)}</p>`);
+    choice(box,`<p class="prompt">${esc(l.de)} ${say(l.de)}</p><p class="muted">W której sytuacji?</p>`,[l.d.title,...shuffle([...new Set(DLG.map(d=>d.title))].filter(t=>t!==l.d.title)).slice(0,3)],l.d.title,end,()=>`<p class="muted">${esc(l.pl)}</p>`);
   }});
 };
 

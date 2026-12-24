@@ -118,6 +118,8 @@ function pick(deck,filter,n){
   const hard=w=>(w.deck==='my'||w.starred?2:0)+(S.srs[w.id]?.lapses?2:0)+(S.artq?.[w.id]?4:0)+(S.srs[w.id]?1:0)+Math.random()*3;
   return pool.map(w=>[hard(w),w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
 }
+/* czasowniki, które z tym rzeczownikiem znaczą to samo: nie mogą być podane jako zła odpowiedź */
+const KOLOK_TEZ={'eine Pause':'haben','Sport':'machen','in Frage':'stehen','eine Prüfung':'machen,haben','eine Vorlesung':'geben','Hausaufgaben':'machen','einen Termin':'machen','einen Vertrag':'machen,schließen','eine Rechnung':'überweisen','ein Konto':'machen','eine Versicherung':'machen','Wäsche':'machen','das Geschirr':'waschen,machen','eine Mahlzeit':'machen,kochen','Kaffee':'machen','Einkäufe':'machen','eine Tour':'machen','ein Foto':'machen','ein Video':'machen,aufnehmen','Kontakt':'haben,finden','ein Gespräch':'haben','eine Meinung':'haben','einen Vorschlag':'geben','einen Beitrag':'machen,geben','Verantwortung':'haben','Erfahrungen':'machen,haben','Kenntnisse':'sammeln,haben','Angst':'machen','in Gang':'bringen','zu Ende':'kommen','einen Unfall':'haben,machen','Hilfe':'geben','Erste Hilfe':'geben','Anzeige':'machen','Kritik':'haben','Notizen':'nehmen','den Zug':'nehmen','den Gipfel':'machen','Freundschaft':'finden','ein Praktikum':'machen','Überstunden':'machen','Urlaub':'nehmen','eine Sitzung':'führen,halten','eine Präsentation':'machen,geben','eine Studie':'machen,erstellen','Schlussfolgerungen':'machen','einen Vergleich':'machen,ziehen','Maßnahmen':'treffen,durchführen','Einfluss':'haben,nehmen','Heimweh':'bekommen','eine Reise':'machen','ein Zimmer':'mieten,buchen','eine Frist':'verpassen','Steuern':'überweisen,entrichten','Trinkgeld':'zahlen','eine Wette':'machen','einen Kurs':'machen,besuchen','Vertrauen':'geben','Zeit':'haben','Problem':'klären','Eindruck':'machen','eine Strafe':'überweisen','Gebühren':'verlangen','eine Bestellung':'machen','eine Lieferung':'bekommen','ein Angebot':'machen,geben','Rabatt':'geben','Ersatz':'leisten,geben','Schaden':'machen','Kosten':'tragen,zahlen','Gewinn':'machen,haben','Verluste':'machen,haben','Stellen':'streichen','Werbung':'betreiben'};
 const EX={
   luki:{n:'Luki w zdaniach',d:'uzupełnij brakujące słowo w prawdziwym zdaniu',run:deck=>{
     const items=pick(deck,w=>/\[/.test(w.ex),10);
@@ -192,13 +194,18 @@ const EX={
     }});
   }},
   zbuduj:{n:'Zbuduj zdanie',d:'jedno zdanie z trzema ostatnimi słówkami',run:()=>{
-    const recent=wordCards().filter(([id])=>BY_ID[id]?.de).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,12).map(([id])=>BY_ID[id]);
+    const recent=wordCards().filter(([id])=>BY_ID[id]?.de).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,30).map(([id])=>BY_ID[id]);
     if(recent.length<3) return done('Najpierw fiszki','Potrzebne są co najmniej 3 przerobione słówka.','cwicz');
-    const ws=shuffle(recent).slice(0,3);
+    /* słowa z jednej talii i w miarę możności rzeczownik, czasownik i coś trzeciego: wtedy da się z nich ułożyć sensowne zdanie */
+    const rodz=w=>/^(der|die|das) /.test(w.de)?'n':/^(sich )?[a-zäöüß]+(en|ern|eln)$/.test(w.de)?'v':'x';
+    const trojka=()=>{ const g=shuffle(Object.values(Object.groupBy?Object.groupBy(recent,w=>w.deck):recent.reduce((o,w)=>((o[w.deck]||=[]).push(w),o),{})).filter(x=>x.length>2))[0]||recent;
+      const l=shuffle(g), t=['v','n','x'].map(k=>l.find(w=>rodz(w)===k)).filter(Boolean); return [...t,...l.filter(w=>!t.includes(w))].slice(0,3); };
+    const ws=trojka();
     const stem=w=>fold(w.de.replace(/^(der|die|das|sich) /,'')).split(' ').pop().replace(/(en|n|e)$/,'');
     quizRun({title:'Zbuduj zdanie',back:'cwicz',items:[ws],render:(box,ws,end)=>{
       box.innerHTML=`<p class="prompt">${ws.map(w=>esc(w.de)).join(' · ')}</p><p class="muted">${ws.map(w=>esc(w.pl)).join(' · ')}</p>
-        <textarea id="ti" rows="3" lang="de" placeholder="Jedno zdanie z tymi słowami…"></textarea><button class="btn primary" id="go">Sprawdź</button>`;
+        <textarea id="ti" rows="3" lang="de" placeholder="Jedno zdanie z tymi słowami…"></textarea><div class="row exact"><button class="btn" id="inne">Inne słowa</button><button class="btn primary" id="go">Sprawdź</button></div>`;
+      $('#inne').onclick=()=>EX.zbuduj.run();
       $('#go').onclick=()=>{ const v=$('#ti').value.trim(); if(!v) return toast('Napisz zdanie.');
         const missing=ws.filter(w=>!fold(v).includes(stem(w))); $('#go').disabled=true;
         end(missing.length?false:true,`<p>${missing.length?'Nie widzę: <b>'+missing.map(w=>esc(w.de)).join(', ')+'</b> (mogą być mocno odmienione).':'Wszystkie trzy słowa są. Gramatykę sprawdź z Claude’em.'}</p><button class="btn" id="copyS">Kopiuj do Claude’a do oceny</button>`);
@@ -208,7 +215,7 @@ const EX={
   kolok:{n:'Kolokacje',d:'Który czasownik pasuje do rzeczownika',run:()=>{
     const all=deckWords('kolok'), verb=w=>w.ex.match(/\[(.+?)\]/)[1], noun=w=>w.ex.replace(/\s*\[.+?\]/,'');
     quizRun({title:'Kolokacje',back:'cwicz',items:shuffle(all).slice(0,10),render:(box,w,end)=>{
-      const right=verb(w), other=[...new Set(shuffle(all).map(verb))].filter(v=>v!==right).slice(0,3);
+      const right=verb(w), tez=KOLOK_TEZ[noun(w)]||'', other=[...new Set(shuffle(all).map(verb))].filter(v=>v!==right&&!tez.split(',').includes(v)).slice(0,3);
       choice(box,`<p class="prompt">${esc(noun(w))} …</p><p class="muted">${esc(w.pl)}</p>`,[right,...other],right,end,()=>`<p class="model">${esc(w.de)}</p>`);
     }}); }},
   wstaw:{n:'Wypełniacze',d:'also, halt, doch: wstaw naturalnie',run:()=>{

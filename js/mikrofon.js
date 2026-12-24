@@ -13,8 +13,8 @@ const MIK=(()=>{
     if(teraz){ const ten=teraz.btn===btn; if(ten){ teraz.zatrzymany=true; try{ teraz.r.stop(); }catch(e){ stop(); } return; } stop(); }
     if(!SR) return toast('Ta przeglądarka nie rozpoznaje mowy.');
     stopSpeak();
-    const r=new SR(), napis=btn?.textContent, ja={r,btn}; let szkic='', oddane=0, blad='', czas=0;
-    ja.koniec=()=>{ if(teraz===ja) teraz=null; clearTimeout(czas); if(btn){ btn.textContent=napis; btn.classList.remove('slucham'); btn.removeAttribute('aria-pressed'); } };
+    const r=new SR(), napis=btn?.innerHTML, ikona=btn?.classList.contains('mikon'), ja={r,btn}; let szkic='', oddane=0, blad='', czas=0;
+    ja.koniec=()=>{ if(teraz===ja) teraz=null; clearTimeout(czas); if(btn){ btn.innerHTML=napis; btn.classList.remove('slucham'); btn.removeAttribute('aria-pressed'); } };
     const oddaj=t=>{ t=t.trim(); if(!t||teraz!==ja||(btn&&!btn.isConnected)) return; oddane++; szkic=''; cb(t); };
     r.lang='de-DE'; r.interimResults=true; r.maxAlternatives=1; r.continuous=dlugo&&!/Android/.test(navigator.userAgent); /* na Androidzie tryb ciągły powtarza wyniki */
     r.onresult=e=>{ if(!dlugo&&oddane) return; szkic='';
@@ -23,7 +23,7 @@ const MIK=(()=>{
     /* Safari kończy czasem bez wyniku końcowego: wtedy liczy się ostatni usłyszany tekst */
     r.onend=()=>{ if(teraz!==ja) return; if(szkic) oddaj(szkic); const nic=!oddane; ja.koniec();
       if(nic&&blad!=='aborted'&&(!btn||btn.isConnected)&&!(ja.zatrzymany&&!blad)) toast(BLEDY[blad]||(blad?'Mikrofon nie zadziałał. Spróbuj jeszcze raz.':BLEDY['no-speech'])); };
-    teraz=ja; if(btn){ btn.textContent='■ Słucham…'; btn.classList.add('slucham'); btn.setAttribute('aria-pressed','true'); }
+    teraz=ja; if(btn){ if(!ikona) btn.textContent='■ Słucham…'; btn.classList.add('slucham'); btn.setAttribute('aria-pressed','true'); }
     /* przeglądarka, która nigdy nie odpowie, nie może zostawić przycisku w stanie „Słucham” */
     if(!dlugo) czas=setTimeout(()=>{ if(teraz!==ja) return; try{ r.stop(); }catch(e){} setTimeout(()=>{ if(teraz===ja){ r.onend(); try{ r.abort(); }catch(e){} } },1500); },15000);
     try{ r.start(); }catch(e){ ja.koniec(); toast('Mikrofon nie zadziałał. Spróbuj jeszcze raz.'); }

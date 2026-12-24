@@ -651,3 +651,5 @@ html{overflow-x:clip}
 .btn.slucham,.mini.slucham{background:var(--bad,#c02b3c);border-color:transparent;color:#fff}
 @media(prefers-reduced-motion:no-preference){.slucham{animation:slucham 1.2s ease-in-out infinite}}
 @keyframes slucham{50%{opacity:.72}}
+input[type=range],input[type=checkbox],input[type=radio],progress{accent-color:var(--acc)}
+.btn.mikon{padding:0 12px;display:grid;place-items:center}
