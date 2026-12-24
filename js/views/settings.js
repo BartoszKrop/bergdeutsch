@@ -46,7 +46,7 @@ const vSet=()=>{
   <label>Motyw<select id="theme">${[['auto','jak w systemie'],['light','jasny'],['dark','ciemny']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>Rozmiar tekstu<select id="tsize">${[['n','normalny'],['w','większy'],['d','duży']].map(([v,n])=>`<option value="${v}" ${(S.textSize||'n')===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
-  <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="reset">Wyzeruj postępy</button></div><p class="muted" id="persist">${persistText()}</p></section>
+  <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label>${isAdmin()?'<button class="btn" id="reset">Wyzeruj postępy</button>':''}</div><p class="muted" id="persist">${persistText()}</p></section>
   <section class="card prose"><h2>Niemiecka klawiatura</h2><p><a href="#/klawiatura">Jak dodać ją w telefonie i ukryć pasek z umlautami</a></p></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
   $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
@@ -61,7 +61,7 @@ const vSet=()=>{
   $('#exp').onclick=downloadBackup;
   askPersist?.then(()=>{ const el=$('#persist'); if(el) el.textContent=persistText(); });
   $('#imp').onchange=e=>e.target.files[0]?.text().then(t=>{try{const d=JSON.parse(t); if(!d.srs||!Array.isArray(d.custom)) throw 0; localStorage.setItem(KEY,t); location.reload();}catch(x){toast('To nie jest kopia z tej apki.');}});
-  $('#reset').onclick=()=>{ if(confirm('Na pewno usunąć wszystkie postępy i własne słówka'+(CHMURA.kod?', także na innych urządzeniach':'')+'?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+  if(isAdmin()) $('#reset').onclick=()=>{ if(confirm('Na pewno usunąć wszystkie postępy i własne słówka'+(CHMURA.kod?', także na innych urządzeniach':'')+'?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
   emit('render:settings');
 };
 

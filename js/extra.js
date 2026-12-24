@@ -242,9 +242,9 @@ on('render:start',()=>{
     $('#bknow').onclick=e=>{ downloadBackup(); e.target.remove(); toast('Kopia zapisana w pobranych plikach.'); }; }
 });
 on('render:settings',()=>{
-  view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn primary" id="out">Wyloguj / zmień osobę</button><button class="btn" id="delme">Usuń ten profil</button></div></section>`);
+  view.querySelector('.ph').insertAdjacentHTML('afterend',`<section class="card"><h2>Profil: ${esc(ME?.name||'')}</h2><div class="row"><button class="btn primary" id="out">Wyloguj / zmień osobę</button>${isAdmin()?'<button class="btn" id="delme">Usuń ten profil</button>':''}</div>${isAdmin()?'':'<p class="muted">Wyzerowanie albo usunięcie profilu: poproś Bartka.</p>'}</section>`);
   $('#out').onclick=logout;
-  $('#delme').onclick=async()=>{ if(!confirm('Usunąć profil „'+ME.name+'” razem z postępami'+(CHMURA.kod?', także z chmury':'')+'?')) return; try{ await CHMURA.usun(ME); }catch(e){ return toast(CHMURA.tekst(e)); } localStorage.removeItem(KEY); PROFILES=PROFILES.filter(p=>p.id!==ME.id); saveProfiles(); logout(); };
+  if(isAdmin()) $('#delme').onclick=async()=>{ if(!confirm('Usunąć profil „'+ME.name+'” razem z postępami'+(CHMURA.kod?', także z chmury':'')+'?')) return; try{ await CHMURA.usun(ME); }catch(e){ return toast(CHMURA.tekst(e)); } localStorage.removeItem(KEY); PROFILES=PROFILES.filter(p=>p.id!==ME.id); saveProfiles(); logout(); };
   $('#goal').closest('.card').insertAdjacentHTML('afterend',`<section class="card"><h2>Nowe słówka</h2><label>Ile naraz<input type="number" id="newN" min="3" max="50" value="${S.newN||10}"></label>
   <label>Porcja powtórek<select id="dueN">${[10,20,40,0].map(n=>`<option value="${n}" ${(S.dueN??20)===n?'selected':''}>${n||'wszystko'}</option>`).join('')}</select></label>
   <label>Na czym się skupić<select id="focus"><option value="">automatycznie (najpierw najprzydatniejsze)</option>${VOCAB.map(d=>`<option value="${d.id}" ${S.focus===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label></section>`);

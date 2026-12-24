@@ -21,7 +21,7 @@ const CHMURA=(()=>{
   addEventListener('pointerdown',()=>ruszone=true,true); addEventListener('keydown',()=>ruszone=true,true);
 
   /* ---------- połączenie ---------- */
-  const TXT={kod:'Kod nie pasuje.',baza:'Baza nie jest jeszcze przygotowana.',siec:'Brak internetu.',spi:'Baza nie odpowiada. Po dłuższej przerwie trzeba ją wznowić w panelu Supabase.',stara:'Odśwież apkę: na innym urządzeniu jest nowsza wersja.',miejsce:'Brak miejsca w pamięci przeglądarki.'};
+  const TXT={kod:'Kod nie pasuje.',baza:'Baza nie jest jeszcze przygotowana.',siec:'Brak internetu.',spi:'Baza nie odpowiada. Po dłuższej przerwie trzeba ją wznowić w panelu Supabase.',stara:'Odśwież apkę: na innym urządzeniu jest nowsza wersja.',zmiana:'Ta osoba właśnie się uczyła. Spróbuj jeszcze raz.',miejsce:'Brak miejsca w pamięci przeglądarki.'};
   const blad=k=>Object.assign(new Error(k),{k});
   async function rpc(f,args,kod=M.kod){
     let r;
@@ -163,6 +163,13 @@ const CHMURA=(()=>{
   }
   const pin=p=>M.kod&&!p.lokalny?rpc('pin',{profil:p.id,pin_:p.pin||''}).catch(()=>{}):Promise.resolve();
   const usun=async p=>{ if(M.kod&&M.rev[p.id]&&!p.lokalny) await rpc('usun',{profil:p.id}); delete M.rev[p.id]; zapiszM(); localStorage.removeItem(BK(p.id)); };
+  /* admin (@@ADMIN): cudzy profil w chmurze; zwraca dotychczasowe dane, żeby najpierw zapisać kopię */
+  const daneObcego=async id=>(await rpc('wczytaj',{profil:id,znana:0})||[])[0];
+  const usunObcy=async id=>{ await rpc('usun',{profil:id}); await lista(); };
+  async function wyzerujObcy(c,rev){
+    const ok=await rpc('zapisz',{profil:c.id,nazwa:c.name,pin_:c.pin||'',dane:bez(migrate(structuredClone(DEFAULT))),znana:rev});
+    if(!ok) throw blad('zmiana'); await lista();
+  }
   const odlacz=()=>{ PROFILES.forEach(p=>localStorage.removeItem(BK(p.id))); M={rev:{},off:1}; zapiszM(); };
   const tekst=e=>TXT[e?.k]||'Nie udało się. Spróbuj jeszcze raz.';
 
@@ -198,5 +205,5 @@ const CHMURA=(()=>{
     addEventListener('online',()=>sync());
     if(await sync(true)) lista().catch(()=>{});
   }
-  return {start,sync,pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,usun,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
+  return {start,sync,pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,usun,daneObcego,usunObcy,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
 })();
