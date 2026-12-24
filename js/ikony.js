@@ -37,7 +37,7 @@ const ICON_OF={
   /* gry */
   laczenie:'pairs',pojedynek:'versus',bomba:'bomb',przetrwanie:'heart',sprint:'timer',wyscig:'blocks',liczby1v1:'hash',pary1v1:'pairs',tabu:'ban',czolo:'people',kategorie:'list',wisielec:'letters',skad:'pin',turniej:'trophy',
   /* symulacje */
-  nachbar:'people',bar:'glass',bus2:'bus',dozent:'cap',piste2:'snow',
+  nachbar:'people',bar:'glass',bus2:'bus',dozent:'cap',piste2:'snow',coop:'bag',gemeinde:'doc',arzt2:'health',wg2:'home',verleih:'snow',date2:'heart',zug2:'bus',
   /* biznes */
   lic:'cap',mgr:'cap',sluch:'ear',nagr:'mic',stresz:'doc',pisma:'mail',auto:'people',tematy:'chat',prasa:'doc',tlum:'swap',slowka:'cards',slownik:'cards',zdania:'gap',czasowniki:'arrow',tabele:'table',teksty:'doc',ustna:'mic',pisemna:'pen',slucha:'ear',proba:'timer',losuj:'repeat'
 };

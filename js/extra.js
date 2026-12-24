@@ -96,7 +96,7 @@ const vPhrases=()=>{
 const vSim=id=>{
   const sim=SIMS.find(s=>s.id===id);
   if(!sim){
-    view.innerHTML=head('Symulacje rozmów','Wybierasz odpowiedź. Złe to typowe błędy.')+`<div class="list">${SIMS.map(s=>tile('#/sym/'+s.id,s.title,s.turns.length+' wymiany',S.checks['sim:'+s.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}</div>`;
+    view.innerHTML=head('Symulacje rozmów','Wybierasz odpowiedź. Złe to typowe błędy.')+`<div class="list">${SIMS.map(s=>tile('#/sym/'+s.id,s.title,ileCzego(s.turns.length,['wymiana','wymiany','wymian']),S.checks['sim:'+s.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}</div>`;
     if(SES){ const pick=SIMS.find(s=>!S.checks['sim:'+s.id])||SIMS[new Date().getDate()%SIMS.length]; go('sym/'+pick.id); }
     return;
   }

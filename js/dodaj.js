@@ -191,7 +191,7 @@
   function page(start=''){
     edyt=''; ile=30;
     view.innerHTML=head('Dodaj słówka',S.mode==='sgh'?'W dowolnej formie. Trafi do biznesowych.':'Po niemiecku albo po polsku, w dowolnej formie.',S.mode==='sgh'?'sghstart':'start')+
-      `<div class="foldery" id="dfold" role="group" aria-label="Folder"></div><form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dpod" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hunde albo pies" aria-label="Słówko po niemiecku lub po polsku"><button class="btn primary">Dodaj</button><ul id="dpod" role="listbox" aria-label="Podpowiedzi" hidden></ul></form>
+      `<div class="foldery" id="dfold" role="group" aria-label="Folder"></div><form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dpod" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hund, pies" aria-label="Słówko po niemiecku lub po polsku">${SR&&wolno('mowa')?'<button type="button" class="btn mikon" id="dmic" aria-label="Powiedz słówko po niemiecku"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':''}<button class="btn primary">Dodaj</button><ul id="dpod" role="listbox" aria-label="Podpowiedzi" hidden></ul></form>
       <div id="dbrak"></div><h2 class="deckh"><span id="dnazwa">Twoje słówka</span> <small class="muted" id="dile"></small></h2><p class="muted dpod" id="dgdzie"></p>
       <ul class="words" id="dlist"></ul><button class="btn wide" id="dwiecej" hidden>Pokaż więcej</button>
       <details class="card"><summary>Wklej cały zestaw (np. z Quizleta)</summary><p class="muted">Jedna para albo jedno słówko w linii. Rozdzielenie (tabulator, średnik, = lub myślnik) i języki apka rozpozna sama.</p>
@@ -200,7 +200,9 @@
     PACZKA_PELNA().then(ok=>{ WSPOLNE.pobierz(true);
       /* starsze słówka bez zdania: jedno szukanie w treści apki (z:1) */
       if(ok){ const l=S.custom.filter(w=>w.de&&!w.ex&&!w.z); if(l.length){ l.forEach(w=>{ zApki(w); w.z=1; }); save(); } } }); const inp=$('#dde'); inp.focus();
-    const zamknij=podpowiedzi(inp,()=>{ draw(); window.syncPush&&syncPush(); }); $('#dform .btn').onpointerdown=e=>e.preventDefault();
+    const zamknij=podpowiedzi(inp,()=>{ draw(); window.syncPush&&syncPush(); }); $('#dform .btn.primary').onpointerdown=e=>e.preventDefault();
+    /* powiedziane słówko trafia do pola z podpowiedziami; dodaje je dopiero dotknięcie */
+    const mik=$('#dmic'); if(mik) mik.onclick=()=>listen(t=>{ inp.value=t.replace(/[.!?]+$/,''); inp.oninput(); inp.focus({preventScroll:true}); });
     if(start){ inp.value=start; inp.oninput(); }
     /* wklejone kilka linii w zwykłe pole: od razu cały zestaw */
     inp.onpaste=e=>{ const t=e.clipboardData?.getData('text')||''; if(!/\n/.test(t.trim())) return; e.preventDefault(); const [n,z]=zestaw(t); toast(`Dodano ${n} z ${z}`); draw(); };

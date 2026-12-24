@@ -12,7 +12,7 @@ function route(){
   const [name='start',...args]=location.hash.slice(2).split('/').map(decodeURIComponent);
   keys(null); stopSpeak(); $('#pop').hidden=true;
   emit('route',name,args);
-  (ROUTES[name]||ROUTES.start)(...args);
+  (ROUTES[name]||(S.mode==='sgh'?ROUTES.sghstart:ROUTES.start))(...args);
   window.scrollTo(0,0); updateChrome();
   emit('routed',name,args);
 }

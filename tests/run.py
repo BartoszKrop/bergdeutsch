@@ -185,7 +185,25 @@ def mikrofon(new):
     app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec'); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
     app.click('#rec'); app.go('start'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js('TR.length') == 2 and app.js('TR.every(t=>!t.on)'), 'mikrofon został włączony'
     app.go('wymowa'); app.click('[data-tab=shadow]'); app.click('#rec'); app.js('odmow()'); P.wait_for_timeout(30); assert 'zgody' in app.text('#out') and P.locator('#rec').is_enabled()
+    app.go('dodaj'); ikona = app.js("document.querySelector('#dmic').innerHTML"); app.click('#dmic'); app.js("wynik('Hund.')"); P.wait_for_timeout(50); assert app.js("document.querySelector('#dde').value") == 'Hund' and app.js('S.custom.length') == 0 and app.js("document.querySelector('#dmic').innerHTML") == ikona
     app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
+
+
+@scenario
+def uczciwe_zadania(new):
+    """żadna dobra odpowiedź nie jest podana jako zła, odpowiedzi się nie powtarzają"""
+    app = new()
+    for _ in range(25):
+        app.go('start'); app.go('cwicz/kolok')
+        q, o = app.js("[document.querySelector('.prompt').textContent.replace(' …',''),[...document.querySelectorAll('.opts button')].map(b=>b.textContent)]")
+        assert len(o) == 4 and not set(o) & set(app.js(f"(KOLOK_TEZ[{json.dumps(q)}]||'-').split(',')")), (q, o)
+        app.go('skad'); o = app.js("[...document.querySelectorAll('.opts button')].map(b=>b.textContent)"); assert len(set(o)) == 4, o
+    assert app.js("Object.keys(KOLOK_TEZ).filter(k=>!deckWords('kolok').some(w=>w.ex.replace(/\\s*\\[.+?\\]/,'')===k))") == []
+    assert app.js("SIMS.every(s=>s.turns.every(t=>t[1].filter(o=>o[1]).length===1&&new Set(t[1].map(o=>o[0])).size===3))") and app.js('SIMS.length') == 12
+    assert app.js("lines(FILLERS).every(l=>l.length===5&&l[0].includes('___')&&new Set(l.slice(1,4)).size===3)")
+    app.js("WORDS.filter(w=>['start','ski'].includes(w.deck)).slice(0,20).forEach(w=>S.srs[w.id]={ivl:1,ease:2,reps:1,lapses:0,due:1,t:Date.now()})")
+    for _ in range(8):
+        app.go('start'); app.go('cwicz/zbuduj'); app.click('#inne'); assert app.text('.prompt').count('·') == 2
 
 
 @scenario
