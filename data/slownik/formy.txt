@@ -17251,7 +17251,7 @@ flötisten|Flötist
 flöße|Floß
 flößen|Floß
 flüche|Fluch
-flüchen|flüchten,Fluch
+flüchen|Fluch,flüchten
 flücht|flüchten
 flüchte|flüchten
 flüchtend|flüchten
@@ -32720,7 +32720,7 @@ nachtzuges|Nachtzug
 nachtzugs|Nachtzug
 nachtzüge|Nachtzug
 nachtzügen|Nachtzug
-nachweise|nachweisen,Nachweis
+nachweise|Nachweis,nachweisen
 nachweisen|Nachweis
 nachweises|Nachweis
 nachweist|nachweisen
@@ -40139,10 +40139,10 @@ schmollt|schmollen
 schmollte|schmollen
 schmolz|schmelzen
 schmolzen|schmelzen
-schmucke|Schmuck,schmuck
-schmucken|Schmuck,schmuck
+schmucke|schmuck,Schmuck
+schmucken|schmuck,Schmuck
 schmucker|schmuck
-schmuckes|Schmuck,schmuck
+schmuckes|schmuck,Schmuck
 schmucks|Schmuck
 schmuckstücke|Schmuckstück
 schmuckstücken|Schmuckstück
@@ -41488,7 +41488,7 @@ seinem|sein
 seinen|sein
 seiner|sein
 seines|sein
-seins|sein,Sein
+seins|Sein,sein
 seismografen|Seismograf
 seismographen|Seismograph
 seismologen|Seismologe

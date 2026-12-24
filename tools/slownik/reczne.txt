@@ -1,9 +1,12 @@
 # Ręczne poprawki słownika; mają pierwszeństwo przed źródłami. Budowa: tools/slownik/build.py
 #   de|hasło|część mowy n/v/a/o|rodzaj m/f/n/p|liczba mnoga|znaczenia: a,b;c     zastępuje całe hasło
 #   pl|polskie|niemieckie od najlepszego (bez rodzajnika i „sich”)                 ustala kolejność
+#   bez|nazwy własne pokazywane bez rodzajnika
 #   sich|czasowniki, które w apce mają być pokazywane z „sich”
 # ---------- czasowniki zwrotne ----------
 sich|verabreden,verspäten,beeilen,ausruhen,erholen,bedanken,entschuldigen,beschweren,verlieben,verlaufen,verfahren,erkälten,befinden,bewerben,weigern,irren,kümmern,wundern,schämen,ereignen,auskennen,benehmen,einigen,entscheiden,entschließen,erkundigen,konzentrieren,langweilen,sehnen,umziehen,unterhalten,vertragen,verabschieden,vorstellen,fürchten,anstrengen,aufregen,beruhigen,duschen,rasieren,schminken,anstellen,zurechtfinden,herausstellen,vorbereiten
+# ---------- nazwy własne bez rodzajnika ----------
+bez|Berlin,Polen,Hamburg,München,Köln,Frankfurt,Stuttgart,Leipzig,Dresden,Hannover,Bremen,Bonn,Nürnberg,Dortmund,Zürich,Bern,Basel,Wien,Salzburg,Innsbruck,Warschau,Krakau,Danzig,Rom,Paris,London,Europa,Amerika,Afrika,Asien,Frankreich,Italien,Spanien,Österreich,Russland,Schweden,Norwegen,Dänemark,Griechenland,Portugal,Belgien,England,Ungarn,Tschechien,Syrien,Bayern,Sachsen,Hessen,Liechtenstein,Vaduz,Hans,Karl,Friedrich,Alexander,Andreas,Heinrich,Wilhelm,Johannes,Johann,Josef,Georg,Klaus,Maria,Paul,Peter,Martin,Thomas,Michael
 # ---------- brakujące i błędne hasła ----------
 de|Hoffnung|n|f|Hoffnungen|nadzieja
 de|unterwegs|o|||w drodze,po drodze;w podróży

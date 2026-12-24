@@ -699,7 +699,7 @@ Afghanin|n|f|Afghaninnen|15|Afganka
 Afghanisch|n|m||22|paszto
 Afghanistan|n|n||43|Afganistan
 Aflatoxin|n|n|Aflatoxine|16|aflatoksyna
-Afrika|n|n||46|Afryka
+Afrika|n|||46|Afryka
 Afrika-Eurasien|n|n||25|Eurafrasia
 Afrikaanderin|n|||0|Afrykanerka
 Afrikaanerin|n|||0|Afrykanerka
@@ -1267,7 +1267,7 @@ Ameloblastom|n|||0|szkliwiak
 Amen|n|n|=|36|amen
 Amenorrhö|n|f|Amenorrhöen|0|amenorrhea
 Americium|n|n||12|ameryk
-Amerika|n|n|Ameriken|46|Ameryka
+Amerika|n|||46|Ameryka
 Amerikaner|n|m|=|46|Amerykanin=US-Amerikaner
 Amerikanerin|n|f|Amerikanerinnen|34|Amerykanka
 Amerikanisch-Samoa|n|||28|Samoa Amerykańskie
@@ -2316,7 +2316,7 @@ Asexualität|n|f||20|aseksualizm
 Asi|n|m|Asis|31|Orontes
 Asiat|n|m|Asiaten|22|Azjata
 Asiatin|n|f|Asiatinnen|28|Azjatka
-Asien|n|n||42|Azja
+Asien|n|||42|Azja
 Askari|n|m|=|21|askari
 Askariasis|n|f||0|askarydoza,glistnica
 Askaris|n|f|Askariden|15|glista,askaryda
@@ -2501,7 +2501,7 @@ Auferstehung|n|f|Auferstehungen|36|zmartwychwstanie
 Auffahrt|n|f|Auffahrten|33|wjazd
 Auffassung|n|f|Auffassungen|42|pogląd,koncepcja=Meinung,Ansicht,Anschauung
 Aufforderung|n|f|Aufforderungen|39|wezwanie,zaproszenie,zachęta=Aufruf,Appell
-Aufführung|n|f|Aufführungen|40|przedstawienie=Darstellung,Vorstellung;występ
+Aufführung|n|f|Aufführungen|40|przedstawienie=Vorstellung,Darstellung;występ
 Aufgabe|n|f|Aufgaben|49|zadanie=Auftrag;rezygnacja=Verzicht
 Aufgang|n|m|Aufgänge|30|wschód
 Aufgebot|n|n|Aufgebote|36|mobilizacja
@@ -3327,7 +3327,7 @@ Baseballmütze|n|f|Baseballmützen|17|bejsbolówka=Baseballkappe
 Baseballschläger|n|m|=|31|kij bejsbolowy
 Baseballspieler|n|m|=|24|bejsbolista,baseballista
 Basejumping|n|n||11|base jumping
-Basel|n|n||44|Bazylea
+Basel|n|||44|Bazylea
 Basel-Landschaft|n|f|Basel-landschaften|41|Bazylea-Okręg
 Basel-Stadt|n|f|Basel-städte|44|Bazylea-Miasto
 Basil|n|||31|Bazyli
@@ -3439,7 +3439,7 @@ Bauzeichnung|n|f|Bauzeichnungen|17|projekt
 Bavenit|n|||0|bawenit
 Bayer|n|m|Bayern|42|Bawarczyk
 Bayerin|n|f|Bayerinnen|22|Bawarka
-Bayern|n|n||52|Bawaria
+Bayern|n|||52|Bawaria
 Bayerwald|n|m||24|Las Bawarski
 Bayonne|n|n||24|Bajonna
 Bayreuth|n|n||40|Bayreuth
@@ -3616,7 +3616,7 @@ Beleuchtung|n|f|Beleuchtungen|40|oświetlenie
 Belfast|n|n||30|Belfast
 Belfort|n|n|Belforts|26|Belfort
 Belgard|n|||18|Białogard
-Belgien|n|n||43|Belgia
+Belgien|n|||43|Belgia
 Belgier|n|m|=|35|Belg;belg
 Belgierin|n|f|Belgierinnen|22|Belgijka
 Belgisch-Lotharin|n|||0|Lotaryngia Belgijska
@@ -3748,13 +3748,13 @@ Beringmeer|n|n|Beringmeere|15|Morze Beringa=Beringsee
 Beringsee|n|||16|Morze Beringa=Beringmeer
 Beringstraße|n|f|Beringstraßen|19|Cieśnina Beringa
 Berkelium|n|n||0|berkel
-Berlin|n|n||57|Berlin,Barlin
+Berlin|n|||57|Berlin,Barlin
 Berlinchen|n|||13|Barlinek
 Berliner|n|m|=|50|pączek=Krapfen;berliński;berlińczyk
 Berlinerin|n|f|Berlinerinnen|28|berlinka,berlinianka
 Bermuda|n|n||30|Bermudy
 Bermudas|n|p||26|bermudy
-Bern|n|n||44|Berno
+Bern|n|||44|Berno
 Bernadette|n|||32|Bernadeta
 Berner|n|m|=|38|berneńczyk
 Bernerin|n|f|Bernerinnen|15|Bernenka,bernenka
@@ -3789,7 +3789,7 @@ Beschiss|n|m||27|kant
 Beschleunigung|n|f|Beschleunigungen|36|przyśpieszenie,przyspieszenie
 Beschleunigungsmesser|n|n|=|16|przyspieszeniomierz=Beschleunigungssensor
 Beschleunigungssensor|n|m|Beschleunigungssensoren|17|przyspieszeniomierz=Beschleunigungsmesser
-Beschluss|n|m|Beschlüsse|43|decyzja,uchwała=Entscheidung,Resolution,Entschluss;postanowienie
+Beschluss|n|m|Beschlüsse|43|decyzja,uchwała=Entscheidung,Entschluss,Resolution;postanowienie
 Beschneidung|n|f|Beschneidungen|34|obrzezanie
 Beschreibung|n|f|Beschreibungen|46|opis,opis
 Beschränkung|n|f|Beschränkungen|36|ograniczenie,ograniczanie,obostrzenie=Einschränkung,Begrenzung
@@ -4417,7 +4417,7 @@ Bonbonniere|n|f|Bonbonnieren|15|bombonierka
 Bonität|n|f|Bonitäten|32|zdolność kredytowa
 Bonje|n|f|Bonjen|0|bania
 Bonmot|n|n|Bonmots|23|bon mot
-Bonn|n|n||46|Bonn
+Bonn|n|||46|Bonn
 Bonner|n|m|=|39|bończyk,boński
 Bonnerin|n|f|Bonnerinnen|0|bonka
 Bonobo|n|m|Bonobos|21|bonobo
@@ -4553,7 +4553,7 @@ Bratscherin|n|f|Bratscherinnen|0|altowiolinistka,altowiolistka
 Bratschist|n|m|Bratschisten|17|altowiolista,alcista,altowiolinista,altysta
 Bratschistin|n|f|Bratschistinnen|16|altowiolinistka,altowiolistka,alcistka,altystka
 Bratsk|n|n||11|Brack
-Brauch|n|m|Bräuche|45|zwyczaj,obyczaj=Gewohnheit,Sitte,Brauchtum
+Brauch|n|m|Bräuche|45|zwyczaj,obyczaj=Gewohnheit,Brauchtum,Sitte
 Brauchbarkeit|n|f||23|przydatność=Eignung
 Brauchtum|n|n|Brauchtümer|34|zwyczaj,obyczaj=Brauch
 Braue|n|f|Brauen|25|brew=Augenbraue
@@ -4599,7 +4599,7 @@ Breitenfurt|n|n|Breitenfurten|16|Breitenfurt
 Breitengrad|n|m|Breitengrade|28|stopień szerokości geograficznej
 Breitenkreis|n|m|Breitenkreise|14|równoleżnik
 Breitkopfkänguru|n|n|Breitkopfkängurus|0|kanguroszczur szerokolicy
-Bremen|n|n||48|Brema
+Bremen|n|||48|Brema
 Bremer|n|m|=|41|bremeńczyk,bremeński
 Bremerhaven|n|||37|Bremerhaven
 Bremerin|n|f|Bremerinnen|14|bremenka
@@ -5639,7 +5639,7 @@ Dank|n|m||53|podziękowanie;dzięki;wdzięczność
 Dankbarkeit|n|f|Dankbarkeiten|38|wdzięczność
 Dankopfer|n|n|=|17|ofiara spokojna
 Danksagung|n|||29|podziękowanie
-Danzig|n|n||36|Gdańsk
+Danzig|n|||36|Gdańsk
 Danziger|n|||31|gdański,Gdańszczanin,gdańszczanin
 Danzigerin|n|||0|Gdańszczanka,gdańszczanka
 Daoismus|n|m||18|taoizm
@@ -6183,7 +6183,7 @@ Dornfelder|n|m|=|22|Dornfelder
 Dorothea|n|||36|Dorota
 Dorpat|n|n||28|Tartu
 Dorsch|n|m|Dorsche|27|dorsz,dorsz atlantycki,wątłusz=Kabeljau;dorszowate
-Dortmund|n|n|Dortmünder|47|Dortmund
+Dortmund|n|||47|Dortmund
 Dortmunder|n|m|=|38|dortmundzki;dortmundczyk
 Dortmunderin|n|f|Dortmunderinnen|17|dortmundka
 Dose|n|f|Dosen|39|puszka
@@ -6297,7 +6297,7 @@ Dreißig|n|f||38|trzydziestka
 Dreißigjährige|n|f||26|trzydziestolatka,trzydziestolatek
 Dreschflegel|n|m|=|20|cep
 Dreschplatz|n|m|Dreschplätze|14|klepisko
-Dresden|n|n||48|Drezno
+Dresden|n|||48|Drezno
 Dresdner|n|m|=|40|drezdeńczyk
 Dresdnerin|n|f|Dresdnerinnen|15|drezdenka
 Dresscode|n|m|Dresscodes|28|dress code=Kleiderordnung
@@ -6479,7 +6479,7 @@ Dämmerschein|n|m||16|świt
 Dämmerung|n|f|Dämmerungen|35|zmierzch,zmrok,świt,brzask
 Dämon|n|m|Dämonen|35|demon
 Däne|n|m|Dänen|30|Duńczyk
-Dänemark|n|n|=|43|Dania
+Dänemark|n|||43|Dania
 Dänin|n|f|Däninnen|23|Dunka
 Dänisch|n|n||32|duński,Duński
 Dänisch-Westindien|n|n||25|Duńskie Indie Zachodnie
@@ -7056,7 +7056,7 @@ Engelshai|n|||0|raszpla
 Engelwurz|n|f|Engelwurzen|20|dzięgiel
 Engerling|n|m|Engerlinge|17|pędrak
 Engern|n|p||21|Angria
-England|n|n|Engländer|47|Anglia
+England|n|||47|Anglia
 Englisch|n|n||49|angielski,język angielski,angielszczyzna
 Englischlehrer|n|m|=|26|nauczyciel języka angielskiego
 Englischlehrerin|n|f|Englischlehrerinnen|25|nauczycielka angielskiego,nauczycielka języka angielskiego
@@ -7500,7 +7500,7 @@ Eurasien|n|n||25|Eurazja
 Euro|n|m|Euros|54|euro
 Eurokrat|n|m|Eurokraten|0|eurokrata,eurokratka
 Eurokratin|n|f|Eurokratinnen|0|eurokratka
-Europa|n|n||53|Europa
+Europa|n|||53|Europa
 Europahymne|n|f||18|hymn Unii Europejskiej
 Europameisterschaft|n|f|Europameisterschaften|35|mistrzostwo Europy;mistrzostwa Europy
 Europaparlament|n|n||33|Parlament Europejski
@@ -8380,7 +8380,7 @@ Francium|n|n||0|frans
 Franke|n|m|Franken|36|Frank
 Franken|n|m|=|44|frank,Frankonia
 Frankenstein|n|m|Frankensteine|33|Ząbkowice Śląskie
-Frankfurt|n|n|Frankfurten|51|Frankfurt,Frankfurt nad Menem;Frankfurt nad Odrą=Frankfurt an der Oder
+Frankfurt|n|||51|Frankfurt,Frankfurt nad Menem;Frankfurt nad Odrą=Frankfurt an der Oder
 Frankfurt am Main|n|m||45|Frankfurt nad Menem=Frankfurt
 Frankfurt an der Oder|n|n|Frankfurt an der oders|51|Frankfurt nad Odrą=Frankfurt
 Frankfurter|n|m|=|45|frankfurterka;frankfurczyk
@@ -8388,7 +8388,7 @@ Frankfurterin|n|f|Frankfurterinnen|19|frankfurtka
 Frankofoner|n|||0|frankofon
 Frankolin|n|m|Frankoline|0|frankolin
 Frankoprovenzalisch|n|n||0|franko-prowansalski
-Frankreich|n|n|Frankreiche|50|Francja
+Frankreich|n|||50|Francja
 Franse|n|f|Fransen|15|frędzel
 Franz|n|||48|Franciszek
 Franziska|n|f|Franziskas|38|Franciszka
@@ -9895,7 +9895,7 @@ Gretchenfrisur|n|f|Gretchenfrisuren|0|koszyczek
 Grete|n|||30|Gosia
 Griebe|n|f|Grieben|14|skwarka
 Grieche|n|m|Griechen|33|Grek
-Griechenland|n|n|Griechenländer|45|Grecja
+Griechenland|n|||45|Grecja
 Griechin|n|f|Griechinnen|25|Greczynka
 Griechisch|n|m||38|grecki,grecki
 Grieß|n|m|Grieße|26|śnieg,kasza;grysik,semolina
@@ -10328,7 +10328,7 @@ Halunke|n|m|Halunken|22|łobuz=Lump,Schuft;łajdak
 Halytsch|n|||0|Halicz
 Hama|n|||29|Hama
 Hamadan|n|||16|Hamadan
-Hamburg|n|n|Hamburgen|52|Hamburg
+Hamburg|n|||52|Hamburg
 Hamburger|n|m|=|46|hamburger;hamburski;hamburczyk
 Hamburgerin|n|f|Hamburgerinnen|22|hamburka
 Hammada|n|||12|hamada
@@ -10404,11 +10404,11 @@ Hangar|n|m|Hangars|30|hangar
 Hangeul|n|n||0|hangul,hangyl
 Hanja|n|n|=|13|hancha
 Hanna|n|||38|Hana,Hana
-Hannover|n|n||49|Hanower
+Hannover|n|||49|Hanower
 Hannoveraner|n|m|=|30|hanowerski,hanowerczyk
 Hannoveranerin|n|f|Hannoveranerinnen|12|hanowerka
 Hanoi|n|n||30|Hanoi
-Hans|n|m|Hänse|50|Jan
+Hans|n|||50|Jan
 Hans was Heiri|o|||16|wszystko jedno,jeden diabeł
 Hantel|n|f|Hanteln|25|hantle,sztanga gimnastyczna
 Hantelbank|n|f|Hantelbänke|21|ławeczka
@@ -10801,7 +10801,7 @@ Herzogtum|n|n|Herzogtümer|33|księstwo
 Herzrhythmusstörung|n|f|Herzrhythmusstörungen|20|arytmia
 Heses|n|||0|heses
 Hesse|n|m|Hessen|38|mieszkaniec Hesji,mieszkanka Hesji,osoba pochodząca z Hesji
-Hessen|n|n||46|Hesja
+Hessen|n|||46|Hesja
 Hessin|n|f|Hessinnen|14|Hesyjka
 Heterochromosom|n|n|Heterochromosomen|0|alosom,heterochromosom
 Heterosexuelle|n|m||31|heteroseksualista
@@ -11625,7 +11625,7 @@ Innerkartlien|n|||0|Wewnętrzna Kartlia
 Innerkrain|n|f||0|Wewnętrzna Kraina
 Innigkeit|n|||24|serdeczność
 Innovation|n|f|Innovationen|40|nowatorstwo=Neuerung
-Innsbruck|n|f|Innsbrucken|41|Innsbruck
+Innsbruck|n|||41|Innsbruck
 Innsbrucker|n|||32|innsbrucki
 Inquisition|n|f|Inquisitionen|33|inkwizycja
 Inquisitor|n|m|Inquisitoren|26|inkwizytor
@@ -11853,7 +11853,7 @@ Isset|n|||23|Iset
 Istanbul|n|n||41|Stambuł
 Isthmus|n|m|Isthmen|25|przesmyk,istm=Landenge
 Istrien|n|||29|Istria
-Italien|n|n|Italiens|48|Włochy,Italia
+Italien|n|||48|Włochy,Italia
 Italiener|n|m|=|41|Włoch
 Italienerin|n|f|Italienerinnen|30|Włoszka
 Italienisch|n|n||40|włoski,język włoski
@@ -12073,7 +12073,7 @@ Jogurt|n|m|Jogurts|23|jogurt=Joghurt
 Johann|n|||46|Jan
 Johanna|n|||40|Joanna,Janina
 Johanne|n|||27|Joanna
-Johannes|n|m|Johannesse|46|Jan
+Johannes|n|||46|Jan
 Johannisbad|n|||13|Jańskie Łaźnie
 Johannisbeere|n|f|Johannisbeeren|22|porzeczka
 Johanniskraut|n|n|Johanniskräuter|25|dziurawiec
@@ -13085,7 +13085,7 @@ Klatsche|n|f|Klatschen|33|plotkarka
 Klatschmaul|n|n|Klatschmäuler|16|plotkarz
 Klatschrose|n|f|Klatschrosen|0|piwonia,piwonia
 Klaue|n|f|Klauen|30|pazur
-Klaus|n|f|Klausen|47|klaus,klajzł,klojz
+Klaus|n|||47|klaus,klajzł,klojz
 Klause|n|f|Klausen|26|klauza
 Klausel|n|f|Klauseln|35|klauzula
 Klausenburg|n|f|Klausenburgen|24|Kluż-Napoka
@@ -13779,7 +13779,7 @@ Kragen|n|m|=|38|kołnierz
 Krain|n|f||28|Kraina
 Krainer|n|||25|kraiński
 Krajowa|n|||14|Krajowa
-Krakau|n|n||34|Kraków
+Krakau|n|||34|Kraków
 Krakauer|n|||28|krakowski,krakowianin
 Krake|n|m|Kraken|28|ośmiornica=Oktopus
 Krakelee|n|n|Krakelees|0|krakelura
@@ -14184,7 +14184,7 @@ Köchin|n|f|Köchinnen|34|kucharka
 Köder|n|m|=|34|przynęta
 Köfte|n|||22|kofta
 Köhler|n|m|=|38|węglarz;czarniak=Seelachs
-Köln|n|n||51|Kolonia
+Köln|n|||51|Kolonia
 Kölner|n|m|=|44|koloński,kolończyk
 Kölnerin|n|f|Kölnerinnen|24|kolonka
 Kölnischwasser|n|n|Kölnischwässer|0|woda kolońska
@@ -14622,7 +14622,7 @@ Leinenkleid|n|n|Leinenkleider|13|sukienka lniana
 Leinpfad|n|m|Leinpfade|21|ścieżka holownicza=Treidelpfad
 Leinsamen|n|m|=|27|siemię lniane
 Leinwand|n|f|Leinwände|41|ekran;płótno
-Leipzig|n|n||49|Lipsk
+Leipzig|n|||49|Lipsk
 Leipziger|n|m|=|42|lipski,lipszczanin
 Leipzigerin|n|f|Leipzigerinnen|15|lipszczanka
 Leiste|n|f|Leisten|36|pachwina;listwa
@@ -14805,7 +14805,7 @@ Liebkosung|n|f|Liebkosungen|21|pieszczota
 Liebling|n|m|Lieblinge|38|kochanie,pupil;ulubieniec
 Liebreiz|n|m|Liebreize|22|powab=Anmut,Grazie
 Liebstöckel|n|m|=|19|lubczyk ogrodowy
-Liechtenstein|n|n|Liechtensteine|38|Liechtenstein
+Liechtenstein|n|||38|Liechtenstein
 Liechtensteiner|n|m|=|30|Liechtensteińczyk,liechtensteiński
 Liechtensteinerin|n|f|Liechtensteinerinnen|0|Liechtensteinka
 Lied|n|n|Lieder|47|piosenka,pieśń
@@ -14979,7 +14979,7 @@ Lombardin|n|||0|Lombardka
 Lomber|n|||0|lombr
 Lomnitzer|n|||12|łomnicki
 Lomonossow|n|||19|Łomonosow
-London|n|n||48|Londyn
+London|n|||48|Londyn
 Londoner|n|m|=|40|londyński,londyńczyk
 Londonerin|n|f|Londonerinnen|13|londynka
 Longan-Baum|n|m|Longan-bäume|0|żyźnica
@@ -16700,7 +16700,7 @@ Müllkorb|n|m|Müllkörbe|0|śmietnik
 Müllsack|n|m|Müllsäcke|27|worek na śmieci
 Mülltonne|n|f|Mülltonnen|33|śmietnik=Abfalleimer,Abfallbehälter
 Müllwagen|n|m|=|25|śmieciarka
-München|n|n||53|Monachium
+München|n|||53|Monachium
 Münchner|n|m|=|44|monachijski,monachijczyk
 Münchnerin|n|f|Münchnerinnen|24|monachijka
 Mündel|n|m|=|27|podopieczny=Schützling
@@ -17343,7 +17343,7 @@ Norm|n|f|Normen|41|norma
 Normalität|n|f||36|normalność
 Normandie|n|f||34|Normandia
 Normanne|n|m|Normannen|19|Norman
-Norwegen|n|n||42|Norwegia
+Norwegen|n|||42|Norwegia
 Norweger|n|m|=|35|Norweg
 Norwegerin|n|f|Norwegerinnen|25|Norweżka
 Norwegisch|n|n||30|norweski,język norweski
@@ -17467,7 +17467,7 @@ Nörgler|n|m|=|27|zrzęda=Meckerer
 Nösen|n|||0|Bystrzyca
 Nötigung|n|f|Nötigungen|34|przymus,potrzeba,wymuszenie=Zwang
 Nüchternheit|n|f||26|trzeźwość
-Nürnberg|n|n|Nürnberge|46|Norymberga
+Nürnberg|n|||46|Norymberga
 Nürnberger|n|m|=|40|norymberski
 Nürnbergerin|n|f|Nürnbergerinnen|13|norymberka
 Nüster|n|f|Nüstern|0|nozdrze,chrapa=Nasenloch
@@ -18160,7 +18160,7 @@ Parerga|n|||18|parerga
 Parfüm|n|n|Parfüms|34|perfumy
 Parfümerie|n|f|Parfümerien|28|perfumeria
 Parietallappen|n|m|=|13|płat ciemieniowy
-Paris|n|n||49|Paryż
+Paris|n|||49|Paryż
 Pariser|n|m|=|41|paryski
 Parität|n|f|Paritäten|28|parytet
 Park|n|m|Parks|47|park
@@ -18949,7 +18949,7 @@ Polder|n|m|=|24|polder
 Pole|n|m|Polen|39|Polak
 Polemik|n|f|Polemiken|36|polemika
 Polemiker|n|m|=|18|polemista
-Polen|n|n||47|Polska
+Polen|n|||47|Polska
 Polenmütze|n|f|Polenmützen|0|maciejówka
 Polenta|n|f|Polentas|24|polenta
 Polessk|n|||0|Polessk
@@ -19073,7 +19073,7 @@ Porto|n|n|Portos|40|Porto,porto
 Porträt|n|n|Porträts|39|portret
 Porträtist|n|m|Porträtisten|18|portrecista
 Porträtmaler|n|m|=|20|portrecista
-Portugal|n|n||42|Portugalia
+Portugal|n|||42|Portugalia
 Portugalöser|n|||0|portugał
 Portugiese|n|m|Portugiesen|30|Portugalczyk
 Portugiesin|n|f|Portugiesinnen|20|Portugalka
@@ -20363,7 +20363,7 @@ Rollmops|n|m|Rollmöpse|20|rolmops
 Rollschuh|n|m|Rollschuhe|19|wrotka
 Rollstuhl|n|m|Rollstühle|38|wózek inwalidzki,wózek
 Rolltreppe|n|f|Rolltreppen|31|schody ruchome=Fahrtreppe
-Rom|n|n|Roma|47|Rzym
+Rom|n|||47|Rzym
 Romagna|n|f||28|Romania
 Roman|n|m|Romane|47|powieść;Roman
 Romanautor|n|m|Romanautoren|22|powieściopisarz=Romancier,Romanschriftsteller
@@ -20528,7 +20528,7 @@ Russisch|n|n||41|rosyjski,język rosyjski
 Russischlehrerin|n|f|Russischlehrerinnen|0|nauczycielka języka rosyjskiego,nauczycielka rosyjskiego
 Russistik|n|f||12|rusycystyka
 Russki|n|m|Russkis|22|Ruski,Rusek,Moskal,kacap
-Russland|n|n|Russländer|50|Rosja
+Russland|n|||50|Rosja
 Russländer|n|m|=|0|Rosjanin=Russe
 Russophob|n|||0|rusofob
 Russophobie|n|f|Russophobien|15|rusofobia
@@ -20660,7 +20660,7 @@ Sache|n|f|Sachen|52|sprawa,rzecz,przedmiot=Ding,Angelegenheit,Gegenstand
 Sachliteratur|n|f|Sachliteraturen|19|literatura faktu
 Sachschaden|n|m|Sachschäden|34|szkoda materialna
 Sachse|n|m|Sachsen|32|Saksończyk
-Sachsen|n|n||48|Saksonia
+Sachsen|n|||48|Saksonia
 Sachsen-Anhalt|n|n|Sachsen-anhalte|42|Saksonia-Anhalt
 Sachstand|n|m|Sachstände|25|stan rzeczy
 Sachverhalt|n|m|Sachverhalte|38|stan=Zustand
@@ -20745,7 +20745,7 @@ Salvadorianerin|n|f|Salvadorianerinnen|0|Salwadorka
 Salve|n|f|Salven|29|salwa
 Salweide|n|f|Salweiden|14|wierzba iwa
 Salz|n|n|Salze|43|sól,sól kamienna=Kochsalz;sól;najważniejsza część,główna atrakcja,kulminacyjny punkt
-Salzburg|n|n|Salzburgen|45|Salzburg
+Salzburg|n|||45|Salzburg
 Salzburger|n|m|=|40|salzburski
 Salzlecke|n|f|Salzlecken|11|lizawka
 Salzstange|n|f|Salzstangen|12|słony paluszek
@@ -21725,7 +21725,7 @@ Schwarzwald|n|m||40|Czarny Las,Schwarzwald
 Schwarzwurzel|n|f|Schwarzwurzeln|19|wężymord czarny korzeń
 Schwebebalken|n|m|=|25|balans,równoważnia,balansjer
 Schwede|n|m|Schweden|35|Szwed
-Schweden|n|n||47|Szwecja
+Schweden|n|||47|Szwecja
 Schwedin|n|f|Schwedinnen|28|Szwedka
 Schwedisch|n|n||35|szwedzki,Język szwedzki
 Schwefel|n|m||34|siarka=Sulfur
@@ -22679,7 +22679,7 @@ Spaltung|n|f|Spaltungen|39|rozszczepienie
 Spam|n|n|Spams|38|spam
 Span|n|m|Späne|34|trociny,wiór
 Spaniel|n|m||25|spaniel,spanielka
-Spanien|n|n||47|Hiszpania
+Spanien|n|||47|Hiszpania
 Spanier|n|m|=|40|Hiszpan
 Spanierin|n|f|Spanierinnen|27|Hiszpanka
 Spanisch|n|n||42|hiszpański,hiszpańszczyzna
@@ -23487,7 +23487,7 @@ Sturmhaube|n|f|Sturmhauben|25|kominiarka=Balaklava
 Sturmwind|n|m|Sturmwinde|25|wichura=Sturm
 Sturz|n|m|Stürze|40|upadek
 Stute|n|f|Stuten|35|klacz,kobyła
-Stuttgart|n|n||50|Stuttgart
+Stuttgart|n|||50|Stuttgart
 Stuttgarter|n|m|=|41|stuttgarcki
 Styrodur|n|||14|styrodur
 Stäbchen|n|n|=|32|pałeczki,słupek,pręcik
@@ -23689,7 +23689,7 @@ Syrakuserin|n|f|Syrakuserinnen|0|syrakuzanka
 Syrdarja|n|||0|Syr-daria
 Syrer|n|m|=|38|Syryjczyk
 Syrerin|n|f|Syrerinnen|22|Syryjka
-Syrien|n|n||46|Syria
+Syrien|n|||46|Syria
 Syringasäure|n|f|Syringasäuren|0|kwas syryngowy
 Syrisch|n|n||30|język syryjski
 Syrjanka|n|||0|Zyrianka
@@ -24838,7 +24838,7 @@ Tschaunbucht|n|f|Tschaunbuchten|0|Zatoka Czauńska
 Tscheboksary|n|||11|Czeboksary
 Tscheche|n|m|Tschechen|29|Czech
 Tschechenigel|n|m|=|0|jeż
-Tschechien|n|n||40|Czechy
+Tschechien|n|||40|Czechy
 Tschechin|n|f|Tschechinnen|24|Czeszka
 Tschechisch|n|n||32|czeski
 Tschecho-Slowakei|n|f||18|Czecho-Słowacja
@@ -25172,7 +25172,7 @@ Unfähigkeit|n|f|Unfähigkeiten|37|niemożność,nieumiejętność
 Ungar|n|m|Ungarn|31|Węgier
 Ungarin|n|f|Ungarinnen|26|Węgierka;Węgier
 Ungarisch|n|n||32|węgierski
-Ungarn|n|n|Ungarne|45|Węgry
+Ungarn|n|||45|Węgry
 Ungeduld|n|f||31|niecierpliwość
 Ungeheuer|n|n|=|37|potwór=Monster
 Ungeheuer von Loch Ness|n|||29|potwór z Loch Ness
@@ -25396,7 +25396,7 @@ VN|n|||29|ONZ
 VRP|n|||17|PRL
 Vademecum|n|n|Vademecums|22|przewodnik
 Vadium|n|n|Vadien|0|wadium
-Vaduz|n|n||31|Vaduz
+Vaduz|n|||31|Vaduz
 Vagabund|n|m|Vagabunden|25|wagabunda
 Vagina|n|f|Vaginen|37|pochwa,wagina=Scheide
 Vagotomie|n|f|Vagotomien|13|vagotomia
@@ -26332,7 +26332,7 @@ Warnhinweis|n|m|Warnhinweise|26|ostrzeżenie
 Warnschild|n|n|Warnschilder|23|znak ostrzegawczy
 Warnung|n|f|Warnungen|41|przestroga,nauczka
 Warnweste|n|f|Warnwesten|27|kamizelka odblaskowa
-Warschau|n|n|Warschauen|38|Warszawa
+Warschau|n|||38|Warszawa
 Warschauer|n|m|=|34|warszawski,warszawianin
 Warschauerin|n|||0|warszawianka
 Warteraum|n|m|Warteräume|27|poczekalnia=Wartezimmer
@@ -26770,7 +26770,7 @@ Wiegemesser|n|n|=|13|tasak
 Wiegendruck|n|m|Wiegendrücke|0|inkunabuł=Inkunabel
 Wiegenlied|n|n|Wiegenlieder|25|kołysanka=Schlaflied
 Wiehern|n|||24|rżenie
-Wien|n|n||52|Wiedeń
+Wien|n|||52|Wiedeń
 Wiener|n|m|=|48|wiedeński
 Wienerin|n|f|Wienerinnen|27|wiedenka
 Wienerwald|n|m||28|Las Wiedeński
@@ -27863,7 +27863,7 @@ Zündschnur|n|f|Zündschnüre|24|lont=Lunte
 Zündung|n|f|Zündungen|32|zapłon
 Zürcher|n|m|=|39|zuryski=Züricher
 Zürcherin|n|f|Zürcherinnen|14|zuryszanka
-Zürich|n|n||46|Zurych
+Zürich|n|||46|Zurych
 Züricher|n|m|=|29|zuryszanin,zuryski=Zürcher
 Zürichsee|n|m||27|Jezioro Zuryskie
 a battuta|o|||14|a battuta
@@ -35717,7 +35717,7 @@ samtig|a|||24|aksamitny=sanft,samten,samtweich
 samtweich|a|||15|aksamitny,miękki jak aksamit=sanft,samtig,samten
 san-marinesisch|a|||0|sanmaryński
 sandig|a|||28|piaszczysty
-sanft|a|||40|delikatny,łagodny,aksamitny=mild,zärtlich,zahm,samtig,samten;delikatny,łagodny,aksamitny
+sanft|a|||40|delikatny,łagodny,aksamitny=zärtlich,mild,zahm,samtig,samten;delikatny,łagodny,aksamitny
 sang- und klanglos|o|||26|niepostrzeżenie
 sanieren|v|||34|remontować=renovieren;uzdrawiać,restrukturyzować;rekultywować
 sanskritisch|a|||0|sanskrycki
@@ -38624,7 +38624,7 @@ zutreten|v|||19|kopać;podejść
 zuunterst|o|||20|na samym dole,na samym spodzie
 zuverlässig|a|||39|niezawodny,wiarygodny;pewny,słowny=sicher,verlässlich
 zuversichtlich|a|||36|pełen wiary,optymistyczny=optimistisch
-zuvor|o|||50|wcześniej,przedtem=eher,vorher,davor
+zuvor|o|||50|wcześniej,przedtem=eher,vorher,vorher,davor
 zuvorkommen|v|||26|uprzedzać
 zuwandern|v|||18|przywędrować
 zuweilen|o|||37|czasem=ab und zu,ab und an,gelegentlich,bisweilen;sporadycznie
@@ -38841,7 +38841,7 @@ zürnen|v|||21|gniewać się
 Öresund|n|m|Öresunde|20|Sund
 Ösophagitis|n|f|Ösophagitiden|13|zapalenie przełyku
 Ösophagus|n|m|Ösophagi|20|przełyk=Speiseröhre
-Österreich|n|n|Österreiche|52|Austria,Rakusy
+Österreich|n|||52|Austria,Rakusy
 Österreich-Ungarn|n|n|Österreich-Ungarne|44|Austro-Węgry
 Österreicher|n|m|=|43|Austriak
 Österreicherin|n|f|Österreicherinnen|30|Austriaczka

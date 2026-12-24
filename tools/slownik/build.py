@@ -135,6 +135,9 @@ for l in open(TU / 'reczne.txt', encoding='utf8') if (TU / 'reczne.txt').exists(
         for i, z in enumerate(H[w]['zn']):
             for j, t in enumerate(z[0]): PARY[t][w] += 5 - i - .3 * j
     elif typ == 'pl': RECZNE_PL[f[0]] = [x.strip() for x in f[1].split(',')]       # pl|polskie|niemieckie od najlepszego
+    elif typ == 'bez':                           # bez|nazwy własne bez rodzajnika
+        for x in f[0].split(','):
+            if x.strip() in H: H[x.strip()].update(g='', mn='')
     elif typ == 'sich': SICH |= {x.strip() for x in f[0].split(',')}                 # czasowniki zwrotne
 
 # ---------- synonimy: ta sama grupa tezaurusa i wspólne polskie znaczenie ----------
