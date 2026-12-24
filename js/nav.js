@@ -42,7 +42,7 @@
       slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg,
       parts:[['Rozmowa',['historia','namiejscu','rozmowki','dialogi','sym']],['Słuchanie',['sluchanie','radio','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{
-      historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty, też na randkę', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
+      historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty na co dzień', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', radio:'Nowe audycje Deutschlandfunk', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}

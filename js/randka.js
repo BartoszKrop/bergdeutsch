@@ -1,5 +1,5 @@
 'use strict';
-/* @@DATE: część Rozmówek: zwroty na kolejne etapy randki i ćwiczenie „Co odpowiesz?” (#/randka/odpowiedzi). Treść: data/randka.js */
+/* @@DATE: jeden z tematów Rozmówek: zwroty na kolejne etapy randki i ćwiczenie „Co odpowiesz?” (#/randka/odpowiedzi). Treść: data/randka.js */
 (()=>{
   const ODP=lines(RANDKA_ODP).map(([de,pl,ok,z1,z2,why])=>({de,pl,ok,bad:[z1,z2],why}));
   const GR=RANDKA_ZWROTY.trim().split('=== ').filter(Boolean).map(g=>{ const [name,...r]=g.trim().split('\n'); return [name,r.map(l=>l.split('|'))]; });
