@@ -42,6 +42,16 @@ function hills(p){
 }
 const scene=()=>hills(trip().p);
 
+/* @@SZLAK-DNIA: plan dnia jako wejście na szczyt. Pozycje etapów w % sceny (--x, --y), lewe i prawe na zmianę; na komputerze ta sama lista stoi w poziomie (@@CSS-DESKTOP) */
+const etapy=n=>[...Array(n)].map((_,i)=>{ const t=n>1?i/(n-1):0; return [i%2?64-6*t:21+27*t, 91-56*t]; });
+function gora(n){
+  const P=etapy(n).map(([x,y])=>[x*3.9,y*5.6]), f=v=>v.toFixed(1);
+  const d='M'+P[0].map(f)+P.slice(1).map(([x,y],i)=>{ const [a,b]=P[i]; return `C${f(a+(x-a)*.75)},${f(b)} ${f(x)},${f(b+(y-b)*.4)} ${f(x)},${f(y)}`; }).join('');
+  return `<svg class="gora" viewBox="0 0 390 560" preserveAspectRatio="none" aria-hidden="true"><path class="g1" d="M-700 420l160-110 130 70 170-120 120 90 120-20 70-90 70 80 120-120 130 130 110-90 160 100 130-60 200 120v180H-700z"/>
+    <path class="g2" d="M-160 560L60 350 110 300 210 126l90 154 40 50 210 230z"/><path class="snieg" d="M210 126l48 82-20-6-14 22-18-20-16 18-20-28z"/>
+    <path class="g3" d="M-700 540l220-60 200 40 180-50L0 520l110-60 110 45 100-50 70 35 180-30 180 50 160-30v80H-700z"/><path class="todo" d="${d}"/></svg>`;
+}
+
 /* co jest w dzisiejszym treningu: nazwa i konkret po prawej */
 const STEP_INFO={'cwicz/szyk':'szyk zdania','cwicz/rodzaj':'rodzajniki','cwicz/luki':'luki w zdaniach','cwicz/trenn':'czasowniki rozdzielne',dyktando:'dyktando',liczby:'liczby','tlumacz/mix':'8 zdań'};
 const slowek=n=>typeof n==='string'&&/\D/.test(n)?n+' słówek':ileCzego(+n,['słówko','słówka','słówek']);
@@ -50,23 +60,24 @@ const stepInfo=r=>{ if(r==='fiszki/due') return slowek(porcja()); if(r==='fiszki
 
 const vStart=()=>{
   emit('before:start');
-  const test=S.tests[today()], st=statusLine(), tr=trip();
+  const test=S.tests[today()], st=statusLine(), tr=trip(), plan=SES?SES.steps:planSteps(S.sesLen), miejsca=etapy(plan.length), swoje=S.custom.filter(w=>w.de&&w.pl&&w.deck==='my'&&inPile(w)).slice(-3).reverse();
   view.innerHTML=`
-  <section class="today">
-    <div class="hero">${hills(tr.p)}<p class="odl"><b>${esc(tr.big)}</b><span>${esc(tr.small)}</span></p></div>
+  <section class="today dzien">
+    <div class="hero"><i class="slonko"></i><div class="scena">${gora(plan.length)}</div><p class="odl"><b>${esc(tr.big)}</b><span>${esc(tr.small)}</span></p></div>
+    <ol class="kroki" aria-label="Plan na dziś">${plan.map(([r,n],i)=>{ const juz=SES&&i<SES.i, [x,y]=miejsca[i]; return `<li class="${juz?'juz':i===(SES?SES.i:0)?'teraz':''} ${i%2?'pr':''}" style="--x:${x.toFixed(1)}%;--y:${y.toFixed(1)}%"><i aria-hidden="true">${juz?'✓':i+1}</i><div><b>${esc(n)}</b> <span>${juz?(SES.pom?.includes(i)?'pominięte':'zrobione'):esc(stepInfo(r))}</span></div></li>`; }).join('')}</ol>
     <div class="arkusz">
       <div class="dzis"><h1>Dziś</h1><span>${S.days[today()]||0} z ${S.goal}${streak()?`, seria ${ileCzego(streak(),['dzień','dni','dni'])}`:''}</span></div>
-      <ol class="kroki">${(SES?SES.steps:planSteps(S.sesLen)).map(([r,n],i)=>`<li class="${SES&&i<SES.i?'juz':SES&&i===SES.i?'teraz':''}"><span>${esc(n)}</span><span>${SES&&i<SES.i?(SES.pom?.includes(i)?'pominięte':'zrobione'):esc(stepInfo(r))}</span></li>`).join('')}</ol>
-      <button class="btn primary big" id="start">${SES?'Kontynuuj':'Zaczynamy'}</button>
-      <p class="muted center">${SES?`etap ${SES.i+1}/${SES.steps.length} · <button class="linklike" id="restart">zacznij od nowa</button>`:`ok. ${S.sesLen} min · <a href="#/wiecej" data-sopen="nauka">zmień</a>`}</p>
+      <div class="rusz"><button class="btn primary big" id="start">${SES?'Kontynuuj':'Zaczynamy'}</button>
+      <p class="muted center">${SES?`etap ${SES.i+1}/${SES.steps.length} · <button class="linklike" id="restart">zacznij od nowa</button>`:`ok. ${S.sesLen} min · <a href="#/wiecej" data-sopen="nauka">zmień</a>`}</p></div>
     </div>
   </section>
   <${st.href?`a href="${st.href}"`:'p'} class="status ${st.cls||''}" id="status">${st.raw?st.text:esc(st.text)}</${st.href?'a':'p'}>
-  <nav class="tiles3" aria-label="Skróty">
+  <div class="dolne"><nav class="tiles3" aria-label="Skróty">
     <a class="tile sec-ucz" href="#/test">${svgIc('timer')}<b>Test dnia</b><span>${test?`${test.a.filter(Boolean).length}/${TESTN} (${test.d>=0?'+':''}${test.d})`:'1 próba'}</span></a>
     <a class="tile sec-gry" href="#/gry">${svgIc('trophy')}<b>Gry</b><span>solo i 1 na 1</span></a>
-    <a class="tile sec-mow" href="#/rozmowki">${svgIc('chat')}<b>Rozmówki</b><span>na szybko</span></a>
+    <a class="tile sec-mow" href="#/sytuacje">${svgIc('chat')}<b>Sytuacje</b><span>co powiedzieć</span></a>
   </nav>
+  ${swoje.length?`<section class="ostatnie"><h2>Ostatnio dodane</h2>${swoje.map(w=>`<a href="#/slowka/my"><b lang="de" class="${gender(w.de)}">${esc(w.de)}</b><span>${esc(w.pl)}</span></a>`).join('')}</section>`:''}</div>
   ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
   $('#start').onclick=()=>SES?resumeSession():startSession(S.sesLen);
   if(SES) $('#restart').onclick=()=>startSession(S.sesLen);

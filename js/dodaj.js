@@ -172,7 +172,7 @@
       const v=inp.value; if(!inp.isConnected) return;
       const w=v.trim().length<2||para(v)||/[,\n]/.test(v)?[]:PACZKA.podpowiedz(v); if(!w.length) return zamknij();
       lista=w.map(x=>zPaczki(x,x.wpis||v.trim()));
-      const h=lista.map((x,i)=>`<li id="dp${i}" role="option" aria-selected="false" data-k="${i}"><span><b lang="de" class="${gender(x.de)}">${esc(x.de)}</b> ${esc(x.pl)}${skad(x)?`<small>${esc(skad(x))}</small>`:''}</span>${mam(x)?'<em>masz</em>':''}</li>`).join('');
+      const h=lista.map((x,i)=>`<li id="dp${i}" role="option" aria-selected="false" data-k="${i}"><span><b lang="de" class="${gender(x.de)}">${esc(x.de)}</b> ${esc(x.pl)}${!i&&x.plural?`<small>liczba mnoga: ${esc(x.plural)}</small>`:''}${skad(x)?`<small>${esc(skad(x))}</small>`:''}</span>${mam(x)?'<em>masz</em>':i?'':'<em class="dplus" aria-hidden="true">Dodaj</em>'}</li>`).join('');
       if(ul._h!==h){ ul._h=h; ul.innerHTML=h; ul.scrollTop=0; } zaznacz(-1); const byl=ul.hidden; ul.hidden=false; inp.setAttribute('aria-expanded','true'); if(byl) miejsce(); else wysokosc();
     }
     /* lista ma się zmieścić nad klawiaturą i paskiem z umlautami: gdy brakuje miejsca, pole podjeżdża pod górny pasek */

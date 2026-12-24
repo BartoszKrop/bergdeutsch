@@ -310,7 +310,7 @@ Układ i wygląd:
 - [x] 2026-12-24 R8. Start: „Test dnia” jest dwa razy (linia stanu i kafel).
 - [x] 2026-12-24 R9. Słówka: „Dodaj” na górze ekranu, obok Powtórek; dziś trzeba wejść w Moje albo w osobny kafel.
 - [x] 2026-12-24 R10. Jeden wzór listy: Dialogi i Artykuły mają wiersze po 80 px bez ikon, reszta list ma ikony i podpis.
-- [ ] R11. Wysokość kafli w Ucz się i Mów: 7 i 11 kafli to ponad ekran. Lista jak na komputerze zmieści wszystko.
+- [x] R11. Wysokość kafli w Ucz się i Mów: 7 i 11 kafli to ponad ekran. Lista jak na komputerze zmieści wszystko. (2026-12-25)
 - [x] 2026-12-24 R12. Małe cele dotykowe: „zmień” na starcie (18 px), linia o teście (24 px), „Ćwicz zdania” i „Mój zestaw” (32 px).
 
 Nauka:
@@ -349,5 +349,5 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 - [ ] T1. Szyk zdania: przyjmować inne poprawne kolejności (okolicznik na początku, przestawione okoliczniki), dziś zalicza tylko zapisane warianty.
 - [ ] T2. Symulacje: rozwidlenia, czyli odpowiedź zmienia dalszą rozmowę; więcej wymian.
 - [ ] T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
-- [ ] T4. Rozmówki: ikony tematów jak na innych listach.
+- [x] T4. Rozmówki: ikony tematów jak na innych listach. (2026-12-25: Rozmówki są częścią Sytuacji)
 - [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).

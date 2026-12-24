@@ -1,12 +1,11 @@
 'use strict';
-/* ================= NA MIEJSCU: misje, zapiski, przed rozmową, ściąga, dziennik ================= */
+/* ================= NA MIEJSCU: misje, zapiski, dziennik (zwroty i ściąga: js/sytuacje.js) ================= */
 (()=>{
 const START='2027-02-01';
-const TABS=[['misje','Misje'],['zapiski','Usłyszane'],['przed','Przed rozmową'],['sciaga','Ściąga'],['dziennik','Dziennik']];
+const TABS=[['misje','Misje'],['zapiski','Usłyszane'],['dziennik','Dziennik']];
 const weekNo=()=>Math.max(0,Math.floor((Date.parse(today())-Date.parse(START))/(7*DAY)));
-const phraseList=rows=>`<ul class="words">${rows.map(([de,pl])=>`<li><div>${say(de)}<span><b>${esc(de)}</b><br>${esc(pl)}</span></div><button class="mini" data-big="${esc(de)}" data-pl="${esc(pl)}">pokaż</button></li>`).join('')}</ul>`;
 const bindBig=()=>$$('[data-big]').forEach(b=>b.onclick=()=>bigShow(b.dataset.big,b.dataset.pl));
-Object.assign(window,{phraseList,bindBig});
+window.bindBig=bindBig;
 
 const PANES={
   misje(box){
@@ -24,14 +23,6 @@ const PANES={
     $('#hf').onsubmit=e=>{ e.preventDefault(); const f=e.target, de=f.de.value.trim(), pl=f.pl.value.trim(); if(!de) return;
       list.push({de,pl,where:f.where.value.trim(),d:today()}); addCustom(de,pl||'(usłyszane)'); save(); toast('Zapisane'); speaking('zapiski'); };
   },
-  przed(box,id){
-    const b=BEFORE[id];
-    if(!b){ box.innerHTML=`<p class="muted">Wybierz sytuację. Dziesięć zdań, dwie minuty.</p><div class="opts">${Object.entries(BEFORE).map(([k,[n]])=>`<a class="btn" href="#/namiejscu/przed/${k}">${esc(n)}</a>`).join('')}</div>`; return; }
-    box.innerHTML=`<h2>${esc(b[0])}</h2>${phraseList(lines(b[1]))}<a class="btn" href="#/namiejscu/przed">Inna sytuacja</a>`; bindBig();
-  },
-  sciaga(box){
-    box.innerHTML=`<p class="muted">Działa bez internetu. „Pokaż” wyświetla zdanie dużymi literami, żeby dać telefon rozmówcy. Alarmowe: 112, pogotowie 144.</p>${phraseList(lines(SHEET))}`; bindBig();
-  },
   dziennik(box){
     const d=(S.diary ||= {}), past=Object.keys(d).filter(k=>k!==today()).sort().reverse();
     box.innerHTML=`<label>Jedno zdanie o dzisiejszym dniu, po niemiecku<textarea id="dt" lang="de" rows="3">${esc(d[today()]||'')}</textarea></label><div class="row"><button class="btn primary" id="ds">Zapisz</button><button class="btn" id="dc">Skopiuj do oceny</button></div>
@@ -42,7 +33,7 @@ const PANES={
 };
 function speaking(tab='misje',arg){
   if(!PANES[tab]) tab='misje';
-  view.innerHTML=head('Na miejscu','Rzeczy na życie w Liechtensteinie.')+`<div class="seg">${TABS.map(([id,n])=>`<a href="#/namiejscu/${id}" class="${id===tab?'on':''}">${n}</a>`).join('')}</div><div class="card" id="pane"></div>`;
+  view.innerHTML=head('Na miejscu','Misje, usłyszane słowa i dziennik.')+`<div class="seg">${TABS.map(([id,n])=>`<a href="#/namiejscu/${id}" class="${id===tab?'on':''}">${n}</a>`).join('')}</div><div class="card" id="pane"></div>`;
   PANES[tab]($('#pane'),arg);
   $('.seg a.on')?.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -50,7 +41,7 @@ ROUTES.namiejscu=speaking;
 
 /* ---------- zgłaszanie błędów w zdaniach ---------- */
 on('routed',name=>{
-  if(!['tlumacz','dialogi','rozmowki','slowka','cwicz','historia'].includes(name)) return;
+  if(!['tlumacz','dialogi','sytuacje','slowka','cwicz','historia'].includes(name)) return;
   view.insertAdjacentHTML('beforeend','<p class="center report"><button class="linklike" id="report">Zgłoś błąd</button></p>');
   $('#report').onclick=()=>{
     const text=[...$$('#view .prompt, #view .model, #view .msg, #view h1')].map(e=>e.textContent.trim()).filter(Boolean).slice(0,8).join(' / ');

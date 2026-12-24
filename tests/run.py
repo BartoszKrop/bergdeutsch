@@ -242,7 +242,8 @@ def wroc_wszedzie(new):
             if app.js("location.hash.slice(2).split('/')[0]") in tabs: continue
             if not app.page.locator('#view .ph').count(): continue
             assert app.page.locator('#view .ph .back').count() == 1, (mode, name)
-        app.go('dialogi'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/mow'
+        app.go('sytuacje'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/mow'
+        app.go('dialogi/wg'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/sytuacje/mieszkanie'
         app.go('slowka'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/ucz'
 
 
@@ -448,7 +449,7 @@ def cisza(new):
     assert app.js('[S.sluch,S.mowa]') == [False, False] and 'bez słuchania' in app.text('.sgroup[data-s=dzwiek]>summary')
     app.js("window.D0=Date"); plany = app.js("[...Array(14)].map((_,i)=>{ const G=Date.prototype.getDay; Date.prototype.getDay=()=>i%7; const p=planSteps(40).map(s=>s[0]); Date.prototype.getDay=G; return p; }).flat()")
     assert not {'dyktando', 'liczby', 'mowienie'} & set(plany) and 'sym' in plany, set(plany)
-    app.go('mow'); assert app.js("[...document.querySelectorAll('.menuh')].at(-1).textContent") == 'Wyłączone teraz' and P.locator('#view .menu a.tile').count() == 12
+    app.go('mow'); assert app.js("[...document.querySelectorAll('.menuh')].at(-1).textContent") == 'Wyłączone teraz' and P.locator('#view .menu a.tile').count() == 10
     app.click('#view .menu a[href="#/dyktando"]'); assert P.locator('#ti').count() == 1, 'ręcznie nadal można'
     app.js(mowi); app.go('fiszki/new'); P.keyboard.press(' '); P.wait_for_timeout(100); assert app.js('POW.length') == 0
     # skrót w trwającym zadaniu treningu
@@ -465,7 +466,7 @@ def start_linia_i_porcja(new):
     app = new(); app.js("WORDS.slice(0,174).forEach((w,i)=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:1}); save(); window.G0=Date.prototype.getHours; Date.prototype.getHours=()=>10; Date.prototype.getDay=()=>3; 0")
     app.go('ucz'); app.go('start'); assert 'Test dnia' not in app.text('#status') and '1 próba' in app.text('.tiles3') and '20 z 174 słówek' in app.text('.kroki')
     app.js("Date.prototype.getHours=()=>19; 0"); app.go('ucz'); app.go('start'); assert 'Test dnia czeka' in app.text('#status')
-    app.js("Date.prototype.getHours=G0; 0"); app.go('slowka'); assert 'Do powtórki: 20' in app.text('.lead') and 'zaległe 174' in app.text('.lead') and 'Powtórki (20)' in app.text('.lead')
+    app.js("Date.prototype.getHours=G0; 0"); app.go('slowka'); assert 'Do powtórki: 20' in app.text('.lead') and 'zaległe 174' in app.text('.lead') and app.text('.lead .btn.primary') == 'Powtarzaj'
     app.js("S.dueN=0; route()"); assert 'Do powtórki: 174' in app.text('.lead') and 'zaległe' not in app.text('.lead')
 
 
@@ -551,8 +552,8 @@ def szlak(new):
     assert 'utrwalonych' in app.js("trip('2027-07-01').text") and app.js("trip('2027-07-01').p") == 0
     nowy = new(); assert 'utrwalonych' in nowy.js("trip().text"), 'nowy profil zaczyna bez odliczania'
     nowy.js("S.trip={n:'do egzaminu',d:addDays(today(),5),f:today()}"); nowy.go('start'); assert '5 dni' in nowy.text('.odl') and 'do egzaminu' in nowy.text('.odl')
-    app.go('start'); assert app.page.locator('.hills').count() == 1
-    app.go('ucz'); assert app.page.locator('.hills').count() == 0
+    app.go('start'); assert app.page.locator('.gora').count() == 1
+    app.go('ucz'); assert app.page.locator('.gora').count() == 0
 
 
 @scenario
@@ -625,7 +626,7 @@ def slowka_grupy(new):
     app = new()
     app.go('slowka')
     assert app.page.locator('.deckgroup').count() == 6 and app.page.locator('.deckgroup[open]').count() == 0
-    assert app.page.locator('.decktop a[href="#/slowka/my"]').count() == 1 and 'W trakcie' not in app.text('#view')
+    assert app.page.locator('.teczki a[href="#/slowka/my"]').count() == 1 and 'W trakcie' not in app.text('#view')
     # cała lista mieści się na mniej niż dwóch ekranach
     assert app.js('document.documentElement.scrollHeight') < 844 * 1.5
     app.click('.deckgroup[data-g=gory] summary'); app.click('.deckgroup[data-g=gory] a.deck[href="#/slowka/berge"]')
@@ -657,7 +658,7 @@ def mow_grupy(new):
     app = new()
     app.go('mow')
     assert app.js("[...document.querySelectorAll('#view .menuh')].map(x=>x.textContent)") == ['Rozmowa', 'Słuchanie', 'Wymowa']
-    assert app.page.locator('#view .menu a.tile').count() == 12
+    assert app.page.locator('#view .menu a.tile').count() == 10
     app.go('cwicz')
     assert 'Dyktando' not in app.text('#view') and 'Wymowa' not in app.text('#view')
     for old, newr in (('cwicz/sluch', '#/dyktando'), ('cwicz/mowa', '#/wymowa')):
@@ -734,7 +735,7 @@ def nawigacja(new):
         app.click('#nav a[data-id=ucz]' if tab == 'mow' else f'#nav a[data-id={tab}]')
         if tab == 'mow': app.click('#view a[href="#/mow"]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura'}  # slang i swiss: przekierowania; biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura', 'dialogi', 'sym', 'rozmowki'}  # slang, swiss i rozmowki: przekierowania; dialogi i sym: o krok dalej, w Sytuacjach; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -744,7 +745,7 @@ def nawigacja(new):
     items = app.js("[...document.querySelectorAll('#view .menu a')].map(a=>a.getAttribute('href'))")
     assert '#/slowka' in items and '#/mow' in items and '#/biznes' not in items, items
     wide = new(width=1280, height=900)
-    wide.go('dialogi'); widac = wide.js(visible); assert 'profil' in str(widac) and 'dyktando' in str(widac) and 'slowka' not in str(widac), widac
+    wide.go('sytuacje'); widac = wide.js(visible); assert 'profil' in str(widac) and 'dyktando' in str(widac) and 'slowka' not in str(widac), widac
     wide.go('profil'); assert wide.js(visible) == ['start', 'ucz', 'dodaj', 'gramatyka', 'gry', 'profil'] and not wide.page.locator('.ph .back').is_visible(), wide.js(visible)
     wide.js('pickMode(false)'); r = wide.js("[...document.querySelectorAll('#login [data-m]')].map(b=>[b.offsetWidth, b.querySelector('small').offsetTop-b.firstChild.parentNode.offsetTop, b.offsetHeight])")
     assert r[0][0] == r[1][0] and all(h > 60 for _, _, h in r), r
@@ -760,6 +761,27 @@ def nawigacja(new):
             wide.go(r); assert wide.js("document.documentElement.scrollWidth<=innerWidth"), (w, r)
     wide.go('start')
     wide.page.screenshot(path=OUT / 'komputer.png')
+
+
+@scenario
+def nowy_wyglad(new):
+    """Start jako szlak, fiszka na cały ekran z oceną „Trudne”, przykłady w gramatyce, komputer bez przewijania startu."""
+    for w, h in ((360, 640), (390, 844), (430, 932)):
+        app = new(width=w, height=h); P = app.page; app.js("S.sesLen=40; WORDS.slice(0,30).forEach(w=>S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,due:1}); save()"); app.go('ucz'); app.go('start')
+        r = app.js("(()=>{const b=x=>x.getBoundingClientRect(), l=[...document.querySelectorAll('.kroki li')].map(b), nav=b(document.querySelector('#nav')).top; return {n:l.length, lewo:Math.min(...l.map(x=>x.left)), prawo:Math.max(...l.map(x=>x.right)), odstep:Math.min(...l.slice(1).map((x,i)=>l[i].top-x.bottom)), gora:Math.min(...l.map(x=>x.top)), dol:Math.max(...l.map(x=>x.bottom)), odl:b(document.querySelector('.odl')).bottom, ark:b(document.querySelector('.arkusz')).top, start:b(document.querySelector('#start')).bottom, nav}})()")
+        assert r['n'] == 7 and r['lewo'] >= 0 and r['prawo'] <= w and r['odstep'] >= 0 and r['gora'] >= r['odl'] and r['dol'] <= r['ark'] + 1 and r['start'] <= r['nav'], (w, r)
+        app.go('fiszki/due'); app.click('#pokaz'); assert P.locator('.grades .btn').count() == 3
+        f, g = P.locator('#flash').bounding_box(), P.locator('.grades').bounding_box(); assert f['y'] + f['height'] <= g['y'] + 1, (w, f, g)
+    app = new(); P = app.page; app.js("WORDS.slice(0,3).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,ok:1,due:1}); save()"); app.go('fiszki/due'); app.click('#pokaz'); app.click('[data-g="1"]')
+    k = app.js("Object.values(S.srs).find(c=>c.reps===4)"); assert k['ivl'] == 12 and k['ok'] == 1 and k['lapses'] == 0, k
+    app.go('gramatyka'); assert app.js("[...document.querySelectorAll('#ulub a:first-child, #toc a:first-child')].every(a=>a.querySelector('.gprz'))") and 'gehe' in app.text('#toc')
+    app.go('ucz'); assert app.js("[...document.querySelectorAll('.menuh')].map(x=>x.textContent)") == ['Słowa', 'Zdania', 'Rozmowa'] and app.text('.menu .ile') == '2'
+    app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); app.go('slowka'); assert app.text('.teczki .t1 b') == 'HP'
+    for w, h in ((1280, 720), (1440, 900), (1920, 1080)):
+        k = new(width=w, height=h); k.js("addCustom('gemütlich','przytulny')"); k.go('ucz'); k.go('start')
+        assert k.js("document.documentElement.scrollHeight<=innerHeight+1"), (w, h, k.js("document.documentElement.scrollHeight")); assert 'gemütlich' in k.text('.ostatnie')
+        k.go('sytuacje'); assert k.js("document.querySelector('.ph').offsetHeight") <= 130 and k.js("(()=>{const n=document.querySelector('#nav');return n.scrollHeight<=n.clientHeight+1})()"), (w, h)
+        k.go('gramatyka/szyk'); s, a = k.page.locator('.jump').bounding_box(), k.page.locator('article.komp').bounding_box(); assert a['x'] + a['width'] <= s['x'], (s, a)
 
 
 @scenario
@@ -971,7 +993,7 @@ def import_materialow(new):
     box('listenOwn').locator('textarea').fill('# Neuer Bus\nDer Bus fährt jetzt jede Stunde nach Vaduz.\nFrage: Wie oft fährt er? | Antwort: Jede Stunde.')
     box('listenOwn').locator('[data-add]').click()
     assert app.js("DLG.some(d=>d.title==='Test dialog')") and app.js("allQuestions().some(q=>q[0].startsWith('Was machst'))") and app.js("EXAM.listening.some(l=>l.own)")
-    app.go('dialogi'); assert 'Test dialog' in app.js("document.querySelector('#view').textContent")
+    app.go('sytuacje/inne'); assert 'Test dialog' in app.js("document.querySelector('#view').textContent")
 
 
 @scenario
@@ -1049,7 +1071,7 @@ def tlumacz(new):
     app.go('start')
     # zaznaczenie znanego słowa w tekście → chip „Tłumacz” → tłumaczenie z własnych słówek (bez sieci)
     w = app.js("(()=>{const w=WORDS.find(w=>w.pl&&/^[a-zäöüß]+$/i.test(w.de)&&!w.de.includes(' '));return [w.de,w.pl]})()")
-    app.js("(()=>{const p=document.createElement('p');p.id='tt';p.textContent='Ich sage %s heute.';$('#view').appendChild(p);const r=document.createRange();const n=p.firstChild;const i=n.data.indexOf('%s');r.setStart(n,i);r.setEnd(n,i+%d);const s=getSelection();s.removeAllRanges();s.addRange(r);})()" % (w[0], w[0], len(w[0])))
+    app.js("(()=>{const p=document.createElement('p');p.id='tt';p.textContent='Ich sage %s heute.';$('#view').appendChild(p);p.scrollIntoView({block:'center'});const r=document.createRange();const n=p.firstChild;const i=n.data.indexOf('%s');r.setStart(n,i);r.setEnd(n,i+%d);const s=getSelection();s.removeAllRanges();s.addRange(r);})()" % (w[0], w[0], len(w[0])))
     app.page.wait_for_selector('#trchip')
     app.click('#trchip')
     app.page.wait_for_selector('#tr .pl b')
@@ -1190,7 +1212,7 @@ def podpowiedzi_slowek(new):
     pisz('zam'); P.keyboard.press('Escape'); assert P.locator('#dpod').is_hidden()
     pisz('pies = Hund'); assert P.locator('#dpod').is_hidden()
     # wejście z ekranu Słówka
-    app.go('slowka'); app.click('.decktop a[href="#/dodaj"]'); assert P.locator('#dde').count() == 1
+    app.go('slowka'); app.click('#nav a[data-id=dodaj]'); assert P.locator('#dde').count() == 1
     # złośliwy wpis ze wspólnej bazy nie wykona się
     app.js("PACZKA.wspolne([{k:'xhack',src:'reczne',w:{de:'xhack<img src=x onerror=window.zle=1>',pl:'yhack<img src=x onerror=window.zle=1>',plural:'',pos:'o',syn:[],ex:''}}])"); pisz('xhack'); P.locator('#dpod li').first.click(); P.wait_for_timeout(200); assert not app.js('window.zle')
 
@@ -1369,11 +1391,33 @@ def ocena_umlaut_i_synonim(new):
 
 
 @scenario
-def grupy_dialogow(new):
-    app = new(); app.go('dialogi')
-    g = app.js("[...document.querySelectorAll('.dgr')].map(x=>x.dataset.g)")
-    assert g.index('Randka') >= len(g) - 2 and 'Mieszkanie' in g and 'Góry i sport' in g and app.js("DLG.filter(d=>grupaDlg(d)==='Inne').length") <= 3, (g, app.js("DLG.filter(d=>grupaDlg(d)==='Inne').map(d=>d.title+'|'+d.where)"))
-    assert app.js("document.querySelectorAll('.dgr a.tile').length===DLG.length")
+def sytuacje(new):
+    """wszystkie dialogi, symulacje i zwroty są w Sytuacjach dokładnie tam, gdzie trzeba; stare adresy przenoszą"""
+    app = new(); P = app.page; app.go('sytuacje')
+    assert app.js("[...new Set(SYTUACJE.lista.flatMap(SYTUACJE.dialogi))].length===DLG.length && SYTUACJE.lista.flatMap(SYTUACJE.dialogi).length===DLG.length")
+    assert app.js("SIMS.every(s=>SYTUACJE.lista.filter(x=>SYTUACJE.symul(x).includes(s)).length===1)")
+    assert app.js("(()=>{const z=new Set(SYTUACJE.lista.flatMap(s=>SYTUACJE.zwroty(s).flatMap(x=>x[1].map(y=>norm(y[0]))))); return [...PHRASES.flatMap(p=>lines(p[1])),...Object.values(BEFORE).flatMap(b=>lines(b[1])),...lines(SHEET),...RANDKA_GRUPY.flatMap(g=>g[1])].filter(x=>!z.has(norm(x[0]))).map(x=>x[0])})()") == []
+    assert app.js("DLG.filter(d=>grupaDlg(d)==='Inne').length") <= 3 and app.js("grupaDlg({title:'U fryzjera',where:'Salon fryzjerski'})") == 'Urzędy i usługi'
+    P.fill('#q', 'rachunek'); assert 'Die Rechnung' in app.text('#syt'); P.locator('#syt [data-big]').first.click(); assert P.locator('.big-show').count() == 1; app.click('.big-show .btn')
+    P.fill('#q', ''); app.click('#view a[href="#/sytuacje/mieszkanie"]'); assert P.locator('#zw li').count() == 5; app.click('#zwall'); assert P.locator('#zw li').count() == 18 and P.locator('a[href="#/sym/wg2"]').count() == 1
+    for stary, nowy in (('dialogi', '#/sytuacje'), ('sym', '#/sytuacje'), ('rozmowki', '#/sytuacje'), ('randka', '#/sytuacje/randka'), ('namiejscu/sciaga', '#/sytuacje/ratunek'), ('namiejscu/przed/arzt', '#/sytuacje/zdrowie'), ('namiejscu/przed', '#/sytuacje')):
+        app.go(stary); P.wait_for_timeout(120); assert app.js('location.hash') == nowy, (stary, app.js('location.hash'))
+    app.go('sym/coop'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/sytuacje/zakupy'
+    app.go('sytuacje/zakupy'); P.screenshot(path=str(OUT / 'sytuacje.png'), full_page=True)
+
+
+@scenario
+def wlasne_w_zadaniach(new):
+    """własne słówko ze zdaniem trafia do mieszanki tłumaczeń, luk i końcówek, po dwóch dobrych odpowiedziach przestaje mieć pierwszeństwo"""
+    app = new(); P = app.page
+    app.js("addCustom('der Zauberstab','różdżka','Ich habe einen alten Zauberstab.'); addCustom('die Eule','sowa'); W=S.custom[0]; W.expl='Mam starą różdżkę.'; 0")
+    assert not app.js("mixQueue(8).some(s=>s.moje)"), 'najpierw fiszka'
+    app.js("S.srs[W.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:Date.now()+DAY}; save()"); q = app.js("mixQueue(8)"); assert q[0].get('moje') and len(q) == 8 and len({x['id'] for x in q}) == 8
+    app.go('tlumacz/mix'); assert app.text('.mojz') == 'Z Twoich słówek' and 'Mam starą różdżkę' in app.text('.prompt')
+    P.fill('#ans', 'Ich habe einen alten Zauberstab.'); app.click('#check'); app.click('[data-ok="1"]'); assert app.js("S.wz[W.id]") == 1 and not app.js("mixQueue(8).some(s=>s.moje)"), 'nie wraca tego samego dnia'
+    app.go('cwicz/luki'); assert app.text('.mojz') == 'Z Twoich słówek'; P.fill('#ti', 'Zauberstab'); app.click('#go'); assert app.js("S.wz[W.id]") == 2 and not app.js("doZadan(W)")
+    app.js("S.wz={}; Math.random=()=>0; 0"); app.go('gramatyka/cwicz'); assert 'Zauberstab' in app.text('#cwq .prompt') and app.page.locator('#cwq .mojz').count() == 1
+    app.js("S.wz[W.id]=1; removeCustom(W); 0"); assert app.js("Object.keys(S.wz).length") == 0
 
 
 @scenario
@@ -1651,13 +1695,6 @@ def na_miejscu(new):
     app.page.locator('#hf [name=pl]').fill('drugie śniadanie')
     app.click('#hf button')
     assert app.js("S.custom.some(w=>w.de==='der Znüni') && S.heard.length===1")
-    ids = app.js('Object.keys(BEFORE)')
-    for i in ids:
-        app.go('namiejscu/przed/' + i)
-        assert app.page.locator('[data-big]').count() == 10, i
-    app.go('namiejscu/sciaga')
-    app.page.locator('[data-big]').first.click()
-    assert app.page.locator('.big-show').count() == 1
     app.go('namiejscu/dziennik')
     app.page.locator('#dt').fill('Heute war ich in Vaduz.')
     app.click('#ds')
@@ -1820,12 +1857,8 @@ def usuwanie_tylko_admin(new):
 @scenario
 def randka(new):
     app = new()
-    app.go('rozmowki')
-    assert app.js("[...document.querySelectorAll('details.card summary')].filter(x=>x.innerText.trim()==='Randka').length") == 1 and app.page.locator('.menuh, .tile').count() == 0
-    assert app.page.locator('details.card').count() == app.js('PHRASES.length') + 1
-    app.page.locator('details.card').last.locator('summary').click(); app.page.wait_for_timeout(100); app.page.screenshot(path=str(OUT / 'randka.png'), full_page=True)
-    app.page.fill('#q', 'ansteckend'); assert app.page.locator('details.card[open]').count() >= 1; app.page.fill('#q', '')
-    app.page.locator('details.card').last.locator('summary').click(); app.click('a[href="#/randka/odpowiedzi"]'); app.go('rozmowki')
+    app.go('sytuacje/randka'); app.click('#zwall'); assert app.page.locator('#zw .syth').count() >= 3; app.page.screenshot(path=str(OUT / 'randka.png'), full_page=True)
+    app.click('a[href="#/randka/odpowiedzi"]'); app.go('sytuacje/randka')
     assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 16
     app.go('randka/odpowiedzi')
     for _ in range(8):
@@ -1929,7 +1962,7 @@ def wlasne_i_foldery(new):
     f = app.js("S.folders[0].id")
     assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['der Besen']
     app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1
-    app.go('slowka'); assert app.page.locator(f'a.deck[href="#/slowka/f:{f}"]').count() == 1
+    app.go('slowka'); assert app.page.locator(f'a.teczka[href="#/slowka/f:{f}"]').count() == 1
     app.js(f"removeFolder('{f}')"); assert app.js("[S.folders.length, S.custom.length, !!S.custom[0].f]") == [0, 1, False]
 
 

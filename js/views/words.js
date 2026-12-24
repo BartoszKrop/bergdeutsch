@@ -14,15 +14,15 @@ const vSlowka=(id)=>{
   const p=pile(), all=DECKS(), inne=all.filter(d=>d.id.startsWith('p:')), moje=all.filter(d=>d.id.startsWith('f:')), decks=all.filter(d=>d.id!=='my'&&!/^[fp]:/.test(d.id)&&(p!=='biz'||BIZ_DECKS.has(d.id))).map(d=>[d,by[d.id]||[]]);
   const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
   view.innerHTML=head('Słówka','Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
-  pileSeg()+(due=>`<section class="card lead"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
-  <div class="row decktop"><a class="btn ${due?'primary':''}" href="#/fiszki/due">Powtórki (${Math.min(due,dueSize())})</a><a class="btn" href="#/dodaj">Dodaj</a><a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
-  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>
-  <h2 class="deckh">Moje foldery</h2>${moje.length?`<div class="list decks">${moje.map(d=>deckRow(d,deckWords(d.id))).join('')}</div>`:'<p class="muted">Folder to Twój własny zestaw fiszek, na przykład z książki albo serialu.</p>'}<button class="btn" id="newf">+ Nowy folder</button>`+
+  pileSeg()+(due=>`<section class="card lead powt"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
+  <div class="row decktop">${due?`<a class="btn primary" href="#/fiszki/due">Powtarzaj</a>`:''}<a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe słówka</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
+  <h2 class="deckh">Moje foldery</h2><div class="teczki">${[{id:'my',name:'Moje słówka'},...moje].map((d,i)=>`<a class="teczka t${i%4}" href="#/slowka/${esc(d.id)}">${svgIc('folder')}<b>${esc(d.name)}</b><span>${ileCzego(deckWords(d.id).length,['słówko','słówka','słówek'])}</span></a>`).join('')}<button class="teczka nowa" id="newf">+ Nowy folder</button></div>
+  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`+
   (busy.length&&p!=='biz'?`<h2 class="deckh">W trakcie</h2><div class="list decks">${busy.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:'')+
   (p==='biz'?`<h2 class="deckh">Talie biznesowe</h2><div class="list decks">${decks.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:DECK_GROUPS.map(([g,name])=>{ const list=decks.filter(([d])=>(d.grupa||'')===g);
     return list.length?`<details class="card deckgroup" data-g="${g}" ${openGroups.has(g)?'open':''}><summary>${name} <small>${list.length}</small></summary><div class="decks">${list.map(([d,ws])=>deckRow(d,ws)).join('')}</div></details>`:''; }).join(''));
   if(inne.length) view.insertAdjacentHTML('beforeend',`<h2 class="deckh">Słówka innych</h2><p class="muted">Osobno od Twoich. Gwiazdka przy słówku kopiuje je do Twoich.</p><div class="list decks">${inne.map(d=>deckRow(d,deckWords(d.id))).join('')}</div>`);
-  $('#newf').onclick=()=>nowyFolder($('#newf'),f=>{ S.folder=f; save(); go('slowka/f:'+f); });
+  $('#newf').onclick=()=>nowyFolder($('.teczki'),f=>{ S.folder=f; save(); go('slowka/f:'+f); });
   CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&location.hash==='#/slowka') route(); }).catch(()=>{});
   $$('.deckgroup').forEach(x=>x.ontoggle=()=>x.open?openGroups.add(x.dataset.g):openGroups.delete(x.dataset.g));
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
@@ -46,7 +46,7 @@ const vDeck=id=>{
     const a=$('#ask'); if(a) a.onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+S.custom.filter(w=>!w.de||!w.pl).map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));
   }
 };
-// @@FLASHCARDS: vFiszki, ocena Wiem / Nie wiem (przesunięcie, 1/2, ←/→, ↑ dalej, ↓ wstecz), tryb pisania
+// @@FLASHCARDS: vFiszki, ocena Nie wiem / Trudne / Wiem (przesunięcie, 1/2/3, ←/→, ↑ dalej, ↓ wstecz), tryb pisania
 /* ---------- fiszki ---------- */
 const vFiszki=(src='due')=>{
   const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
@@ -105,28 +105,31 @@ const vFiszki=(src='due')=>{
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;said='';draw();};
     $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
     $('#bezp').onchange=e=>{S.bezPisania=e.target.checked;save();shown=false;said='';draw();}; };
+  /* @@FISZKA-EKRAN: karta wypełnia ekran, nad nią sam pasek postępu, pod nią przyciski (.fi, @@CSS-FISZKA) */
+  const glowa=()=>exHead('Fiszki','slowka',i,q.length,menu()).replace('ph exh','ph exh fi');
   const draw=()=>{
     if(i>=q.length) return zle.length?pytaj():dalej();
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     if(!extra&&!S.bezPisania&&S.srs[w.id]?.stage===1) return write(w);
-    view.innerHTML=exHead('Fiszki','slowka',i,q.length,menu())+`
+    view.innerHTML=glowa()+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
-      <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
+      ${shown?'':`<p class="muted pyt">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p>`}<div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
-        ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:'<p class="muted">stuknij, żeby odwrócić<span class="kbd"> (spacja lub ↑)</span></p>'}
+        ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:''}
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
-    ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo<span class="kbd"> lub ←</span></small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo<span class="kbd"> lub →</span></small></button></div>`:''}`;
+    ${shown?`<div class="grades"><button class="btn g0" data-g="0">Nie wiem<small class="kbd">1 lub ←</small></button><button class="btn trud" data-g="1">Trudne<small class="kbd">2</small></button><button class="btn g2" data-g="2">Wiem<small class="kbd">3 lub →</small></button></div>`:'<div class="exact"><button class="btn primary" id="pokaz">Pokaż odpowiedź<small class="kbd"> spacja</small></button></div>'}`;
     menuDziala(w);
     readSide(w);
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown) odslon(); };
+    const po=$('#pokaz'); if(po) po.onclick=odslon;
     swipe(f,()=>true,(right,dx)=>grade(right?2:0,dx));
     $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
     const u=$('#undo'); if(u) u.onclick=takeBack;
   };
   const write=w=>{
-    view.innerHTML=exHead('Fiszki','slowka',i,q.length,menu())+`
+    view.innerHTML=glowa()+`
     <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
     <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div><p class="note" id="syn" role="status"></p></div>`;
     menuDziala(w); if(rev) readSide(w); /* tylko polska strona, niemiecka byłaby odpowiedzią */
@@ -149,7 +152,7 @@ const vFiszki=(src='due')=>{
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
     emit('answer',g>0); mark(w,g); i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
-  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
+  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });
   draw();
 };
 

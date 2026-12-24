@@ -25,7 +25,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Zwijane sekcje Ustawień (karty dokładane z różnych plików przez `render:settings`) | `js/views/settings.js` `@@SETTINGS-GROUPS`, `css/style.css` `@@CSS-SETTINGS` |
 | Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/style.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
-| Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
+| Fiszki (Nie wiem / Trudne / Wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
 | Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/words.js` `@@FLASHCARDS-AUDIO` |
 | Rundy po 10 fiszek, pytanie o powtórkę nieumianych | `js/views/words.js` `@@FLASH-ROUNDS` |
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |
@@ -36,6 +36,9 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
 | Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |
 | Start (ekran główny), górki i szlak do 1 lutego | `js/views/start.js` `@@HILLS` |
+| Plan dnia jako szlak na starcie | `js/views/start.js` `@@SZLAK-DNIA`, `css/style.css` `@@CSS-SZLAK-DNIA` |
+| Fiszka na cały ekran, ocena „Trudne” | `js/views/words.js` `@@FISZKA-EKRAN`, `rate` w `js/core.js`, `css/style.css` `@@CSS-FISZKA` |
+| Przykłady na spisie gramatyki | `js/kompendium.js` `@@GRAM-PRZYKLAD` |
 | Trzy poziomy wyglądu: `lead()`, `tile()` | `js/app.js` `@@LEVELS`, `docs/WYGLAD.md` |
 | Ikony list i kolor działu | `js/ikony.js` `@@ICONS`, `css/style.css` `@@CSS-ICONS` |
 | Ekran ukończenia, lista błędów, „powtórz te” | `js/app.js` `@@DONE` |
@@ -83,10 +86,10 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Postęp na kilku urządzeniach (Supabase) | `js/chmura.js` `@@CLOUD` (łączenie stanów `polacz`, wysyłka `sync`), logowanie w `js/profile.js`, schemat bazy `docs/supabase.sql` |
 | Ekran powitalny, wybór profilu | `js/profile.js` `@@WELCOME` (`hej()`), style `@@CSS-WELCOME`; używa go też wybór trybu w `js/nav.js` |
 | Wygląd: niebo, arkusz, kroje | `css/style.css` `@@CSS-SWIT`, `@@CSS-FONTS`, zasady w `docs/WYGLAD.md`; luka po odpowiedzi `js/more.js` `@@FILL` |
-| Rozmówki (randka to jeden z tematów) | `vPhrases` w `js/extra.js` `@@PHRASES`; randka: `js/randka.js` `@@DATE`, treść `data/randka.js` |
+| Sytuacje: zwroty, dialogi i symulacje według okazji (dawne Dialogi, Symulacje, Rozmówki, „Przed rozmową”, ściąga) | `js/sytuacje.js` `@@SYTUACJE` (przydział w `SYT`), dialog przydziela `grupaDlg` w `js/more.js`; ćwiczenie randkowe `js/randka.js` `@@DATE` |
+| Własne słówka w zadaniach (`S.wz`, „Z Twoich słówek”) | `js/learn.js` `@@WLASNE-W-ZADANIACH`; użycie w `js/more.js` (`pick`, luki), `js/cwicz.js`, `mixQueue` |
 | Artykuły (część ogólna) | `js/biznes.js` `@@ARTICLES`, `@@OG`; podział tekstów ogólne / biznesowe: `data/artykuly.js` |
 | Układ na komputer | `css/style.css` `@@CSS-DESKTOP`, menu boczne `js/nav.js` (`boczne`, `mark`) |
-| Grupy dialogów | `js/more.js` `@@DLG-GROUPS` |
 | Aktualizacja apki (nowa wersja sama się wczytuje) | `sw.js`, `js/plan.js` `@@UPDATE` |
 | Mikrofon: rozpoznawanie mowy, nagrywanie, komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`; w Dodaj przycisk `#dmic` |
 | Animacje: ekrany, fiszki, reakcje | `js/ruch.js` `@@RUCH`, `@@CSS-RUCH` |

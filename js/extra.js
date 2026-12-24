@@ -78,30 +78,14 @@ function bigShow(de,pl){
   o.innerHTML=`<div><p class="bs-de">${esc(de)}</p><p class="muted">${esc(pl)}</p><div class="row center">${say(de,'Odtwórz')}<button class="btn">Zamknij</button></div></div>`;
   document.body.append(o); $('.btn',o).onclick=()=>o.remove();
 }
-// @@PHRASES: Rozmówki: jedna lista tematów; randka to zwykły temat na końcu, w środku podzielony na etapy
-const vPhrases=()=>{
-  const tematy=[...PHRASES.map(([n,t])=>[n,[['',lines(t)]]]),['Randka',window.RANDKA_GRUPY||[]]];
-  view.innerHTML=head('Rozmówki','Alarmowe: 112, pogotowie 144.')+
-  `<input class="search" id="q" placeholder="Szukaj…" aria-label="Szukaj zwrotu"><div id="list"></div>`;
-  const zwrot=([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`;
-  const draw=()=>{const q=fold($('#q').value);
-    $('#list').innerHTML=tematy.map(([n,czesci])=>{
-      const x=czesci.map(([c,ls])=>{ const f=ls.filter(([a,b])=>fold(a+' '+b).includes(q)); return f.length?`${c?`<h3>${esc(c)}</h3>`:''}<ul class="words">${f.map(zwrot).join('')}</ul>`:''; }).join('');
-      return x?`<details class="card" ${q?'open':''}><summary><b>${n}</b></summary>${x}${n==='Randka'&&!q?'<a class="btn" href="#/randka/odpowiedzi">Ćwicz odpowiedzi</a>':''}</details>`:''; }).join('')||'<p class="muted">Nic nie znalazłem.</p>';
-    $$('[data-big]').forEach(x=>x.onclick=()=>bigShow(x.dataset.big,x.dataset.pl));};
-  $('#q').oninput=draw; draw();
-};
-
 /* ====== symulacje rozmów ====== */
 const vSim=id=>{
   const sim=SIMS.find(s=>s.id===id);
-  if(!sim){
-    view.innerHTML=head('Symulacje rozmów','Wybierasz odpowiedź. Złe to typowe błędy.')+`<div class="list">${SIMS.map(s=>tile('#/sym/'+s.id,s.title,ileCzego(s.turns.length,['wymiana','wymiany','wymian']),S.checks['sim:'+s.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}</div>`;
-    if(SES){ const pick=SIMS.find(s=>!S.checks['sim:'+s.id])||SIMS[new Date().getDate()%SIMS.length]; go('sym/'+pick.id); }
-    return;
+  if(!sim){ /* w treningu dnia: pierwsza jeszcze niezaliczona; lista jest w Sytuacjach */
+    const pick=SIMS.find(s=>!S.checks['sim:'+s.id])||SIMS[new Date().getDate()%SIMS.length]; return go('sym/'+pick.id);
   }
   let good=0;
-  quizRun({title:sim.title,back:'sym',items:sim.turns,render:(box,[q,opts],end)=>{
+  quizRun({title:sim.title,back:SYTUACJE.dlaSymulacji(id),items:sim.turns,render:(box,[q,opts],end)=>{
     box.innerHTML=`<p class="muted">Słyszysz:</p><p class="prompt">${tap(q)} ${say(q)}</p><div class="opts">${shuffle(opts.map((o,i)=>i)).map(i=>`<button class="btn" data-i="${i}">${esc(opts[i][0])}</button>`).join('')}</div>`;
     samo(q);
     $$('[data-i]',box).forEach(b=>press(b,()=>{ if(b.disabled) return; const o=opts[+b.dataset.i], right=opts.find(x=>x[1]);
@@ -248,7 +232,7 @@ const vSearch=()=>{
 };
 
 /* ====== podpięcie do apki ====== */
-Object.assign(ROUTES,{rozmowki:vPhrases,sym:vSim,mowienie:vTalk,sluchanie:vListen,liczby:vNumbers,slabe:vWeak,szukaj:vSearch});
+Object.assign(ROUTES,{sym:vSim,mowienie:vTalk,sluchanie:vListen,liczby:vNumbers,slabe:vWeak,szukaj:vSearch});
 on('render:start',()=>{
   if(!CHMURA.kod && Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) {
     view.insertAdjacentHTML('beforeend','<button class="btn wide" id="bknow">Pobierz kopię</button>');
