@@ -273,8 +273,9 @@ function addCustom(de, pl, ex=''){
   const exists=S.custom.find(w=>lo(w.de||w.pl)===lo(de||pl));
   if(exists){ if(pl) exists.pl=pl; if(S.mode==='sgh'&&!exists.b) exists.b=2; else if(S.mode!=='sgh'&&exists.b===1) exists.b=2; save(); return true; }
   let e=ex.replace(/[\[\]]/g,'');
-  const i=e.toLowerCase().indexOf(de.toLowerCase());
-  if(de && i>=0) e=e.slice(0,i)+'['+e.slice(i,i+de.length)+']'+e.slice(i+de.length);
+  /* luka w zdaniu: samo słowo, bez der/die/das i sich (w zdaniu stoi np. „einen alten Zauberstab”) */
+  const rdz=de.replace(/^(der|die|das|sich) /i,''), i=e.toLowerCase().indexOf(rdz.toLowerCase());
+  if(rdz && i>=0) e=e.slice(0,i)+'['+e.slice(i,i+rdz.length)+']'+e.slice(i+rdz.length);
   const w={id:'my:'+de, deck:'my', de, pl, ex:e, expl:'', plural:''};
   if(S.mode==='sgh') w.b=1;
   S.custom.push(w); BY_ID[w.id]=w; indexWord(w); save(); return true;

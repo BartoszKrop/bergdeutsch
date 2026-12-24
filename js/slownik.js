@@ -174,11 +174,11 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     const dup=S.custom.find(x=>x!==w&&low(x.de)===low(de));
     if(BY_ID[w.id]===w) delete BY_ID[w.id];
     if(dup){ S.custom=S.custom.filter(x=>x!==w); if(!dup.pl&&w.pl) dup.pl=w.pl; if(w.f) dup.f??=w.f; save(); return dup; }
-    const id='my:'+de; if(S.srs[w.id]&&id!==w.id){ S.srs[id]??=S.srs[w.id]; delete S.srs[w.id]; }
+    const id='my:'+de; if(S.srs[w.id]&&id!==w.id){ S.srs[id]??=S.srs[w.id]; delete S.srs[w.id]; } if(S.wz?.[w.id]&&id!==w.id){ S.wz[id]=S.wz[w.id]; delete S.wz[w.id]; }
     w.de=de; w.id=id; BY_ID[w.id]=w; indexWord(w); save(); return w;
   }
   /* S.gone: usunięte słówka, żeby wspólna baza nie dokładała ich z powrotem */
-  function removeCustom(w,slad=true){ if(BY_ID[w.id]===w) delete BY_ID[w.id]; S.custom=S.custom.filter(x=>x!==w); const c=S.srs[w.id]; delete S.srs[w.id]; if(slad&&w.de) (S.gone ||= {})[low(w.de)]=1; save(); return c; }
+  function removeCustom(w,slad=true){ if(BY_ID[w.id]===w) delete BY_ID[w.id]; S.custom=S.custom.filter(x=>x!==w); const c=S.srs[w.id]; delete S.srs[w.id]; if(S.wz) delete S.wz[w.id]; if(slad&&w.de) (S.gone ||= {})[low(w.de)]=1; save(); return c; }
   /* usunięcie jednym dotknięciem, z „Cofnij” przez kilka sekund */
   function usunSlowka(ws,po=()=>{}){
     const karty=ws.map(w=>[w,removeCustom(w)]); po();

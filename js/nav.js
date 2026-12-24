@@ -6,13 +6,11 @@
     slowka:['Słówka','M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm2 5h10M7 12h10M7 16h6'],
     tlumacz:['Tłumaczenia','M3 5h10M8 3v2M11 5c-1 5-4 8-8 10M5 9c1 3 4 5 7 6M13 21l4-10 4 10M14.5 18h5'],
     cwicz:['Ćwiczenia','M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10'],
-    dialogi:['Dialogi','M4 4h16v12H9l-5 4z'],
+    sytuacje:['Sytuacje','M4 4h16v12H9l-5 4z'],
     gramatyka:['Gramatyka','M4 5c3-2 6-1 8 1 2-2 5-3 8-1v14c-3-2-6-1-8 1-2-2-5-3-8-1zM12 6v14'],
     regio:['Slang i dialekty','M13 2L4 14h7l-1 8 9-12h-7z'],
     plan:['Plan i cele','M5 21V4h11l-1.5 4L16 12H5'],
     wiecej:['Ustawienia','M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'],
-    rozmowki:['Rozmówki','M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],
-    sym:['Symulacje','M8 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M17 8h5M17 12h5'],
     mowienie:['Mówienie','M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3'],
     sluchanie:['Słuchanie','M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z'],
     slabe:['Słabe punkty','M12 3l10 17H2zM12 10v4M12 17v.5'],
@@ -43,9 +41,9 @@
       parts:[['Słowa',['slowka','slabe','regio']],['Zdania',['tlumacz','cwicz','artykuly']],['Rozmowa',['mow']]], items:{
       gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', mow:'Rozmowa, słuchanie i wymowa', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne', artykuly:'Czytanie, słuchanie i pytania',
       slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
-    mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg,
-      parts:[['Rozmowa',['historia','namiejscu','rozmowki','dialogi','sym']],['Słuchanie',['sluchanie','radio','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{
-      historia:'Semestr w odcinkach', namiejscu:'Misje, ściąga, dziennik', rozmowki:'Gotowe zwroty na co dzień', dialogi:'Rozmowy z podziałem na role', sym:'Przećwicz sytuację', mowienie:'Mów na głos',
+    mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.sytuacje.svg,
+      parts:[['Rozmowa',['sytuacje','historia','namiejscu']],['Słuchanie',['sluchanie','radio','dyktando','rozumienie','liczby']],['Wymowa',['wymowa','mowienie']]], items:{
+      historia:'Semestr w odcinkach', namiejscu:'Misje, usłyszane, dziennik', sytuacje:'Zwroty, dialogi i ćwiczenia na każdą okazję', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', radio:'Nowe audycje Deutschlandfunk', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
       wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
@@ -82,7 +80,7 @@
   $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/szukaj" id="find" aria-label="Szukaj" title="Szukaj">${ITEMS.szukaj.svg}</a>`);
 
   const mark=()=>{
-    const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry').replace('randka','rozmowki');
+    const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry').replace(/^(randka|dialogi|sym|rozmowki)$/,'sytuacje');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
     const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
     const id=gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
@@ -101,7 +99,7 @@
     if(g) return g;
     if(GAME_PAGES.includes(name)) return 'gry';
     if(name==='fiszki') return 'slowka';
-    if(name==='randka') return 'rozmowki';
+    if(['randka','dialogi','sym'].includes(name)) return 'sytuacje';
     return home();
   }
   function ensureBack(){

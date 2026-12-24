@@ -9,9 +9,9 @@
   const loc=()=>Array.isArray(S.bank)?S.bank:[];
   const own=()=>{ const l=loc(), have=new Set(l.map(x=>x.de)); return [...l,...sharedArr('bank').filter(x=>!have.has(x.de))]; };
   function bank(){
-    const out=[], seen=new Set(), add=(de,pl)=>{ de=clean(de||''); if(de.length<12||seen.has(de)) return; seen.add(de); out.push({de,pl:pl||''}); };
+    const out=[], seen=new Set(), add=(de,pl,w)=>{ de=clean(de||''); if(de.length<12||seen.has(de)) return; seen.add(de); out.push({de,pl:pl||'',w}); };
+    (S.custom||[]).forEach(w=>w.ex&&add(w.ex,w.expl,w)); /* własne pierwsze: to samo zdanie z talii ma zostać oznaczone jako własne */
     WORDS.forEach(w=>w.ex&&add(w.ex,w.expl));
-    (S.custom||[]).forEach(w=>w.ex&&add(w.ex,w.expl));
     DLG.forEach(d=>d.lines.forEach(l=>add(l.de,l.pl)));
     SENT.forEach(s=>s.de.forEach(x=>add(x,s.pl)));
     parseBank(typeof BANK!=='undefined'?BANK:'').forEach(x=>add(x.de,x.pl));
@@ -48,7 +48,9 @@
     const all=pool().filter(inMode); if(!all.length) return null;
     const seen=seenSet(); let fresh=all.filter(c=>!seen.has(key(c))&&!CW.skip.has(key(c)));
     if(!fresh.length){ S.cwSeen=(S.cwSeen||[]).filter(k=>!all.some(c=>key(c)===k)); CW.skip=new Set(); save(); CW.round=(CW.round||0)+1; if(CW.done) toast('Przerobione wszystko. Zaczynamy od nowa.'); fresh=all; }
-    return fresh[Math.floor(Math.random()*fresh.length)];
+    /* co trzecie zadanie z własnych słówek, które jeszcze nie były w zadaniach (@@WLASNE-W-ZADANIACH) */
+    const moje=fresh.filter(c=>c.s.w&&doZadan(c.s.w)), z=moje.length&&Math.random()<.34?moje:fresh;
+    return z[Math.floor(Math.random()*z.length)];
   }
   function progressLine(){ const all=pool().filter(inMode), seen=seenSet(); return `Nowe: ${all.filter(c=>!seen.has(key(c))).length} z ${all.length}`; }
   const cap=(w,up)=>up?w[0].toUpperCase()+w.slice(1):w;
@@ -70,15 +72,15 @@
     const ans=c.kind==='free'?c.ans:c.ans.toLowerCase(), opts=c.kind==='free'?c.opts:c.opts.map(o=>o.toLowerCase());
     const z=zdanieZLuki(`<p class="prompt">${html}</p>`,ans), host=$('#cwq'); host.toggleAttribute('data-cale',!!z);
     if(z&&S.full) return caleZdanie(host,z,c.s.pl,(ok,fb)=>{
-      if($('#fb')) return; CW.done++; if(ok){ CW.ok++; track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
+      if($('#fb')) return; CW.done++; if(ok){ CW.ok++; if(c.s.w) zZadania(c.s.w); track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
       panelFb({state:ok,html:fb,buttons:'<button class="btn primary" id="next">Dalej</button>',onNext:render});
     },null,()=>question(c));
-    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}${S.hard?`<div class="row"><input id="cwin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące"></div><div class="row exact"><button class="btn primary" id="cwgo">Sprawdź</button></div>`:`<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`}`;
+    $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}${c.s.w?mojeZnak(c.s.w):''}${S.hard?`<div class="row"><input id="cwin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące"></div><div class="row exact"><button class="btn primary" id="cwgo">Sprawdź</button></div>`:`<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`}`;
     dsw($('#cwq'),()=>question(c));
     const hardGo=()=>{ const inp=$('#cwin'); if(!inp||inp.disabled) return; inp.disabled=true; $('#cwgo').disabled=true; handle({dataset:{o:inp.value.trim().toLowerCase().replace(/^-/,'')},classList:inp.classList,fake:1}); };
     if(S.hard){ $('#cwgo').onclick=hardGo; $('#cwin').onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();hardGo();} }; $('#cwin').focus(); }
     const handle=b=>{
-      if($('#fb')) return; const good=b.dataset.o===(b.fake?ans.toLowerCase():ans); CW.done++; if(good){ CW.ok++; track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
+      if($('#fb')) return; const good=b.dataset.o===(b.fake?ans.toLowerCase():ans); CW.done++; if(good){ CW.ok++; if(c.s.w) zZadania(c.s.w); track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
       $$('#cwo button').forEach(x=>{ x.disabled=true; if(x.dataset.o===ans) x.classList.add('right'); });
       if(!good) b.classList.add('wrong');
       panelFb({state:good,html:'<p class="model" id="cwfull" lang="de"></p>',buttons:'<button class="btn primary" id="next">Dalej</button>',onNext:render});
@@ -87,6 +89,7 @@
     };
     $$('#cwo button').forEach(b=>press(b,()=>handle(b)));
   }
+  on('route',n=>{ if(n==='gramatyka') CW.cands=null; }); /* nowe słówka od razu w puli */
   onShared(()=>{ CW.cands=null; });
   const prev=ROUTES.gramatyka;
   ROUTES.gramatyka=(id,...a)=>id==='cwicz'?render():prev(id,...a);

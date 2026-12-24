@@ -25,7 +25,7 @@ const vTlumacz=(set,dir)=>{
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz',{missed:missed.map(s=>s.back?{de:s.pl,pl:s.de[0]}:{de:s.de[0],pl:s.pl}),retry:()=>vTlumacz([...missed])});
     const s=q[i];
     view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length)+`
-    <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>
+    <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>${s.moje?'<p class="mojz">Z Twoich słówek</p>':''}
     <div id="inp"><textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
     <div class="row exact"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
     <div id="res"></div></div></div>`;

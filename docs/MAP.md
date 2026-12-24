@@ -86,10 +86,10 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Postęp na kilku urządzeniach (Supabase) | `js/chmura.js` `@@CLOUD` (łączenie stanów `polacz`, wysyłka `sync`), logowanie w `js/profile.js`, schemat bazy `docs/supabase.sql` |
 | Ekran powitalny, wybór profilu | `js/profile.js` `@@WELCOME` (`hej()`), style `@@CSS-WELCOME`; używa go też wybór trybu w `js/nav.js` |
 | Wygląd: niebo, arkusz, kroje | `css/style.css` `@@CSS-SWIT`, `@@CSS-FONTS`, zasady w `docs/WYGLAD.md`; luka po odpowiedzi `js/more.js` `@@FILL` |
-| Rozmówki (randka to jeden z tematów) | `vPhrases` w `js/extra.js` `@@PHRASES`; randka: `js/randka.js` `@@DATE`, treść `data/randka.js` |
+| Sytuacje: zwroty, dialogi i symulacje według okazji (dawne Dialogi, Symulacje, Rozmówki, „Przed rozmową”, ściąga) | `js/sytuacje.js` `@@SYTUACJE` (przydział w `SYT`), dialog przydziela `grupaDlg` w `js/more.js`; ćwiczenie randkowe `js/randka.js` `@@DATE` |
+| Własne słówka w zadaniach (`S.wz`, „Z Twoich słówek”) | `js/learn.js` `@@WLASNE-W-ZADANIACH`; użycie w `js/more.js` (`pick`, luki), `js/cwicz.js`, `mixQueue` |
 | Artykuły (część ogólna) | `js/biznes.js` `@@ARTICLES`, `@@OG`; podział tekstów ogólne / biznesowe: `data/artykuly.js` |
 | Układ na komputer | `css/style.css` `@@CSS-DESKTOP`, menu boczne `js/nav.js` (`boczne`, `mark`) |
-| Grupy dialogów | `js/more.js` `@@DLG-GROUPS` |
 | Aktualizacja apki (nowa wersja sama się wczytuje) | `sw.js`, `js/plan.js` `@@UPDATE` |
 | Mikrofon: rozpoznawanie mowy, nagrywanie, komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`; w Dodaj przycisk `#dmic` |
 | Animacje: ekrany, fiszki, reakcje | `js/ruch.js` `@@RUCH`, `@@CSS-RUCH` |

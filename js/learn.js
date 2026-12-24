@@ -37,14 +37,25 @@ const exampleSentences=()=>allWords().filter(w=>inPile(w) && S.srs[w.id] && w.ex
   .map(w=>({id:'s:'+w.expl, set:'ex', level:1, pl:w.expl, de:[w.ex.replace(/[\[\]]/g,'')], hint:w.de}));
 const sentencePool=()=>{ const seen=new Set(); return [...SENT,...exampleSentences()].filter(s=>!seen.has(s.id) && seen.add(s.id)); };
 const dueSentences=()=>sentencePool().filter(s=>S.srs[s.id] && S.srs[s.id].due<=Date.now()).sort((a,b)=>S.srs[a.id].due-S.srs[b.id].due);
-/* mieszanka: zaległe powtórki, potem potknięcia, potem nowe (w tym przykłady ze słówek) */
+/* @@WLASNE-W-ZADANIACH: własne słówko ze zdaniem ma się też pojawić w zadaniu, nie tylko na fiszce. S.wz[id] = ile razy dobrze w zadaniu;
+   dopóki poniżej WZ_CEL, ma pierwszeństwo w mieszance tłumaczeń, lukach i końcówkach. Najpierw te, które były na fiszce, najnowsze przodem. */
+const WZ_CEL=2;
+const doZadan=w=>w.deck==='my'&&!!w.de&&!!w.pl&&!!w.ex&&!!S.srs[w.id]&&(S.wz?.[w.id]||0)<WZ_CEL;
+const zZadania=w=>{ if(doZadan(w)){ (S.wz ||= {})[w.id]=(S.wz[w.id]||0)+1; save(); } };
+const mojeZnak=w=>w.deck==='my'?'<p class="mojz">Z Twoich słówek</p>':'';
+const wlasneZdania=()=>S.custom.filter(w=>inPile(w)&&doZadan(w)&&w.expl).reverse().sort((a,b)=>(S.wz?.[a.id]||0)-(S.wz?.[b.id]||0))
+  .map(w=>({id:'s:'+w.expl,set:'ex',level:1,pl:w.expl,de:[w.ex.replace(/[\[\]]/g,'')],hint:w.de,moje:true}));
+on('rated',(id,g)=>{ if(g>0&&id.startsWith('s:')){ const w=S.custom.find(w=>w.expl&&'s:'+w.expl===id); if(w) zZadania(w); } });
+/* mieszanka: do 2 zdań z własnych słówek, zaległe powtórki, potem potknięcia, potem nowe (w tym przykłady ze słówek) */
 function mixQueue(n=8){
   const due=dueSentences().slice(0,5), used=new Set(due.map(s=>s.id));
   const fresh=shuffle(sentencePool().filter(s=>!used.has(s.id)));
   const bad=fresh.filter(s=>S.mistakes.includes(s.id)).slice(0,3);
   const unseen=fresh.filter(s=>!S.srs[s.id] && !bad.includes(s));
   const ex=unseen.filter(s=>s.set==='ex').slice(0,2), own=unseen.filter(s=>s.set!=='ex');
-  return [...due,...bad,...ex,...own,...fresh].filter((s,i,a)=>a.findIndex(x=>x.id===s.id)===i).slice(0,n);
+  /* własne nie wracają tego samego dnia: po ocenie mają termin powtórki */
+  const moje=wlasneZdania().filter(s=>!S.srs[s.id]||S.srs[s.id].due<=Date.now()).slice(0,2);
+  return [...moje,...due,...bad,...ex,...own,...fresh].filter((s,i,a)=>a.findIndex(x=>x.id===s.id)===i).slice(0,n);
 }
 
 /* ---------- odmiana czasowników ---------- */

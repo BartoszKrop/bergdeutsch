@@ -115,7 +115,7 @@ const typed=(box,html,right,end,info,pl,slowko)=>{
 /* słowa do ćwiczeń: najpierw moje i te, które sprawiają kłopot */
 function pick(deck,filter,n){
   const pool=deckWords(deck||'all').filter(w=>w.de&&w.pl&&filter(w));
-  const hard=w=>(w.deck==='my'||w.starred?2:0)+(S.srs[w.id]?.lapses?2:0)+(S.artq?.[w.id]?4:0)+(S.srs[w.id]?1:0)+Math.random()*3;
+  const hard=w=>(doZadan(w)?3:0)+(w.deck==='my'||w.starred?2:0)+(S.srs[w.id]?.lapses?2:0)+(S.artq?.[w.id]?4:0)+(S.srs[w.id]?1:0)+Math.random()*3;
   return pool.map(w=>[hard(w),w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
 }
 /* czasowniki, które z tym rzeczownikiem znaczą to samo: nie mogą być podane jako zła odpowiedź */
@@ -125,7 +125,7 @@ const EX={
     const items=pick(deck,w=>/\[/.test(w.ex),10);
     quizRun({title:'Luki',back:'cwicz',items,render:(box,w,end)=>{
       const ans=[...w.ex.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]).join(' ');
-      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>`,[ans],end,()=>say(w.ex),w.expl);
+      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>${mojeZnak(w)}`,[ans],(ok,...r)=>{ if(ok) zZadania(w); end(ok,...r); },()=>say(w.ex),w.expl);
     }});
   }},
   szyk:{n:'Szyk zdania',d:'ułóż zdanie z klocków, ćwiczy czasownik na końcu',run:()=>{
@@ -236,17 +236,10 @@ const vCwicz=(id,deck)=>{
 
 /* ================= DIALOGI ================= */
 // @@DLG-GROUPS: grupa dialogu z miejsca i tytułu (także dla dialogów z importu); pierwsze trafienie wygrywa
-const DLG_GRUPY=[['Randka',/randk/i],['Mieszkanie',/akademik|mieszk|\bwg\b|pralni|zepsuł|prąd|wynajem pokoju/i],['Góry i sport',/stok|ski|nart|szlak|gór|schronisk|fitness|siłowni|biega|sport|wyciąg|dolnej stacji/i],['W drodze',/autobus|przystan|pociąg|dworz|prom|lotnisk|samoch|rower|drog|bilet/i],['Zdrowie',/lekarz|przychod|aptek|szpital/i],['Zakupy i jedzenie',/sklep|super|coop|kasa|kasie|piekar|restaur|kawiar|kawa|knajp|stolik/i],['Urzędy i usługi',/urząd|gmin|poczt|bank|fryzjer|warsztat|meldun/i],['Uczelnia i znajomi',/uczel|wykład|stołówk|zajęć|imprez|znajom|czat|wieczór/i],['Inne',/./]];
-const DLG_IK={Randka:'heart',Mieszkanie:'key','Góry i sport':'mount','W drodze':'bus',Zdrowie:'health','Zakupy i jedzenie':'bag','Urzędy i usługi':'bank','Uczelnia i znajomi':'cap'};
+const DLG_GRUPY=[['Randka',/randk/i],['Mieszkanie',/akademik|mieszk|\bwg\b|pralni|zepsuł|prąd|wynajem pokoju/i],['Góry i sport',/stok|\bski|nart|szlak|gór|schronisk|fitness|siłowni|biega|sport(?!ow)|wyciąg|dolnej stacji/i],['W drodze',/autobus|przystan|pociąg|dworz|prom|lotnisk|samoch|rower|drog|bilet/i],['Zdrowie',/lekarz|przychod|aptek|szpital/i],['Zakupy i jedzenie',/sklep|super|coop|kasa|kasie|piekar|restaur|kawiar|kawa|knajp|stolik/i],['Urzędy i usługi',/urząd|gmin|poczt|bank|fryzjer|warsztat|meldun/i],['Uczelnia i znajomi',/uczel|wykład|stołówk|zajęć|imprez|znajom|czat|wieczór/i],['Inne',/./]];
 const grupaDlg=d=>DLG_GRUPY.find(([,rx])=>rx.test(d.where+' '+d.title))[0];
-const otwarteDlg=new Set();
 const vDialogi=id=>{
-  const d=DLG.find(x=>x.id===id);
-  if(!d){ const gr=[...DLG_GRUPY.slice(1,-1),DLG_GRUPY[0],DLG_GRUPY.at(-1)].map( /* randka tylko dopasowuje się pierwsza, na liście jest pod koniec */([n])=>[n,DLG.filter(x=>grupaDlg(x)===n)]).filter(([,a])=>a.length);
-    view.innerHTML=head('Dialogi','Posłuchaj, a potem zagraj swoją rolę.')+
-    (d=>lead('#/dialogi/'+d.id,'Dialog na dziś',`${d.title} · ${d.where}`,'Otwórz'))(DLG[new Date().getDate()%DLG.length])+
-    gr.map(([n,a])=>`<details class="card dgr" data-g="${n}" ${otwarteDlg.has(n)?'open':''}>${grupa(DLG_IK[n]||'chat',n,ileCzego(a.length,['dialog','dialogi','dialogów']))}<div class="list">${a.map(d=>tile('#/dialogi/'+d.id,d.title,`${d.where.replace(/, randka$/,'')} · ${d.lines.length} kwestii`)).join('')}</div></details>`).join('');
-    $$('.dgr').forEach(x=>x.ontoggle=()=>x.open?otwarteDlg.add(x.dataset.g):otwarteDlg.delete(x.dataset.g)); return; }
+  const d=DLG.find(x=>x.id===id); /* lista dialogów jest w Sytuacjach (js/sytuacje.js) */
   let mode='read', shown=new Set();
   /* widzisz polskie kwestie swojej postaci, mówisz albo piszesz po niemiecku */
   const reverse=()=>{
@@ -263,7 +256,7 @@ const vDialogi=id=>{
     });
   };
   const draw=()=>{
-    view.innerHTML=head(d.title,d.where,'dialogi')+`
+    view.innerHTML=head(d.title,d.where,SYTUACJE.dlaDialogu(d))+`
     <div class="seg">${[['read','Czytaj'],['role','Zagraj rolę'],['ear','Tylko słuchaj'],['rev','Z pamięci']].map(([m,n])=>`<button data-m="${m}" class="${mode===m?'on':''}">${n}</button>`).join('')}</div>
     <div class="row"><button class="btn" id="all">▶ Cały dialog</button><button class="btn" id="stop">■ Stop</button></div>
     <div class="chat">${d.lines.map((l,i)=>{const hide=!shown.has(i)&&(mode==='ear'||mode==='role'&&l.who==='Du');
@@ -274,7 +267,7 @@ const vDialogi=id=>{
     $$('[data-show]').forEach(b=>b.onclick=()=>{shown.add(+b.dataset.show);draw();});
     $('#all').onclick=()=>speakSeq(d.lines);
     $('#stop').onclick=()=>stopSpeak();
-    $('#fin').onclick=()=>{gev('dlg');track(5);toast('+5 punktów');SES?sessionNext():go('dialogi');};
+    $('#fin').onclick=()=>{gev('dlg');track(5);toast('+5 punktów');SES?sessionNext():go(SYTUACJE.dlaDialogu(d));};
   };
   draw();
 };
