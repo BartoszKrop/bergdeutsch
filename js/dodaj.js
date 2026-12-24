@@ -190,7 +190,7 @@
   const poId=id=>S.custom.find(w=>w.id===id);
   function page(start=''){
     edyt=''; ile=30;
-    view.innerHTML=head('Dodaj słówka','Po niemiecku albo po polsku, w dowolnej formie.'+(S.mode==='sgh'?' Trafi do słówek biznesowych.':''),'slowka')+
+    view.innerHTML=head('Dodaj słówka',S.mode==='sgh'?'W dowolnej formie. Trafi do biznesowych.':'Po niemiecku albo po polsku, w dowolnej formie.','slowka')+
       `<div class="foldery" id="dfold" role="group" aria-label="Folder"></div><form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dpod" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hunde albo pies" aria-label="Słówko po niemiecku lub po polsku"><button class="btn primary">Dodaj</button><ul id="dpod" role="listbox" aria-label="Podpowiedzi" hidden></ul></form>
       <div id="dbrak"></div><h2 class="deckh"><span id="dnazwa">Twoje słówka</span> <small class="muted" id="dile"></small></h2><p class="muted dpod" id="dgdzie"></p>
       <ul class="words" id="dlist"></ul><button class="btn wide" id="dwiecej" hidden>Pokaż więcej</button>

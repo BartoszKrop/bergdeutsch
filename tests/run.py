@@ -73,7 +73,7 @@ class App:
           {f"localStorage.setItem('{KEY}',{json.dumps(json.dumps(save))});" if save is not None else ''} }}"""
         self.ctx.add_init_script(init)
         # testy nie łączą się z niczym prawdziwym: adres, którego scenariusz sam nie podstawił (route), jest błędem
-        self.siec = []
+        self.siec = []; self.zamkniete = False
         self.ctx.route(lambda u: not u.startswith((url, 'blob:', 'data:', 'about:')), lambda r: (self.siec.append(r.request.url), r.abort()))
         self.ctx.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body=RADIO, content_type='text/javascript'))
         self.page = self.ctx.new_page()
@@ -98,6 +98,8 @@ class App:
         return self.page.locator(selector).first.inner_text()
 
     def close(self):
+        if self.zamkniete: return
+        self.zamkniete = True; self.ctx.set_offline(True)  # zapis przy zamykaniu karty ma nie wyjść na zewnątrz
         self.ctx.close()
 
 
@@ -119,6 +121,19 @@ def wszystkie_trasy(new):
         assert app.js('document.documentElement.scrollWidth') <= 390, f'poziome przewijanie: {name}'
         app.page.screenshot(path=OUT / f'trasa-{name}.png')
     return app
+
+
+@scenario
+def naglowki_i_cele(new):
+    """podstrony na telefonie: treść od 170 px, opis najwyżej w jednej linii; przyciski poza tekstem mają co najmniej 40 px"""
+    for mode in ('ogolny', 'sgh'):
+        app = new(mode=mode)
+        for name in app.js('Object.keys(ROUTES)') + ['slowka/alltag', 'regio/s', 'gramatyka/przymiotnik', 'dialogi/' + app.js('DLG[0].id')]:
+            app.go(name)
+            h, p = app.js("(()=>{const h=document.querySelector('#view .ph:not(.exh)'); if(!h||!h.children.length) return [0,0]; const p=h.querySelector('p'); return [h.getBoundingClientRect().bottom,p?p.offsetHeight:0]})()")
+            assert h <= 170 and p <= 26, (mode, name, h, p)
+            male = app.js("[...document.querySelectorAll('#view button, #view summary, #view select, #view .btn')].filter(e=>e.offsetParent&&(e.offsetHeight<40||e.offsetWidth<40)).map(e=>e.outerHTML.slice(0,80))")
+            assert not male, (mode, name, male[:3])
 
 
 @scenario
@@ -868,10 +883,14 @@ def slang_dialekty(new):
     assert app.js("document.querySelectorAll('.tile').length") == 3
     assert app.js("['s','a','ch'].every(t=>REGIO_ALL.filter(e=>e.t===t).length>=100)")
     for t in ('s', 'a', 'ch'):
-        app.go('regio/' + t); app.page.wait_for_selector('.words li')
-        assert app.js("document.querySelectorAll('#cats [data-c]').length") >= 4
+        # na wejściu kategorie, hasła dopiero po wyborze; szukanie po całej liście
+        app.go('regio/' + t); app.page.wait_for_selector('#cats [data-c]')
+        assert app.js("document.querySelectorAll('#cats [data-c]').length") >= 4 and app.page.locator('.words li').count() == 0 and app.js('document.documentElement.scrollHeight') < 844 * 2.5
+        n = app.js(f"REGIO_ALL.filter(e=>e.t==='{t}'&&e.cat===REGIO_ALL.find(e=>e.t==='{t}').cat).length"); app.click('#cats [data-c="0"]'); app.page.wait_for_selector('.words li')
+        assert app.page.locator('.words li').count() == min(n, 60) and app.js('location.hash') == f'#/regio/{t}/k0'
+        ost = app.js(f"REGIO_ALL.filter(e=>e.t==='{t}').at(-1).de"); app.page.fill('#q', ost); assert ost in app.text('.words')
     # stare adresy kierują do nowego działu
-    app.go('slang'); app.page.wait_for_selector('.words li'); assert app.js("location.hash") == '#/regio/s'
+    app.go('slang'); app.page.wait_for_selector('#cats [data-c]'); assert app.js("location.hash") == '#/regio/s'
     # zadania: każdy rodzaj daje coś do kliknięcia albo wpisania, w obu trybach
     for kind in ('mean', 'rev', 'gap', 'szyk', 'std', 'art', 'listen'):
         for hard in ('false', 'true'):
@@ -1717,6 +1736,7 @@ def chmura_auto_kod(new):
 
 @scenario
 def usuwanie_tylko_admin(new):
+    # zapis przy zamykaniu strony omija podstawione odpowiedzi testu, dlatego przed odświeżeniem CHMURA.sync()
     b = Baza(); auto = "window.AUTO_KOD='tajny kod'"; otworz = "document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"
     # zwykła osoba: bez zerowania i usuwania
     o = new(save={'days': {'2026-01-02': 4}, 'xp': 4}); b.podlacz(o); o.ctx.add_init_script(auto); o.page.reload()
@@ -1726,13 +1746,13 @@ def usuwanie_tylko_admin(new):
     # admin: zeruje i usuwa cudzy profil, zawsze z kopią
     a = new(profiles=[{'id': 'b', 'name': 'Bartek', 'key': 'bergdeutsch.b'}], save={}); b.podlacz(a); a.ctx.add_init_script(auto); a.page.reload()
     a.page.wait_for_function("window.route&&CHMURA.kod"); a.page.wait_for_timeout(500)
-    a.js("S.mode='ogolny'; save()"); a.page.reload(); a.page.wait_for_timeout(500); a.go('wiecej'); a.page.evaluate(otworz); a.page.wait_for_timeout(300)
+    a.js("S.mode='ogolny'; save(); CHMURA.sync()"); a.page.reload(); a.page.wait_for_timeout(500); a.go('wiecej'); a.page.evaluate(otworz); a.page.wait_for_timeout(300)
     assert a.page.locator('#reset').count() == 1 and a.page.locator('#delme').count() == 1 and a.page.locator('[data-skasuj]').count() == 1
     with a.page.expect_download() as d: a.click('[data-zeruj="t"]')
     assert '2026-01-02' in pathlib.Path(d.value.path()).read_text(); a.page.wait_for_timeout(400)
     assert '2026-01-02' not in b.p['t']['data']
     o.js('CHMURA.sync()'); assert o.js("S.days['2026-01-02']||0") == 0 and o.js('S.xp||0') == 0
-    o.js("track(1)"); o.go('start'); o.go('slowka'); o.page.reload(); o.page.wait_for_timeout(500); assert o.js('S.days[today()]') == 1
+    o.js("track(1)"); o.go('start'); o.go('slowka'); o.page.wait_for_timeout(200); o.js('CHMURA.sync()'); o.page.reload(); o.page.wait_for_timeout(500); assert o.js('S.days[today()]') == 1
     with a.page.expect_download(): a.click('[data-skasuj="t"]')
     a.page.wait_for_timeout(400); assert 't' not in b.p and 'b' in b.p; a.page.screenshot(path=str(OUT / 'admin.png'), full_page=True); o.go('wiecej'); o.page.evaluate(otworz); o.page.screenshot(path=str(OUT / 'osoba.png'), full_page=True)
 

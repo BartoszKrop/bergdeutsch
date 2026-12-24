@@ -49,7 +49,7 @@ const przelacz=id=>{ const f=ulubione(); S.gFav=f.includes(id)?f.filter(x=>x!==i
 const gwiazdka=(c,on)=>`<button class="gstar ${on?'on':''}" data-fav="${c.id}" aria-pressed="${on}" aria-label="Ulubione: ${esc(c.title)}" title="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${on?'★':'☆'}</button>`;
 const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a>${on?`<a class="mini gcw" href="#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`:''}${gwiazdka(c,on)}</li>`;
 function index(){
-  view.innerHTML=head('Gramatyka','Całe zasady w jednym miejscu. Czytasz, a potem ćwiczysz.')+
+  view.innerHTML=head('Gramatyka','Czytasz, a potem ćwiczysz.')+
     `<div class="gbar"><h2 class="deckh" id="ulubh">Ulubione</h2><a class="gsm main" href="#/gramatyka/cwicz">Ćwicz zdania</a></div><div id="ulub"></div><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
     <section class="card gplain"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
   const draw=()=>{ const q=fold($('#gq').value.trim()), f=ulubione(), hits=CH.filter(c=>q?hay(c).includes(q):!f.includes(c.id));

@@ -73,7 +73,7 @@
     KINDS.forEach(K=>{ const code={dialogs:'dialogi',questions:'pytania',listenOwn:'sluchanie'}[K.k]; if(!sec[code]) return; const it=K.parse(sec[code]); if(it.length) rep.push(K.name.toLowerCase()+': znalazłem '+it.length+', '+fmt(add(K.k,it,K.key),it.length)); });
     save(); load(); syncPush&&syncPush(); return rep; }
   function page(){
-    view.innerHTML=head('Import materiałów','Wklej to, co przygotował Gemini. Zostaje na tym urządzeniu.','wiecej')+
+    view.innerHTML=head('Import materiałów','Wklej to, co przygotował Gemini.','wiecej')+
       `<section class="card"><h2>Plik z Gemini (.docx)</h2><p class="muted">Wybierz cały plik. Apka sama rozdzieli zdania, luki, słówka, dialogi, pytania i teksty do słuchania. Powtórki (identyczne zdania) są pomijane.</p><p id="cnt"><strong>Już zaimportowano:</strong> zdania i luki ${arr('bank').length} · słówka ${loc('custom').length} · dialogi ${arr('dialogs').length} · pytania ${arr('questions').length} · teksty do słuchania ${arr('listenOwn').length}</p><input type="file" id="docf" accept=".docx" aria-label="Plik docx"><p class="muted" id="docr"></p></section>`+
       KINDS.map(K=>`<section class="card" data-k="${K.k}"><h2>${K.name} <small class="muted">(własnych: ${arr(K.k).length})</small></h2><p class="muted">${K.hint}</p>
         <textarea rows="5" lang="de" aria-label="${K.name}" placeholder="${esc(K.ph)}"></textarea>

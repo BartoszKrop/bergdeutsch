@@ -81,7 +81,7 @@ function bigShow(de,pl){
 // @@PHRASES: Rozmówki: jedna lista tematów; randka to zwykły temat na końcu, w środku podzielony na etapy
 const vPhrases=()=>{
   const tematy=[...PHRASES.map(([n,t])=>[n,[['',lines(t)]]]),['Randka',window.RANDKA_GRUPY||[]]];
-  view.innerHTML=head('Rozmówki','Gotowe zdania na szybko. „Pokaż” wyświetla zdanie na cały ekran. Alarmowe: 112, pogotowie 144.')+
+  view.innerHTML=head('Rozmówki','„Pokaż” powiększa zdanie. Alarmowe: 112 i 144.')+
   `<input class="search" id="q" placeholder="Szukaj…" aria-label="Szukaj zwrotu"><div id="list"></div>`;
   const zwrot=([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`;
   const draw=()=>{const q=fold($('#q').value);
@@ -96,7 +96,7 @@ const vPhrases=()=>{
 const vSim=id=>{
   const sim=SIMS.find(s=>s.id===id);
   if(!sim){
-    view.innerHTML=head('Symulacje rozmów','Ktoś coś mówi, Ty wybierasz odpowiedź. Złe opcje to typowe błędy.')+`<div class="list">${SIMS.map(s=>tile('#/sym/'+s.id,s.title,s.turns.length+' wymiany',S.checks['sim:'+s.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}</div>`;
+    view.innerHTML=head('Symulacje rozmów','Wybierasz odpowiedź. Złe to typowe błędy.')+`<div class="list">${SIMS.map(s=>tile('#/sym/'+s.id,s.title,s.turns.length+' wymiany',S.checks['sim:'+s.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}</div>`;
     if(SES){ const pick=SIMS.find(s=>!S.checks['sim:'+s.id])||SIMS[new Date().getDate()%SIMS.length]; go('sym/'+pick.id); }
     return;
   }
@@ -131,7 +131,7 @@ const vTalk=()=>{
   const topics=lines(TOPICS); let t=topics[Math.floor(Math.random()*topics.length)], len=60;
   const draw=()=>{
     stopMedia();
-    view.innerHTML=head('Mówienie','Mów na głos przez cały czas, nawet z błędami. Potem odsłuchaj siebie.')+`
+    view.innerHTML=head('Mówienie','Mów cały czas, nawet z błędami.')+`
     <div class="card center"><p class="prompt">${esc(t[0])}</p><p class="muted">Na start: ${esc(t[1])}</p>
     <div class="seg">${[60,120,180].map(s=>`<button data-len="${s}" class="${s===len?'on':''}">${s/60} min</button>`).join('')}</div>
     <p class="clock" id="clock">${len/60}:00</p>
@@ -230,16 +230,16 @@ const hardWords=()=>allWords().filter(w=>inPile(w) && S.srs[w.id]?.lapses>0 && S
 const vWeak=()=>{
   const hw=hardWords(), log=(S.log||[]).slice().reverse();
   const per=VOCAB.map(d=>{const ws=deckWords(d.id); return [d,ws.filter(w=>S.srs[w.id]).length,ws.length];}).filter(x=>x[1]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
-  view.innerHTML=head('Słabe punkty','Rzeczy, które Ci uciekają. Warto tu zajrzeć raz na kilka dni.')+`
+  view.innerHTML=head('Słabe punkty','Rzeczy, które Ci uciekają.')+`
   <section class="card"><h2>Trudne słówka (${hw.length})</h2>${hw.length?`<div class="row"><a class="btn primary" href="#/fiszki/hard">Fiszki</a><a class="btn" href="#/cwicz/pisz/hard">Pisanie</a><a class="btn" href="#/cwicz/luki/hard">Luki</a></div><ul class="words">${hw.slice(0,15).map(wordRow).join('')}</ul>`:'<p class="muted">Jeszcze nic. Pojawią się po pierwszych „Nie wiem”.</p>'}</section>
   <section class="card"><h2>Ostatnie potknięcia w tłumaczeniach</h2>${log.length?`<button class="btn" id="copylog">Skopiuj do analizy przez Claude’a</button>${log.slice(0,20).map(x=>`<div class="errlog"><p>${esc(x.pl)}</p><p class="bad">${esc(x.you||'—')}</p><p class="ok">${esc(x.de)}</p></div>`).join('')}`:'<p class="muted">Pusto.</p>'}</section>
-  <section class="card"><h2>Postęp w taliach</h2>${per.length?per.map(([d,k,n])=>`<a href="#/slowka/${d.id}">${esc(d.name)}</a> <span class="muted">${k}/${n}</span><div class="bar"><i style="width:${k/n*100}%"></i></div>`).join(''):'<p class="muted">Zacznij od fiszek.</p>'}</section>`;
+  <section class="card"><h2>Postęp w taliach</h2>${per.length?per.map(([d,k,n])=>`<a class="wtal" href="#/slowka/${d.id}"><b>${esc(d.name)}</b> <span class="muted">${k}/${n}</span><div class="bar"><i style="width:${k/n*100}%"></i></div></a>`).join(''):'<p class="muted">Zacznij od fiszek.</p>'}</section>`;
   const c=$('#copylog'); if(c) c.onclick=()=>copy('Przeanalizuj moje błędy w niemieckim, znajdź 3 powtarzające się wzorce i daj mi po 3 zdania do przećwiczenia każdego (bez pogrubień).\n\n'+log.slice(0,20).map(x=>`PL: ${x.pl}\nJa: ${x.you}\nWzorzec: ${x.de}`).join('\n\n'));
 };
 
 /* ====== wyszukiwarka wszystkiego ====== */
 const vSearch=()=>{
-  view.innerHTML=head('Szukaj','Po polsku lub niemiecku: słówka, zdania, rozmówki, slang, dialogi.')+'<input class="search" id="q" placeholder="np. klucz, Schlüssel"><ul class="words" id="res"></ul>';
+  view.innerHTML=head('Szukaj','Po polsku lub niemiecku, w całej apce.')+'<input class="search" id="q" placeholder="np. klucz, Schlüssel"><ul class="words" id="res"></ul>';
   const pool=[...allWords().map(w=>[w.de,w.pl,'słówko']),...SENT.map(s=>[s.de[0],s.pl,'zdanie']),...PHRASES.flatMap(([,t])=>lines(t).map(([a,b])=>[a,b,'rozmówki'])),...SLANGS.map(s=>[s.de,s.pl,'slang']),...DLG.flatMap(d=>d.lines.map(l=>[l.de,l.pl,'dialog']))];
   const i=$('#q'); i.focus();
   i.oninput=()=>{const q=fold(i.value.trim()); const hit=q.length<2?[]:pool.filter(([a,b])=>fold(a+' '+b).includes(q)).sort((a,b)=>a[0].length-b[0].length).slice(0,40);

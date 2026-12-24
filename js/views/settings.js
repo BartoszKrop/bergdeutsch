@@ -15,7 +15,7 @@ const vPlan=()=>{
   const order=PLAN.phases.map((p,i)=>i).sort((a,b)=>state(a)-state(b)||a-b);
   const phase=i=>{ const p=PLAN.phases[i], st=state(i);
     return `<details class="card phase" data-phase="${i}" ${st===0?'open':''}><summary><h2>${p.name}</h2><span class="muted">${['teraz','przed Tobą','zakończona'][st]} · ${p.dates}</span></summary><p class="muted">${p.goal}</p>${p.tasks.map((t,j)=>box(`p${i}.${j}`,t)).join('')}</details>`; };
-  view.innerHTML=head('Plan i cele','Cel: swobodnie dogadywać się na co dzień po niemiecku od 1 lutego 2027.')+
+  view.innerHTML=head('Plan i cele','Cel: swobodna rozmowa od 1 lutego 2027.')+
   `${order.map(phase).join('')}
   <section class="card"><h2>Codzienna dawka</h2><ul>${PLAN.daily.map(x=>`<li>${x}</li>`).join('')}</ul></section>
   <section class="card"><h2>Na 1 lutego potrafię…</h2>${PLAN.goals.map((g,i)=>box('goal'+i,g)).join('')}</section>`;
@@ -36,7 +36,7 @@ const persistText=()=>!askPersist?'Ta przeglądarka nie pozwala chronić danych 
 
 /* ================= USTAWIENIA ================= */
 const vSet=()=>{
-  view.innerHTML=head('Ustawienia',CHMURA.kod?'Postępy zapisują się też w chmurze.':'Postępy są zapisane tylko w tej przeglądarce. Rób czasem kopię.')+
+  view.innerHTML=head('Ustawienia',CHMURA.kod?'Postępy zapisują się też w chmurze.':'Postępy są tylko w tej przeglądarce. Rób kopię.')+
   `<section class="card"><label>Cel dzienny (odpowiedzi)<input type="number" id="goal" min="5" max="500" value="${S.goal}"></label>
   <label>Odliczanie do daty (na starcie)<input type="date" id="tripd" value="${esc(S.trip?.d||'')}"></label><label>Do czego<input id="tripn" maxlength="28" placeholder="np. do egzaminu" value="${esc(S.trip?.n||'')}"></label>
   <label>Długość sesji<select id="seslen">${[10,15,20,40].map(m=>`<option value="${m}" ${S.sesLen===m?'selected':''}>${m} min</option>`).join('')}</select></label>

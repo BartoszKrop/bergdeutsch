@@ -14,10 +14,16 @@ window.updateChrome = () => {
   $('#streak').textContent=streak(); countTo($('#todayN'),n,v=>v+'/'+S.goal);
   $('#goalbar').style.width=Math.min(100,n/S.goal*100)+'%';
 };
-const head=(t,sub,back)=>`<header class="ph">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
+/* na telefonie w nagłówku mieści się jedna linia: dłuższy opis (np. zasady gry) stoi pod nim, @@CSS-NAGLOWEK */
+const dlugi=t=>String(t||'').replace(/<[^>]*>/g,'').length>50;
+const head=(t,sub,back)=>`<header class="ph${dlugi(sub)?' phk':''}">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>${dlugi(sub)?`<p class="phd">${sub}</p>`:''}`;
 const say=(t,label='Posłuchaj')=>`<button class="icon" data-say="${esc(t)}" aria-label="${label}" title="${label}">${icon('M4 9h4l5-4v14l-5-4H4zM16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12')}</button>`;
 // @@LEVELS: trzy poziomy wyglądu (docs/WYGLAD.md): lead() = karta główna, tile() = wiersz listy .list, kafelki .menu rysuje js/nav.js
 const tile=(href,t,d,extra='')=>`<a class="tile" href="${href}">${tileIcon(href)}<div><h3>${t}</h3>${d?`<p>${d}</p>`:''}${extra}</div></a>`;
+/* nagłówek zwijanej grupy na liście: ikona, nazwa i podpis jak w tile() */
+const grupa=(ikona,n,opis)=>`<summary class="gtile"><span class="ti">${svgIc(ikona)}</span><div><h3>${n}</h3><p>${opis}</p></div></summary>`;
+/* 1 dialog, 2 dialogi, 5 dialogów */
+const ileCzego=(n,[a,b,c])=>n+' '+(n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c);
 const lead=(href,t,d,btn)=>`<section class="card lead"><h2>${t}</h2>${d?`<p>${d}</p>`:''}<a class="btn primary wide" href="${href}">${btn}</a></section>`;
 
 /* ================= WSPÓLNE ================= */

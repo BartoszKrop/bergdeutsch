@@ -13,7 +13,7 @@ const vSlowka=(id)=>{
   const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));
   const p=pile(), all=DECKS(), inne=all.filter(d=>d.id.startsWith('p:')), moje=all.filter(d=>d.id.startsWith('f:')), decks=all.filter(d=>d.id!=='my'&&!/^[fp]:/.test(d.id)&&(p!=='biz'||BIZ_DECKS.has(d.id))).map(d=>[d,by[d.id]||[]]);
   const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
-  view.innerHTML=head('Słówka','Fiszki z powtórkami rozłożonymi w czasie. Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
+  view.innerHTML=head('Słówka','Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
   pileSeg()+(due=>`<section class="card lead"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
   <div class="row decktop"><a class="btn ${due?'primary':''}" href="#/fiszki/due">Powtórki (${Math.min(due,dueSize())})</a><a class="btn" href="#/dodaj">Dodaj</a><a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe</a><a class="btn" href="#/slowka/my">Moje (${deckWords('my').length})</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
   <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>

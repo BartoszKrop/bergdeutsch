@@ -14,7 +14,7 @@ const KLAW=window.KLAW=(()=>{
   const lista=([n,k],open)=>`<details class="card" ${open?'open':''}><summary>${n}</summary><ol>${k.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
   ROUTES.klawiatura=()=>{
     const mam=KLAW.get()==='mam';
-    view.innerHTML=head('Niemiecka klawiatura','Ma własne klawisze ä, ö, ü. Literę ß znajdziesz, przytrzymując s.','wiecej')+
+    view.innerHTML=head('Niemiecka klawiatura','Klawisze ä, ö, ü, a ß po przytrzymaniu s.','wiecej')+
       (ios?lista(IPH,true)+lista(AND):lista(AND,true)+lista(IPH))+
       `<p class="muted">Apka nie może sama otworzyć ustawień telefonu, dlatego te kroki trzeba zrobić ręcznie.</p>
       <label>Wypróbuj, np. „schöne Grüße”<input id="ktest" lang="x-test" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
