@@ -986,6 +986,32 @@ def dodawanie_po_polsku(new):
 
 
 @scenario
+def wspolny_slownik(new):
+    """drugi profil dostaje słowo z bazy: bez Wiktionary i bez tłumacza; synonimy i zdanie idą razem"""
+    baza = Baza()
+    def osoba(wpisy=None):
+        app = new(); baza.podlacz(app); slowniki(app, 'rzecz'); app.js("CHMURA.dolacz('tajny kod')"); app.page.wait_for_timeout(200); app.go('dodaj'); return app
+    def wpisz(app, t): app.page.fill('#dde', t); app.page.keyboard.press('Enter')
+    WIKI['Beutel'] = rzeczownik('Beutel', 'm', 'Beutel', 'worek') + "\n\n{{Synonyme}}\n:[1] [[Sack]], [[Tasche|Tasche]]\n:[2] [[Falsch]]\n\n{{Sinnverwandte Wörter}}\n:[1] [[Tüte]]\n\n{{Beispiele}}\n:[1] „Er nahm den ''Beutel''.“<ref>Buch</ref>\n:[1] Er trägt einen ''Beutel'' nach Hause.\n\n"
+    a = osoba(); wpisz(a, 'Beutel'); a.page.wait_for_function("S.custom.some(w=>w.de==='der Beutel'&&w.pl==='worek')")
+    w = a.js("S.custom.find(w=>w.de==='der Beutel')"); assert w['syn'] == ['Sack', 'Tasche', 'Tüte'] and w['ex'] == 'Er trägt einen [Beutel] nach Hause.', w
+    wpisz(a, 'zamek'); a.page.wait_for_selector('[data-pol]'); a.click('[data-pomin]')
+    # ręczne tłumaczenie nieznanego słowa
+    wpisz(a, 'Blubberding'); a.page.wait_for_selector('[data-mimo]'); a.click('[data-mimo]'); a.page.wait_for_timeout(200); a.page.fill('.dnowe [name=pl]', 'ustrojstwo'); a.page.keyboard.press('Enter')
+    a.page.wait_for_timeout(1500); assert {'de:Beutel', 'pl:zamek', 'r:blubberding'} <= set(baza.s), baza.s.keys()
+    # druga osoba: słowniki nie odpowiadają
+    b = osoba(); siec = []
+    for u in ('https://*.wiktionary.org/**', 'https://api.mymemory.translated.net/**'):
+        b.page.unroute(u); b.page.route(u, lambda r: (siec.append(r.request.url), r.abort()))
+    wpisz(b, 'Beutel'); b.page.wait_for_function("S.custom.some(w=>w.de==='der Beutel'&&w.pl==='worek'&&w.syn&&w.ex)")
+    wpisz(b, 'zamek'); b.page.wait_for_timeout(600); assert not [u for u in siec if 'pl.wiktionary' in u], siec
+    assert b.js("tlumMasz('Blubberding')") == 'ustrojstwo' and 'podobne: Sack' in b.text('#dlist')
+    # synonim ze słownika daje drugie podejście
+    assert b.js("synonim('die Tüte',S.custom.find(w=>w.de==='der Beutel'))?.de") == 'Tüte'
+    a.errors.clear(); b.errors.clear()
+
+
+@scenario
 def ocena_umlaut_i_synonim(new):
     app = new()
     j = lambda u, m: app.js(f"judge({json.dumps(u)},[{json.dumps(m)}])")
@@ -1314,7 +1340,7 @@ class Baza:
     """Udawany Supabase: te same reguły co docs/supabase.sql."""
 
     def __init__(self):
-        self.p = {}
+        self.p = {}; self.s = {}
 
     def podlacz(self, app):
         app.ctx.route('**/rest/v1/rpc/*', self.obsluz)
@@ -1334,6 +1360,11 @@ class Baza:
                 w = self.p[a['profil']] = {'name': a['nazwa'], 'pin': a['pin_'], 'rev': 0}
             if w and w['rev'] == a['znana']:
                 w['data'] = json.dumps(a['dane'], sort_keys=True); w['rev'] += 1; out = w['rev']
+        elif f == 'slownik_czytaj':
+            out = [{'k': k, 'w': self.s[k]} for k in a['klucze'] if k in self.s]
+        elif f == 'slownik_dodaj':
+            for k, x in a['wpisy'].items():
+                if k not in self.s or k.startswith('r:'): self.s[k] = x
         elif f == 'pin':
             w['pin'] = a['pin_']
         elif f == 'usun':

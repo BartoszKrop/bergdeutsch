@@ -27,6 +27,7 @@ function judgeWord(val,w){
 const znaczenia=pl=>String(pl||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(x=>x.length>1);
 function synonim(val,w){
   if(!val.trim()) return null; const z=new Set(znaczenia(w.pl));
+  const zeSlownika=(w.syn||[]).find(x=>norm(x)!==norm(w.de.replace(/^(der|die|das|sich) /,''))&&judge(val.trim().replace(/^(der|die|das)\s+/i,''),[x])); if(zeSlownika) return {de:zeSlownika};
   return allWords().find(x=>x.de&&norm(x.de)!==norm(w.de)&&znaczenia(x.pl).some(p=>z.has(p))&&judgeWord(val,x).state)||null;
 }
 const synonimHTML=(x,w)=>{ const g=w.de.replace(/^(der|die|das|sich) /,''); return `<b lang="de">${esc(x.de)}</b> też pasuje. Tu chodzi o inne słowo: zaczyna się na „${esc(g[0])}”, liter: ${g.length}.`; };

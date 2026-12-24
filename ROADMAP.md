@@ -297,7 +297,8 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 Zrobione od razu: polski w polu dodawania, pary i zestawy bez wybierania separatora, limit tłumacza, synonimy, umlauty i końcówki w ocenie, własne słówka pierwsze w nowych, bez podwójnych w „Moich”.
 
 Słówka:
-- [ ] R1. Zdanie przykładowe do każdego własnego słówka (bez niego nie działają luki): krótkie zdanie z de.wiktionary („Beispiele”, do 12 słów) albo własne; najpierw sprawdzić na 30 słowach, czy zdania są codzienne.
+- [x] 2026-12-24 Wspólny słownik (`js/baza.js`): każde sprawdzone słowo z synonimami i zdaniem zostaje w bazie dla wszystkich.
+- [ ] R1. Zdanie przykładowe: krótkie zdania z de.wiktionary już się dopisują, gdy są. Zostaje: sprawdzić na 30 słowach, czy są codzienne, i dodać tłumaczenie zdania.
 - [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
 - [ ] R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
 - [ ] R4. Podgląd wklejonego zestawu przed zapisem: tabela par, możliwość odznaczenia.

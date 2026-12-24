@@ -11,34 +11,41 @@
   const own=t=>(wApce(t)||S.custom.find(w=>w.pl&&!w.u&&bezArt(w.de)===bezArt(t)))?.pl||'';
   /* tłumacz maszynowy: najpierw dopasowanie, w którym całe źródło zgadza się co do litery (inaczej „schonen” to „Skania”) */
   /* @@LIMIT-TLUMACZA: MyMemory ma dzienny limit znaków na adres IP (większy po podaniu e-maila), dlatego:
-     najpierw słówka apki i Wiktionary (bez limitu), wynik zostaje na urządzeniu na stałe, a po wyczerpaniu nie pytamy do jutra. */
-  const TK='bergdeutsch.tlumaczenia', PAM=readJSON(TK,{}), zapamietaj=(k,v)=>{ PAM[k]=v; const kl=Object.keys(PAM); if(kl.length>3000) kl.slice(0,500).forEach(x=>delete PAM[x]); try{ localStorage.setItem(TK,JSON.stringify(PAM)); }catch(e){} return v; };
+     najpierw słówka apki i Wiktionary (bez limitu), wynik trafia do wspólnego słownika (js/baza.js), a po wyczerpaniu nie pytamy do jutra. */
+  const RECZNE=new Set(); /* tłumaczenia wpisane ręcznie przez kogoś z apki: nie są maszynowe */
+  const zrodlo=(w,t)=>{ if(RECZNE.has(t)){ delete w.u; return 'ze wspólnego słownika'; } w.u=1; return 'tłumaczenie maszynowe'; };
+  /* ręczne tłumaczenie idzie do wspólnego słownika; słówka z profilu z PIN-em zostają prywatne */
+  const podziel=w=>{ if(!ME?.pin&&w.de&&w.pl&&!w.u&&w.de.length<60&&w.pl.length<80) BAZA.put('r:'+bezArt(w.de),{pl:w.pl}); };
   const LK='bergdeutsch.limit', limit=()=>localStorage.getItem(LK)===today();
   async function remote(t,para='de|pl'){
-    const kl=para+':'+t; if(PAM[kl]) return PAM[kl]; if(limit()) throw 'limit';
+    if(para==='de|pl'){ const r=await BAZA.get('r:'+bezArt(t)); if(typeof r?.pl==='string'&&r.pl){ RECZNE.add(t); return r.pl; } }
+    const kl='mt:'+para+':'+t, z=await BAZA.get(kl); if(typeof z?.t==='string'&&z.t) return z.t; if(limit()) throw 'limit';
     const mail=localStorage.getItem('bergdeutsch.mail');
     const r=await fetch('https://api.mymemory.translated.net/get?langpair='+para+(mail?'&de='+encodeURIComponent(mail):'')+'&q='+encodeURIComponent(t)), j=await r.json();
     if(/ALL AVAILABLE FREE TRANSLATIONS/i.test(j.responseData?.translatedText||'')){ localStorage.setItem(LK,today()); throw 'limit'; }
     const male=para==='de|pl'&&/^[a-zäöüß]/.test(t), m=(j.matches||[]).filter(x=>String(x.segment||'').trim()===t&&x.translation&&(!male||!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(x.translation.trim()))).sort((a,b)=>(+b.quality||0)-(+a.quality||0))[0];
     const out=String(m?m.translation:j.responseData?.translatedText||'').trim();
     if(!out||/MYMEMORY WARNING|QUERY LENGTH/i.test(out)||low(out)===low(t)||(!m&&male&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(out)&&j.matches?.length)) throw 0;
-    return zapamietaj(kl,out);
+    return BAZA.put(kl,{t:out}).t;
   }
   const fit=(de,pl)=>/^[A-ZÄÖÜ]/.test(goly(de))&&!/^(der|die|das) /.test(de)?pl:pl.charAt(0).toLowerCase()+pl.slice(1);
   function wstaw(de,pl='',ex=''){ if(S.gone) delete S.gone[low(de)]; addCustom(de,pl,ex); return S.custom.find(w=>low(w.de)===low(de)); }
   /* słowo z talii apki: nie tworzymy drugiego, tylko trafia do „Moich” */
   function zTalii(k){ const w=S.custom.find(x=>low(x.de)===low(k.de))||(wstaw(k.de,k.pl,(k.ex||'').replace(/[\[\]]/g,''))); if(w){ if(k.plural) w.plural=k.plural; w.expl||=k.expl; } save(); return w; }
+  /* synonimy i zdanie ze słownika; własne zdanie zostaje */
+  const zLuka=(ex,de)=>{ const g=goly(de), k=ex.toLowerCase().indexOf(g.toLowerCase()); return k<0?ex:ex.slice(0,k)+'['+ex.slice(k,k+g.length)+']'+ex.slice(k+g.length); };
+  const dopisz=(n,r)=>{ if(r.syn?.length) n.syn=r.syn.filter(x=>typeof x==='string').slice(0,5); if(!n.ex&&typeof r.ex==='string'&&r.ex) n.ex=zLuka(r.ex,n.de); };
   /* wynik słownika → zapis; zwraca słówko */
   async function zapisz(w,r,wpisane){
     if(r.state==='zwrot'||r.state==='offline'||r.state==='none'){
-      let pl=w.pl||own(w.de), src=''; if(!pl) try{ pl=fit(w.de,await remote(w.de)); src='tłumaczenie maszynowe'; w.u=1; }catch(e){ if(e==='limit') w.n=1; if(r.state!=='none') src=e==='limit'?'dzienny limit tłumacza, spróbuję jutro':navigator.onLine===false||r.state==='offline'?'sprawdzę, gdy będzie internet':'brak tłumaczenia, dopisz własne'; }
+      let pl=w.pl||own(w.de), src=''; if(!pl) try{ pl=fit(w.de,await remote(w.de)); src=zrodlo(w,w.de); }catch(e){ if(e==='limit') w.n=1; if(r.state!=='none') src=e==='limit'?'dzienny limit tłumacza, spróbuję jutro':navigator.onLine===false||r.state==='offline'?'sprawdzę, gdy będzie internet':'brak tłumaczenia, dopisz własne'; }
       w.pl=pl||''; if(r.state==='offline'){ w.n=1; } else if(!limit()||w.pl) delete w.n; info.set(w.id,{note:src}); save(); return w;
     }
     const k=wApce(r.de); if(k&&low(k.de)===low(r.de)){ const byl=S.custom.find(x=>x!==w&&low(x.de)===low(k.de)); removeCustom(w,false); const n=zTalii(k); info.set(n.id,{note:byl?'już było':'jest w taliach apki, dodane do Twoich',alts:r.alts}); return n; }
     const mial=S.custom.some(x=>x!==w&&low(x.de)===low(r.de));
     const n=low(r.de)===low(w.de)&&w.de===r.de?w:renameCustom(w,r.de); if(mial){ info.set(n.id,{note:'już było',alts:r.alts}); return n; }
-    if(r.plural) n.plural=r.plural; delete n.n;
-    let note=r.note||''; if(!n.pl){ if(r.pl){ n.pl=r.pl; delete n.u; } else { try{ n.pl=fit(n.de,await remote(r.title)); note+=(note?', ':'')+'tłumaczenie maszynowe'; }catch(e){ if(e==='limit') n.n=1; note+=(note?', ':'')+(e==='limit'?'dzienny limit tłumacza, spróbuję jutro':'brak tłumaczenia, dopisz własne'); } n.u=1; } }
+    if(r.plural) n.plural=r.plural; dopisz(n,r); delete n.n;
+    let note=r.note||''; if(!n.pl){ if(r.pl){ n.pl=r.pl; delete n.u; } else { try{ n.pl=fit(n.de,await remote(r.title)); note+=(note?', ':'')+zrodlo(n,r.title); }catch(e){ n.u=1; if(e==='limit') n.n=1; note+=(note?', ':'')+(e==='limit'?'dzienny limit tłumacza, spróbuję jutro':'brak tłumaczenia, dopisz własne'); } } }
     if(r.alt?.length) note+=(note?', ':'')+'możliwe też: '+r.alt.join(', ');
     const zm=bezArt(wpisane)!==bezArt(n.de); info.set(n.id,{note:(zm?`z „${wpisane}”`+(note?': ':''):'')+note,alts:r.alts}); indexWord(n); save(); return n;
   }
@@ -84,6 +91,8 @@
   /* cały zestaw: kierunek ustala większość linii, nie każda osobno */
   function zestaw(txt,kier=''){
     const l=txt.split('\n').map(x=>x.trim()).filter(Boolean), pary=l.map(para), glos=pary.reduce((s,p)=>s+(p?stronaPl(p[0],p[1]):0),0), odPl=kier?kier==='pl':glos>0;
+    /* wszystkie słowa zestawu jednym pytaniem do wspólnego słownika, potem kolejka bierze je z kopii */
+    if(l.length>3) BAZA.naraz(l.map((x,i)=>pary[i]?pary[i][odPl?1:0]:x).slice(0,200).map(x=>(PL_ZNAKI.test(x)?'pl:'+low(x):'de:'+x)));
     let n=0; l.forEach((x,i)=>{ const p=pary[i]; if(p?enqueue(p[odPl?1:0],p[odPl?0:1]):wpisz(x)) n++; }); return [n,l.length];
   }
   function enqueue(de,pl='',sila=false){
@@ -99,7 +108,7 @@
   /* ---------- lista: wszystkie własne słówka (albo z wybranego folderu), najnowsze u góry ---------- */
   const wiersz=w=>{ const i=info.get(w.id)||{}, id=esc(w.id);
     if(edyt===w.id) return `<li class="dw"><form class="dedit" data-id="${id}"><input name="de" lang="de" value="${esc(w.de)}" aria-label="po niemiecku" autocapitalize="off"><input name="pl" value="${esc(w.pl)}" aria-label="po polsku"><input name="ex" lang="de" value="${esc((w.ex||'').replace(/[\[\]]/g,''))}" aria-label="zdanie z tym słowem" placeholder="zdanie z tym słowem (opcjonalnie)">${S.folders.length?`<select name="fold" aria-label="folder"><option value="">bez folderu</option>${S.folders.map(f=>`<option value="${f.id}" ${w.f===f.id?'selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}<div class="row"><button class="btn primary">Zapisz</button><button type="button" class="btn" data-anuluj>Anuluj</button></div></form></li>`;
-    return `<li class="dw"><button class="dtxt" data-edytuj="${id}" aria-label="Popraw: ${esc(w.de)}"><b lang="de" class="${gender(w.de)}">${esc(w.de)}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<span>${w.pl?esc(w.pl):i.czeka?'…':'bez tłumaczenia'}</span>${i.note||w.u?`<small>${esc(i.note||'tłumaczenie maszynowe')}</small>`:''}</button><button class="dx" data-usun="${id}" aria-label="Usuń ${esc(w.de)}">×</button>
+    return `<li class="dw"><button class="dtxt" data-edytuj="${id}" aria-label="Popraw: ${esc(w.de)}"><b lang="de" class="${gender(w.de)}">${esc(w.de)}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<span>${w.pl?esc(w.pl):i.czeka?'…':'bez tłumaczenia'}</span>${w.syn?.length?`<small lang="de">podobne: ${esc(w.syn.slice(0,3).join(', '))}</small>`:''}${i.note||w.u?`<small>${esc(i.note||'tłumaczenie maszynowe')}</small>`:''}</button><button class="dx" data-usun="${id}" aria-label="Usuń ${esc(w.de)}">×</button>
       ${i.alts?.length?`<div class="dalt"><small>Chodziło o inne?</small>${i.alts.map((a,k)=>`<button class="mini" data-alt="${k}" data-id="${id}"><b>${esc(a.de)}</b>${a.pl?' '+esc(a.pl):''}</button>`).join('')}</div>`:''}</li>`; };
   function draw(){
     const b=$('#dbrak'), ul=$('#dlist'); if(!ul) return;
@@ -146,14 +155,14 @@
     $('#dbrak').onsubmit=e=>{ e.preventDefault(); const f=e.target, x=brak[+f.dataset.i]; if(!x) return; const de=f.de.value.trim().replace(/\s+/g,' ')||(x.pusty?'':x.de), pl=f.pl.value.trim();
       if(!de){ f.de.focus(); toast('Wpisz słowo po niemiecku'); return; }
       if(!pl){ f.pl.focus(); toast('Wpisz tłumaczenie'); return; }
-      const w=wlasne(de)||wstaw(de,pl); if(!w) return; w.pl=pl; w.s=1; delete w.n; if(pl===x.mt||(x.mde&&de===x.mde)) w.u=1; else delete w.u;
+      const w=wlasne(de)||wstaw(de,pl); if(!w) return; w.pl=pl; w.s=1; delete w.n; if(pl===x.mt||(x.mde&&de===x.mde)) w.u=1; else { delete w.u; podziel(w); }
       if(folder()) w.f=folder(); info.set(w.id,{note:w.u?'tłumaczenie maszynowe':''}); naGore(w); save(); brak.splice(+f.dataset.i,1); draw(); window.syncPush&&syncPush(); $('#dde').focus(); };
     $('#dlist').onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
       if(d.usun){ const w=poId(d.usun); if(w) usunSlowko(w,()=>{ draw(); window.syncPush&&syncPush(); }); }
       else if(d.edytuj){ edyt=d.edytuj; draw(); $('.dedit [name=pl]')?.focus(); }
       else if('anuluj' in d){ edyt=''; draw(); }
       else if(d.alt){ const w=poId(d.id), a=info.get(d.id)?.alts[+d.alt]; if(!w||!a) return; info.delete(w.id); const n=renameCustom(w,a.de); n.pl=a.pl||''; n.plural=a.plural||''; delete n.u; if(!n.pl) try{ n.pl=fit(n.de,await remote(goly(a.de))); n.u=1; }catch(x){} save(); draw(); window.syncPush&&syncPush(); } };
-    $('#dlist').onsubmit=e=>{ e.preventDefault(); const f=e.target, w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); edyt=''; if(w&&(de||pl)){ info.delete(w.id); const n=de&&de!==w.de?renameCustom(w,de):w; n.pl=pl; delete n.u; delete n.n; const ex=f.ex.value.trim(), g=goly(n.de), k=ex.toLowerCase().indexOf(g.toLowerCase()); n.ex=k<0?ex:ex.slice(0,k)+'['+ex.slice(k,k+g.length)+']'+ex.slice(k+g.length); indexWord(n); if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); } draw(); window.syncPush&&syncPush(); };
+    $('#dlist').onsubmit=e=>{ e.preventDefault(); const f=e.target, w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); edyt=''; const bylo=w?.pl; if(w&&(de||pl)){ info.delete(w.id); const n=de&&de!==w.de?renameCustom(w,de):w; n.pl=pl; delete n.u; delete n.n; n.ex=zLuka(f.ex.value.trim(),n.de); indexWord(n); if(pl&&pl!==bylo) podziel(n); if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); } draw(); window.syncPush&&syncPush(); };
     /* słówka dodane bez internetu */
     S.custom.filter(w=>w.n&&!queue.some(q=>q.w===w)).forEach(w=>{ info.set(w.id,{note:'sprawdzam…',czeka:true}); queue.push({de:w.de,w,sila:true}); });
     /* starsze wpisy z tłumaczeniem maszynowym albo rzeczowniki bez rodzajnika: jedno ponowne sprawdzenie (s:1) */

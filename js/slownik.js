@@ -25,9 +25,13 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
       const pole=n=>(new RegExp('^\\|\\s*'+n+'(?: 1)?\\s*=\\s*(.+?)\\s*$','m').exec(b)||[])[1]||'', ok=x=>/^[—–-]?$/.test(x)?'':x;
       const baza=((/\{\{Grundformverweis[^|}]*\|([^}]+)\}\}/.exec(b)||[])[1]||'').split('|').find(x=>x&&!x.includes('='))||(/des (?:Verbs|Adjektivs|Substantivs) '''\[\[([^\]|#]+)/.exec(b)||[])[1]||'';
       const formy=new Set([...b.matchAll(/^\|\s*(?:Nominativ|Genitiv|Dativ|Akkusativ|Präsens|Präteritum|Partizip|Konjunktiv|Imperativ|Positiv|Komparativ|Superlativ)[^=\n]*=\s*(.+?)\s*$/gm)].map(m=>low(m[1])));
+      /* pierwsze znaczenie: synonimy (potem wyrazy pokrewne znaczeniem) i krótkie zdanie bez przypisu, czyli niecytowane z książki */
+      const dzial=n=>((new RegExp('\\{\\{'+n+'\\}\\}\\n([\\s\\S]*?)(?=\\n\\n|\\n\\{\\{|\\n=|$)').exec(b)||[])[1]||'').split('\n').filter(l=>/^:+\[1[\],–-]/.test(l));
+      const syn=[...new Set([...dzial('Synonyme'),...dzial('Sinnverwandte Wörter')].flatMap(l=>[...l.matchAll(/\[\[(?:[^\]|#]*\|)?([^\]|#]+)\]\]/g)].map(m=>m[1].trim())))].filter(x=>/^[A-Za-zÄÖÜäöüß -]{2,30}$/.test(x)).slice(0,5);
+      const ex=dzial('Beispiele').filter(l=>!/<ref|„|\[(?!1\]|\[)/.test(l.replace(/^:+\[1\]/,''))).map(l=>czysc(l.replace(/^:+\[[^\]]*\]\s*/,''))).find(t=>{ const n=t.split(' ').length; return n>=3&&n<=14&&/[.!?]$/.test(t); })||'';
       const g=[...new Set([...h.matchAll(/\{\{([mfn])\}\}/g)].map(x=>x[1]))], gt=(/^\|\s*Genus(?: 1)?\s*=\s*([mfn0])/m.exec(b)||[])[1];
       const pl=[]; for(const m of b.matchAll(/^\*+\s*\{\{pl\}\}:\s*(.+)$/gm)){ const a=[...m[1].matchAll(/\{\{Ü\|pl\|([^}]*)\}\}( się)?/g)].map(x=>(x[1].split('|').filter(Boolean).pop()||'')+(x[2]||'')).filter(Boolean); if(a.length) pl.push(a); }
-      return [{pos:poss.find(p=>!FORMY.test(p))||poss[0], forma:poss.every(p=>FORMY.test(p)), g:g.length?g:gt&&gt!=='0'?[gt]:[], baza:baza.trim(), formy, plural:ok(pole('Nominativ Plural')), jakPrzym:/adjektivische Deklination/.test(h), tylkoMn:gt==='0'||/\{\{Pl\.?\}\}/.test(h)||(!g.length&&!ok(pole('Nominativ Singular'))&&!!ok(pole('Nominativ Plural'))),
+      return [{pos:poss.find(p=>!FORMY.test(p))||poss[0], forma:poss.every(p=>FORMY.test(p)), g:g.length?g:gt&&gt!=='0'?[gt]:[], baza:baza.trim(), formy, syn, ex, plural:ok(pole('Nominativ Plural')), jakPrzym:/adjektivische Deklination/.test(h), tylkoMn:gt==='0'||/\{\{Pl\.?\}\}/.test(h)||(!g.length&&!ok(pole('Nominativ Singular'))&&!!ok(pole('Nominativ Plural'))),
         waga:(b.match(/\{\{Üt?\|/g)||[]).length, pl:[...new Set([...(pl[0]||[]).slice(0,2),...(pl[1]||[]).slice(0,1)])].slice(0,3).join(', ')}];
     });
   }
@@ -72,7 +76,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   const OPIS={Verb:'czasownik',Adjektiv:'przymiotnik',Adverb:'przysłówek',Substantiv:'rzeczownik'};
   async function wynik(e,note='',alts=[]){
     let pl=await poPolsku(e.tytul,e.pos), src='słownik'; if(!pl) pl=e.pl; if(!pl) src='';
-    return {state:'ok',de:pelne(e),title:rzecz(e)?nazwa(e):e.tytul,art:rzecz(e)?artOf(e):'',alt:e.tylkoMn?[]:e.g.slice(1).map(x=>ART[x]),pos:e.pos,plural:rzecz(e)&&!e.tylkoMn&&e.plural!==e.tytul?e.plural:'',pl,src,note,u:!pl,alts};
+    return {state:'ok',de:pelne(e),title:rzecz(e)?nazwa(e):e.tytul,art:rzecz(e)?artOf(e):'',alt:e.tylkoMn?[]:e.g.slice(1).map(x=>ART[x]),pos:e.pos,plural:rzecz(e)&&!e.tylkoMn&&e.plural!==e.tytul?e.plural:'',pl,src,note,u:!pl,alts,syn:e.syn||[],ex:e.ex||''};
   }
   /* możliwe formy podstawowe, gdy odmienionej formy nie ma w słowniku */
   const beUml=s=>s.replace(/äu/g,'au').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u');
@@ -139,7 +143,8 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   }
   async function slowo(raw){
     const k=raw.trim(); if(cache.has(k)) return cache.get(k);
-    try{ const r=await rozpoznaj(k); cache.set(k,r); return r; }catch(e){ return {state:'offline'}; }
+    const b=await BAZA.get('de:'+k); if(b?.state==='ok'&&typeof b.de==='string'&&b.de){ const r={plural:'',pl:'',note:'',art:'',title:goly(b.de),...b,alt:Array.isArray(b.alt)?b.alt:[],alts:Array.isArray(b.alts)?b.alts:[],syn:Array.isArray(b.syn)?b.syn:[]}; cache.set(k,r); return r; }
+    try{ const r=await rozpoznaj(k); cache.set(k,r); if(r.state==='ok') BAZA.put('de:'+k,r); return r; }catch(e){ return {state:'offline'}; }
   }
   /* zgodność z resztą apki (tłumacz na zaznaczenie) */
   async function dictCheck(word){ const r=await slowo(word); return r.state==='ok'?r:r.state==='none'?{state:'none',suggest:r.suggest[0]?goly(r.suggest[0].de):''}:{state:'offline'}; }
@@ -182,13 +187,14 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     return out.slice(0,6).map(x=>({de:x.de,pl:'',opis:x.opis.length>60?x.opis.slice(0,57).trim()+'…':x.opis}));
   }
   async function zPolskiego(raw){
-    const t=raw.trim().replace(/\s+/g,' ').replace(/[.!?]+$/,''), k=low(t), moje=lokalnie(k); let siec=true, zdalne=[];
-    try{ const tytuly=[k], byly=new Set(), sie=/ się$/.test(k);
+    const t=raw.trim().replace(/\s+/g,' ').replace(/[.!?]+$/,''), k=low(t), moje=lokalnie(k); let siec=true, zdalne=(await BAZA.get('pl:'+k))?.lista; const zBazy=Array.isArray(zdalne); if(!zBazy) zdalne=[];
+    if(!zBazy) try{ const tytuly=[k], byly=new Set(), sie=/ się$/.test(k);
       while(tytuly.length&&byly.size<4&&!zdalne.length){ const q=tytuly.shift(); if(byly.has(q)) continue; byly.add(q);
         const j=await get('pl','action=query&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(q)), txt=tresc((j.query?.pages||[])[0]||{});
         zdalne=niemieckie(txt,sie);
         /* przekierowania słownika: „umawiać się” → umawiać, „odebrać” → odbierać */
         const dalej=(/#PATRZ\s*\[\[([^\]|]+)/.exec(txt)||/\{\{zobtłum(?: aspekt)?\|([^}|]+)/.exec(txt)||[])[1]; if(dalej) tytuly.push(dalej); else if(sie) tytuly.push(k.replace(/ się$/,'')); }
+      if(zdalne.length) BAZA.put('pl:'+k,{lista:zdalne});
     }catch(e){ siec=false; }
     return {siec,lista:[...moje,...zdalne.filter(x=>!moje.some(m=>low(m.de)===low(x.de)))].slice(0,6)};
   }

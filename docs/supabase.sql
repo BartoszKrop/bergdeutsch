@@ -80,5 +80,37 @@ revoke execute on function public.bergdeutsch_lista(text), public.bergdeutsch_wc
 grant execute on function public.bergdeutsch_lista(text), public.bergdeutsch_wczytaj(text, text, bigint), public.bergdeutsch_zapisz(text, text, text, text, jsonb, bigint),
   public.bergdeutsch_pin(text, text, text), public.bergdeutsch_usun(text, text) to anon, authenticated;
 
+-- Wspólny słownik: raz sprawdzone słowo służy wszystkim (js/baza.js). Wpisy słownikowe są stałe, zmieniać można tylko tłumaczenia ręczne (klucz r:).
+create table if not exists public.bergdeutsch_slownik (
+  k text primary key check (length(k) between 4 and 160),
+  w jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.bergdeutsch_slownik enable row level security;
+revoke all on public.bergdeutsch_slownik from anon, authenticated;
+
+create or replace function public.bergdeutsch_slownik_czytaj(kod text, klucze text[]) returns table (k text, w jsonb)
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.bergdeutsch_sprawdz(kod);
+  return query select s.k, s.w from public.bergdeutsch_slownik s where s.k = any (klucze[1:200]);
+end $$;
+
+create or replace function public.bergdeutsch_slownik_dodaj(kod text, wpisy jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.bergdeutsch_sprawdz(kod);
+  if jsonb_typeof(wpisy) <> 'object' or pg_column_size(wpisy) > 400000 then raise exception 'za_duze'; end if;
+  if (select count(*) from public.bergdeutsch_slownik) >= 50000 then raise exception 'pelny'; end if;
+  insert into public.bergdeutsch_slownik as s (k, w)
+    select e.key, e.value from jsonb_each(wpisy) e
+    where length(e.key) between 4 and 160 and e.key ~ '^(de|pl|mt|r):' and length(e.value::text) <= 4000
+    limit 200
+  on conflict on constraint bergdeutsch_slownik_pkey do update set w = excluded.w, updated_at = now() where s.k like 'r:%';
+end $$;
+
+revoke execute on function public.bergdeutsch_slownik_czytaj(text, text[]), public.bergdeutsch_slownik_dodaj(text, jsonb) from public;
+grant execute on function public.bergdeutsch_slownik_czytaj(text, text[]), public.bergdeutsch_slownik_dodaj(text, jsonb) to anon, authenticated;
+
 -- ZMIEŃ TEN KOD (co najmniej kilka słów). Ta sama linia z nowym tekstem zmienia go później.
 insert into public.bergdeutsch_kod (id, hash) values (1, encode(sha256(convert_to('TU WPISZ WSPÓLNY KOD', 'UTF8')), 'hex')) on conflict (id) do update set hash = excluded.hash;
