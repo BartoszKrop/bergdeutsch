@@ -98,11 +98,18 @@ const vFiszki=(src='due')=>{
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
       $('#more').onclick=()=>vFiszki('due');
   };
+  const odslon=()=>{ const k=RUCH.kopia($('#flash')); shown=true; draw(); RUCH.odwroc(k); };
+  /* menu „…”: bez pisania karta z etapu pisania zostaje zwykłą fiszką (nauka na głos, np. w łóżku) */
+  const menu=()=>`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label> <label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> czytaj na głos, po polsku i niemiecku</label> <label class="switch"><input type="checkbox" id="bezp" ${S.bezPisania?'checked':''}> bez pisania, same fiszki</label>`;
+  const menuDziala=w=>{
+    $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;said='';draw();};
+    $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
+    $('#bezp').onchange=e=>{S.bezPisania=e.target.checked;save();shown=false;said='';draw();}; };
   const draw=()=>{
     if(i>=q.length) return zle.length?pytaj():dalej();
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
-    if(!extra&&S.srs[w.id]?.stage===1) return write(w);
-    view.innerHTML=exHead('Fiszki','slowka',i,q.length,`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label> <label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> czytaj na głos</label>`)+`
+    if(!extra&&!S.bezPisania&&S.srs[w.id]?.stage===1) return write(w);
+    view.innerHTML=exHead('Fiszki','slowka',i,q.length,menu())+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       <div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
@@ -110,19 +117,19 @@ const vFiszki=(src='due')=>{
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
     ${shown?`<div class="grades"><button class="btn g0" data-g="0">✗ Nie wiem<small>przesuń w lewo<span class="kbd"> lub ←</span></small></button><button class="btn g2" data-g="2">✓ Wiem<small>przesuń w prawo<span class="kbd"> lub →</span></small></button></div>`:''}`;
-    $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;said='';draw();};
-    $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
+    menuDziala(w);
     readSide(w);
     const f=$('#flash');
-    f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown){shown=true;draw();} };
-    swipe(f,()=>true,right=>grade(right?2:0));
+    f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown) odslon(); };
+    swipe(f,()=>true,(right,dx)=>grade(right?2:0,dx));
     $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
     const u=$('#undo'); if(u) u.onclick=takeBack;
   };
   const write=w=>{
-    view.innerHTML=exHead('Fiszki','slowka',i,q.length)+`
+    view.innerHTML=exHead('Fiszki','slowka',i,q.length,menu())+`
     <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
     <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div><p class="note" id="syn" role="status"></p></div>`;
+    menuDziala(w); if(rev) readSide(w); /* tylko polska strona, niemiecka byłaby odpowiedzią */
     const t=$('#ti'); t.focus(); let pytany=false;
     const check=val=>{
       if($('#go').disabled) return; $('#go').disabled=$('#dunno').disabled=t.disabled=true;
@@ -136,13 +143,13 @@ const vFiszki=(src='due')=>{
     $('#go').onclick=()=>check(t.value); $('#dunno').onclick=()=>check('');
     t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); check(t.value); } };
   };
-  const grade=g=>{
-    const w=q[i];
+  const grade=(g,dx)=>{
+    const w=q[i], stara=RUCH.kopia($('#flash'));
     undo={state:snapshot(w.id), i, zle:[...zle], missed:[...missed]};
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
-    emit('answer',g>0); mark(w,g); i++; shown=false; draw(); };
+    emit('answer',g>0); mark(w,g); i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
-  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown){shown=true;draw();} else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();shown=true;draw();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
+  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&(e.key==='1'||e.key==='2'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); grade(e.key==='1'||e.key==='ArrowLeft'?0:2); } });
   draw();
 };
 
@@ -152,7 +159,7 @@ function swipe(el,ready,act){
   el.onpointerdown=e=>{ if(!ready() || e.target.closest('button,.w')) return; x0=e.clientX; dx=0; el.setPointerCapture?.(e.pointerId); };
   el.onpointermove=e=>{ if(x0===null) return; dx=e.clientX-x0; const a=Math.min(.35,Math.abs(dx)/300);
     el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`; el.style.boxShadow=`inset 0 0 0 100vmax ${dx>0?`rgba(20,128,74,${a})`:`rgba(192,43,60,${a})`}`; };
-  el.onpointerup=el.onpointercancel=e=>{ if(x0===null) return; x0=null; el.style.transform=el.style.boxShadow=''; if(e.type==='pointerup'&&Math.abs(dx)>90) act(dx>0); };
+  el.onpointerup=el.onpointercancel=e=>{ if(x0===null) return; x0=null; const z=el.style.transform; el.style.transform=el.style.boxShadow=''; if(e.type==='pointerup'&&Math.abs(dx)>90) act(dx>0,dx); else if(z) RUCH.graj(el,[{transform:z},{transform:'none'}],280,{easing:'cubic-bezier(.3,1.5,.5,1)'}); };
 }
 
 /* ---------- cofnięcie oceny: stan sprzed odpowiedzi ---------- */

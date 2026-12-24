@@ -65,8 +65,3 @@ const vTlumacz=(set,dir)=>{
   };
   draw();
 };
-function listen(cb){
-  const r=new SR(); r.lang='de-DE'; toast('Słucham…');
-  r.onresult=e=>cb(e.results[0][0].transcript); r.onerror=()=>toast('Mikrofon nie zadziałał.');
-  try{r.start();}catch(e){toast('Mikrofon nie zadziałał.');}
-}

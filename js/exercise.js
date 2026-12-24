@@ -78,8 +78,10 @@ function press(el, f){
   bar.innerHTML=['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button" tabindex="-1">${c}</button>`).join('');
   document.body.append(bar);
   let field=null;
-  const place=()=>{ const v=window.visualViewport, kb=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; bar.style.bottom=kb; document.documentElement.style.setProperty('--kb',kb); };
-  const chowaj=()=>{ bar.hidden=true; document.body.classList.remove('typing'); field=null; pilnuj.disconnect(); };
+  const place=()=>{ const v=window.visualViewport, kb=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; 
+    /* „Dodaj” jest zakładką: dopóki klawiatura się nie wysunie, dolny pasek zostaje, a umlauty stoją nad nim */
+    const pasek=/^#\/dodaj/.test(location.hash)&&parseFloat(kb)<80; document.body.classList.toggle('znav',pasek&&!!field); bar.style.bottom=pasek?$('#nav').offsetHeight+'px':kb; document.documentElement.style.setProperty('--kb',kb); };
+  const chowaj=()=>{ bar.hidden=true; document.body.classList.remove('typing','znav'); field=null; pilnuj.disconnect(); };
   /* zablokowane po „Sprawdź” albo usunięte pole nie zawsze wysyła focusout, więc pilnujemy go osobno */
   const pilnuj=new MutationObserver(()=>{ if(field&&(field.disabled||!field.isConnected)) chowaj(); });
   document.addEventListener('focusin',e=>{ const t=e.target;
