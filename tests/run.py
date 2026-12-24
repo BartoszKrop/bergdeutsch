@@ -970,7 +970,8 @@ def podpowiedzi_slowek(new):
 @scenario
 def zdania_z_apki(new):
     """słówko dostaje zdanie z treści apki z polskim tłumaczeniem i działa w Lukach; własnego zdania nic nie zmienia"""
-    app = new(save={'custom': [{'id': 'my:der Schlüssel', 'deck': 'my', 'de': 'der Schlüssel', 'pl': 'klucz', 'ex': '', 'expl': '', 'plural': ''}, {'id': 'my:die Tür', 'deck': 'my', 'de': 'die Tür', 'pl': 'drzwi', 'ex': 'Meine [Tür].', 'expl': '', 'plural': ''}]}); slowniki(app)
+    app = new(); slowniki(app)
+    app.js("S.custom=[['der Schlüssel','klucz',''],['die Tür','drzwi','Meine [Tür].']].map(([de,pl,ex])=>({id:'my:'+de,deck:'my',de,pl,ex,expl:'',plural:''})); save()")
     app.go('dodaj'); app.page.wait_for_function("S.custom.find(w=>w.de==='der Schlüssel')?.ex")
     w = app.js("S.custom.find(w=>w.de==='der Schlüssel')"); assert '[Schlüssel' in w['ex'] and 'klucz' in w['expl'].lower(), w
     assert app.js("S.custom.find(w=>w.de==='die Tür').ex") == 'Meine [Tür].'

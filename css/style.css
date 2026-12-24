@@ -601,4 +601,4 @@ details.card details>summary{padding:10px 0;min-height:44px}.words li.phgroup{gr
 [data-theme=dark] .foldery .mini.on{color:var(--acc-ink)}
 .dnie .opts .btn{text-align:left}
 .dnie .mini{min-height:44px;padding:6px 14px}.dnie .opts .btn::before{display:none}
-@media(max-width:599px){.decktop{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:599px){.decktop{gap:6px}.decktop .btn{padding-left:5px;padding-right:5px;font-size:.94rem;letter-spacing:-.01em}}
