@@ -3,13 +3,14 @@
    PACZKA.wczytaj({hasla,pl,formy,formyPl}); PACZKA.talie([{de,pl,plural}]) dokłada słówka z apki, które mają pierwszeństwo.
    PACZKA.szukaj('zamek') → wyniki od najlepszego: {de:'das Schloss', title, art, plural, pos, zn:[{pl:[],syn:[]}], pl:'zamek, pałac', opis, jak, typ, lang}
      typ: haslo | forma | zlozenie | literowka | talia;  lang: w jakim języku wpisano;  jak: z czego (forma, para aspektowa, poprawka);  pewne: false = tylko domysł.
-   PACZKA.podpowiedz('zam') → to samo dla niedokończonego słowa. Testy jakości: tests/slownik/ (node tests/slownik/test.js). */
+   PACZKA.podpowiedz('zam') → to samo dla niedokończonego słowa (wpis = pełne polskie słowo).
+   PACZKA_GOTOWA() na końcu pliku pobiera dane i zwraca true albo false. Testy jakości: tests/slownik/ (node tests/slownik/test.js). */
 const PACZKA=(()=>{
   const ART={m:'der',f:'die',n:'das',p:'die'}, low=s=>s.toLowerCase();
   const bezUml=s=>low(s).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
   const PLZ={ą:'a',ć:'c',ę:'e',ł:'l',ń:'n',ó:'o',ś:'s',ź:'z',ż:'z'}, bezOg=s=>low(s).replace(/[ąćęłńóśźż]/g,c=>PLZ[c]);
   const PRZEDR=/^(ab|an|auf|aus|bei|ein|fest|her|hin|los|mit|nach|vor|weg|weiter|zu|zurück|zusammen|um|durch|über|unter|statt|teil|fern|frei|hoch|kennen|raus|rein|runter|rauf|vorbei)$/;
-  let H=null, DE, FOLD, PL, PLFOLD, FORMY, FORMYPL, POSORT, PLSORT, TDE=new Map(), TPL=new Map();
+  let H=null, DE=new Map(), FOLD=new Map(), PL=new Map(), PLFOLD=new Map(), FORMY=new Map(), FORMYPL=new Map(), POSORT=[], PLSORT=[], TDE=new Map(), TPL=new Map();
   const dodaj=(m,k,v)=>{ const a=m.get(k); if(a) a.push(v); else m.set(k,[v]); };
   const linie=t=>t.split('\n').filter(Boolean);
   function wczytaj({hasla,pl,formy,formyPl}){
@@ -32,7 +33,8 @@ const PACZKA=(()=>{
     return {de:zTalii?t.de:(art?art+' ':'')+h.w,title:h.goly,art,plural:h.g==='p'?'':zTalii&&t.mn||h.mn,pos:h.pos,zn,pl:zTalii?t.pl:krotko(zn),opis:'',jak:'',typ:'haslo',lang:'de',f:h.f,pewne:true,talia:!!zTalii,...d}; }
   const zTali=(t,d={})=>({de:t.de,title:t.goly,art:t.art,plural:t.mn,pos:t.art?'n':/en$|ln$|rn$/.test(t.goly)?'v':'o',zn:[{pl:znacz(t.pl),syn:[]}],pl:t.pl,opis:'',jak:'',typ:'talia',lang:'de',f:4,pewne:true,talia:true,...d});
   const klucz=x=>low(x.de);
-  const bez=(l,n=8)=>{ const o=[], s=new Set(); for(const x of l){ const k=klucz(x); if(!s.has(k)){ s.add(k); o.push(x); } } return o.slice(0,n); };
+  /* bez powtórek; dawna pisownia bez rodzaju (Schloß) odpada, gdy na liście jest dzisiejsza (das Schloss) */
+  const bez=(l,n=8)=>{ const o=[], s=new Set(), dzis=new Set(l.filter(x=>x.art).map(x=>low(x.title))); for(const x of l){ const k=klucz(x); if(s.has(k)||(x.pos==='n'&&!x.art&&/ß/.test(x.title)&&dzis.has(low(x.title).replace(/ß/g,'ss')))) continue; s.add(k); o.push(x); } return o.slice(0,n); };
 
   /* ---------- niemieckie wejście ---------- */
   const KONC=/(sten|ste|stes|ster|stem|eren|eres|erer|erem|ere|en|er|es|em|e|st|er)$/;
@@ -40,12 +42,15 @@ const PACZKA=(()=>{
   function niemieckie(q){
     const m=/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\s+(.+)$/i.exec(q), sich=/^sich\s+(.+)$/i.exec(q), w=(m?m[2]:sich?sich[1]:q).trim(), k=low(w), duze=/^[A-ZÄÖÜ]/.test(w)||!!m, out=[];
     const has=DE.get(k)||[], form=(FORMY.get(k)||'').split(',').filter(Boolean).flatMap(x=>(DE.get(low(x))||[]).filter(h=>h.goly===x)), pr=has.length?[]:przymiotnik(k);
+    /* „schönen”, „süßen”: częsty przymiotnik wygrywa z rzadkim czasownikiem, przy podobnej częstości zostaje na drugim miejscu */
+    if(has.length&&!duze&&!sich&&k.endsWith('en')&&has.every(h=>h.pos==='v')) for(const h of DE.get(k.slice(0,-2))||[]) if(h.pos==='a'){ const v=Math.max(...has.map(x=>x.f)); out.push([wynik(h,{typ:'forma',jak:w}),v+(h.f-v>=.5?8:4)]); }
     has.forEach(h=>out.push([wynik(h),h.f+4+(h.goly===w?1:0)+(duze===(h.pos==='n')?2.5:0)]));
     form.forEach(h=>out.push([wynik(h,{typ:'forma',jak:w}),h.f+2+(duze===(h.pos==='n')?2:0)]));
     pr.forEach(h=>out.push([wynik(h,{typ:'forma',jak:w}),h.f+1.5+(duze?0:1)]));
     const t=TDE.get(k); if(t&&!has.some(h=>!!t.art===(h.pos==='n'))) out.push([zTali(t),9]);
     if(!out.length){ const s=k.split(' '); if(s.length===2&&PRZEDR.test(s[1])){ const b=(FORMY.get(s[0])||s[0]+(s[0].endsWith('e')?'n':'en')).split(','); for(const x of b){ const v=(DE.get(s[1]+low(x))||[])[0]; if(v) out.push([wynik(v,{typ:'forma',jak:w}),5]); else { const tt=TDE.get(s[1]+low(x)); if(tt) out.push([zTali(tt,{typ:'forma',jak:w}),5]); } } } }
-    return out.sort((a,b)=>b[1]-a[1]).map(([x,s])=>({...x,p:s}));
+    /* przy podanym rodzajniku liczą się tylko rzeczowniki, jeśli jakiś pasuje */
+    const rz=m?out.filter(([x])=>x.art):[]; return (rz.length?rz:out).sort((a,b)=>b[1]-a[1]).map(([x,s])=>({...x,p:s}));
   }
   /* złożenie: rodzajnik i liczba mnoga ostatniego członu, znaczenie jako domysł z obu części */
   function zlozenie(q){ const w=q.replace(/^(der|die|das)\s+/i,''), k=low(w); if(!/^[a-zäöüß-]{6,}$/.test(k)) return [];
@@ -76,17 +81,18 @@ const PACZKA=(()=>{
     return out.sort((a,b)=>b[1]-a[1]).slice(0,5).map(([y,s])=>({...y,p:s}));
   }
   const OGON=/[ąćęłńóśźż]/i;
-  function szukaj(q){
-    q=String(q||'').trim().replace(/[.,!?;:]+$/,'').replace(/\s+/g,' '); if(!H||q.length<2) return [];
+  function szukaj(q,tylkoPewne){
+    q=String(q||'').trim().slice(0,80).replace(/[.,!?;:]+$/,'').replace(/\s+/g,' '); if(!H||q.length<2) return [];
     const ogon=OGON.test(q), nd=ogon?[]:niemieckie(q), pl=polskie(q);
     if(nd.length||pl.length){
       /* rzadkie trafienie bywa literówką częstego słowa (interesant, a miało być interessant): bliskie częste słowo dokładamy na drugie miejsce */
-      const blisko=x=>x[0].f<3&&(x[0].plf??0)<3.2?literowki(q,ogon).filter(y=>y.f>=3.8&&y.p>3).slice(0,2):[];
+      const blisko=x=>!tylkoPewne&&x[0].f<3&&(x[0].plf??0)<3.2?literowki(q,ogon).filter(y=>y.f>=3.8&&y.p>3).slice(0,2):[];
       if(!nd.length) return bez([pl[0],...blisko(pl),...pl.slice(1)]); if(!pl.length) return bez([nd[0],...blisko(nd),...nd.slice(1)]);
       /* to samo słowo w obu językach (los, most, stok): duża litera, rodzajnik i częstość decydują, drugie zostaje na liście */
       const de1=/^[A-ZÄÖÜ]/.test(q)||/^(der|die|das|sich) /i.test(q)||nd[0].typ!=='forma'&&nd[0].f+.7>=pl[0].plf;
       return bez(de1?[...nd.slice(0,3),...pl]:[...pl.slice(0,3),...nd]);
     }
+    if(tylkoPewne) return [];
     const k=q.replace(/^(der|die|das|sich)\s+/i,''), um=ogon?[]:(FOLD.get(bezUml(k))||[]).map(h=>[wynik(h,{typ:'literowka',jak:k}),h.f+(/^[A-ZÄÖÜ]/.test(k)===(h.pos==='n')?1:0)]), og=ogon?[]:(PLFOLD.get(low(k))||[]).flatMap(x=>polskie(x.p).slice(0,3).map((y,i)=>[{...y,typ:'literowka',jak:x.p},x.f-i*.5]));
     if(um.length||og.length) return bez([...um,...og].sort((a,b)=>b[1]-a[1]).map(([x,s])=>({...x,p:s})));
     const z=ogon?[]:zlozenie(q), l=literowki(q,ogon), blisko=l.filter(x=>odl(bezUml(k),bezUml(x.lang==='pl'?x.jak:x.title),1)<=1);
@@ -96,11 +102,31 @@ const PACZKA=(()=>{
   function zakres(t,p){ let a=0,b=t.length; while(a<b){ const m=(a+b)>>1; if(t[m][0]<p) a=m+1; else b=m; } const o=[]; while(a<t.length&&t[a][0].startsWith(p)&&o.length<1500) o.push(t[a++][1]); return o; }
   function podpowiedz(q,n=6){
     q=String(q||'').trimStart(); const k=low(q).replace(/^(der|die|das|sich)\s+/,''); if(!H||k.trim().length<2) return [];
-    const pelne=szukaj(q).filter(x=>x.typ!=='literowka'&&x.typ!=='zlozenie').slice(0,3), duze=/^[A-ZÄÖÜ]/.test(q);
+    const pelne=szukaj(q,true).slice(0,3), duze=/^[A-ZÄÖÜ]/.test(q);
     const de=OGON.test(q)?[]:zakres(POSORT,k).map(h=>[()=>wynik(h),h.f+(TDE.has(low(h.goly))?1.2:0)+(duze&&h.pos==='n'?1.5:0)]);
     const pl=duze?[]:zakres(PLSORT,k).map(x=>[()=>{ const y=polskie(x.p)[0]; return y&&{...y,wpis:x.p}; },x.f+(TPL.has(low(x.p))?1.2:0)]);
+    /* pierwsze polskie słowo z kilkoma znaczeniami (zamek) pokazuje do trzech odpowiedników, reszta po jednym */
+    if(pl.length&&!pelne.length){ const x=pl.reduce((a,b)=>b[1]>a[1]?b:a), z=x[0](), l=z?bez(polskie(z.wpis),3):[]; if(new Set(l.map(y=>y.opis).filter(Boolean)).size>1) pl.push(...l.slice(1).map((y,i)=>[()=>({...y,wpis:z.wpis}),x[1]-.01*(i+1)])); }
     const reszta=[...de,...pl].sort((a,b)=>b[1]-a[1]).slice(0,n*2).map(([f])=>f()).filter(Boolean);
     return bez([...pelne,...reszta],n);
   }
   return {wczytaj,talie,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
+})();
+/* @@PACZKA-SIEC: pobranie danych. Jedna wspólna obietnica; po błędzie następne wywołanie próbuje znowu.
+   PACZKA_CZEKAJ() to samo, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.
+   Po przebudowie paczki podbij WERSJA_PACZKI (pamięć plików: sw.js, slownik-bergdeutsch). */
+const WERSJA_PACZKI='20261224';
+const PACZKA_PLIKI=['hasla','pl','formy','formy-pl'].map(n=>`data/slownik/${n}.txt?w=${WERSJA_PACZKI}`);
+let PACZKA_GOTOWA, PACZKA_CZEKAJ;
+(()=>{
+  let trwa=null, od=0;
+  const pobierz=u=>fetch(u,{signal:AbortSignal.timeout?.(90000)}).then(r=>{ if(!r.ok) throw new Error('paczka '+r.status); return r.text(); });
+  PACZKA_GOTOWA=()=>{
+    if(PACZKA.gotowa) return Promise.resolve(true); if(trwa) return trwa; od=Date.now();
+    return trwa=Promise.all(PACZKA_PLIKI.map(pobierz)).then(([hasla,pl,formy,formyPl])=>{ PACZKA.wczytaj({hasla,pl,formy,formyPl}); PACZKA.talie(WORDS); return true; }).catch(()=>false).finally(()=>{ trwa=null; });
+  };
+  PACZKA_CZEKAJ=()=>{ const p=PACZKA_GOTOWA(); return PACZKA.gotowa?p:Promise.race([p,new Promise(ok=>setTimeout(()=>ok(false),Math.max(0,od+4000-Date.now())))]); };
+  /* 8 s po starcie same pliki do pamięci przeglądarki, bez czytania; nie przy oszczędzaniu danych */
+  if(typeof document!=='undefined') setTimeout(()=>{ if(PACZKA.gotowa||trwa||navigator.connection?.saveData||!navigator.serviceWorker?.controller) return;
+    (window.requestIdleCallback||(f=>f()))(async()=>{ try{ const c=await caches.open('slownik-bergdeutsch'); for(const u of PACZKA_PLIKI) if(!await c.match(u)) await (await fetch(u)).arrayBuffer(); }catch(e){} }); },8000);
 })();

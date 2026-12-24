@@ -856,6 +856,7 @@ WIKI = {
     'gut': inne('gut', 'Adjektiv', '|Positiv=gut\n|Komparativ=besser', 90), 'besser': forma('besser', 'gut', 'Komparativ', hasla=inne('besser', 'Adjektiv', '|Positiv=besser\n|Komparativ=—', 15)),
     'leer': inne('leer', 'Adjektiv', '|Positiv=leer', 80), 'leeren': forma('leeren', 'leer', hasla=inne('leeren', 'Verb', '|Präsens_ich=leere', 20)),
     'Studierender': "== Studierender ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{adjektivische Deklination}} ===\n\n{{Deutsch adjektivisch Übersicht\n|Genus=m\n|Stamm=Studierende}}\n",
+    'Quaxel': rzeczownik('Quaxel', 'f', 'Quaxeln', 'kwaksel'), 'Quaxeln': forma('Quaxeln', 'Quaxel'),
     'Ski': rzeczownik('Ski', 'm', 'Ski'), 'Tour': rzeczownik('Tour', 'f', 'Touren'), 'Touren': forma('Touren', 'Tour'), 'Nudel': rzeczownik('Nudel', 'f', 'Nudeln', 'makaron'), 'Nudeln': forma('Nudeln', 'Nudel'),
 }
 WIKI_PL = {'Haus': ('rzeczownik', '[[dom]]'), 'Hund': ('rzeczownik', '[[pies]]'), 'schön': ('przymiotnik', '[[ładny]], [[piękny]]'), 'schonen': ('czasownik', '[[oszczędzać]] ([[się]])'),
@@ -869,7 +870,7 @@ def polskie(t, znaczenia, niemiecki): return f"== {t} ({{{{język polski}}}}) ==
 WIKI_POL = {
     'zamek': polskie('zamek', ': (1.1) {{archit}} {{bud}} [[budynek]] [[warowny]]; {{wikipedia}}\n: (1.2) {{techn}} [[mechanizm]] [[zamykać|zamykający]] [[drzwi]]', '(1.1) [[Burg]] {{ż}}, [[Schloss]] {{n}}; (1.2) [[Schloss]] {{n}}; (1.3) [[Reißverschluss]] {{m}}'),
     'książka': polskie('książka', ': (1.1) [[dokument]]', '(1.1) [[Buch]] {{n}}'), 'odebrać': "== odebrać ({{język polski}}) ==\n{{znaczenia}}\n: (1.1) {{dokonany od|odbierać}}\n{{odmiana}}\n{{tłumaczenia}}\n: (1.1) {{zobtłum aspekt|odbierać}}\n",
-    'odbierać': polskie('odbierać', ': (1.1) [[brać]]', '(1.1) [[abholen]]'), 'umawiać się': '#PATRZ[[umawiać]]', 'umawiać': polskie('umawiać', ': (1.1) [[x]]', '(1.1) [[vereinbaren]]; (2.1) [[sich]] [[verabreden]]'),
+    'kwaksel żółty': polskie('kwaksel żółty', ': (1.1) [[x]]', '(1.1) [[Quaxel]] {{ż}}'), 'odbierać': polskie('odbierać', ': (1.1) [[brać]]', '(1.1) [[abholen]]'), 'umawiać się': '#PATRZ[[umawiać]]', 'umawiać': polskie('umawiać', ': (1.1) [[x]]', '(1.1) [[vereinbaren]]; (2.1) [[sich]] [[verabreden]]'),
 }
 
 
@@ -894,8 +895,8 @@ def slowniki(app, tlumacz='tekst'):
 
 @scenario
 def slownik_formy(new):
-    """każda forma wraca do podstawowej, rzeczownik zawsze z rodzajnikiem, umlauty się nie mylą"""
-    app = new(); slowniki(app)
+    """każda forma wraca do podstawowej, rzeczownik zawsze z rodzajnikiem, umlauty się nie mylą; droga przez Wikisłownik, bez paczki"""
+    app = new(); slowniki(app); app.js("PACZKA_CZEKAJ=()=>Promise.resolve(false)")
     for wpis, de, pl in (('haus', 'das Haus', 'dom'), ('Häuser', 'das Haus', 'dom'), ('die Hunde', 'der Hund', 'pies'), ('hunde', 'der Hund', 'pies'), ('Leute', 'die Leute', 'ludzie'), ('schönen', 'schön', 'ładny, piękny'),
                          ('schonen', 'schonen', 'oszczędzać'), ('ging', 'gehen', 'iść, chodzić'), ('gemütliches', 'gemütlich', 'przytulny'), ('Mädchen', 'das Mädchen', 'dziewczyna'), ('Fahrräder', 'das Fahrrad', 'rower')):
         r = app.js(f"slowo({json.dumps(wpis)})")
@@ -910,6 +911,38 @@ def slownik_formy(new):
 
 
 @scenario
+def slownik_paczka(new):
+    """paczka w apce: bez Wikisłownika i tłumacza, zero zapytań; zawieszone pobieranie nie blokuje dodawania"""
+    app = new(); siec = []
+    for u in ('https://*.wiktionary.org/**', 'https://api.mymemory.translated.net/**'):
+        app.page.route(u, lambda r: (siec.append(r.request.url), r.abort()))
+    app.go('dodaj'); r = app.js("slowo('Hunde')"); assert r['de'] == 'der Hund' and r['pl'] == 'pies' and r['src'] == 'słownik' and not siec, (r, siec)
+    def wpisz(t): app.page.fill('#dde', t); app.page.keyboard.press('Enter')
+    for wpis, de in (('Hunde', 'der Hund'), ('ging', 'gehen'), ('umówić się', 'sich verabreden'), ('Madchen', 'das Mädchen'), ('ksiazka', 'das Buch')):
+        wpisz(wpis); app.page.wait_for_function(f"S.custom.some(w=>w.de==='{de}'&&w.pl&&!w.u)")
+        assert app.js("document.activeElement.id") == 'dde' and app.page.input_value('#dde') == ''
+    wpisz('zamek'); app.page.wait_for_selector('[data-pol]'); app.page.locator('[data-pol]', has_text='Burg').click(); app.page.wait_for_function("S.custom.some(w=>w.de==='die Burg')"); app.click('[data-pomin]')
+    assert not siec, siec
+    wpisz('Fahrad'); app.page.wait_for_selector('[data-fix="Fahrrad"]'); app.click('[data-fix="Fahrrad"]'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Fahrrad'&&w.pl==='rower')")
+    # inna możliwość zamienia słówko, a zamienione zostaje pod ręką
+    app.js("S.custom=[]; route()"); wpisz('odebrać'); app.page.wait_for_selector('[data-alt]'); app.click('[data-alt="0"]')
+    assert app.js("S.custom.map(w=>w.de)") == ['entgegennehmen'] and 'abholen' in app.text('.dalt')
+    # złożenie: domysł czeka na polskie znaczenie
+    wpisz('Dorfladen'); app.page.wait_for_selector('.dnowe'); assert '+' in app.text('#dbrak') and app.page.input_value('.dnowe [name=de]').startswith('der ') and len(app.js('S.custom')) == 1, app.text('#dbrak'); app.click('[data-pomin]')
+    # w edycji wybiera się znaczenie, a z nim synonimy
+    app.js("S.custom=[]; route()"); wpisz('Haus'); app.page.wait_for_selector('[data-edytuj]'); app.click('[data-edytuj]')
+    app.page.locator('[data-zn]', has_text='budynek').click(); app.page.locator('.dedit .btn.primary').first.click()
+    w = app.js("S.custom.find(w=>w.de==='das Haus')"); assert w['pl'].startswith('budynek') and 'syn' not in w, w
+    app.errors.clear()
+    # paczka nie przychodzi: po 4 s stara droga
+    wolna = new(); slowniki(wolna); czeka = []; wolna.page.route('**/data/slownik/*.txt*', lambda r: czeka.append(r))
+    wolna.go('dodaj'); wolna.page.fill('#dde', 'Hunde'); wolna.page.keyboard.press('Enter')
+    wolna.page.wait_for_function("S.custom.some(w=>w.de==='der Hund'&&w.pl==='pies')", timeout=9000)
+    for r in czeka: r.abort()
+    wolna.page.wait_for_timeout(200); wolna.errors.clear()
+
+
+@scenario
 def dodawanie_slowek(new):
     app = new(); slowniki(app)
     app.go('dodaj'); S = "S.custom.filter(w=>!w.wsp).map(w=>w.de)"
@@ -917,10 +950,10 @@ def dodawanie_slowek(new):
     def wpisz(t):
         app.page.fill('#dde', t); app.page.keyboard.press('Enter')
     wpisz('schönen'); app.page.wait_for_function("S.custom.some(w=>w.de==='schön'&&w.pl)")
-    assert 'schonen' not in app.js(S) and 'ładny' in app.text('#dlist') and 'z „schönen”' in app.text('#dlist')
+    assert 'schonen' not in app.js(S) and 'piękny' in app.text('#dlist') and 'z „schönen”' in app.text('#dlist')
     # jednym dotknięciem na drugie znaczenie
     app.click('[data-alt="0"]'); app.page.wait_for_function("S.custom.some(w=>w.de==='schönen')"); assert app.js(S) == ['schönen']
-    wpisz('Häuser'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Haus'&&w.pl==='dom'&&w.plural==='Häuser')")
+    wpisz('Häuser'); app.page.wait_for_function("S.custom.some(w=>w.de==='das Haus'&&w.pl==='dom, budynek'&&w.plural==='Häuser')")
     wpisz('haus'); app.page.wait_for_timeout(400); assert app.js(S).count('das Haus') == 1, app.js(S)
     # literówka nie zaśmieca listy, podpowiedź dodaje właściwe słowo
     wpisz('Fahrad'); app.page.wait_for_selector('[data-fix="Fahrrad"]'); assert 'Fahrad' not in app.js(S)
@@ -934,16 +967,17 @@ def dodawanie_slowek(new):
     n = len(app.js(S)); app.click('[data-usun="my:das Fahrrad"]'); assert len(app.js(S)) == n - 1 and app.js("S.gone['das fahrrad']") == 1
     app.click('#snack button'); assert len(app.js(S)) == n and not app.js("S.gone['das fahrrad']")
     # poprawka w miejscu
-    app.click('[data-edytuj="my:das Haus"]'); app.page.fill('.dedit [name=pl]', 'dom, budynek'); app.page.keyboard.press('Enter')
-    assert app.js("S.custom.find(w=>w.de==='das Haus').pl") == 'dom, budynek'
+    app.click('[data-edytuj="my:das Haus"]'); app.page.fill('.dedit [name=pl]', 'dom, chata'); app.page.keyboard.press('Enter')
+    assert app.js("S.custom.find(w=>w.de==='das Haus').pl") == 'dom, chata'
     # lista słówek: usuwanie bez pytania
     app.go('slowka/my'); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
     # bez internetu słówko zostaje i sprawdza się później
-    app.page.unroute('https://*.wiktionary.org/**'); app.ctx.set_offline(True); app.go('dodaj'); wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.n)")
-    app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&!w.n)"); app.errors.clear()
+    app.page.unroute('https://*.wiktionary.org/**'); app.ctx.set_offline(True); app.go('dodaj'); wpisz('Quaxel'); app.click('[data-potem]'); app.page.wait_for_function("S.custom.some(w=>w.n)")
+    wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&w.pl&&!w.n)")  # paczka działa bez internetu
+    app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='die Quaxel'&&w.pl==='kwaksel'&&!w.n)"); app.errors.clear()
     # starszy błędny wpis poprawia się sam
     app.js("S.custom.push({id:'my:schonen',deck:'my',de:'schonen',pl:'skania',ex:'',expl:'',plural:'',u:1},{id:'my:Hund',deck:'my',de:'Hund',pl:'pies',ex:'',expl:'',plural:''})"); app.go('start'); app.go('dodaj')
-    app.page.wait_for_function("S.custom.some(w=>w.de==='schonen'&&w.pl==='oszczędzać')&&S.custom.some(w=>w.de==='der Hund')&&!S.custom.some(w=>w.de==='Hund')")
+    app.page.wait_for_function("S.custom.some(w=>w.de==='schonen'&&w.pl==='konserwować')&&S.custom.some(w=>w.de==='der Hund')&&!S.custom.some(w=>w.de==='Hund')")
     # słowo z talii apki: jedno, z gotowym znaczeniem
     wpisz('Seilbahn'); app.page.wait_for_timeout(300)
     # dotknięcie słowa nie myli umlautów
@@ -960,15 +994,19 @@ def dodawanie_po_polsku(new):
     wpisz('książka'); czeka('das Buch=książka')
     wpisz('odebrać'); app.page.wait_for_function("S.custom.some(w=>/^abholen=/.test(w.de+'='+w.pl))")
     assert app.js("zPolskiego('umawiać się').then(r=>r.lista.map(x=>x.de))")[-1:] == ['sich verabreden']
+    wpisz('kwaksel żółty'); czeka('die Quaxel=kwaksel żółty')  # spoza paczki: pl.wiktionary
     # kilka znaczeń: wybór na karcie, można wziąć więcej niż jedno
     wpisz('zamek'); app.page.wait_for_selector('[data-pol]')
     t = app.text('#dbrak'); assert 'die Burg' in t and 'das Schloss' in t and 'der Reißverschluss' in t and 'budynek warowny' in t, t
-    app.page.locator('[data-pol]', has_text='Reißverschluss').click(); czeka('der Reißverschluss=zamek'); assert app.page.locator('[data-pol]').count() >= 2
+    app.page.locator('[data-pol]', has_text='Reißverschluss').click(); czeka('der Reißverschluss=zamek błyskawiczny, zamek'); assert app.page.locator('[data-pol]').count() >= 2
     app.click('[data-pomin]'); assert app.page.locator('.dnie').count() == 0
     # nieznane: podpowiedź tłumacza czeka na zatwierdzenie, nic nie wchodzi samo
-    n = app.js('S.custom.length'); wpisz('mątewka'); app.page.wait_for_selector('.dnowe'); assert app.js('S.custom.length') == n
-    assert app.page.input_value('.dnowe [name=de]') == 'der Quirl' and app.page.input_value('.dnowe [name=pl]') == 'mątewka'
-    app.click('.dnowe .btn.primary'); czeka('der Quirl=mątewka')
+    n = app.js('S.custom.length'); wpisz('mąteweczka'); app.page.wait_for_selector('.dnowe'); assert app.js('S.custom.length') == n
+    assert app.page.input_value('.dnowe [name=de]') == 'der Quirl' and app.page.input_value('.dnowe [name=pl]') == 'mąteweczka'
+    app.click('.dnowe .btn.primary'); czeka('der Quirl=mąteweczka'); assert app.js("S.custom.find(w=>w.de==='der Quirl').u") == 1
+    # tłumaczenie maszynowe niemieckiego zwrotu też czeka na zatwierdzenie
+    n = app.js('S.custom.length'); wpisz('auf Quax sein'); app.page.wait_for_selector('.dnowe'); assert app.js('S.custom.length') == n and app.page.input_value('.dnowe [name=pl]') == 'der Quirl'
+    app.click('[data-pomin]'); assert app.js('S.custom.length') == n and app.page.locator('.dnie').count() == 0
     # pary i listy w zwykłym polu
     app.js("S.custom=[]; route()")
     for wpis, ma in (('aufgeben = poddawać się', 'aufgeben=poddawać się'), ('różdżka - der Zauberstab', 'der Zauberstab=różdżka')): wpisz(wpis); czeka(ma)
@@ -977,11 +1015,11 @@ def dodawanie_po_polsku(new):
     app.js("S.custom=[]; route(); document.querySelector('#dbulk').closest('details').open=true")
     app.page.fill('#dbulk', 'kość;der Knochen\ntaniec;Tanz\nżaba;der Frosch'); app.click('#dgo'); app.page.wait_for_timeout(700)
     assert 'taniec' in app.js("S.custom.map(w=>w.pl)") and not app.js("S.custom.some(w=>/taniec|kość|żaba/.test(w.de))"), app.js(maja)
-    # limit: jedno pytanie, potem spokój do jutra; słówko zostaje do sprawdzenia
+    # limit: jedno pytanie, potem spokój do jutra; karta mówi o limicie i czeka na własne tłumaczenie
     ile = []; app.page.unroute('https://api.mymemory.translated.net/**')
     app.page.route('https://api.mymemory.translated.net/**', lambda r: (ile.append(1), r.fulfill(json={'responseData': {'translatedText': 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY.'}, 'matches': ''})))
-    app.js("S.custom=[]; route()"); wpisz('auf Achse sein'); app.page.wait_for_function("document.querySelector('#dlist').textContent.includes('limit')")
-    wpisz('ins Blaue hinein'); app.page.wait_for_timeout(500); assert len(ile) == 1 and app.js("S.custom.every(w=>w.n===1&&!w.pl)"), (ile, app.js('S.custom'))
+    app.js("S.custom=[]; route()"); wpisz('auf Qualle sein'); app.page.wait_for_function("document.querySelector('#dbrak').textContent.includes('limit')")
+    wpisz('ins Quax hinein'); app.page.wait_for_function("document.querySelectorAll('.dnowe').length===2"); assert len(ile) == 1 and app.js("S.custom.length") == 0, (ile, app.js('S.custom'))
     app.go('szukaj'); app.page.fill('#q', 'Zauberstab'); app.page.locator('#res a').click(); app.page.wait_for_timeout(100); assert app.page.input_value('#dde') == 'Zauberstab'
 
 

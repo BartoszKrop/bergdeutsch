@@ -1,9 +1,10 @@
 'use strict';
-/* @@DICT: rozpoznawanie niemieckich słów na dwóch słownikach (API z CORS):
+/* @@DICT: rozpoznawanie słów. Najpierw paczka w apce (js/paczka.js, bez sieci), dopiero gdy nie zna słowa: Wikisłowniki (API z CORS):
    de.wiktionary.org: czy słowo istnieje, forma podstawowa, rodzajnik, liczba mnoga; pl.wiktionary.org: polskie znaczenia.
    slowo('schönen') → {state:'ok', de:'schön', title, art, plural, pl, src, note, u, alts:[{de,pl,opis}]}
-                    | {state:'none', suggest:[{de,pl}]} | {state:'zwrot'} (kilka słów, nic nie zmieniamy) | {state:'offline'}
-   Kolejność: hasło → forma odmieniona (przez „Grundformverweis”) → zgadywana odmiana → złożenie (rodzajnik ostatniego członu) → literówki. */
+                    | {state:'none', suggest:[{de,pl}], zloz} | {state:'zwrot'} (kilka słów, nic nie zmieniamy) | {state:'offline'}
+     zloz = domysł złożenia {de,plural,opis}; z paczki są jeszcze zn (znaczenia z synonimami) i syn (tylko do znaczeń z pl).
+   Kolejność w Wikisłowniku: hasło → forma odmieniona (przez „Grundformverweis”) → zgadywana odmiana → złożenie (rodzajnik ostatniego członu) → literówki. */
 const low=s=>String(s||'').trim().toLowerCase();          /* porównanie słów z zachowaniem umlautów: schon ≠ schön */
 const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
 (()=>{
@@ -141,10 +142,29 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     const s=await Promise.all(sug.slice(0,3).map(async x=>({de:x.de,pl:x.pl||await poPolsku(x.g,x.pos)||x.dpl||''})));
     return {state:'none',suggest:s};
   }
+  /* ---------- paczka: wynik PACZKA.szukaj → kształt słówka ---------- */
+  const znacz=pl=>String(pl||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;/]/).map(x=>x.trim()).filter(Boolean);
+  /* synonimy tylko z tych znaczeń, które są w polskim tłumaczeniu */
+  const synDla=(zn,pl)=>{ const ma=new Set(znacz(pl)); return [...new Set((zn||[]).filter(z=>z.pl.some(p=>ma.has(low(p)))).flatMap(z=>z.syn))].slice(0,5); };
+  /* polskie słowo, od którego ktoś zaczął, ma być w tłumaczeniu, choć hasło prowadzi z innym znaczeniem */
+  const plDla=(x,q)=>{ const l=low(x.jak||x.wpis||q); return x.lang!=='pl'||x.talia||!l||znacz(x.pl).includes(l)?x.pl:[l,...x.pl.split(', ')].slice(0,3).join(', '); };
+  function zPaczki(x,q=''){
+    const am=/^(der|die|das)\s/i.exec(q), sich=/^sich\s/i.test(q)&&x.lang==='de'&&x.pos==='v'&&!/^sich /.test(x.de), pl=plDla(x,q);
+    const note=am&&x.art&&x.typ!=='forma'&&low(am[1])!==x.art?'poprawiony rodzajnik':x.typ==='forma'?(x.pos==='n'?'z liczby mnogiej lub odmiany':'forma podstawowa'):'';
+    return {state:'ok',de:sich?'sich '+x.title:x.de,title:x.title,art:x.art,alt:[],plural:x.plural,pl,src:'słownik',note,opis:x.opis,syn:synDla(x.zn,pl),zn:x.zn,ex:x.ex||'',lang:x.lang,pewne:x.pewne,typ:x.typ,talia:x.talia};
+  }
+  /* wszystkie wyniki paczki po kolei; bez paczki (jeszcze się pobiera, brak sieci) pusta lista */
+  async function szukajP(q){ await PACZKA_CZEKAJ(); return PACZKA.szukaj(q).map(x=>zPaczki(x,q)); }
+  const doPokazania=x=>({...x,opis:x.opis||''});
   async function slowo(raw){
-    const k=raw.trim(); if(cache.has(k)) return cache.get(k);
-    const b=await BAZA.get('de:'+k); if(b?.state==='ok'&&typeof b.de==='string'&&b.de){ const r={plural:'',pl:'',note:'',art:'',title:goly(b.de),...b,alt:Array.isArray(b.alt)?b.alt:[],alts:Array.isArray(b.alts)?b.alts:[],syn:Array.isArray(b.syn)?b.syn:[]}; cache.set(k,r); return r; }
-    try{ const r=await rozpoznaj(k); cache.set(k,r); if(r.state==='ok') BAZA.put('de:'+k,r); return r; }catch(e){ return {state:'offline'}; }
+    const k=String(raw).trim(), l=await szukajP(k), i=l.findIndex(x=>x.lang==='de'&&x.pewne&&x.typ!=='literowka');
+    if(i>=0) return {...l[i],alts:l.filter((x,j)=>j!==i&&x.pewne).slice(0,3).map(doPokazania)};
+    if(cache.has(k)) return cache.get(k);
+    const dom=l.filter(x=>x.typ==='literowka'), z=l.find(x=>x.typ==='zlozenie'), zloz=z&&{de:z.de,plural:z.plural,opis:z.opis};
+    let r, siec=true; try{ const p=rozpoznaj(k); p.catch(()=>{}); r=await (l.length?Promise.race([p,new Promise((ok,zle)=>setTimeout(zle,4000))]):p); }catch(e){ siec=false; r=l.length?{state:'none',suggest:[],siec:false}:{state:'offline'}; }
+    if(r.state==='none'){ const o=[]; [...dom,...r.suggest].forEach(x=>{ if(!/-$/.test(x.de)&&!o.some(y=>low(y.de)===low(x.de))) o.push(x); }); r={...r,suggest:o.slice(0,4),zloz}; }
+    else if(r.state==='ok'&&r.u&&zloz) r={...r,opis:zloz.opis};
+    if(siec&&r.state!=='offline') cache.set(k,r); return r;
   }
   /* zgodność z resztą apki (tłumacz na zaznaczenie) */
   async function dictCheck(word){ const r=await slowo(word); return r.state==='ok'?r:r.state==='none'?{state:'none',suggest:r.suggest[0]?goly(r.suggest[0].de):''}:{state:'offline'}; }
@@ -168,8 +188,8 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   let st=null;
   function snack(txt,btn,f){ $('#snack')?.remove(); clearTimeout(st); document.body.insertAdjacentHTML('beforeend',`<div id="snack" role="status"><span>${esc(txt)}</span><button>${esc(btn)}</button></div>`);
     $('#snack button').onclick=()=>{ $('#snack').remove(); f(); }; st=setTimeout(()=>$('#snack')?.remove(),7000); }
-  /* @@PO-POLSKU: polskie słowo → niemieckie odpowiedniki. Najpierw słówka apki (bez internetu), potem pl.wiktionary (sekcja „tłumaczenia”).
-     Zwraca [{de,pl,opis}]; opis = skrót znaczenia, gdy słowo ma ich kilka (zamek: budynek / mechanizm). */
+  /* @@PO-POLSKU: polskie słowo → niemieckie odpowiedniki. Najpierw paczka z taliami apki (bez internetu), przy pustym wyniku pl.wiktionary (sekcja „tłumaczenia”).
+     Zwraca {siec, lista:[{de,pl,opis}]}; opis = skrót znaczenia, gdy słowo ma ich kilka (zamek: budynek / mechanizm). */
   const RODZ={m:'der ',ż:'die ',n:'das ',lm:'die '};
   function lokalnie(raw){ const f=low(raw), o=[]; allWords().forEach(w=>{ if(!w.de||!w.pl||w.u||o.some(x=>low(x.de)===low(w.de))) return;
     if(w.pl.toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).some(x=>x.trim()===f)) o.push({de:w.de,pl:w.pl,opis:''}); }); return o; }
@@ -187,16 +207,16 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     return out.slice(0,6).map(x=>({de:x.de,pl:'',opis:x.opis.length>60?x.opis.slice(0,57).trim()+'…':x.opis}));
   }
   async function zPolskiego(raw){
-    const t=raw.trim().replace(/\s+/g,' ').replace(/[.!?]+$/,''), k=low(t), moje=lokalnie(k); let siec=true, zdalne=(await BAZA.get('pl:'+k))?.lista; const zBazy=Array.isArray(zdalne); if(!zBazy) zdalne=[];
-    if(!zBazy) try{ const tytuly=[k], byly=new Set(), sie=/ się$/.test(k);
+    const t=raw.trim().replace(/\s+/g,' ').replace(/[.!?]+$/,''), k=low(t), zP=(await szukajP(t)).filter(x=>x.lang==='pl'&&x.pewne); if(zP.length) return {siec:true,lista:zP.slice(0,6)};
+    const moje=lokalnie(k); let siec=true, zdalne=[];
+    try{ const tytuly=[k], byly=new Set(), sie=/ się$/.test(k);
       while(tytuly.length&&byly.size<4&&!zdalne.length){ const q=tytuly.shift(); if(byly.has(q)) continue; byly.add(q);
         const j=await get('pl','action=query&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(q)), txt=tresc((j.query?.pages||[])[0]||{});
         zdalne=niemieckie(txt,sie);
         /* przekierowania słownika: „umawiać się” → umawiać, „odebrać” → odbierać */
         const dalej=(/#PATRZ\s*\[\[([^\]|]+)/.exec(txt)||/\{\{zobtłum(?: aspekt)?\|([^}|]+)/.exec(txt)||[])[1]; if(dalej) tytuly.push(dalej); else if(sie) tytuly.push(k.replace(/ się$/,'')); }
-      if(zdalne.length) BAZA.put('pl:'+k,{lista:zdalne});
     }catch(e){ siec=false; }
     return {siec,lista:[...moje,...zdalne.filter(x=>!moje.some(m=>low(m.de)===low(x.de)))].slice(0,6)};
   }
-  Object.assign(window,{slowo,zPolskiego,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
+  Object.assign(window,{slowo,zPolskiego,szukajP,zPaczki,synDla,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
 })();
