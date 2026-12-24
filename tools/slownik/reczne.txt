@@ -1,0 +1,286 @@
+# Ręczne poprawki słownika; mają pierwszeństwo przed źródłami. Budowa: tools/slownik/build.py
+#   de|hasło|część mowy n/v/a/o|rodzaj m/f/n/p|liczba mnoga|znaczenia: a,b;c     zastępuje całe hasło
+#   pl|polskie|niemieckie od najlepszego (bez rodzajnika i „sich”)                 ustala kolejność
+#   sich|czasowniki, które w apce mają być pokazywane z „sich”
+# ---------- czasowniki zwrotne ----------
+sich|verabreden,verspäten,beeilen,ausruhen,erholen,bedanken,entschuldigen,beschweren,verlieben,verlaufen,verfahren,erkälten,befinden,bewerben,weigern,irren,kümmern,wundern,schämen,ereignen,auskennen,benehmen,einigen,entscheiden,entschließen,erkundigen,konzentrieren,langweilen,sehnen,umziehen,unterhalten,vertragen,verabschieden,vorstellen,fürchten,anstrengen,aufregen,beruhigen,duschen,rasieren,schminken,anstellen,zurechtfinden,herausstellen,vorbereiten
+# ---------- brakujące i błędne hasła ----------
+de|Hoffnung|n|f|Hoffnungen|nadzieja
+de|unterwegs|o|||w drodze,po drodze;w podróży
+de|vorstellen|v|||przedstawiać,przedstawić;wyobrażać sobie
+de|umziehen|v|||przeprowadzać się,przeprowadzić się;przebierać się
+de|duschen|v|||brać prysznic,wziąć prysznic
+de|unterhalten|v|||rozmawiać;utrzymywać;zabawiać
+de|vorbereiten|v|||przygotowywać,przygotować
+de|entscheiden|v|||decydować,zdecydować
+de|anstellen|v|||stawać w kolejce;włączać;zatrudniać
+de|Mangel|n|m|Mängel|brak,niedobór;wada,usterka
+de|Militär|n|n||wojsko,armia
+de|Deutsche|n|m|Deutschen|Niemiec;Niemka
+de|Bekannte|n|m|Bekannten|znajomy;znajoma
+de|Studierende|n|m|Studierenden|student,studiujący
+de|quatschen|v|||gadać,plotkować;pleść bzdury
+de|krass|a|||niesamowity,mocny;rażący,jaskrawy
+de|Handy|n|n|Handys|komórka,telefon komórkowy
+de|Laptop|n|m|Laptops|laptop
+de|mehr|o|||więcej,bardziej
+de|zum|o|||do,na
+de|zur|o|||do,na
+de|vom|o|||od,z
+de|beim|o|||przy,podczas,u
+de|ins|o|||do,w
+de|ans|o|||do,na
+de|aufs|o|||na
+de|dabei|o|||przy tym,jednocześnie
+de|dafür|o|||za to,do tego
+de|darum|o|||dlatego,o to
+de|darin|o|||w tym,w środku
+de|darunter|o|||pod tym,wśród nich
+de|daraus|o|||z tego
+de|daneben|o|||obok
+de|dazwischen|o|||pomiędzy,w międzyczasie
+de|drauf|o|||na tym,na to
+de|dran|o|||przy tym;na kolei
+de|drin|o|||w środku
+de|raus|o|||na zewnątrz,wyjść
+de|rein|o|||do środka;czysty
+de|hinaus|o|||na zewnątrz
+de|heraus|o|||na zewnątrz,z
+de|hinein|o|||do środka
+de|hin|o|||tam,w tamtą stronę
+de|voran|o|||naprzód,do przodu
+de|davor|o|||przed tym,wcześniej
+de|hierzu|o|||do tego
+de|woran|o|||po czym,o czym
+de|wovon|o|||o czym,z czego
+de|worauf|o|||na co,na czym
+de|wozu|o|||po co,do czego
+de|wofür|o|||za co,na co
+de|womit|o|||czym,z czym
+de|überhaupt|o|||w ogóle
+de|meist|o|||zwykle,przeważnie
+de|jeweils|o|||każdorazowo,po
+de|genauso|o|||tak samo
+de|weiterhin|o|||nadal,w dalszym ciągu
+de|irgendwann|o|||kiedyś,kiedykolwiek
+de|zuletzt|o|||ostatnio,na końcu
+de|erstmals|o|||po raz pierwszy
+de|erstmal|o|||najpierw,na razie
+de|nochmal|o|||jeszcze raz
+de|nochmals|o|||jeszcze raz
+de|sowas|o|||coś takiego
+de|stattdessen|o|||zamiast tego
+de|anschließend|o|||następnie,potem
+de|spätestens|o|||najpóźniej
+de|jederzeit|o|||w każdej chwili
+de|heutzutage|o|||w dzisiejszych czasach
+de|gelegentlich|o|||czasem,od czasu do czasu
+de|einerseits|o|||z jednej strony
+de|andererseits|o|||z drugiej strony
+de|vielmehr|o|||raczej
+de|umso|o|||tym
+de|zumal|o|||zwłaszcza że
+de|hinterher|o|||potem,z tyłu
+de|glücklicherweise|o|||na szczęście
+de|allesamt|o|||wszyscy bez wyjątku
+de|beiseite|o|||na bok
+de|zuhause|o|||w domu
+de|ernsthaft|a|||poważny,na serio
+de|erfolgreich|a|||udany,odnoszący sukcesy
+de|knapp|a|||ledwo,niewiele;skąpy
+de|damalig|a|||ówczesny
+de|bieten|v|||oferować,zaoferować
+de|angeben|v|||podawać,podać;przechwalać się
+de|beteiligen|v|||brać udział
+de|verfügen|v|||dysponować
+de|zustehen|v|||przysługiwać
+de|präsentieren|v|||prezentować,przedstawiać
+de|sichern|v|||zabezpieczać,zapewniać
+de|erheben|v|||podnosić;pobierać
+de|integrieren|v|||integrować,włączać
+de|hinterlassen|v|||zostawiać,zostawić
+de|mitmachen|v|||brać udział,przyłączyć się
+de|aufteilen|v|||podzielić,rozdzielić
+de|ansteigen|v|||wzrastać,rosnąć
+de|ausrechnen|v|||obliczyć,wyliczyć
+de|vereinbaren|v|||uzgodnić,umówić
+de|chillen|v|||relaksować się,odpoczywać,wyluzować
+de|Verfügung|n|f|Verfügungen|dyspozycja,rozporządzenie
+de|Zeitpunkt|n|m|Zeitpunkte|moment,chwila
+de|Studie|n|f|Studien|badanie,studium
+de|Stiftung|n|f|Stiftungen|fundacja
+de|Hinsicht|n|f|Hinsichten|wzgląd
+de|Beteiligung|n|f|Beteiligungen|udział
+de|Hauptsache|n|f|Hauptsachen|najważniejsza rzecz
+de|Umsetzung|n|f|Umsetzungen|realizacja,wdrożenie
+de|Planung|n|f|Planungen|planowanie
+de|Finanzierung|n|f|Finanzierungen|finansowanie
+de|Anbieter|n|m|=|dostawca,oferent
+de|Halbzeit|n|f|Halbzeiten|przerwa w meczu,połowa meczu
+de|Anruf|n|m|Anrufe|telefon,połączenie
+de|Treffer|n|m|=|trafienie,gol
+de|Rentner|n|m|=|emeryt
+de|Fußgänger|n|m|=|pieszy
+de|Konsum|n|m||konsumpcja
+de|Nebenkosten|n|p||koszty dodatkowe
+de|Gebühr|n|f|Gebühren|opłata
+de|LKW|n|m|LKWs|ciężarówka
+de|Vorhaben|n|n|=|zamiar,przedsięwzięcie
+de|einwerfen|v|||wrzucać,wrzucić
+de|hineinwerfen|v|||wrzucać do środka
+de|klarkommen|v|||dawać sobie radę,ogarniać
+de|genervt|a|||wkurzony,poirytowany
+de|sauer|a|||kwaśny;zły,wkurzony
+de|anfühlen|v|||być w dotyku,sprawiać wrażenie
+de|nachgucken|v|||sprawdzić,zerknąć
+de|losgehen|v|||ruszać,zaczynać się
+de|vorbeikommen|v|||wpaść,wpadać
+de|Bescheid|n|m|Bescheide|wiadomość,informacja
+de|Treffen|n|n|=|spotkanie
+de|Besprechung|n|f|Besprechungen|spotkanie,narada
+de|reinkommen|v|||wchodzić,wejść
+de|rausgehen|v|||wychodzić,wyjść
+de|zumachen|v|||zamykać,zamknąć
+de|aufmachen|v|||otwierać,otworzyć
+de|klappen|v|||udać się,udawać się
+de|gelingen|v|||udać się,udawać się
+de|reichen|v|||wystarczać,wystarczyć;podawać
+de|Bildung|n|f|Bildungen|edukacja,wykształcenie
+de|Stativ|n|n|Stative|statyw
+de|Skibrille|n|f|Skibrillen|gogle
+de|Tiefschnee|n|m||świeży głęboki śnieg,puch
+de|Skigebiet|n|n|Skigebiete|ośrodek narciarski
+de|Mietvertrag|n|m|Mietverträge|umowa najmu
+de|kaputt|a|||zepsuty
+de|zu spät kommen|v|||spóźnić się,spóźniać się
+de|nächste|a|||następny,najbliższy,kolejny
+de|weitere|a|||kolejny,dalszy
+de|weniger|o|||mniej
+de|morgens|o|||rano,rankiem
+de|manuell|a|||ręczny,ręcznie
+de|Kampagne|n|f|Kampagnen|kampania
+de|Abo|n|n|Abos|abonament,karnet
+de|Fan|n|m|Fans|kibic,fan
+de|heben|v|||podnosić,podnieść
+de|mitnehmen|v|||zabierać,zabrać ze sobą
+de|nützlich sein|v|||przydać się,przydawać się
+# ---------- kolejność tłumaczeń z polskiego ----------
+pl|nadzieja|Hoffnung
+pl|my|wir
+pl|ktoś|jemand
+pl|niż|als
+pl|dzień|Tag
+pl|wiele|viel
+pl|trochę|ein bisschen,etwas,ein wenig
+pl|prawo|Recht,Gesetz
+pl|zdjęcie|Foto,Bild,Fotografie
+pl|pani|Frau,Dame
+pl|mimo|trotz
+pl|powód|Grund,Ursache
+pl|państwo|Staat,Land
+pl|typ|Typ
+pl|brak|Mangel
+pl|udział|Teilnahme,Anteil,Beteiligung
+pl|centrum|Zentrum,Innenstadt
+pl|pieniądz|Geld
+pl|pieniądze|Geld
+pl|raczej|eher
+pl|partia|Partei
+pl|zmiana|Änderung,Veränderung,Wechsel,Schicht
+pl|wzgląd|Hinsicht,Rücksicht
+pl|źle|schlecht,falsch
+pl|zły|schlecht,böse,schlimm,sauer
+pl|udać się|gelingen,klappen
+pl|projekt|Projekt,Entwurf
+pl|kolejny|nächste,weitere,folgend
+pl|ciekawy|interessant,neugierig,spannend
+pl|iść|gehen,laufen
+pl|chwila|Moment,Augenblick
+pl|firma|Firma,Unternehmen,Betrieb
+pl|pokój|Zimmer,Raum,Frieden
+pl|rano|morgens,früh,Morgen
+pl|szkoda|schade,Schaden
+pl|akcja|Aktion,Aktie
+pl|moment|Moment,Augenblick
+pl|telefon|Telefon,Handy,Anruf
+pl|wynik|Ergebnis,Resultat
+pl|obok|neben,daneben
+pl|poziom|Niveau,Stand,Ebene
+pl|Niemiec|Deutsche
+pl|autor|Autor,Verfasser
+pl|artykuł|Artikel,Beitrag
+pl|potrafić|können
+pl|konto|Konto
+pl|spotkanie|Treffen,Termin,Besprechung
+pl|racja|Recht
+pl|minister|Minister
+pl|edukacja|Bildung,Ausbildung
+pl|strasznie|schrecklich,furchtbar
+pl|wyjść|rausgehen,hinausgehen,ausgehen,verlassen
+pl|wychodzić|rausgehen,hinausgehen,ausgehen
+pl|punkt|Punkt
+pl|profil|Profil
+pl|kontakt|Kontakt,Steckdose
+pl|polegać|verlassen,beruhen
+pl|kampania|Kampagne
+pl|szpital|Krankenhaus,Spital
+pl|uczyć|unterrichten,lehren,beibringen
+pl|uczyć się|lernen
+pl|dowiedzieć się|erfahren
+pl|portal|Portal
+pl|wiara|Glaube
+pl|wojsko|Militär,Armee,Heer
+pl|członek|Mitglied
+pl|wejść|reinkommen,hineingehen,eintreten
+pl|wpływ|Einfluss,Einwirkung
+pl|wystarczyć|reichen,genügen,ausreichen
+pl|działać|funktionieren,wirken
+pl|kaucja|Kaution,Pfand
+pl|karnet|Skipass,Dauerkarte,Abo
+pl|ważny|wichtig,gültig
+pl|jechać|fahren
+pl|podnieść|aufheben,heben,erhöhen
+pl|podnosić|aufheben,heben,erhöhen
+pl|umówić|vereinbaren,verabreden
+pl|spotkać|treffen
+pl|spotkać się|treffen
+pl|wrzucić|einwerfen,hineinwerfen,hochladen,werfen
+pl|ogarnąć|klarkommen,aufräumen,kapieren,erledigen
+pl|ogarniać|klarkommen,aufräumen,kapieren,erledigen
+pl|wkurzony|sauer,genervt,wütend
+pl|wesoły|fröhlich,lustig,heiter
+pl|spóźnić się|verspäten,zu spät kommen
+pl|spóźniać się|verspäten,zu spät kommen
+pl|pożyczyć|ausleihen,leihen,borgen
+pl|narzekać|beschweren,meckern,klagen
+pl|zamknąć|schließen,zumachen,abschließen
+pl|dostać|bekommen,kriegen,erhalten
+pl|zabrać|mitnehmen,wegnehmen
+pl|zostawić|lassen,hinterlassen,verlassen
+pl|przeszkadzać|stören
+pl|gadać|reden,quatschen,plaudern
+pl|fajny|toll,cool,nett
+pl|fajnie|toll,cool
+pl|więcej|mehr
+pl|mniej|weniger
+pl|odpowiedzieć|antworten,beantworten
+pl|przypomnieć|erinnern
+pl|przydać się|nützlich sein,brauchen
+pl|minąć|vergehen,vorbeigehen
+pl|bezpiecznie|sicher
+pl|dziwnie|komisch,seltsam
+pl|niesamowity|unglaublich,krass,toll
+pl|niestety|leider
+pl|straż|Wache,Feuerwehr
+pl|dach|Dach
+pl|gość|Gast
+pl|wnętrze|Innere
+pl|remont|Renovierung
+pl|ręcznie|manuell
+pl|smutno|traurig
+pl|wygodnie|bequem
+pl|opowiedzieć|erzählen
+pl|przerwać|unterbrechen
+pl|trafiać|treffen
+pl|chory|krank
+pl|kibic|Fan

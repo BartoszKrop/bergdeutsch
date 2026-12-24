@@ -25,7 +25,7 @@ def pytaj(l): return json.loads(subprocess.run(['node', '-e', kod, str(R)], inpu
 for l, n in (('de', 6000), ('pl', 6000)):
     S = slowa(l, n); W = pytaj(S); br, dal = [], []
     for w, r in zip(S, W):
-        t = [x for x in r if x[2] == l]
+        t = [x for x in r if x[2] == l or l == 'pl' and w in re.split(r'[,;/ ]+', x[1].lower())]
         if not t: br.append(w)
         elif not (l == 'de' and t[0][3]): dal.append(f"{w} → " + ('; '.join(f'{x[0]} = {x[1]}' for x in t[:2]) if l == 'de' else ', '.join(x[0] for x in t)))
     (WY / f'braki-{l}.txt').write_text('\n'.join(br)); (WY / ('de-pl.txt' if l == 'de' else 'pl-de.txt')).write_text('\n'.join(dal[:2500]))

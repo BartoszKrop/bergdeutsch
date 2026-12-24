@@ -54,15 +54,22 @@ def opis(s):
 
 # ---------- wczytanie ----------
 DP, PD = freedict('deu-pol'), freedict('pol-deu')
-G = {}; FN = collections.defaultdict(set)
+G = {}; FN = collections.defaultdict(set); PRZYM = {}               # PRZYM: rzeczownik odmieniany jak przymiotnik (Deutscher → der Deutsche)
 for r in csv.DictReader(open(next(DANE.glob('gn/*/german_nouns/nouns.csv')), encoding='utf8')):
     w = r['lemma']; g = r['genus'] or r['genus 1']; mn = r['nominativ plural'] or r['nominativ plural 1']; lp = r['nominativ singular'] or r['nominativ singular 1']
     if ' ' in w or w.startswith('-'): continue
+    slaba = r.get('nominativ singular schwach', '')
+    if slaba and slaba != w: PRZYM[w] = slaba
+    if re.search('Toponym|Vorname|Nachname|Eigenname', r['pos']): G.setdefault(w, ('', '')); continue   # nazwy własne bez rodzajnika
     if w not in G and (g in ('m', 'f', 'n') or (mn and not lp)): G[w] = (g if g in ('m', 'f', 'n') else 'p', '' if mn == w and g not in ('m', 'f', 'n') else mn)
     for k, v in r.items():
         if v and k not in ('lemma', 'pos') and not k.startswith('genus') and v != w: FN[v].add(w)
 KON = sorted({w for w in G if len(w) > 3}, key=len)
 KON_L = {low(w): w for w in KON}
+
+
+for a, b in PRZYM.items():
+    if a in G and b not in G: G[b] = (G[a][0], b + 'n')
 
 
 def rodzaj(w, g=''):
@@ -81,11 +88,15 @@ def haslo(w, pos, g=''):
         else: a, b = '', ''
         H[w] = {'pos': pos, 'g': a, 'mn': b, 'zn': []}
     return H[w]
+def czyste(w):
+    """„Anteil Anteil”, „Teilnahme Beteiligung”: sklejone hasła ze źródła"""
+    c = w.split(); return len(set(c)) == len(c) and not (len(c) > 1 and all(x[:1].isupper() for x in c))
 DOBRE_DE = re.compile(r"^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß' -]{1,38}$"); DOBRE_PL = re.compile(r'^[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż -]{0,38}$')
 PARY = collections.defaultdict(lambda: collections.Counter())      # polskie → {niemieckie: punkty}
 OPISY = collections.defaultdict(dict)                              # polskie → {niemieckie: [opisy]}
 for w, pos, g, gr in DP:
-    if not DOBRE_DE.match(w) or not gr: continue
+    if not DOBRE_DE.match(w) or not gr or not czyste(w): continue
+    w = PRZYM.get(w, w)
     h = haslo(w, pos, g)
     for i, (tl, _) in enumerate(gr):
         tl = [t for t in tl if DOBRE_PL.match(t)]
@@ -97,7 +108,8 @@ for p, pos, g, gr in PD:
     for i, (tl, o) in enumerate(gr):
         for j, t in enumerate(tl):
             s = re.match(r'^sich (.+)$', t); t = s.group(1) if s else re.sub(r'^(der|die|das) ', '', t)
-            if not DOBRE_DE.match(t): continue
+            if not DOBRE_DE.match(t) or not czyste(t): continue
+            t = PRZYM.get(t, t)
             PARY[p][t] += 3 - .5 * min(i, 3) - .25 * min(j, 4); OPISY[p].setdefault(t, []).append(opis(o)); ODW[t].append((p, pos, i))
 for t, l in ODW.items():
     h = haslo(t, 'n' if t[:1].isupper() else l[0][1])
@@ -146,6 +158,8 @@ for w, h in H.items():
     if w not in SICH: h['zn'].sort(key=lambda z: -max(min(PARY[t][w], 5) + .6 * zf(t, 'pl') for t in z[0]) if z[0] else 0)
     h['zn'] = [z for z in h['zn'] if z[0]][:5]
 H = {w: h for w, h in H.items() if h['zn']}
+for p, l in RECZNE_PL.items():
+    for w in [w for w in l if w not in H]: print('ręczne: brak hasła', w, '←', p)
 def ranking(p):
     if p in RECZNE_PL: return RECZNE_PL[p] + [w for w in kolej(p) if w not in RECZNE_PL[p]]
     return kolej(p)
