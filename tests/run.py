@@ -18,8 +18,34 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def serve():
     handler = functools.partial(Quiet, directory=str(ROOT))
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    srv.handle_error = lambda *a: None  # przeglądarka przerwała pobieranie
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return f'http://127.0.0.1:{srv.server_address[1]}/'
+
+
+WYCIEKI = []  # (scenariusz, adres), który minął podstawione odpowiedzi i naprawdę chciał wyjść z przeglądarki
+
+
+class Zapora(http.server.BaseHTTPRequestHandler):
+    """Pośrednik przeglądarki testowej: odrzuca i zapisuje każde połączenie na zewnątrz (także przy zamykaniu karty)."""
+    teraz = ''
+
+    def log_message(self, *args):
+        pass
+
+    def odmow(self):
+        host = self.path if self.command == 'CONNECT' else self.path.split('/')[2]
+        if not host.split(':')[0].endswith(('google.com', 'googleapis.com', 'gvt1.com')):  # sam Chromium, nie apka
+            WYCIEKI.append((Zapora.teraz, host))
+        self.send_error(403)
+
+    do_CONNECT = do_GET = do_POST = do_HEAD = do_OPTIONS = odmow
+
+
+def zapora():
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Zapora)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return {'server': f'http://127.0.0.1:{srv.server_address[1]}', 'bypass': '127.0.0.1'}
 
 
 # zastępcza lista audycji radia: testy nie łączą się z katalogiem; drugi odcinek ma zły adres i ma odpaść
@@ -46,6 +72,9 @@ class App:
           {f"sessionStorage.setItem('bergdeutsch.user','{profiles[0]['id']}');" if login else ''}
           {f"localStorage.setItem('{KEY}',{json.dumps(json.dumps(save))});" if save is not None else ''} }}"""
         self.ctx.add_init_script(init)
+        # testy nie łączą się z niczym prawdziwym: adres, którego scenariusz sam nie podstawił (route), jest błędem
+        self.siec = []
+        self.ctx.route(lambda u: not u.startswith((url, 'blob:', 'data:', 'about:')), lambda r: (self.siec.append(r.request.url), r.abort()))
         self.ctx.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body=RADIO, content_type='text/javascript'))
         self.page = self.ctx.new_page()
         self.page.on('pageerror', lambda e: 'sandboxed' not in str(e) and self.errors.append(str(e)))  # skrypt startowy testów nie działa w ramce radia
@@ -1011,7 +1040,7 @@ def dodawanie_slowek(new):
     # lista słówek: usuwanie bez pytania
     app.go('slowka/my'); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
     # bez internetu słówko zostaje i sprawdza się później
-    app.page.unroute('https://*.wiktionary.org/**'); app.ctx.set_offline(True); app.go('dodaj'); wpisz('Quaxel'); app.click('[data-potem]'); app.page.wait_for_function("S.custom.some(w=>w.n)")
+    app.page.unroute('https://*.wiktionary.org/**'); app.page.route('https://*.wiktionary.org/**', lambda r: r.abort()); app.ctx.set_offline(True); app.go('dodaj'); wpisz('Quaxel'); app.click('[data-potem]'); app.page.wait_for_function("S.custom.some(w=>w.n)")
     wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&w.pl&&!w.n)")  # paczka działa bez internetu
     app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='die Quaxel'&&w.pl==='kwaksel'&&!w.n)"); app.errors.clear()
     # starszy błędny wpis poprawia się sam
@@ -1631,11 +1660,11 @@ def main():
     failed = 0
     only = sys.argv[1:]
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(proxy=zapora())
         for f in SCENARIOS:
             if only and f.__name__ not in only:
                 continue
-            apps = []
+            apps = []; Zapora.teraz = f.__name__
 
             def new(**kw):
                 apps.append(App(browser, url, **kw))
@@ -1644,6 +1673,7 @@ def main():
             try:
                 f(new)
                 errors = [e for a in apps for e in a.errors]
+                siec = sorted({u.split('?')[0] for a in apps for u in a.siec}); assert not siec, f'prawdziwe adresy: {siec}'
                 assert not errors, errors
                 print('ok  ', f.__name__)
             except Exception as e:
@@ -1653,6 +1683,8 @@ def main():
             for a in apps:
                 a.close()
         browser.close()
+    for x in sorted(set(WYCIEKI)):
+        failed += 1; print('BŁĄD', x[0], 'łączy się z', x[1])
     print('OK' if not failed else f'Nieudane: {failed}')
     sys.exit(1 if failed else 0)
 
