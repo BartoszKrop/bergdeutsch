@@ -1,3 +1,5 @@
+(do psa) waruj|22||platz
+(łagodzi prośbę)|30||mal
 A-dur|33||A-Dur
 AA|40||AA
 ABC|39||Abc
@@ -7055,7 +7057,7 @@ bawełniany|22||aus Baumwolle;Baumwoll-;baumwollen
 bawełnica|0||Baumwollpflanze
 bawialnia|17||Salon
 bawić|45||sich unterhalten~zajmować kogoś dostarczając mu rozrywki / mieć uciechę, odczuwać radość z powodu…;amüsieren~wprawiać w wesoły humor / mieć uciechę, odczuwać radość z powodu…;spielen~spędzać czas na rozrywkach;feiern~spędzać czas na rozrywkach;belustigen~wprawiać w wesoły humor;erheitern~wprawiać w wesoły humor;weilen~przebywać gdzieś;bespaßen~zajmować kogoś dostarczając mu rozrywki
-bawić się|45||spielen
+bawić się|45||spielen;feiern
 bawić się zapałkami|27||zündeln
 bawół|23||Büffel
 bawół domowy|23||Wasserbüffel
@@ -7937,6 +7939,7 @@ boleć|37||schmerzen;wehtun
 boleń|18||Schied;Rapfen
 boleń pospolity|18||Schied;Rapfen
 boleśnie|36||schmerzhaft
+boli|48||weh
 bolid|28||Bolide
 boliwijski|29||bolivianisch
 bolometr|0||Bolometer
@@ -7946,6 +7949,7 @@ boloński|20||bolognesisch;Bologneser
 bolszewik|26||Kommunist;Bolschewik
 bolszewizm|24||Bolschewismus
 bolzański|0||Bozner
+bolący|17||weh
 bom|32||Baum
 bomba|41||Bombe
 bomba atomowa|34||A-Bombe;Atombombe
@@ -8178,7 +8182,7 @@ bryła|31||Körper;Quader
 bryła sztywna|29||starrer Körper
 brzana|18||Barbe;Barbel;Flussbarbe;Pigge
 brzask|24||Morgengrauen;Dämmerung
-brzeg|39||Rand~krańcowa linia czegoś;Ufer~pas lądu ograniczający zbiornik wodny;Kante~krańcowa linia czegoś;Küste~pas lądu ograniczający zbiornik wodny;Donauufer
+brzeg|39||Ufer~pas lądu ograniczający zbiornik wodny;Rand~krańcowa linia czegoś;Kante~krańcowa linia czegoś;Küste~pas lądu ograniczający zbiornik wodny;Donauufer
 brzeg rzeki|38||Flussufer
 brzegówka|0||Uferschwalbe
 brzegówka zwyczajna|0||Uferschwalbe
@@ -8239,6 +8243,7 @@ buddyjski|26||buddhistisch
 buddysta|22||Buddhist
 buddystka|11||Buddhistin
 buddyzm|32||Buddhismus
+budka|38||Bude
 budka telefoniczna|32||Telefonzelle
 budka z przekąskami|24||Imbiss
 budowa|46||Bau~wykonywanie obiektu budowlanego w określonym…;Baustelle~miejsce wykonywania obiektu budowlanego, plac…
@@ -8399,7 +8404,7 @@ być do twarzy|49||stehen
 być główną istotą|38||ausmachen
 być kwita|26||quitt sein
 być między Scyllą i Charybdą|10||zwischen Skylla und Charybdis sein
-być może|60||vielleicht;es kann sein;möglicherweise;mögen
+być może|60||möglicherweise;vielleicht;es kann sein;mögen
 być na czasie|55||in sein
 być na nogach|41||auf den Beinen sein
 być na tapecie|29||etwas zur Diskussion stellen;etwas ansprechen;etwas aufs Tapet bringen
@@ -8841,9 +8846,9 @@ choinka|35||Weihnachtsbaum;Tannenbaum;Baum;Tanne;Christbaum
 cholangiopankreatografia|0||Cholangiopankreatikographie
 cholecystektomia|14||Cholezystektomie
 cholecystitis|0||Cholezystitis
-cholera|46||Cholera~groźna choroba zakaźna;verdammt~przekleństwo wyrażające zdenerwowanie;Mist
+cholera|46||Mist;Cholera~groźna choroba zakaźna;verdammt~przekleństwo wyrażające zdenerwowanie
 cholera jasna|42||Mist
-cholernie|43||aasig
+cholernie|43||verdammt;aasig
 choleryczka|0||Cholerikerin
 choleryczny|14||cholerisch
 choleryk|18||Choleriker
@@ -8926,7 +8931,7 @@ chromosom X|26||X-Chromosom
 chromosom Y|26||Y-Chromosom
 chromować|0||verchromen
 chroniczny|22||chronisch
-chronić|46||schützen;beschützen;hüten;bewahren
+chronić|46||schützen;beschützen;schonen;hüten;bewahren
 chronologia|30||Chronologie
 chronologiczny|22||chronologisch;zeitlich
 chronometr|18||Chronometer
@@ -8998,7 +9003,7 @@ chwilka|33||Weilchen
 chwilowo|39||momentan
 chwilowy|31||zeitweilig~trwający tylko chwilę;vorübergehend~przejściowy, występujący w danej chwili,…
 chwyt|36||Griff
-chwytać|28||greifen;fassen;fangen;packen
+chwytać|28||fassen;greifen;fangen;packen
 chwytliwy|24||eingängig
 chyb|23||Feder
 chyba|60||außer~…używana do stawiania warunku;es sein denn~…używana do stawiania warunku;wohl~…używana w pytaniach retorycznych
@@ -9804,7 +9809,7 @@ daktylowiec|12||Dattelpalme
 daktylowy|0||Dattel
 dalej|57||weiter~nie przerywając, ciągle, wciąż / wezwanie do rozpoczęcia czynności;los~wezwanie do rozpoczęcia czynności;avanti
 daleki|37||fern;weit;entfernt
-daleko|50||weit~w znacznej odległości;fern~w znacznej odległości;langhin~na znaczną odległość
+daleko|50||weg;weit~w znacznej odległości;fern~w znacznej odległości;langhin~na znaczną odległość
 daleko-|50||fern-
 dalekomorski|10||Hochsee
 dalekosiężny|20||weit reichend
@@ -9987,7 +9992,7 @@ delfinarium|19||Delfinarium
 delikatesy|24||Delikatessengeschäft;Delikatesse;Feinkostgeschäft
 delikatniś|0||Softie
 delikatność|28||Zartgefühl
-delikatny|38||heikel~skomplikowany;sanft;zärtlich~charakteryzujący się delikatnością,…;leicht~charakteryzujący się delikatnością,…;vorsichtig~wymagający taktu, taktowny;grazil
+delikatny|38||fein;heikel~skomplikowany;sanft;zärtlich~charakteryzujący się delikatnością,…;leicht~charakteryzujący się delikatnością,…;vorsichtig~wymagający taktu, taktowny;grazil
 delikt|18||Delikt
 delta|39||Delta
 deltiologia|0||Philokartie
@@ -10352,7 +10357,7 @@ dokonany|35||perfektiv
 dokonać|44||verwirklichen~wykonać, stworzyć coś ważnego, istotnego dla…;erschaffen~wykonać, stworzyć coś ważnego, istotnego dla…;vollenden~zrobić coś do końca, wykonać jakąś funkcję,…;abschließen~zrobić coś do końca, wykonać jakąś funkcję,…
 dokonać fuzji|34||fusionieren
 dokonywać|36||erbringen;abschreiten
-dokończyć|37||beenden
+dokończyć|37||fertig machen;beenden
 doksografia|0||Doxographie
 doktor|45||Doktor
 doktor honoris causa|26||Ehrendoktor
@@ -10499,7 +10504,7 @@ dostarczyć|41|dostarczać|liefern;versehen;herbeischaffen;überbringen;effektui
 dostatecznie|38||hinlänglich
 dostateczny|22||genügend;zulänglich;hinlänglich
 dostawa|36||Lieferung
-dostawać|39||kriegen;erhalten;geraten;bekommen;abbekommen
+dostawać|39||bekommen;kriegen;erhalten;geraten;abbekommen
 dostawać zapaści|29||kollabieren
 dostawca|38||Lieferant;Anbieter;Lieferantin
 dostawczyni|0||Lieferantin
@@ -10521,11 +10526,12 @@ dotacja|27||Subvention;Zuschuss
 dotknąć|40||anfassen
 dotować|19||subventionieren
 dotrawiać|0||entzundern
+dotrzeć|44||ankommen;erreichen
 dotrzymać|32|dotrzymywać|einhalten~spełniać zobowiązania;halten~spełniać zobowiązania;aufheben~trzymać do określonego czasu;einlösen
 dotrzymywać|25||einhalten~spełniać zobowiązania;halten~spełniać zobowiązania;aufheben~trzymać do określonego czasu;einlösen
 dotychczas|45||bisher
 dotychczasowy|36||bisherig
-dotyczyć|39||betreffen;zutreffen;angehen
+dotyczyć|39||betreffen;angehen;zutreffen
 dotyczący|40||betreffend;bezüglich;hinsichtlich
 dotyczący Oceani|0||ozeanisch
 dotyczący abazji|0||abatisch
@@ -10538,6 +10544,7 @@ dowcip|39||Witz;Scherz
 dowcipnie|16||witzig;humorvoll
 dowcipniś|20||Spaßvogel
 dowcipny|29||witzig~umiejący mówić i pisać żartobliwie i z… / pełen dowcipu;humorvoll~umiejący mówić i pisać żartobliwie i z…;lustig~pełen dowcipu;humorig
+dowiadywać się|28||erfahren
 dowiedzieć się|47||erfahren
 dowiercić się|0||anbohren
 downshifting|0||Downshifting
@@ -11326,7 +11333,7 @@ dzwonki|33||Glockenspiel;Kinderxylophon
 dzwonnica|24||Glockenturm;Kodonostasion
 dzwonnica parawanowa|0||Glockenwand
 dzwonnik|24||Glöckner
-dół|46||Unterteil~najniższa część czegoś, np;Vertiefung~dziura wykopana w ziemi;Tiefpunkt~zły stan psychiki;Loch~dziura wykopana w ziemi
+dół|46||Loch~dziura wykopana w ziemi;Grube;Unterteil~najniższa część czegoś, np;Vertiefung~dziura wykopana w ziemi;Tiefpunkt~zły stan psychiki
 dąb|39||Eiche~Quercus L / drzewo lub krzew z rodzaju dębów;Eichenholz~drewno dębu;Eichbaum~drzewo lub krzew z rodzaju dębów
 dąb bezszypułkowy|13||Traubeneiche
 dąb czerwony|38||Roteiche
@@ -11617,7 +11624,7 @@ elastyczność|33||Flexibilität
 elastyczny|31||flexibel~łatwo się przystosowujący / giętki, sprężysty;elastisch~giętki, sprężysty;dehnbar
 elbait|0||Elbait
 elegancja|28||Eleganz
-elegancki|34||elegant;schick;flott
+elegancki|34||schick;elegant;flott
 elegiacki|0||elegisch
 elegijny|0||elegisch
 elektor|22||Kurfürst;Wähler
@@ -12954,6 +12961,7 @@ ginekologiczny|22||gynäkologisch
 ginekolożka|0||Frauenärztin;Gynäkologin
 ginekomastia|17||Gynäkomastie
 ginogeneza|0||Gynogenese
+ginąć|33||umkommen
 gips|31||Gips
 gipsowy|23||Gips
 girlanda|17||Girlande
@@ -13018,7 +13026,7 @@ gmatwanina|12||Durcheinander~coś w natłoku, trudne do ogarnięcia;Gewirr~coś 
 gmatwać|11||verwirren
 gmina|44||Gemeinde;Gemeindeamt
 gminny|31||kommunal;Gemeinde;Kommunal
-gnać|24||rennen~pędzić, spieszyć się, jechać bardzo szybko / szybko biec, by dogonić kogoś lub coś;treiben~popędzać, zaganiać dokądś zwierzęta, rzadziej…;rasen~pędzić, spieszyć się, jechać bardzo szybko;jagen;brausen;antreiben~pospieszać do działania
+gnać|24||treiben~popędzać, zaganiać dokądś zwierzęta, rzadziej…;rennen~pędzić, spieszyć się, jechać bardzo szybko / szybko biec, by dogonić kogoś lub coś;rasen~pędzić, spieszyć się, jechać bardzo szybko;jagen;brausen;antreiben~pospieszać do działania
 gnejs|15||Gneis
 gniadosz|0||Braune
 gniazdko|31||Steckdose
@@ -13064,7 +13072,7 @@ godzina odjazdu|26||Abfahrtszeit
 godzina policyjna|33||Ausgangssperre;Polizeistunde
 godzinowy|20||Stunden-;stündlich
 godzić|31||fügen
-godzić się|31||hinnehmen
+godzić się|31||sich vertragen;hinnehmen
 godło|35||Wappen;Wahrzeichen
 gofr|18||Waffel
 gogle|28||Skibrille
@@ -14452,7 +14460,7 @@ inspektor|39||Inspekteur~stopień oficerski w policji / urzędnik;Inspektor~urz�
 inspicjent|15||Inspizient
 inspiracja|36||Inspiration;Eingebung
 inspirować|26||inspirieren~dostarczać natchnienia / czerpać natchnienie
-instalacja|38||Installation~system urządzeń, przewodów tworzący jakąś… / przestrzenne dzieło sztuki zaaranżowane z…;Anlage~system urządzeń, przewodów tworzący jakąś…
+instalacja|38||Anlage~system urządzeń, przewodów tworzący jakąś…;Installation~system urządzeń, przewodów tworzący jakąś… / przestrzenne dzieło sztuki zaaranżowane z…
 instalacja odgromowa|22||Blitzschutz;Blitzableiter
 instalacja solarna|21||Solaranlage
 instalator|22||Installateur
@@ -14573,7 +14581,7 @@ inwersja termiczna|21||Inversionswetterlage
 inwersyjny|0||invers
 inwestor|36||Investor
 inwestorka|0||Bauherrin
-inwestować|37||investieren;aufwenden
+inwestować|37||investieren;anlegen;aufwenden
 inwestycja|40||Investition;Anlage
 inwokacja|17||Invokation
 inżynier|40||Ingenieur;Ingenieurin
@@ -14669,6 +14677,7 @@ iść do przodu|45||vorwärtskommen
 iść jak po maśle|32||laufen gehen wie am Schnürchen
 iść na barykady|37||auf die Barrikaden gehen
 iść na całość|45||aufs Ganze gehen
+iść naprzód|41||vorgehen
 iść po trupach|30||über Leichen gehen
 iść spać|46||schlafen gehen
 ja|64||Ich~jaźń, jestestwo;ich~pierwsza osoba liczby pojedynczej
@@ -15040,7 +15049,7 @@ jeść obiad|44||zu Mittag essen
 jeść śniadanie|43||frühstücken
 jeździec|33||Reiter;Reitersmann
 jeździectwo|24||Reitsport
-jeździć|44||reiten~poruszać się na grzbiecie konia;fahren~przenosić się z miejsca na miejsce środkiem…
+jeździć|44||fahren~przenosić się z miejsca na miejsce środkiem…;reiten~poruszać się na grzbiecie konia
 jeździć na deskorolce|28||skaten
 jeździć na rolkach|32||bladen;inlinen;inlinern;inlineskaten;rollerbladen
 jeździć na rower|41||Rad fahren
@@ -15437,7 +15446,7 @@ kancelaria adwokacka|26||Anwaltskanzlei;Rechtsanwaltskanzlei;Advokaturbüro;Advo
 kancerofobia|0||Karzinophobie
 kancerogeneza|0||Karzinogenese
 kancerogenny|0||krebserregend
-kanciapa|12||Abstellkammer;Kabuff
+kanciapa|12||Bude;Abstellkammer;Kabuff
 kanciarz|15||Gauner
 kanciasty|19||kantig
 kanclerz|38||Kanzler
@@ -15871,6 +15880,7 @@ kibic|35||Fan
 kibić|12||Taille
 kibuc|21||Kibbuz
 kicać|0||hoppeln
+kicha|30||Mist
 kichać|22||niesen
 kichnięcie|23||Niesen
 kichnąć|20||niesen
@@ -15882,7 +15892,7 @@ kiczowaty|23||kitschig
 kiedy|61||wann~…służący do rozpoczynania zdań podrzędnych… / …służący do tworzenia pytań o czasie jakiegoś…;als~…służący do rozpoczynania zdań podrzędnych…;da;wenn~…służący do tworzenia pytań o czasie jakiegoś…;wo
 kiedy indziej|45||andermal
 kiedykolwiek|48||je;irgendwann;jemals
-kiedyś|55||irgendwann;einmal;je;einst
+kiedyś|55||mal;irgendwann;einmal;je;einst
 kiedyż|19||wann
 kielich|33||Kelch
 kieliszek|35||Glas
@@ -15892,7 +15902,7 @@ kiepska firma|36||Saftladen
 kiepsko|41||schlimm;schlecht;miserabel
 kier|33||Herz
 kiermasz|28||Kirmes
-kierować|40||leiten~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;fahren~sterować pojazdem lub grupą pojazdów;führen~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;steuern~obracać coś w jakimś kierunku;lenken;überweisen;richten~czynić kogoś lub coś adresatem jakiejś…;adressieren
+kierować|40||leiten~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;richten~czynić kogoś lub coś adresatem jakiejś…;fahren~sterować pojazdem lub grupą pojazdów;führen~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;steuern~obracać coś w jakimś kierunku;lenken;überweisen;adressieren
 kierowca|46||Fahrer;Autofahrer;Chauffeur
 kierownica|30||Lenkrad;Steuer
 kierownictwo|37||Geschäftsführung
@@ -15924,6 +15934,8 @@ kij od miotły|28||Besenstiel
 kij od szczotki|31||Besenstiel
 kij w mrowisko|28||ein Stich ins Wespennest
 kijanka|23||Kaulquappe~larwa płazów bezogonowych prowadząca wodny…;Bleuel~narzędzie w postaci kija, deszczułki lub…
+kijek|29||Stock;Skistock
+kijek narciarski|28||Skistock
 kiklop|0||Zyklop
 kiksja|0||Schlangenmaul;Tännelkräuter
 kikut|22||Stumpf;Stummel;Amputationsstumpf
@@ -16200,7 +16212,7 @@ kocanka|10||Strohblume
 kocham Ciebie|51||ich liebe dich
 kocham cię|51||ich liebe dich
 kochanek|34||Liebhaber;Geliebte;Lover;Hausfreund
-kochanie|47||Liebling~służy okazaniu uczucia ukochanej osobie / osoba ukochana;Lieben~darzenie uczuciem miłości;Liebe~darzenie uczuciem miłości
+kochanie|47||Liebling~służy okazaniu uczucia ukochanej osobie / osoba ukochana;Lieben~darzenie uczuciem miłości;Liebe~darzenie uczuciem miłości;Schatz
 kochanka|36||Geliebte;Liebhaberin;Flamme
 kochany|41||geliebt~taki;lieb~taki;Liebe~osoba bliska, darzona miłością
 kochać|44||lieben~odczuwać miłość do kogoś / być w kimś zakochanym;Liebe machen~odbywać stosunek seksualny z kimś
@@ -16286,7 +16298,7 @@ kolczuga|19||Kettenpanzer;Ringelpanzer
 kolczyk|33||Ohrring
 kolebka|27||Wiege
 kolec|27||Dorn;Stachel
-kolega|47||Kollege;Freund;Kamerad
+kolega|47||Kollege;Freund;Kumpel;Kamerad
 kolegialny|16||kollegial
 kolegium|38||Gremium;Kardinalskollegium
 kolej|44||Eisenbahn~środek transportu lądowego wytyczony torem…;Bahn~środek transportu lądowego wytyczony torem…;Reihe~następstwo zdarzeń według ustalonego porządku
@@ -16312,7 +16324,7 @@ kolektywizm|19||Kollektivismus
 kolektywny|20||kollektiv
 kolendra|24||Koriander
 kolendra siewna|19||Koriander
-koleś|45||Fuzzi
+koleś|45||Typ;Kumpel;Kerl;Fuzzi
 koleżanka|41||Freundin~towarzyszka nauki lub zabawy;Kollegin~towarzyszka pracy
 kolia|22||Halskette
 koliber|26||Kolibri
@@ -16429,7 +16441,7 @@ kompleksowość|15||Komplexität
 kompleksowy|27||komplex~tworzący kompleks, należący do kompleksu;ganzheitlich~obejmujący wszystkie elementy, tworząc zwarty…
 komplement|36||Kompliment~grzecznościowa, zwykle przesadna pochwała;Komplement~układ dopełniacza
 komplementariusz|14||Komplementär
-komplet|38||Garnitur
+komplet|38||Set;Garnitur
 kompletny|39||komplett;vollkommen
 kompletować|14||vervollständigen;komplettieren
 komplikacja|23||Komplizierung
@@ -16537,7 +16549,7 @@ koniczyna krwistoczerwona|11||Inkarnatklee
 koniec|55||Ende~chwila, w której jakaś czynność nie jest już… / ostatni fragment, część podłużnego…;Schluss~chwila, w której jakaś czynność nie jest już…;Aus;Spitze~ostatni fragment, część podłużnego…
 koniec linii|48||Zeilenumbruch
 koniec świata|52||Ende der Welt~miejsce bardzo odległe;Weltuntergang~chwila, w której zostanie zniszczona Ziemia,…
-koniecznie|46||auf jeden Fall;durchaus
+koniecznie|46||unbedingt;auf jeden Fall;durchaus
 konieczność|42||Notwendigkeit
 konieczny|37||erforderlich;unerlässlich;nötig;obligatorisch
 konik|32||Hobby;Springer;Steckenpferd;Ross
@@ -16564,7 +16576,7 @@ konkurencyjność|28||Wettbewerbsfähigkeit
 konkurencyjny|30||konkurrenzfähig~mogący swobodnie konkurować w sferze…;Konkurrenz~mający znamiona konkurencji;wettbewerbsfähig~mogący swobodnie konkurować w sferze…
 konkurent|30||Mitbewerber
 konkurować|37||Konkurrenz machen~robić konkurencję, uczestniczyć w…;konkurrieren~robić konkurencję, uczestniczyć w…;im Wettstreit stehen~robić konkurencję, uczestniczyć w…;anhalten~ubiegać się o rękę panny;werben~ubiegać się o rękę panny;wetteifern
-konkurs|47||Ausschreibung~sformalizowana procedura wyboru kandydata na…;Wettbewerb~przedsięwzięcie rozrywkowe, artystyczne lub…
+konkurs|47||Wettbewerb~przedsięwzięcie rozrywkowe, artystyczne lub…;Ausschreibung~sformalizowana procedura wyboru kandydata na…
 konkurs piękności|37||Schönheitswettbewerb
 konno|35||reiten
 konopie|27||Hanf
@@ -16665,6 +16677,7 @@ kontumacja|0||Kontumaz
 kontur|26||Kontur;Umriss
 konturówka|12||Konturenstift
 kontuzja|33||Verletzung;Kontusion;Quetschung
+kontuzjowany|28||verletzt
 kontynent|35||Kontinent;Festland;Erdteil
 kontynentalny|23||kontinental
 kontynuacja|38||Fortsetzung;Fortführung
@@ -16694,7 +16707,7 @@ kopalnia złota|37||Goldmine;Goldbergwerk
 kopalny|16||fossil~zachowany pod ziemią, pochodzący z dawnych… / wydobywany z ziemi jako bogactwo naturalne;versteinert~wydobywany z ziemi jako bogactwo naturalne
 kopara|21||Klappe
 koparka|24||Bagger
-kopać|37||graben~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;buddeln~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;treten~uderzać kogoś / coś nogą;ausheben~wydobywać np;eintreten;baggern;fördern~wydobywać minerały lub płody rolne z ziemi…;zutreten
+kopać|37||graben~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;treten~uderzać kogoś / coś nogą;buddeln~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;ausheben~wydobywać np;eintreten;baggern;fördern~wydobywać minerały lub płody rolne z ziemi…;zutreten
 kopciuszek|32||Hausrotschwanz;Aschenbrödel
 kopcić|19||blaken
 kopenhaski|14||Kopenhagener
@@ -16712,7 +16725,7 @@ kopiarka|18||Kopiergerät
 kopiować|33||kopieren;ablichten
 kopniak|25||Tritt
 kopnięcie|28||Fußtritt;Schlag
-kopnąć|31|kopać|graben~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;buddeln~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;kicken~uderzać kogoś / coś nogą;treten~uderzać kogoś / coś nogą;ausheben~wydobywać np;eintreten;baggern;fördern~wydobywać minerały lub płody rolne z ziemi…
+kopnąć|31|kopać|graben~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;treten~uderzać kogoś / coś nogą;buddeln~wydobywać np / wydobywać minerały lub płody rolne z ziemi…;kicken~uderzać kogoś / coś nogą;ausheben~wydobywać np;eintreten;baggern;fördern~wydobywać minerały lub płody rolne z ziemi…
 kopnąć w kalendarz|30||den Löffel abgeben;ins Gras beißen
 kopolimer|16||Copolymer
 koprolit|0||Koprolith
@@ -17884,7 +17897,7 @@ laseczka|27||Bazille
 lasek|36||Wäldchen;Holz
 laser|36||Laser
 laser azotowy|24||Stickstofflaser
-laska|41||Braut~atrakcyjna, ładna dziewczyna;Blowjob~fellatio;Schwanz~penis;Girl~atrakcyjna, ładna dziewczyna;Mädel~atrakcyjna, ładna dziewczyna;blasen~fellatio;Mieze~atrakcyjna, ładna dziewczyna;Stock~wydłużony przedmiot służący do podpierania się
+laska|41||Stock~wydłużony przedmiot służący do podpierania się;Braut~atrakcyjna, ładna dziewczyna;Blowjob~fellatio;Schwanz~penis;Girl~atrakcyjna, ładna dziewczyna;Mädel~atrakcyjna, ładna dziewczyna;blasen~fellatio;Mieze~atrakcyjna, ładna dziewczyna
 laski|41||lachisch
 lassi|20||Lassi
 lasso|28||Lasso
@@ -17967,7 +17980,7 @@ lejek|26||Trichter
 lejkowaty|10||trichterförmig
 lejkowiec dęty|0||Totentrompete
 lejtnant|18||Leutnant
-lek|43||Arzneimittel;Medizin;Medikament;Lek;Universitätsmedizin
+lek|43||Medikament;Medizin;Arzneimittel;Lek;Universitätsmedizin
 lek antyhistaminowy|10||Antihistaminikum
 lek nasenny|20||Schlafmittel
 lek przeciwcukrzycowy|0||Antidiabetikum
@@ -17977,7 +17990,7 @@ lek przeciwgorączkowy|14||Antifebrile
 lek przeciwhistaminowy|14||Antihistaminikum
 lek przeciwzapalny|20||Antiphlogistikum
 lekarka|35||Ärztin;Arzt
-lekarstwo|38||Arznei;Medizin;Medikament;Arzneimittel;Universitätsmedizin
+lekarstwo|38||Medikament;Medizin;Arznei;Arzneimittel;Universitätsmedizin
 lekarz|48||Arzt;Mediziner
 lekarz chorób kobiecych|36||Frauenarzt
 lekarz weterynarii|34||Tierarzt
@@ -18035,7 +18048,7 @@ lenistwo|36||Faulheit;Müßiggang
 leniuch|23||Faulenzer;Faulpelz;Tagedieb
 leniuchować|16||faulenzen;Däumchen drehen
 leniwiec|25||Faultier
-leniwy|36||faul
+leniwy|36||faul;träge
 leopard|26||Leopard
 lep na muchy|26||Fliegenfänger;Fliegenpapier
 lepianka|15||Lehmhütte
@@ -18801,6 +18814,7 @@ martwica|25||Sinter
 martwicze zapalenie powięzi|17||nekrotisierende Fasziitis
 martwiczy|0||nekrotisch
 martwić|44||sorgen;ängstigen
+martwić się|44||sorgen
 martwy|42||tot;mausetot;mause
 martyrologia|22||Martyrium
 marudzić|31||labern~mówić w sposób rozwlekły i nudny;schwafeln~mówić w sposób rozwlekły i nudny;nörgeln~ukazywać kaprysy i wygłaszać narzekania;mäkeln~ukazywać kaprysy i wygłaszać narzekania;trödeln~robić opieszale
@@ -19199,7 +19213,7 @@ miedza|15||Rain;Feldrain
 miedzianowłosy|0||rot;rothaarig
 miedziany|27||Kupfer~zawierający miedź lub zrobiony z miedzi;kupferig~zawierający miedź lub zrobiony z miedzi;kupferrot~koloru miedzi
 miedź|36||Kupfer
-miejsce|58||Platz~obszar lub punkt w przestrzeni / ranga, pozycja;Ort~obszar lub punkt w przestrzeni;Position~ranga, pozycja;Stelle~obszar lub punkt w przestrzeni;Lage;Sitz;Fleck;Raum~miejsce , niezajęte przez nic, wolne do…
+miejsce|58||Platz~obszar lub punkt w przestrzeni / ranga, pozycja;Ort~obszar lub punkt w przestrzeni;Position~ranga, pozycja;platz;Stelle~obszar lub punkt w przestrzeni;Lage;Sitz;Fleck
 miejsce artykulacji|24||Artikulationsort
 miejsce odbioru|40||Abgabestelle
 miejsce pamięci|48||Gedenkstätte
@@ -19250,7 +19264,7 @@ mieszczanin|21||Bürger;Städter;Stadtbewohner
 mieszczański|22||bürgerlich
 mieszczaństwo|20||Bürgertum
 mieszczuch|18||Städter
-mieszkanie|47||Wohnung;Appartement
+mieszkanie|47||Wohnung;Appartement;Bude
 mieszkaniec|39||Einwohner;Bewohner;Anwohner;Insasse
 mieszkaniec Hesji|21||Hesse
 mieszkaniowy|30||Wohn-;Wohhnung
@@ -20158,6 +20172,7 @@ na dobre i na zle|41||auf Gedeih und Verderb
 na dole|46||unten
 na dolę i niedolę|20||auf Gedeih und Verderb
 na dworze|42||draußen
+na dół|46||runter
 na górze|47||oben
 na głos|51||laut
 na głowę|48||kopfüber
@@ -20250,7 +20265,7 @@ nacisk|42||Druck
 naciskać|34||drücken;treten
 naciągacz|16||Nepp
 naciągaczka|0||Nepp
-naciągać|27||aufziehen~umieszczać coś na czymś lub na kimś,…;ausnutzen~osiągać coś czyimś kosztem;spannen~napinać przez ciągnięcie;ziehen~o płynie nabierać właściwości;prellen~osiągać coś czyimś kosztem;überdehnen;herbeiziehen~przedstawiać pewne sprawy nierzetelnie;betrügen~osiągać coś czyimś kosztem
+naciągać|27||spannen~napinać przez ciągnięcie;aufziehen~umieszczać coś na czymś lub na kimś,…;ausnutzen~osiągać coś czyimś kosztem;ziehen~o płynie nabierać właściwości;prellen~osiągać coś czyimś kosztem;überdehnen;herbeiziehen~przedstawiać pewne sprawy nierzetelnie;betrügen~osiągać coś czyimś kosztem
 naciągnięcie|17||Zerrung
 naciągnąć|28||überdehnen
 nacięcie|27||Schnitt~wykonanie ostrym narzędziem przecięcia… / chirurgiczne przecięcie powłok na pewnym…;Einschnitt~wykonanie ostrym narzędziem przecięcia…;Hieb~rowek, wgłębienie na pilniku;Kerbe~efekt nacięcia
@@ -20459,7 +20474,7 @@ napaść|37|napadać|angreifen
 napaść się|37|paść się|weiden
 napełniać|23||schenken
 napełnić|29|napełniać|schenken
-napinać|21||steifen
+napinać|21||spannen;steifen
 napis|44||Aufschrift;Inschrift
 napisać|48||schreiben
 napisy|43||Untertitel~tekst wyświetlany na ekranie podczas…;Nachspann~lista twórców filmu wyświetlana zwykle na…
@@ -20479,9 +20494,9 @@ napominać|0||zurechtweisen
 nappa|19||Nappa
 naprawa|36||Reparatur
 naprawczy|24||Reparatur
-naprawdę|57||tatsächlich;wirklich
-naprawiać|34||reparieren~likwidować, usuwać uszkodzenia;ausbessern~likwidować, usuwać uszkodzenia;verbessern~polepszać stan czegoś
-naprawić|42|naprawiać|reparieren~likwidować, usuwać uszkodzenia;ausbessern~likwidować, usuwać uszkodzenia;verbessern~polepszać stan czegoś
+naprawdę|57||echt;tatsächlich;wirklich
+naprawiać|34||reparieren~likwidować, usuwać uszkodzenia;richten;ausbessern~likwidować, usuwać uszkodzenia;verbessern~polepszać stan czegoś
+naprawić|42|naprawiać|reparieren~likwidować, usuwać uszkodzenia;richten;ausbessern~likwidować, usuwać uszkodzenia;verbessern~polepszać stan czegoś
 naprzeciw|40||gegenüber;entgegenkommen;gegenüberliegen
 naprzeciwko|39||gegenüber;gegenüberliegen
 naprzemienny|17||alternierend
@@ -20523,7 +20538,7 @@ narkotyk|34||Droge;Rauschgift;Narkotikum
 narkotyna|0||Narkotin
 narkotyzować|0||narkotisieren
 narkoza|21||Narkose
-narobić|32|robić|machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;tun~zajmować się czymś, wykonywać jakąś czynność;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;treiben;abducken
+narobić|32|robić|machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;treiben;tun~zajmować się czymś, wykonywać jakąś czynność;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;abducken
 narodnik|0||Narodniki
 narodowosocjalistyczny|0||nationalsozialistisch
 narodowość|36||Nationalität;Volkszugehörigkeit
@@ -20613,7 +20628,7 @@ native speaker|26||Muttersprachler
 native speakerka|0||Muttersprachlerin;Muttersprachler
 natknąć|31||stoßen
 natomiast|54||hingegen;wiederum
-natrafić|29|trafić|treffen
+natrafić|29|trafić|treffen;finden
 natrzeć uszu|19||den Kopf waschen
 natrętny|22||aufdringlich
 natura|42||Natur~przyroda i wszystko, co w niej zachodzi z…;Wesen;Naturalien~produkty stanowiące środek płatniczy
@@ -20844,7 +20859,7 @@ nie do zniesienia|41||unerträglich
 nie docenić|38||unterschätzen
 nie dziw|35||kein Wunder
 nie dziwota|28||kein Wunder
-nie ma|64||nicht da sein;es gibt kein;weg sein
+nie ma|64||nicht da sein;es gibt kein;weg;weg sein
 nie ma dymu bez ognia|36||muss auch Feuer sein;wo Rauch ist
 nie ma róży bez kolców|27||keine Rose ohne Dornen
 nie ma za co|61||keine Ursache~odpowiedź na „przepraszam” / uprzejma odpowiedź na „dziękuję”;bitte;gern geschehen;nichts zu danken~uprzejma odpowiedź na „dziękuję”
@@ -21307,7 +21322,7 @@ niezachwiany|16||unerschütterlich
 niezadowolenie|36||Unzufriedenheit;Unmut
 niezadowolony|34||unzufrieden
 niezależność|39||Unabhängigkeit
-niezależny|40||selbständig;selbstständig;parteilos
+niezależny|40||unabhängig;selbständig;selbstständig;parteilos
 niezamężna|23||alleinstehend;unverheiratet
 niezapominajka|22||Vergissmeinnicht
 niezapominajka leśna|22||Wald-Vergissmeinnicht
@@ -21678,6 +21693,7 @@ obawiać się|39||sich fürchten
 obcas|28||Absatz;Hacke
 obcesowy|12||nassforsch
 obchodzić|39||feiern~świętować, uczcić jakąś rocznicę, radosne…;umgehen;sich kümmern;begehen;herumgehen~krążyć, chodzić wokół, przechodzić przez…;ablaufen;abgehen
+obchodzić się|39||umgehen
 obchód|25||Rundgang;Visite;Begehung
 obcierać|0||abschürfen
 obcinacz do paznokci|19||Nagelknipser
@@ -21703,7 +21719,7 @@ obecny|46||gegenwärtig~dzisiejszy, teraźniejszy, współczesny;anwesend~osobi�
 obejmować|34||erfassen~rozprzestrzeniać, rozszerzać / o umyśle, pamięci: rozumieć coś, pojmować…;umarmen~otaczać ramionami;fassen~o umyśle, pamięci: rozumieć coś, pojmować…;übernehmen~rozpoczynać sprawowanie funkcji, urzędu,…;umfassen~mieścić w sobie;beinhalten~mieścić w sobie
 obejmować ramieniem|31||umfangen
 obejmować się|34||umarmen
-obejrzeć|47||zuschauen
+obejrzeć|47||ansehen;anschauen;zuschauen
 obejście|30||Anwesen
 obelisk|28||Obelisk
 ober|21||Ober;Kellner
@@ -21726,7 +21742,7 @@ obiecujący|31||Erfolg versprechend;vielversprechend;aussichtsreich
 obiecywać|27||versprechen;zusagen
 obiecywać gruszki na wierzbie|23||Blaue vom Himmel versprechen;das Blaue vom Himmel versprechen
 obieg wody|35||Wasserkreislauf
-obiekt|44||Objekt
+obiekt|44||Objekt;Anlage
 obiektyw|34||Objektiv
 obiektyw zoom|30||Zoomobjektiv
 obiektywizować|0||objektivieren
@@ -22008,7 +22024,7 @@ odcedzić|21||herausfiltern
 odchody|31||Kot
 odchody połogowe|12||Wochenfluss;Lochien
 odchody zwierzęce|28||Losung
-odchodzić|35||abgehen;gehen;abkommen;bröckeln;abschieben;hutschen
+odchodzić|35||weggehen;abgehen;gehen;abkommen;bröckeln;abschieben;hutschen
 odchodzić od zmysłów|32||mit seinem Latein am Ende sein
 odchodzić z wojska|34||abrüsten
 odchrząknąć|0||räuspern
@@ -22072,7 +22088,7 @@ odejdź|35||abschreiten
 odejmowanie|25||Subtraktion
 odejmować|18||subtrahieren;abziehen;abduzieren
 odejście|40||Abgang
-odejść|43||gehen
+odejść|43||weggehen;gehen
 odepchnąć|24||abstoßen
 odetchnąć z ulgą|30||aufatmen
 odfajkować|12||abhaken
@@ -22153,6 +22169,7 @@ odmówić posłuszeństwa|34||im Stich lassen
 odnaleźć|45||finden
 odnawialne źródła energii|32||erneuerbare Energie
 odnawiać|24||renovieren;erneuern
+odniesienie|36||Bezug
 odnieść|41||zurückbringen;davontragen
 odnieść się|41|odnosić się|zutreffen;beziehen
 odnoga|24||Abzweigung
@@ -22368,7 +22385,7 @@ ogień|45||Feuer;Feuerpause
 ogień wielkanocny|32||Osterfeuer
 ogląd|27||Besichtigung;Betrachtung;Bestandsaufnahme
 oglądactwo|12||Voyeurismus
-oglądać|48||betrachten;ansehen;beobachten;anschauen;fernsehen;zuschauen;gucken;besichtigen
+oglądać|48||ansehen;anschauen;betrachten;beobachten;fernsehen;zuschauen;gucken;besichtigen
 oglądać się|48||zurücksehen
 oglądać telewizję|40||fernsehen
 oględziny|29||Obduktion
@@ -22621,7 +22638,7 @@ ombudsmanka|0||Ombudsfrau
 omdlenie|25||Synkope
 omega|36||Omega
 omen|34||Omen
-omijać|34||scheuen;ausweichen
+omijać|34||scheuen;umgehen;ausweichen
 omikron|15||Omikron
 omlet|31||Omelett;Omelette
 omnibus|25||Pferdomnibus;Omnibus
@@ -22794,10 +22811,10 @@ optymizm|35||Optimismus;Zuversicht
 opuchlizna|28||Schwellung;Anschwellung
 opus|33||Opus
 opustoszały|23||einsam
-opuszczać|37||räumen;vernachlässigen;herauslassen
+opuszczać|37||verlassen;räumen;vernachlässigen;herauslassen
 opuszczenie|37||Senkung;Auslassung;Verlassenheit
 opuszczony|34||verlassen~taki / zniszczony wskutek zaniedbania;vernachlässigt~zniszczony wskutek zaniedbania;einsam~taki;menschenleer~zniszczony wskutek zaniedbania
-opuścić|44|opuszczać|auslassen;herauslassen;räumen;vernachlässigen
+opuścić|44||verlassen;auslassen;herauslassen
 opylić|0||verhökern
 opór|42||Widerstand
 opóźniać|23||verzögern;verlangsamen;zurückbleiben;sich verspäten
@@ -22851,7 +22868,7 @@ orgazm|35||Höhepunkt;Orgasmus
 orgia|26||Orgie;Gelage
 orgiastyczny|0||bacchantisch
 orgon|10||Orgon
-orientacja|37||Orientierung;Durchblick
+orientacja|37||Orientierung;Überblick;Durchblick
 orientacja seksualna|34||sexuelle Orientierung;sexuelle Ausrichtung
 orientalistyka|0||Orientalistik
 orientalny|27||orientalisch
@@ -23028,6 +23045,7 @@ osocze|24||Plasma
 osoka aloesowata|0||Krebsschere
 ospa|27||Pocken;Pocke
 ospa wietrzna|23||Windpocken;Varizellen;Windpocke
+ospały|22||träge
 ossikon|0||Ossicon
 ossuarium|18||Beinhaus
 ostaniec|14||Zeugenberg
@@ -23089,8 +23107,8 @@ oszczerstwo|26||Verleumdung;Diffamierung
 oszczędności|43||Ersparnis
 oszczędność|32||Sparsamkeit;Ersparnis
 oszczędny|26||sparsam
-oszczędzać|37||sparen;verschonen;ökonomisieren
-oszczędzić|36|oszczędzać|sparen;ökonomisieren;verschonen
+oszczędzać|37||sparen;schonen;verschonen;ökonomisieren
+oszczędzić|36|oszczędzać|sparen;schonen;ökonomisieren;verschonen
 oszołomić|14||berauschen
 oszpecić|16||verunstalten
 oszukać|38|oszukiwać|betrügen~mówić komuś nieprawdę, kłamać / doprowadzać kogoś do niekorzystnego…;schwindeln~doprowadzać kogoś do niekorzystnego… / celowo i potajemnie nie przestrzegać reguł…;trügen~doprowadzać kogoś do niekorzystnego… / celowo i potajemnie nie przestrzegać reguł…;narren;täuschen;übers Ohr hauen;fangen;hintergehen
@@ -23256,6 +23274,7 @@ ość|22||keit~…tworzący rzeczownik od przymiotnika,…;Granne~ostry, sztywny
 ożaglowanie|14||Segelwerk;Takelwerk
 ożeniony|21||verheiratet
 ożenić|31||verheiraten~dać komuś kobietę za żonę, spowodować…;heiraten~zawrzeć związek małżeński z kobietą
+ożenić się|31||heiraten
 ożywiać|20||wiederbeleben~przywracać do życia;beleben~pobudzać, wywoływać ożywienie
 ożywienie|31||Aufschwung
 ożywić|33|ożywiać|wiederbeleben~przywracać do życia;beleben~pobudzać, wywoływać ożywienie
@@ -23284,7 +23303,7 @@ paczkować|0||abpacken
 padaczka|26||Epilepsie
 padaczkowy|19||epileptisch
 padalec|22||Blindschleiche
-padać|38||fallen~w sposób gwałtowny zmieniać pozycję z…;regnen~o opadach atmosferycznych: opadać na…;schneien~o opadach atmosferycznych: opadać na…;verenden;hageln~o opadach atmosferycznych: opadać na…
+padać|38||regnen~o opadach atmosferycznych: opadać na…;fallen~w sposób gwałtowny zmieniać pozycję z…;schneien~o opadach atmosferycznych: opadać na…;verenden;hageln~o opadach atmosferycznych: opadać na…
 padać jak muchy|35||sterben wie die Fliegen
 paderborneński|0||Paderborner
 padewczyk|0||Paduaner
@@ -23716,7 +23735,7 @@ patronimiczny|0||patronymisch
 patrontasz|0||Patronentasche
 patroszyć|15||ausnehmen
 patrz wyżej|44||siehe oben
-patrzeć|48||schauen;ansehen;gucken
+patrzeć|48||schauen;ansehen;gucken;zugucken
 patrzeć gniewnie|18||anfunkeln
 patrzeć jak cielę na malowane wrota|23||gucken wie ein Schwein ins Uhrwerk;glotzen wie ein abgestochenes Kalb
 patrzeć z góry|46||herabsehen
@@ -24275,7 +24294,7 @@ piętnasty|27||fünfzehnte
 piętnaście|38||fünfzehn
 piętnować|25||anprangern;brandmarken;geißeln
 piętnówka kapustnica|0||Kohleule
-piętro|41||Stockwerk;Stock;Etage;Geschoss;Geschoß;Ebene
+piętro|41||Stock;Stockwerk;Etage;Geschoss;Geschoß;Ebene
 pięć|50||fünf;Fünf
 pięćdziesiąt|40||fünfzig
 pięćdziesiąt osiem|39||achtundfünfzig
@@ -24506,7 +24525,7 @@ po turecku|29||im Schneidersitz;im Kreuzsitz;im Türkensitz
 po tym|63||daran
 po włosku|33||auf Italienisch
 pobawić|36|bawić|sich unterhalten~zajmować kogoś dostarczając mu rozrywki / mieć uciechę, odczuwać radość z powodu…;amüsieren~wprawiać w wesoły humor / mieć uciechę, odczuwać radość z powodu…;spielen~spędzać czas na rozrywkach;feiern~spędzać czas na rozrywkach;belustigen~wprawiać w wesoły humor;erheitern~wprawiać w wesoły humor;weilen~przebywać gdzieś;bespaßen~zajmować kogoś dostarczając mu rozrywki
-pobawić się|36|bawić się|spielen
+pobawić się|36|bawić się|spielen;feiern
 pobiegać|33|biegać|laufen
 pobierać|36||erheben;abrufen
 pobieżny|17||flüchtig
@@ -24884,7 +24903,7 @@ pogoda|45||Wetter
 pogoda ducha|42||Heiterkeit
 pogodowy|26||wetterbedingt
 pogodzić|42|godzić|unter einen Hut bringen;fügen;vereinbaren
-pogodzić się|42|godzić się|hinnehmen
+pogodzić się|42|godzić się|sich vertragen;hinnehmen
 pogorszenie|34||Rückschlag
 pogorzelec|15||Abgebrannter
 pogotowie|38||Bereitschaft~alarm;Krankenwagen~karetka;Rettungswagen~karetka;Alarmbereitschaft~alarm;Rettungsdienst~instytucja pomagająca w krytycznej sytuacji;Bereitschaftsdienst~instytucja pomagająca w krytycznej sytuacji;Bergwacht~instytucja pomagająca w krytycznej sytuacji;medizinisch Notdienst~instytucja pomagająca w krytycznej sytuacji
@@ -24935,7 +24954,7 @@ pojezierze|27||Seenplatte
 pojeździć|33|jeździć|reiten~poruszać się na grzbiecie konia;fahren~przenosić się z miejsca na miejsce środkiem…
 pojmować|25||verstehen
 pojutrze|36||übermorgen
-pojąć|40|pojmować|verstehen
+pojąć|40||fassen
 pojęcie|45||Begriff;Durchblick
 pojęciowy|18||gedanklich
 pojętny|18||gelehrig
@@ -24947,7 +24966,7 @@ pokarmowy|30||gastral
 pokazać|49|pokazywać|zeigen;herumzeigen;vorspielen
 pokazywać|41||zeigen;herumzeigen
 poker|34||Poker
-pokierować|31|kierować|leiten~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;fahren~sterować pojazdem lub grupą pojazdów;führen~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;steuern~obracać coś w jakimś kierunku;lenken;überweisen;richten~czynić kogoś lub coś adresatem jakiejś…;adressieren
+pokierować|31|kierować|leiten~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;richten~czynić kogoś lub coś adresatem jakiejś…;fahren~sterować pojazdem lub grupą pojazdów;führen~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;steuern~obracać coś w jakimś kierunku;lenken;überweisen;adressieren
 pokląskwa|0||Braunkehlchen
 pokochać|34|kochać|lieben~odczuwać miłość do kogoś / być w kimś zakochanym;Liebe machen~odbywać stosunek seksualny z kimś
 pokoik|27||Stube
@@ -25176,7 +25195,7 @@ pomylić się|37|mylić się|irregehen;versehen
 pomysł|53||Idee;Gedanke;Einfall
 pomysłowy|32||findig
 pomyłka|39||Irrtum
-pomyśleć|45||nachdenken
+pomyśleć|45||denken;nachdenken
 pomyślność|29||Wohlergehen;Wohlstand
 pomyślny|26||gut;zufriedenstellend;zufrieden stellend
 pomóc|52||helfen
@@ -25214,7 +25233,7 @@ pop-music|39||Popmusik
 popadać|30||verfallen~znaleźć się w trudnym położeniu;geraten~zostać opanowanym przez negatywne uczucia
 popadia|0||Popenfrau
 poparzenie|20||Verbrennung;Brandwunde
-popatrzeć|40|patrzeć|schauen;ansehen;gucken
+popatrzeć|40|patrzeć|schauen;ansehen;gucken;zugucken
 popatrzeć gniewnie|18||anfunkeln
 popaść|30|popadać|verfallen~znaleźć się w trudnym położeniu;geraten~zostać opanowanym przez negatywne uczucia;begeben
 popaść się|30|paść się|weiden
@@ -25254,7 +25273,7 @@ poprawność|35||Richtigkeit;Korrektheit
 poprawność polityczna|35||politische Korrektheit
 poprawny|34||korrekt
 poprać|0||waschen
-poprosić|41|prosić|bitten~zwracać się uprzejmie do kogoś w celu…;auffordern;anklopfen;ferkeln~o świni: rodzić prosięta
+poprosić|41|prosić|bitten;anklopfen
 poprowadzić|36||führen~pójść z kimś lub czymś wyznaczając trasę…;leiten~zająć się przewodniczeniem czegoś;lenken~zająć się kierowaniem pojazdem;zeichnen~narysować linię
 poprzeczka|30||Latte
 poprzeczny|26||quer
@@ -25299,7 +25318,7 @@ poriomania|0||Poriomanie
 pornografia|34||Pornografie;Pornographie
 pornograficzny|26||pornographisch;pornografisch
 pornokracja|0||Pornokratie;Mätressenherrschaft
-porobić|31|robić|machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;tun~zajmować się czymś, wykonywać jakąś czynność;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;treiben;abducken
+porobić|31|robić|machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;treiben;tun~zajmować się czymś, wykonywać jakąś czynność;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;abducken
 porodówka|16||Entbindungsstation;Kreißsaal
 poronienie|27||Fehlgeburt;Abtreibung;Abort;Abgang
 poronić|11||Fehlgeburt haben
@@ -25406,7 +25425,7 @@ postanowienie|38||Beschluss
 postanowienie sądu|38||Gerichtsbeschluss
 postapokaliptyczny|16||post-apocalyptisch
 postarać|38|starać|bemühen;suchen
-postarać się|38|starać się|nicht zu~przykładać się do czegoś, być gorliwym;bemühen sein~przykładać się do czegoś, być gorliwym;um bemühen~zabiegać o coś, dążyć do otrzymania czegoś
+postarać się|38|starać się|nicht zu~przykładać się do czegoś, być gorliwym;bemühen sein~przykładać się do czegoś, być gorliwym;um bemühen~zabiegać o coś, dążyć do otrzymania czegoś;versuchen;bemühen
 postaw|41||Kern
 postawa|41||Haltung;Statur
 postawić|44||stellen;wetten;hinstellen;setzen;aufklappen
@@ -25432,7 +25451,7 @@ postęp|42||Fortschritt
 postępowanie|43||Verfahren~określony prawem uporządkowany ciąg czynności…;Verhalten~od postępować;Vorgehen;Verhaltung~od postępować
 postępowanie adhezyjne|17||Adhäsionsprozess;Adhäsionsverfahren;Anhangsverfahren;Anschlussverfahren
 postępowanie fair play|38||Fairness
-postępować|38||handeln;fortschreiten;vorgehen
+postępować|38||vorgehen;handeln;fortschreiten
 postępowy|31||fortschrittlich
 posunąć się do przodu|34||aufrücken
 posuwać się do przodu|30||aufrücken
@@ -25481,7 +25500,7 @@ potakiwacz|0||Jasager
 potamologia|0||Potamologie
 potas|29||Kalium
 potaż|12||Pottasche
-potem|56||dann;anschließend;darauf;hinterher;nachher;danach;daraufhin;sodann
+potem|56||dann;danach;später;anschließend;darauf;hinterher;nachher;daraufhin
 potencjalny|35||potentiell;potenziell
 potencjał|43||Potential~miara energii potrzebnej do przeniesienia… / tkwiący w kimś lub czymś zasób możliwości;Potenzial~tkwiący w kimś lub czymś zasób możliwości;Leistungsfähigkeit~tkwiący w kimś lub czymś zasób możliwości
 potencjometr|17||Potenziometer
@@ -25494,7 +25513,7 @@ potomek|32||Nachkomme;Enkel;Nachfahre;Abkömmling
 potomstwo|36||Nachkommen;Nachwuchs;Nachkommenschaft
 potop|34||Sintflut;Flut
 potrafić|31|trafić|können
-potraktować|36|traktować|behandeln;umgehen;begegnen;handeln
+potraktować|36|traktować|umgehen;behandeln;begegnen;handeln
 potraktować kogoś chłodno|33||jemandem die kalte Schulter zeigen
 potrawa|34||Gericht;Speise
 potrawa rybna|27||Fischgericht
@@ -25643,7 +25662,7 @@ pozbierać|34|zbierać|sammeln;ernten;zusammensparen
 pozbywać|31||loswerden;begleichen
 pozbywać się|31||los
 pozbyć|44|pozbywać|loswerden;begleichen
-pozbyć się|44|pozbywać się|los
+pozbyć się|44|pozbywać się|loswerden
 pozdrawiać|21||grüßen
 pozdrowienie|29||Gruß;Begrüßung
 pozdrowić|31|pozdrawiać|grüßen
@@ -25716,7 +25735,7 @@ położny|0||Hebamme
 położony|43||gelegen~znajdujący się, usytuowany w danym miejscu;legen~położyć;befindlich
 położyć|41||legen;hinlegen
 położyć kres|36||Garaus
-południe|46||Mittag~chwila, kiedy Słońce jest najwyżej nad… / kierunek wskazywany przez lewą rękę przy…;Süden~kierunek wskazywany przez lewą rękę przy…;Süd;Mittagsstunde
+południe|46||Süden~kierunek wskazywany przez lewą rękę przy…;Mittag~chwila, kiedy Słońce jest najwyżej nad… / kierunek wskazywany przez lewą rękę przy…;Süd;Mittagsstunde
 południk|22||Meridian
 południk zerowy|21||Nullmeridian
 południowa Europa|41||Südeuropa
@@ -25865,7 +25884,7 @@ prawdopodobnie|52||wahrscheinlich;vermutlich
 prawdopodobny|34||wahrscheinlich;vermutlich;voraussichtlich
 prawdziwie|41||echt
 prawdziwość|35||Authentizität;Echtheit
-prawdziwy|48||wirklich~rzeczywisty;wahr~zgodny z prawdą / rzeczywisty
+prawdziwy|48||wahr~zgodny z prawdą / rzeczywisty;wirklich~rzeczywisty;echt
 prawicowy|35||rechts
 prawidło|15||Regel~zasada, przepis, norma zapewniająca…;Schuhspanner~przyrząd służący do utrzymywania pierwotnego…
 prawidłowo|42||richtig
@@ -25924,6 +25943,7 @@ precesja|12||Präzession
 precyzja|32||Präzision;Genauigkeit;Akkuratesse
 precyzować|18||klar werden~stawać się dokładnie określonym;präzisieren~określać dokładnie, z precyzją
 precyzyjny|30||präzise
+precz|40||weg
 predylekcja|0||Vorliebe
 predyspozycje|33||Veranlagung
 preeklampsja|0||Präeklampsie
@@ -26136,7 +26156,7 @@ prostak|31||Tor;Abderit
 prostata|22||Prostata;Vorsteherdrüse
 prostatektomia|12||Prostatektomie
 prostnica|0||Rektum
-prosto|46||geradeaus~w prostej linii;aufrecht~równo pionowo, bez przekrzywień i pochylania…;von~w prostej linii;gerade~równo pionowo, bez przekrzywień i pochylania…;einfach~w nieskomplikowany sposób
+prosto|46||geradeaus~w prostej linii;gerade~równo pionowo, bez przekrzywień i pochylania…;aufrecht~równo pionowo, bez przekrzywień i pochylania…;von~w prostej linii;einfach~w nieskomplikowany sposób
 prostoduszny|16||bieder;blauäugig
 prostokąt|28||Rechteck
 prostokątny|29||rechteckig;rechtwinklig
@@ -26254,7 +26274,7 @@ przechadzać się|21||spazieren;schlendern
 przechadzka|23||Spaziergang
 przechodni|26||transitiv
 przechodzień|28||Passant
-przechodzić|39||über gehen~przekraczać coś w poprzek;passieren;durchmachen~przeżywać coś;gehen~być przekazywanym, krążyć między obiektami…;führen~o linii, szosie, szlaku: znajdować się;vorbeigehen~mijać określone obiekty;übergehen~zmieniać stan;sich verlaufen~o linii, szosie, szlaku: znajdować się
+przechodzić|39||durchgehen;überqueren~przebywać jakąś drogę;über gehen~przekraczać coś w poprzek;passieren;durchmachen~przeżywać coś;gehen~być przekazywanym, krążyć między obiektami…;führen~o linii, szosie, szlaku: znajdować się;vorbeigehen~mijać określone obiekty
 przechodzić na emeryturę|38||pensionieren
 przechodzić przez|39||überqueren
 przechowywać|34||aufbewahren;aufheben
@@ -26277,7 +26297,7 @@ przeciwdziałanie|33||Gegenwirkung
 przeciwgorączkowy|14||fiebersenkend;antipyretisch
 przeciwgrypowy|0||Anti-Grippe
 przeciwhistaminowy|14||Antihistamin
-przeciwieństwo|34||Gegenteil;Gegensatz
+przeciwieństwo|34||Gegensatz;Gegenteil
 przeciwko|53||gegen
 przeciwko temu|52||dagegen
 przeciwnik|39||Gegner;Widersacher
@@ -26383,7 +26403,7 @@ przeganiać|16||abtreiben
 przegapić|36||verpassen;übersehen;versäumen
 przeginać|19||durchbiegen
 przegiąć|14||durchbiegen
-przegląd|43||Übersicht;Durchsicht
+przegląd|43||Überblick;Übersicht;Durchsicht
 przeglądarka|31||Browser
 przeglądać|37||sichten
 przegonić|28||verscheuchen
@@ -26415,12 +26435,12 @@ przejście|44||Übergang;Gang
 przejście dla pieszych|39||Fußgängerübergang;Zebrastreifen;Fußgängerüberweg
 przejście graniczne|34||Grenzübergang
 przejściowy|35||vorübergehend;vergänglich
-przejść|47|przechodzić|über gehen~przekraczać coś w poprzek;passieren;durchmachen~przeżywać coś;gehen~być przekazywanym, krążyć między obiektami…;führen~o linii, szosie, szlaku: znajdować się;durchqueren;vorbeigehen~mijać określone obiekty;übergehen~zmieniać stan
+przejść|47||durchgehen;überqueren;durchqueren
 przejść do historii|46||Geschichte schreiben;in die Geschichte eingehen
 przejść na emeryturę|42||pensionieren
 przejść przez|47||überqueren
 przekaz|43||Überweisung~pieniądze wysłane poprzez pocztę lub bank / wysłanie pieniędzy poprzez pocztę lub bank;Geldüberweisung~pieniądze wysłane poprzez pocztę lub bank / wysłanie pieniędzy poprzez pocztę lub bank;Übertragung~przesył, przekazanie czegoś
-przekazać|45|przekazywać|weiterleiten;übergeben;vermitteln;spenden;überbringen;überliefern;ausfolgen;tradieren
+przekazać|45||übergeben;spenden;weiterleiten;ausfolgen;ausrichten
 przekazywać|36||übergeben;vermitteln;weiterleiten;überbringen;überliefern;tradieren
 przekaźnik|31||Relais
 przekaźnik Buchholtza|0||Buchholtzrelais;Buchholtzschutzrelais
@@ -26432,6 +26452,7 @@ przeklęty|31||verdammt;verflucht
 przekomarzać|14||necken
 przekomarzać się|14||flachsen
 przekonanie|43||Überzeugung;Erkenntnis;Gesinnung;Zuversicht
+przekonany|43||überzeugt
 przekonać|46|przekonywać|überzeugen~zmieniać czyjś stosunek do czegoś przez… / zmieniać swój stosunek do czegoś,…;umstimmen
 przekonać się|46|przekonywać się|überzeugen
 przekonujący|32||eindringlich
@@ -26610,7 +26631,9 @@ przesadnie|34||überzogen;überflüssig;übertrieben
 przesadny|22||übertrieben;exorbitant
 przesadzać|30||übertreiben~przedstawiać coś poważniejszym, większym, niż…;verpflanzen~wykopywać roślinę z ziemi lub wyjmować z…;umpflanzen~wykopywać roślinę z ziemi lub wyjmować z…;umsetzen~kazać komuś, aby siadł w innym miejscu;überreagieren;übersetzen~kazać komuś, aby siadł w innym miejscu;outrieren;überspitzen
 przesadzić|29|przesadzać|umsetzen~kazać komuś, aby siadł w innym miejscu;übertreiben~przedstawiać coś poważniejszym, większym, niż…;überspitzen;verpflanzen~wykopywać roślinę z ziemi lub wyjmować z…;umpflanzen~wykopywać roślinę z ziemi lub wyjmować z…;überreagieren;übersetzen~kazać komuś, aby siadł w innym miejscu;outrieren
+przesiadanie się|12||Umsteigen
 przesiadać się|23||umsteigen
+przesiadka|28||Umsteigen;Umstieg
 przesiedleniec|0||Umsiedler
 przesieka|17||Schneise
 przesilenie|29||Sonnenwende;Solstitium
@@ -26812,7 +26835,9 @@ przycinać|21||zurückschneiden;auslichten;zurechtschneiden
 przycisk|40||Taste
 przyciągający|19||sexy
 przyciąganie|30||Gravitation
+przyciągać|30||anziehen
 przyciągać uwagę|30||auffallen
+przyciągnąć|37|przyciągać|anziehen
 przyciąć|28||zurückschneiden;auslichten
 przyczajony|25||getarnt;maskiert;lauernd
 przyczepa|32||Anhänger
@@ -26837,7 +26862,7 @@ przydomek|35||Spitzname;Beiname
 przydomowy|17||an Haus liegen
 przydzielać|20||zuteilen~kierować kogoś gdzieś do pracy na dane… / oddawać w posiadanie albo użytkowanie;vergeben;zuordnen;zuweisen~oddawać w posiadanie albo użytkowanie;berufen
 przyfastrygowywać|0||anheften
-przyglądać się|35||zuschauen
+przyglądać się|35||zugucken;zuschauen
 przygnębiać|10||grämen
 przygnębienie|25||Niedergeschlagenheit;Bedrücktheit
 przygnębiony|24||deprimiert;bedrückt
@@ -26877,10 +26902,10 @@ przyjmować|40||annehmen~akceptować wizytę/rozmowę / odbierać coś;akzeptier
 przyjmować za dobrą monetę|33||für bare Münze nehmen
 przyjrzeć|41||ansehen
 przyjąć|45|przyjmować|annehmen~akceptować wizytę/rozmowę / odbierać coś;entgegennehmen;akzeptieren~akceptować wizytę/rozmowę;aufnehmen;einnehmen~o lekach: zażywać
-przyjęcie|45||Empfang~od przyjąć / uroczysty posiłek dla gości, zorganizowany na…;Annahme~od przyjąć;Einnahme
+przyjęcie|45||Annahme~od przyjąć;Empfang~od przyjąć / uroczysty posiłek dla gości, zorganizowany na…;Einnahme
 przyjęcie urodzinowe|34||Geburtstagsfeier
 przyjęty|41||gang und gäbe
-przyjść|43|przychodzić|kommen;dazukommen
+przyjść|43|przychodzić|kommen;vorbeikommen;dazukommen
 przykazanie|32||Gebot
 przykleić|31||ankleben~przytwierdzić klejem;aufdrängen~narzucić komuś swoje towarzystwo;festkleben~ulec przylepieniu, przylgnięciu do czegoś;hängen~ulec przylepieniu, przylgnięciu do czegoś;haften~ulec przylepieniu, przylgnięciu do czegoś
 przyklejać|24||ankleben~umocowywać coś przy pomocy kleju lub taśmy…;aufdrängen~narzucać komuś własne towarzystwo;hängen~ulegać przyczepieniu do czegoś lub kogoś;festkleben~ulegać przyczepieniu do czegoś lub kogoś;haften~ulegać przyczepieniu do czegoś lub kogoś
@@ -26955,7 +26980,7 @@ przyprostokątna|0||Kathete
 przypuszczalnie|38||vermutlich
 przypuszczalny|20||vermutlich;voraussichtlich;mutmaßlich;vermeintlich;vermutet;geschätzt;präsumtiv
 przypuszczać|36||vermuten
-przypuszczenie|34||Annahme;Mutmaßung;Vermutung
+przypuszczenie|34||Annahme;Vermutung;Mutmaßung
 przypływ|34||Flut
 przyroda|37||Natur
 przyrodniczy|31||naturwissenschaftlich
@@ -27005,6 +27030,7 @@ przyszły|42||künftig~ten;zukünftig~ten;demnächst~następny, bliski w czasie;
 przysłaniać|12||abdecken
 przysłona|19||Diaphragma;Pessar;Blende;Zwerchfell
 przysłowie|35||Sprichwort;Denkspruch
+przysłuchiwać się|21||zuhören
 przysługa|22||Gefallen
 przysługiwać|24||zustehen
 przysłówek|20||Adverb;Umstandswort
@@ -27361,7 +27387,7 @@ półton|0||Halbton~najmniejsza odległość między dwoma dźwiękami…;Nuance
 półtora|41||eineinhalb;anderthalb
 półwysep|33||Halbinsel
 półwytrawny|0||halbtrocken
-później|56||spät dann;im Nachhinein;sodann
+później|56||später;spät dann;im Nachhinein;sodann
 późno|47||spät
 późny|30||spät
 późny kapitalizm|28||Spätkapitalismus
@@ -27379,7 +27405,7 @@ pędrak|15||Engerling;Knirps
 pędzel|28||Pinsel
 pędzel do golenia|27||Rasierpinsel
 pędzelek|25||Haarbüschel
-pędzić|27||rennen;jagen;brausen
+pędzić|27||rennen;treiben;jagen;brausen
 pękać|28||bersten;kalben
 pęknięcie|33||Sprung
 pęknąć|27||bersten
@@ -27610,7 +27636,7 @@ ranić|31||verletzen;verwunden;versehren
 rankiem|37||morgens
 ranna|33||Verletzte
 rannik|0||Winterling
-ranny|42||Verletzte
+ranny|42||verletzt;Verletzte
 ranny ptaszek|33||Frühaufsteher
 rano|52||morgens;früh;Morgen~wczesna pora dnia;frühmorgens~wcześnie w ciągu dnia
 ransomware|24||Erpressungssoftware
@@ -27654,7 +27680,7 @@ ratyzbończyk|0||Regensburger
 ratyzboński|0||Regensburger
 raz|58||mal;Mal;einmal
 raz-dwa|55||zack
-razem|58||zusammen;gemeinsam
+razem|58||zusammen;gemeinsam;miteinander
 razić|24||beleidigen
 razówka|0||Vollkornmehl
 rażący|22||krass
@@ -27948,7 +27974,7 @@ robaczek świętojański|18||Glühwürmchen;Leuchtkäfer
 robaczywy|0||madig;wurmstichig
 robak|34||Wurm;Insekt
 robinia|20||Robinie;Akazie
-robić|54||machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;tun~zajmować się czymś, wykonywać jakąś czynność;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;treiben;abducken
+robić|54||machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;treiben;tun~zajmować się czymś, wykonywać jakąś czynność;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;abducken
 robić dobrą minę do złej gry|36||gute Miene zum bösen Spiel machen
 robić gwiazdę|39||Rad schlagen
 robić komuś awanse|29||jemandem Avancen machen
@@ -28218,7 +28244,7 @@ rozkopać|14||aufgraben
 rozkopywać|14||aufgraben
 rozkoszny|25||herzig
 rozkoszować|31||ergötzen;genießen
-rozkoszować się|31||verlustieren
+rozkoszować się|31||genießen;verlustieren
 rozkoszować się czymś|31||genießen
 rozkręcać|23||anleiern
 rozkręcić|32|rozkręcać|anleiern
@@ -28891,7 +28917,7 @@ samoocena|30||Selbsteinschätzung
 samookaleczenie|19||Selbstverstümmelung
 samookreślenie|14||Autonomie
 samoopalacz|22||Selbstbräuner
-samopoczucie|38||Befinden;Verfassung
+samopoczucie|38||Verfassung;Befinden
 samorządowy|27||Kommunal-;Selbstverwaltungs-
 samorództwo|0||Abiogenesis
 samosa|14||Samosa
@@ -29185,7 +29211,8 @@ serwis|46||Service;Aufschlag
 serwis internetowy|42||Website
 serwować|27||servieren;aufschlagen
 serwus|22||servus
-sesja|43||Prüfungsperiode
+sesja|43||Prüfungsphase;Sitzung;Prüfungsperiode
+sesja egzaminacyjna|18||Prüfungsphase
 sesja zdjęciowa|33||Fotoshooting;Shooting;Fototermin
 sesterc|0||Sesterz
 seszelski|0||seychellisch
@@ -29241,6 +29268,7 @@ siatsu|0||Shiatsu
 siać|31||säen
 sidło|12||Schlinge
 siebie|58||sich;mich;dich;uns;euch
+siebie nawzajem|45||einander
 sieciówka|19||Kettenladen
 sieczka|22||Häcksel
 siedem|48||sieben;Sieben
@@ -29465,7 +29493,7 @@ skeleton|18||Skeleton
 skeumorfizm|0||Skeuomorphismus
 skiba|30||Scholle;Stulle
 skierowanie|36||Einweisung
-skierować|36|kierować|leiten~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;fahren~sterować pojazdem lub grupą pojazdów;führen~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;richten~czynić kogoś lub coś adresatem jakiejś…;überweisen;steuern~obracać coś w jakimś kierunku;lenken;adressieren
+skierować|36|kierować|richten~czynić kogoś lub coś adresatem jakiejś…;leiten~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;fahren~sterować pojazdem lub grupą pojazdów;führen~udzielać wskazówek, zawierać wskazówki / wydawać komuś polecenia;überweisen;steuern~obracać coś w jakimś kierunku;lenken;adressieren
 skinhead|23||Skinhead
 skinienie|23||Nicken
 skinąć|11||winten;nicken
@@ -29550,7 +29578,7 @@ skowronek borowy|22||Heidelerche
 skowronek zwyczajny|29||Feldlerche
 skowyczeć|0||winseln
 skończony|36||voll;abgeschlossen
-skończyć|45|kończyć|beenden;enden
+skończyć|45||beenden;fertig machen;aufhören
 skończyć się|45|kończyć się|alle
 skośny|23||schräg
 skracać|26||verkürzen
@@ -29747,7 +29775,7 @@ snoza|0||Speiler
 snycerstwo|13||Holzschnitzerei
 snycerz|13||Schnitzer
 sobek|20||Egoist
-sobie|63||sich
+sobie|63||sich;einander
 sobkostwo|0||Egoismus;Selbstsucht
 sobota|41||Samstag;Sonnabend;Sabbat
 sobowtór|31||Doppelgänger;Doppelgängerin
@@ -29995,6 +30023,7 @@ spodenki|36||klein Hose~małe spodnie, małego rozmiaru;Höschen~małe spodnie, 
 spodnie|45||Hose;Beinkleid
 spodobać się|33|podobać się|gefallen
 spodziewać|45|podziewać|abbleiben
+spodziewać się|45||erwarten
 spoglądać|31||schauen;blicken;anblicken
 spoiwo|24||Bindemittel
 spojrzenie|43||Blick
@@ -30071,11 +30100,11 @@ sprawa|52||Angelegenheit;Sache
 sprawca|39||Täter;Anstifter
 sprawczość|18||Handlungsfähigkeit;Handlungsmacht;Handlungsvermögen
 sprawdzalny|0||nachweisbar;verifizierbar
-sprawdzać|40||überprüfen;prüfen;kontrollieren;inspizieren;revidieren
+sprawdzać|40||überprüfen;prüfen;kontrollieren;nachschauen;inspizieren;revidieren
 sprawdzać się|40||bewähren
 sprawdzenie|37||Überprüfung;Kontrolle;Prüfung
 sprawdzian|36||Klassenarbeit
-sprawdzić|48||nachgucken
+sprawdzić|48||prüfen;nachschauen;überprüfen;nachgucken
 sprawdzić się|48|sprawdzać się|bewähren
 sprawiać|37||bereiten~powodować, by coś się stało;verursachen~powodować, by coś się stało;besorgen~kupować;zufügen
 sprawiać wrażenie|37||anfühlen
@@ -30261,7 +30290,7 @@ stalinowski|26||stalinistisch
 stalker|28||Stalker;Verfolger
 stalówka|16||Federspitze;Feder
 stamtąd|43||daher
-stan|52||Zustand~odrębna jednostka administracyjna niektórych… / sytuacja, stopień czegoś, poziom sprawności w…;Stand~sytuacja, stopień czegoś, poziom sprawności w…;Staat~odrębna jednostka administracyjna niektórych…;Sachverhalt
+stan|52||Zustand~odrębna jednostka administracyjna niektórych… / sytuacja, stopień czegoś, poziom sprawności w…;Stand~sytuacja, stopień czegoś, poziom sprawności w…;Verfassung;Staat~odrębna jednostka administracyjna niektórych…;Sachverhalt
 stan cywilny|37||Familienstand
 stan gotowości|38||Einsatzbereitschaft
 stan rzeczy|50||Sachstand
@@ -30291,7 +30320,7 @@ staranność|20||Sorgfalt;Genauigkeit;Akkuratesse
 staranny|20||sorgfältig;achtsam
 staranować|20||rammen
 starać|40||bemühen;suchen
-starać się|40||nicht zu~przykładać się do czegoś, być gorliwym;bemühen sein~przykładać się do czegoś, być gorliwym;um bemühen~zabiegać o coś, dążyć do otrzymania czegoś
+starać się|40||bemühen;versuchen;nicht zu~przykładać się do czegoś, być gorliwym;bemühen sein~przykładać się do czegoś, być gorliwym;um bemühen~zabiegać o coś, dążyć do otrzymania czegoś
 starać się o czyjeś względy|33||umwerben
 starać się o rękę|40||freien
 starcie|42||Gefecht
@@ -30330,6 +30359,7 @@ starożytny|32||antik;altertümlich
 starożytny słowiański|29||altslawisch
 starsza epoka kamienia|34||Altsteinzeit
 starszawy|0||ältlich
+starszy|45||älter
 starszy posterunkowy|28||Polizeihauptmeister
 start|46||Start
 start-up|43||Start-up
@@ -30505,7 +30535,7 @@ stożek|28||Kegel
 strach|47||Angst~uczucie niepokoju, lęku przed czymś, co może…;Furcht~uczucie niepokoju, lęku przed czymś, co może…;Vogelscheuche~kukła uformowana ze starych ubrań, służąca do…;Schrecken;Bange~uczucie niepokoju, lęku przed czymś, co może…;Schreck
 strach na wróble|30||Vogelscheuche
 strachliwy|20||scheu;ängstlich
-stracić|43|tracić|verlieren;nadeln;einbüßen
+stracić|43|tracić|verlieren;nadeln
 stracić rozum|39||den Verstand verlieren;um den Verstand kommen
 stragan|25||Bude
 strajk|41||Streik~dobrowolny i zbiorowy protest pracowników;Strike~w kręglach: zbicie wszystkich kręgli za…;Ausstand~dobrowolny i zbiorowy protest pracowników
@@ -30518,7 +30548,7 @@ stras|12||Strass
 straszliwie|32||furchtbar~wywołując strach;schrecklich~w znacznej mierze;entsetzlich~wywołując strach
 straszliwy|29||fürchterlich~bardzo zły, kiepski;furchtbar~coś bardzo strasznego, przerażającego;schrecklich~coś bardzo strasznego, przerażającego
 strasznie|49||schrecklich;furchtbar;tierisch
-straszny|42||schrecklich;furchtbar;beängstigend;abominabel;horrend
+straszny|42||schrecklich;schlimm;furchtbar;beängstigend;abominabel;horrend
 straszyk|0||Gespenstschrecke
 straszyć|36||erschrecken;ängstigen
 strata|42||Verlust;Einbuße
@@ -30640,7 +30670,7 @@ stręczycielstwo|16||Kuppelei
 strętwa|0||Zitteraal
 student|42||student;Studierende;Student
 studentka|35||Studentin
-studia|50||Studien~dyscyplina badań naukowych;Studium~kształcenie się na uczelni wyższej,…
+studia|50||Studium~kształcenie się na uczelni wyższej,…;Studien~dyscyplina badań naukowych
 studia prawnicze|36||Jurastudium
 studio filmowe|38||Filmstudio
 studio nagraniowe|24||Tonstudio
@@ -30774,7 +30804,7 @@ sumienność|18||Gewissenhaftigkeit;Akribie
 sumienny|23||gewissenhaft
 sumo|30||Sumo
 sumować|14||summieren~dodawać, podliczać;zusammenfassen~osiągać kwintesencję;verallgemeinern~uogólniać
-super|52||super~wspaniały, świetny, doskonały / wspaniale, świetnie, doskonale;cool
+super|52||super~wspaniały, świetny, doskonały / wspaniale, świetnie, doskonale;geil;cool
 supergromada|0||Superhaufen
 superksiężyc|11||Supervollmond
 superlatyw|0||Superlativ
@@ -31006,6 +31036,7 @@ szal jedwabny|26||Seidenschal
 szalej jadowity|23||Wasserschierling
 szalet|20||Chalet
 szaleć|33||toben;rotieren
+szaleństwo|41||Wahnsinn
 szalik|34||Schal
 szalka|15||Waagschale;Schale
 szalony|39||verrückt;irre;wahnsinnig;aberwitzig
@@ -32163,7 +32194,7 @@ toledański|0||Toledaner
 tolerancja|39||Toleranz
 tolerancyjny|33||tolerant
 tolerowanie|26||Duldung
-tolerować|37||dulden;tolerieren;sich vertragen
+tolerować|37||sich vertragen;dulden;tolerieren
 toluen|19||Toluol
 tom|47||Band
 tomahawk|23||Tomahawk
@@ -32263,7 +32294,7 @@ tradytor|14||Traditor
 trafiać|31||treffen
 trafienie|34||Treffer
 trafika|14||Trafik;Tabakladen
-trafić|43||treffen
+trafić|43||treffen;finden
 trafić w sedno|36||ins Schwarze treffen
 trafny|30||träf
 tragarz|21||Träger;Kran
@@ -32282,7 +32313,7 @@ traktor|32||Traktor;Trecker
 traktorzysta|19||Traktorist
 traktorzystka|0||Traktoristin
 traktowanie|41||Behandlung;Umgang
-traktować|43||behandeln;umgehen;begegnen;handeln
+traktować|43||umgehen;behandeln;begegnen;handeln
 traktura|0||Traktur
 tralka|12||Baluster
 tram|25||Tram
@@ -32432,7 +32463,7 @@ troska|36||Sorge;Kummer
 troskliwie|24||sorgsam
 troskliwość|20||Fürsorglichkeit
 troszczyć|32||sorgen
-troszczyć się|32||sorgen
+troszczyć się|32||sorgen;sich kümmern
 troszeczkę|38||ein klein wenig;bisschen
 trotuar|0||Trottoir
 troć|19||Forelle
@@ -32625,6 +32656,7 @@ trzykrotnie|37||dreimal;dreifach
 trzylatek|22||Dreijährige
 trzylatka|20||Dreijährige
 trzyletni|28||dreijährig
+trzymający w napięciu|30||spannend
 trzymać|46||halten
 trzymać coś w karbach|15||Zaum
 trzymać coś w ryzach|32||Zaum
@@ -32888,7 +32920,7 @@ tłumaczenie|48||Übersetzung
 tłumaczenie automatyczne|37||maschinelle Übersetzung
 tłumaczenie maszynowe|32||maschinelle Übersetzung
 tłumaczka|34||Dolmetscherin~kobieta dokonująca tłumaczenia wypowiedzi…;Übersetzerin~kobieta przekładająca tekst pisany z jednego…
-tłumaczyć|44||übersetzen~wyrażać tę samą informację za pomocą innego…;sich entschuldigen~wyjaśniać, podawać powód, dla którego…;dolmetschen~wyrażać tę samą informację za pomocą innego…;erklären~wyjaśniać, objaśniać coś, przekazywać zasadę…;erläutern~wyjaśniać, objaśniać coś, przekazywać zasadę…
+tłumaczyć|44||übersetzen~wyrażać tę samą informację za pomocą innego…;erklären~wyjaśniać, objaśniać coś, przekazywać zasadę…;sich entschuldigen~wyjaśniać, podawać powód, dla którego…;dolmetschen~wyrażać tę samą informację za pomocą innego…;erläutern~wyjaśniać, objaśniać coś, przekazywać zasadę…
 tłumaczyć z polskiego na nasze|43||mit einfachen Worten erklären
 tłumik dźwięku|29||Schalldämpfer
 tłumny|0||zahlreich
@@ -32899,6 +32931,7 @@ tłuszcz|37||Fett
 u|60||bei;beim
 uaktualniać|20||auf der neu Stand bringen
 ubaw|36||Riesenspaß
+ubezpieczać|25||versichern
 ubezpieczenie|41||Versicherung
 ubezpieczenie chorobowe|31||Krankenversicherung
 ubezpieczenie na życie|41||Lebensversicherung
@@ -32934,7 +32967,7 @@ uchodzić|33||gelten als;entfliehen;gelten
 uchodźca|34||Flüchtling
 uchodźczy|16||Flüchtling
 uchodźczyni|10||Flüchtling
-uchronić|37|chronić|schützen;beschützen;hüten;bewahren
+uchronić|37|chronić|schützen;beschützen;schonen;hüten;bewahren
 uchwalać|16||sich verabschieden;beschließen
 uchwalić|29|uchwalać|sich verabschieden;beschließen
 uchwalić się|29|chwalić się|prahlen
@@ -32943,10 +32976,10 @@ uchwyt|32||Griff;Henkel
 uchylać|20||ausweichen~zmieniać nieznacznie położenie czegoś / pochylając się, unikać czegoś;abweisen~czynić nieważnym, nieobowiązującym;zurückziehen~częściowo odsłaniać lub otwierać;aufheben~czynić nieważnym, nieobowiązującym
 uchylić|30|uchylać|ausweichen~zmieniać nieznacznie położenie czegoś / pochylając się, unikać czegoś;abweisen~czynić nieważnym, nieobowiązującym;zurückziehen~częściowo odsłaniać lub otwierać;aufheben~czynić nieważnym, nieobowiązującym
 ucichnąć|10||verstummen
-uciec|43||ausbrechen;entfliehen
+uciec|43||weglaufen;fliehen;abhauen;ausbrechen;entfliehen
 uciecha|21||Freude~uczucie zadowolenia wywołane czymś radosnym,…;Spaß~uczucie zadowolenia wywołane czymś radosnym,…;Belustigung~uczucie zadowolenia wywołane czymś radosnym,…;Genuss~coś, z czego ktoś się cieszy;Vergnügen~uczucie zadowolenia wywołane czymś radosnym,…;Annehmlichkeit~coś, z czego ktoś się cieszy
 ucieczka|39||Flucht
-uciekać|41||entkommen~unikać czegoś, nie chcieć konfrontacji z czymś;fliehen~pośpiesznie opuszczać jakieś miejsce;flüchten~pośpiesznie opuszczać jakieś miejsce;entfliehen~pośpiesznie opuszczać jakieś miejsce;auslaufen~o substancjach: wylewać się, wydostawać się,…;abhauen~pośpiesznie opuszczać jakieś miejsce;entgehen~unikać czegoś, nie chcieć konfrontacji z czymś;weglaufen~pośpiesznie opuszczać jakieś miejsce
+uciekać|41||weglaufen~pośpiesznie opuszczać jakieś miejsce;fliehen~pośpiesznie opuszczać jakieś miejsce;abhauen~pośpiesznie opuszczać jakieś miejsce;entkommen~unikać czegoś, nie chcieć konfrontacji z czymś;flüchten~pośpiesznie opuszczać jakieś miejsce;entfliehen~pośpiesznie opuszczać jakieś miejsce;auslaufen~o substancjach: wylewać się, wydostawać się,…;entgehen~unikać czegoś, nie chcieć konfrontacji z czymś
 uciekinier|26||Flüchtling
 ucieleśnienie|26||Verkörperung;Inbegriff
 ucisk|33||Druck~odczuwanie uciskania przez coś / oddziaływanie pewną siłą na coś;Unterdrückung~ograniczanie czyjejś wolności;Beklemmung~odczuwanie uciskania przez coś;Joch~ograniczanie czyjejś wolności
@@ -32958,7 +32991,7 @@ uczciwość|37||Ehrlichkeit;Fairness
 uczciwszy uszy|16||mit Verlaub
 uczciwy|38||ehrlich;rechtlich;unbescholten
 uczcić|38|czcić|verehren;anbeten;adorieren
-uczelnia|39||Akademie
+uczelnia|39||Hochschule;Universität;Akademie
 uczenie|37||gebildet~w sposób uczony;Lehren~przekazywanie innym wiedzy;gelehrt~w sposób uczony;Unterrichten~przekazywanie innym wiedzy
 uczennica|36||Schülerin;Azubi
 uczestnictwo|38||Teilnahme;Partizipation
@@ -33155,7 +33188,7 @@ umowa użyczenia|23||Leihe
 umową renty|32||Leibrente
 umożliwiać|25||ermöglichen
 umożliwić|38|umożliwiać|ermöglichen
-umrzeć|44|umierać|sterben;ausatmen
+umrzeć|44|umierać|sterben
 umysł|42||Verstand;Geist;Sinn
 umysłowo|36||intellektuell;geistig
 umysłowo chory|35||geisteskrank
@@ -33261,7 +33294,7 @@ upowszechniać|22||verbreiten~czynić powszechnym, ogólnie stosowanym lub… / 
 upośledzenie|32||Behinderung
 upragniony|29||ersehnt;begehrt
 uprawa|37||Anbau;Zucht
-uprawiać|41||anbauen treiben;betreiben;anbauen;züchten;treiben;bebauen
+uprawiać|41||treiben;anbauen treiben;betreiben;anbauen;züchten;bebauen
 uprawiać gimnastykę|30||turnen
 uprawiać szermierkę|22||fechten
 uprawniony|30||berechtigt~mający prawo do czegoś;Berechtigte~człowiek;befugt~mający prawo do czegoś
@@ -33336,13 +33369,13 @@ urywać|15||abreißen
 urzeczywistniać|17||verwirklichen;ausleben;realisieren
 urzeczywistnienie|22||Verwirklichung
 urzeczywistnić|30|urzeczywistniać|verwirklichen;ausleben;realisieren
-urząd|47||Amt;Büro
+urząd|47||Amt;Behörde;Büro
 urząd gminny|31||Gemeindeamt
 urząd pracy|47||Arbeitsamt
 urząd stanu cywilnego|40||Standesamt
-urządzać|30||gestalten;anrichten;einrichten;ausrichten;ausgestalten;arrangieren
+urządzać|30||einrichten;gestalten;anrichten;ausrichten;ausgestalten;arrangieren
 urządzenie|43||Gerät;Apparat;Anlage
-urządzić|35|urządzać|gestalten;ausgestalten;anrichten;einrichten;ausrichten;arrangieren
+urządzić|35||einrichten;ausgestalten
 urzędniczka|29||Beamtin
 urzędniczka straży miejskiej|28||Politesse
 urzędnik|39||Beamte
@@ -33394,7 +33427,7 @@ ustęp|30||Toilette;Abort
 ustępować|27||seinen Hut nehmen;nachgeben
 ustępstwo|22||Zugeständnis
 usunięcie|42||Entfernung
-usunąć|45||exstirpieren;ausbohren
+usunąć|45||entfernen;löschen;exstirpieren;ausbohren
 usuwanie odpadów|37||Abfallentsorgung
 usuwać|36||entfernen~sprawiać, że coś nie znajduje się już w…;beseitigen~sprawiać, że coś nie znajduje się już w…;löschen~kasować dane z dysku itp;räumen;eliminieren;abbürsten;auskernen;ausbohren
 usuwać ciążę|34||abtreiben
@@ -33585,7 +33618,7 @@ w dowód czego|47||zu Urkund dessen
 w drodze|52||unterwegs
 w drodze wyjątku|37||ausnahmsweise
 w dzisiejszych czasach|44||heutzutage
-w dół|46||abwärts
+w dół|46||runter;abwärts
 w formie|49||in Form
 w górę|47||hinauf;empor
 w imieniu|48||im Namen von
@@ -33775,7 +33808,7 @@ wartość|47||Wert~określony stan danej cechy, wymiar cechy / kwota pieniędzy,
 wartość odżywcza|22||Nährwert
 wartość własna|40||Eigenwert
 waruj|22||platz
-warunek|39||Bedingung
+warunek|39||Bedingung;Voraussetzung
 warunek konieczny|35||notwendige Bedingung
 warunek wstępny|33||Voraussetzung;Vorbedingung
 warunek wystarczający|34||hinreichende Bedingung
@@ -33886,7 +33919,7 @@ weimarczyk|0||Weimarer
 weimarski|22||Weimarer;weimarisch
 wejmutka|13||Weymouthskiefer
 wejście|46||Eingang;Zugang;Ersteigung
-wejść|47||reinkommen;hineingehen;eintreten
+wejść|47||reinkommen;hineingehen;eintreten;treten
 weksel|26||Wechsel
 weksylolog|0||Vexillologe
 weksylologia|12||Vexillologie;Fahnenkunde
@@ -34833,7 +34866,7 @@ wybój|14||Schlagloch
 wybór|49||Wahl~coś, co zostało wybrane / wybranie jednej z wielu możliwości;Auswahl~wybranie jednej z wielu możliwości
 wycena|29||Schätzung
 wychodnia|12||Aufschluss
-wychodzić|43||rausgehen;hinausgehen;ausgehen;losziehen
+wychodzić|43||rausgehen;hinausgehen;ausgehen;weggehen;losziehen
 wychodzić z mody|39||abkommen
 wychodzić za mąż|41||heiraten
 wychodzić ze skóry|41||aus der Haut fahren
@@ -34909,7 +34942,7 @@ wydarzać|0||sich ereignen
 wydarzać się|0||geschehen;sich ereignen
 wydarzenie|44||Ereignis~to, co się stało;Geschehen;Veranstaltung;Zwischenfall;Errungenschaft~ważne dokonanie związane z jakąś dziedziną;Vorkommnis
 wydarzyć|38|wydarzać|sich ereignen;eintreffen
-wydarzyć się|38||geschehen;passieren;vorkommen;sich ereignen
+wydarzyć się|38||passieren;sich ereignen;geschehen;vorkommen
 wydatki|43||Unkosten
 wydawanie|39||Ausgabe
 wydawać|45||ausgeben~wydatkować pieniądze w celu zakupu czegoś;wirken;befehlen~nakazywać coś w zdecydowanej formie…;herausgeben~oddawać pieniądze jako resztę;veröffentlichen~publikować coś;verlegen~publikować coś;scheinen~sprawiać jakieś wrażenie, przedstawiać się w…;verheiraten wollen~sprawić, aby córka poślubiła kogoś
@@ -35000,6 +35033,7 @@ wyjście awaryjne|34||Notausgang
 wyjście bezpieczeństwa|43||Notausgang
 wyjście ewakuacyjne|27||Notausgang
 wyjść|49||rausgehen;hinausgehen;ausgehen;verlassen;raus;losziehen
+wyjść za mąż|45||heiraten
 wyka|22||Wicke
 wykadzać|0||ausräuchern
 wykadzić|0||ausräuchern
@@ -35100,6 +35134,7 @@ wylogowywać|0||ausloggen
 wylot|35||Ausschuss
 wylotek|0||Flugloch
 wyludniać|13||entvölkern
+wyluzowany|28||locker
 wyluzować|29||chillen
 wylądować|35|lądować|landen
 wylęg|19||Brut
@@ -35122,7 +35157,7 @@ wymierzać|22||bemessen~określać wielkość czegoś przydzielonego komuś;ziel
 wymierzyć|30|wymierzać|bemessen~określać wielkość czegoś przydzielonego komuś;zielen~określać cel;ausmessen~określać miarę, np;festsetzen~określać wielkość czegoś przydzielonego komuś;versetzen~wykonywać cios;verhängen~określać wielkość czegoś przydzielonego komuś;abmessen~określać miarę, np;anlegen~określać cel
 wymieszać|29|mieszać|mischen;rühren;verrühren;amalgamieren;anmischen;verquicken;zumischen
 wymiociny|21||Kotze
-wymiotować|33||erbrechen;übergeben;brechen;würgen
+wymiotować|33||übergeben;erbrechen;brechen;würgen
 wymioty|36||Erbrechen;Kotze
 wymię|16||Euter
 wymowa|35||Aussprache;Orthoepie
@@ -35171,11 +35206,12 @@ wynocha|31||raus
 wynosić|39||beziffern;ausmachen
 wynurzać|14||auftauchen
 wyobrazić|45|wyobrażać|darstellen~tworzyć sobą jakiś obraz, symbol;sich vorstellen~tworzyć obraz czegoś nieznanego w swojej…
+wyobrazić sobie|45||sich vorstellen
 wyobraźnia|37||Einbildung
 wyobrażalny|11||vorstellbar
 wyobrażać|33||darstellen~tworzyć sobą jakiś obraz, symbol;sich vorstellen~tworzyć obraz czegoś nieznanego w swojej…
 wyobrażać sobie|33||sich vorstellen
-wyobrażenie|36||Begriff
+wyobrażenie|36||Vorstellung;Begriff
 wyodrębniać|15||absondern;auszusondern;isolieren
 wyolbrzymiać|19||übertreiben;aufbauschen;hochspielen
 wyostrzać|0||schärfen
@@ -35221,6 +35257,7 @@ wypowiadać|38||kündigen~rozwiązywać umowę;äußern~przedstawiać swoje pogl
 wypowiedzieć|40|powiedzieć|sagen;sprechen;reden
 wypowiedzieć się|40||auslassen
 wypowiedź|45||Aussage
+wypożyczalnia|30||Verleih
 wypożyczalnia samochodów|30||Autoverleih;Autovermietung
 wypożyczać|26||ausleihen;borgen
 wypożyczyć|32|wypożyczać|ausleihen;borgen
@@ -35238,9 +35275,11 @@ wyprosić|26||erbitten
 wyprostować|32|wyprostowywać|ausrichten~zmieniać kształt czegoś na bardziej prosty / sprawiać że coś wisi bardziej prosto;gerademachen~zmieniać kształt czegoś na bardziej prosty / sprawiać że coś wisi bardziej prosto;geradestellen;glatt streichen~sprawiać że coś jest bardziej płaskie,…;glätten~sprawiać że coś jest bardziej płaskie,…;geradebiegen~zmieniać kształt czegoś na bardziej prosty
 wyprostowywać|0||ausrichten~zmieniać kształt czegoś na bardziej prosty / sprawiać że coś wisi bardziej prosto;gerademachen~zmieniać kształt czegoś na bardziej prosty / sprawiać że coś wisi bardziej prosto;glatt streichen~sprawiać że coś jest bardziej płaskie,…;glätten~sprawiać że coś jest bardziej płaskie,…;geradebiegen~zmieniać kształt czegoś na bardziej prosty;geradestellen
 wyprowadzać|31||ausziehen;herausziehen
+wyprowadzać się|31||ausziehen
 wyprowadzenie|30||Auszug;Ableitung
 wyprowadzić|38|wyprowadzać|herausziehen;ausziehen
 wyprowadzić kogoś w pole|38||jemanden hinters Licht führen
+wyprowadzić się|38|wyprowadzać się|ausziehen
 wyprowadzka|25||Auszug
 wyprysk|20||Ekzem
 wyprzedawać|17||ausverkaufen
@@ -35299,10 +35338,10 @@ wyrywać|30||ziehen;abreißen;auszupfen
 wyrzec|27||verstoßen
 wyrzec się|27||verstoßen
 wyrzekać|17||verzichten~ulegać rezygnacji z czegoś;versagen~ulegać rezygnacji z czegoś;verleugnen~nie przyznawać się do związku z kimś lub czymś
-wyrzucać|34|rzucać|werfen~wywoływać chwilowy lot przedmiotu;verlassen~zrezygnować ze związku z kimś;schleudern;herauswerfen;schwemmen;treiben
+wyrzucać|34||wegwerfen;rauswerfen;hinauswerfen;herauswerfen;schwemmen;treiben
 wyrzucać pieniądze przez okno|34||Geld zum Fenster hinauswerfen
 wyrzucać pieniądze w błoto|32||Geld zum Fenster hinauswerfen
-wyrzucić|40|wyrzucać|herauswerfen;schwemmen;treiben
+wyrzucić|40||wegwerfen;rauswerfen;hinauswerfen;herauswerfen
 wyrzut|26||Abgabe~gwałtowne rzucenie lub wyciągnięcie;Zuspiel~gwałtowne rzucenie lub wyciągnięcie;Vorwurf~pretensja lub żal wyraźnie pokazywane;Austritt~gwałtowne rzucenie lub wyciągnięcie
 wyrzutek|24||Auswurf
 wyrzutnia|29||Elision~zanik samogłoski wygłosowej lub końcowej…;Ausstoßung~zanik samogłoski wygłosowej lub końcowej…;Abschussrampe;Wurfgeschütz~urządzenie do wyrzucania, wystrzeliwania czego;Ellipse~pominięcie w wyrażeniu wyrazu albo wyrazów…
@@ -35425,7 +35464,7 @@ wytępiać|0||austilgen
 wytępić|27||austilgen
 wytłoczka|0||Höcker
 wytłoki|15||Trester
-wytłumaczyć|44|tłumaczyć|übersetzen~wyrażać tę samą informację za pomocą innego…;erläutern~wyjaśniać, objaśniać coś, przekazywać zasadę…;sich entschuldigen~wyjaśniać, podawać powód, dla którego…;dolmetschen~wyrażać tę samą informację za pomocą innego…;erklären~wyjaśniać, objaśniać coś, przekazywać zasadę…
+wytłumaczyć|44|tłumaczyć|erklären;erläutern
 wyuzdanie|14||Zügellosigkeit;Hemmungslosigkeit;Ausschweifung
 wywalać|26||herauswerfen
 wywalcować|0||auswalzen
@@ -35692,7 +35731,7 @@ własność|44||Eigentum~prawo do rozporządzania daną rzeczą i…;Eigenschaft
 własność intelektualna|33||geistiges Eigentum
 własny|47||eigen
 właz|28||Luke
-właściciel|46||Eigentümer;Besitzer;Inhaber;Vermieter
+właściciel|46||Besitzer;Eigentümer;Vermieter;Inhaber
 właściwie|50||eigentlich;praktisch
 właściwość|30||Eigenschaft
 właściwy|42||spezifisch~specyficzny, charakterystyczny dla kogoś lub…;geeignet~taki;richtig~taki;eigen~specyficzny, charakterystyczny dla kogoś lub…
@@ -35903,8 +35942,10 @@ zachorowalność|25||Morbidität
 zachorować|29||krank werden;erkranken
 zachowanie|48||Verhalten;Benehmen;Auftreten;Haltung
 zachować|46|zachowywać|bewahren~być ciągle w posiadaniu czegoś / pozostawiać coś w niezmienionej postaci;sich benehmen~postępować w jakiś sposób;verhalten~postępować w jakiś sposób;wahren;erhalten~pozostawiać coś w niezmienionej postaci;gerieren
+zachować się|46|zachowywać się|verhalten
 zachować zimną krew|38||kaltes Blut bewahren
 zachowywać|41||bewahren~być ciągle w posiadaniu czegoś / pozostawiać coś w niezmienionej postaci;sich benehmen~postępować w jakiś sposób;verhalten~postępować w jakiś sposób;wahren;erhalten~pozostawiać coś w niezmienionej postaci;gerieren
+zachowywać się|41||verhalten
 zachrzaniać|0||malochen
 zachwalać|17||anpreisen
 zachwalić|0||anpreisen
@@ -36036,7 +36077,7 @@ zainstalować|37|instalować|installieren
 zainteresowanie|44||Interesse
 zainteresować|39|interesować|interessieren~wzbudzać zainteresowanie, ciekawić / być ciekawym czegoś, mieć zainteresowanie
 zainterewowanie|0||Teilnahme
-zainwestować|39|inwestować|investieren;aufwenden
+zainwestować|39|inwestować|investieren;anlegen;aufwenden
 zaistnieć|36|istnieć|existieren;bestehen;geben
 zajadać|22||schlemmen
 zajazd|30||Gasthaus
@@ -36045,7 +36086,7 @@ zajebisty|40||geil;affengeil
 zajezdnia|27||Depot
 zajmowanie|33||Beschäftigung
 zajmować|42||beschäftigen~pracować nad czymś;nehmen~zapełniać sobą przestrzeń, powierzchnię lub…;besetzen;betreiben;belegen
-zajmować się|42||auseinandersetzen;treiben
+zajmować się|42||sich kümmern;auseinandersetzen;treiben
 zajmować się znachorstwem|0||kurpfuschen
 zajmujący|38||spannend
 zajrzeć|39||schauen;hineinschauen;hineinsehen;gucken
@@ -36056,7 +36097,7 @@ zając szarak|21||Feldhase
 zając wielkanocny|31||Osterhase
 zajączek|29||Häschen~od: zając / mały lub młody zając;Häslein~mały lub młody zając;Streifenkaninchen~Nesolagus, rodzaj ssaka z rodziny zającowatych
 zająć|46|zajmować|beschäftigen~pracować nad czymś;nehmen~zapełniać sobą przestrzeń, powierzchnię lub…;besetzen;betreiben;belegen
-zająć się|46|zajmować się|auseinandersetzen;treiben
+zająć się|46|zajmować się|sich kümmern;auseinandersetzen;treiben
 zajęcie|42||Beschäftigung;Besetzung;Pfändung
 zajęcza warga|16||Hasenscharte;Scharte
 zajęcze serce|17||Hasenherz
@@ -36102,7 +36143,7 @@ zakopywać|20||vergraben
 zakos|0||Kehre
 zakończenie|45||Ende~wystający fragment jakiegoś przedmiotu / ostatnia część jakiejś czynności, działań,…;Schluss~ostatnia część jakiejś czynności, działań,…;Ausklang
 zakończony|38||zulaufender;abgeschlossen
-zakończyć|43|kończyć|beenden;enden;Garaus;ausmachen
+zakończyć|43|kończyć|beenden;abschließen;Garaus;ausmachen
 zakończyć coś szczęśliwie|38||etwas unter Dach und Fach bringen
 zakończyć się|43|kończyć się|alle
 zakpić|17||höhnen
@@ -36140,7 +36181,7 @@ zakład karny|38||Justizvollzugsanstalt;Strafvollzugsanstalt
 zakład m pogrzebowy|34||Bestattungsinstitut
 zakład pogrzebowy|34||Bestattungsinstitut
 zakład poprawczy|21||Jugendgefängnis
-zakładać|39||anziehen~ubierać się w coś, ozdabiać się czymś;annehmen~przypuszczać;wetten;eröffnen~organizować i rozpoczynać działalność firmy,…;umlegen;bezahlen~płacić za kogoś, stając się jego wierzycielem;ausgehen;einrichten~organizować i rozpoczynać działalność firmy,…
+zakładać|39||anziehen~ubierać się w coś, ozdabiać się czymś;annehmen~przypuszczać;anlegen;wetten;eröffnen~organizować i rozpoczynać działalność firmy,…;umlegen;bezahlen~płacić za kogoś, stając się jego wierzycielem;ausgehen
 zakładka|29||Lesezeichen
 zakładniczka|18||Geisel
 zakładnik|26||Geisel
@@ -36318,9 +36359,9 @@ zapałkowy|0||Zündholz;Streichholz
 zapaść|36|paść|fallen;weiden
 zapaść się|36|paść się|weiden
 zapaść się pod ziemię|36||in den Boden versinken
-zapewniać|33||sichern;verschaffen;gewährleisten
+zapewniać|33||sichern;versichern;verschaffen;gewährleisten
 zapewnienie|42||Versicherung
-zapewnić|46|zapewniać|sichern;verschaffen;gewährleisten;gewähren
+zapewnić|46||sichern;versichern;gewähren
 zapiekanka|28||Auflauf
 zapieprzać|26||malochen
 zapierający dech|21||atemberaubend
@@ -36427,6 +36468,7 @@ zarzuela|11||Zarzuela
 zarzut|40||Vorwurf~część aktu oskarżenia opisująca charakter… / słownie sformułowane zastrzeżenie wobec kogoś…;Einwand~słownie sformułowane zastrzeżenie wobec kogoś…;Rüge~słownie sformułowane zastrzeżenie wobec kogoś…;Tadel~słownie sformułowane zastrzeżenie wobec kogoś…
 zarzynać|12||schneiden~kaleczyć się ostrym przedmiotem;abschlachten~zabijać ostrym narzędziem;abstechen~zabijać ostrym narzędziem
 zarządca|33||Verwalter;Betreiber;Administrator
+zarządzanie|43||Management;Verwaltung
 zarządzenie|37||Erlass
 zarówno|53||sowohl als auch
 zaręczać|0||verloben
@@ -36517,6 +36559,7 @@ zasłużyć|34|służyć|dienen;guttun
 zataić|27||verbergen
 zatajenie|23||Unterschlagung
 zatamować|21||abschnüren
+zatankować|26||tanken
 zatar|11||Zatar
 zatarg|25||Zwist
 zatańczyć|30|tańczyć|tanzen
@@ -36532,7 +36575,7 @@ zator tętnicy płucnej|24||Lungenembolie
 zatorowość płucna|18||Lungenembolie
 zatroskany|23||besorgt
 zatroszczyć|29|troszczyć|sorgen
-zatroszczyć się|29|troszczyć się|sorgen
+zatroszczyć się|29|troszczyć się|sorgen;sich kümmern
 zatrucie|33||Vergiftung
 zatrucie alkoholowe|28||Alkoholvergiftung
 zatrucie pokarmowe|28||Lebensmittelvergiftung
@@ -36650,10 +36693,10 @@ załatwić|41|załatwiać|besorgen;vermitteln
 załoga|40||Mannschaft~grupa ludzi obsługująca jakiś pojazd;Belegschaft~ogół pracowników zakładu, instytucji itp;Besatzung
 załogowy|20||bemannt
 załogę|36||bemannt
-założenie|42||Vermutung
+założenie|42||Voraussetzung;Vermutung
 założyciel|41||Gründer
 założycielka|33||Gründerin
-założyć|46||annehmen~uznawać, że coś jest czymś innym / twierdzić, że coś się stanie;anlegen~stworzyć szkołę, klub, partię polityczną;voraussetzen~twierdzić, że coś się stanie;auslegen~zapłacić za kogoś i oczekiwać od niego zwrotu…;umlegen;auflegen~położyć coś na czymś;anziehen~włożyć ubranie/okulary;einrichten
+założyć|46||einrichten;annehmen~uznawać, że coś jest czymś innym / twierdzić, że coś się stanie;anlegen~stworzyć szkołę, klub, partię polityczną;voraussetzen~twierdzić, że coś się stanie;auslegen~zapłacić za kogoś i oczekiwać od niego zwrotu…;umlegen;auflegen~położyć coś na czymś;anziehen~włożyć ubranie/okulary
 załącznik|30||Anlage~plik dołączony do wiadomości e-mail / dokument uzupełniający treść innego dokumentu…;Anhang~plik dołączony do wiadomości e-mail / dokument uzupełniający treść innego dokumentu…;Nachtrag~dokument uzupełniający treść innego dokumentu…;Beilage
 zaściankowość|16||Mief
 zaściankowy|18||zurückgeblieben;provinziell;rückständig;hinterwäldlerisch
@@ -36743,7 +36786,7 @@ zdarzać|27||sich ereignen
 zdarzać się|27||vorkommen
 zdarzenie|40||Ereignis;Kasus
 zdarzyć|40|zdarzać|sich ereignen
-zdarzyć się|40|zdarzać się|begeben;vorkommen
+zdarzyć się|40|zdarzać się|passieren;sich ereignen;begeben
 zdatny|19||zu geeignet;haltbar;nützlich
 zdawać|38||bestehen~uzyskiwać pozytywną ocenę;verlassen~pokładać w kimś zaufanie;dünken
 zdecydowanie|51||entschieden
@@ -36751,7 +36794,7 @@ zdecydowany|34||entschieden;dezidiert;mannhaft
 zdecydować|43||sich entscheiden;sich entschließen
 zdefiniować|34|definiować|definieren;abgrenzen
 zdehumanizować|0||dehumanisieren
-zdejmować|30||nehmen~zabierać coś z jakiegoś miejsca wysoko lub z…;ausziehen~ściągać ubranie, buty;wegnehmen~zabierać coś z jakiegoś miejsca wysoko lub z…;abnehmen~ściągać nakrycie głowy, okulary;ablegen
+zdejmować|30||ausziehen~ściągać ubranie, buty;nehmen~zabierać coś z jakiegoś miejsca wysoko lub z…;wegnehmen~zabierać coś z jakiegoś miejsca wysoko lub z…;abnehmen~ściągać nakrycie głowy, okulary;ablegen
 zdejmować skórę|29||abhäuten
 zdejmować z haka|28||abhaken
 zdemaskować|29|demaskować|dekuvrieren
@@ -36775,7 +36818,7 @@ zdobić|23||schmeicheln
 zdobycie|41||Einnahme
 zdobycz|32||Beute
 zdobywać|35||erlangen;erobern;hervorwagen
-zdobyć|46||erobern
+zdobyć|46||bekommen;erobern
 zdolności|44||Vermögen
 zdolność|44||Können;Fähigkeit;Fassungsvermögen
 zdolność kredytowa|32||Kreditwürdigkeit;Bonität
@@ -36819,6 +36862,7 @@ zdziwić|30|dziwić|sich wundern;überraschen
 zdziwić się|30|dziwić się|sich wundern
 zdążać|13||trachten
 zdążyć|37|zdążać|trachten
+ze sobą|53||miteinander
 ze strony|56||seitens;vonseiten
 ze względu na|52||um willen;wegen
 ze złamanym skrzydłem|27||flügellahm
@@ -36878,7 +36922,7 @@ zespół kanału nadgarstka|32||Karpaltunnelsyndrom
 zespół muzyczny|42||Band
 zespół nagłej zmiany strefy czasowej|30||Jetlag
 zespół opóźnionej fazy snu|19||Schlafphasensyndrom
-zestaw|45||Kaution;Garnitur
+zestaw|45||Set;Satz;Kaution;Garnitur
 zestaw drążków i dźwigni|19||Gestänge
 zestawiać|17||nebeneinander stellen~stawiać blisko siebie;ausrichten~złączać końce złamanej kości;herunterstellen~zdejmując coś, kłaść to niżej;zusammensetzen~składać w całość
 zestawienie|39||Zusammenstellung;Aufstellung;Zusammensetzung;Gegenüberstellung
@@ -36898,14 +36942,14 @@ zezwolenie na pobyt|37||Aufenthaltserlaubnis;Niederlassung
 zgadnąć|34|zgadywać|raten;erraten
 zgadywać|34||raten;erraten
 zgadzać|36||einverstanden sein~wyrażać zgodę, dawać zgodę na coś / być zgodnym z czymś, mieć podobną opinię;übereinstimmen~być zgodnym z czymś, mieć podobną opinię;zustimmen~wyrażać zgodę, dawać zgodę na coś
-zgadzać się|36||zustimmen
+zgadzać się|36||stimmen;zustimmen
 zgaga|27||Sodbrennen;Pyrosis
 zganić|14||tadeln
 zgar|0||Abbrand
 zgarniać|24||scheffeln;abrahmen
 zgasić|30|gasić|ausmachen~wyłączać urządzenie;löschen~przerywać palenie;ausstellen;auslöschen;ausschalten~wyłączać urządzenie;ausdrücken
 zginać|26||biegen;durchbiegen
-zginąć|39|zginać|biegen;durchbiegen
+zginąć|39||umkommen;sterben
 zgiąć|21||biegen;durchbiegen
 zgięcie|24||Knick;Beuge;Flexur
 zgniatać|16||zerknüllen
@@ -36923,7 +36967,7 @@ zgodność|37||Übereinstimmung;Konsens;Einigkeit
 zgodny|38||einig;friedlich;reibungslos;versöhnlich;einträchtig;konzertiert;friedfertig
 zgodny z prawem|37||rechtmäßig
 zgodzić|42|zgadzać|einverstanden sein~wyrażać zgodę, dawać zgodę na coś / być zgodnym z czymś, mieć podobną opinię;übereinstimmen~być zgodnym z czymś, mieć podobną opinię;vereinbaren;zustimmen~wyrażać zgodę, dawać zgodę na coś
-zgodzić się|42|zgadzać się|zustimmen
+zgodzić się|42|zgadzać się|zustimmen;stimmen
 zgon|35||Tod;Ableben
 zgonić się|21||abhetzen
 zgorszenie|27||Anstoß
@@ -37038,7 +37082,7 @@ zjebać|30|jebać|ficken
 zjechać|33|jechać|fahren~o pojazdach: poruszać się, przemieszczać się…;schlittern~o butach, sankach: ślizgać się
 zjednoczony|31||vereinigt;vereint
 zjednoczyć|35|jednoczyć|vereinen~łączyć do wspólnego działania wokół jakiejś… / łączyć się z kimś do wspólnego działania…;vereinigen~łączyć do wspólnego działania wokół jakiejś… / łączyć się z kimś do wspólnego działania…;verbünden~łączyć się z kimś do wspólnego działania…;konsolidieren~łączyć do wspólnego działania wokół jakiejś…;wiedervereinigen
-zjeść|46|jeść|essen;zu Abend essen
+zjeść|46|jeść|essen;aufessen
 zjeść tę żabę|34||eine Kröte schlucken
 zjeżdżalnia|25||Rutsche;Rutschbahn
 zlecać|22||veranlassen;beauftragen
@@ -37135,7 +37179,7 @@ znaczący|39||bedeutend;bemerkenswert;maßgeblich;grob
 znad|38||über
 znajda|31||Findelkind;Findling
 znajdować|39||finden~zdobywać to, czego się szuka;sich befinden~być w jakimś miejscu;geraten
-znajdować się|39||liegen;gegenüberliegen
+znajdować się|39||sich befinden;liegen;gegenüberliegen
 znajdujący zbyt na rynku|39||marktfähig
 znajoma|38||Bekannte
 znajomość|42||Bekanntschaft
@@ -37180,7 +37224,7 @@ zniesławiać|10||diffamieren~przyczyniać się do złej opinii o kimś,…;diff
 zniesławienie|32||Diffamierung;Rufmord
 zniewaga|31||Beleidigung
 zniewieściały|18||verweiblicht
-znieść|42|znosić|aufheben~o nakazie, zakazie, obowiązku, itp / doprowadzać do równowagi;sich vertragen~o rzeczach nieprzyjemnych, sprawach…;hinnehmen;dulden;miteinander auskommen~akceptować, tolerować, pozostawać w dobrych…;erdulden~tolerować coś nieprzyjemnego;zusammenbringen~zbierać w jednym miejscu;legen~o ptakach składać jajka
+znieść|42|znosić|sich vertragen~o rzeczach nieprzyjemnych, sprawach…;aufheben~o nakazie, zakazie, obowiązku, itp / doprowadzać do równowagi;hinnehmen;dulden;miteinander auskommen~akceptować, tolerować, pozostawać w dobrych…;erdulden~tolerować coś nieprzyjemnego;zusammenbringen~zbierać w jednym miejscu;legen~o ptakach składać jajka
 znikać|32||verschwinden
 zniknięcie|34||Verschwinden
 zniknąć|38||verschwinden
@@ -37191,7 +37235,7 @@ zniszczony|39||zerstören~zużyty, uszkodzony;verschlissen~zużyty, uszkodzony;a
 zniszczyć|44|niszczyć|vernichten;zerstören;auslöschen;verwüsten;abnutzen
 zniweczyć|23||zerstören;etwas über den Haufen werfen
 zniżka|28||Rabatt;Nachlass;Ermäßigung
-znosić|37||aufheben~o nakazie, zakazie, obowiązku, itp / doprowadzać do równowagi;sich vertragen~o rzeczach nieprzyjemnych, sprawach…;hinnehmen;dulden;miteinander auskommen~akceptować, tolerować, pozostawać w dobrych…;erdulden~tolerować coś nieprzyjemnego;zusammenbringen~zbierać w jednym miejscu;legen~o ptakach składać jajka
+znosić|37||sich vertragen~o rzeczach nieprzyjemnych, sprawach…;aufheben~o nakazie, zakazie, obowiązku, itp / doprowadzać do równowagi;hinnehmen;dulden;miteinander auskommen~akceptować, tolerować, pozostawać w dobrych…;erdulden~tolerować coś nieprzyjemnego;zusammenbringen~zbierać w jednym miejscu;legen~o ptakach składać jajka
 znowu|53||wieder;abermals;wiederum
 znośny|25||erträglich
 znudzenie|20||Langeweile;Langweile;Überdruss
@@ -37248,7 +37292,7 @@ zreorganizować|21||reorganisieren
 zreprywatyzować|0||reprivatisieren
 zresztą|47||übrigens
 zrezygnować|41|rezygnować|verzichten;aufgeben;abbestellen;verschludern
-zrobić|56|robić|machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;tun~zajmować się czymś, wykonywać jakąś czynność;abducken;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;Tabula rasa machen;treiben
+zrobić|56|robić|machen~wykonywać coś, tworzyć, produkować,… / zajmować się czymś, wykonywać jakąś czynność;treiben;tun~zajmować się czymś, wykonywać jakąś czynność;abducken;herstellen~wykonywać coś, tworzyć, produkować,…;Furore;Tabula rasa machen
 zrobić komuś dobrze|48||guttun
 zrobić uwagę|52||bemerken
 zrobić wdech|35||einatmen
@@ -37455,7 +37499,7 @@ złamanie stresowe|21||Ermüdungsbruch
 złamanie zmęczeniowe|16||Ermüdungsbruch
 złamać|38|łamać|brechen;knacken;zersplittern
 złamać serce|38||Herz brechen
-złapać|42|łapać|greifen~chwytać coś, co znajduje się w ruchu, zostało…;einfangen~zarażać się, zostawać zarażonym chorobą;ergreifen~chwytać coś, co znajduje się w ruchu, zostało…;fassen~chwytać coś, co znajduje się w ruchu, zostało…;packen~chwytać coś, co znajduje się w ruchu, zostało…;erwischen;grapschen;fangen~chwytać coś, co znajduje się w ruchu, zostało…
+złapać|42||fassen;erwischen;grapschen
 złego diabli nie biorą|34||Unkraut vergeht nicht
 zło|44||Böse;Übel
 złocień|16||Chrysantheme
@@ -37574,6 +37618,7 @@ zżerać|15||abfressen
 łacina nowożytna|19||Neulatein
 łaciński|32||lateinisch
 łacińskość|0||Latinität
+ładnie|48||schön
 ładny|44||schön~o pogodzie bezdeszczowa, przyjemna / odznaczający się urodą;hübsch~odznaczający się urodą
 ładowarka|31||Ladegerät
 ładować|35||laden;aufladen
@@ -37871,7 +37916,7 @@ zżerać|15||abfressen
 śmiały|32||kühn~o zachowaniu, obyczajach: prowokujący,… / świadczący o czyjejś odwadze, skłonności do…;gewagt~o zachowaniu, obyczajach: prowokujący,…;mutig~świadczący o czyjejś odwadze, skłonności do… / odważny, lubiący podejmować ryzyko;keck;selbstsicher~pewny siebie, czujący się swobodnie w…;waghalsig;wagemutig~nowatorski, przekraczający to, co przyjęte,…
 śmiałym szczęście sprzyja|24||nicht gewinnt;wer nicht wagt
 śmiech|41||Gelächter;Lachen
-śmieci|46||Müll
+śmieci|46||Müll;Abfall
 śmieciarka|23||Müllwagen;Müllabfuhrwagen
 śmieciowe jedzenie|28||Junkfood
 śmiecić|19||vermüllen
@@ -37991,7 +38036,9 @@ zżerać|15||abfressen
 świadectwo tymczasowe|37||Interimsschein
 świadek|40||Zeuge;Zeugin;Trauzeuge
 świadek naoczny|23||Augenzeuge
+świadomie|39||bewusst
 świadomość|46||Bewußtsein;Bewusstsein
+świadomy|40||bewusst
 świat|54||Welt
 świat arabski|37||arabische Welt
 świat jest mały|48||die Welt ist ein Dorf
@@ -38041,7 +38088,7 @@ zżerać|15||abfressen
 świetlik dachowy|22||Dachfenster;Dachluke
 świetlik lekarski|27||Gemeine
 świetlisty|23||leuchtend
-świetnie|50||ausgezeichnet
+świetnie|50||ausgezeichnet;fein
 świetny|48||prima
 świeżo|41||gerade erst~dopiero co, niedawno;frisch~dopiero co, niedawno;gesund~zdrowo, młodo
 świeżo upieczony|29||frisch gebacken;ofenfrisch
