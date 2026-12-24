@@ -6,7 +6,8 @@ const PHASES=[['2026-12-04','2026-12-21','Reaktywacja'],['2026-12-22','2027-01-1
 function statusLine(){
   const d=today(), run=streak();
   if(!S.met[d] && run && new Date().getHours()>=18) return {cls:'bad', text:`Seria ${run} dni przepadnie o północy.`};
-  if(!S.tests[d]) return {text:`Test dnia czeka. Dzień bez testu: −${DECAY} do rankingu.`, href:'#/test'};
+  /* test dnia ma swój kafel; w linii dopiero wieczorem, gdy dzień zaraz przepadnie */
+  if(!S.tests[d] && new Date().getHours()>=18) return {text:`Test dnia czeka. Dzień bez testu: −${DECAY} do rankingu.`, href:'#/test'};
   const c=S.contract;
   if(c && !c.result){ const n=[...Array(c.days)].filter((_,i)=>S.met[addDays(c.from,i)]).length;
     return {text:`Kontrakt: ${n}/${c.days} dni, stawka ${c.stake}.`}; }
@@ -43,7 +44,7 @@ const scene=()=>hills(trip().p);
 
 /* co jest w dzisiejszym treningu: nazwa i konkret po prawej */
 const STEP_INFO={'cwicz/szyk':'szyk zdania','cwicz/rodzaj':'rodzajniki','cwicz/luki':'luki w zdaniach','cwicz/trenn':'czasowniki rozdzielne',dyktando:'dyktando',liczby:'liczby','tlumacz/mix':'8 zdań'};
-const stepInfo=r=>{ if(r==='fiszki/due') return dueWords().length+' słówek'; if(r==='fiszki/new') return (S.newN||10)+' słówek';
+const stepInfo=r=>{ if(r==='fiszki/due') return porcja()+' słówek'; if(r==='fiszki/new') return (S.newN||10)+' słówek';
   if(r.startsWith('dialogi/')) return DLG.find(d=>d.id===r.slice(8))?.title||''; return STEP_INFO[r]||''; };
 
 const vStart=()=>{

@@ -346,14 +346,57 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 9
+    assert app.js('S.v') == 10
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 9
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 10
+
+
+@scenario
+def powtorzone_slowka(new):
+    """v10: postęp słówek usuniętych z drugiej talii przechodzi na pierwszą, lepiej utrwalona karta wygrywa; gwiazdki i ustawienia też"""
+    k = lambda ivl, reps: {'ivl': ivl, 'ease': 2.4, 'reps': reps, 'lapses': 0, 'due': 1}
+    app = new(save={'v': 9, 'mode': 'ogolny', 'days': {'2026-12-01': 5}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 7, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'artq': {'biz-tematy:der Standort': 1}, 'stars': {'czat:sich melden': 1},
+                    'srs': {'czat:sich melden': k(20, 5), 'start:sich melden': k(3, 2), 'czat:Bescheid geben': k(1, 1), 'kolok:Bescheid geben': k(8, 4), 'biz-tematy:die Werbung': k(5, 3)}})
+    s = app.js('S'); ile = {x: c['reps'] for x, c in s['srs'].items()}
+    assert ile == {'start:sich melden': 5, 'kolok:Bescheid geben': 4, 'media:die Werbung': 3}, ile
+    assert s['v'] == 10 and s['xp'] == 7 and s['artq'] == {'urzad:der Standort': 1} and s['stars'] == {'start:sich melden': 1} and s['sluch'] and s['mowa']
+    assert all(app.js(f"!!BY_ID[{json.dumps(x)}]") for x in ile), 'postęp wskazuje na istniejące słówka'
+    assert app.js("Object.entries(POWTORZONE).every(([a,t])=>!BY_ID[a]&&!!BY_ID[t+a.slice(a.indexOf(':'))])")
+    app.page.reload(); app.page.wait_for_timeout(300); assert app.js('Object.keys(S.srs).length') == 3
+
+
+@scenario
+def cisza(new):
+    """wyłącznik słuchania i mówienia: plan, Mów, fiszki, test dnia; skrót w menu zadania pomija etap i działa do końca dnia"""
+    app = new(); P = app.page; mowi = "(window.POW=[],stopSpeak(),tts=(t)=>POW.push(t),0)"
+    app.go('wiecej'); app.click('.sgroup[data-s=dzwiek]>summary'); app.page.locator('#sluchok').uncheck(); app.page.locator('#mowaok').uncheck()
+    assert app.js('[S.sluch,S.mowa]') == [False, False] and 'bez słuchania' in app.text('.sgroup[data-s=dzwiek]>summary')
+    app.js("window.D0=Date"); plany = app.js("[...Array(14)].map((_,i)=>{ const G=Date.prototype.getDay; Date.prototype.getDay=()=>i%7; const p=planSteps(40).map(s=>s[0]); Date.prototype.getDay=G; return p; }).flat()")
+    assert not {'dyktando', 'liczby', 'mowienie'} & set(plany) and 'sym' in plany, set(plany)
+    app.go('mow'); assert app.js("[...document.querySelectorAll('.menuh')].at(-1).textContent") == 'Wyłączone teraz' and P.locator('#view .menu a.tile').count() == 12
+    app.click('#view .menu a[href="#/dyktando"]'); assert P.locator('#ti').count() == 1, 'ręcznie nadal można'
+    app.js(mowi); app.go('fiszki/new'); P.keyboard.press(' '); P.wait_for_timeout(100); assert app.js('POW.length') == 0
+    # skrót w trwającym zadaniu treningu
+    app.js("S.sluch=S.mowa=true; S.ciszaDo={}; save(); SES={who:ME.id,day:today(),steps:[['dyktando','Ćwiczenie'],['tlumacz/mix','Tłumaczenia'],['liczby','Ćwiczenie']],i:0,xp0:0,miss:[]}; go('dyktando')"); P.wait_for_timeout(150)
+    app.click('.exmenu>summary'); assert 'Teraz nie mogę słuchać' in app.text('.exmenu'); app.click('#cisza'); P.wait_for_timeout(100)
+    assert app.js("[location.hash,SES.i,SES.steps.length,S.sluch,wolno('sluch'),wolno('mowa')]") == ['#/tlumacz/mix', 1, 2, True, False, True]
+    app.js("S.ciszaDo={sluch:'2020-01-01'}"); assert app.js("wolno('sluch')"), 'następnego dnia wraca'
+    app.js("endSession(); S.ciszaDo={sluch:today()}; save()"); app.go('wiecej'); app.click('#ciszakon'); assert app.js("wolno('sluch')")
+
+
+@scenario
+def start_linia_i_porcja(new):
+    """linia stanu nie powtarza kafla testu dnia przed 18; zaległe powtórki jako porcja"""
+    app = new(); app.js("WORDS.slice(0,174).forEach((w,i)=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:1}); save(); window.G0=Date.prototype.getHours; Date.prototype.getHours=()=>10; Date.prototype.getDay=()=>3; 0")
+    app.go('ucz'); app.go('start'); assert 'Test dnia' not in app.text('#status') and '1 próba' in app.text('.tiles3') and '20 z 174 słówek' in app.text('.kroki')
+    app.js("Date.prototype.getHours=()=>19; 0"); app.go('ucz'); app.go('start'); assert 'Test dnia czeka' in app.text('#status')
+    app.js("Date.prototype.getHours=G0; 0"); app.go('slowka'); assert 'Do powtórki: 20' in app.text('.lead') and 'zaległe 174' in app.text('.lead') and 'Powtórki (20)' in app.text('.lead')
+    app.js("S.dueN=0; route()"); assert 'Do powtórki: 174' in app.text('.lead') and 'zaległe' not in app.text('.lead')
 
 
 @scenario
@@ -1029,6 +1072,26 @@ def zdania_z_apki(new):
 
 
 @scenario
+def moje_edycja_i_zaznaczanie(new):
+    """„Moje”: edycja w miejscu jak na ekranie Dodaj, wiele słówek naraz do folderu albo do usunięcia z „Cofnij”, folder bez okienka przeglądarki"""
+    app = new(); P = app.page; slowniki(app); app.js("window.prompt=()=>{throw Error('okienko')}; for(let i=0;i<70;i++) addCustom('Wort'+i,'słowo'+i); addCustom('das Haus','dom'); save()")
+    app.go('slowka/my'); assert P.locator('#talia li').count() == 60; app.click('.wiecej'); assert P.locator('#talia li').count() == 71 and P.locator('.wiecej').count() == 0
+    app.click('[data-edit="my:das Haus"]'); P.locator('.edyt [data-zn]', has_text='budynek').click(); app.click('.edyt .btn.primary')
+    assert app.js("S.custom.find(w=>w.de==='das Haus').pl").startswith('budynek') and P.locator('.edyt').count() == 0 and P.locator('#talia li').count() == 71 and 'budynek' in app.text('#talia')
+    app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
+    app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
+    # zaznaczone do nowego folderu, cofnięcie
+    app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('#zazn'); app.click('.zw >> nth=0'); app.click('.zw >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile')
+    P.select_option('#zfold', '+'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); P.wait_for_timeout(80)
+    assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['Wort0', 'Wort1']; app.click('#snack button'); assert app.js("S.custom.some(w=>w.f)") is False
+    # usunięcie i „Cofnij” oddaje słówka z postępem
+    app.click('#zazn'); app.click('.zw >> nth=0'); app.click('.zw >> nth=1'); app.click('#zusun'); assert app.js("[S.custom.length,!!S.srs['my:Wort0'],S.gone['wort0']]") == [69, False, 1]
+    app.click('#snack button'); assert app.js("[S.custom.length,S.srs['my:Wort0'].ivl,!!S.gone['wort0'],!!BY_ID['my:Wort1']]") == [71, 9, False, True]
+    app.click('#zazn'); app.click('#zwsz'); assert 'Zaznaczone: 71' in app.text('#zile'); app.click('#zkon'); assert P.locator('#zbar').count() == 0
+    app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'Praca'); P.keyboard.press('Enter'); P.wait_for_timeout(100); assert 'Praca' in app.text('#view h1')
+
+
+@scenario
 def dodawanie_slowek(new):
     app = new(); slowniki(app)
     app.go('dodaj'); S = "S.custom.filter(w=>!w.wsp).map(w=>w.de)"
@@ -1622,7 +1685,7 @@ def randka(new):
     app.page.locator('details.card').last.locator('summary').click(); app.page.wait_for_timeout(100); app.page.screenshot(path=str(OUT / 'randka.png'), full_page=True)
     app.page.fill('#q', 'ansteckend'); assert app.page.locator('details.card[open]').count() >= 1; app.page.fill('#q', '')
     app.page.locator('details.card').last.locator('summary').click(); app.click('a[href="#/randka/odpowiedzi"]'); app.go('rozmowki')
-    assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 20
+    assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 16
     app.go('randka/odpowiedzi')
     for _ in range(8):
         de = app.page.locator('#view .prompt').inner_text().strip()
@@ -1696,7 +1759,7 @@ def main():
                 print('ok  ', f.__name__)
             except Exception as e:
                 failed += 1
-                import traceback; line=[x.lineno for x in traceback.extract_tb(e.__traceback__) if x.filename==__file__][-1]
+                import traceback; line='>'.join(str(x.lineno) for x in traceback.extract_tb(e.__traceback__) if x.filename==__file__)
                 print('BŁĄD', f.__name__, f'(linia {line})', str(e).split('\n')[0])
             for a in apps:
                 a.close()
@@ -1719,8 +1782,7 @@ def wlasne_i_foldery(new):
         'srs': {'my:das Velo (CH)': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}})
     assert old.js("[S.custom.map(w=>w.de), Object.keys(S.srs)]") == [['der Zauberstab'], ['verkehr:das Velo']]
     # folder: nowy folder, słówka dodane przy nim trafiają do niego, osobna talia
-    app.go('dodaj'); app.js("window.prompt=()=>'HP'")
-    app.click('#dfold [data-nowy]')
+    app.go('dodaj'); app.click('#dfold [data-nowy]'); app.page.fill('.nowyf input', 'HP'); app.page.keyboard.press('Enter')
     app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
     app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.click('#dgo')
     f = app.js("S.folders[0].id")

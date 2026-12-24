@@ -36,7 +36,7 @@ let storageOk = true;
 function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } emit('save'); }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=9;
+const SAVE_V=10;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -55,6 +55,7 @@ function migrate(S){
   /* wcześniej każdy profil miał odliczanie do Liechtensteinu; zostaje tam, gdzie już było, nowe profile zaczynają bez */
   if((S.v||0)<8&&S.v) S.trip ??= {n:'do Liechtensteinu',m:'w Liechtensteinie',f:'2026-12-04',d:'2027-02-01',e:'2027-06-30'};
   if((S.v||0)<9) zabierzWspolne(S);
+  if((S.v||0)<10){ S.sluch ??= true; S.mowa ??= true; przeniesPowtorzone(S); }
   S.folders ||= [];
   S.v=SAVE_V;
   return S;
@@ -69,6 +70,13 @@ function zabierzWspolne(S){
     ['srs','stars','artq'].forEach(k=>{ if(S[k]?.[w.id]!==undefined){ S[k][id]??=S[k][w.id]; delete S[k][w.id]; } });
     return false;
   });
+}
+/* v10: słówka, które były w dwóch taliach naraz, zostały w pierwszej; postęp przechodzi na nią (z dwóch kart wygrywa lepiej utrwalona) */
+const POWTORZONE={'czat:sich melden':'start','czat:die Sprachnachricht':'media','czat:Bescheid geben':'kolok','czat:sich verspäten':'dzien','biz-tematy:der Wettbewerb':'mgr-rz','biz-tematy:der Standort':'urzad','biz-tematy:die Zielgruppe':'mgr-rz','biz-tematy:die Werbung':'media'};
+function przeniesPowtorzone(S){
+  for(const [stare,talia] of Object.entries(POWTORZONE)){ const nowe=talia+stare.slice(stare.indexOf(':'));
+    const a=S.srs?.[stare], b=S.srs?.[nowe]; if(a){ if(!b||(a.ivl||0)>(b.ivl||0)) S.srs[nowe]=a; delete S.srs[stare]; }
+    ['stars','artq'].forEach(k=>{ if(S[k]?.[stare]!==undefined){ S[k][nowe]??=S[k][stare]; delete S[k][stare]; } }); }
 }
 migrate(S); save();
 S.custom.forEach(w=>BY_ID[w.id]=w);
@@ -105,6 +113,8 @@ const dueWords = (p=pile()) => allWords().filter(w=>inPile(w,p) && S.srs[w.id] &
 const dueSize = () => S.dueN===0 ? Infinity : S.dueN||20;
 const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*(S.srs[w.id].lapses||0);
   return dueWords().filter(w=>w.de&&w.pl).sort((a,b)=>weight(b)-weight(a)).slice(0,dueSize()); };
+/* „20 z 174”: ile teraz z ilu zaległych; bez „z”, gdy porcja to wszystko */
+const porcja = (n=dueWords().length) => Math.min(n,dueSize())+(n>dueSize()?' z '+n:'');
 /* 300 słówek rdzeniowych: codzienne talie, idą jako pierwsze w nowych */
 ['start','alltag','verben','zeit','rede','adj','essen','verkehr','dzien','zwroty','liczby','lokal'].flatMap(d=>WORDS.filter(w=>w.deck===d)).slice(0,300).forEach(w=>w.core=true);
 const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]&&!(deck==='all'&&maKopie(w))).sort((a,b)=>!!b.core-!!a.core);

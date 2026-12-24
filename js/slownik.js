@@ -180,10 +180,11 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   /* S.gone: usunięte słówka, żeby wspólna baza nie dokładała ich z powrotem */
   function removeCustom(w,slad=true){ if(BY_ID[w.id]===w) delete BY_ID[w.id]; S.custom=S.custom.filter(x=>x!==w); const c=S.srs[w.id]; delete S.srs[w.id]; if(slad&&w.de) (S.gone ||= {})[low(w.de)]=1; save(); return c; }
   /* usunięcie jednym dotknięciem, z „Cofnij” przez kilka sekund */
-  function usunSlowko(w,po=()=>{}){
-    const c=removeCustom(w); po();
-    snack('Usunięte: '+(w.de||w.pl),'Cofnij',()=>{ S.custom.push(w); BY_ID[w.id]=w; if(c) S.srs[w.id]=c; if(S.gone) delete S.gone[low(w.de)]; save(); po(); });
+  function usunSlowka(ws,po=()=>{}){
+    const karty=ws.map(w=>[w,removeCustom(w)]); po();
+    snack(ws.length===1?'Usunięte: '+(ws[0].de||ws[0].pl):'Usunięte słówka: '+ws.length,'Cofnij',()=>{ karty.forEach(([w,c])=>{ if(S.custom.some(x=>x.id===w.id)) return; S.custom.push(w); BY_ID[w.id]=w; if(c) S.srs[w.id]=c; if(S.gone) delete S.gone[low(w.de)]; }); save(); po(); });
   }
+  const usunSlowko=(w,po)=>usunSlowka([w],po);
   on('route',()=>$('#snack')?.remove());
   let st=null;
   function snack(txt,btn,f){ $('#snack')?.remove(); clearTimeout(st); document.body.insertAdjacentHTML('beforeend',`<div id="snack" role="status"><span>${esc(txt)}</span><button>${esc(btn)}</button></div>`);
@@ -220,5 +221,5 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   }
   /* zdania z Wikisłownika dla słów, których zdania nie ma w apce: [tytuły] → Map tytuł → zdanie */
   async function zdaniaWiki(t){ const o=new Map(); t=t.slice(0,20); try{ (await hasla(t)).forEach((l,i)=>{ const e=l.find(e=>!e.forma&&e.ex); if(e) o.set(t[i],e.ex); }); }catch(e){} return o; }
-  Object.assign(window,{zdaniaWiki,slowo,zPolskiego,szukajP,zPaczki,synDla,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
+  Object.assign(window,{zdaniaWiki,slowo,zPolskiego,szukajP,zPaczki,synDla,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,usunSlowka,snack});
 })();

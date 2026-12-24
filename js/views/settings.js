@@ -73,7 +73,7 @@ const SGROUPS=[['nauka','Nauka'],['dzwiek','Dźwięk'],['wyglad','Wygląd'],['ko
 const sel=(s)=>view.querySelector(s)?.selectedOptions[0]?.textContent||'';
 function settingsNow(k){
   if(k==='nauka') return `cel ${S.goal} · ${S.sesLen} min · ${S.mode==='sgh'?'biznesowy':'codzienny'}`;
-  if(k==='dzwiek') return `tempo ${(+S.rate).toFixed(2).replace(/0$/,'')} · głos ${S.voice?S.voice.split(' ')[0]:'automatyczny'}${S.sound?' · dźwięki':''}`;
+  if(k==='dzwiek') return `tempo ${(+S.rate).toFixed(2).replace(/0$/,'')} · głos ${S.voice?S.voice.split(' ')[0]:'automatyczny'}${S.sound?' · dźwięki':''}${S.sluch===false?' · bez słuchania':''}${S.mowa===false?' · bez mówienia':''}`;
   if(k==='wyglad') return `${sel('#theme')} · tekst ${sel('#tsize')}`;
   if(k==='kopia') return S.lastBackup>1?'ostatnia kopia '+new Date(S.lastBackup).toLocaleDateString('pl-PL',{day:'numeric',month:'short'}):'brak kopii';
   if(k==='profil') return (ME?.name||'')+(ME?.pin?' · z PIN-em':'');
@@ -85,7 +85,7 @@ function groupSettings(){
   const main=card('#goal'); if(!main) return;
   const where=new Map(), put=(k,...els)=>els.forEach(el=>el&&!where.has(el)&&where.set(el,k));
   put('wyglad',label('#theme'),label('#tsize'));
-  put('dzwiek',label('#rate'),label('#voice'),label('#auto'),label('#snd'),$v('[data-say^="Grüezi"]'));
+  put('dzwiek',label('#rate'),label('#voice'),label('#auto'),$v('#ciszau'),label('#snd'),$v('[data-say^="Grüezi"]'));
   put('nauka',label('#goal'),label('#tripd'),label('#tripn'),label('#seslen'),card('#modebtn'),card('#newN'),card('#remind'),card('a[href="#/import"]'));
   put('kopia',$v('#chmura'),card('#imp'),card('#ghtk'));
   put('profil',card('#out'));

@@ -5,7 +5,7 @@
    Pole przyjmuje też pary i listy (@@PARA).
    Pola słówka: u:1 = tłumaczenie maszynowe, zatwierdzone bez zmian; n:1 = dodane bez internetu, sprawdzi się później. */
 (()=>{
-  const info=new Map(); let queue=[], biezacy=null, busy=false, brak=[], ile=30, edyt='', edytSyn=null;
+  const info=new Map(); let queue=[], biezacy=null, busy=false, brak=[], ile=30, edyt='';
   const bezArt=s=>low(goly(s)), wlasne=t=>S.custom.find(w=>/^(der|die|das) /i.test(t)?low(w.de)===low(t):goly(w.de)===t);
   const wApce=t=>WORDS.find(w=>w.pl&&low(w.de)===low(t))||WORDS.find(w=>w.pl&&goly(w.de)===goly(t));
   const own=t=>(wApce(t)||S.custom.find(w=>w.pl&&!w.u&&bezArt(w.de)===bezArt(t)))?.pl||'';
@@ -120,8 +120,21 @@
   /* znaczenia ze słownika do wyboru w edycji: dotknięcie ustawia polskie słowo i synonimy tego znaczenia */
   const znacz=w=>{ const t=low(goly(w.de)).replace(/^sich /,''), m=/^(der|die|das) /i.exec(w.de), o=[]; (PACZKA.szukaj(goly(w.de)).find(x=>low(x.title)===t&&(!m||x.art===low(m[1])))?.zn||[]).forEach(z=>{ const pl=z.pl.slice(0,3).join(', '); if(!o.some(x=>x.pl===pl)) o.push({pl,syn:z.syn}); }); return o.slice(0,6); };
   const znaczHTML=w=>{ const z=znacz(w); return z.length>1?`<div class="znacz" role="group" aria-label="Znaczenia">${z.map((x,k)=>`<button type="button" class="mini ${x.pl===w.pl?'on':''}" data-zn="${k}">${esc(x.pl)}</button>`).join('')}</div>`:''; };
+  /* @@EDYCJA: jedna edycja słówka w miejscu, tu i na listach „Moje” (js/moje.js) */
+  const edycjaHTML=w=>{ const id=esc(w.id); return `<form class="dedit" data-id="${id}"><input name="de" lang="de" value="${esc(w.de)}" aria-label="po niemiecku" autocapitalize="off"><input name="pl" value="${esc(w.pl)}" aria-label="po polsku">${znaczHTML(w)}<input name="ex" lang="de" value="${esc((w.ex||'').replace(/[\[\]]/g,''))}" aria-label="zdanie z tym słowem" placeholder="zdanie z tym słowem (opcjonalnie)">${S.folders.length?`<select name="fold" aria-label="folder"><option value="">bez folderu</option>${S.folders.map(f=>`<option value="${f.id}" ${w.f===f.id?'selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}<div class="row"><button class="btn primary">Zapisz</button><button type="button" class="btn" data-anuluj>Anuluj</button></div></form>`; };
+  /* zapis formularza edycji; zwraca słówko (po zmianie pisowni może to być inny obiekt) */
+  function zapiszEdycje(f){
+    const w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); if(!w||!(de||pl)) return w; const bylo=w.pl; info.delete(w.id);
+    const zn=znacz(w), n=de&&de!==w.de?renameCustom(w,de):w, wyb=f._znacz; n.pl=pl;
+    if(pl!==bylo){ const syn=wyb&&wyb.pl===pl?wyb.syn:zn.length?synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),pl):n.syn; if(syn?.length) n.syn=syn; else delete n.syn; }
+    delete n.u; delete n.n; const ex=f.ex.value.trim(); if(ex!==(n.ex||'').replace(/[\[\]]/g,'')) n.expl=''; n.ex=zLuka(ex,n.de); indexWord(n);
+    if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); if(pl&&pl!==bylo) WSPOLNE.dodaj(n,'reczne'); return n;
+  }
+  document.addEventListener('click',e=>{ const b=e.target.closest?.('.dedit [data-zn]'); if(!b) return; const w=poId(b.form.dataset.id), z=w&&znacz(w)[+b.dataset.zn]; if(!z) return;
+    b.form.pl.value=z.pl; b.form._znacz=z; $$('[data-zn]',b.form).forEach(x=>x.classList.toggle('on',x===b)); });
+  window.EDYCJA={html:edycjaHTML,zapisz:zapiszEdycje};
   const wiersz=w=>{ const i=info.get(w.id)||{}, id=esc(w.id);
-    if(edyt===w.id) return `<li class="dw"><form class="dedit" data-id="${id}"><input name="de" lang="de" value="${esc(w.de)}" aria-label="po niemiecku" autocapitalize="off"><input name="pl" value="${esc(w.pl)}" aria-label="po polsku">${znaczHTML(w)}<input name="ex" lang="de" value="${esc((w.ex||'').replace(/[\[\]]/g,''))}" aria-label="zdanie z tym słowem" placeholder="zdanie z tym słowem (opcjonalnie)">${S.folders.length?`<select name="fold" aria-label="folder"><option value="">bez folderu</option>${S.folders.map(f=>`<option value="${f.id}" ${w.f===f.id?'selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}<div class="row"><button class="btn primary">Zapisz</button><button type="button" class="btn" data-anuluj>Anuluj</button></div></form></li>`;
+    if(edyt===w.id) return `<li class="dw">${edycjaHTML(w)}</li>`;
     return `<li class="dw"><button class="dtxt" data-edytuj="${id}" aria-label="Popraw: ${esc(w.de)}"><b lang="de" class="${gender(w.de)}">${esc(w.de)}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<span>${w.pl?esc(w.pl):'bez tłumaczenia'}</span>${w.syn?.length?`<small lang="de">podobne: ${esc(w.syn.slice(0,3).join(', '))}</small>`:''}${i.note||w.u?`<small>${esc(i.note||'tłumaczenie maszynowe')}</small>`:''}</button><button class="dx" data-usun="${id}" aria-label="Usuń ${esc(w.de)}">×</button>
       ${i.mt&&!w.pl?`<div class="dalt"><small>Podpowiedź tłumacza:</small><button class="mini" data-mt="${id}">${esc(i.mt)}</button></div>`:''}${i.alts?.length?`<div class="dalt"><small>Chodziło o inne?</small>${i.alts.map((a,k)=>`<button class="mini" data-alt="${k}" data-id="${id}"><b lang="de" class="${gender(a.de)}">${esc(a.de)}</b>${a.pl?' '+esc(a.pl):''}</button>`).join('')}</div>`:''}</li>`; };
   function draw(){
@@ -195,7 +208,7 @@
     $('#dgo').onclick=()=>{ const [n,t]=zestaw($('#dbulk').value,$('#dord').value); if(!t) return toast('Najpierw wklej zestaw');
       $('#dbulk').value=''; toast(`Dodano ${n} z ${t}`); draw(); if(!queue.length) window.syncPush&&syncPush(); };
     $('#dwiecej').onclick=()=>{ ile+=50; draw(); };
-    $('#dfold').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const id='nowy' in b.dataset?newFolder():b.dataset.f; if(id===null) return; S.folder=id; save(); ile=30; draw(); inp.focus(); };
+    $('#dfold').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if('nowy' in b.dataset) return nowyFolder($('#dfold'),id=>{ S.folder=id; save(); ile=30; draw(); inp.focus(); }); if(!('f' in b.dataset)) return; S.folder=b.dataset.f; save(); ile=30; draw(); inp.focus(); };
     const pole=(x,n)=>{ const f=$$('.dnowe',$('#dbrak')).find(f=>brak[+f.dataset.i]===x); return f?.[n]; };
     $('#dbrak').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.type==='submit'&&b.form) return; const i=+(b.dataset.i??b.dataset.mimo??b.dataset.potem??b.dataset.pomin), x=brak[i]; if(!x) return;
       if('mimo' in b.dataset){ x.open=true; if(x.polski){ x.nde=''; x.pl=x.de; } draw(); pole(x,x.polski?'de':'pl')?.focus();
@@ -211,14 +224,13 @@
       if(x.f||folder()) w.f=x.f||folder(); info.set(w.id,{note:w.u?'tłumaczenie maszynowe':''}); naGore(w); save(); brak.splice(+f.dataset.i,1); draw(); window.syncPush&&syncPush(); $('#dde').focus(); };
     $('#dlist').onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
       if(d.usun){ const w=poId(d.usun); if(w) usunSlowko(w,()=>{ draw(); window.syncPush&&syncPush(); }); }
-      else if(d.edytuj){ edyt=d.edytuj; edytSyn=null; draw(); $('.dedit [name=pl]')?.focus(); }
+      else if(d.edytuj){ edyt=d.edytuj; draw(); $('.dedit [name=pl]')?.focus(); }
       else if('anuluj' in d){ edyt=''; draw(); }
-      else if(d.zn){ const w=poId(edyt), z=w&&znacz(w)[+d.zn]; if(!z) return; b.form.pl.value=z.pl; edytSyn=z; $$('[data-zn]',b.form).forEach(x=>x.classList.toggle('on',x===b)); }
       else if(d.mt){ const w=poId(d.mt), t=info.get(d.mt)?.mt; if(!w||!t) return; w.pl=t; w.u=1; delete w.n; info.delete(w.id); indexWord(w); save(); WSPOLNE.dodaj(w,'maszyna'); draw(); window.syncPush&&syncPush(); }
       /* inna możliwość zastępuje słówko, które właśnie weszło; słówko, które było wcześniej, zostaje */
       else if(d.alt){ const w=poId(d.id), i=info.get(d.id), a=i?.alts[+d.alt]; if(!w||!a) return; const f=w.f, reszta=i.alts.filter(x=>x!==a), bylo={de:w.de,title:goly(w.de),pl:w.pl,plural:w.plural,syn:w.syn,ex:'',zn:i.zn};
         if(!i.byl){ info.delete(w.id); removeCustom(w,false); reszta.unshift(bylo); } const r=a.title?a:await slowo(a.de); dodajWynik({...(r.state==='ok'?r:{}),...a,pl:a.pl||r.pl||'',note:''},{f,alts:reszta}); draw(); window.syncPush&&syncPush(); } };
-    $('#dlist').onsubmit=e=>{ e.preventDefault(); const f=e.target, w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); edyt=''; const bylo=w?.pl; if(w&&(de||pl)){ info.delete(w.id); const zn=znacz(w), n=de&&de!==w.de?renameCustom(w,de):w; n.pl=pl; if(pl!==bylo){ const syn=edytSyn&&edytSyn.pl===pl?edytSyn.syn:zn.length?synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),pl):n.syn; if(syn?.length) n.syn=syn; else delete n.syn; } delete n.u; delete n.n; n.ex=zLuka(f.ex.value.trim(),n.de); indexWord(n); if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); if(pl&&pl!==bylo) WSPOLNE.dodaj(n,'reczne'); } draw(); window.syncPush&&syncPush(); };
+    $('#dlist').onsubmit=e=>{ e.preventDefault(); edyt=''; zapiszEdycje(e.target); draw(); window.syncPush&&syncPush(); };
     /* słówka dodane bez internetu */
     S.custom.filter(w=>w.n&&!queue.some(q=>q.w===w)&&biezacy?.w!==w).forEach(w=>{ info.set(w.id,{note:'sprawdzam…'}); queue.push({w}); });
     /* starsze wpisy z tłumaczeniem maszynowym albo rzeczowniki bez rodzajnika: jedno ponowne sprawdzenie (s:1) */

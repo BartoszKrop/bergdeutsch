@@ -35,9 +35,6 @@ document.addEventListener('click',e=>{
   const st=t.closest('[data-star]'); if(st){ const x=BY_ID[st.dataset.star]; addCustom(x.de,x.pl,x.ex.replace(/[\[\]]/g,'')); st.classList.add('on'); toast('W Twoich słówkach'); return; }
   const sl=t.closest('[data-slang]'); if(sl){ const x=SLANGS.find(s=>s.de===sl.dataset.slang); addCustom(x.de,x.pl,x.ex); sl.classList.add('on'); toast('W Twoich słówkach'); return; }
   const del=t.closest('[data-del]'); if(del){ const x=S.custom.find(w=>w.id===del.dataset.del); if(x){ const y=scrollY; usunSlowko(x,()=>{ route(); scrollTo(0,y); }); } return; }
-  const ed=t.closest('[data-edit]'); if(ed){ const x=S.custom.find(w=>w.id===ed.dataset.edit);
-    const de=prompt('Po niemiecku:',x.de); if(de===null) return; const pl=prompt('Po polsku:',x.pl); if(pl===null) return;
-    const n=de.trim()&&de.trim()!==x.de?renameCustom(x,de.trim()):x; n.pl=pl.trim(); delete n.u; save(); route(); }
 });
 window.addEventListener('hashchange',route);
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);

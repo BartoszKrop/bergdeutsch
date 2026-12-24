@@ -17,14 +17,14 @@ function newQueue(n){
 /* ====== prowadzona sesja ====== */
 const SES_KEY='bergdeutsch.ses';
 function planSteps(mins){
-  const d=DLG[new Date().getDate()%DLG.length].id, ex=['szyk','rodzaj','luki','trenn','sluch','liczby'][new Date().getDay()%6];
+  const d=DLG[new Date().getDate()%DLG.length].id, typy=['szyk','rodzaj','luki','trenn',...(wolno('sluch')?['sluch','liczby']:[])], ex=typy[new Date().getDay()%typy.length];
   const steps=[];
   if(dueWords().length) steps.push(['fiszki/due','Powtórki']);
   steps.push(['fiszki/new','Nowe słówka']);
   if(mins>=15) steps.push(['tlumacz/mix','Tłumaczenia']);
   steps.push([ex==='liczby'?'liczby':ex==='sluch'?'dyktando':'cwicz/'+ex,'Ćwiczenie']);
   if(mins>=20) steps.push(['dialogi/'+d,'Dialog']);
-  if(mins>=40) steps.push(['sym','Symulacja rozmowy'],['mowienie','Mówienie']);
+  if(mins>=40) steps.push(['sym','Symulacja rozmowy'],...(wolno('mowa')?[['mowienie','Mówienie']]:[]));
   return steps;
 }
 let SES=null;
@@ -94,7 +94,7 @@ const vSim=id=>{
   let good=0;
   quizRun({title:sim.title,back:'sym',items:sim.turns,render:(box,[q,opts],end)=>{
     box.innerHTML=`<p class="muted">Słyszysz:</p><p class="prompt">${tap(q)} ${say(q)}</p><div class="opts">${shuffle(opts.map((o,i)=>i)).map(i=>`<button class="btn" data-i="${i}">${esc(opts[i][0])}</button>`).join('')}</div>`;
-    speak(q);
+    samo(q);
     $$('[data-i]',box).forEach(b=>press(b,()=>{ if(b.disabled) return; const o=opts[+b.dataset.i], right=opts.find(x=>x[1]);
       $$('[data-i]',box).forEach(x=>{x.disabled=true; if(opts[+x.dataset.i][1]) x.classList.add('right');});
       if(o[1]){ if(++good===sim.turns.length){S.checks['sim:'+sim.id]=true;save();} } else b.classList.add('wrong');

@@ -289,7 +289,7 @@ textarea#ti{resize:vertical;width:100%}
 .acts .mini{min-width:44px;min-height:44px}
 .icon{position:relative}.icon::after{content:"";position:absolute;inset:-5px;border-radius:50%}
 .words li{flex-wrap:wrap}.words li>div{flex:1 1 0;min-width:0}.words li>div>span{min-width:0;overflow-wrap:anywhere}
-.words li>.acts.own{flex:1 0 100%;max-width:none}
+.words li>.acts.own{flex-wrap:nowrap;gap:0}.acts.own .mini{border:0;color:var(--mut);display:grid;place-items:center;font-size:1.5rem;line-height:1;padding:0}.acts.own svg{width:20px;height:20px}
 /* pasek treningu w jednej linii */
 .sbar{flex-wrap:nowrap}.sbar .sname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbar .mini{flex:0 0 auto;min-height:44px;min-width:44px;white-space:nowrap}
@@ -602,3 +602,9 @@ details.card details>summary{padding:10px 0;min-height:44px}.words li.phgroup{gr
 .dnie .opts .btn{text-align:left}
 .dnie .mini{min-height:44px;padding:6px 14px}.dnie .opts .btn::before{display:none}
 @media(max-width:599px){.decktop{gap:6px}.decktop .btn{padding-left:5px;padding-right:5px;font-size:.94rem;letter-spacing:-.01em}}
+.card.lead h2 small{font-size:.9rem;font-weight:500;color:var(--mut);margin-left:6px}
+/* @@CSS-MOJE: zaznaczanie wielu słówek, nowy folder w miejscu */
+.zazn{min-height:44px;padding:6px 14px}.zw{display:flex;gap:12px;align-items:center;flex:1;margin:0;min-height:48px;cursor:pointer}.zw input{width:22px;height:22px}
+#zbar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #0003}#zile{flex:1 0 100%;font-weight:600}#zbar .mini{min-height:44px;padding:6px 12px}#zbar select{flex:1 1 130px;width:auto;min-height:44px;margin:0;padding:6px 10px;font-size:.9rem}#zbar :disabled{opacity:.5}
+.nowyf{display:flex;gap:8px;margin:0 0 12px}.nowyf input{flex:1;min-width:0;margin:0}.nowyf .btn{padding-left:12px;padding-right:12px}
+@media(min-width:960px){#zbar{bottom:16px}#zile{flex:0 0 auto;margin-right:auto}#zbar select{flex:0 1 220px}}

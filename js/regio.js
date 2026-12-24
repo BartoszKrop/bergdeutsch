@@ -118,7 +118,7 @@
   const draw1=(pool,used)=>{ const c=pool.filter(e=>!used.has(e.id)), arr=c.length?c:pool; let tot=arr.reduce((a,e)=>a+weight(e),0), r=Math.random()*tot; for(const e of arr){ r-=weight(e); if(r<=0) return e; } return arr[0]; };
   function makeTasks(t,cat,kind,n){
     const pool=ofTag(t).filter(e=>!cat||e.cat===cat), big=ofTag(t), used=new Set(), out=[];
-    const kinds=kind==='mix'?Object.keys(KINDS):[kind];
+    const kinds=kind==='mix'?Object.keys(KINDS).filter(k=>k!=='listen'||wolno('sluch')):[kind];
     for(let i=0;i<n*3&&out.length<n;i++){
       const e=draw1(pool.filter(x=>kinds.some(k=>can[k](x))),used); if(!e) break;
       const ok=kinds.filter(k=>can[k](e)); const last=out.length?out[out.length-1].kind:'';
