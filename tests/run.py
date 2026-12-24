@@ -1092,7 +1092,7 @@ def powtorka_dzialu(new):
     for ch in app.js('CHAPTERS.map(c=>c.id)'):
         assert app.js(f"chapterDrill.total('{ch}')") >= 40, ch
         assert all(n >= 4 for n in app.js(f"Object.values(chapterDrill.TYPES).map(t=>t.from('{ch}').length)")), ch
-    app.go('gramatyka/szyk'); assert app.page.locator('.drill a').count() == 6
+    app.go('gramatyka/szyk'); assert app.page.locator('.drill a').count() == 5 and 'Znajdź błąd' not in app.text('.drill')
     app.go('gramatyka/szyk/powtorka'); assert '1 z 10' in app.text('.cnt')
     app.go('gramatyka/szyk/powtorka/wybor')
     for _ in range(10):

@@ -426,7 +426,7 @@ body[data-mode=sgh] .hud>span,body[data-mode=sgh] #goaltrack{display:none}
 .card.center>p+.btn,.muted+details.card{margin-top:12px}
 .seg.pile{margin:0 0 12px}
 /* powtórka działu gramatyki */
-.drill .row .btn{flex:1 1 40%;padding-left:8px;padding-right:8px}.chips.err button{font-size:1.1rem;min-height:44px}.chips.err .hit{border-color:var(--bad);background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.drill .row .btn{flex:1 1 40%;padding-left:8px;padding-right:8px}
 /* Randka: dłuższe odpowiedzi jedna pod drugą */
 .opts.odp{grid-template-columns:1fr}.opts.odp .btn{text-align:left;white-space:normal}
 
