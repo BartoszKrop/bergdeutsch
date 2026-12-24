@@ -1,6 +1,6 @@
 'use strict';
 /* Dotknięcie niemieckiego słowa w tekście: raz = znaczenie, dwa razy (albo przytrzymanie na telefonie) = dodanie do nowych słówek
-   i znaczenie. Słowa spoza słownika dostają tłumaczenie maszynowe i flagę „do weryfikacji”. Działa na słowach z klasą .w
+   i znaczenie. Znaczenie z tłumacza trzeba najpierw zatwierdzić w polu. Działa na słowach z klasą .w
    oraz w każdym elemencie z lang="de" (przykłady w gramatyce, zdania, dialogi). */
 (()=>{
   let last={f:'',t:0}, lp=0, timer=null;
@@ -28,9 +28,11 @@
     const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; };
     let mn=hit?.plural||'', pewne=!!hit, nieznane=false;
     /* słowa nie ma w słowniku: przed dodaniem można wpisać własne tłumaczenie */
+    /* @@SLOWO-MASZYNA: znaczenie z tłumacza (albo jego brak) nie zapisuje się samo: pole z podpowiedzią i „Zapisz” */
+    const maszyna=()=>!pl||src==='tłumaczenie maszynowe';
     const ask=()=>{ $('#pn').innerHTML=`<form class="dedit" id="pform"><input name="pl" aria-label="tłumaczenie po polsku" placeholder="tłumaczenie po polsku"><div class="row"><button class="btn primary">Zapisz</button></div></form>`;
-      const f=$('#pform'); f.pl.value=pl; f.pl.focus(); f.onsubmit=e=>{ e.preventDefault(); const v=f.pl.value.trim(); if(!v){ f.pl.focus(); return; } pewne=v!==pl; if(pewne) src='Twoje tłumaczenie'; pl=v; nieznane=false; shown(); doAdd(); }; };
-    const doAdd=()=>{ if(nieznane) return ask(); const r=quickAdd(base,pl,sentence,mn,pewne,src==='Twoje tłumaczenie'?'reczne':src==='słownik'?'wikislownik':''); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do Twoich słówek.'; toast(r.dup?'Już masz to słówko':'Dodane'); };
+      const f=$('#pform'); f.pl.value=pl; f.pl.focus(); f.onsubmit=e=>{ e.preventDefault(); const v=f.pl.value.trim(); if(!v){ f.pl.focus(); return; } const byla=maszyna()&&v===pl; pewne=!byla; src=byla?'zatwierdzone':'Twoje tłumaczenie'; pl=v; nieznane=false; shown(); doAdd(); }; };
+    const doAdd=()=>{ if(nieznane||maszyna()) return ask(); const r=quickAdd(base,pl,sentence,mn,pewne,src==='Twoje tłumaczenie'?'reczne':src==='słownik'?'wikislownik':src==='zatwierdzone'?'maszyna':''); $('#pn').innerHTML=r.dup?'Już jest w Twoich słówkach.':r.known?'Dodane do Twoich słówek.':'Dodane do Twoich słówek.'; toast(r.dup?'Już masz to słówko':'Dodane'); };
     $('#padd').onclick=doAdd;
     if(pl) shown();
     /* słowa spoza apki i trafienia „po końcówce” sprawdza słownik: forma podstawowa, rodzajnik, znaczenie */

@@ -167,7 +167,7 @@
     const wysokosc=()=>{ ul.style.maxHeight=Math.max(104,dol()-ul.getBoundingClientRect().top)+'px'; };
     function miejsce(){ ul.style.maxHeight=''; if(ul.getBoundingClientRect().bottom>dol()&&innerWidth<960){ $('#dluz').style.height='60vh'; const g=$('#top'); scrollBy(0,inp.getBoundingClientRect().top-(g&&getComputedStyle(g).display!=='none'?g.getBoundingClientRect().bottom:0)-10); } wysokosc(); }
     const wez=k=>{ const x=lista[k]; if(!x) return; const v=inp.value.trim(); inp.value=''; zamknij(); dodajWynik(x,{wpisane:x.typ==='forma'?v:'',f:folder(),alts:[]}); inp.focus({preventScroll:true}); dodane(); };
-    inp.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>PACZKA.gotowa?pokaz():PACZKA_GOTOWA().then(ok=>ok&&pokaz()),40); };
+    inp.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>PACZKA.pelna?pokaz():PACZKA_PELNA().then(ok=>ok&&pokaz()),40); };
     inp.onkeydown=e=>{ if(ul.hidden||e.isComposing) return; if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); const n=lista.length, d=e.key==='ArrowDown'?1:-1; zaznacz(ktory<0?(d>0?0:n-1):(ktory+d+n)%n); } else if(e.key==='Enter'&&ktory>=0){ e.preventDefault(); wez(ktory); } else if(e.key==='Escape'){ e.preventDefault(); zamknij(); } };
     inp.onblur=zamknij; inp.onfocus=()=>{ if(inp.value.trim()) inp.oninput(); };
     ul.onpointerdown=ul.onmousedown=e=>e.preventDefault();
@@ -184,7 +184,7 @@
       <details class="card"><summary>Wklej cały zestaw (np. z Quizleta)</summary><p class="muted">Jedna para albo jedno słówko w linii. Rozdzielenie (tabulator, średnik, = lub myślnik) i języki apka rozpozna sama.</p>
         <label>Która strona jest niemiecka<select id="dord"><option value="">rozpoznaj sam</option><option value="de">pierwsza</option><option value="pl">druga</option></select></label>
         <textarea id="dbulk" rows="6" placeholder="jedna para w linii"></textarea><button class="btn primary" id="dgo" type="button">Dodaj zestaw</button></details><div id="dluz"></div>`;
-    PACZKA_GOTOWA().then(ok=>{ WSPOLNE.pobierz(true);
+    PACZKA_PELNA().then(ok=>{ WSPOLNE.pobierz(true);
       /* starsze słówka bez zdania: jedno szukanie w treści apki (z:1) */
       if(ok){ const l=S.custom.filter(w=>w.de&&!w.ex&&!w.z); if(l.length){ l.forEach(w=>{ zApki(w); w.z=1; }); save(); } } }); const inp=$('#dde'); inp.focus();
     const zamknij=podpowiedzi(inp,()=>{ draw(); window.syncPush&&syncPush(); }); $('#dform .btn').onpointerdown=e=>e.preventDefault();
@@ -229,7 +229,7 @@
   window.wordMeaning=async form=>{ const t=own(form); if(t) return {pl:t,src:'z Twoich słówek'}; const x=(await szukajP(form)).find(x=>x.lang==='de'&&x.pewne&&x.typ!=='literowka'&&x.pl); if(x) return {pl:x.pl,src:'słownik'}; try{ return {pl:fit(form,await remote(form)),src:'tłumaczenie maszynowe'}; }catch(e){ return {pl:'',src:''}; } };
   window.quickAdd=(de,pl,ex='',plural='',pewne=false,skad='')=>{ const had=S.custom.find(w=>low(w.de)===low(de)); if(had) return {w:had,dup:true}; const k=wApce(de);
     if(k){ const w=zTalii(k); if(ex&&!w.ex){ w.ex=ex; save(); } return {w,dup:false,known:true}; }
-    const w=wstaw(de,pl||'',ex); if(w){ if(plural) w.plural=plural; if(!pewne) w.u=1; else { const zn=znacz(w); if(zn.length) dopisz(w,{syn:synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),w.pl)}); } zApki(w); save(); if(pewne&&skad) WSPOLNE.dodaj({...w,ex:''},skad); } window.syncPush&&syncPush(); return {w,dup:false}; };
+    const w=wstaw(de,pl||'',ex); if(w){ if(plural) w.plural=plural; if(!pewne) w.u=1; else { const zn=znacz(w); if(zn.length) dopisz(w,{syn:synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),w.pl)}); } zApki(w); save(); if(skad&&(pewne||skad==='maszyna')) WSPOLNE.dodaj({...w,ex:''},skad); } window.syncPush&&syncPush(); return {w,dup:false}; };
   /* e-mail tylko w tej przeglądarce: nie trafia do profilu, chmury ani repozytorium */
   on('render:settings',()=>{ $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend',`<section class="card"><h2>Tłumacz</h2><p class="muted">Tłumacz maszynowy ma dzienny limit. Z e-mailem jest większy. Adres zostaje na tym urządzeniu i idzie tylko do serwisu MyMemory.</p><label>E-mail (opcjonalnie)<input type="email" id="tmail" autocomplete="email" value="${esc(localStorage.getItem('bergdeutsch.mail')||'')}"></label>${limit()?'<p class="muted">Dzisiejszy limit jest wyczerpany.</p>':''}</section>
     <section class="card"><h2>Słownik</h2><p class="muted">Słownik w apce powstał z FreeDict, german-nouns i OpenThesaurus. <a href="data/slownik/LICENCJA.md" target="_blank" rel="noopener">Źródła i licencja</a></p></section>`);

@@ -848,6 +848,21 @@ def synchronizacja_repo(new):
 
 
 @scenario
+def maszynowe_czeka(new):
+    """tłumaczenie maszynowe nie zapisuje się samo: ani po dwóch dotknięciach słowa, ani z okna tłumacza; słowo z paczki tak"""
+    app = new(); slowniki(app, 'kwaksik'); app.js("PACZKA_GOTOWA()"); P = app.page
+    app.js("document.querySelector('#view').innerHTML='<p>'+tap('Der Quirl und das Quaxwort sind hier.')+'</p>'")
+    P.locator('.w', has_text='Quaxwort').dblclick(); P.wait_for_selector('#pform'); assert app.js('S.custom.length') == 0 and P.input_value('#pform [name=pl]') == 'kwaksik'
+    app.click('#pform .btn.primary'); assert app.js("S.custom.map(w=>[w.pl,w.u])") == [['kwaksik', 1]]
+    app.click('#pop .x'); P.wait_for_timeout(500); P.locator('.w', has_text='Quirl').dblclick(); P.wait_for_function("S.custom.some(w=>w.de==='der Quirl'&&w.pl&&!w.u)"); assert P.locator('#pform').count() == 0
+    # okno tłumacza po zaznaczeniu
+    app.click('#pop .x'); app.js("S.custom=[]; const p=document.querySelector('#view p'); p.textContent='Wir quaxen gern heute.'; const r=document.createRange(); r.setStart(p.firstChild,4); r.setEnd(p.firstChild,10); getSelection().removeAllRanges(); getSelection().addRange(r)")
+    P.wait_for_selector('#trchip'); app.click('#trchip'); P.wait_for_selector('#tradd:not([hidden])'); app.click('#tradd'); assert app.js('S.custom.length') == 0 and P.input_value('#trform [name=pl]') == 'kwaksik'
+    P.fill('#trform [name=pl]', 'kwakać'); app.click('#trform .btn.primary'); assert app.js("S.custom.map(w=>[w.de,w.pl,w.u||0])") == [['quaxen', 'kwakać', 0]]
+    app.errors.clear()
+
+
+@scenario
 def tlumacz(new):
     app = new()
     app.go('start')
@@ -963,6 +978,9 @@ def slownik_paczka(new):
     app.page.locator('[data-zn]', has_text='budynek').click(); app.page.locator('.dedit .btn.primary').first.click()
     w = app.js("S.custom.find(w=>w.de==='das Haus')"); assert w['pl'].startswith('budynek') and 'syn' not in w, w
     app.errors.clear()
+    # wczytywanie porcjami: literówka zapytana, zanim skończy się praca w tle, daje to samo co po niej; ekran oddychał w trakcie
+    p = new(); r = p.js("""(async()=>{ let tik=0; const t=setInterval(()=>tik++,5); await PACZKA_GOTOWA(); const wcz=PACZKA.pelna, a=JSON.stringify([PACZKA.szukaj('Fahrad'),PACZKA.podpowiedz('zam')]); await PACZKA_PELNA(); clearInterval(t);
+      return [wcz,PACZKA.pelna,a===JSON.stringify([PACZKA.szukaj('Fahrad'),PACZKA.podpowiedz('zam')]),PACZKA.szukaj('Fahrad')[0].de,tik]; })()"""); assert r[:4] == [False, True, True, 'das Fahrrad'] and r[4] > 5, r
     # paczka nie przychodzi: po 4 s stara droga
     wolna = new(); slowniki(wolna); czeka = []; wolna.page.route('**/data/slownik/*.txt*', lambda r: czeka.append(r))
     wolna.go('dodaj'); wolna.page.fill('#dde', 'Hunde'); wolna.page.keyboard.press('Enter')

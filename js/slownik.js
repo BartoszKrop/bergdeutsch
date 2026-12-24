@@ -154,7 +154,7 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
     return {state:'ok',de:sich?'sich '+x.title:x.de,title:x.title,art:x.art,alt:[],plural:x.plural,pl,src:'słownik',note,opis:x.opis,syn:synDla(x.zn,pl),zn:x.zn,ex:x.ex||'',lang:x.lang,pewne:x.pewne,typ:x.typ,talia:x.talia,wsp:x.wsp,jak:x.jak,wpis:x.wpis||''};
   }
   /* wszystkie wyniki paczki po kolei; bez paczki (jeszcze się pobiera, brak sieci) pusta lista */
-  async function szukajP(q){ await PACZKA_CZEKAJ(); return PACZKA.szukaj(q).map(x=>zPaczki(x,q)); }
+  async function szukajP(q){ if(await PACZKA_CZEKAJ()&&!PACZKA.pelna&&!((PACZKA.szukaj(q,true)[0]?.f??0)>=3)) await PACZKA_PELNA(); return PACZKA.szukaj(q).map(x=>zPaczki(x,q)); }
   const doPokazania=x=>({...x,opis:x.opis||''});
   async function slowo(raw){
     const k=String(raw).trim(), l=await szukajP(k), i=l.findIndex(x=>x.lang==='de'&&x.pewne&&x.typ!=='literowka');

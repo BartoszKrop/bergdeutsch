@@ -7,23 +7,48 @@
    PACZKA_GOTOWA() na końcu pliku pobiera dane i zwraca true albo false. Testy jakości: tests/slownik/ (node tests/slownik/test.js). */
 const PACZKA=(()=>{
   const ART={m:'der',f:'die',n:'das',p:'die'}, low=s=>s.toLowerCase();
-  const bezUml=s=>low(s).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
-  const PLZ={ą:'a',ć:'c',ę:'e',ł:'l',ń:'n',ó:'o',ś:'s',ź:'z',ż:'z'}, bezOg=s=>low(s).replace(/[ąćęłńóśźż]/g,c=>PLZ[c]);
+  const bezUml=s=>!/[äöüß]/i.test(s)?low(s):low(s).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+  const PLZ={ą:'a',ć:'c',ę:'e',ł:'l',ń:'n',ó:'o',ś:'s',ź:'z',ż:'z'}, bezOg=s=>!/[ąćęłńóśźż]/i.test(s)?low(s):low(s).replace(/[ąćęłńóśźż]/g,c=>PLZ[c]);
   const PRZEDR=/^(ab|an|auf|aus|bei|ein|fest|her|hin|los|mit|nach|vor|weg|weiter|zu|zurück|zusammen|um|durch|über|unter|statt|teil|fern|frei|hoch|kennen|raus|rein|runter|rauf|vorbei)$/;
   let H=null, DE=new Map(), FOLD=new Map(), PL=new Map(), PLFOLD=new Map(), FORMY=new Map(), FORMYPL=new Map(), POSORT=[], PLSORT=[], TDE=new Map(), TPL=new Map(), WDE=new Map(), WPL=new Map();
   const dodaj=(m,k,v)=>{ const a=m.get(k); if(a) a.push(v); else m.set(k,[v]); };
-  const linie=t=>t.split('\n').filter(Boolean);
-  function wczytaj({hasla,pl,formy,formyPl}){
-    H=[]; DE=new Map(); FOLD=new Map(); PL=new Map(); PLFOLD=new Map(); FORMY=new Map(); FORMYPL=new Map();
-    for(const l of linie(hasla)){ const [w,pos,g,mn,f,zn]=l.split('|'), goly=w.replace(/^sich /,''), h={w,goly,pos,g,mn:mn==='='?w:mn,f:+f/10,zn}; H.push(h); dodaj(DE,low(goly),h); }
-    for(const h of H){ const k=bezUml(h.goly); if(k!==low(h.goly)||/ss/.test(k)) dodaj(FOLD,k,h); }
-    for(const l of linie(pl)){ const [p,f,z,de]=l.split('|'), x={p,f:+f/10,z,de}; const k=low(p); if(!PL.has(k)||PL.get(k).f<x.f) PL.set(k,x); const b=bezOg(p); if(b!==k) dodaj(PLFOLD,b,x); }
-    for(const l of linie(formy)){ const i=l.indexOf('|'); FORMY.set(l.slice(0,i),l.slice(i+1)); }
-    for(const l of linie(formyPl)){ const i=l.indexOf('|'); FORMYPL.set(l.slice(0,i),l.slice(i+1)); }
-    POSORT=H.map(h=>[low(h.goly),h]).sort((a,b)=>a[0]<b[0]?-1:1); PLSORT=[...PL.values()].map(x=>[low(x.p),x]).sort((a,b)=>a[0]<b[0]?-1:1);
+  function* linie(t){ for(let i=0,n=0;i<t.length;){ let k=t.indexOf('\n',i); if(k<0) k=t.length; if(k>i) yield t.slice(i,k); i=k+1; } }
+  /* wczytywanie idzie krokami (yield co KROK wierszy): wczytaj() robi wszystko naraz (testy), wczytajPorcjami() oddaje sterowanie co kilka milisekund.
+     Najpierw to, bez czego nie ma odpowiedzi; reszta (literówki, podpowiedzi) powstaje potem w tle albo od razu, gdy ktoś jej potrzebuje: dokoncz(). */
+  const KROK=150; let leniwe=null, HF=[], HM, HL, PF=[], PP=[], PM, PLL;
+  function* podstawa({hasla,pl,formy,formyPl}){
+    const h_=[], de=new Map(), p_=new Map(), f_=new Map(), fp=new Map(); let n=0;
+    for(const l of linie(hasla)){ const [w,pos,g,mn,f,zn]=l.split('|'), goly=w.replace(/^sich /,''), h={w,goly,pos,g,mn:mn==='='?w:mn,f:+f/10,zn}; h_.push(h); dodaj(de,low(goly),h); if(++n%KROK===0) yield; }
+    for(const l of linie(pl)){ const [p,f,z,d]=l.split('|'), x={p,f:+f/10,z,de:d}, k=low(p); if(!p_.has(k)||p_.get(k).f<x.f) p_.set(k,x); if(++n%KROK===0) yield; }
+    for(const [t,m] of [[formy,f_],[formyPl,fp]]) for(const l of linie(t)){ const i=l.indexOf('|'); m.set(l.slice(0,i),l.slice(i+1)); if(++n%KROK===0) yield; }
+    H=h_; DE=de; PL=p_; FORMY=f_; FORMYPL=fp; leniwe=reszta(pl);
   }
+  /* litery słowa jako bity: słowa różniące się o n liter mają najwyżej n obcych bitów w każdą stronę */
+  const bity=s=>{ let m=0; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i)-97; m|=1<<(c>=0&&c<26?c:26+(s.charCodeAt(i)%5)); } return m; };
+  const ile=m=>{ m-=m>>>1&0x55555555; m=(m&0x33333333)+(m>>>2&0x33333333); return ((m+(m>>>4)&0xf0f0f0f)*0x1010101)>>>24; };
+  /* sortowanie w grupach po dwóch pierwszych literach, żeby żaden krok nie był długi */
+  function* posortuj(a){ const g=new Map(); let n=0; for(const x of a){ const k=x[0].slice(0,2), l=g.get(k); if(l) l.push(x); else g.set(k,[x]); if(++n%2000===0) yield; }
+    const o=[]; for(const k of [...g.keys()].sort()){ const l=g.get(k).sort((a,b)=>a[0]<b[0]?-1:1); for(const x of l) o.push(x); yield; } return o; }
+  function* reszta(pl){
+    const fold=new Map(), plf=new Map(), hf=[], pf=[], pp=[], ps=[], pls=[]; let n=0;
+    for(const h of H){ const k=bezUml(h.goly), l=low(h.goly); if(k!==l||/ss/.test(k)) dodaj(fold,k,h); if(h.f>=2) hf.push([k,h]); ps.push([l,h]); if(++n%KROK===0) yield; }
+    for(const l of linie(pl)){ const p=l.slice(0,l.indexOf('|')), b=bezOg(p); if(b!==low(p)){ const [,f,z,de]=l.split('|'); dodaj(plf,b,{p,f:+f/10,z,de}); } if(++n%KROK===0) yield; }
+    for(const x of PL.values()){ if(x.f>=2.5){ pp.push(x); pf.push(bezOg(x.p)); } pls.push([low(x.p),x]); if(++n%KROK===0) yield; }
+    const hm=new Int32Array(hf.length), hl=new Uint8Array(hf.length), pm=new Int32Array(pf.length), pll=new Uint8Array(pf.length);
+    for(let i=0;i<hf.length;i++){ hm[i]=bity(hf[i][0]); hl[i]=Math.min(255,hf[i][0].length); if(i%2000===0) yield; } for(let i=0;i<pf.length;i++){ pm[i]=bity(pf[i]); pll[i]=Math.min(255,pf[i].length); if(i%2000===0) yield; }
+    const a=yield* posortuj(ps), b=yield* posortuj(pls);
+    FOLD=fold; PLFOLD=plf; HF=hf; HM=hm; HL=hl; PF=pf; PP=pp; PM=pm; PLL=pll; POSORT=a; PLSORT=b;
+  }
+  const doKonca=g=>{ while(!g.next().done); };
+  const dokoncz=()=>{ if(leniwe){ const g=leniwe; leniwe=null; doKonca(g); } };
+  const wczytaj=d=>doKonca(podstawa(d));
+  /* oddaje sterowanie co ok. 5 ms, żeby ekran nadążał za palcem */
+  const oddech=()=>new Promise(ok=>{ const c=new MessageChannel(); c.port1.onmessage=()=>{ c.port1.close(); ok(); }; c.port2.postMessage(0); });
+  async function porcjami(g,wazny=()=>true){ for(let t=performance.now();wazny();){ if(g.next().done) return; if(performance.now()-t>5){ await oddech(); t=performance.now(); } } }
+  const wczytajPorcjami=d=>porcjami(podstawa(d));
+  const wczytajReszte=async()=>{ const g=leniwe; if(!g) return; await porcjami(g,()=>leniwe===g); if(leniwe===g) leniwe=null; };
   /* słówka z talii apki: sprawdzone ręcznie, więc wygrywają */
-  function talie(ws){ TDE=new Map(); TPL=new Map(); for(const w of ws){ if(!w.de||!w.pl) continue; const m=/^(der|die|das) (.+)$/.exec(w.de), goly=(m?m[2]:w.de).replace(/^sich /,'');
+  function* krokiTalii(ws){ TDE=new Map(); TPL=new Map(); let n=0; for(const w of ws){ if(++n%KROK===0) yield; if(!w.de||!w.pl) continue; const m=/^(der|die|das) (.+)$/.exec(w.de), goly=(m?m[2]:w.de).replace(/^sich /,'');
       const x={de:w.de,goly,art:m?m[1]:'',mn:w.plural||'',pl:w.pl}; if(!TDE.has(low(goly))) TDE.set(low(goly),x); znacz(w.pl).forEach(p=>dodaj(TPL,p,x)); } }
   /* wspólne uzupełnienia (js/wspolne.js): [{k,src,w:{de,pl,plural,pos,syn,ex}}]. Tylko gdy słowa nie ma w taliach ani w paczce; ręczne poprawia znaczenie tego samego hasła. */
   function wspolne(l){ WDE=new Map(); WPL=new Map(); for(const {src,w} of l){ const m=/^(der|die|das) (.+)$/i.exec(w.de), goly=(m?m[2]:w.de).replace(/^sich /,''), pl=znacz(w.pl), x={goly,art:m?low(m[1]):'',src,pl,
@@ -31,6 +56,7 @@ const PACZKA=(()=>{
       dodaj(WDE,low(goly),x); pl.forEach(p=>dodaj(WPL,p,x)); } }
   /* czy hasło jest w taliach albo w paczce */
   const zna=de=>{ const k=low(de).replace(/^(der|die|das|sich) /,''); return TDE.has(k)||DE.has(k); };
+  const talie=ws=>doKonca(krokiTalii(ws)), taliePorcjami=ws=>porcjami(krokiTalii(ws));
   const znacz=pl=>low(pl).replace(/\([^)]*\)/g,'').split(/[,;/]/).map(x=>x.trim()).filter(Boolean);
   const znaczenia=h=>h.zn.split(';').map(z=>{ const [a,b]=z.split('='); return {pl:a.split(','),syn:b?b.split(','):[]}; });
   /* do pokazania i zapisania: pierwsze słowo z każdego znaczenia, najwyżej trzy; przy jednym znaczeniu dwa słowa */
@@ -85,9 +111,11 @@ const PACZKA=(()=>{
   function literowki(q,polski){
     const w=q.replace(/^(der|die|das|sich)\s+/i,''), out=[]; if(w.length<4||/\s/.test(w.replace(/ się$/,''))) return [];
     const max=w.length<5?1:2, kd=bezUml(w), kp=bezOg(w);
-    if(!polski) for(const h of H){ if(h.f<2) continue; const d=odl(kd,bezUml(h.goly),max); if(d<=max) out.push([wynik(h,{typ:'literowka',jak:w,pewne:false}),h.f-d*3+(bezUml(h.goly)[0]===kd[0]?1.5:0)+(/^[A-ZÄÖÜ]/.test(w)===(h.pos==='n')?1:0)]); }
-    for(const x of PL.values()){ if(x.f<2.5) continue; const d=odl(kp,bezOg(x.p),1); if(d<=1){ const y=polskie(x.p)[0]; if(y) out.push([{...y,typ:'literowka',jak:x.p,pewne:false},x.f-d*3+(polski?2:0)-1+(bezOg(x.p)[0]===kp[0]?1.5:0)]); } }
-    return out.sort((a,b)=>b[1]-a[1]).slice(0,5).map(([y,s])=>({...y,p:s}));
+    dokoncz();
+    const blisko=(m,l,mm,ll,n)=>{ const d=l-ll; return d<=n&&d>=-n&&ile(m&~mm)<=n&&ile(mm&~m)<=n; };
+    if(!polski){ const m=bity(kd), l=kd.length, z=/^[A-ZÄÖÜ]/.test(w); for(let i=0;i<HF.length;i++){ if(!blisko(m,l,HM[i],HL[i],max)) continue; const [f,h]=HF[i], d=odl(kd,f,max); if(d<=max) out.push([()=>wynik(h,{typ:'literowka',jak:w,pewne:false}),h.f-d*3+(f[0]===kd[0]?1.5:0)+(z===(h.pos==='n')?1:0)]); } }
+    { const m=bity(kp), l=kp.length; for(let i=0;i<PF.length;i++){ if(!blisko(m,l,PM[i],PLL[i],1)) continue; const f=PF[i], d=odl(kp,f,1); if(d<=1){ const x=PP[i]; out.push([()=>{ const y=polskie(x.p)[0]; return y&&{...y,typ:'literowka',jak:x.p,pewne:false}; },x.f-d*3+(polski?2:0)-1+(f[0]===kp[0]?1.5:0)]); } } }
+    out.sort((a,b)=>b[1]-a[1]); const o=[]; for(const [f,s] of out){ const y=f(); if(y) o.push({...y,p:s}); if(o.length===5) break; } return o;
   }
   /* formy('gehen') → funkcja: czy słowo z tekstu (ging, gegangen) należy do tego hasła; rozstrzyga najlepszy odczyt, więc „schönen” to schön, nie schönen */
   function formy(goly,rzecz){ const k=low(goly), t=TDE.get(k), mn=low(t&&t.mn||(DE.get(k)||[]).find(h=>!!rzecz===(h.pos==='n'))?.mn||''), r0=low(rdzen3(k));
@@ -110,6 +138,7 @@ const PACZKA=(()=>{
       return bez(de1?[...nd.slice(0,3),...pl]:[...pl.slice(0,3),...nd]);
     }
     if(tylkoPewne) return [];
+    dokoncz();
     const k=q.replace(/^(der|die|das|sich)\s+/i,''), um=ogon?[]:(FOLD.get(bezUml(k))||[]).map(h=>[wynik(h,{typ:'literowka',jak:k}),h.f+(/^[A-ZÄÖÜ]/.test(k)===(h.pos==='n')?1:0)]), og=ogon?[]:(PLFOLD.get(low(k))||[]).flatMap(x=>polskie(x.p).slice(0,3).map((y,i)=>[{...y,typ:'literowka',jak:x.p},x.f-i*.5]));
     if(um.length||og.length) return bez([...um,...og].sort((a,b)=>b[1]-a[1]).map(([x,s])=>({...x,p:s})));
     const z=ogon?[]:zlozenie(q), l=literowki(q,ogon), blisko=l.filter(x=>odl(bezUml(k),bezUml(x.lang==='pl'?x.jak:x.title),1)<=1);
@@ -119,7 +148,7 @@ const PACZKA=(()=>{
   function zakres(t,p){ let a=0,b=t.length; while(a<b){ const m=(a+b)>>1; if(t[m][0]<p) a=m+1; else b=m; } const o=[]; while(a<t.length&&t[a][0].startsWith(p)&&o.length<1500) o.push(t[a++][1]); return o; }
   function podpowiedz(q,n=6){
     q=String(q||'').trimStart(); const k=low(q).replace(/^(der|die|das|sich)\s+/,''); if(!H||k.trim().length<2) return [];
-    const pelne=szukaj(q,true).slice(0,3), duze=/^[A-ZÄÖÜ]/.test(q);
+    dokoncz(); const pelne=szukaj(q,true).slice(0,3), duze=/^[A-ZÄÖÜ]/.test(q);
     const de=OGON.test(q)?[]:zakres(POSORT,k).map(h=>[()=>wynik(h),h.f+(TDE.has(low(h.goly))?1.2:0)+(duze&&h.pos==='n'?1.5:0)]);
     const pl=duze?[]:zakres(PLSORT,k).map(x=>[()=>{ const y=polskie(x.p)[0]; return y&&{...y,wpis:x.p}; },x.f+(TPL.has(low(x.p))?1.2:0)]);
     /* pierwsze polskie słowo z kilkoma znaczeniami (zamek) pokazuje do trzech odpowiedników, reszta po jednym */
@@ -128,21 +157,25 @@ const PACZKA=(()=>{
     const reszta=[...de,...pl].sort((a,b)=>b[1]-a[1]).slice(0,n*2).map(([f])=>f()).filter(Boolean);
     return bez([...pelne,...reszta],n);
   }
-  return {wczytaj,talie,wspolne,zna,formy,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
+  return {wczytaj,wczytajPorcjami,wczytajReszte,taliePorcjami,oddech,porcjami,get pelna(){ return !!H&&!leniwe; },talie,wspolne,zna,formy,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
 })();
 /* @@PACZKA-SIEC: pobranie danych. Jedna wspólna obietnica; po błędzie następne wywołanie próbuje znowu.
-   PACZKA_CZEKAJ() to samo, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.
+   PACZKA_PELNA(): jest też to, czego trzeba do literówek i podpowiedzi. PACZKA_CZEKAJ() jak PACZKA_GOTOWA, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.
    Po przebudowie paczki podbij WERSJA_PACZKI (pamięć plików: sw.js, slownik-bergdeutsch). */
 const WERSJA_PACZKI='20261224b';
 const PACZKA_PLIKI=['hasla','pl','formy','formy-pl'].map(n=>`data/slownik/${n}.txt?w=${WERSJA_PACZKI}`);
-let PACZKA_GOTOWA, PACZKA_CZEKAJ;
+let PACZKA_GOTOWA, PACZKA_CZEKAJ, PACZKA_PELNA;
 (()=>{
   let trwa=null, od=0;
-  const pobierz=u=>fetch(u,{signal:AbortSignal.timeout?.(90000)}).then(r=>{ if(!r.ok) throw new Error('paczka '+r.status); return r.text(); });
+  const pobierz=u=>fetch(u,{signal:AbortSignal.timeout?.(90000)}).then(r=>{ if(!r.ok) throw new Error('paczka '+r.status); return r.arrayBuffer(); })
+    /* kawałkami: całe 1,6 MB naraz to na telefonie zauważalne zacięcie */
+    .then(async b=>{ const d=new TextDecoder(), K=2e5; let s=''; for(let i=0;i<b.byteLength;i+=K){ s+=d.decode(new Uint8Array(b,i,Math.min(K,b.byteLength-i)),{stream:true}); await PACZKA.oddech(); } return s+d.decode(); });
   PACZKA_GOTOWA=()=>{
     if(PACZKA.gotowa) return Promise.resolve(true); if(trwa) return trwa; od=Date.now();
-    return trwa=Promise.all(PACZKA_PLIKI.map(pobierz)).then(([hasla,pl,formy,formyPl])=>{ PACZKA.wczytaj({hasla,pl,formy,formyPl}); PACZKA.talie(WORDS); return true; }).catch(()=>false).finally(()=>{ trwa=null; });
+    return trwa=Promise.all(PACZKA_PLIKI.map(pobierz)).then(async([hasla,pl,formy,formyPl])=>{ await PACZKA.taliePorcjami(WORDS); await PACZKA.wczytajPorcjami({hasla,pl,formy,formyPl}); PACZKA_PELNA(); return true; }).catch(()=>false).finally(()=>{ trwa=null; });
   };
+  /* literówki, podpowiedzi i spis zdań: w tle, zaraz po podstawie */
+  let pelna=null; PACZKA_PELNA=()=>pelna||=PACZKA_GOTOWA().then(async ok=>{ if(ok){ await PACZKA.wczytajReszte(); await PACZKA.porcjami(zdanieDo.buduj()); } else pelna=null; return ok; });
   PACZKA_CZEKAJ=()=>{ const p=PACZKA_GOTOWA(); return PACZKA.gotowa?p:Promise.race([p,new Promise(ok=>setTimeout(()=>ok(false),Math.max(0,od+4000-Date.now())))]); };
   /* 8 s po starcie same pliki do pamięci przeglądarki, bez czytania; nie przy oszczędzaniu danych */
   if(typeof document!=='undefined') setTimeout(()=>{ if(PACZKA.gotowa||trwa||navigator.connection?.saveData||!navigator.serviceWorker?.controller) return;
