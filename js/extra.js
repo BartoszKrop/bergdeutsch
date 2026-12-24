@@ -81,7 +81,7 @@ function bigShow(de,pl){
 // @@PHRASES: Rozmówki: jedna lista tematów; randka to zwykły temat na końcu, w środku podzielony na etapy
 const vPhrases=()=>{
   const tematy=[...PHRASES.map(([n,t])=>[n,[['',lines(t)]]]),['Randka',window.RANDKA_GRUPY||[]]];
-  view.innerHTML=head('Rozmówki','„Pokaż” powiększa zdanie. Alarmowe: 112 i 144.')+
+  view.innerHTML=head('Rozmówki','Alarmowe: 112, pogotowie 144.')+
   `<input class="search" id="q" placeholder="Szukaj…" aria-label="Szukaj zwrotu"><div id="list"></div>`;
   const zwrot=([a,b])=>`<li><div>${say(a)}<span><b>${tap(a)}</b><br>${esc(b)}</span></div><button class="mini" data-big="${esc(a)}" data-pl="${esc(b)}">pokaż</button></li>`;
   const draw=()=>{const q=fold($('#q').value);

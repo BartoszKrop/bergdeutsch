@@ -20,7 +20,8 @@ Jeden styl: obrys 1,8, zaokrąglone końce, siatka 24×24, bez wypełnienia i be
 ## Niebo i arkusz (`@@CSS-SWIT`)
 Każdy ekran to obraz u góry i biały arkusz z zaokrąglonymi rogami pod nim. Codzienny („Świt”): niebo i góry. Biznesowy: jasnoszare tło, białe karty, granatowe akcenty, bez obrazków i ozdób (`@@CSS-MODE-SGH`).
 - Start i ukończenie: duża scena `.hero` (`hills()`, tylko codzienny, w `js/views/start.js`).
-- Zwykły ekran: nagłówek `.ph` z granią (zmienna `--gran`), w biznesowym sam tekst.
+- Zwykły ekran: nagłówek `.ph` z granią (zmienna `--gran`), w biznesowym sam tekst. Na telefonie „wróć” i tytuł są w jednym wierszu, podtytuł do ok. 50 znaków, treść zaczyna się najdalej na 170 px; dłuższy opis `head()` stawia pod nagłówkiem.
+- Cel dotyku: co najmniej 44 px (`tools/audyt.py`). Zwijana grupa na liście: `grupa()` w `js/app.js`, wygląda jak `tile()`.
 - Ćwiczenie: `droga()` w `js/exercise.js` pokazuje postęp jako szlak, w biznesowym zwykły pasek; górny pasek jest wtedy ukryty.
 Tło strony to `--card` (w biznesowym `--bg`), a `--bg` jest dla pól, kafelków i karty głównej. Kroje: Figtree w obu trybach (`fonts/`). Przyciski jednolite, bez gradientów.
 

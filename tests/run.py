@@ -1161,7 +1161,7 @@ def moje_edycja_i_zaznaczanie(new):
     app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
     app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
     # zaznaczone do nowego folderu, cofnięcie
-    app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('#zazn'); app.click('.zw >> nth=0'); app.click('.zw >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile')
+    app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('#zazn'); app.click('.zw b >> nth=0'); app.click('.zw b >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile') and P.locator('#pop').is_hidden(), 'zaznaczanie nie otwiera tłumaczenia'
     P.select_option('#zfold', '+'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); P.wait_for_timeout(80)
     assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['Wort0', 'Wort1']; app.click('#snack button'); assert app.js("S.custom.some(w=>w.f)") is False
     # usunięcie i „Cofnij” oddaje słówka z postępem

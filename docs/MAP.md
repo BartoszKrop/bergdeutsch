@@ -68,6 +68,12 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Para lub zestaw w polu dodawania, rozpoznawanie kierunku | `js/dodaj.js` `@@PARA` (`para`, `wpisz`, `zestaw`) |
 | Słownik w apce: silnik i pobieranie danych | `js/paczka.js` `@@PACZKA` (`szukaj`, `podpowiedz`, `formy`, `wspolne`), `@@PACZKA-SIEC` (`PACZKA_GOTOWA`, `PACZKA_CZEKAJ`, `WERSJA_PACZKI`), dane `data/slownik/`, budowa `tools/slownik/build.py`, jakość `node tests/slownik/test.js` |
 | Wspólne uzupełnienia i lista braków (Supabase + kopia na urządzeniu) | `js/wspolne.js` `@@WSPOLNE` (`pobierz`, `dodaj`, `brak`), funkcje `bergdeutsch_hasla_*` i `bergdeutsch_braki_dodaj` w `docs/supabase.sql` |
+| Wczytywanie słownika bez zacięć (kroki, `porcjami`, `dokoncz`, `PACZKA_PELNA`) | `js/paczka.js`, spis zdań `js/zdania.js` `buduj` |
+| Wyłącznik zadań ze słuchu i mówieniem (`wolno`, `samo`, `S.sluch`, `S.mowa`, `S.ciszaDo`) | `js/cisza.js` `@@CISZA` |
+| „Moje”: edycja w miejscu, zaznaczanie wielu, listy po 60 („Pokaż więcej”) | `js/moje.js` `@@MOJE` (`wPorcjach`, `zaznaczanie`), formularz `js/dodaj.js` `@@EDYCJA`, `css/style.css` `@@CSS-MOJE` |
+| Nagłówek podstrony na telefonie, długi opis pod nim | `head()` w `js/app.js`, `css/style.css` `@@CSS-NAGLOWEK` |
+| Postęp treningu po odświeżeniu (`SES.k`, `fin`, `pom`, `odKtorego`) | `js/extra.js` `@@SESSION`, scenariusz `trening_do_konca` |
+| Postęp słówek usuniętych z drugiej talii (zapis v10) | `js/core.js` `POWTORZONE` |
 | Podpowiedzi w trakcie pisania słówka | `js/dodaj.js` `@@PODPOWIEDZI`, `css/style.css` `@@CSS-PODPOWIEDZI` |
 | Zdanie do własnego słówka z treści apki | `js/zdania.js` `@@ZDANIA` (`zdanieDo`), z Wikisłownika `zdaniaWiki` w `js/slownik.js` |
 | Limit tłumacza MyMemory, e-mail | `js/dodaj.js` `@@LIMIT-TLUMACZA` (`tlumMasz`) |
@@ -98,6 +104,8 @@ Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przycisk
 - Przyciski `.btn.primary` muszą mieć tło także bez `color-mix`.
 
 ## Testy i wdrożenie
+- Testy nie łączą się z siecią: adres bez podstawionej odpowiedzi albo wyciek przez `Zapora` to błąd scenariusza. Przed `reload()` w teście z `Baza` wywołaj `CHMURA.sync()`.
+- `python3 tools/audyt.py`: przegląd wszystkich ekranów (cele dotyku, kontrast, nagłówki).
 - Testy: `python3 tests/run.py` (Playwright + Chromium). Cały zestaw ma przechodzić bez błędów.
 - Przepływ: gałąź → commit → push → PR przez `gh api repos/BartoszKrop/bergdeutsch/pulls` (GraphQL jest zablokowane, `gh pr create` nie zadziała) → merge.
 
