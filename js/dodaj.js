@@ -45,7 +45,7 @@
     info.set(w.id,{note:[z,x.note==='poprawiony rodzajnik'||/^możliwe/.test(x.note||'')?x.note:''].filter(Boolean).join(', '),alts:inne,zn:x.zn}); indexWord(w); naGore(w); save(); return w;
   }
   /* karta wyboru tylko wtedy, gdy polskie słowo ma opisane różne znaczenia i różne odpowiedniki (zamek) */
-  const kilka=l=>{ const p=l.filter(x=>x.lang==='pl'); return new Set(p.map(x=>x.opis).filter(Boolean)).size>1&&new Set(p.map(x=>low(x.de))).size>1; };
+  const kilka=l=>{ const p=l.filter(x=>x.lang==='pl').filter((x,i,a)=>!i||(x.f||0)>(a[0].f||0)-1.3); /* rzadkie odpowiedniki (nadzieja: Hoffnungsträger) nie pytają, są pod „Chodziło o inne?” */ return new Set(p.map(x=>x.opis).filter(Boolean)).size>1&&new Set(p.map(x=>low(x.de))).size>1; };
   function naPotem(de,f){ const w=wstaw(de); if(w){ w.n=1; if(f) w.f=f; info.set(w.id,{note:'sprawdzę, gdy będzie internet'}); save(); } }
   async function nowe({de,f,zpl}){
     if(zpl){ const r=await slowo(de), ok=r.state==='ok'&&low(r.title)===bezArt(de).replace(/^sich /,''); const w=dodajWynik({...(ok?r:{}),de:ok?r.de:de,pl:zpl},{wpisane:zpl,f,alts:[]}); if(w&&ok) WSPOLNE.dodaj(w,'wikislownik'); return; }

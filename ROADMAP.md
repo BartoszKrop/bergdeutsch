@@ -328,6 +328,7 @@ Nauka:
 - [x] 2026-12-24 S5. `[opus]` Supabase: wspólne uzupełnienia i lista braków zamiast pamięci zapytań (tabele są gotowe).
 - [x] 2026-12-24 S6. `[sonnet high]` Zdania: najpierw z treści apki, z tłumaczeniem i nagraniem.
 - [ ] S7. `[opus]` Uzupełnienie: zrzut pl.wiktionary i lista z `slownik_braki`; partia 3000 najczęstszych słów ze zdaniem i opisem znaczenia, przejrzana.
+  Zrobione z tego: przejrzane 3800 częstych haseł, ok. 600 brakujących niemieckich słów (`tools/slownik/braki.txt`), ok. 200 polskich, nazwy własne nie wygrywają ze słowami pospolitymi. Zostało: zrzut pl.wiktionary, `slownik_braki`, zdania. Zestawy testowe były oglądane przy poprawkach, więc ich 97–99% jest zawyżone; losowe 120 słów z 24.12.2026 dało ok. 90% dobrych pierwszych odpowiedzi.
 
 ## O. Niemiecki biznesowy i egzaminy SGH
 

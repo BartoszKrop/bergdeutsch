@@ -125,6 +125,21 @@ for t, l in ODW.items():
 ZN0 = {w: [list(z[0]) for z in h['zn']] for w, h in H.items()}       # kolejność jak w źródłach
 
 # ---------- ręczne ----------
+# braki.txt: częste słowa, których nie ma w źródłach; istniejącym hasłom dokłada tylko polskie odpowiedniki
+CZ = 'o'; JUZ = []
+for l in open(TU / 'braki.txt', encoding='utf8'):
+    l = l.strip()
+    if l.startswith('# --'): CZ = {'c': 'v', 'p': 'a', 'r': 'n'}[re.search(r'[a-z]', l).group()]; continue
+    if not l or l[0] == '#': continue
+    w, zn = l.split('|'); zn = [[x.strip() for x in z.split(',')] for z in zn.split(';')]
+    if w in H and H[w]['zn']: JUZ.append(w)
+    else:
+        a, b = rodzaj(w) if w[0].isupper() else ('', '')
+        H[w] = {'pos': 'o' if ' ' in w else 'n' if w[0].isupper() else CZ, 'g': a, 'mn': b, 'zn': [[z, []] for z in zn]}
+        if w[0].isupper() and not a: print('bez rodzaju:', w)
+    for i, z in enumerate(zn):
+        for j, t in enumerate(z): PARY[t][w] = max(PARY[t][w], 3 - .5 * i - .25 * j)
+print('braki.txt: już były', len(JUZ), ' '.join(JUZ))
 RECZNE_PL = {}; SICH = set()
 for l in open(TU / 'reczne.txt', encoding='utf8') if (TU / 'reczne.txt').exists() else []:
     l = l.strip()
@@ -139,6 +154,26 @@ for l in open(TU / 'reczne.txt', encoding='utf8') if (TU / 'reczne.txt').exists(
         for x in f[0].split(','):
             if x.strip() in H: H[x.strip()].update(g='', mn='')
     elif typ == 'sich': SICH |= {x.strip() for x in f[0].split(',')}                 # czasowniki zwrotne
+
+# ---------- wyrażenia z rzeczownikiem: bez zmyślonej liczby mnogiej, rodzaj od głównego słowa ----------
+MOCNA = {'m': 'er', 'f': 'e', 'n': 'es', 'p': 'e'}
+for w in [w for w, h in H.items() if ' ' in w and h['pos'] == 'n']:
+    h = H[w]; h['mn'] = ''; a, *r = w.split(' '); g = h['g']
+    if a[0].isupper() or a.endswith('-'):
+        if r[-1][0].islower() and r[-1].endswith('n'): h['pos'], h['g'] = 'o', ''                    # Ehebruch begehen
+        elif not a.endswith('-'): h['g'] = '' if r[0] in ('und', 'kommt') or r[0][0].isupper() else H.get(a, {}).get('g', '')    # Ende der Welt: das
+    elif len(r) == 1 and r[0] in H and H[r[0]]['pos'] == 'n' and g and H.get(a, {}).get('pos') == 'a' and not a.endswith('e'):    # „klein Hose” → kleine Hose
+        n = (a[:-2] + 'l' if a.endswith('el') else a) + MOCNA[g] + ' ' + r[0]; del H[w]
+        for t in [t for z in h['zn'] for t in z[0]]: PARY[t][n] += PARY[t].pop(w, 0)
+        if n not in H: H[n] = {**h, 'g': g if g in 'fp' else ''}
+    elif not re.fullmatch(r'\S+e', a) or a in ('die', 'eine') or g not in ('f', 'p'): h['g'] = ''       # roter Riese, schwarzes Loch: bez „der”, „das”
+
+# „Strasse”, „Fussball”: pisownia szwajcarska tego samego słowa; zostaje „ß”, a wpisane „ss” silnik i tak rozpozna
+for w in [w for w in H if re.search('strass|fuss(?!el)|gross|spass|weiss|heiss|süss|grüss|gruss|schliess|auss(en|er)|fleiss|dreiss|stoss|giess|reiss|beiss', low(w))]:
+    v = next((x for x in (w.replace('ss', 'ß'), w.replace('ss', 'ß', 1)) if x != w and x in H), None)
+    a, b = ({low(t) for z in H[x]['zn'] for t in z[0]} if x else set() for x in (w, v))
+    if v and a & b:
+        for t in [t for z in H.pop(w)['zn'] for t in z[0]]: PARY[t][v] = max(PARY[t][v], PARY[t].pop(w, 0))
 
 # ---------- synonimy: ta sama grupa tezaurusa i wspólne polskie znaczenie ----------
 PLZ = {low(w): {low(t) for z in h['zn'] for t in z[0]} for w, h in H.items()}; NAZWA = {}

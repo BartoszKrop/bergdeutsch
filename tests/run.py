@@ -378,8 +378,8 @@ def powtorzone_slowka(new):
     app = new(save={'v': 9, 'mode': 'ogolny', 'days': {'2026-12-01': 5}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 7, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'artq': {'biz-tematy:der Standort': 1}, 'stars': {'czat:sich melden': 1},
                     'srs': {'czat:sich melden': k(20, 5), 'start:sich melden': k(3, 2), 'czat:Bescheid geben': k(1, 1), 'kolok:Bescheid geben': k(8, 4), 'biz-tematy:die Werbung': k(5, 3)}})
     s = app.js('S'); ile = {x: c['reps'] for x, c in s['srs'].items()}
-    assert ile == {'start:sich melden': 5, 'kolok:Bescheid geben': 4, 'media:die Werbung': 3}, ile
-    assert s['v'] == 10 and s['xp'] == 7 and s['artq'] == {'urzad:der Standort': 1} and s['stars'] == {'start:sich melden': 1} and s['sluch'] and s['mowa']
+    assert ile == {'start:sich melden': 5, 'kolok:Bescheid geben': 4, 'biz-tematy:die Werbung': 3}, ile
+    assert s['v'] == 10 and s['xp'] == 7 and s['artq'] == {'biz-tematy:der Standort': 1} and s['stars'] == {'start:sich melden': 1} and s['sluch'] and s['mowa']
     assert all(app.js(f"!!BY_ID[{json.dumps(x)}]") for x in ile), 'postęp wskazuje na istniejące słówka'
     assert app.js("Object.entries(POWTORZONE).every(([a,t])=>!BY_ID[a]&&!!BY_ID[t+a.slice(a.indexOf(':'))])")
     app.page.reload(); app.page.wait_for_timeout(300); assert app.js('Object.keys(S.srs).length') == 3
@@ -1206,7 +1206,7 @@ def dodawanie_slowek(new):
     app.ctx.set_offline(False); app.errors.clear(); slowniki(app); app.go('start'); app.go('dodaj'); app.page.wait_for_function("S.custom.some(w=>w.de==='die Quaxel'&&w.pl==='kwaksel'&&!w.n)"); app.errors.clear()
     # starszy błędny wpis poprawia się sam
     app.js("S.custom.push({id:'my:schonen',deck:'my',de:'schonen',pl:'skania',ex:'',expl:'',plural:'',u:1},{id:'my:Hund',deck:'my',de:'Hund',pl:'pies',ex:'',expl:'',plural:''})"); app.go('start'); app.go('dodaj')
-    app.page.wait_for_function("S.custom.some(w=>w.de==='schonen'&&w.pl==='konserwować')&&S.custom.some(w=>w.de==='der Hund')&&!S.custom.some(w=>w.de==='Hund')")
+    app.page.wait_for_function("S.custom.some(w=>w.de==='schonen'&&w.pl==='chronić, oszczędzać')&&S.custom.some(w=>w.de==='der Hund')&&!S.custom.some(w=>w.de==='Hund')")
     # słowo z talii apki: jedno, z gotowym znaczeniem
     wpisz('Seilbahn'); app.page.wait_for_timeout(300)
     # dotknięcie słowa nie myli umlautów

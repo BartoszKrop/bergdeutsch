@@ -1,0 +1,639 @@
+# Częste niemieckie słowa, których nie było w źródłach. Format: słowo|znaczenia (a,b;c). Rodzaj i liczbę mnogą rzeczownika dokłada build.py z german-nouns.
+# ---------- czasowniki ----------
+testen|testować,przetestować
+einfallen|przychodzić do głowy,przyjść do głowy
+schämen|wstydzić się
+identifizieren|identyfikować,zidentyfikować
+mitbekommen|zauważyć,dowiedzieć się
+zukommen|podchodzić;czekać kogoś
+weitergehen|iść dalej;trwać dalej
+nachvollziehen|zrozumieć,pojąć
+eignen|nadawać się
+befassen|zajmować się
+zusehen|przyglądać się;postarać się
+weitermachen|kontynuować,robić dalej
+überfallen|napadać,napaść
+bewirken|powodować,spowodować
+zocken|grać,grać na komputerze
+berechnen|obliczać,obliczyć
+herausfinden|dowiedzieć się,ustalić
+unterliegen|podlegać,ulegać
+blockieren|blokować,zablokować
+einbringen|wnosić,wnieść
+einsehen|przyznawać,zrozumieć;mieć wgląd
+hingehen|pójść tam,iść tam
+entfallen|odpadać;wypaść z pamięci
+nachlesen|doczytać,sprawdzić w tekście
+beibehalten|zachowywać,zachować
+benennen|nazwać,nazywać
+erarbeiten|opracowywać,opracować
+abschaffen|znieść,zlikwidować
+erfordern|wymagać
+mitspielen|grać razem,brać udział
+kleben|kleić,przykleić
+riskieren|ryzykować,zaryzykować
+verantworten|odpowiadać za
+hochladen|wrzucić,przesłać
+entfalten|rozwijać,rozłożyć
+mithalten|dotrzymywać kroku,dotrzymać kroku
+registrieren|rejestrować,zarejestrować
+sicherstellen|zapewnić,zagwarantować
+vollziehen|dokonywać,wykonywać
+angucken|oglądać,obejrzeć
+checken|sprawdzać,sprawdzić;kapować
+beeindrucken|imponować,robić wrażenie
+beschaffen|załatwić,zdobyć
+durchlaufen|przechodzić,przebiegać
+herkommen|pochodzić;przyjść tu
+kontaktieren|kontaktować się,skontaktować się
+erschlagen|zabić,zatłuc
+beheben|usuwać,usunąć
+durchziehen|przeprowadzić do końca,przeciągnąć
+erforschen|badać,zbadać
+ersparen|oszczędzić,zaoszczędzić
+zulegen|przybrać na wadze;sprawić sobie
+einfügen|wstawiać,wkleić
+kassieren|kasować,inkasować
+nachgehen|zajmować się;późnić się
+überfahren|przejechać
+abstellen|odstawić,zaparkować;wyłączyć
+aufbringen|zdobyć się na,zebrać
+aufzeigen|pokazać,wykazać
+einbauen|wbudować,zamontować
+shoppen|robić zakupy
+weitergeben|przekazywać,przekazać
+bekennen|wyznawać,przyznawać się
+zugreifen|sięgać,częstować się;mieć dostęp
+entlasten|odciążać,odciążyć
+nützen|przydawać się,pomagać
+weiterhelfen|pomóc
+hinbekommen|dać radę,poradzić sobie
+hinkriegen|dać radę,poradzić sobie
+manipulieren|manipulować
+verbleiben|pozostawać,pozostać
+ableiten|wyprowadzać,wywnioskować
+begrenzen|ograniczać,ograniczyć
+kooperieren|współpracować
+unterlassen|zaniechać,zaprzestać
+entsorgen|utylizować,wyrzucić
+bereichern|wzbogacać,wzbogacić
+eingeben|wpisywać,wpisać
+knüpfen|nawiązywać;wiązać
+vorwerfen|zarzucać,zarzucić
+recherchieren|szukać informacji,zbierać materiały
+verweilen|przebywać,zatrzymać się
+einschränken|ograniczać,ograniczyć
+rauskommen|wychodzić,wyjść;wyjść na jaw
+verdeutlichen|wyjaśniać,uwidaczniać
+nachholen|nadrabiać,nadrobić
+ersticken|dusić się,udusić się
+streamen|streamować,oglądać w sieci
+unterziehen|poddawać,poddać
+vorenthalten|zatajać,zataić
+umdenken|zmienić sposób myślenia
+unterstellen|insynuować;podporządkować
+vorweisen|wykazać się,okazać
+deaktivieren|wyłączyć,dezaktywować
+einstecken|schować,wziąć ze sobą
+rumlaufen|chodzić,biegać dookoła
+ähneln|przypominać
+überwiegen|przeważać
+missbrauchen|nadużywać,nadużyć;wykorzystać
+trauern|być w żałobie,opłakiwać
+vorbeischauen|wpaść,zajrzeć
+vorbeikommen|wpaść,przechodzić obok
+zugehen|zbliżać się;zamykać się
+zuschlagen|trzasnąć;skorzystać z okazji
+positionieren|pozycjonować,ustawić
+verbrauchen|zużywać,zużyć
+verkraften|znieść,poradzić sobie z
+abspielen|odtwarzać,odtworzyć
+anregen|pobudzać,zachęcać
+durchbrechen|przełamać,przebić się
+zerbrechen|rozbić,stłuc;pękać
+bereitstellen|udostępniać,przygotować
+wiederfinden|odnaleźć
+anmerken|zauważyć,dodać
+dringen|przenikać;nalegać
+erahnen|przeczuwać,domyślać się
+aufwärmen|podgrzać,rozgrzać
+dastehen|stać,wypadać
+zurückzahlen|spłacić,zwrócić
+zünden|zapalać,odpalić
+erregen|wzbudzać,wzbudzić
+abwenden|odwrócić,zapobiec
+anfallen|powstawać;zaatakować
+ausklingen|dobiegać końca
+einmischen|wtrącać się,wtrącić się
+mobilisieren|mobilizować,zmobilizować
+rausholen|wyciągnąć,wyjąć
+rausgehen|wychodzić,wyjść
+reinkommen|wchodzić,wejść
+reingehen|wchodzić,wejść
+runterkommen|schodzić,zejść;ochłonąć
+widerlegen|obalić,obalać
+wiedergeben|oddać,odtworzyć
+befallen|zaatakować,opanować
+mitreden|zabierać głos
+ticken|tykać
+verprügeln|pobić
+verrichten|wykonywać
+handhaben|obchodzić się z,obsługiwać
+kuscheln|przytulać się
+runterladen|ściągać,pobrać
+herunterladen|pobierać,pobrać
+aufführen|wystawiać;wyliczać
+vergewissern|upewnić się
+vorhersehen|przewidzieć,przewidywać
+erfolgen|następować,nastąpić
+einigen|dojść do porozumienia,dogadać się
+herausnehmen|wyjąć,wyjmować
+anklagen|oskarżać,oskarżyć
+lokalisieren|lokalizować,zlokalizować
+orten|namierzyć,zlokalizować
+entmutigen|zniechęcić,zniechęcać
+urteilen|osądzać,oceniać
+wiederaufnehmen|wznowić,wznawiać
+revanchieren|odwdzięczyć się,odwdzięczać się
+hineinspringen|wskoczyć
+dazuverdienen|dorobić,dorabiać
+umsehen|rozglądać się,rozejrzeć się
+überspringen|przeskoczyć,pominąć
+wegziehen|wyprowadzić się;odciągnąć
+abschrauben|odkręcić
+entsperren|odblokować
+freischalten|odblokować,aktywować
+durchatmen|odetchnąć,wziąć głęboki oddech
+vertuschen|zatuszować,tuszować
+verschlechtern|pogorszyć,pogorszyć się
+entgegenwirken|przeciwdziałać
+schwächen|osłabić,osłabiać
+anbaggern|podrywać,poderwać
+abschleppen|holować;poderwać
+widersprechen|sprzeciwiać się,zaprzeczać
+einschrauben|wkręcić
+begießen|polać,podlewać;oblewać
+aussagen|zeznawać,zeznać
+zurückbekommen|dostać z powrotem,odzyskać
+wiedererlangen|odzyskać
+durchkommen|przejść,przedostać się;dać radę
+stürzen|upaść;obalić
+stolpern|potknąć się
+rumhängen|obijać się,siedzieć bezczynnie
+abhängen|zależeć;wyluzować się
+chillen|chillować,odpoczywać
+googeln|googlować,wygooglować
+posten|wrzucić post,publikować
+liken|polubić,lajkować
+mailen|pisać maila
+simsen|esemesować
+buchen|rezerwować,zarezerwować
+umbuchen|przebukować,zmienić rezerwację
+auschecken|wymeldować się
+einchecken|zameldować się,odprawić się
+# ---------- przymiotniki i przysłówki ----------
+kreativ|kreatywny,twórczy
+fleißig|pracowity,pilny
+denkbar|możliwy,do pomyślenia
+inhaltlich|merytoryczny,pod względem treści
+maßgeblich|decydujący,znaczący
+prinzipiell|zasadniczo,w zasadzie
+umfangreich|obszerny,rozległy
+umfassend|kompleksowy,obszerny
+passend|pasujący,odpowiedni
+fraglich|wątpliwy;omawiany
+intern|wewnętrzny
+extern|zewnętrzny
+langjährig|wieloletni
+optisch|optyczny;wizualny
+mehrheitlich|w większości
+sonderlich|szczególnie
+seitlich|boczny,z boku
+ersichtlich|widoczny,oczywisty
+formal|formalny
+förmlich|formalny,oficjalny;wręcz
+umliegend|okoliczny
+ekelhaft|obrzydliwy,wstrętny
+machbar|wykonalny
+versehentlich|przez pomyłkę,niechcący
+drastisch|drastyczny
+rechtsextrem|skrajnie prawicowy
+nachweislich|udowodniony,jak wykazano
+unterhaltsam|zabawny,rozrywkowy
+gruselig|straszny,upiorny
+hilflos|bezradny
+ehrenamtlich|społeczny,honorowo
+eklig|obrzydliwy,ohydny
+kurzzeitig|krótkotrwały,na krótko
+schrittweise|stopniowo,krok po kroku
+liberal|liberalny
+alltäglich|codzienny
+niedlich|słodki,uroczy
+bedenklich|niepokojący,wątpliwy
+pauschal|ryczałtowy;ogólnikowy
+anderweitig|gdzie indziej,w inny sposób
+ausgiebig|obszernie,do woli
+sichtlich|wyraźnie,widocznie
+mental|mentalny,psychiczny
+gewerblich|komercyjny,zawodowy
+äußerlich|zewnętrzny
+äußere|zewnętrzny
+innere|wewnętrzny
+mittlere|środkowy,średni
+obere|górny
+vordere|przedni
+einschlägig|branżowy,odnośny
+vereinbar|do pogodzenia
+erfreulich|radosny,pomyślny
+verwunderlich|dziwny,zaskakujący
+vorbildlich|wzorowy
+spielerisch|przez zabawę;pod względem gry
+stellvertretend|zastępujący,w zastępstwie
+tendenziell|z reguły,raczej
+mittelfristig|średnioterminowy
+wahlweise|do wyboru
+ansatzweise|częściowo,w zarysie
+dazugehörig|należący do tego
+erstmalig|po raz pierwszy
+symbolisch|symboliczny
+offenkundig|oczywisty,jawny
+undenkbar|nie do pomyślenia
+ansässig|osiadły,z siedzibą
+wertlos|bezwartościowy
+organisatorisch|organizacyjny
+vertraglich|umowny,na mocy umowy
+betrieblich|zakładowy,firmowy
+konstruktiv|konstruktywny
+produktiv|produktywny
+repräsentativ|reprezentatywny,reprezentacyjny
+beispielhaft|przykładowy,wzorcowy
+anwendbar|do zastosowania
+herausragend|wybitny
+materiell|materialny
+merklich|wyraźny,zauważalny
+absehbar|przewidywalny
+aufwändig|pracochłonny,kosztowny
+aufwendig|pracochłonny,kosztowny
+behilflich|pomocny
+depressiv|depresyjny,w depresji
+bundesweit|ogólnokrajowy,w całych Niemczech
+glaubhaft|wiarygodny
+ratlos|bezradny,zagubiony
+schnellstmöglich|jak najszybciej
+anspruchsvoll|wymagający,ambitny
+gemeinnützig|non profit,społecznie użyteczny
+umständlich|skomplikowany,zawiły
+abrufbar|dostępny,do pobrania
+restlos|całkowicie,bez reszty
+tagtäglich|dzień w dzień
+typischerweise|zazwyczaj,typowo
+genial|genialny
+gezielt|celowy,ukierunkowany
+gewalttätig|agresywny,brutalny
+mutmaßlich|domniemany
+ungefährlich|bezpieczny,niegroźny
+übersichtlich|przejrzysty
+fälschlicherweise|błędnie,omyłkowo
+idealerweise|najlepiej,w idealnym przypadku
+unweigerlich|nieuchronnie
+überregional|ponadregionalny
+heimisch|rodzimy,miejscowy
+originell|oryginalny
+lecker|pyszny,smaczny
+unterschiedlich|różny,odmienny
+süß|słodki;uroczy
+bestens|doskonale,jak najlepiej
+restlich|pozostały
+womöglich|być może
+divers|rozmaity,różny
+sonstig|pozostały,inny
+drinnen|w środku,wewnątrz
+weswegen|dlaczego,z powodu czego
+wahrlich|zaprawdę,naprawdę
+ungern|niechętnie
+eigens|specjalnie
+währenddessen|tymczasem,w tym czasie
+allemal|na pewno,zawsze
+dergleichen|coś podobnego,podobny
+schlussendlich|ostatecznie,w końcu
+drittens|po trzecie
+zweitens|po drugie
+erstens|po pierwsze
+frühestens|najwcześniej
+spätestens|najpóźniej
+höchstwahrscheinlich|najprawdopodobniej
+vorzugsweise|najlepiej,najchętniej
+nunmal|po prostu,no cóż
+gleichsam|niejako
+augenscheinlich|najwyraźniej
+wohingegen|podczas gdy,natomiast
+gleichermaßen|w równym stopniu
+einigermaßen|jako tako,w miarę
+gewissermaßen|poniekąd,w pewnym sensie
+folgendermaßen|w następujący sposób
+dermaßen|tak bardzo,do tego stopnia
+ausschließlich|wyłącznie
+einschließlich|włącznie z,w tym
+schließlich|w końcu,ostatecznie
+scheißegal|wszystko jedno
+nichtmal|nawet nie
+dagegen|przeciwko temu;natomiast
+etwa|około;czyżby
+zu Recht|słusznie
+nicht unbedingt|niekoniecznie
+überhaupt nicht|wcale nie,wcale
+gar nicht|wcale nie,wcale
+zumindest|przynajmniej,chociażby
+Dutzende|dziesiątki,kilkadziesiąt
+infrage stellen|podważyć,podawać w wątpliwość
+# ---------- rzeczowniki ----------
+Spaß|zabawa,przyjemność
+Bundesliga|Bundesliga
+Mail|mail
+Bundesregierung|rząd federalny
+Voraus|z góry
+Auflösung|rozwiązanie;rozdzielczość
+Status|status
+Story|historia,relacja
+Initiative|inicjatywa
+Community|społeczność
+Ausbau|rozbudowa
+Format|format
+Account|konto
+Deal|umowa,układ
+Aufwand|nakład,wysiłek
+Hinweg|droga tam
+Event|wydarzenie,impreza
+Level|poziom
+Unrecht|niesprawiedliwość,krzywda
+Neubau|nowe budownictwo,nowy budynek
+Entstehung|powstanie
+Vordergrund|pierwszy plan
+Weltmeister|mistrz świata
+Motiv|motyw
+Durchführung|przeprowadzenie,realizacja
+Heil|zbawienie,dobro
+Klassiker|klasyk
+Spieltag|kolejka,dzień meczowy
+Erhöhung|podwyżka,podwyższenie
+Meisterschaft|mistrzostwo,mistrzostwa
+Modus|tryb
+These|teza
+Fazit|wniosek,podsumowanie
+Nationalmannschaft|reprezentacja
+Tendenz|tendencja
+Diesel|diesel
+Sound|dźwięk,brzmienie
+Burger|burger
+Entwickler|programista,twórca
+Fonds|fundusz
+Helfer|pomocnik
+Hinblick|wzgląd
+Stadtteil|dzielnica
+Mitteilung|komunikat,wiadomość
+Umbau|przebudowa
+Moderator|prowadzący,moderator
+Ursprung|pochodzenie,początek
+Vorgänger|poprzednik
+Blödsinn|bzdura,głupota
+Boss|szef
+Kompetenz|kompetencja
+Einzelfall|pojedynczy przypadek
+Episode|odcinek,epizod
+Kanzlerin|kanclerz
+Präsentation|prezentacja
+Vision|wizja
+Berücksichtigung|uwzględnienie
+Einzug|wprowadzenie się,wkroczenie
+Spielzeit|czas gry,sezon
+Stellungnahme|stanowisko,oświadczenie
+Datenschutz|ochrona danych
+Pressemitteilung|komunikat prasowy
+Asylbewerber|osoba ubiegająca się o azyl
+Ausrichtung|ukierunkowanie,orientacja
+Cover|okładka
+Feedback|informacja zwrotna,feedback
+Veranstalter|organizator
+Energiewende|transformacja energetyczna
+Migration|migracja
+Transparenz|przejrzystość
+Anordnung|zarządzenie;układ
+Besserung|poprawa
+Gemeinderat|rada gminy
+Quote|wskaźnik,odsetek
+Telefonnummer|numer telefonu
+Urkunde|dokument,akt
+Volumen|objętość
+Landgericht|sąd krajowy
+Mindestlohn|płaca minimalna
+Fantasie|fantazja,wyobraźnia
+Landesregierung|rząd krajowy
+Stadtrat|rada miasta;radny
+Verfassungsschutz|urząd ochrony konstytucji
+Vorjahr|poprzedni rok
+Kita|przedszkole,żłobek
+Dankeschön|podziękowanie
+Einbruch|włamanie;załamanie
+Schwachsinn|bzdura,idiotyzm
+Bekämpfung|zwalczanie
+Bundestagswahl|wybory do Bundestagu
+Formulierung|sformułowanie
+Landrat|starosta
+Abwechslung|urozmaicenie,odmiana
+Amtsgericht|sąd rejonowy
+Ausblick|widok;perspektywa
+Musical|musical
+Auftakt|początek,inauguracja
+Ausgangspunkt|punkt wyjścia
+Dimension|wymiar
+Glanz|blask,połysk
+Recherche|zbieranie informacji,research
+Versand|wysyłka
+Weiterentwicklung|dalszy rozwój
+Haustür|drzwi wejściowe
+Oberbürgermeister|nadburmistrz,prezydent miasta
+Aufhebung|zniesienie,uchylenie
+Bundesamt|urząd federalny
+Kirchengemeinde|parafia
+Materie|materia
+Mobilität|mobilność
+Sektor|sektor
+Stichwort|hasło,słowo kluczowe
+Verkehrsunfall|wypadek drogowy
+Verlierer|przegrany
+Landtagswahl|wybory do landtagu
+Richtlinie|wytyczna,dyrektywa
+Steuerung|sterowanie
+Wohnraum|przestrzeń mieszkalna
+Arbeitszeit|czas pracy
+Display|wyświetlacz
+Gegenzug|rewanż
+Privatsphäre|prywatność
+Schaffung|stworzenie,utworzenie
+Workshop|warsztaty
+Deckung|pokrycie,krycie
+Nachfolge|następstwo,sukcesja
+Rechtsprechung|orzecznictwo
+Untergrund|podłoże;podziemie
+Ausschluss|wykluczenie
+Feststellung|stwierdzenie
+Stärkung|wzmocnienie
+Wertung|ocena,punktacja
+Heimspiel|mecz u siebie
+Körperverletzung|uszkodzenie ciała
+Mitarbeit|współpraca
+Ermittlung|dochodzenie,śledztwo
+Erneuerung|odnowa,odnowienie
+Kram|graty,rzeczy
+Nachhaltigkeit|zrównoważony rozwój
+Naturschutz|ochrona przyrody
+Transfer|transfer
+Beendigung|zakończenie
+Einhaltung|przestrzeganie,dotrzymanie
+Lebensqualität|jakość życia
+Outfit|strój
+Verleihung|wręczenie,nadanie
+Vollzeit|pełny etat
+Teilzeit|niepełny etat
+Weltbild|światopogląd
+Bundesstaat|stan,kraj związkowy
+Ermittler|śledczy
+Unterstützer|zwolennik,osoba wspierająca
+Wohnhaus|dom mieszkalny
+Rückblick|spojrzenie wstecz,podsumowanie
+Unsicherheit|niepewność
+Übergabe|przekazanie
+Erforschung|badanie,zbadanie
+Gehäuse|obudowa
+Laufzeit|okres obowiązywania,czas trwania
+Migrationshintergrund|pochodzenie migracyjne
+Pommes|frytki
+Stadium|stadium,etap
+Auszeit|przerwa,czas dla siebie
+Fertigstellung|ukończenie
+Finanzamt|urząd skarbowy
+Gesellschafter|wspólnik
+Handschrift|charakter pisma,rękopis
+Harmonie|harmonia
+Newsletter|newsletter
+Relevanz|znaczenie,istotność
+Spinner|świr,wariat
+Wahlrecht|prawo wyborcze
+Diskurs|dyskurs
+Heimatstadt|miasto rodzinne
+Sammler|kolekcjoner
+Skala|skala
+Zugehörigkeit|przynależność
+Landung|lądowanie
+Mitarbeiterin|pracownica
+Realschule|szkoła realna
+Regierungschef|szef rządu
+Szenario|scenariusz
+Bike|rower
+Bundespräsident|prezydent Niemiec
+Fundament|fundament
+Partnerin|partnerka
+Pille|pigułka,tabletka
+Stellenwert|znaczenie,ranga
+Anbindung|połączenie
+Auslöser|przyczyna;spust migawki
+Gefährdung|zagrożenie
+Lebensweise|styl życia
+Schulzeit|lata szkolne
+Vernichtung|zniszczenie
+Wohnort|miejsce zamieszkania
+Zunahme|wzrost
+Ansprechpartner|osoba do kontaktu
+Bandbreite|zakres;przepustowość
+Registrierung|rejestracja
+Durchgang|przejście;runda
+Erfassung|rejestracja,ujęcie
+Neuzeit|nowożytność
+Wiedervereinigung|zjednoczenie
+Aufsichtsrat|rada nadzorcza
+Realisierung|realizacja
+Spielraum|swoboda działania,pole manewru
+Arbeitsgruppe|grupa robocza
+Leiterin|kierowniczka
+Offenheit|otwartość
+Privatleben|życie prywatne
+Reduktion|redukcja
+Reduzierung|zmniejszenie,redukcja
+Sommerferien|wakacje letnie
+Aufarbeitung|rozliczenie się z,przepracowanie
+Prävention|profilaktyka
+Vergabe|przyznanie,udzielenie
+Verzögerung|opóźnienie
+Hauptrolle|główna rola
+Inland|kraj
+Umland|okolica miasta,okolice
+Verhaftung|aresztowanie
+Wiederaufbau|odbudowa
+Zusammenbruch|załamanie,upadek
+Mitwirkung|współudział
+Notruf|numer alarmowy,wezwanie pomocy
+Unschuld|niewinność
+Zuordnung|przyporządkowanie
+Beseitigung|usunięcie
+Kundgebung|wiec,manifestacja
+Mittelstand|klasa średnia;średnie firmy
+Passage|pasaż;fragment
+Sichtweise|punkt widzenia
+Wiederherstellung|przywrócenie
+Betrachter|obserwator,oglądający
+Genossenschaft|spółdzielnia
+Gleichstellung|równouprawnienie
+Nahverkehr|komunikacja miejska
+Obergeschoss|piętro
+Psychotherapie|psychoterapia
+Relation|relacja
+Sprecherin|rzeczniczka
+Stammtisch|stolik stałych gości
+Vorfreude|radość oczekiwania
+Anhörung|przesłuchanie
+Anschaffung|zakup
+Klärung|wyjaśnienie
+Konsole|konsola
+Menschenleben|życie ludzkie
+Mitgliederversammlung|walne zgromadzenie
+Psyche|psychika
+Transporter|furgonetka
+Aufbruch|wyruszenie;przełom
+Ausbreitung|rozprzestrzenianie się
+Beschaffung|zakup,pozyskanie
+Unendlichkeit|nieskończoność
+Einschaltquote|oglądalność
+Exklusivität|wyłączność
+Moderne|nowoczesność
+Unternehmertum|przedsiębiorczość
+Reife|dojrzałość
+Ungerechtigkeit|niesprawiedliwość
+Seltenheit|rzadkość
+Straflosigkeit|bezkarność
+Wohlwollen|przychylność,życzliwość
+Unstimmigkeit|niezgodność
+Einzigartigkeit|wyjątkowość
+Rechtsstaatlichkeit|praworządność
+Brutalität|brutalność
+Selbstverständlichkeit|oczywistość
+Rahmenbedingung|warunek ramowy
+Krankenkasse|kasa chorych,ubezpieczalnia
+Nebenwirkung|skutek uboczny
+Süßigkeit|słodycz
+Klamotten|ciuchy,ubrania
+Räumlichkeit|pomieszczenie
+Arbeitsbedingung|warunek pracy
+Kleinanzeige|ogłoszenie drobne
+Rückenschmerzen|ból pleców
+Lebensbedingung|warunek życia
+Dreharbeiten|zdjęcia do filmu
+Großeltern|dziadkowie
+Streitigkeit|spór
+Vereinbarung|umowa,ustalenie
+Erläuterung|objaśnienie
+Verhaltensweise|sposób zachowania
+Spielregel|zasada gry
+Ferienwohnung|mieszkanie wakacyjne,apartament
+Datenvolumen|pakiet danych
+Bettwäsche|pościel
+Kissenbezug|poszewka na poduszkę

@@ -46,7 +46,7 @@ function migrate(S){
     S.xp ??= Object.values(S.days).reduce((a,b)=>a+b,0);
     S.rating ??= 800; S.hist ||= {}; S.tests ||= {}; S.decayed ||= today();
   }
-  if((S.v||0)<2) S.sesLen ??= 20;
+  S.sesLen ??= 20;
   if((S.v||0)<3) S.biz ??= {d:{},ok:{},intro:{}};
   if((S.v||0)<4) S.story ??= {done:{},tone:{},notes:[]};
   if((S.v||0)<5){ S.pron ??= {}; S.voice ??= ''; S.autoRate ??= true; }
@@ -72,7 +72,7 @@ function zabierzWspolne(S){
   });
 }
 /* v10: słówka, które były w dwóch taliach naraz, zostały w pierwszej; postęp przechodzi na nią (z dwóch kart wygrywa lepiej utrwalona) */
-const POWTORZONE={'czat:sich melden':'start','czat:die Sprachnachricht':'media','czat:Bescheid geben':'kolok','czat:sich verspäten':'dzien','biz-tematy:der Wettbewerb':'mgr-rz','biz-tematy:der Standort':'urzad','biz-tematy:die Zielgruppe':'mgr-rz','biz-tematy:die Werbung':'media'};
+const POWTORZONE={'czat:sich melden':'start','czat:die Sprachnachricht':'media','czat:Bescheid geben':'kolok','czat:sich verspäten':'dzien','biz-tematy:der Wettbewerb':'mgr-rz','biz-tematy:die Zielgruppe':'mgr-rz'};
 function przeniesPowtorzone(S){
   for(const [stare,talia] of Object.entries(POWTORZONE)){ const nowe=talia+stare.slice(stare.indexOf(':'));
     const a=S.srs?.[stare], b=S.srs?.[nowe]; if(a){ if(!b||(a.ivl||0)>(b.ivl||0)) S.srs[nowe]=a; delete S.srs[stare]; }

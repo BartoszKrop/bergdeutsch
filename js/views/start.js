@@ -5,7 +5,7 @@ const PHASES=[['2026-12-04','2026-12-21','Reaktywacja'],['2026-12-22','2027-01-1
 /* jedna linia pod kartą "Dziś", od najpilniejszej */
 function statusLine(){
   const d=today(), run=streak();
-  if(!S.met[d] && run && new Date().getHours()>=18) return {cls:'bad', text:`Seria ${run} dni przepadnie o północy.`};
+  if(!S.met[d] && run && new Date().getHours()>=18) return {cls:'bad', text:`Seria (${ileCzego(run,['dzień','dni','dni'])}) przepadnie o północy.`};
   /* test dnia ma swój kafel; w linii dopiero wieczorem, gdy dzień zaraz przepadnie */
   if(!S.tests[d] && new Date().getHours()>=18) return {text:`Test dnia czeka. Dzień bez testu: −${DECAY} do rankingu.`, href:'#/test'};
   const c=S.contract;
@@ -13,7 +13,7 @@ function statusLine(){
     return {text:`Kontrakt: ${n}/${c.days} dni, stawka ${c.stake}.`}; }
   const rival=rivalLine(); if(rival) return {text:rival, raw:true, href:'#/wyniki'};
   const loss=Math.max(0,inHead()-inHead(Date.now()+DAY));
-  return {text:loss?`Bez powtórek do jutra wyleci ok. ${loss} słówek.`:'Do jutra nic nie ucieka.'};
+  return {text:loss?`Bez powtórek do jutra wyleci ok. ${ileCzego(loss,['słówko','słówka','słówek'])}.`:'Do jutra nic nie ucieka.'};
 }
 
 /* odliczanie na starcie: S.trip={n:'do czego',d:'od kiedy',e:'do kiedy',m:'gdzie potem'}; ustawia się je w Ustawieniach (Nauka).
@@ -44,7 +44,8 @@ const scene=()=>hills(trip().p);
 
 /* co jest w dzisiejszym treningu: nazwa i konkret po prawej */
 const STEP_INFO={'cwicz/szyk':'szyk zdania','cwicz/rodzaj':'rodzajniki','cwicz/luki':'luki w zdaniach','cwicz/trenn':'czasowniki rozdzielne',dyktando:'dyktando',liczby:'liczby','tlumacz/mix':'8 zdań'};
-const stepInfo=r=>{ if(r==='fiszki/due') return porcja()+' słówek'; if(r==='fiszki/new') return (S.newN||10)+' słówek';
+const slowek=n=>typeof n==='string'&&/\D/.test(n)?n+' słówek':ileCzego(+n,['słówko','słówka','słówek']);
+const stepInfo=r=>{ if(r==='fiszki/due') return slowek(porcja()); if(r==='fiszki/new') return slowek(S.newN||10);
   if(r.startsWith('dialogi/')) return DLG.find(d=>d.id===r.slice(8))?.title||''; return STEP_INFO[r]||''; };
 
 const vStart=()=>{
@@ -54,7 +55,7 @@ const vStart=()=>{
   <section class="today">
     <div class="hero">${hills(tr.p)}<p class="odl"><b>${esc(tr.big)}</b><span>${esc(tr.small)}</span></p></div>
     <div class="arkusz">
-      <div class="dzis"><h1>Dziś</h1><span>${S.days[today()]||0} z ${S.goal}${streak()?`, seria ${streak()} dni`:''}</span></div>
+      <div class="dzis"><h1>Dziś</h1><span>${S.days[today()]||0} z ${S.goal}${streak()?`, seria ${ileCzego(streak(),['dzień','dni','dni'])}`:''}</span></div>
       <ol class="kroki">${(SES?SES.steps:planSteps(S.sesLen)).map(([r,n],i)=>`<li class="${SES&&i<SES.i?'juz':SES&&i===SES.i?'teraz':''}"><span>${esc(n)}</span><span>${SES&&i<SES.i?(SES.pom?.includes(i)?'pominięte':'zrobione'):esc(stepInfo(r))}</span></li>`).join('')}</ol>
       <button class="btn primary big" id="start">${SES?'Kontynuuj':'Zaczynamy'}</button>
       <p class="muted center">${SES?`etap ${SES.i+1}/${SES.steps.length} · <button class="linklike" id="restart">zacznij od nowa</button>`:`ok. ${S.sesLen} min · <a href="#/wiecej" data-sopen="nauka">zmień</a>`}</p>

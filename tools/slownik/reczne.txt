@@ -469,3 +469,307 @@ pl|przerwać|unterbrechen
 pl|trafiać|treffen
 pl|chory|krank
 pl|kibic|Fan
+pl|wigilia|Heiligabend,Vorabend
+de|Elba|n|n||Elba
+pl|zachód|Westen,Untergang,Sonnenuntergang
+pl|północ|Norden,Mitternacht
+pl|chińczyk|Chinese
+pl|kowal|Schmied
+pl|Kowal|Schmied
+pl|udo|Oberschenkel,Schenkel
+pl|sejm|Sejm
+pl|moszna|Hodensack
+pl|Maj|Mai
+pl|Buda|Bude
+pl|pan|Herr
+pl|pani|Frau,Dame
+pl|panna|Fräulein,Jungfrau
+pl|lucerna|Luzern,Luzerne
+sich|schämen,eignen,befassen,vergewissern,einigen,revanchieren,umsehen,einmischen
+# ---------- częste polskie słowa bez odpowiedzi ----------
+pl|widać|sichtbar
+pl|doczekać się|erleben
+pl|nazwać|nennen,benennen
+pl|ponoć|angeblich
+pl|odzyskać|zurückbekommen,wiedererlangen
+pl|zastąpić|ersetzen,vertreten
+pl|przejąć|übernehmen
+pl|przejąć się|sorgen
+pl|twórczość|Schaffen,Werk
+pl|ustawić|einstellen,aufstellen
+pl|nowość|Neuheit,Neuigkeit
+pl|upewnić się|vergewissern
+pl|wystąpić|auftreten
+pl|dostrzec|erkennen,bemerken
+pl|odwrócić|umdrehen,umkehren
+pl|odwrócić się|umdrehen
+pl|przewidzieć|vorhersehen,voraussagen
+pl|poddać się|aufgeben,ergeben
+pl|poddawać się|aufgeben,ergeben
+pl|rozwinąć|entwickeln
+pl|rozwinąć się|entwickeln
+pl|świętować|feiern
+pl|wpłynąć|beeinflussen
+pl|nastąpić|erfolgen,folgen
+pl|wpisać|eintragen,eingeben
+pl|dopuścić|zulassen
+pl|ominąć|umgehen,vermeiden
+pl|przynależność|Zugehörigkeit
+pl|winić|beschuldigen
+pl|przetłumaczyć|übersetzen
+pl|wesprzeć|unterstützen
+pl|zidentyfikować|identifizieren
+pl|dojechać|ankommen
+pl|prywatność|Privatsphäre
+pl|obejść|umgehen
+pl|przemyśleć|überdenken,überlegen
+pl|uświadomić sobie|realisieren
+pl|docenić|schätzen,würdigen
+pl|doceniać|schätzen,würdigen
+pl|wzmocnić|verstärken,stärken
+pl|obalić|widerlegen,stürzen
+pl|dogadać się|einigen,verständigen
+pl|czerpać|schöpfen
+pl|obronić|verteidigen
+pl|pełnić|erfüllen,ausüben
+pl|wcisnąć|drücken,hineindrücken
+pl|łączność|Verbindung,Kommunikation
+pl|oderwać|abreißen
+pl|wspomóc|unterstützen
+pl|dobrać|auswählen
+pl|dobierać|auswählen
+pl|ochronić|schützen
+pl|wyjąć|herausnehmen
+pl|nadużyć|missbrauchen
+pl|nieskończoność|Unendlichkeit
+pl|dopasować|anpassen
+pl|odczuć|spüren,empfinden
+pl|różnić się|unterscheiden
+pl|przełamać|überwinden,durchbrechen
+pl|sugerować|vorschlagen,andeuten
+pl|zasugerować|vorschlagen,andeuten
+pl|odpalić|starten,anzünden
+pl|udostępnić|teilen,bereitstellen
+pl|pozwać|verklagen
+pl|wsiąść|einsteigen
+pl|wysiąść|aussteigen
+pl|przesiąść się|umsteigen
+pl|przyspieszyć|beschleunigen
+pl|podlegać|unterliegen
+pl|odtworzyć|abspielen,wiederherstellen
+pl|dopisać|hinzufügen
+pl|odsunąć|wegschieben
+pl|niepewność|Unsicherheit
+pl|niewinność|Unschuld
+pl|oglądalność|Einschaltquote
+pl|przeciwstawić się|widersetzen
+pl|układać|legen,ordnen
+pl|przedostać się|durchkommen
+pl|objętość|Volumen
+pl|ustąpić|nachgeben,zurücktreten
+pl|kazać|befehlen
+pl|podłączyć|anschließen
+pl|rozejść się|trennen
+pl|wyłączność|Exklusivität
+pl|przywitać|begrüßen
+pl|przywitać się|begrüßen
+pl|styczność|Kontakt
+pl|odesłać|zurückschicken
+pl|oskarżyć|beschuldigen,anklagen
+pl|oskarżać|beschuldigen,anklagen
+pl|skazać|verurteilen
+pl|skłonić|bewegen,veranlassen
+pl|nakłonić|überreden,bewegen
+pl|odegrać|spielen
+pl|odgrywać|spielen
+pl|monitorować|überwachen
+pl|nowoczesność|Moderne
+pl|porwać|entführen
+pl|przedsiębiorczość|Unternehmertum
+pl|przetestować|testen
+pl|testować|testen
+pl|wzbudzić|erwecken,erregen
+pl|sterować|steuern
+pl|toczyć się|laufen
+pl|otwartość|Offenheit
+pl|powiadomić|benachrichtigen
+pl|zaglądać|hineinschauen,vorbeischauen
+pl|dodzwonić się|erreichen
+pl|dojrzałość|Reife
+pl|nawiązywać|anknüpfen
+pl|uchwycić|erfassen,ergreifen
+pl|zabraknąć|fehlen,ausgehen
+pl|dowieść|beweisen
+pl|podsumować|zusammenfassen
+pl|umieść|platzieren
+pl|umieścić|platzieren,unterbringen
+pl|doradzić|raten,beraten
+pl|dorzucić|hinzufügen
+pl|rozliczyć|abrechnen
+pl|zlokalizować|lokalisieren,orten
+pl|niesprawiedliwość|Ungerechtigkeit
+pl|podważyć|infrage stellen,anzweifeln
+pl|postrzegać|wahrnehmen
+pl|posunąć się|rücken
+pl|przykryć|zudecken,abdecken
+pl|rzadkość|Seltenheit
+pl|walnąć|knallen,hauen
+pl|zniechęcić|entmutigen,abschrecken
+pl|edukować|ausbilden
+pl|obsłużyć|bedienen
+pl|rozdzielczość|Auflösung
+pl|identyfikować|identifizieren
+pl|osądzać|beurteilen,urteilen
+pl|przeanalizować|analysieren
+pl|przemawiać|sprechen
+pl|przemówić|sprechen
+pl|wyzwolić|befreien
+pl|wznowić|wiederaufnehmen,fortsetzen
+pl|odszukać|finden
+pl|odwdzięczyć się|revanchieren
+pl|wskoczyć|hineinspringen,springen
+pl|dorobić|dazuverdienen
+pl|zgarnąć|abräumen,kassieren
+pl|zmobilizować|mobilisieren
+pl|ulegać|unterliegen
+pl|usprawnić|verbessern
+pl|wkroczyć|eingreifen,betreten
+pl|rozejrzeć się|umsehen
+pl|rozglądać się|umsehen
+pl|wzrosnąć|steigen,wachsen
+pl|przytrafić się|passieren
+pl|liczebność|Anzahl
+pl|nacisnąć|drücken
+pl|przeskoczyć|überspringen
+pl|przystąpić|beitreten
+pl|szykować się|vorbereiten
+pl|bezkarność|Straflosigkeit
+pl|przytoczyć|zitieren,anführen
+pl|wtrącać się|einmischen
+pl|dorosnąć|aufwachsen
+pl|odciągnąć|ablenken,wegziehen
+pl|odkręcić|abschrauben,aufdrehen
+pl|przychylność|Wohlwollen
+pl|chwycić|greifen,packen
+pl|dogonić|einholen
+pl|odblokować|entsperren,freischalten
+pl|odetchnąć|aufatmen,durchatmen
+pl|przejrzystość|Transparenz
+pl|zatuszować|vertuschen
+pl|gościć|bewirten
+pl|pogorszyć|verschlechtern
+pl|pogorszyć się|verschlechtern
+pl|przeciwdziałać|entgegenwirken
+pl|użyteczność|Nützlichkeit
+pl|niepamięć|Vergessenheit
+pl|osłabić|schwächen
+pl|poderwać|anbaggern,abschleppen
+pl|sprzeciwić się|widersprechen,widersetzen
+pl|wkręcić|einschrauben
+pl|zmagać się|kämpfen
+pl|otoczyć|umgeben
+pl|podtrzymać|aufrechterhalten,stützen
+pl|polać|begießen
+pl|prześledzić|verfolgen
+pl|zeznawać|aussagen
+pl|niezgodność|Unstimmigkeit
+pl|odeprzeć|abwehren
+pl|wyjątkowość|Einzigartigkeit
+pl|obniżać|senken
+pl|obniżyć|senken
+pl|praworządność|Rechtsstaatlichkeit
+pl|wcielić się|verkörpern
+pl|zdyskredytować|diskreditieren
+pl|brutalność|Brutalität
+pl|oczywistość|Selbstverständlichkeit
+pl|odrobić|nachholen
+pl|pokonywać|besiegen,überwinden
+pl|rozstrzygnąć|entscheiden
+pl|skasować|löschen
+pl|szaleniec|Wahnsinnige
+pl|dopilnować|aufpassen
+pl|patrzyć|schauen,sehen
+pl|pokłócić się|streiten
+pl|wytrzymać|aushalten,ertragen
+pl|smaczny|lecker,schmackhaft
+pl|oraz|und,sowie
+pl|zaś|dagegen
+pl|wcale|gar nicht,überhaupt nicht
+pl|cóż|na ja
+pl|poważnie|ernst,ernsthaft
+pl|sporo|viel
+pl|niedługo|bald
+pl|praktycznie|praktisch
+pl|zapewne|wahrscheinlich,wohl
+pl|oficjalnie|offiziell
+pl|wspólnie|gemeinsam,zusammen
+pl|niezależnie|unabhängig
+pl|poczucie|Gefühl
+pl|poparcie|Unterstützung
+pl|wyraźnie|deutlich
+pl|kompletnie|völlig,komplett
+pl|odpowiednio|entsprechend
+pl|słabo|schwach
+pl|wprost|direkt
+pl|jasno|klar,hell
+pl|krótko|kurz
+pl|średnio|durchschnittlich
+pl|odnośnie|bezüglich
+pl|kilkanaście|ein paar
+pl|prowadzenie|Führung
+pl|troszkę|bisschen
+pl|delikatnie|vorsichtig,sanft
+pl|pozytywnie|positiv
+pl|czyżby|etwa
+pl|wiecznie|ewig
+pl|niesamowicie|unglaublich
+pl|skutecznie|erfolgreich,wirksam
+pl|zwyczajnie|einfach
+pl|chociażby|zumindest
+pl|kilkadziesiąt|Dutzende
+pl|niekoniecznie|nicht unbedingt
+pl|słusznie|zu Recht,richtig
+pl|totalnie|total
+pl|ściśle|eng,streng
+pl|wspaniale|wunderbar,großartig
+pl|odrobinę|bisschen
+pl|otóż|nämlich
+pl|ciekawie|interessant
+pl|ciemno|dunkel
+pl|kółko|Kreis,Rad
+pl|niegdyś|einst
+pl|nielegalnie|illegal
+pl|znajomi|Bekannte
+pl|psychicznie|psychisch
+pl|teoretycznie|theoretisch
+pl|rzekomo|angeblich
+pl|bowiem|denn
+pl|wspomnieć|erwähnen
+pl|wstydzić się|schämen
+de|Unternehmertum|n|n||przedsiębiorczość
+de|Straflosigkeit|n|f||bezkarność
+de|Klamotten|n|p||ciuchy,ubrania
+de|Rückenschmerzen|n|p||ból pleców,bóle pleców
+de|Dreharbeiten|n|p||zdjęcia do filmu
+de|Kopfschmerzen|n|p||ból głowy,bóle głowy
+de|Halsschmerzen|n|p||ból gardła
+de|Bauchschmerzen|n|p||ból brzucha
+de|Zahnschmerzen|n|p||ból zęba,ból zębów
+de|Wahnsinnige|n|m|Wahnsinnigen|szaleniec,wariat
+de|feiern|v|||świętować,imprezować;obchodzić
+pl|przesiadka|Umstieg,Umsteigen,Anschluss
+pl|kijki|Stock
+pl|kijek|Stock
+pl|wrzucić|einwerfen,hochladen,werfen
+pl|ziom|Kumpel
+pl|nara|tschüss
+pl|poznać|kennenlernen,erkennen
+pl|szpital|Krankenhaus,Spital
+pl|cios|Schlag,Hieb
+pl|znakomicie|hervorragend,ausgezeichnet
+pl|istnieć|existieren,bestehen
+pl|zestaw|Set
+de|Flair|n|n||klimat,urok
+de|Junior|n|m|Junioren|junior
+de|zumeist|a|||przeważnie,najczęściej
+de|kosmisch|a|||kosmiczny

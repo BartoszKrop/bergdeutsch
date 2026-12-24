@@ -81,3 +81,12 @@ FreeDict/WikDict i Wikisłowniki: CC BY-SA (podać źródło, plik danych zostaj
 - Czasu odpowiedzi na prawdziwym telefonie.
 - Zdań z Tatoeba (strona wymaga potwierdzenia, że nie jest się botem).
 - Pełnego zrzutu pl.wiktionary (ok. 44,6 tys. haseł niemieckich): lepsze pokrycie niż FreeDict, ale trzeba go pobrać poza tym środowiskiem.
+
+## Poprawianie treści słownika
+
+- `tools/slownik/braki.txt`: częste niemieckie słowa, których nie ma w źródłach (`słowo|znaczenia`); rodzaj i liczbę mnogą dokłada `build.py`.
+- `tools/slownik/reczne.txt`: poprawki, które wygrywają ze źródłami (`de|`, `pl|`, `sich|`, `bez|`).
+- Potem `python3 tools/slownik/build.py <katalog z danymi>`, `node tests/slownik/test.js`, nowa `WERSJA_PACZKI` w `js/paczka.js` i nowe `V` w `sw.js`.
+- Kolejność przy tej samej pisowni (`nadzieja` i imię `Nadzieja`) ustala `kolejnosc()` w `js/paczka.js`: słowo pospolite przed nazwą własną, chyba że nazwa jest po niemiecku wyraźnie częstsza.
+- Znaczenie z dopiskiem w talii („rak (na but)”) nie wygrywa z głównym znaczeniem.
+- „ss” zamiast „ß” (Strasse, heissen) jest rozpoznawane.

@@ -31,7 +31,7 @@ const vSlowka=(id)=>{
 const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id), f=id.startsWith('f:')?id.slice(2):'', moja=id==='my'||!!f;
-  view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
+  view.innerHTML=head(d.name, ileCzego(ws.length,['słówko','słówka','słówek']),'slowka')+
   `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
   (moja?`<a class="btn primary block" href="#/dodaj" id="szybko">+ Dodaj słówka</a>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
