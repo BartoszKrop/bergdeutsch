@@ -39,7 +39,8 @@
   }).forEach(([id,[name,d]])=>ITEMS[id]={name, svg:icon(d)});
 
   const GROUPS={
-    ucz:{name:'Ucz się', sub:'Słówka, zdania i zasady.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'), items:{
+    ucz:{name:'Ucz się', sub:'Słówka, zdania i rozmowa.', svg:icon('M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'),
+      parts:[['Słowa',['slowka','slabe','regio']],['Zdania',['tlumacz','cwicz','artykuly']],['Rozmowa',['mow']]], items:{
       gramatyka:'Zasady z kolorami i quizem', slowka:'Fiszki i Twoje słówka', mow:'Rozmowa, słuchanie i wymowa', tlumacz:'Zdania z polskiego na niemiecki', cwicz:'Szyk, rodzajniki i inne', artykuly:'Czytanie, słuchanie i pytania',
       slabe:'To, co szło źle', regio:'Slang, Austria i Szwajcaria: lista i ćwiczenia'}},
     mow:{name:'Mów', sub:'Rozmowa, słuchanie i wymowa.', svg:ITEMS.dialogi.svg,
@@ -65,13 +66,13 @@
   buildNav();
 
   const menu=list=>`<div class="menu">${list.map(([id,d])=>
-    `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<h3>${ITEMS[id].name}</h3><p>${d}</p></a>`).join('')}</div>`;
+    `<a class="card tile" href="#/${id}">${ITEMS[id].svg}<div><h3>${ITEMS[id].name}</h3><p>${d}</p></div>${id==='slowka'&&dueWords().length?`<em class="ile" aria-label="do powtórki">${Math.min(dueWords().length,dueSize())}</em>`:''}</a>`).join('')}</div>`;
   for(const [g,x] of Object.entries(GROUPS)) ROUTES[g]=()=>{
     const all=itemsOf(g), cicho=g==='mow'?all.map(([id])=>id).filter(id=>!wolno(CISZA.trasy[id])):[], parts0=g==='ucz'&&S.mode==='sgh'?[['Biznesowe',['slowka','cwicz','slabe']],['Z codziennego niemieckiego',['tlumacz','mow','regio']]]:x.parts,
       /* wyłączone słuchanie lub mówienie: kafle na dole, nadal do otwarcia */
       parts=cicho.length?[...parts0.map(([n,ids])=>[n,ids.filter(id=>!cicho.includes(id))]).filter(([,ids])=>ids.length),['Wyłączone teraz',cicho]]:parts0;
     view.innerHTML=head(x.name,g==='profil'&&S.mode==='sgh'?'Tryb nauki i ustawienia.':x.sub)+(parts
-      ? parts.map(([name,ids])=>`<h2 class="menuh">${name}</h2>`+menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))).join('')
+      ? `<div class="dzialy">${parts.map(([name,ids])=>`<section><h2 class="menuh">${name}</h2>${menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))}</section>`).join('')}</div>`
       : menu(all));
   };
 

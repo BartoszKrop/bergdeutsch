@@ -465,7 +465,7 @@ def start_linia_i_porcja(new):
     app = new(); app.js("WORDS.slice(0,174).forEach((w,i)=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:1}); save(); window.G0=Date.prototype.getHours; Date.prototype.getHours=()=>10; Date.prototype.getDay=()=>3; 0")
     app.go('ucz'); app.go('start'); assert 'Test dnia' not in app.text('#status') and '1 próba' in app.text('.tiles3') and '20 z 174 słówek' in app.text('.kroki')
     app.js("Date.prototype.getHours=()=>19; 0"); app.go('ucz'); app.go('start'); assert 'Test dnia czeka' in app.text('#status')
-    app.js("Date.prototype.getHours=G0; 0"); app.go('slowka'); assert 'Do powtórki: 20' in app.text('.lead') and 'zaległe 174' in app.text('.lead') and 'Powtórki (20)' in app.text('.lead')
+    app.js("Date.prototype.getHours=G0; 0"); app.go('slowka'); assert 'Do powtórki: 20' in app.text('.lead') and 'zaległe 174' in app.text('.lead') and app.text('.lead .btn.primary') == 'Powtarzaj'
     app.js("S.dueN=0; route()"); assert 'Do powtórki: 174' in app.text('.lead') and 'zaległe' not in app.text('.lead')
 
 
@@ -551,8 +551,8 @@ def szlak(new):
     assert 'utrwalonych' in app.js("trip('2027-07-01').text") and app.js("trip('2027-07-01').p") == 0
     nowy = new(); assert 'utrwalonych' in nowy.js("trip().text"), 'nowy profil zaczyna bez odliczania'
     nowy.js("S.trip={n:'do egzaminu',d:addDays(today(),5),f:today()}"); nowy.go('start'); assert '5 dni' in nowy.text('.odl') and 'do egzaminu' in nowy.text('.odl')
-    app.go('start'); assert app.page.locator('.hills').count() == 1
-    app.go('ucz'); assert app.page.locator('.hills').count() == 0
+    app.go('start'); assert app.page.locator('.gora').count() == 1
+    app.go('ucz'); assert app.page.locator('.gora').count() == 0
 
 
 @scenario
@@ -625,7 +625,7 @@ def slowka_grupy(new):
     app = new()
     app.go('slowka')
     assert app.page.locator('.deckgroup').count() == 6 and app.page.locator('.deckgroup[open]').count() == 0
-    assert app.page.locator('.decktop a[href="#/slowka/my"]').count() == 1 and 'W trakcie' not in app.text('#view')
+    assert app.page.locator('.teczki a[href="#/slowka/my"]').count() == 1 and 'W trakcie' not in app.text('#view')
     # cała lista mieści się na mniej niż dwóch ekranach
     assert app.js('document.documentElement.scrollHeight') < 844 * 1.5
     app.click('.deckgroup[data-g=gory] summary'); app.click('.deckgroup[data-g=gory] a.deck[href="#/slowka/berge"]')
@@ -760,6 +760,27 @@ def nawigacja(new):
             wide.go(r); assert wide.js("document.documentElement.scrollWidth<=innerWidth"), (w, r)
     wide.go('start')
     wide.page.screenshot(path=OUT / 'komputer.png')
+
+
+@scenario
+def nowy_wyglad(new):
+    """Start jako szlak, fiszka na cały ekran z oceną „Trudne”, przykłady w gramatyce, komputer bez przewijania startu."""
+    for w, h in ((360, 640), (390, 844), (430, 932)):
+        app = new(width=w, height=h); P = app.page; app.js("S.sesLen=40; WORDS.slice(0,30).forEach(w=>S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,due:1}); save()"); app.go('ucz'); app.go('start')
+        r = app.js("(()=>{const b=x=>x.getBoundingClientRect(), l=[...document.querySelectorAll('.kroki li')].map(b), nav=b(document.querySelector('#nav')).top; return {n:l.length, lewo:Math.min(...l.map(x=>x.left)), prawo:Math.max(...l.map(x=>x.right)), odstep:Math.min(...l.slice(1).map((x,i)=>l[i].top-x.bottom)), gora:Math.min(...l.map(x=>x.top)), dol:Math.max(...l.map(x=>x.bottom)), odl:b(document.querySelector('.odl')).bottom, ark:b(document.querySelector('.arkusz')).top, start:b(document.querySelector('#start')).bottom, nav}})()")
+        assert r['n'] == 7 and r['lewo'] >= 0 and r['prawo'] <= w and r['odstep'] >= 0 and r['gora'] >= r['odl'] and r['dol'] <= r['ark'] + 1 and r['start'] <= r['nav'], (w, r)
+        app.go('fiszki/due'); app.click('#pokaz'); assert P.locator('.grades .btn').count() == 3
+        f, g = P.locator('#flash').bounding_box(), P.locator('.grades').bounding_box(); assert f['y'] + f['height'] <= g['y'] + 1, (w, f, g)
+    app = new(); P = app.page; app.js("WORDS.slice(0,3).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,ok:1,due:1}); save()"); app.go('fiszki/due'); app.click('#pokaz'); app.click('[data-g="1"]')
+    k = app.js("Object.values(S.srs).find(c=>c.reps===4)"); assert k['ivl'] == 12 and k['ok'] == 1 and k['lapses'] == 0, k
+    app.go('gramatyka'); assert app.js("[...document.querySelectorAll('#ulub a:first-child, #toc a:first-child')].every(a=>a.querySelector('.gprz'))") and 'gehe' in app.text('#toc')
+    app.go('ucz'); assert app.js("[...document.querySelectorAll('.menuh')].map(x=>x.textContent)") == ['Słowa', 'Zdania', 'Rozmowa'] and app.text('.menu .ile') == '2'
+    app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); app.go('slowka'); assert app.text('.teczki .t1 b') == 'HP'
+    for w, h in ((1280, 720), (1440, 900), (1920, 1080)):
+        k = new(width=w, height=h); k.js("addCustom('gemütlich','przytulny')"); k.go('ucz'); k.go('start')
+        assert k.js("document.documentElement.scrollHeight<=innerHeight+1"), (w, h, k.js("document.documentElement.scrollHeight")); assert 'gemütlich' in k.text('.ostatnie')
+        k.go('dialogi'); assert k.js("document.querySelector('.ph').offsetHeight") <= 130 and k.js("(()=>{const n=document.querySelector('#nav');return n.scrollHeight<=n.clientHeight+1})()"), (w, h)
+        k.go('gramatyka/szyk'); s, a = k.page.locator('.jump').bounding_box(), k.page.locator('article.komp').bounding_box(); assert a['x'] + a['width'] <= s['x'], (s, a)
 
 
 @scenario
@@ -1049,7 +1070,7 @@ def tlumacz(new):
     app.go('start')
     # zaznaczenie znanego słowa w tekście → chip „Tłumacz” → tłumaczenie z własnych słówek (bez sieci)
     w = app.js("(()=>{const w=WORDS.find(w=>w.pl&&/^[a-zäöüß]+$/i.test(w.de)&&!w.de.includes(' '));return [w.de,w.pl]})()")
-    app.js("(()=>{const p=document.createElement('p');p.id='tt';p.textContent='Ich sage %s heute.';$('#view').appendChild(p);const r=document.createRange();const n=p.firstChild;const i=n.data.indexOf('%s');r.setStart(n,i);r.setEnd(n,i+%d);const s=getSelection();s.removeAllRanges();s.addRange(r);})()" % (w[0], w[0], len(w[0])))
+    app.js("(()=>{const p=document.createElement('p');p.id='tt';p.textContent='Ich sage %s heute.';$('#view').appendChild(p);p.scrollIntoView({block:'center'});const r=document.createRange();const n=p.firstChild;const i=n.data.indexOf('%s');r.setStart(n,i);r.setEnd(n,i+%d);const s=getSelection();s.removeAllRanges();s.addRange(r);})()" % (w[0], w[0], len(w[0])))
     app.page.wait_for_selector('#trchip')
     app.click('#trchip')
     app.page.wait_for_selector('#tr .pl b')
@@ -1190,7 +1211,7 @@ def podpowiedzi_slowek(new):
     pisz('zam'); P.keyboard.press('Escape'); assert P.locator('#dpod').is_hidden()
     pisz('pies = Hund'); assert P.locator('#dpod').is_hidden()
     # wejście z ekranu Słówka
-    app.go('slowka'); app.click('.decktop a[href="#/dodaj"]'); assert P.locator('#dde').count() == 1
+    app.go('slowka'); app.click('#nav a[data-id=dodaj]'); assert P.locator('#dde').count() == 1
     # złośliwy wpis ze wspólnej bazy nie wykona się
     app.js("PACZKA.wspolne([{k:'xhack',src:'reczne',w:{de:'xhack<img src=x onerror=window.zle=1>',pl:'yhack<img src=x onerror=window.zle=1>',plural:'',pos:'o',syn:[],ex:''}}])"); pisz('xhack'); P.locator('#dpod li').first.click(); P.wait_for_timeout(200); assert not app.js('window.zle')
 
@@ -1929,7 +1950,7 @@ def wlasne_i_foldery(new):
     f = app.js("S.folders[0].id")
     assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['der Besen']
     app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1
-    app.go('slowka'); assert app.page.locator(f'a.deck[href="#/slowka/f:{f}"]').count() == 1
+    app.go('slowka'); assert app.page.locator(f'a.teczka[href="#/slowka/f:{f}"]').count() == 1
     app.js(f"removeFolder('{f}')"); assert app.js("[S.folders.length, S.custom.length, !!S.custom[0].f]") == [0, 1, False]
 
 

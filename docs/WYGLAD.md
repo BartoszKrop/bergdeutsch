@@ -5,7 +5,7 @@ Oba tryby (Codzienny i Biznesowy) mają ten sam układ. Różnią się kolorami,
 ## Trzy poziomy
 1. Karta główna `.lead` (`lead()` w `js/app.js`): najwyżej jedna na ekranie, na górze. To, co najlepiej zrobić teraz, z jednym dużym przyciskiem. Tylko ona ma cień.
 2. Lista `.list` (`tile()` w środku, talie, `.toc`, `.words`, sąsiednie `details.card`): jeden biały blok, wiersze oddzielone cienką linią. Tak wygląda wszystko, co się przegląda i wybiera.
-3. Małe kafelki `.menu` i `.tiles3`: spis działów i skróty. Bez ramki i cienia, na lekko przyciemnionym tle.
+3. Spis działów `.menu`: wiersze z cienką linią w grupach (`.dzialy`), na telefonie jedna pod drugą, na komputerze obok siebie. Skróty na starcie `.tiles3`: małe kafelki tylko na telefonie.
 
 Zwykła treść (tekst, formularz, zadanie) leży w `.card`: ramka, bez cienia.
 
@@ -19,7 +19,9 @@ Jeden styl: obrys 1,8, zaokrąglone końce, siatka 24×24, bez wypełnienia i be
 
 ## Niebo i arkusz (`@@CSS-SWIT`)
 Każdy ekran to obraz u góry i biały arkusz z zaokrąglonymi rogami pod nim. Codzienny („Świt”): niebo i góry. Biznesowy: jasnoszare tło, białe karty, granatowe akcenty, bez obrazków i ozdób (`@@CSS-MODE-SGH`).
-- Start i ukończenie: duża scena `.hero` (`hills()`, tylko codzienny, w `js/views/start.js`).
+- Start: plan dnia jako wejście na szczyt (`gora()`, `etapy()` w `js/views/start.js`, `@@CSS-SZLAK-DNIA`); wysokość sceny `--hh` jest tak dobrana, żeby „Zaczynamy” było widać bez przewijania. Ukończenie: scena `hills()`.
+- Fiszka: karta na cały ekran, pasek postępu zamiast scenerii, oceny Nie wiem / Trudne / Wiem przy dolnej krawędzi (`@@CSS-FISZKA`).
+- Spis gramatyki: pod nazwą działu krótki przykład po niemiecku z wyróżnionym tym, o czym jest dział (`@@GRAM-PRZYKLAD`).
 - Zwykły ekran: nagłówek `.ph` z granią (zmienna `--gran`), w biznesowym sam tekst. Na telefonie „wróć” i tytuł są w jednym wierszu, podtytuł do ok. 50 znaków, treść zaczyna się najdalej na 170 px; dłuższy opis `head()` stawia pod nagłówkiem.
 - Cel dotyku: co najmniej 44 px (`tools/audyt.py`). Zwijana grupa na liście: `grupa()` w `js/app.js`, wygląda jak `tile()`.
 - Ćwiczenie: `droga()` w `js/exercise.js` pokazuje postęp jako szlak, w biznesowym zwykły pasek; górny pasek jest wtedy ukryty.
@@ -33,4 +35,4 @@ Tło strony to `--card` (w biznesowym `--bg`), a `--bg` jest dla pól, kafelków
 Wyniki to duże liczby z małym podpisem (`.nums`), bez tabel z ramkami. Wykres tylko wtedy, gdy ma co pokazać, inaczej jedno zdanie.
 
 ## Komputer (`@@CSS-DESKTOP`, od 960 px)
-Reguły są w jednym bloku na końcu `css/style.css` i nie dotykają telefonu. Menu po lewej: działy; strony działu rozwijają się pod nim dopiero na jednej z nich (na stronie działu są już na liście, nie dublować). Nagłówek na całą szerokość, treść w kolumnie `--w` (1000 px, zadania i artykuły 760 px), listy i działy to zwykłe wiersze w dwóch kolumnach, bez ramek i kafelków (życzenie właściciela). Start: plan po lewej, obraz wypełnia prawą stronę okna. W zadaniu przyciski stoją pod odpowiedzią; cyfry 1–9 wybierają odpowiedź, Enter przechodzi dalej.
+Reguły są w jednym bloku na końcu `css/style.css` i nie dotykają telefonu. Menu po lewej: działy; strony działu rozwijają się pod nim dopiero na jednej z nich (na stronie działu są już na liście, nie dublować). Nagłówek na całą szerokość, treść w kolumnie `--w` (1000 px, zadania i artykuły 760 px), listy i działy to zwykłe wiersze w dwóch kolumnach, bez ramek i kafelków (życzenie właściciela). Nagłówek podstrony ma najwyżej ok. 120 px, „wróć” stoi w nim po prawej. Start: pejzaż u góry, plan w poziomie, pod nim skróty i ostatnio dodane słówka. Dział gramatyki ma spis przyklejony z prawej (`@@CSS-SPIS`, od 1200 px). W zadaniu przyciski stoją pod odpowiedzią; cyfry 1–9 wybierają odpowiedź, Enter przechodzi dalej.

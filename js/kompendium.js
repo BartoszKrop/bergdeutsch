@@ -47,7 +47,28 @@ const hay=ch=>fold([ch.title,ch.short,...ch.body].join(' ').replace(/[*|>#!]/g,'
 const ulubione=()=>(S.gFav||['przymiotnik']).filter(id=>CH.some(c=>c.id===id));
 const przelacz=id=>{ const f=ulubione(); S.gFav=f.includes(id)?f.filter(x=>x!==id):[...f,id]; save(); };
 const gwiazdka=(c,on)=>`<button class="gstar ${on?'on':''}" data-fav="${c.id}" aria-pressed="${on}" aria-label="Ulubione: ${esc(c.title)}" title="${on?'Usuń z ulubionych':'Dodaj do ulubionych'}">${on?'★':'☆'}</button>`;
-const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b><span>${esc(c.short)}</span></a>${on?`<a class="mini gcw" href="#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`:''}${gwiazdka(c,on)}</li>`;
+/* @@GRAM-PRZYKLAD: przykład pod nazwą działu na spisie zamiast opisu; w nawiasie to, o czym jest dział */
+const PRZYKLAD={szyk:'Heute [gehe] ich ins Kino.',
+  zlozone:'Ich bleibe zu Hause, weil ich müde [bin].',
+  wzgledne:'der Mann, [der] dort steht',
+  przypadki:'Ich gehe mit [dem] Hund spazieren.',
+  zaimki:'Kannst du [mir] helfen?',
+  przymiotnik:'ein groß[er] Hund, eine klein[e] Katze',
+  czasownik:'Ich stehe um sieben [auf].',
+  przeszlosc:'Ich [habe] gestern lange [gearbeitet].',
+  modalne:'Ich [muss] heute früher gehen.',
+  tryby:'Ich [hätte] gern einen Kaffee.',
+  bierna:'Das Haus [wird] gerade [gebaut].',
+  bezokolicznik:'Ich lerne, [um] besser [zu] sprechen.',
+  przyimki:'Ich warte vor [dem] Bahnhof.',
+  rekcja:'Ich warte [auf] den Bus.',
+  liczby:'Es ist [halb] acht.',
+  przeczenie:'Ich habe [kein] Auto.',
+  partykuly:'Komm [doch] mit!',
+  styl:'eine Entscheidung [treffen]',
+  szwajcaria:'[Strasse] statt Straße, [Velo] statt Fahrrad'};
+const przyklad=c=>c.id==='rzeczownik'?'<i class="g-m">der</i> Tisch, <i class="g-f">die</i> Tasche, <i class="g-n">das</i> Buch':PRZYKLAD[c.id]?esc(PRZYKLAD[c.id]).replace(/\[(.+?)\]/g,'<i>$1</i>'):'';
+const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b>${przyklad(c)?`<span class="gprz" lang="de">${przyklad(c)}</span>`:`<span>${esc(c.short)}</span>`}</a>${on?`<a class="mini gcw" href="#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`:''}${gwiazdka(c,on)}</li>`;
 function index(){
   view.innerHTML=head('Gramatyka','Czytasz, a potem ćwiczysz.')+
     `<div class="gbar"><h2 class="deckh" id="ulubh">Ulubione</h2><a class="gsm main" href="#/gramatyka/cwicz">Ćwicz zdania</a></div><div id="ulub"></div><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>

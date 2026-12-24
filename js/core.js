@@ -98,11 +98,12 @@ const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;
-function rate(id, g, quiet){ // 0 nie wiem, 2 wiem
+function rate(id, g, quiet){ // 0 nie wiem, 1 trudne (wiem, ale wróci szybciej), 2 wiem
   const c = S.srs[id] || {ivl:0, ease:2.4, reps:0, lapses:0};
   if(g===0){ c.ivl=0; c.lapses++; c.ease=Math.max(1.4,c.ease-0.2); c.due=Date.now()+6e5; }
   else{
-    c.ivl=c.ivl<1?1:c.ivl<3?3:c.ivl*c.ease;
+    if(g===1) c.ease=Math.max(1.4,c.ease-.1);
+    c.ivl=c.ivl<1?1:g===1?c.ivl*1.2:c.ivl<3?3:c.ivl*c.ease;
     c.ivl=Math.min(120,c.ivl); c.due=new Date().setHours(3,0,0,0)+Math.round(c.ivl)*DAY;
   }
   c.reps++; S.srs[id]=c; if(quiet) save(); else track(1);

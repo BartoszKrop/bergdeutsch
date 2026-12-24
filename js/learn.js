@@ -8,7 +8,7 @@ const activeWords=()=>wordCards().filter(([,c])=>c.stage===1 && c.ivl>=7).length
 on('rated',(id,g)=>{
   const c=S.srs[id]; if(!c || id.startsWith('s:')) return;
   c.t=Date.now();
-  if(g>0){ c.ok=(c.ok||0)+1; if(c.ok>=3) c.stage=1; }
+  if(g>1){ c.ok=(c.ok||0)+1; if(c.ok>=3) c.stage=1; }
   save();
 });
 

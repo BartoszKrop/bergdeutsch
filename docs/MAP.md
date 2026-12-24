@@ -25,7 +25,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Zwijane sekcje Ustawień (karty dokładane z różnych plików przez `render:settings`) | `js/views/settings.js` `@@SETTINGS-GROUPS`, `css/style.css` `@@CSS-SETTINGS` |
 | Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/style.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
-| Fiszki (Wiem / Nie wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
+| Fiszki (Nie wiem / Trudne / Wiem, pisanie) | `js/views/words.js` `@@FLASHCARDS` |
 | Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/words.js` `@@FLASHCARDS-AUDIO` |
 | Rundy po 10 fiszek, pytanie o powtórkę nieumianych | `js/views/words.js` `@@FLASH-ROUNDS` |
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |
@@ -36,6 +36,9 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
 | Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |
 | Start (ekran główny), górki i szlak do 1 lutego | `js/views/start.js` `@@HILLS` |
+| Plan dnia jako szlak na starcie | `js/views/start.js` `@@SZLAK-DNIA`, `css/style.css` `@@CSS-SZLAK-DNIA` |
+| Fiszka na cały ekran, ocena „Trudne” | `js/views/words.js` `@@FISZKA-EKRAN`, `rate` w `js/core.js`, `css/style.css` `@@CSS-FISZKA` |
+| Przykłady na spisie gramatyki | `js/kompendium.js` `@@GRAM-PRZYKLAD` |
 | Trzy poziomy wyglądu: `lead()`, `tile()` | `js/app.js` `@@LEVELS`, `docs/WYGLAD.md` |
 | Ikony list i kolor działu | `js/ikony.js` `@@ICONS`, `css/style.css` `@@CSS-ICONS` |
 | Ekran ukończenia, lista błędów, „powtórz te” | `js/app.js` `@@DONE` |
