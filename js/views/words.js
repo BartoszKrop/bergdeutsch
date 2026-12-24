@@ -26,15 +26,14 @@ const vSlowka=(id)=>{
   CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&location.hash==='#/slowka') route(); }).catch(()=>{});
   $$('.deckgroup').forEach(x=>x.ontoggle=()=>x.open?openGroups.add(x.dataset.g):openGroups.delete(x.dataset.g));
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
-    $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||'<li>Nic nie ma. Dodaj w „Moje słówka”.</li>';};
+    $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||`<li>Nic nie ma. <a href="#/dodaj/${encodeURIComponent(e.target.value.trim())}">Dodaj „${esc(e.target.value.trim())}”</a></li>`;};
 };
 const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id), f=id.startsWith('f:')?id.slice(2):'', moja=id==='my'||!!f;
   view.innerHTML=head(d.name, ws.length+' słówek','slowka')+
   `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
-  (moja?`<form class="card" id="add"><h2>Dodaj słówko</h2><a class="btn primary block" href="#/dodaj" id="szybko">Szybkie dodawanie: wpisz i Enter</a><div class="row"><input name="de" placeholder="po niemiecku (np. der Föhn)"><input name="pl" placeholder="po polsku"></div><input name="ex" placeholder="zdanie z tym słowem (opcjonalnie)"><button class="btn primary">Dodaj</button>
-   <details><summary>Wklej listę (też z Quizleta)</summary><p class="muted">Quizlet: zestaw → ⋯ → Eksportuj → Kopiuj tekst. Wklej tutaj, może być w linii tabulator, „=”, „;” lub „ - ” między niemieckim a polskim.</p><textarea id="bulk" rows="5" placeholder="jedna para w linii: niemiecki = polski"></textarea><button type="button" class="btn" id="bulkGo">Dodaj listę</button></details></form>
+  (moja?`<a class="btn primary block" href="#/dodaj" id="szybko">+ Dodaj słówka</a>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
   `<ul class="words">${ws.map(wordRow).join('')||`<li>${f?'Ten folder jest jeszcze pusty.':'Pusto. Kliknij dowolne niemieckie słowo w apce, żeby je tu dodać.'}</li>`}</ul>`;
   $('#qz').onclick=()=>{ const t=ws.filter(w=>w.de&&w.pl).map(w=>w.de+'\t'+w.pl).join('\n');
@@ -42,9 +41,7 @@ const vDeck=id=>{
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Skopiowane. W Quizlecie: Utwórz → Importuj i wklej.'),()=>prompt('Skopiuj:',t)); };
   if($('#delf')) $('#delf').onclick=()=>{ if(confirm(`Usunąć folder „${d.name}”? Słówka zostaną w Moich słówkach.`)){ removeFolder(f); go('slowka'); } };
   if($('#szybko')) $('#szybko').onclick=()=>{ S.folder=f; save(); };
-  const doFolderu=(de,pl,ex)=>{ if(!addCustom(de,pl,ex)) return false; if(f){ const w=S.custom.find(x=>(x.de||x.pl).toLowerCase()===(de.trim()||pl.trim()).toLowerCase()); if(w){ w.f=f; save(); } } return true; };
-  const form=$('#add'); if(form){ form.onsubmit=e=>{e.preventDefault(); if(doFolderu(form.de.value,form.pl.value,form.ex.value)){toast('Dodane');vDeck(id);}};
-    $('#bulkGo').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(l=>{const [a,b,c]=l.split(/\s*[=;|\t]\s*|\s+[–-]\s+/); if(a&&a.trim()&&doFolderu(a,b||'',c||'')) n++;}); toast('Dodano: '+n); if(n&&window.syncPush) syncPush(); vDeck(id);};
+  {
     const a=$('#ask'); if(a) a.onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+S.custom.filter(w=>!w.de||!w.pl).map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));
   }
 };
@@ -122,11 +119,12 @@ const vFiszki=(src='due')=>{
   const write=w=>{
     view.innerHTML=exHead('Fiszki','slowka',i,q.length)+`
     <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
-    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div></div>`;
-    const t=$('#ti'); t.focus();
+    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div><p class="note" id="syn" role="status"></p></div>`;
+    const t=$('#ti'); t.focus(); let pytany=false;
     const check=val=>{
       if($('#go').disabled) return; $('#go').disabled=$('#dunno').disabled=t.disabled=true;
-      const {state,article}=judgeWord(val,w);
+      const {state,article}=judgeWord(val,w), syn=!state&&!pytany&&synonim(val,w);
+      if(syn){ pytany=true; $('#go').disabled=$('#dunno').disabled=t.disabled=false; $('#syn').innerHTML=synonimHTML(syn,w); t.value=''; t.focus(); return; }
       if(article){ (S.artq ||= {})[w.id]=1; save(); }
       emit('answer',!!state);
       panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,

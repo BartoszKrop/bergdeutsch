@@ -292,6 +292,32 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 - Od 2026-12-17 są testy w `tests/`: `python3 tests/run.py` i `node tests/content.js`.
 - E17: jest formularz na notatki; same sceny drugiego sezonu powstaną z notatek po przyjeździe.
 
+## R. Przegląd z 2026-12-24
+
+Zrobione od razu: polski w polu dodawania, pary i zestawy bez wybierania separatora, limit tłumacza, synonimy, umlauty i końcówki w ocenie, własne słówka pierwsze w nowych, bez podwójnych w „Moich”.
+
+Słówka:
+- [ ] R1. Zdanie przykładowe do każdego własnego słówka (bez niego nie działają luki): krótkie zdanie z de.wiktionary („Beispiele”, do 12 słów) albo własne; najpierw sprawdzić na 30 słowach, czy zdania są codzienne.
+- [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
+- [ ] R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
+- [ ] R4. Podgląd wklejonego zestawu przed zapisem: tabela par, możliwość odznaczenia.
+- [ ] R5. „edytuj” w „Moich” używa okienek `prompt`; ma być ta sama edycja w miejscu co na ekranie Dodaj.
+- [ ] R6. Zaznaczanie wielu słówek: przenieś do folderu, usuń.
+
+Układ i wygląd:
+- [ ] R7. Niższy nagłówek na podstronach: tytuł i góry zajmują ok. 220–270 px z 844, treść zaczyna się za nisko. Pełna scena tylko na starcie i w zakładkach.
+- [ ] R8. Start: „Test dnia” jest dwa razy (linia stanu i kafel).
+- [ ] R9. Słówka: „Dodaj” na górze ekranu, obok Powtórek; dziś trzeba wejść w Moje albo w osobny kafel.
+- [ ] R10. Jeden wzór listy: Dialogi i Artykuły mają wiersze po 80 px bez ikon, reszta list ma ikony i podpis.
+- [ ] R11. Wysokość kafli w Ucz się i Mów: 7 i 11 kafli to ponad ekran. Lista jak na komputerze zmieści wszystko.
+- [ ] R12. Małe cele dotykowe: „zmień” na starcie (18 px), linia o teście (24 px), „Ćwicz zdania” i „Mój zestaw” (32 px).
+
+Nauka:
+- [ ] R13. Wyłącznik zadań ze słuchu i mówienia (życzenie właściciela), także w treningu dnia.
+- [ ] R14. Zaległość: 174 powtórki na starcie zniechęcają; pokazywać porcję („20 z 174”).
+- [ ] R15. Rozmowa na dwa telefony z różnymi informacjami (życzenie właściciela).
+- [ ] R16. Osiem powtórzonych słówek między taliami (`node tests/content.js`).
+
 ## O. Niemiecki biznesowy i egzaminy SGH
 
 - [x] 2026-12-18 O1. Zakładka „SGH i biznes”: licencjat i magisterka, struktura według zasad CNJO 2025/26.

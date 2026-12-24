@@ -9,10 +9,7 @@
     return w&&w.pl?w.pl:''; }
   async function remote(t){
     if(cache[t]) return cache[t];
-    const r=await fetch('https://api.mymemory.translated.net/get?langpair=de|pl&q='+encodeURIComponent(t));
-    const j=await r.json(); const out=(j.responseData&&j.responseData.translatedText||'').trim();
-    if(!out||/MYMEMORY WARNING|QUERY LENGTH/i.test(out)) throw 0;
-    return cache[t]=out;
+    return cache[t]=await tlumMasz(t);
   }
   function hide(){ chip?.remove(); chip=null; }
   function closePanel(){ panel?.remove(); panel=null; }
@@ -36,7 +33,7 @@
     if(!/\s/.test(t) && typeof dictCheck==='function'){ const d=await dictCheck(t); if(!panel||$('.de',panel).textContent!==t) return;
       if(d.state==='ok'){ word=d.de; $('.de',panel).textContent=word; if(d.pl){ tr=d.pl; b.textContent=tr; s.textContent=' · słownik'; } }
       else if(d.state==='none') s.textContent+=' · nie znalazłem takiego słowa w słowniku'+(d.suggest?' (czy chodziło o: '+d.suggest+'?)':''); }
-    if(t.split(/\s+/).length<=4){ const add=$('#tradd',panel); add.hidden=false; add.onclick=()=>{ addCustom(word,tr,ctx); toast('Dodano do Moich słówek'); add.disabled=true; }; }
+    if(t.split(/\s+/).length<=4){ const add=$('#tradd',panel); add.hidden=false; add.onclick=()=>{ const r=quickAdd(word,tr,ctx); toast(r.dup?'Już masz to słówko':'Dodano do Moich słówek'); add.disabled=true; }; }
   }
   document.addEventListener('selectionchange',()=>{
     clearTimeout(document._trt); document._trt=setTimeout(()=>{

@@ -862,6 +862,17 @@ WIKI_PL = {'Haus': ('rzeczownik', '[[dom]]'), 'Hund': ('rzeczownik', '[[pies]]')
            'Leute': ('rzeczownik', '[[ludzie]]'), 'gehen': ('czasownik', '[[iść]], [[chodzić|chodzić]]'), 'gemütlich': ('przymiotnik', '{{książk}} [[przytulny]]<ref>x</ref>'), 'Mädchen': ('rzeczownik', '[[dziewczyna]]')}
 
 
+# układ haseł jak w pl.wiktionary (sprawdzony 2026-12-24)
+def polskie(t, znaczenia, niemiecki): return f"== {t} ({{{{język polski}}}}) ==\n{{{{wymowa}}}}\n{{{{znaczenia}}}}\n''rzeczownik''\n{znaczenia}\n{{{{odmiana}}}}\n{{{{tłumaczenia}}}}\n* angielski: (1.1) [[x]]\n* niemiecki: {niemiecki}\n* włoski: (1.1) [[y]] {{{{m}}}}\n"
+
+
+WIKI_POL = {
+    'zamek': polskie('zamek', ': (1.1) {{archit}} {{bud}} [[budynek]] [[warowny]]; {{wikipedia}}\n: (1.2) {{techn}} [[mechanizm]] [[zamykać|zamykający]] [[drzwi]]', '(1.1) [[Burg]] {{ż}}, [[Schloss]] {{n}}; (1.2) [[Schloss]] {{n}}; (1.3) [[Reißverschluss]] {{m}}'),
+    'książka': polskie('książka', ': (1.1) [[dokument]]', '(1.1) [[Buch]] {{n}}'), 'odebrać': "== odebrać ({{język polski}}) ==\n{{znaczenia}}\n: (1.1) {{dokonany od|odbierać}}\n{{odmiana}}\n{{tłumaczenia}}\n: (1.1) {{zobtłum aspekt|odbierać}}\n",
+    'odbierać': polskie('odbierać', ': (1.1) [[brać]]', '(1.1) [[abholen]]'), 'umawiać się': '#PATRZ[[umawiać]]', 'umawiać': polskie('umawiać', ': (1.1) [[x]]', '(1.1) [[vereinbaren]]; (2.1) [[sich]] [[verabreden]]'),
+}
+
+
 def slowniki(app, tlumacz='tekst'):
     from urllib.parse import urlparse, parse_qs
 
@@ -871,7 +882,8 @@ def slowniki(app, tlumacz='tekst'):
             return route.fulfill(json=[q['search'], ['Fahrrad', 'farad'] if q['search'].lower().startswith('fahr') else [], [], []])
         pages = []
         for t in q['titles'].split('|'):
-            if u.netloc.startswith('pl.'):
+            if u.netloc.startswith('pl.') and t in WIKI_POL: txt = WIKI_POL[t]
+            elif u.netloc.startswith('pl.'):
                 x = WIKI_PL.get(t); txt = x and f"== {t} ({{{{język niemiecki}}}}) ==\n{{{{wymowa}}}}\n{{{{znaczenia}}}}\n''{x[0]}''\n: (1.1) {x[1]}\n{{{{odmiana}}}}\n"
             else: txt = WIKI.get(t)
             pages.append({'title': t, 'revisions': [{'slots': {'main': {'content': txt}}}]} if txt else {'title': t, 'missing': True})
@@ -939,6 +951,61 @@ def dodawanie_slowek(new):
 
 
 @scenario
+def dodawanie_po_polsku(new):
+    """polskie słowa, pary w jednym polu i wklejone zestawy; limit tłumacza"""
+    app = new(); slowniki(app, 'der Quirl')
+    app.go('dodaj'); maja = "S.custom.map(w=>w.de+'='+w.pl)"
+    def wpisz(t): app.page.fill('#dde', t); app.page.keyboard.press('Enter')
+    czeka = lambda x: app.page.wait_for_function(f"S.custom.some(w=>w.de+'='+w.pl==={json.dumps(x)})")
+    wpisz('książka'); czeka('das Buch=książka')
+    wpisz('odebrać'); app.page.wait_for_function("S.custom.some(w=>/^abholen=/.test(w.de+'='+w.pl))")
+    assert app.js("zPolskiego('umawiać się').then(r=>r.lista.map(x=>x.de))")[-1:] == ['sich verabreden']
+    # kilka znaczeń: wybór na karcie, można wziąć więcej niż jedno
+    wpisz('zamek'); app.page.wait_for_selector('[data-pol]')
+    t = app.text('#dbrak'); assert 'die Burg' in t and 'das Schloss' in t and 'der Reißverschluss' in t and 'budynek warowny' in t, t
+    app.page.locator('[data-pol]', has_text='Reißverschluss').click(); czeka('der Reißverschluss=zamek'); assert app.page.locator('[data-pol]').count() >= 2
+    app.click('[data-pomin]'); assert app.page.locator('.dnie').count() == 0
+    # nieznane: podpowiedź tłumacza czeka na zatwierdzenie, nic nie wchodzi samo
+    n = app.js('S.custom.length'); wpisz('mątewka'); app.page.wait_for_selector('.dnowe'); assert app.js('S.custom.length') == n
+    assert app.page.input_value('.dnowe [name=de]') == 'der Quirl' and app.page.input_value('.dnowe [name=pl]') == 'mątewka'
+    app.click('.dnowe .btn.primary'); czeka('der Quirl=mątewka')
+    # pary i listy w zwykłym polu
+    app.js("S.custom=[]; route()")
+    for wpis, ma in (('aufgeben = poddawać się', 'aufgeben=poddawać się'), ('różdżka - der Zauberstab', 'der Zauberstab=różdżka')): wpisz(wpis); czeka(ma)
+    app.js("S.custom=[]; route()"); wpisz('Hunde, gehen'); app.page.wait_for_function("['der Hund','gehen'].every(d=>S.custom.some(w=>w.de===d))")
+    # zestaw polski → niemiecki, linia bez znaków szczególnych idzie za większością
+    app.js("S.custom=[]; route(); document.querySelector('#dbulk').closest('details').open=true")
+    app.page.fill('#dbulk', 'kość;der Knochen\ntaniec;Tanz\nżaba;der Frosch'); app.click('#dgo'); app.page.wait_for_timeout(700)
+    assert 'taniec' in app.js("S.custom.map(w=>w.pl)") and not app.js("S.custom.some(w=>/taniec|kość|żaba/.test(w.de))"), app.js(maja)
+    # limit: jedno pytanie, potem spokój do jutra; słówko zostaje do sprawdzenia
+    ile = []; app.page.unroute('https://api.mymemory.translated.net/**')
+    app.page.route('https://api.mymemory.translated.net/**', lambda r: (ile.append(1), r.fulfill(json={'responseData': {'translatedText': 'MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY.'}, 'matches': ''})))
+    app.js("S.custom=[]; route()"); wpisz('auf Achse sein'); app.page.wait_for_function("document.querySelector('#dlist').textContent.includes('limit')")
+    wpisz('ins Blaue hinein'); app.page.wait_for_timeout(500); assert len(ile) == 1 and app.js("S.custom.every(w=>w.n===1&&!w.pl)"), (ile, app.js('S.custom'))
+    app.go('szukaj'); app.page.fill('#q', 'Zauberstab'); app.page.locator('#res a').click(); app.page.wait_for_timeout(100); assert app.page.input_value('#dde') == 'Zauberstab'
+
+
+@scenario
+def ocena_umlaut_i_synonim(new):
+    app = new()
+    j = lambda u, m: app.js(f"judge({json.dumps(u)},[{json.dumps(m)}])")
+    assert j('Ich konnte kommen', 'Ich könnte kommen') is False and j('Ich koennte kommen', 'Ich könnte kommen') is True
+    assert j('eine neu Wohnung', 'eine neue Wohnung') is False and j('schon', 'schön') is False and j('die Tur', 'die Tür') == 'almost'
+    assert app.js("same('die blau Jacke','die blaue Jacke')") is False
+    assert 'Umlaut: könnte' in app.js("diff('Ich konnte morgen kommen','Ich könnte morgen kommen').notes")
+    assert 'Zła końcówka: neue' in app.js("diff('Ich habe eine neu Wohnung','Ich habe eine neue Wohnung').notes")
+    # synonim: drugie podejście bez kary
+    app.js("S.srs={}; {const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,due:1};} save(); go('fiszki/due')")
+    app.page.wait_for_selector('#writebox'); app.page.fill('#ti', 'der Geldbeutel'); app.click('#go')
+    assert 'też pasuje' in app.text('#syn') and app.page.locator('#fb').count() == 0 and not app.js("Object.values(S.srs)[0].lapses")
+    app.page.fill('#ti', 'das Portemonnaie'); app.click('#go'); assert 'Dobrze' in app.text('#fb')
+    app.js("S.srs={}; S.custom=[]; addCustom('das Buch','książka')"); assert app.js("[deckWords('my').length, newWords().filter(w=>w.de==='das Buch').length]") == [1, 1]
+    # własne słówka pierwsze w nowych, ale nie jedyne
+    app.js("S.srs={}; S.custom=[]; for(let i=0;i<20;i++) addCustom('Wort'+i,'slowo'+i)")
+    assert app.js("newQueue(10).filter(w=>w.deck==='my').length") >= 7 and app.js("newQueue(10).some(w=>w.deck!=='my')")
+
+
+@scenario
 def grupy_dialogow(new):
     app = new(); app.go('dialogi')
     g = app.js("[...document.querySelectorAll('.dgr')].map(x=>x.dataset.g)")
@@ -971,9 +1038,9 @@ def materialy_wygenerowane(new):
     # Quizlet: przycisk eksportu w talii i import wklejoną listą z tabulatorami
     app.go('slowka/my')
     assert app.page.locator('#qz').count() == 1
-    app.page.locator('details summary', has_text='Wklej listę').click()
-    app.page.locator('#bulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
-    app.click('#bulkGo')
+    app.click('#szybko'); app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
+    app.page.locator('#dbulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
+    app.click('#dgo')
     assert app.js("S.custom.filter(w=>w.de==='der Tisch'&&w.pl==='stół').length") == 1
 
 
@@ -1478,7 +1545,7 @@ def wlasne_i_foldery(new):
     app.go('dodaj'); app.js("window.prompt=()=>'HP'")
     app.click('#dfold [data-nowy]')
     app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
-    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.page.locator('#dsep').select_option('tab'); app.click('#dgo')
+    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.click('#dgo')
     f = app.js("S.folders[0].id")
     assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['der Besen']
     app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1

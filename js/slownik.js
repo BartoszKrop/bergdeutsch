@@ -163,5 +163,34 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   let st=null;
   function snack(txt,btn,f){ $('#snack')?.remove(); clearTimeout(st); document.body.insertAdjacentHTML('beforeend',`<div id="snack" role="status"><span>${esc(txt)}</span><button>${esc(btn)}</button></div>`);
     $('#snack button').onclick=()=>{ $('#snack').remove(); f(); }; st=setTimeout(()=>$('#snack')?.remove(),7000); }
-  Object.assign(window,{slowo,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
+  /* @@PO-POLSKU: polskie słowo → niemieckie odpowiedniki. Najpierw słówka apki (bez internetu), potem pl.wiktionary (sekcja „tłumaczenia”).
+     Zwraca [{de,pl,opis}]; opis = skrót znaczenia, gdy słowo ma ich kilka (zamek: budynek / mechanizm). */
+  const RODZ={m:'der ',ż:'die ',n:'das ',lm:'die '};
+  function lokalnie(raw){ const f=low(raw), o=[]; allWords().forEach(w=>{ if(!w.de||!w.pl||w.u||o.some(x=>low(x.de)===low(w.de))) return;
+    if(w.pl.toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).some(x=>x.trim()===f)) o.push({de:w.de,pl:w.pl,opis:''}); }); return o; }
+  function niemieckie(txt,sie){
+    const pl=txt.split(/^(?=== [^=])/m).find(x=>/^== .*\{\{język polski\}\}/.test(x)); if(!pl) return [];
+    const zn={}; ((/\{\{znaczenia\}\}([\s\S]*?)\{\{odmiana/.exec(pl)||[])[1]||'').split('\n').forEach(l=>{ const m=/^:\s*\((\d+\.\d+)\)\s*(.*)$/.exec(l); if(m) zn[m[1]]=czysc(m[2]).replace(/^[;,.\s]+|[;,.\s]+$/g,''); });
+    const wiersz=(/^\* niemiecki:\s*(.+)$/m.exec(pl)||[])[1]||'', out=[];
+    wiersz.split(/;\s*(?=\()/).forEach(cz=>{ const nr=(/^\((\d+\.\d+)/.exec(cz)||[])[1]||'';
+      for(const m of cz.matchAll(/((?:\[\[[^\]]+\]\]\s*)+)((?:\s*\/?\s*\{\{(?:m|ż|n|lm)\}\})?)/g)){
+        const de=m[1].replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/\s+/g,' ').trim(), g=(/\{\{(m|ż|n|lm)\}\}/.exec(m[2])||[])[1];
+        if(!de||(sie===true&&!/^sich /.test(de)&&/sich /.test(wiersz))) continue; const pelne=/^[A-ZÄÖÜ]/.test(de)&&g?RODZ[g]+de:de;
+        const jest=out.find(x=>low(x.de)===low(pelne)); if(!jest) out.push({de:pelne,pl:'',opis:zn[nr]||'',nr}); }
+    });
+    if(new Set(out.map(x=>x.nr)).size<2) out.forEach(x=>x.opis='');
+    return out.slice(0,6).map(x=>({de:x.de,pl:'',opis:x.opis.length>60?x.opis.slice(0,57).trim()+'…':x.opis}));
+  }
+  async function zPolskiego(raw){
+    const t=raw.trim().replace(/\s+/g,' ').replace(/[.!?]+$/,''), k=low(t), moje=lokalnie(k); let siec=true, zdalne=[];
+    try{ const tytuly=[k], byly=new Set(), sie=/ się$/.test(k);
+      while(tytuly.length&&byly.size<4&&!zdalne.length){ const q=tytuly.shift(); if(byly.has(q)) continue; byly.add(q);
+        const j=await get('pl','action=query&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(q)), txt=tresc((j.query?.pages||[])[0]||{});
+        zdalne=niemieckie(txt,sie);
+        /* przekierowania słownika: „umawiać się” → umawiać, „odebrać” → odbierać */
+        const dalej=(/#PATRZ\s*\[\[([^\]|]+)/.exec(txt)||/\{\{zobtłum(?: aspekt)?\|([^}|]+)/.exec(txt)||[])[1]; if(dalej) tytuly.push(dalej); else if(sie) tytuly.push(k.replace(/ się$/,'')); }
+    }catch(e){ siec=false; }
+    return {siec,lista:[...moje,...zdalne.filter(x=>!moje.some(m=>low(m.de)===low(x.de)))].slice(0,6)};
+  }
+  Object.assign(window,{slowo,zPolskiego,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,snack});
 })();

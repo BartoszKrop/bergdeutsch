@@ -63,6 +63,10 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Gry (pary, pojedynek, bomba, tabu...) | `js/games.js`, `js/games2.js`, `js/game.js` (ranking, test dnia) |
 | Nawyki, seria, przypomnienia | `js/habit.js`, `js/streak.js` |
 | Dodawanie / import własnych słówek | `js/dodaj.js`, `js/import.js`, `js/sync.js` (zapis do GitHub) |
+| Polskie słowo → niemieckie odpowiedniki (talie apki, potem pl.wiktionary) | `js/slownik.js` `@@PO-POLSKU` (`zPolskiego`), karta wyboru w `js/dodaj.js` |
+| Para lub zestaw w polu dodawania, rozpoznawanie kierunku | `js/dodaj.js` `@@PARA` (`para`, `wpisz`, `zestaw`) |
+| Limit tłumacza MyMemory, pamięć tłumaczeń, e-mail | `js/dodaj.js` `@@LIMIT-TLUMACZA` (`tlumMasz`) |
+| Synonim zamiast właściwego słówka | `js/learn.js` `@@SYNONIMY` |
 | Sprawdzanie słowa i rodzajnik (Wiktionary) | `js/slownik.js` `@@DICT` (`dictCheck`), użycie w `js/dodaj.js`, `js/slowo.js`, `js/translate.js` |
 | Tłumacz na zaznaczenie, dotknięcie słowa | `js/translate.js`, `js/slowo.js` |
 | Postęp na kilku urządzeniach (Supabase) | `js/chmura.js` `@@CLOUD` (łączenie stanów `polacz`, wysyłka `sync`), logowanie w `js/profile.js`, schemat bazy `docs/supabase.sql` |

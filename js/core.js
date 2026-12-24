@@ -84,7 +84,9 @@ const setPile = p => { (S.pile ||= {})[S.mode==='sgh'?'sgh':'ogolny']=p; save();
 const pileSeg = () => `<div class="seg pile" role="group" aria-label="Które słówka">${Object.entries(PILES).map(([k,n])=>`<button data-pile="${k}" class="${pile()===k?'on':''}" aria-pressed="${pile()===k}">${n}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{ const b=e.target.closest?.('[data-pile]'); if(b){ setPile(b.dataset.pile); route(); } });
 const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...S.folders.map(f=>({id:'f:'+f.id,name:f.n,icon:''})), ...cudze().map(c=>({id:'p:'+c.id,name:'Słówka: '+c.name,icon:''})), ...(S.custom.some(w=>w.deck==='story')?[{id:'story',name:'Historia',icon:''}]:[]), ...VOCAB];
-const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(2)) : id.startsWith('p:') ? cudzeSlowka(id.slice(2)) : id==='all' ? allWords().filter(w=>inPile(w)) : id==='hard' ? allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0) : id==='my' ? allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred)) : allWords().filter(w=>w.deck===id);
+/* słówko z talii, które użytkownik ma też u siebie: w „Moich” i w nowych liczy się tylko jego kopia */
+const maKopie = w => w.deck!=='my'&&S.custom.some(c=>c.deck==='my'&&c.de.toLowerCase()===w.de.toLowerCase());
+const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(2)) : id.startsWith('p:') ? cudzeSlowka(id.slice(2)) : id==='all' ? allWords().filter(w=>inPile(w)) : id==='hard' ? allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0) : id==='my' ? allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred&&!maKopie(w))) : allWords().filter(w=>w.deck===id);
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;
@@ -105,7 +107,7 @@ const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*
   return dueWords().filter(w=>w.de&&w.pl).sort((a,b)=>weight(b)-weight(a)).slice(0,dueSize()); };
 /* 300 słówek rdzeniowych: codzienne talie, idą jako pierwsze w nowych */
 ['start','alltag','verben','zeit','rede','adj','essen','verkehr','dzien','zwroty','liczby','lokal'].flatMap(d=>WORDS.filter(w=>w.deck===d)).slice(0,300).forEach(w=>w.core=true);
-const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]).sort((a,b)=>!!b.core-!!a.core);
+const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]&&!(deck==='all'&&maKopie(w))).sort((a,b)=>!!b.core-!!a.core);
 const known = () => Object.entries(S.srs).filter(([id,c])=>!id.startsWith('s:') && c.ivl>=7).length;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
 /* @@FREE-MODE: w trybie Biznesowym ćwiczy się swobodnie: nic nie liczy się do celu, serii, punktów ani rankingu */
@@ -165,7 +167,10 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 /* ---------- porównywanie odpowiedzi ---------- */
 const fold = s => s.toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss');
 const tokens = s => s.replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
-const same = (a,b) => fold(tokens(a).join(' '))===fold(tokens(b).join(' '));
+/* do oceny: ae = ä, ss = ß, ale brak umlautu i brak końcówki to różnica (fold jest tylko do szukania: zlewa „neue” z „neu”) */
+const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+const bezUml = s => s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+const same = (a,b) => norm(tokens(a).join(' '))===norm(tokens(b).join(' '));
 // @@POS: gruba część mowy hasła (n rzeczownik, v czasownik, o reszta); fałszywe odpowiedzi mają być z tego samego rodzaju
 const posOf=de=>{ const t=String(de).replace(/[\[\]]/g,'').trim(), f=t.replace(/^sich /,'').split(/[ \/]/)[0];
   if(/^(der|die|das) /.test(t)) return 'n';
@@ -187,18 +192,19 @@ function diff(user, model){
   const a=tokens(user), b=tokens(model), n=a.length, m=b.length;
   const L=Array.from({length:n+1},()=>Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
-    L[i][j]= fold(a[i])===fold(b[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
+    L[i][j]= norm(a[i])===norm(b[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
   const usedA=Array(n).fill(false), type=Array(m).fill('miss'), was=[]; let i=0,j=0;
   while(i<n&&j<m){
-    if(fold(a[i])===fold(b[j])){ usedA[i]=true; type[j]=''; i++; j++; }
+    if(norm(a[i])===norm(b[j])){ usedA[i]=true; type[j]=''; i++; j++; }
     else if(L[i+1][j]>=L[i][j+1]) i++; else j++;
   }
   const free=(f)=>a.findIndex((w,k)=>!usedA[k]&&f(w));
   const match=(t,f)=>b.forEach((w,j)=>{ if(type[j]!=='miss') return; const k=free(u=>f(u,w)); if(k>=0){ usedA[k]=true; type[j]=t; was[j]=a[k]; } });
-  match('ord',(u,w)=>fold(u)===fold(w));
+  match('ord',(u,w)=>norm(u)===norm(w));
+  match('uml',(u,w)=>bezUml(u)===bezUml(w));
   match('fix',otherEnding);
   const diffs=type.filter(Boolean).length, far=diffs>m/2;
-  const wrongA=a.map((w,k)=>!usedA[k]||b.some((x,j)=>type[j]==='fix'&&was[j]===w));
+  const wrongA=a.map((w,k)=>!usedA[k]||b.some((x,j)=>(type[j]==='fix'||type[j]==='uml')&&was[j]===w));
   const you=a.map((w,k)=>!far&&wrongA[k]?`<span class="bad">${esc(w)}</span>`:esc(w)).join(' ');
   /* wzorzec z zachowaną interpunkcją */
   let k=0;
@@ -207,10 +213,11 @@ function diff(user, model){
     const t=far?'':type[k], u=was[k]; k++;
     if(!t) return esc(part);
     if(t==='fix'){ const p=ARTICLE.test(part.toLowerCase())?1:stemLen(u.toLowerCase(),part.toLowerCase()); if(p<part.length) return esc(part.slice(0,p))+`<span class="fix">${esc(part.slice(p))}</span>`; return `<span class="fix">${esc(part)}</span>`; }
+    if(t==='uml') return `<span class="fix">${esc(part)}</span>`;
     return `<span class="${t}">${esc(part)}</span>`;
   }).join('');
   const list=(t,f)=>b.map((w,j)=>type[j]===t?f(w,j):null).filter(Boolean).join(', ');
-  const notes=far?'':[['miss','Brakuje',w=>esc(w)],['fix','Zła końcówka',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['ord','Zły szyk',w=>esc(w)]]
+  const notes=far?'':[['miss','Brakuje',w=>esc(w)],['fix','Zła końcówka',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['uml','Umlaut',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['ord','Zły szyk',w=>esc(w)]]
     .map(([t,name,f])=>{ const l=list(t,f); return l&&`${name}: ${l}`; }).filter(Boolean).join('<br>');
   return {you, good, notes, far, score: m? L[0][0]/Math.max(m,n) : 0};
 }

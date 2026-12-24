@@ -7,7 +7,8 @@ function newQueue(n){
   if(S.focus) pool=pool.filter(w=>w.deck===S.focus||w.deck==='my');
   // przeplatamy talie, żeby nie uczyć się 20 słów z jednej kategorii naraz
   const by={}; pool.sort((a,b)=>rank(a)-rank(b)).forEach(w=>(by[w.deck]??=[]).push(w));
-  const out=[], groups=Object.values(by);
+  /* własne słówka mają pierwszeństwo: do 7 z 10 nowych, reszta z talii */
+  const out=(by.my||[]).splice(0,Math.ceil(n*.7)), groups=Object.values(by);
   for(let i=0; out.length<n && groups.some(g=>g[i]); i++) for(const g of groups.slice(0,8)) if(g[i]&&out.length<n) out.push(g[i]);
   return out;
 }
@@ -233,13 +234,14 @@ const vSearch=()=>{
   const pool=[...allWords().map(w=>[w.de,w.pl,'słówko']),...SENT.map(s=>[s.de[0],s.pl,'zdanie']),...PHRASES.flatMap(([,t])=>lines(t).map(([a,b])=>[a,b,'rozmówki'])),...SLANGS.map(s=>[s.de,s.pl,'slang']),...DLG.flatMap(d=>d.lines.map(l=>[l.de,l.pl,'dialog']))];
   const i=$('#q'); i.focus();
   i.oninput=()=>{const q=fold(i.value.trim()); const hit=q.length<2?[]:pool.filter(([a,b])=>fold(a+' '+b).includes(q)).sort((a,b)=>a[0].length-b[0].length).slice(0,40);
-    $('#res').innerHTML=hit.map(([a,b,k])=>`<li><div>${say(a)}<span><b>${tap(a)}</b> <em class="tag">${k}</em><br>${esc(b)}</span></div></li>`).join('')||(q.length<2?'':'<li>Nic nie znalazłem.</li>');};
+    $('#res').innerHTML=hit.map(([a,b,k])=>`<li><div>${say(a)}<span><b>${tap(a)}</b> <em class="tag">${k}</em><br>${esc(b)}</span></div></li>`).join('')||(q.length<2?'':'<li>Nic nie znalazłem.</li>');
+    if(q.length>1) $('#res').insertAdjacentHTML('beforeend',`<li><a href="#/dodaj/${encodeURIComponent(i.value.trim())}">Dodaj „${esc(i.value.trim())}” do słówek</a></li>`);};
 };
 
 /* ====== podpięcie do apki ====== */
 Object.assign(ROUTES,{rozmowki:vPhrases,sym:vSim,mowienie:vTalk,sluchanie:vListen,liczby:vNumbers,slabe:vWeak,szukaj:vSearch});
 on('render:start',()=>{
-  if(Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) {
+  if(!CHMURA.kod && Object.keys(S.srs).length>50 && Date.now()-(S.lastBackup||0)>7*DAY) {
     view.insertAdjacentHTML('beforeend','<button class="btn wide" id="bknow">Pobierz kopię</button>');
     $('#bknow').onclick=e=>{ downloadBackup(); e.target.remove(); toast('Kopia zapisana w pobranych plikach.'); }; }
 });
