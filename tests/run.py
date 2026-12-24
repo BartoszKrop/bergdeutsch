@@ -1351,6 +1351,28 @@ def chmura_auto_kod(new):
 
 
 @scenario
+def usuwanie_tylko_admin(new):
+    b = Baza(); auto = "window.AUTO_KOD='tajny kod'"; otworz = "document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"
+    # zwykła osoba: bez zerowania i usuwania
+    o = new(save={'days': {'2026-01-02': 4}, 'xp': 4}); b.podlacz(o); o.ctx.add_init_script(auto); o.page.reload()
+    o.page.wait_for_function("window.route&&CHMURA.kod"); o.page.wait_for_timeout(500)
+    o.go('wiecej'); o.page.evaluate(otworz)
+    assert o.page.locator('#reset,#delme,#osobyadm').count() == 0 and 'poproś Bartka' in o.text() and o.page.locator('#out').count() == 1
+    # admin: zeruje i usuwa cudzy profil, zawsze z kopią
+    a = new(profiles=[{'id': 'b', 'name': 'Bartek', 'key': 'bergdeutsch.b'}], save={}); b.podlacz(a); a.ctx.add_init_script(auto); a.page.reload()
+    a.page.wait_for_function("window.route&&CHMURA.kod"); a.page.wait_for_timeout(500)
+    a.js("S.mode='ogolny'; save()"); a.page.reload(); a.page.wait_for_timeout(500); a.go('wiecej'); a.page.evaluate(otworz); a.page.wait_for_timeout(300)
+    assert a.page.locator('#reset').count() == 1 and a.page.locator('#delme').count() == 1 and a.page.locator('[data-skasuj]').count() == 1
+    with a.page.expect_download() as d: a.click('[data-zeruj="t"]')
+    assert '2026-01-02' in pathlib.Path(d.value.path()).read_text(); a.page.wait_for_timeout(400)
+    assert '2026-01-02' not in b.p['t']['data']
+    o.js('CHMURA.sync()'); assert o.js("S.days['2026-01-02']||0") == 0 and o.js('S.xp||0') == 0
+    o.js("track(1)"); o.go('start'); o.go('slowka'); o.page.reload(); o.page.wait_for_timeout(500); assert o.js('S.days[today()]') == 1
+    with a.page.expect_download(): a.click('[data-skasuj="t"]')
+    a.page.wait_for_timeout(400); assert 't' not in b.p and 'b' in b.p; a.page.screenshot(path=str(OUT / 'admin.png'), full_page=True); o.go('wiecej'); o.page.evaluate(otworz); o.page.screenshot(path=str(OUT / 'osoba.png'), full_page=True)
+
+
+@scenario
 def randka(new):
     app = new()
     app.go('rozmowki')

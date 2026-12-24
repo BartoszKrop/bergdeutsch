@@ -4,7 +4,6 @@
    - admin (profil „Bartek”) widzi je w Ustawienia → Zgłoszenia i może zaakceptować albo odrzucić;
    - słówka dodane szybko (flaga u:1) czekają tam na zatwierdzenie; zatwierdzone przestają być „do weryfikacji” u wszystkich. */
 (()=>{
-  const isAdmin=()=>/^bartek$/i.test((ME&&ME.name||'').trim());
   const rep=()=>S.reports||(S.reports=[]);
   const byId=id=>BY_ID[id]||S.custom.find(w=>w.id===id);
   document.addEventListener('click',e=>{
@@ -47,4 +46,18 @@
   ROUTES.zgloszenia=page;
   on('render:settings',()=>{ if(!isAdmin()) return; const n=all().filter(r=>r.st==='open').length+pendingWords().length;
     $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend',`<section class="card"><h2>Zgłoszenia (admin)</h2><p class="muted">Błędy w słówkach i słówka dodane szybko. Do sprawdzenia: ${n}.</p><a class="btn" href="#/zgloszenia">Otwórz</a></section>`); });
+  /* profile innych osób: zerowanie i usuwanie na ich prośbę; najpierw pobiera się kopia */
+  on('render:settings',()=>{ if(!isAdmin()||!CHMURA.kod) return;
+    $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend','<section class="card" id="osobyadm"><h2>Profile innych (admin)</h2><p class="muted">Przed zmianą pobiera się kopia postępów.</p><div></div></section>');
+    const box=$('#osobyadm>div'), inni=()=>CHMURA.znane.filter(c=>c.id!==ME.id);
+    const rys=()=>{ box.innerHTML=inni().map(c=>`<div class="errlog"><b>${esc(c.name)}</b><div class="row"><button class="btn" data-zeruj="${esc(c.id)}">Wyzeruj</button><button class="btn" data-skasuj="${esc(c.id)}">Usuń</button></div></div>`).join('')||'<p class="muted">Nie ma innych profili.</p>'; };
+    rys(); CHMURA.lista().then(rys,()=>{});
+    box.onclick=async e=>{ const b=e.target.closest('button'); if(!b) return; const zer='zeruj' in b.dataset, c=inni().find(x=>x.id===(b.dataset.zeruj||b.dataset.skasuj)); if(!c) return;
+      if(!confirm((zer?'Wyzerować postępy i własne słówka profilu „':'Usunąć z chmury profil „')+c.name+'”?')) return;
+      b.disabled=true;
+      try{ const d=await CHMURA.daneObcego(c.id); if(!d) throw 0;
+        const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(d.data)],{type:'application/json'})); a.download='bergdeutsch-'+c.name+'-'+today()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+        if(zer) await CHMURA.wyzerujObcy(c,d.rev); else await CHMURA.usunObcy(c.id);
+        toast(zer?'Wyzerowane':'Usunięte'); rys(); }
+      catch(x){ toast(CHMURA.tekst(x)); b.disabled=false; } }; });
 })();
