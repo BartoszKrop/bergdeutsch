@@ -56,15 +56,7 @@ const progress=(i,n)=>`<div class="progress" role="progressbar" aria-valuenow="$
 
 // @@EX-HEADER: exHead() = jeden wiersz w ćwiczeniach z serią: wróć, pasek postępu, „3 z 10”, menu „…” (do niego trafia też trening)
 const exMenu=body=>`<details class="menu-more exmenu"><summary class="mini" aria-label="Więcej opcji">…</summary><div>${body}</div></details>`;
-/* postęp jako droga: szlak po grani, w trybie Biznesowym zwykły pasek */
-const GRAN=[[0,72],[34,62],[76,67],[120,55],[166,60],[214,50],[262,56],[312,46],[352,50]];
-function droga(i,n){
-  if(S.mode==='sgh') return '';
-  const p=n?i/n:0;
-  const x0=GRAN[1][0], x1=GRAN[7][0], x=x0+(x1-x0)*p, k=GRAN.findIndex((q,j)=>j&&q[0]>=x), [a,b]=[GRAN[k-1],GRAN[k]], y=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]), L=q=>q.map(z=>z.join(' ')).join('L');
-  return `<svg class="droga" viewBox="0 0 390 84" preserveAspectRatio="none" aria-hidden="true"><path class="g1" d="M0 44l60-28 44 18 66-32 52 28 58-24 50 22 60-20v76H0z"/><path class="g3" d="M${L(GRAN)}L390 40V84H0z"/><path class="todo" d="M${L([[x,y],...GRAN.slice(k,8)])}"/><path class="walked" d="M${L([GRAN[1],...GRAN.slice(2,k),[x,y]])}"/><path class="tu0" d="M${x} ${y}h.01"/><path class="tu" d="M${x} ${y}h.01"/><path class="flagp" d="M312 46V31"/><path class="flagf" d="M312 31l13 4-13 4z"/></svg>`;
-}
-const exHead=(title,back,i,n,menu='')=>`<header class="ph exh">${droga(i,n)}<h1 class="sr">${title}</h1><div class="exrow"><a class="back" href="#/${back}">← wróć</a>${progress(i,n)}<span class="cnt">${i+1} z ${n}</span>${menu?exMenu(menu):''}</div></header>`;
+const exHead=(title,back,i,n,menu='')=>`<header class="ph exh"><h1 class="sr">${title}</h1><div class="exrow"><a class="back" href="#/${back}">← wróć</a>${progress(i,n)}<span class="cnt">${i+1} z ${n}</span>${menu?exMenu(menu):''}</div></header>`;
 
 /* ---------- reakcja od dotknięcia, klawiatura nadal działa ---------- */
 function press(el, f){
