@@ -342,7 +342,7 @@ def gwiazdka_slowka(new):
     app.js(f"addCustomStar(BY_ID[{json.dumps(i)}]); save(); route()"); assert app.js(ma) == [0, True, True]
     app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
     app.click('#snack button'); assert app.js(ma) == [0, True, True]
-    app.go('slang'); app.click('[data-rg]'); assert app.js('S.custom.length') == 1; app.click('[data-rg]'); assert app.js('S.custom.length') == 0
+    app.go('regio/s/k0'); app.click('[data-rg]'); assert app.js('S.custom.length') == 1; app.click('[data-rg]'); assert app.js('S.custom.length') == 0
 
 
 @scenario

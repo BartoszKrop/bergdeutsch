@@ -167,7 +167,8 @@ def naglowek_cwiczen(new):
     app.go('tlumacz/mix')
     app.page.wait_for_selector('#check')
     box = app.page.locator('#check').bounding_box()
-    assert box['y'] > 844 - 160 and box['width'] > 340, box
+    # na telefonie przyciski stoją zaraz pod polem, w karcie
+    pole = app.page.locator('#ans').bounding_box(); assert 0 < box['y'] - pole['y'] - pole['height'] < 40 and box['width'] > 300, box
 
 
 @scenario
