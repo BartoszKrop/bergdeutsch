@@ -105,7 +105,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Artykuły (część ogólna) | `js/biznes-start.js`, `js/biznes.js` `@@ARTICLES`, `@@OG`; podział tekstów ogólne / biznesowe: `data/artykuly.js` |
 | Układ na komputer | `css/6-biznes-komputer.css` `@@CSS-DESKTOP`, menu boczne `js/nav.js` (`boczne`, `mark`) |
 | Aktualizacja apki (nowa wersja sama się wczytuje) | `sw.js`, `js/plan.js` `@@UPDATE` |
-| Mikrofon: rozpoznawanie mowy, nagrywanie, komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`; w Dodaj przycisk `#dmic` |
+| Mikrofon: rozpoznawanie mowy, nagrywanie (`MIK.nagraj`, `zakoncz`, `porzuc`), komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`, `@@NAGRYWANIE`; w Dodaj przycisk `#dmic` |
 | Animacje: ekrany, fiszki, reakcje | `js/ruch.js` `@@RUCH`, `@@CSS-RUCH` |
 | Nawigacja, zakładki (`TABS_BY`; „Dodaj” na środku w obu trybach, „Mów” w „Ucz się”) | `js/nav.js`, `@@NAV-DODAJ` w `css/7-gramatyka-listy.css`, `@@EGZAMIN` w `js/biznes-start.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |

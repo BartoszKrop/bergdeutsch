@@ -80,6 +80,20 @@ def mikrofon(new):
     app.go('wymowa'); app.click('[data-tab=shadow]'); app.click('#rec'); app.js('odmow()'); P.wait_for_timeout(30); assert 'zgody' in app.text('#out') and P.locator('#rec').is_enabled()
     app.go('dodaj'); ikona = app.js("document.querySelector('#dmic').innerHTML"); app.click('#dmic'); app.js("wynik('Hund.')"); P.wait_for_timeout(50); assert app.js("document.querySelector('#dde').value") == 'Hund' and app.js('S.custom.length') == 0 and app.js("document.querySelector('#dmic').innerHTML") == ikona
     app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
+    app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec') and P.locator('#out audio').count() == 0
+    app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1, 'drugie nagranie na tym samym ekranie'
+    # wyjście i „Następne” gaszą mikrofon i kasują nagranie w tej samej chwili
+    app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js("(document.querySelector('#other').click(), TR.every(t=>!t.on) && !MIK.nagrywa)")
+    app.go('wymowa'); app.click('[data-tab=shadow]')
+    for _ in range(3):
+        app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js("(document.querySelector('#next').click(), TR.every(t=>!t.on) && !MIK.nagrywa)")
+        app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1
+        assert app.js("(window.AU=document.querySelector('#out audio'), document.querySelector('#next').click(), !AU.isConnected && !AU.hasAttribute('src'))")
+    # telefon, który zamyka poprzednie słuchanie z opóźnieniem: następne czeka, zamiast przepaść
+    app.click('[data-tab=wymowa]'); app.js("SpeechRecognition.prototype.abort=function(){ this.on=0; window.STARE=this; }")
+    app.click('#mic'); n = app.js('R.length'); app.click('#next'); app.click('#mic'); assert app.js('R.length') == n + 1 and not app.js('R.at(-1).on')
+    app.js('STARE.onend()'); P.wait_for_timeout(30); assert app.js('R.at(-1).on') == 1
+    app.js("R.at(-1).onerror({error:'aborted'}); R.at(-1).on=0; R.at(-1).onend()"); P.wait_for_timeout(400); assert app.js('R.at(-1).on') == 1 and app.js('MIK.slucha')
 
 
 @scenario

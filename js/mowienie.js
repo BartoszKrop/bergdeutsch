@@ -24,7 +24,7 @@ const vSim=id=>{
 };
 
 /* ====== mówienie z nagrywaniem ====== */
-let rec=null, timer=null;
+let timer=null;
 /* nagrania monologów w IndexedDB: po jednym na temat i dzień */
 const takes=()=>new Promise((ok,no)=>{ const r=indexedDB.open('bergdeutsch-nagrania',1); r.onupgradeneeded=()=>r.result.createObjectStore('takes'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
 async function keepTake(topic,blob){
@@ -35,10 +35,10 @@ async function keepTake(topic,blob){
     /* najlepiej sprzed co najmniej tygodnia, inaczej najstarsze */
     const week=prefix+today(new Date(Date.now()-7*DAY)), old=past.filter(k=>k<=week).pop()||past[0];
     store().put(blob,prefix+today());
-    if(old) store().get(old).onsuccess=e=>{ const el=$('#old'); if(el) el.innerHTML=`<p class="muted">Ten sam temat, ${old.slice(prefix.length)}:</p><audio controls src="${URL.createObjectURL(e.target.result)}"></audio>`; };
+    if(old) store().get(old).onsuccess=e=>{ const el=$('#old'); if(el) el.innerHTML=`<p class="muted">Ten sam temat, ${old.slice(prefix.length)}:</p>${MIK.audio(e.target.result)}`; };
   }catch(e){ toast('Nie udało się zapisać nagrania.'); }
 }
-function stopMedia(){ clearInterval(timer); if(rec&&rec.state!=='inactive') rec.stop(); rec=null; }
+function stopMedia(){ clearInterval(timer); MIK.porzuc(); }
 const vTalk=()=>{
   const topics=lines(TOPICS); let t=topics[Math.floor(Math.random()*topics.length)], len=60;
   const draw=()=>{
@@ -54,23 +54,19 @@ const vTalk=()=>{
     $('#rec').onclick=start;
   };
   const start=async()=>{
-    const btn=$('#rec'), out=$('#out'); let stream=null; const chunks=[];
-    btn.disabled=true;
-    try{ stream=await MIK.strumien(); }catch(e){ out.innerHTML=`<p class="note">${MIK.blad(e)} Licznik i tak działa.</p>`; }
-    if(!btn.isConnected){ stream?.getTracks().forEach(x=>x.stop()); return; }
-    if(stream&&window.MediaRecorder){
-      rec=new MediaRecorder(stream); rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
-      rec.onstop=()=>{ stream.getTracks().forEach(x=>x.stop()); if(!out.isConnected) return;
-        const blob=new Blob(chunks,{type:chunks[0]?.type});
-        out.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio><p class="muted">Zapisane na tym urządzeniu.</p><div id="old"></div><button class="btn primary" id="ok">Zaliczone</button>`;
-        keepTake(t[0],blob);
-        $('#ok').onclick=()=>{track(5); SES?sessionNext():draw();}; };
-      rec.start();
-    }
-    let left=len; btn.disabled=false; btn.textContent='■ Stop';
-    const finish=()=>{ clearInterval(timer); btn.disabled=true; if(rec) stopMedia(); else { out.innerHTML='<button class="btn primary" id="ok">Zaliczone</button>'; $('#ok').onclick=()=>{track(5); SES?sessionNext():draw();}; } };
+    const btn=$('#rec'), out=$('#out'); let nagrywa=false;
+    stopMedia(); out.innerHTML=''; btn.disabled=true;
+    /* po nagraniu można od razu nagrać jeszcze raz, bez zmiany tematu */
+    const gotowe=html=>{ clearInterval(timer); if(!btn.isConnected) return; out.innerHTML=html+'<button class="btn primary" id="ok">Zaliczone</button>'; btn.textContent='● Jeszcze raz'; btn.disabled=false; btn.onclick=start;
+      $('#ok').onclick=()=>{ track(5); SES?sessionNext():draw(); }; };
+    try{ nagrywa=await MIK.nagraj(blob=>{ if(!btn.isConnected) return; if(!blob.size) return gotowe('<p class="note">Nagranie jest puste. Spróbuj jeszcze raz.</p>');
+      gotowe(MIK.audio(blob)+'<p class="muted">Zapisane na tym urządzeniu.</p><div id="old"></div>'); keepTake(t[0],blob); }); if(!nagrywa) return; }
+    catch(e){ if(!btn.isConnected) return; out.innerHTML=`<p class="note">${MIK.blad(e)} Licznik i tak działa.</p>`; }
+    let left=len; const licz=()=>{ const c=$('#clock'); if(c) c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); return c; };
+    licz(); btn.disabled=false; btn.textContent='■ Stop';
+    const finish=()=>{ clearInterval(timer); btn.disabled=true; nagrywa?MIK.zakoncz():gotowe(''); };
     btn.onclick=finish;
-    timer=setInterval(()=>{ left--; const c=$('#clock'); if(!c) return stopMedia(); c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); if(left<=0) finish(); },1000);
+    timer=setInterval(()=>{ left--; if(!licz()) return stopMedia(); if(left<=0) finish(); },1000);
   };
   draw();
 };
