@@ -323,3 +323,23 @@ def wspolny_slownik(new):
     d = osoba(kod=False); wpisz(d, 'Xsache = sprawka'); ma(d, 'Xsache', 'sprawka'); wpisz(d, 'zażółcony = xgelb'); ma(d, 'xgelb', 'zażółcony'); d.page.wait_for_timeout(1500); assert baza.h == n
     d.js("CHMURA.dolacz('tajny kod').then(()=>WSPOLNE.wyslij())"); d.page.wait_for_timeout(300); assert baza.h['xsache']['src'] == 'reczne' and baza.h['xgelb']['w']['pl'] == 'zażółcony'
     for x in (a, b, c, d): x.errors.clear()
+
+
+@scenario
+def gwiazdka_slowka(new):
+    """gwiazdka: pierwsze dotknięcie dodaje do „Moich”, drugie usuwa, „Cofnij” przywraca, postęp z talii zostaje"""
+    app = new(); P = app.page
+    app.go('slowka/ski'); i = app.js("document.querySelector('[data-star]').dataset.star"); g = f'[data-star="{i}"]'
+    app.js(f"S.srs[{json.dumps(i)}]={{ivl:5,ease:2,reps:1,lapses:0,due:1,t:1}}")
+    ma = f"[S.custom.length, deckWords('my').some(w=>w.de===BY_ID[{json.dumps(i)}].de), document.querySelector({json.dumps(g)}).classList.contains('on')]"
+    assert app.js(ma) == [0, False, False]
+    app.click(g); assert app.js(ma) == [1, True, True]
+    app.click(g); assert app.js(ma) == [0, False, False] and app.js(f"S.srs[{json.dumps(i)}].ivl") == 5
+    app.click('#snack button'); assert app.js(ma) == [1, True, True]
+    app.click(g); app.click(g); assert app.js(ma) == [1, True, True] and app.js("Object.keys(S.gone).length") == 0
+    app.click(g); P.reload(); P.wait_for_timeout(400); app.go('slowka/ski'); assert app.js(ma) == [0, False, False]
+    # gwiazdka po błędzie w teście dnia, bez własnej kopii
+    app.js(f"addCustomStar(BY_ID[{json.dumps(i)}]); save(); route()"); assert app.js(ma) == [0, True, True]
+    app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
+    app.click('#snack button'); assert app.js(ma) == [0, True, True]
+    app.go('slang'); app.click('[data-rg]'); assert app.js('S.custom.length') == 1; app.click('[data-rg]'); assert app.js('S.custom.length') == 0

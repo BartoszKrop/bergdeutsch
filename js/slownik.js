@@ -179,12 +179,23 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   }
   /* S.gone: usunięte słówka, żeby wspólna baza nie dokładała ich z powrotem */
   function removeCustom(w,slad=true){ if(BY_ID[w.id]===w) delete BY_ID[w.id]; S.custom=S.custom.filter(x=>x!==w); const c=S.srs[w.id]; delete S.srs[w.id]; if(S.wz) delete S.wz[w.id]; if(slad&&w.de) (S.gone ||= {})[low(w.de)]=1; save(); return c; }
+  const zGwiazdka=de=>de?WORDS.filter(w=>w.starred&&low(w.de)===low(de)):[];
   /* usunięcie jednym dotknięciem, z „Cofnij” przez kilka sekund */
   function usunSlowka(ws,po=()=>{}){
-    const karty=ws.map(w=>[w,removeCustom(w)]); po();
-    snack(ws.length===1?'Usunięte: '+(ws[0].de||ws[0].pl):'Usunięte słówka: '+ws.length,'Cofnij',()=>{ karty.forEach(([w,c])=>{ if(S.custom.some(x=>x.id===w.id)) return; S.custom.push(w); BY_ID[w.id]=w; if(c) S.srs[w.id]=c; if(S.gone) delete S.gone[low(w.de)]; }); save(); po(); });
+    /* gwiazdka przy tym samym słowie w talii gaśnie razem z nim, inaczej zostałoby w „Moich” */
+    const zgas=ws.flatMap(w=>zGwiazdka(w.de)).map(w=>[w,S.stars[w.id]]); zgas.forEach(([w])=>{ w.starred=false; delete S.stars[w.id]; });
+    const karty=ws.filter(w=>S.custom.includes(w)).map(w=>[w,removeCustom(w)]); save(); po();
+    snack(ws.length===1?'Usunięte: '+(ws[0].de||ws[0].pl):'Usunięte słówka: '+ws.length,'Cofnij',()=>{ karty.forEach(([w,c])=>{ if(S.custom.some(x=>x.id===w.id)) return; S.custom.push(w); BY_ID[w.id]=w; if(c) S.srs[w.id]=c; if(S.gone) delete S.gone[low(w.de)]; }); zgas.forEach(([w,s])=>{ w.starred=true; if(s) S.stars[w.id]=s; }); save(); po(); });
   }
   const usunSlowko=(w,po)=>usunSlowka([w],po);
+  /* @@GWIAZDKA: gwiazdka przy słówku (talie, slang, dialekty): pierwsze dotknięcie dodaje do „Moich”, drugie usuwa (z „Cofnij”). Postęp z talii zostaje. */
+  const wMoich=de=>S.custom.some(w=>low(w.de)===low(de))||zGwiazdka(de).length>0;
+  function gwiazdkaSlowa({de,pl,ex=''},b){
+    const rys=()=>{ const on=wMoich(de); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.title=on?'Usuń z moich':'Dodaj do moich'; };
+    if(wMoich(de)){ const w=S.custom.filter(w=>low(w.de)===low(de)); usunSlowka(w.length?w:[{de,pl}],rys); }
+    else { $('#snack')?.remove(); if(S.gone) delete S.gone[low(de)]; addCustom(de,pl,ex.replace(/[\[\]]/g,'')); toast('W Twoich słówkach'); rys(); }
+    window.syncPush&&syncPush();
+  }
   on('route',()=>$('#snack')?.remove());
   let st=null;
   function snack(txt,btn,f){ $('#snack')?.remove(); clearTimeout(st); document.body.insertAdjacentHTML('beforeend',`<div id="snack" role="status"><span>${esc(txt)}</span><button>${esc(btn)}</button></div>`);
@@ -221,5 +232,5 @@ const goly=s=>String(s||'').trim().replace(/^(der|die|das)\s+/i,'');
   }
   /* zdania z Wikisłownika dla słów, których zdania nie ma w apce: [tytuły] → Map tytuł → zdanie */
   async function zdaniaWiki(t){ const o=new Map(); t=t.slice(0,20); try{ (await hasla(t)).forEach((l,i)=>{ const e=l.find(e=>!e.forma&&e.ex); if(e) o.set(t[i],e.ex); }); }catch(e){} return o; }
-  Object.assign(window,{zdaniaWiki,slowo,zPolskiego,szukajP,zPaczki,synDla,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,usunSlowka,snack});
+  Object.assign(window,{zdaniaWiki,slowo,zPolskiego,szukajP,zPaczki,synDla,poPolskuLokalnie:lokalnie,dictCheck,poPolsku,odlLiter:odl,renameCustom,removeCustom,usunSlowko,usunSlowka,snack,wMoich,gwiazdkaSlowa});
 })();

@@ -44,6 +44,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Lupa: apka, słownik, zdania | `js/szukaj.js` `@@SZUKAJ` |
 | Szukanie bez polskich ogonków | `js/paczka.js` `@@BEZ-OGONKOW`, `fold` w `js/core.js` |
 | Karty przy dodawaniu: wybór znaczenia, literówka, złożenie, tłumaczenie do zatwierdzenia, „Dodaj mimo to” | `js/dodaj.js` `@@KARTY`, `js/slowo.js` `ask` |
+| Gwiazdka przy słówku: dodaje do „Moich” i usuwa | `js/slownik.js` `@@GWIAZDKA` (`gwiazdkaSlowa`, `wMoich`) |
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
 | Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |
 | Start (ekran główny), górki i szlak do 1 lutego | `js/views/start.js` `@@HILLS` |
