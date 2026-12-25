@@ -5,7 +5,7 @@ function applyTheme(){ document.documentElement.dataset.size = S.textSize||'n';
 
 /* ================= ROUTER + słownik podręczny ================= */
 // @@ROUTER: tabela tras ROUTES, go(), route(); inne pliki dopisują ROUTES.xxx=
-const ROUTES={start:vStart,slowka:vSlowka,fiszki:vFiszki,tlumacz:vTlumacz,cwicz:vCwicz,dialogi:vDialogi,gramatyka:vGram,slang:vSlang,swiss:vSwiss,plan:vPlan,wiecej:vSet};
+const ROUTES={start:vStart,slowka:vSlowka,fiszki:vFiszki,tlumacz:vTlumacz,cwicz:vCwicz,dialogi:vDialogi,slang:vSlang,swiss:vSwiss,plan:vPlan,wiecej:vSet};
 function go(p){ if(location.hash==='#/'+p) route(); else location.hash='#/'+p; }
 function route(){
   route.count=(route.count||0)+1;

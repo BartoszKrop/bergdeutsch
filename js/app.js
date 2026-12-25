@@ -2,18 +2,11 @@
 const view = $('#view');
 const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
-function countTo(el,to,fmt){
-  const from=+el.dataset.v||0; el.dataset.v=to; cancelAnimationFrame(el.raf);
-  if(from===to || Math.abs(to-from)>200 || matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent=fmt(to); return; }
-  const t0=performance.now(), step=t=>{ const p=Math.min(1,(t-t0)/300); el.textContent=fmt(Math.round(from+(to-from)*p)); if(p<1) el.raf=requestAnimationFrame(step); };
-  el.raf=requestAnimationFrame(step);
-}
-on('track',(n,just)=>{ if(!just) return; const t=$('#goaltrack'); t.classList.remove('goalflash'); void t.offsetWidth; t.classList.add('goalflash'); });
-window.updateChrome = () => {
-  const n=S.days[today()]||0;
-  $('#streak').textContent=streak(); countTo($('#todayN'),n,v=>v+'/'+S.goal);
-  $('#goalbar').style.width=Math.min(100,n/S.goal*100)+'%';
-};
+/* @@KOLKO: dzisiejszy cel jako kółko wokół inicjału; dotknięcie pokazuje szczegóły (js/nav.js) */
+on('track',(n,just)=>{ if(!just) return; const t=$('#avatar'); t.classList.remove('goalflash'); void t.offsetWidth; t.classList.add('goalflash'); });
+window.updateChrome=()=>{ const a=$('#avatar'), n=S.days[today()]||0; if(!a) return; const p=Math.min(100,n/S.goal*100);
+  a.style.setProperty('--p',p+'%'); a.classList.toggle('pelne',p>=100);
+  a.setAttribute('aria-label',`Profil: ${ME?.name||''}`+(freeMode()?'':`. Dziś ${n} z ${S.goal}, seria ${streak()}`)); };
 /* na telefonie w nagłówku mieści się jedna linia: dłuższy opis (np. zasady gry) stoi pod nim, @@CSS-NAGLOWEK */
 const dlugi=t=>String(t||'').replace(/<[^>]*>/g,'').length>50;
 const head=(t,sub,back)=>`<header class="ph${dlugi(sub)?' phk':''}">${back?`<a class="back" href="#/${back}">← wróć</a>`:''}<h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</header>${dlugi(sub)?`<p class="phd">${sub}</p>`:''}`;

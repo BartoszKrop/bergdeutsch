@@ -41,3 +41,6 @@ Reguły są w jednym bloku na końcu `css/style.css` i nie dotykają telefonu. M
 - Góry są tylko na starcie i w zakładkach. Podstrona (ma „wróć”) dostaje sam tytuł na białym tle (`@@CSS-CICHY-NAGLOWEK`).
 - Start: niebo według godziny (`pora()`, `@@CSS-PORA`), przebyty szlak na pomarańczowo, flaga po zrobionym treningu (`S.zdobyte`). Do podglądu: `window.PORA='noc'`.
 - Fiszka: pięć kropek znajomości pod słówkiem (`@@ZNASZ`).
+- Krótka czynność nad ekranem (dodanie słówka, nowy folder, cel dnia) otwiera się w arkuszu od dołu (`arkusz()`), nie na nowej stronie.
+- Gramatyka: przy każdym dziale znaczek ćwiczenia i gwiazdka, bez napisów. W dziale najpierw zadania, potem „W skrócie” i pełny tekst.
+- Górny pasek nie ma liczb: cel dnia to kółko wokół inicjału.

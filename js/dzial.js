@@ -1,5 +1,5 @@
 'use strict';
-/* @@CHAPTER-DRILL: powtórka na końcu każdego działu gramatyki (#/gramatyka/<dział>/powtorka[/typ]).
+/* @@CHAPTER-DRILL: powtórka z każdego działu gramatyki (#/gramatyka/<dział>/powtorka[/typ]).
    Zdania: data/zdania-gram.js, data/zdania-gram2.js, data/zdania-gram3.js i przykłady z kompendium; przekształcenia: GRAMTRANS.
    Z jednego zdania powstaje kilka typów zadań; kolejność jest losowa, a ostatnio widziane zdania wracają dopiero po reszcie. */
 (()=>{
@@ -52,10 +52,4 @@
   window.chapterDrill={total,build,TYPES};
   const prev=ROUTES.gramatyka;
   ROUTES.gramatyka=(id,a,b)=>a==='powtorka'&&CH.some(c=>c.id===id)?drill(id,b):prev(id,a,b);
-  on('routed',(name,args)=>{
-    if(name!=='gramatyka'||args.length!==1||!CH.some(c=>c.id===args[0])) return;
-    const id=args[0], art=$('article.komp'); if(!art) return;
-    art.insertAdjacentHTML('afterend',`<section class="card lead drill"><h2>Powtórka działu</h2><p>${total(id)} zadań, za każdym razem inna dziesiątka.</p><a class="btn primary wide" href="#/gramatyka/${id}/powtorka">Wymieszane typy</a>
-      <div class="row">${Object.entries(TYPES).map(([k,t])=>t.from(id).length>=3?`<a class="btn" href="#/gramatyka/${id}/powtorka/${k}">${t.n}</a>`:'').join('')}</div></section>`);
-  });
 })();

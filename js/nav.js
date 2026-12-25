@@ -46,7 +46,7 @@
       historia:'Semestr w odcinkach', namiejscu:'Misje, usłyszane, dziennik', sytuacje:'Zwroty, dialogi i ćwiczenia na każdą okazję', mowienie:'Mów na głos',
       sluchanie:'Tryb słuchawek', radio:'Nowe audycje Deutschlandfunk', dyktando:'Zapisz, co słyszysz', rozumienie:'O czym była rozmowa', wymowa:'Ocena, powtarzanie, pytania', liczby:'Ceny i liczby ze słuchu'}},
     profil:{name:'Profil', sub:'Postępy, plan i ustawienia.', svg:icon('M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'), items:{
-      wyniki:'Seria, ranking i wykresy', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
+      wyniki:'Wykres słówek, seria i ranking', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };
   // tryb nauki: zakładki zależą od wyboru „Ogólny niemiecki” albo „SGH”
   const TABS_BY={ogolny:['start','ucz','dodaj','gramatyka','gry'], sgh:['sghstart','egzamin','dodaj','gramatyka','ucz']};
@@ -76,6 +76,11 @@
 
   // profil: kółko z pierwszą literą imienia w prawym górnym rogu
   $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/profil" id="avatar" aria-label="Profil: ${esc(ME?.name||'')}" title="Profil">${esc((ME?.name||'?').trim().charAt(0).toUpperCase())}</a>`);
+  $('#avatar').innerHTML=`<span>${$('#avatar').textContent}</span>`;
+  $('#avatar').onclick=e=>{ if(freeMode()||e.ctrlKey||e.metaKey) return; e.preventDefault(); const n=S.days[today()]||0, zost=S.goal-n, s=streak();
+    arkusz(ME?.name||'Profil',`<div class="dzienk"><div class="kolko ${zost>0?'':'pelne'}" style="--p:${Math.min(100,n/S.goal*100)}%"><b>${n}</b><small>z ${S.goal}</small></div><div><p>${zost>0?`Do dzisiejszego celu: ${ileCzego(zost,['odpowiedź','odpowiedzi','odpowiedzi'])}.`:'Dzisiejszy cel zrobiony.'}</p><p class="muted">${s?`Seria: ${ileCzego(s,['dzień','dni','dni'])}, rekord ${bestStreak()}.`:'Seria ruszy, gdy zrobisz cel.'}<br>W głowie: ${ileCzego(inHead(),['słówko','słówka','słówek'])}.</p></div></div>
+      <div class="list">${tile('#/wyniki','Wyniki','Wykres słówek, kalendarz, ranking')}${tile('#/profil','Profil','Ustawienia, plan i tryb nauki')}</div>`); };
+  updateChrome();
   // lupa w górnym pasku
   $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/szukaj" id="find" aria-label="Szukaj" title="Szukaj">${ITEMS.szukaj.svg}</a>`);
 

@@ -31,7 +31,14 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |
 | Słówka codzienne (owoce, pieczywo, kolory, drobiazgi) i z wiadomości | `data/vocab10.js` `@@SLOWKA-CODZIENNE` |
 | Radio: audycje Deutschlandfunk, lista z API Apple Podcasts (numery w `KANALY`) | `js/radio.js` `@@RADIO` |
-| Gramatyka: płaski układ, „Ćwicz” w nagłówku działu | `css/style.css` `@@CSS-GRAM`, `js/kompendium.js` `@@GRAM-HEAD` |
+| Gramatyka: płaski układ, ćwiczenia nad tekstem działu | `css/style.css` `@@CSS-GRAM`, `js/kompendium.js` `@@GRAM-HEAD`, `@@GRAM-CWICZENIA` |
+| Kolejność działów gramatyki (od najtrudniejszych), dawne krótkie lekcje w działach („W skrócie”, sprawdzian) | `js/kompendium.js` `@@GRAM-KOLEJNOSC`, `@@GRAM-LEKCJE`, treść `data/grammar.js` |
+| Arkusz od dołu nad ekranem (`arkusz()`) | `js/arkusz.js` `@@ARKUSZ`, `css/style.css` `@@CSS-ARKUSZ` |
+| Szybkie dodawanie słówka z „+” | `js/dodaj.js` `@@SZYBKO` |
+| Nowy folder, zmiana nazwy i koloru | `js/foldery.js` `@@NOWY-FOLDER` |
+| Cel dnia: kółko wokół inicjału, szczegóły po dotknięciu | `js/app.js` `@@KOLKO`, `js/nav.js`, `css/style.css` `@@CSS-KOLKO` |
+| Wykres „słówka w głowie” (`S.glowa`, `S.glowaCel`) | `js/game.js` `@@GLOWA`, `css/style.css` `@@CSS-GLOWA` |
+| Szukanie bez polskich ogonków | `js/paczka.js` `@@BEZ-OGONKOW`, `fold` w `js/core.js` |
 | Karty przy dodawaniu: wybór znaczenia, literówka, złożenie, tłumaczenie do zatwierdzenia, „Dodaj mimo to” | `js/dodaj.js` `@@KARTY`, `js/slowo.js` `ask` |
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
 | Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |
@@ -61,7 +68,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Ulubione działy gramatyki (gwiazdka) | `js/kompendium.js` `@@GRAM-FAV` |
 | Trening odmiany przymiotników (generator) | `js/przymiotniki.js` `@@ADJ-DRILL` |
 | trzeci poziom „Całe zdanie” w ćwiczeniach z luką (dsw, zdanieZLuki, caleZdanie) | `js/more.js` @@CALE; własne renderery w `js/cwicz.js`, `js/zestaw.js`, `js/przymiotniki.js` |
-| Powtórka na końcu działu gramatyki (5 typów zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js`, `zdania-gram3.js` (`GRAMSENT`, `GRAMTRANS`) |
+| Powtórka z działu gramatyki (4 typy zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js`, `zdania-gram3.js` (`GRAMSENT`, `GRAMTRANS`) |
 | Stosy słówek: codzienne, biznesowe, razem | `js/core.js` `@@PILES`, `data/biznes-talia.js` |
 | Gramatyka: kompendium, kolory, zestawy | `js/kompendium.js`, `js/kolory.js`, `js/zestaw.js` |
 | Slang, austriacki, szwajcarski | `js/regio.js`, `data/regio-*.js` |
@@ -106,7 +113,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 Znaczniki `@@CSS-...`: zmienne motywu (`@@CSS-THEME-VARS`), nagłówek, przyciski, fiszka, pasek treningu, panel wyniku, tryb Biznesowy (`body[data-mode=sgh]`). Zasady wyglądu (trzy poziomy, ikony, kolory) są w `docs/WYGLAD.md`, a ich reguły na końcu pliku: `@@CSS-LEVELS`, `@@CSS-ICONS`, `@@CSS-HILLS`, `@@CSS-RESULTS`. Zmieniając wygląd elementu, popraw istniejącą regułę zamiast dopisywać kolejną. Uwaga: `color-mix()` w starszych przeglądarkach unieważnia całą deklarację; ważne style daj z zapasowym kolorem albo w `@supports`.
 
 ## Pułapki, na które już trafiono
-- Klasa `.flash` to styl fiszki; nie używaj jej do animacji innych elementów (pasek celu ma `goalflash`).
+- Klasa `.flash` to styl fiszki; nie używaj jej do animacji innych elementów (kółko celu ma `goalflash`).
 - Nazwy tras `gramatyka`, `gry` są definiowane w kilku plikach; sprawdź, który ładuje się ostatni.
 - Przyciski `.btn.primary` muszą mieć tło także bez `color-mix`.
 
