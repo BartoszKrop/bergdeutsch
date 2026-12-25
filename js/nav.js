@@ -112,6 +112,8 @@
     else if(!args.length && a.getAttribute('href')==='#/start') a.setAttribute('href','#/'+to);
   }
   on('routed',ensureBack);
+  /* pasek systemowy telefonu w kolorze góry ekranu */
+  on('routed',()=>{ const t=$('#top'), k=getComputedStyle(t.offsetParent||t.offsetHeight?t:document.body).backgroundColor; if(k&&!/, 0\)/.test(k)) document.querySelector('meta[name=theme-color]').content=k; });
   new MutationObserver(ensureBack).observe(view,{childList:true});
 
   /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */

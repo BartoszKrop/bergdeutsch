@@ -3,35 +3,48 @@
 const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${esc(w.de||'(uzupełnij)')}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<br>${esc(w.pl||'(brak tłumaczenia)')}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>
  ${w.deck==='my'?`<span class="acts own"><button class="mini" data-edit="${esc(w.id)}" aria-label="Popraw ${esc(w.de||w.pl)}" title="Popraw">${svgIc('edit')}</button><button class="mini" data-del="${esc(w.id)}" aria-label="Usuń ${esc(w.de||w.pl)}" title="Usuń">×</button></span>`:`<span class="acts"><button class="mini star ${w.starred||S.custom.some(c=>c.de===w.de)?'on':''}" data-star="${esc(w.id)}" title="Dodaj do moich" aria-label="Dodaj do moich: ${esc(w.de)}">${svgIc('star')}</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku" aria-label="Zgłoś błąd: ${esc(w.de)}">${svgIc('flag')}</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
-// @@DECK-LIST: ekran Słówka: Powtórki, Nowe, Moje, Szukaj, „W trakcie”, potem zwinięte grupy (pole talii `grupa`)
+// @@DECK-LIST: ekran Słówka: Powtórki, Nowe, foldery, wejście do tematów, Szukaj; tematy (@@TEMATY): „W trakcie”, potem zwinięte grupy (pole talii `grupa`)
 const DECK_GROUPS=[['zycie','Życie codzienne'],['gory','Góry i podróże'],['studia','Studia'],['zwroty','Wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
 const openGroups=new Set();
 const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
   return `<a class="deck" href="#/slowka/${d.id}">${tileIcon('#/slowka/'+d.id)}<span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
-const vSlowka=(id)=>{
-  if(id) return vDeck(id);
+const talie=()=>{
   const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));
   const p=pile(), all=DECKS(), inne=all.filter(d=>d.id.startsWith('p:')), moje=all.filter(d=>d.id.startsWith('f:')), decks=all.filter(d=>d.id!=='my'&&!/^[fp]:/.test(d.id)&&(p!=='biz'||BIZ_DECKS.has(d.id))).map(d=>[d,by[d.id]||[]]);
   const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
-  view.innerHTML=head('Słówka','Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
-  pileSeg()+(due=>`<section class="card lead powt"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
-  <div class="row decktop">${due?`<a class="btn primary" href="#/fiszki/due">Powtarzaj</a>`:''}<a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe słówka</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
-  <h2 class="deckh">Moje foldery</h2><div class="teczki">${[{id:'my',name:'Moje słówka'},...moje].map((d,i)=>`<a class="teczka t${i%4}" href="#/slowka/${esc(d.id)}">${svgIc('folder')}<b>${esc(d.name)}</b><span>${ileCzego(deckWords(d.id).length,['słówko','słówka','słówek'])}</span></a>`).join('')}<button class="teczka nowa" id="newf">+ Nowy folder</button></div>
-  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`+
+  return {p,all,inne,moje,decks,busy};
+};
+/* @@TEMATY: gotowe talie na osobnym ekranie (#/slowka/tematy), żeby ekran Słówka był krótki */
+const vTematy=()=>{
+  const {p,inne,decks,busy}=talie();
+  view.innerHTML=head(p==='biz'?'Talie biznesowe':'Gotowe tematy','Pasek pokazuje, ile słówek już umiesz.','slowka')+
   (busy.length&&p!=='biz'?`<h2 class="deckh">W trakcie</h2><div class="list decks">${busy.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:'')+
   (p==='biz'?`<h2 class="deckh">Talie biznesowe</h2><div class="list decks">${decks.map(([d,ws])=>deckRow(d,ws)).join('')}</div>`:DECK_GROUPS.map(([g,name])=>{ const list=decks.filter(([d])=>(d.grupa||'')===g);
     return list.length?`<details class="card deckgroup" data-g="${g}" ${openGroups.has(g)?'open':''}><summary>${name} <small>${list.length}</small></summary><div class="decks">${list.map(([d,ws])=>deckRow(d,ws)).join('')}</div></details>`:''; }).join(''));
   if(inne.length) view.insertAdjacentHTML('beforeend',`<h2 class="deckh">Słówka innych</h2><p class="muted">Osobno od Twoich. Gwiazdka przy słówku kopiuje je do Twoich.</p><div class="list decks">${inne.map(d=>deckRow(d,deckWords(d.id))).join('')}</div>`);
-  $('#newf').onclick=()=>nowyFolder($('.teczki'),f=>{ S.folder=f; save(); go('slowka/f:'+f); });
-  CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&location.hash==='#/slowka') route(); }).catch(()=>{});
+  CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&/^#\/slowka(\/tematy)?$/.test(location.hash)&&!$('#q')?.value) route(); }).catch(()=>{});
   $$('.deckgroup').forEach(x=>x.ontoggle=()=>x.open?openGroups.add(x.dataset.g):openGroups.delete(x.dataset.g));
+};
+const vSlowka=(id)=>{
+  if(id==='tematy') return vTematy();
+  if(id) return vDeck(id);
+  const {p,all,inne,moje,decks,busy}=talie();
+  view.innerHTML=head('Słówka','Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
+  pileSeg()+(due=>`<section class="card lead powt"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
+  <div class="row decktop">${due?`<a class="btn primary" href="#/fiszki/due">Powtarzaj</a>`:''}<a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe słówka</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
+  <h2 class="deckh">Moje foldery</h2><div class="teczki">${[{id:'my',name:'Moje słówka'},...moje].map((d,i)=>`<a class="teczka t${i%4}" href="#/slowka/${esc(d.id)}">${svgIc('folder')}<b>${esc(d.name)}</b><span>${ileCzego(deckWords(d.id).length,['słówko','słówka','słówek'])}</span></a>`).join('')}<button class="teczka nowa" id="newf">+ Nowy folder</button></div>
+`+
+  `<div class="list"><a class="tile" href="#/slowka/tematy"><span class="ti">${svgIc('cards')}</span><div><h3>${p==='biz'?'Talie biznesowe':'Gotowe tematy'}</h3><p>${ileCzego(decks.length,['temat','tematy','tematów'])}${busy.length?`, w trakcie ${busy.length}`:''}${inne.length?' · słówka innych':''}</p></div></a></div>
+  <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`;
+  CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&/^#\/slowka(\/tematy)?$/.test(location.hash)&&!$('#q')?.value) route(); }).catch(()=>{});
+  $('#newf').onclick=()=>nowyFolder($('.teczki'),f=>{ S.folder=f; save(); go('slowka/f:'+f); });
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
     $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||`<li>Nic nie ma. <a href="#/dodaj/${encodeURIComponent(e.target.value.trim())}">Dodaj „${esc(e.target.value.trim())}”</a></li>`;};
 };
 const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id), f=id.startsWith('f:')?id.slice(2):'', moja=id==='my'||!!f;
-  view.innerHTML=head(d.name, ileCzego(ws.length,['słówko','słówka','słówek']),'slowka')+
+  view.innerHTML=head(d.name, ileCzego(ws.length,['słówko','słówka','słówek']),moja?'slowka':'slowka/tematy')+
   `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
   (moja?`<a class="btn primary block" href="#/dodaj" id="szybko">+ Dodaj słówka</a>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
@@ -106,6 +119,9 @@ const vFiszki=(src='due')=>{
     $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
     $('#bezp').onchange=e=>{S.bezPisania=e.target.checked;save();shown=false;said='';draw();}; };
   /* @@FISZKA-EKRAN: karta wypełnia ekran, nad nią sam pasek postępu, pod nią przyciski (.fi, @@CSS-FISZKA) */
+  /* @@ZNASZ: pięć kropek pod słówkiem = jak długo słówko już trzyma (odstęp powtórek: <1, <7, <21, <60 dni i więcej) */
+  const znasz=w=>{ const c=S.srs[w.id], n=!c?0:c.ivl<1?1:c.ivl<7?2:c.ivl<21?3:c.ivl<60?4:5;
+    return `<span class="znasz" role="img" aria-label="Znasz: ${n} z 5" title="${n?`Znasz: ${n} z 5`:'Nowe słówko'}">${[1,2,3,4,5].map(k=>`<i${k<=n?' class="on"':''}></i>`).join('')}</span>`; };
   const glowa=()=>exHead('Fiszki','slowka',i,q.length,menu()).replace('ph exh','ph exh fi');
   const draw=()=>{
     if(i>=q.length) return zle.length?pytaj():dalej();
@@ -113,8 +129,8 @@ const vFiszki=(src='due')=>{
     if(!extra&&!S.bezPisania&&S.srs[w.id]?.stage===1) return write(w);
     view.innerHTML=glowa()+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
-      ${shown?'':`<p class="muted pyt">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p>`}<div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>
-      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
+      ${shown?'':`<p class="muted pyt">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p>`}<div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>${shown?'':znasz(w)}
+      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:''}
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}

@@ -44,7 +44,7 @@ function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
   if(!SES) return go('start');
   SES.i++; SES.k=0; wznow=0; delete SES.nowe; delete SES.fin; keepSession();
-  if(SES.i>=SES.steps.length){ const {xp0=S.xp,miss=[]}=SES; endSession(); $('#sbar')?.remove();
+  if(SES.i>=SES.steps.length){ const {xp0=S.xp,miss=[]}=SES; S.zdobyte=today(); save(); endSession(); $('#sbar')?.remove();
     view.innerHTML=finish('Trening zrobiony',`<p>Seria: ${ileCzego(streak(),['dzień','dni','dni'])}. Dziś: ${S.days[today()]||0} odpowiedzi.</p><p class="gain">+${S.xp-xp0} pkt</p>`,
       `<div class="row center"><a class="btn primary" href="#/start">Na start</a>${S.tests[today()]?'':'<a class="btn" href="#/test">Test dnia</a>'}</div>`)+missedList(miss.slice(0,12));
     window.scrollTo(0,0); return; }

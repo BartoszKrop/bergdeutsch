@@ -39,6 +39,8 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Plan dnia jako szlak na starcie | `js/views/start.js` `@@SZLAK-DNIA`, `css/style.css` `@@CSS-SZLAK-DNIA` |
 | Fiszka na cały ekran, ocena „Trudne” | `js/views/words.js` `@@FISZKA-EKRAN`, `rate` w `js/core.js`, `css/style.css` `@@CSS-FISZKA` |
 | Przykłady na spisie gramatyki | `js/kompendium.js` `@@GRAM-PRZYKLAD` |
+| Gotowe tematy (talie) na osobnym ekranie | `js/views/words.js` `@@TEMATY`, wspólne dane `talie()` |
+| Pora dnia i flaga na starcie, kropki na fiszce | `js/views/start.js` `pora`, `flaga`; `js/views/words.js` `@@ZNASZ`; `css/style.css` `@@CSS-PORA` |
 | Trzy poziomy wyglądu: `lead()`, `tile()` | `js/app.js` `@@LEVELS`, `docs/WYGLAD.md` |
 | Ikony list i kolor działu | `js/ikony.js` `@@ICONS`, `css/style.css` `@@CSS-ICONS` |
 | Ekran ukończenia, lista błędów, „powtórz te” | `js/app.js` `@@DONE` |

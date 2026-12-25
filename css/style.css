@@ -586,7 +586,7 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
   main:has(>.dzien){padding-top:0;padding-bottom:16px}
   .dzien{display:flex;flex-direction:column;margin:0 calc(-1*var(--pad));text-align:left}
   .dzien .hero{height:clamp(140px,calc(100vh - 575px),260px)}.panorama{display:block;position:absolute;inset:0;width:100%;height:100%}.scena,.oblok{display:none}
-  .slonko{right:calc(var(--pad) + 60px);top:28px;width:46px;height:46px}
+  .slonko{right:11%;top:28px;width:46px;height:46px}
   .dzien .hero .odl{left:var(--pad);top:26px;max-width:none;font-size:1.1rem;z-index:2}.odl b{font-size:2.8rem}
   .dzien .arkusz{order:1;margin:0;padding:28px var(--pad) 0;border-radius:0;display:flex;align-items:center;justify-content:space-between;gap:24px}
   .dzis{justify-content:flex-start;gap:16px}.dzis h1{font-size:2.3rem;margin:0}.dzis span{font-size:1.05rem}
@@ -751,3 +751,26 @@ details[open]:not(.menu-more,.exmenu,.msg details)>summary:not(.gtile)::after{tr
   #view>details.card:not(.lead){border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;margin:0;padding:10px 8px}
 }
 @media(max-width:959px){body:not([data-mode=sgh]) #view>.card:has(>.words){border:0;padding:4px 6px}.dpod{padding:0 6px}.ph:not(.exh) h1+p:has(.tag){margin-top:4px}}
+/* @@CSS-CICHY-NAGLOWEK: góry tylko na starcie i w zakładkach; podstrona (ma „wróć”) dostaje sam tytuł na białym tle */
+body:not([data-mode=sgh]):has(#view .ph:not(.exh) .back) #top{background:var(--card)}
+body:not([data-mode=sgh]) .ph:not(.exh):has(.back){background:var(--card);padding-bottom:8px;min-height:0}
+body:not([data-mode=sgh]) .ph:not(.exh):has(.back)::before,body:not([data-mode=sgh]) .ph:not(.exh):has(.back)::after{display:none}
+body:not([data-mode=sgh]) .ph:not(.exh):has(.back) p{color:var(--mut)}body:not([data-mode=sgh]):has(#view .ph:not(.exh) .back) .sbar{background:var(--card)}
+@media(min-width:960px){body:not([data-mode=sgh]) .ph:not(.exh):has(.back){padding:22px var(--pad) 0;margin-bottom:18px}body:not([data-mode=sgh]) .ph:not(.exh):has(.back) .back{top:22px;background:var(--bg)}}
+/* postęp na szlaku i flaga */
+.gora .przeszl{fill:none;stroke:#ff8a4c;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.maszt{fill:none;stroke:#1d3045;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}[data-theme=dark] .maszt{stroke:#eef3f8}.plotno{fill:#bc4c0a}[data-theme=dark] .plotno{fill:#ffa06a}
+@media(min-width:960px){.kroki li.juz:not(:last-child)::before{border-top:3px solid var(--ok)}}
+/* @@CSS-PORA: niebo na starcie według godziny (body[data-pora]); w ciemnym motywie zmieniają się tylko księżyc i gwiazdy */
+.gwiazdy{display:none;position:absolute;inset:86px 0 45%;background:radial-gradient(circle,#fff 1.2px,transparent 1.8px) 12px 8px/83px 71px,radial-gradient(circle,#ffffffb0 .9px,transparent 1.5px) 47px 39px/61px 97px}
+html:not([data-theme=dark]) body[data-pora=rano]:has(.dzien){--sky1:#fbd9c6;--sky2:#eef7fd}html:not([data-theme=dark]) body[data-pora=wieczor]:has(.dzien){--sky1:#b9c4e6;--sky2:#ffd9bd}
+html:not([data-theme=dark]) body[data-pora=noc]:has(.dzien){--sky1:#1f3a5a;--sky2:#4d7196}
+html:not([data-theme=dark]) body[data-pora=noc]:has(.dzien) .hero{--ridge:#7f9fbf;--peak:#5a80a6}html:not([data-theme=dark]) body[data-pora=noc] .dzien .odl{color:#fff}
+html:not([data-theme=dark]) body[data-pora=noc] .dzien .hero :is(.g3){fill:#164a78}html:not([data-theme=dark]) body[data-pora=noc] .dzien .hero .las{fill:#0f3558}
+body[data-pora=noc] .dzien .gwiazdy{display:block}body[data-pora=noc] .dzien .slonko{background:#f4f1df;width:32px;height:32px}body[data-pora=noc] .dzien :is(.oblok,.chmura){opacity:.12}
+body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:84px}
+@media(max-width:959px){html:not([data-theme=dark]) body[data-pora=noc]:has(.dzien) #top{color:#fff}html:not([data-theme=dark]) body[data-pora=noc]:has(.dzien) #top a:not(#avatar){color:#fff}}
+@media(min-width:960px){body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:50px}}
+/* kropki znajomości na fiszce */
+.znasz{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}.znasz i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--mut) 28%,var(--card))}.znasz i.on{background:var(--ok)}
+@media(min-width:960px){.gwiazdy{inset:0 0 40% calc(var(--pad) + 230px)}}
