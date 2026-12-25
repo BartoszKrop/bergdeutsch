@@ -106,8 +106,8 @@ function chapter(ch){
   star();
   $$('[data-j]').forEach(b=>b.onclick=()=>$('#s'+b.dataset.j).scrollIntoView({block:'start'}));
 }
-const sprawdzian=ch=>{ const g=lekcjaDla(ch); let good=0; quizRun({title:'Sprawdzian: '+ch.title,back:'gramatyka/'+ch.id,items:g.quiz,po:(x,ok)=>gramWynik(ch.id,'',ok),render:(box,[q,a,opts],end)=>
-  choice(box,`<p class="prompt">${esc(q)}</p>`,opts,a,ok=>{ if(ok&&++good===g.quiz.length){ S.checks['g:'+g.id]=true; save(); } end(ok); })}); };
+const sprawdzian=ch=>{ const g=lekcjaDla(ch); let good=0; quizRun({title:'Sprawdzian: '+ch.title,back:'gramatyka/'+ch.id,items:g.quiz,po:(x,ok)=>{ gramWynik(ch.id,'',ok); if(ok&&++good===g.quiz.length){ S.checks['g:'+g.id]=true; save(); } },render:(box,[q,a,opts],end)=>
+  choice(box,`<p class="prompt">${esc(q)}</p>`,opts,a,end)}); };
 ROUTES.gramatyka=(id,a)=>{ const ch=CH.find(c=>c.id===id); if(ch) return a==='sprawdzian'&&lekcjaDla(ch)?sprawdzian(ch):chapter(ch);
   /* dawne adresy lekcji */
   if(LEKCJA[id]) return location.replace('#/gramatyka/'+LEKCJA[id]); index(); };

@@ -781,7 +781,8 @@ body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:8
 .szybko .arkt{position:relative}.szybko #dpod{top:calc(100% + 4px);max-height:236px;box-shadow:none;border-radius:14px}
 .arkl{height:240px;overflow:auto;overscroll-behavior:contain}.arkl .words{border:0;background:none;margin:0!important}.arkl .words li.muted{border:0;padding:14px 4px}
 @media(max-height:760px){.arkl{height:190px}.szybko #dpod{max-height:186px}}
-.dsel{display:flex;align-items:center;gap:10px;margin:8px 0 0;color:var(--mut)}.dsel select{flex:1;margin:0}
+.zm{list-style:none;margin:8px 0 12px;padding:0;height:min(46vh,380px);overflow:auto;overscroll-behavior:contain}.zm li{border-bottom:1px solid var(--line);padding:6px 2px}.zm li.muted{border:0;padding:14px 2px}.zm small{color:var(--mut)}.zmoich input[type=search],.zmoich .btn{margin:0}
+@media(max-width:959px){.zm{height:calc(min(46vh,380px) - var(--kb,0px)*.4)}}
 @media(min-width:960px){#ark{align-items:center;padding-left:var(--sb,220px)}.arkb,.szybko .arkb{border-radius:20px;max-width:520px;padding:16px 24px 22px}}
 /* nowy folder */
 .nowyf{display:grid;gap:14px;margin:4px 0 0}.nowyf .teczka{width:min(210px,60%);min-height:84px;margin:8px auto 4px;padding:10px 14px;flex-direction:column;align-items:flex-start;justify-content:flex-end;border:0;border-radius:13px;gap:0;background:color-mix(in srgb,var(--t) 15%,var(--card))}.nowyf .teczka::before{display:block}.nowyf .teczka span{margin:0}
@@ -812,3 +813,6 @@ body[data-mode=sgh] #avatar{background:none!important}
 .gcel{position:absolute;left:0;transform:translateY(-100%);font-size:.84rem;color:var(--mut);padding-bottom:3px}
 .gdot{position:absolute;width:10px;height:10px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);border:2px solid var(--card);box-sizing:content-box}.gkur{position:absolute;top:0;bottom:0;width:1px;background:var(--mut);opacity:.5}
 .gos{display:flex;justify-content:space-between;margin:4px 0 10px;font-size:.84rem;color:var(--mut)}.gcelu{display:flex;align-items:center;gap:10px}.gcelu input{width:110px;margin:0}
+/* pasek na „Dalej”, gdy zadanie samo idzie dalej (js/more.js @@OD-RAZU) */
+.fb.idzie #next{position:relative;overflow:hidden}.fb.idzie #next::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:currentColor;opacity:.6;transform-origin:left;animation:odraz var(--ms) linear both}@keyframes odraz{from{transform:scaleX(0)}}
+.progress.pusty{visibility:hidden}

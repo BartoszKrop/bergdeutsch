@@ -42,6 +42,7 @@ const vSet=()=>{
   <label>Długość sesji<select id="seslen">${[10,15,20,40].map(m=>`<option value="${m}" ${S.sesLen===m?'selected':''}>${m} min</option>`).join('')}</select></label>
   <label>Tempo mowy <input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="${S.rate}"></label>
   <label>Głos niemiecki <select id="voice"><option value="">Automatycznie</option>${voices.filter(v=>/^de/.test(v.lang)).map(v=>`<option value="${esc(v.name)}" ${v.name===S.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+  <label class="switch"><input type="checkbox" id="odrazu" ${S.odrazu!==false?'checked':''}> <span>Po dobrej odpowiedzi od razu następne zadanie</span></label>
   <label class="switch"><input type="checkbox" id="auto" ${S.autoRate?'checked':''}> <span>Przyspieszaj mowę, gdy dobrze idzie ze słuchu</span></label>
   <label>Motyw<select id="theme">${[['auto','jak w systemie'],['light','jasny'],['dark','ciemny']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>Rozmiar tekstu<select id="tsize">${[['n','normalny'],['w','większy'],['d','duży']].map(([v,n])=>`<option value="${v}" ${(S.textSize||'n')===v?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -54,6 +55,7 @@ const vSet=()=>{
   $('#tripd').onchange=$('#tripn').onchange=odl;
   $('#seslen').onchange=e=>{S.sesLen=+e.target.value;save();};
   $('#voice').onchange=e=>{S.voice=e.target.value;save();speak('So klingt diese Stimme.');};
+  $('#odrazu').onchange=e=>{S.odrazu=e.target.checked;save();};
   $('#auto').onchange=e=>{S.autoRate=e.target.checked;save();};
   $('#rate').onchange=e=>{S.rate=+e.target.value;save();speak('So klingt das jetzt.');};
   $('#tsize').onchange=e=>{S.textSize=e.target.value;save();applyTheme();};

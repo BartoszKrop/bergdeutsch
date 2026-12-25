@@ -62,7 +62,7 @@ class App:
     def __init__(self, browser, url, save=None, login=True, width=390, height=844, scheme='light', profiles=PROFILE, mode='ogolny', ruch=False):
         self.url = url
         self.errors = []
-        if mode: save = dict(save or {}, mode=mode)
+        if mode: save = dict({'odrazu': False}, **dict(save or {}, mode=mode))  # testy same klikają „Dalej”
         self.ctx = browser.new_context(viewport={'width': width, 'height': height}, color_scheme=scheme, reduced_motion='no-preference' if ruch else 'reduce',  # pomiary bez animacji
                                        service_workers='block',
                                        # po 21 start pokazuje „Ostatnią szansę”; późnym wieczorem testy biorą strefę z wcześniejszą godziną
@@ -574,8 +574,8 @@ def ukonczenie(new):
         app.page.keyboard.press(' '); app.page.keyboard.press('2')
     assert app.page.locator('.missed').count() == 0 and app.js('JSON.stringify(S.srs)') == before
     app.go('cwicz/kolok')
-    for _ in range(10):
-        ok = app.page.locator('.opts .btn').first; ok.click(); app.click('#next')
+    while not app.page.locator('.fin').count():  # błędne wracają raz w tej samej rundzie
+        app.page.locator('.opts .btn').first.click(); app.click('#next')
     n = app.page.locator('.missed li').count()
     assert f'Wynik: {10-n} z 10' in app.text('.fin')
 
@@ -1591,8 +1591,7 @@ def powtorka_dzialu(new):
     app.go('gramatyka/szyk'); assert app.page.locator('.drill a[href*="powtorka"]').count() == 5 and 'Znajdź błąd' not in app.text('.drill')
     app.go('gramatyka/szyk/powtorka'); assert '1 z 10' in app.text('.cnt')
     app.go('gramatyka/szyk/powtorka/wybor')
-    for _ in range(10):
-        app.page.locator('.opts .btn').first.click(); app.click('#next')
+    while not app.page.locator('.fin').count(): app.page.locator('.opts .btn').first.click(); app.click('#next')
     assert app.page.locator('.fin').count() == 1
     app.go('gramatyka/szyk/powtorka/zmien')
     app.js("0"); src = app.text('#box .prompt')
@@ -1601,7 +1600,7 @@ def powtorka_dzialu(new):
     app.go('gramatyka/przypadki/powtorka/uloz')
     pl = app.text('#box .prompt')
     de = app.js(f"chapterDrill.TYPES.uloz.from('przypadki').find(x=>x.pl==={json.dumps(pl)}).de.replace(/\\*\\*/g,'')")
-    for w in de.split():
+    for w in de.rstrip('.!?').split():
         app.page.locator('[data-a]').filter(has_text=w).evaluate_all("(els,w)=>els.find(e=>e.textContent===w).click()", w)
     app.click('#go'); assert 'Dobrze' in app.text('#fb')
 
@@ -1762,6 +1761,38 @@ def bledy_w_gramatyce(new):
     app.page.locator('#box [data-o]').first.click(); assert app.js("S.gSt.przymiotnik.length") == 1
 
 @scenario
+def przebieg_zadan(new):
+    """błąd wraca raz w tej samej rundzie, wynik liczy pierwszą odpowiedź; po dobrej odpowiedzi samo idzie dalej; pusty Enter nic nie robi"""
+    app = new(); P = app.page; nast = lambda: (app.click('#next'), P.wait_for_timeout(30))
+    app.go('gramatyka/partykuly/sprawdzian'); n = app.js("GRAMMAR.find(g=>g.id==='partikel').quiz.length"); D = "GRAMMAR.find(g=>g.id==='partikel').quiz.find(q=>document.querySelector('.prompt').textContent.includes(q[0].split('___')[0].trim()))[1]"
+    odp = lambda ok: app.js(f"(()=>{{ const d={D}; [...document.querySelectorAll('#box [data-o]')].find(b=>(b.dataset.o===d)==={'true' if ok else 'false'}).onclick({{detail:0}}) }})()")
+    odp(False); assert app.text('.verdict').startswith('✗'); nast()
+    for _ in range(n - 1): assert 'z ' + str(n) in app.text('.cnt'); odp(True); nast()
+    assert app.text('.cnt') == 'jeszcze raz'; odp(True); nast()
+    assert f'{n-1} z {n}' in app.text('#view') and not app.js("S.checks['g:partikel']") and app.js("S.gSt.partykuly.length") == n
+    app.go('start'); app.go('gramatyka/partykuly/sprawdzian')
+    for _ in range(n): odp(True); nast()
+    assert app.js("S.checks['g:partikel']") is True
+    # samo dalej; dotknięcie zatrzymuje
+    app.js("S.odrazu=true"); app.go('start'); app.go('gramatyka/partykuly/sprawdzian'); odp(True); assert P.locator('.fb.idzie').count() == 1; P.wait_for_function(f"document.querySelector('.cnt').textContent==='2 z {n}'")
+    odp(True); P.wait_for_timeout(120); P.mouse.click(200, 60); P.wait_for_timeout(1900); assert app.text('.cnt') == f'2 z {n}'; nast()
+    odp(False); P.wait_for_timeout(1900); assert P.locator('#fb').count() == 1, 'po błędzie czeka'
+    # puste pole
+    app.go('gramatyka/szyk/powtorka/wpisz'); assert app.text('#go') == 'Nie wiem'; P.keyboard.press('Enter'); P.wait_for_timeout(50); assert P.locator('#fb').count() == 0
+    P.fill('#ti', 'x'); assert app.text('#go') == 'Sprawdź'; P.fill('#ti', ''); app.click('#go'); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
+    assert app.js("[slownie('764'),slownie('101'),slownie('30'),slownie('21')]") == ['siebenhundertvierundsechzig', 'einhunderteins', 'dreißig', 'einundzwanzig']
+
+@scenario
+def do_folderu(new):
+    """„+” dodaje ogólnie, nawet gdy na #/dodaj wybrany jest folder; w folderze zaznacza się słówka z „Moich”"""
+    app = new(); slowniki(app); app.js("S.folders=[{id:'a',n:'Praca'},{id:'b',n:'Dom'}]; S.folder='a'; for(let i=0;i<9;i++) addCustom('Wort'+i,'słowo '+i); S.custom[0].f='b'; save(); PACZKA_PELNA()"); P = app.page
+    app.go('start'); app.click('#nav a[data-id=dodaj]'); P.fill('#dde', 'swiat'); P.keyboard.press('Enter'); P.wait_for_function("S.custom.some(w=>w.de==='die Welt')")
+    assert app.js("S.custom.find(w=>w.de==='die Welt').f") is None and app.js('S.folder') == 'a'; app.click('.arkx')
+    app.go('slowka/f:a'); app.click('#zmoich'); assert P.locator('.zm li').count() == 10 and app.text('.zm li b') == 'die Welt' and 'teraz w: Dom' in app.text('.zm li:last-child')
+    P.fill('.zmoich input[type=search]', 'slowo 3'); P.locator('.zm input').check(); P.fill('.zmoich input[type=search]', ''); P.locator('.zm input').first.check()
+    app.click('.zmoich .btn.primary'); P.wait_for_timeout(80); assert sorted(app.js("deckWords('f:a').map(w=>w.de)")) == ['Wort3', 'die Welt'] and P.locator('#talia li').count() == 2
+
+@scenario
 def na_miejscu(new):
     app = new()
     app.go('namiejscu')
@@ -1861,13 +1892,13 @@ def chmura_dwa_urzadzenia(new):
     r = b.p['t']['rev']; a.js('CHMURA.sync()'); c.js('CHMURA.sync()')
     assert b.p['t']['rev'] == r, 'bez zmian nic się nie wysyła'
     # nowsze dane czekają przy starcie
-    c.js("addCustom('Xtuer','drzwi'); CHMURA.sync()"); a.page.reload()
+    a.js('CHMURA.sync()'); c.js("addCustom('Xtuer','drzwi'); CHMURA.sync()"); a.page.reload()  # sync: bez wysyłki w trakcie przeładowania
     a.page.wait_for_function("window.route&&S.custom.some(w=>w.de==='Xtuer')"); a.page.wait_for_timeout(300)
     # bez połączenia nauka trwa, potem dołącza
     a.ctx.set_offline(True); a.js("track(1); CHMURA.sync()"); assert a.js('S.days[today()]') == 13
     a.ctx.set_offline(False); a.errors.clear(); a.js('CHMURA.sync()'); c.js('CHMURA.sync()'); assert c.js('S.days[today()]') == 13
     # PIN ustawiony na jednym, zapomniany i usunięty na drugim
-    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
+    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('CHMURA.sync()'); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
     c.click('#login [data-u="t"]'); c.click('#forgot'); c.page.wait_for_selector('#login', state='detached')
     assert b.p['t']['pin'] == ''
     # usunięcie profilu w chmurze nie kasuje go na drugim urządzeniu
@@ -1875,6 +1906,7 @@ def chmura_dwa_urzadzenia(new):
     assert a.js('ME.lokalny') is True and a.js("S.custom.filter(w=>w.de[0]==='X').length") == 4
     a.go('wiecej'); assert 'usunięto z chmury' in a.page.locator('#chstan').text_content()
     a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); a.click('#chnow'); a.page.wait_for_timeout(300); assert 't' in b.p
+    for x in (a, c): x.js('CHMURA.sync()')
 
 
 @scenario
@@ -1958,7 +1990,7 @@ def uzupelniona_luka(new):
     assert app.text('.grupa.c-dat') == 'dem neuen Lift' and app.text('.wst') == 'neuen'
     for zd, w, c in (('Das ist für ___ Kind.', 'das', 'c-akk'), ('Ich stelle es auf ___ Tisch.', 'den', ''), ('Ich helfe ___ Freund.', 'meinem', 'c-dat'), ('Ich will ___.', 'schlafen', '')):
         app.js(f"view.innerHTML='<div id=b><p class=prompt>{zd}</p></div>'; wypelnij($('#b'),'{w}')")
-        assert app.text('.prompt') == zd.replace('___', w) and app.page.locator('.grupa').count() == (1 if c else 0), zd
+        assert app.text('.prompt').strip() == zd.replace('___', w) and app.page.locator('.grupa').count() == (1 if c else 0), zd
         if c: assert app.page.locator('.grupa.' + c).count() == 1, zd
     app.go('cwicz/rodzaj'); assert app.js("[...document.querySelectorAll('.rodz [data-o]')].map(b=>b.dataset.o).join()") == 'der,die,das'
 

@@ -22,7 +22,7 @@
     wpisz:{n:'Wpisz',from:id=>sents(id).filter(x=>!target(x).includes(' ')),q:(box,x,end)=>{ const t=target(x);
       typed(box,`<p class="prompt">${esc(gap(x,'___'))}</p><p class="muted">${esc(x.pl)}</p>`,[t],(r,i)=>box._miss?end(r,i):end(r===true,r===true?'':`<p>Poprawnie: <b>${esc(t)}</b></p>`),null,x.pl); }},
     uloz:{n:'Ułóż',from:id=>sents(id).filter(x=>{ const n=wordsOf(x).length; return n>=4&&n<=11&&!/—/.test(x.de); }),q:(box,x,end)=>{
-      const full=strip(x.de), ws=full.split(/\s+/); let left=shuffle(ws.map((w,i)=>({w,i}))), line=[];
+      const full=strip(x.de), ws=full.replace(/[.!?]$/,'').split(/\s+/); /* kropka zdradzałaby ostatnie słowo */ let left=shuffle(ws.map((w,i)=>({w,i}))), line=[];
       const draw=()=>{ box.innerHTML=`<p class="muted">Ułóż zdanie</p><p class="prompt">${esc(x.pl)}</p><div class="chips line">${line.map(c=>`<button data-r="${c.i}">${esc(c.w)}</button>`).join('')}</div><div class="chips">${left.map(c=>`<button data-a="${c.i}">${esc(c.w)}</button>`).join('')}</div><div class="row exact"><button class="btn primary" id="go" ${left.length?'disabled':''}>Sprawdź</button></div>`;
         $$('[data-a]',box).forEach(b=>b.onclick=()=>{ const c=left.find(z=>z.i==b.dataset.a); left=left.filter(z=>z!==c); line.push(c); draw(); });
         $$('[data-r]',box).forEach(b=>b.onclick=()=>{ const c=line.find(z=>z.i==b.dataset.r); line=line.filter(z=>z!==c); left.push(c); draw(); });
@@ -33,7 +33,7 @@
       const t=$('#ti'); t.focus();
       const run=()=>{ if(t.disabled) return; t.disabled=$('#go').disabled=true; const best=closest(t.value,x.res), ok=x.res.some(r=>same(t.value,r));
         end(ok,ok?'':modelHTML(best,t.value,best.m)); };
-      $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); run(); } }; }}
+      nieWiem(t,$('#go')); $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); run(); } }; }}
   };
   const keyOf=x=>x.de||x.task+x.src;
   const missOf_=({x})=>x.de?{de:strip(x.de),pl:x.pl}:{de:x.res[0],pl:x.task+': '+x.src};

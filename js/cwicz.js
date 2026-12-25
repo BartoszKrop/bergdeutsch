@@ -61,6 +61,8 @@
       `<div class="seg" id="cwm">${[['mix','Wszystko'],['art','Rodzajnik'],['end','Końcówka'],['free','Własne luki']].map(([k,t])=>`<button data-m="${k}" class="${CW.mode===k?'on':''}">${t}</button>`).join('')}</div>`+
       (c?`<div class="card" id="cwq"></div><p class="muted center">Dziś: ${CW.ok} z ${CW.done} · ${progressLine()}</p>`:`<div class="card"><p>Brak zdań do tego trybu. Dodaj własne zdania poniżej.</p></div>`)+
       `<p class="center"><a href="#/import">Import dialogów, pytań i tekstów</a></p><details class="card"><summary>Baza zdań (${bank().length}), dodaj własne</summary><p class="muted">Wklej zdania od Gemini lub z innych źródeł: jedna linia, niemieckie zdanie, potem „;” albo tabulator i polskie tłumaczenie. Luka z własnymi opcjami: <code>Gestern {war/bin/habe} ich im Kino.</code> (pierwsza opcja jest poprawna).</p><textarea id="bk" rows="5" aria-label="Własne zdania"></textarea><div class="row"><button class="btn primary" id="bkgo">Dodaj</button></div></details>`;
+    /* pula ma tysiące zdań, więc zamiast „1 z 1752” numer zadania z dzisiaj */
+    if(c){ $('.cnt').textContent='zadanie '+(CW.done+1); $('.exh .progress')?.classList.add('pusty'); }
     $$('#cwm [data-m]').forEach(b=>b.onclick=()=>{ CW.mode=b.dataset.m; render(); });
     $('#bkgo').onclick=()=>{ const add=parseBank($('#bk').value); if(!add.length) return toast('Nic nie dodano.'); S.bank=[...loc(),...add]; save(); syncPush&&syncPush(); CW.cands=null; toast('Dodano zdań: '+add.length); render(); };
     if(c) question(c);
@@ -78,7 +80,7 @@
     $('#cwq').innerHTML=`<p class="prompt" lang="de">${html}</p>${c.s.pl?`<p class="muted">${esc(c.s.pl)}</p>`:''}${c.s.w?mojeZnak(c.s.w):''}${S.hard?`<div class="row"><input id="cwin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące"></div><div class="row exact"><button class="btn primary" id="cwgo">Sprawdź</button></div>`:`<div class="chips" id="cwo">${shuffle([...new Set(opts)]).map(o=>`<button data-o="${esc(o)}">${esc(c.kind==='end'?'-'+o:c.kind==='free'?o:cap(o,up))}</button>`).join('')}</div>`}`;
     dsw($('#cwq'),()=>question(c));
     const hardGo=()=>{ const inp=$('#cwin'); if(!inp||inp.disabled) return; inp.disabled=true; $('#cwgo').disabled=true; handle({dataset:{o:inp.value.trim().toLowerCase().replace(/^-/,'')},classList:inp.classList,fake:1}); };
-    if(S.hard){ $('#cwgo').onclick=hardGo; $('#cwin').onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();hardGo();} }; $('#cwin').focus(); }
+    if(S.hard){ $('#cwgo').onclick=hardGo; $('#cwin').onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();hardGo();} }; nieWiem($('#cwin'),$('#cwgo')); $('#cwin').focus(); }
     const handle=b=>{
       if($('#fb')) return; const good=b.dataset.o===(b.fake?ans.toLowerCase():ans); CW.done++; if(good){ CW.ok++; if(c.s.w) zZadania(c.s.w); track(1); S.cwSeen=[...(S.cwSeen||[]),key(c)]; save(); } else CW.skip.add(key(c));
       $$('#cwo button').forEach(x=>{ x.disabled=true; if(x.dataset.o===ans) x.classList.add('right'); });

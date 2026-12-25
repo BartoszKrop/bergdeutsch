@@ -199,12 +199,15 @@ function numberTask(){
   if(k===5){ const n=[...Array(3)].map(()=>rnd(10,99)); return {label:'Numer telefonu',text:`Meine Nummer ist null sieben neun, ${n.join(', ')}.`,answers:['079'+n.join(''),'079 '+n.join(' ')],hint:'same cyfry'}; }
   const g=rnd(1,30), n=rnd(1,9); return {label:'Przystanek i linia',text:`Nehmen Sie die Linie ${g} von Gleis ${n}.`,answers:[`${g} ${n}`],hint:'linia i tor, np. 11 3'};
 }
+/* 764 → siebenhundertvierundsechzig; inne teksty bez zmian */
+function slownie(t){ if(!/^\d{1,6}$/.test(t)) return t; const E=['','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'], D=['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+  const f=n=>n>=1000?f(Math.floor(n/1000))+'tausend'+f(n%1000):n>=100?E[Math.floor(n/100)]+'hundert'+f(n%100):n<20?E[n]:(n%10?E[n%10]+'und':'')+D[Math.floor(n/10)]; const n=+t; return n?f(n)+(n%100===1?'s':''):'null'; }
 const vNumbers=()=>{
   quizRun({title:'Liczby ze słuchu',back:'start',items:[...Array(10)].map(numberTask),render:(box,x,end)=>{
-    box.innerHTML=`<p class="prompt">${x.label}</p><div class="row"><button class="btn" data-say="${esc(x.text)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(x.text)}" data-slow="1">Wolno</button></div><input id="ni" inputmode="text" autocomplete="off" placeholder="${x.hint}"><button class="btn primary" id="go">Sprawdź</button>`;
-    speak(x.text); const i=$('#ni'); i.focus();
+    box.innerHTML=`<p class="prompt">${x.label}</p><div class="row"><button class="btn" data-say="${esc(x.text)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(x.text)}" data-slow="1">Wolno</button></div><input id="ni" inputmode="text" autocomplete="off" placeholder="${x.hint}"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
+    speak(x.text); const i=$('#ni'); i.focus(); nieWiem(i,$('#go'));
     const norm=s=>s.trim().replace(',','.').replace(/\./g,':').replace(/[\s/]+/g,' ').replace(/^0/,'');
-    const run=()=>{ if($('#go').disabled) return; $('#go').disabled=i.disabled=true; end(x.answers.some(a=>norm(a)===norm(i.value)),`<p>Poprawnie: <b>${esc(x.answers[0])}</b><br><span class="muted">${esc(x.text)}</span></p>`); };
+    const run=()=>{ if($('#go').disabled) return; $('#go').disabled=i.disabled=true; end(x.answers.some(a=>norm(a)===norm(i.value)),`<p>Poprawnie: <b>${esc(x.answers[0])}</b>${say(x.text)}${slownie(x.text)!==x.answers[0]?`<br><span class="muted">${esc(slownie(x.text))}</span>`:''}</p>`); };
     $('#go').onclick=run; i.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();run();} };
   }});
 };
