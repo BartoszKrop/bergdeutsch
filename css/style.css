@@ -9,11 +9,11 @@ body{color:var(--ink);font:1rem/1.55 Figtree,system-ui,-apple-system,"Segoe UI",
 a{color:var(--acc);text-decoration:none}
 h1{line-height:1.2;letter-spacing:-.02em}h2{font-size:1.08rem;margin:4px 0 10px}h3{font-size:1rem}
 [hidden]{display:none!important}
-/* @@CSS-HEADER: górny pasek (#top), pasek celu #goaltrack */
+/* @@CSS-HEADER: górny pasek (#top) */
 #top{position:sticky;top:0;z-index:5;color:var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
 .logo{color:var(--ink);font-weight:700;font-size:1.1rem;display:flex;gap:8px;align-items:center}.logo svg{width:28px;height:28px}
 .hud{display:flex}
-#goaltrack{position:absolute;left:0;right:0;bottom:0;height:3px}#goalbar{display:block;height:100%;background:var(--warm);width:0;transition:width .4s}
+
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));scrollbar-width:none}
 #nav a{flex:1 0 76px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);font-size:.68rem;padding:6px 4px;border-radius:10px;white-space:nowrap}
 #nav a.on{color:var(--acc)}#nav svg{width:22px;height:22px}
@@ -177,9 +177,9 @@ table th{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 .seg a{flex:0 0 auto;color:var(--ink);font-size:.9rem;padding:7px 12px;border-radius:9px;white-space:nowrap}.seg a.on{background:var(--card);font-weight:700}
 .checks{list-style:none;padding:0!important}
 .row.between{justify-content:space-between}
-#goaltrack.goalflash{animation:goalflash .9s ease-out}
+#avatar.goalflash{animation:goalflash .9s ease-out}
 @keyframes goalflash{30%{background:var(--warm);height:7px}}
-@media(prefers-reduced-motion:reduce){#goaltrack.goalflash{animation:none}}
+@media(prefers-reduced-motion:reduce){#avatar.goalflash{animation:none}}
 
 .chip{border:1px solid var(--line,#8884);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 
@@ -430,12 +430,11 @@ body{--sec:var(--mut)}
 .wdays{display:flex;gap:10px;text-align:center;font-size:.8rem;color:var(--mut);margin-top:6px}.wdays span{flex:1}.wdays b{display:block;color:var(--ink)}.wdays .now{color:var(--acc)}
 .fin .ph,.ph:empty{margin:0}.fin h1{margin-bottom:6px}.missed h2{margin-bottom:2px}
 /* swobodny tryb: bez serii, celu i paska postępu dnia */
-body[data-mode=sgh] .hud>span,body[data-mode=sgh] #goaltrack{display:none}
 .nextrow .btn{flex:1 1 140px}
 .card.center>p+.btn,.muted+details.card{margin-top:12px}
 .seg.pile{margin:0 0 12px}
 /* powtórka działu gramatyki */
-.drill .row .btn{flex:1 1 40%;padding-left:8px;padding-right:8px}
+
 /* Randka: dłuższe odpowiedzi jedna pod drugą */
 .opts.odp{grid-template-columns:1fr}.opts.odp .btn{text-align:left;white-space:normal}
 
@@ -508,7 +507,7 @@ body:has(.ph.fi) #undo{position:absolute;left:50%;transform:translateX(-50%);z-i
   .ph:not(.exh) p{font-size:.92rem;line-height:1.5;min-width:0}.phk>p{display:none}.phd{display:block;color:var(--mut);font-size:.95rem;margin:4px 6px 14px}
 }
 /* cel dnia i serię na starcie pokazuje arkusz; pasek pod nagłówkiem błyska tylko w chwili zrobienia celu */
-body:has(.dzis) .hud>span{display:none}#goaltrack:not(.goalflash){opacity:0}
+
 body:has(#view .ph.exh) main .prompt{font-size:1.7rem;font-weight:700;line-height:1.35;letter-spacing:-.015em}
 /* wynik na kolorowej karcie tuż pod zadaniem, „Zgłoś błąd” pod wynikiem */
 body:has(#view .ph.exh) .fb{border:0;border-radius:22px;background:color-mix(in srgb,var(--acc) 10%,var(--card));padding:16px 18px;margin:0 0 12px}body:has(#view .ph.exh) .fb.fb-ok{background:var(--okbg)}body:has(#view .ph.exh) .fb.fb-bad{background:var(--badbg)}body:has(#view .ph.exh) .fb.fb-almost{background:color-mix(in srgb,#d99a00 16%,var(--card))}
@@ -656,7 +655,6 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
 /* gramatyka: gwiazdka „ulubione” przy dziale */
 .toc:not(.plain) li{display:flex;align-items:center;gap:8px}.toc:not(.plain) li>a:first-child{flex:1;min-width:0}
 .gstar{background:none;border:0;min-width:44px;min-height:44px;font-size:22px;line-height:1;color:var(--mut);cursor:pointer;vertical-align:middle}.gstar.on{color:#9a6a00}[data-theme=dark] .gstar.on{color:#f0c040}
-.toc .gcw{display:inline-flex;align-items:center;min-height:44px;width:auto;flex:none;border-bottom:1px solid var(--line)}
 .card.lead .foldery+h2{margin-top:6px}
 .toc a span.gprz{font-size:1rem;line-height:1.45}.gprz i{font-style:normal;font-weight:700;color:var(--warm)}.gprz i.g-m{color:var(--m)}.gprz i.g-f{color:var(--f)}.gprz i.g-n{color:var(--n)}
 /* @@CSS-GRAM: gramatyka bez ramek i kafelków, małe przyciski, „Ćwicz” w nagłówku działu */
@@ -666,10 +664,9 @@ body[data-mode=sgh] article.komp~.card.lead{background:none;border:0}
 .card.zset{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0;margin:0}
 .card.zset:last-of-type{margin-bottom:14px}
 .gbar{display:flex;align-items:center;gap:8px;margin:0 0 4px}.gbar h2{flex:1;min-width:0;margin:0}
-.gsm,.gcta{position:relative;display:inline-flex;align-items:center;flex:none;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
-.gsm::after,.gcta::after{content:"";position:absolute;inset:-6px -2px}
+.gsm{position:relative;display:inline-flex;align-items:center;flex:none;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
+.gsm::after{content:"";position:absolute;inset:-6px -2px}
 .gsm{min-height:44px;padding:0 12px;font-size:.8rem;border:1px solid var(--line);color:var(--ink);background:var(--card)}.gsm.main{border-color:var(--acc);color:var(--acc)}
-.gcta{min-height:44px;padding:0 18px;font-size:.92rem;border:2px solid var(--acc);color:var(--acc);background:var(--card)}
 .msg details>summary{padding:10px 0;margin:-6px 0 -8px;min-height:44px;color:var(--acc);list-style:none}.msg details>summary::-webkit-details-marker{display:none}.gline{display:flex;align-items:center;gap:8px}.ph .gline p{flex:1;min-width:0;margin:0}.gline:not(:has(p)){margin-top:6px}
 @media(max-width:959px){#ulub .toc,#toc{border:0;border-radius:0;background:none}#ulub .toc a:first-child,#toc a:first-child{padding-left:0}#toc li.muted{padding-left:0}}
 details.card details>summary{padding:10px 0;min-height:44px}.words li.phgroup{grid-column:1/-1}.words li.phgroup h2{font-size:1rem;margin:6px 0 0}
@@ -681,7 +678,6 @@ details.card details>summary{padding:10px 0;min-height:44px}.words li.phgroup{gr
 /* @@CSS-MOJE: zaznaczanie wielu słówek, nowy folder w miejscu */
 .zazn{min-height:44px;padding:6px 14px}.zw{display:flex;gap:12px;align-items:center;flex:1;margin:0;min-height:48px;cursor:pointer}.zw input{width:22px;height:22px}
 #zbar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #0003}#zile{flex:1 0 55%;order:-2;font-weight:600}#zkon{order:-1}#zbar .mini{min-height:44px;padding:6px 12px}#zbar select{flex:1 1 130px;width:auto;min-height:44px;margin:0;padding:6px 10px;font-size:.9rem}#zbar :disabled{opacity:.5}
-.nowyf{display:flex;align-items:center;gap:8px;margin:0 0 12px}.nowyf input{flex:1;min-width:0;margin:0}.nowyf .btn{margin:0!important;padding-left:12px;padding-right:12px}
 @media(min-width:960px){#zbar{bottom:16px}#zile{flex:0 0 auto;margin-right:auto}#zbar select{flex:0 1 220px}}
 /* postęp w taliach (Słabe punkty): cały wiersz jest odnośnikiem */
 .wtal{display:block;color:inherit;padding:10px 0;min-height:44px}.wtal b{color:var(--acc);font-weight:500}.wtal .bar{margin-top:6px}
@@ -705,7 +701,7 @@ html{overflow-x:clip}
   #pop:not([hidden]),#snack{animation:wjazd .24s cubic-bezier(.2,.8,.2,1)}#login{animation:fadein .2s}
   .grades{animation:fadein .2s .12s backwards}
   details[open]>:not(summary){animation:fadein .22s}
-  .progress i,#goalbar{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .progress i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
 }
 @keyframes puls{from{transform:scale(.88)}}
 @keyframes drgnij{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
@@ -738,7 +734,6 @@ details[open]:not(.menu-more,.exmenu,.msg details)>summary:not(.gtile)::after{tr
 .words .acts .mini{border:0;background:none;color:var(--mut);padding:0;display:grid;place-items:center;border-radius:12px}.words .acts svg{width:21px;height:21px}.words .acts{gap:0;flex-wrap:nowrap}
 .words .star.on{color:var(--warm)}.words .star.on svg{fill:currentColor}.words em:not(.tag){font-style:normal;display:inline-block}
 .obv.mini{border:0;color:var(--acc);padding:4px 6px}
-.gcw.mini{border-radius:99px;padding:4px 16px;border:1px solid var(--line)}
 @media(max-width:959px){
   body:not([data-mode=sgh]) :is(.list,.words,.toc):not(.card *){border:0;border-radius:0;background:none;margin:6px 0 14px;overflow:visible}
   body:not([data-mode=sgh]) .list>.tile{padding:8px 6px;min-height:62px}body:not([data-mode=sgh]) .words:not(.card *) li{padding-left:6px;padding-right:0}body:not([data-mode=sgh]) .decks.list{padding:0 6px}
@@ -774,3 +769,46 @@ body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:8
 /* kropki znajomości na fiszce */
 .znasz{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}.znasz i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--mut) 28%,var(--card))}.znasz i.on{background:var(--ok)}
 @media(min-width:960px){.gwiazdy{inset:0 0 40% calc(var(--pad) + 230px)}}
+/* @@CSS-ARKUSZ: arkusz od dołu (js/arkusz.js); stoi nad klawiaturą (--kb) i paskiem umlautów */
+#ark{position:fixed;inset:0;z-index:18;display:flex;align-items:flex-end;justify-content:center;background:#0b1a2a73;padding-bottom:var(--kb,0px);animation:fadein .16s}
+.zarkuszem{overflow:hidden}.szybko .arkb{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+.arkb{width:100%;max-width:560px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));animation:arkw .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes arkw{from{transform:translateY(40px)}}@media(prefers-reduced-motion:reduce){#ark,.arkb{animation:none}}
+.arkb header{display:flex;align-items:center;gap:8px;margin:0 -8px 6px 0}.arkb header h2{flex:1;margin:0;font-size:1.15rem}.arkb header .mini{border:0;color:var(--acc);font-size:.95rem}
+.arkx{width:44px;height:44px;padding:11px;border:0;background:none;color:var(--mut);cursor:pointer}.arkx svg{display:block;width:22px;height:22px}
+.szybko .dform{margin:4px 0 8px;flex-wrap:wrap}.szybko .dform input{flex:1 1 0}
+/* podpowiedzi zajmują to samo miejsce co lista pod polem, więc pole nie skacze */
+.szybko .arkt{position:relative}.szybko #dpod{top:calc(100% + 4px);max-height:236px;box-shadow:none;border-radius:14px}
+.arkl{height:240px;overflow:auto;overscroll-behavior:contain}.arkl .words{border:0;background:none;margin:0!important}.arkl .words li.muted{border:0;padding:14px 4px}
+@media(max-height:760px){.arkl{height:190px}.szybko #dpod{max-height:186px}}
+.dsel{display:flex;align-items:center;gap:10px;margin:8px 0 0;color:var(--mut)}.dsel select{flex:1;margin:0}
+@media(min-width:960px){#ark{align-items:center;padding-left:var(--sb,220px)}.arkb,.szybko .arkb{border-radius:20px;max-width:520px;padding:16px 24px 22px}}
+/* nowy folder */
+.nowyf{display:grid;gap:14px;margin:4px 0 0}.nowyf .teczka{width:min(210px,60%);min-height:84px;margin:8px auto 4px;padding:10px 14px;flex-direction:column;align-items:flex-start;justify-content:flex-end;border:0;border-radius:13px;gap:0;background:color-mix(in srgb,var(--t) 15%,var(--card))}.nowyf .teczka::before{display:block}.nowyf .teczka span{margin:0}
+.nowyf input,.nowyf .btn{margin:0!important}.kolory{display:flex;justify-content:center;gap:10px}
+.t0{--t:#1666a8}.t1{--t:#1f7480}.t2{--t:#c2683d}.t3{--t:#7d8230}
+body[data-mode=sgh] .kolory{display:none}.kolory button{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);background:var(--t);cursor:pointer}.kolory button[aria-pressed=true]{box-shadow:0 0 0 2px var(--t)}
+.kropka{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--t);margin-right:8px}.foldery .mini.on .kropka{background:currentColor}.foldery .nowy{border-style:dashed;color:var(--acc);font-weight:600}
+/* @@CSS-KOLKO: cel dnia jako kółko wokół inicjału */
+@property --p{syntax:'<percentage>';inherits:true;initial-value:0%}
+#avatar{padding:3px;background:conic-gradient(var(--warm) var(--p,0%),color-mix(in srgb,var(--mut) 30%,transparent) 0) content-box!important;transition:--p .5s}#avatar.pelne{--warm:var(--ok)}
+#avatar span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 2px var(--card)}
+body[data-mode=sgh] #avatar{background:none!important}
+.dzienk{display:flex;align-items:center;gap:18px;margin:6px 0 14px}.dzienk p{margin:0 0 4px}
+.kolko{flex:none;display:grid;place-content:center;text-align:center;width:92px;height:92px;border-radius:50%;line-height:1.15;background:radial-gradient(closest-side,var(--card) 82%,transparent 84%),conic-gradient(var(--warm) var(--p),color-mix(in srgb,var(--mut) 22%,var(--card)) 0)}.kolko.pelne{--warm:var(--ok)}.kolko b{font-size:1.5rem}.kolko small{color:var(--mut)}
+#ark .list{margin:0;border:0;background:none;border-radius:0}
+/* gramatyka: znaczek ćwiczenia obok gwiazdki, ćwiczenia nad tekstem, poziomy na spisie */
+.toc li>a.gcw{flex:none!important;width:44px;height:44px;padding:11px;color:var(--acc);display:block}.gcw svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.toc:not(.plain) li{gap:0}.toc li.poz{grid-column:1/-1;border:0!important;padding:18px 0 2px!important}.toc li.poz h2{margin:0;font-size:.95rem;font-weight:700;color:var(--mut)}
+.drill{margin:0 0 14px}.drill>.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px}.drill>.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.dtypy{display:flex;flex-wrap:wrap;gap:8px}.dtypy .mini{border-radius:99px;padding:4px 14px;font-size:.92rem;background:var(--card)}
+.skrot.card{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;margin-top:0;margin-bottom:22px}.skrot>summary{font-weight:650;min-height:28px;cursor:pointer}
+@media(max-width:959px){.drill>.btn{display:flex;width:100%}}
+#view>.skrot.card{padding:12px 8px;margin-bottom:22px}@media(min-width:1200px){#view>.jump~.skrot.card{margin-right:276px}}
+/* @@CSS-GLOWA: wykres słówek w głowie */
+.gteraz{margin:0 0 6px}.gteraz b{font-size:1.7rem;font-variant-numeric:tabular-nums}.gteraz span{color:var(--mut)}
+.gwyk{position:relative;height:170px;border-bottom:1px solid var(--line);touch-action:pan-y;cursor:crosshair}.gwyk svg{display:block;width:100%;height:100%;overflow:visible}
+.gwyk :is(polyline,line){fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.gwyk .przed{stroke:var(--mut);stroke-dasharray:2 6}.gwyk .cel{stroke:var(--warm);stroke-dasharray:7 5}.gwyk polygon{fill:color-mix(in srgb,var(--acc) 12%,transparent)}
+.gcel{position:absolute;left:0;transform:translateY(-100%);font-size:.84rem;color:var(--mut);padding-bottom:3px}
+.gdot{position:absolute;width:10px;height:10px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);border:2px solid var(--card);box-sizing:content-box}.gkur{position:absolute;top:0;bottom:0;width:1px;background:var(--mut);opacity:.5}
+.gos{display:flex;justify-content:space-between;margin:4px 0 10px;font-size:.84rem;color:var(--mut)}.gcelu{display:flex;align-items:center;gap:10px}.gcelu input{width:110px;margin:0}

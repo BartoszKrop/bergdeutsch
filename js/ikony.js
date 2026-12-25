@@ -25,7 +25,7 @@ const IC={
   gap:'M3 18h18M4 12h3M17 12h3M10 7h4v6h-4z', split:'M12 21v-8M12 13L5 4M12 13l7-9M5 9V4h5M19 9V4h-5', table:'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14', plus:'M12 5v14M5 12h14', edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   trophy:'M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 15v5M8 20h8', ban:'M12 3a9 9 0 100 18 9 9 0 000-18zM6 6l12 12',
   list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01', mail:'M3 6h18v13H3zM3 7l9 7 9-7', doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
-  folder:'M3 6h7l2 2h9v11H3z', swap:'M4 8h14l-3-3M20 16H6l3 3', sos:'M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6zM12 8v5M12 16v.5', letters:'M3 18L8 6l5 12M5 14h6M18.5 11a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM22 11v7', repeat:'M5 9a7 7 0 0112-3l2 2M19 4v4h-4M19 15a7 7 0 01-12 3l-2-2M5 20v-4h4', flag:'M6 21V4h12l-2 4 2 4H6'
+  folder:'M3 6h7l2 2h9v11H3z', swap:'M4 8h14l-3-3M20 16H6l3 3', sos:'M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6zM12 8v5M12 16v.5', letters:'M3 18L8 6l5 12M5 14h6M18.5 11a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM22 11v7', slupki:'M4 20V10M10 20V4M16 20v-7M22 20H2', osoba:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6', hantle:'M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10', repeat:'M5 9a7 7 0 0112-3l2 2M19 4v4h-4M19 15a7 7 0 01-12 3l-2-2M5 20v-4h4', flag:'M6 21V4h12l-2 4 2 4H6'
 };
 const ICON_OF={
   /* talie */
@@ -35,6 +35,7 @@ const ICON_OF={
   /* ćwiczenia */
   luki:'gap',szyk:'blocks',rodzaj:'cards',pary:'pairs',pisz:'pen',trenn:'split',odmiana:'table',przypadki:'table',zbuduj:'plus',wstaw:'chat',
   /* gry */
+  wyniki:'slupki',profil:'osoba',
   laczenie:'pairs',pojedynek:'versus',bomba:'bomb',przetrwanie:'heart',sprint:'timer',wyscig:'blocks',liczby1v1:'hash',pary1v1:'pairs',tabu:'ban',czolo:'people',kategorie:'list',wisielec:'letters',skad:'pin',turniej:'trophy',
   /* symulacje */
   nachbar:'people',bar:'glass',bus2:'bus',dozent:'cap',piste2:'snow',coop:'bag',gemeinde:'doc',arzt2:'health',wg2:'home',verleih:'snow',date2:'heart',zug2:'bus',

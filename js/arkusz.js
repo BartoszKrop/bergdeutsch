@@ -1,0 +1,23 @@
+'use strict';
+/* @@ARKUSZ: arkusz wysuwany od dołu (na komputerze okienko na środku) nad bieżącym ekranem, bez zmiany adresu.
+   arkusz(tytuł, html, {po, link}) → {el, zamknij}; po(trasa) po zamknięciu (trasa = zamknęła go zmiana ekranu), link = html obok tytułu. Zamyka go tło, ×, Esc, gest „wstecz” i zmiana ekranu. */
+let ARKUSZ=null;
+function arkusz(tytul,html,{po,link='',cls=''}={}){
+  ARKUSZ?.zamknij();
+  const skad=document.activeElement, el=document.createElement('div'); el.id='ark'; el.className=cls;
+  el.innerHTML=`<div class="arkb" role="dialog" aria-modal="true" aria-label="${esc(tytul)}"><header><h2>${esc(tytul)}</h2>${link}<button type="button" class="arkx" aria-label="Zamknij">${icon('M6 6l12 12M18 6L6 18')}</button></header><div class="arkt">${html}</div></div>`;
+  let cw=null, jest=true;
+  const zamknij=trasa=>{ if(!jest) return; jest=false; ARKUSZ=null; cw?.destroy(); el.remove(); document.documentElement.classList.remove('zarkuszem'); if(skad?.isConnected) skad.focus?.({preventScroll:true}); po?.(trasa===true); };
+  try{ if(window.CloseWatcher){ cw=new CloseWatcher(); cw.onclose=()=>zamknij(); } }catch(e){ cw=null; }
+  /* skróty ćwiczenia pod spodem nie reagują na pisanie w arkuszu; Tab zostaje w środku */
+  el.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Escape'&&!e.defaultPrevented){ e.preventDefault(); return zamknij(); }
+    if(e.key!=='Tab') return; const f=$$('button,a[href],input,select',el).filter(x=>!x.disabled&&x.offsetParent), a=f[0], z=f.at(-1);
+    if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } });
+  el.onclick=e=>{ if(e.target===el||e.target.closest('.arkx')) zamknij(); };
+  /* dotknięcie nagłówka nie zabiera fokusu polu: klawiatura by się schowała i arkusz uciekł spod palca */
+  $('header',el).onpointerdown=$('header',el).onmousedown=e=>e.preventDefault();
+  document.body.append(el); document.documentElement.classList.add('zarkuszem'); $('.arkx',el).focus({preventScroll:true});
+  return ARKUSZ={el,zamknij,hash:location.hash};
+}
+/* odświeżenie tego samego ekranu w tle nie zamyka arkusza */
+on('route',()=>{ if(ARKUSZ&&ARKUSZ.hash!==location.hash) ARKUSZ.zamknij(true); });

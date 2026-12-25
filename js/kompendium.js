@@ -5,6 +5,12 @@ const CH=KOMPENDIUM.split('\n=== ').slice(1).map(block=>{
   const [first,...body]=block.split('\n'), [id,title,short,links]=first.split('|');
   return {id,title,short,links:(links||'').split(';').filter(Boolean).map(l=>l.split('>')),body};
 });
+/* @@GRAM-KOLEJNOSC: spis od najtrudniejszych; ta sama kolejność obowiązuje w „Dalej” */
+const POZIOMY=[['Najtrudniejsze',['przymiotnik','przypadki','przyimki','rekcja','szyk','zlozone','wzgledne']],['Średnie',['tryby','bierna','przeszlosc','bezokolicznik','rzeczownik','zaimki','styl']],['Łatwiejsze',['partykuly','czasownik','modalne','przeczenie','liczby','szwajcaria']]];
+const KOLEJ=POZIOMY.flatMap(([,l])=>l), miejsce=c=>{ const i=KOLEJ.indexOf(c.id); return i<0?99:i; }; CH.sort((a,b)=>miejsce(a)-miejsce(b));
+/* @@GRAM-LEKCJE: dawne krótkie lekcje (data/grammar.js) są w działach: „W skrócie” na górze i sprawdzian wśród ćwiczeń */
+const LEKCJA={ende:'szyk',perfekt:'przeszlosc',trenn:'czasownik',kasus:'przypadki',konj:'tryby',partikel:'partykuly',adj:'przymiotnik',ktora:'liczby'}, lekcjaDla=ch=>GRAMMAR.find(g=>LEKCJA[g.id]===ch.id);
+const trasaCw=c=>`#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}`;
 window.CHAPTERS=CH;
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 /* kolory: kolumna rodzaju (m/f/n/mn.) barwi tekst, nazwa przypadku barwi tło */
@@ -68,32 +74,36 @@ const PRZYKLAD={szyk:'Heute [gehe] ich ins Kino.',
   styl:'eine Entscheidung [treffen]',
   szwajcaria:'[Strasse] statt Straße, [Velo] statt Fahrrad'};
 const przyklad=c=>c.id==='rzeczownik'?'<i class="g-m">der</i> Tisch, <i class="g-f">die</i> Tasche, <i class="g-n">das</i> Buch':PRZYKLAD[c.id]?esc(PRZYKLAD[c.id]).replace(/\[(.+?)\]/g,'<i>$1</i>'):'';
-const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b>${przyklad(c)?`<span class="gprz" lang="de">${przyklad(c)}</span>`:`<span>${esc(c.short)}</span>`}</a>${on?`<a class="mini gcw" href="#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`:''}${gwiazdka(c,on)}</li>`;
+const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b>${przyklad(c)?`<span class="gprz" lang="de">${przyklad(c)}</span>`:`<span>${esc(c.short)}</span>`}</a><a class="gcw" href="${trasaCw(c)}" aria-label="Ćwicz: ${esc(c.title)}" title="Ćwicz">${svgIc('hantle')}</a>${gwiazdka(c,on)}</li>`;
 function index(){
   view.innerHTML=head('Gramatyka','Czytasz, a potem ćwiczysz.')+
-    `<div class="gbar"><h2 class="deckh" id="ulubh">Ulubione</h2><a class="gsm main" href="#/gramatyka/cwicz">Ćwicz zdania</a></div><div id="ulub"></div><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>
-    <section class="card gplain"><h2>Krótkie lekcje ze sprawdzianem</h2><ul class="toc plain">${GRAMMAR.map(g=>`<li><a href="#/gramatyka/${g.id}"><b>${esc(g.title)}</b><span>${S.checks['g:'+g.id]?'zaliczone':esc(g.short)}</span></a></li>`).join('')}</ul></section>`;
+    `<div class="gbar"><h2 class="deckh" id="ulubh">Ulubione</h2><a class="gsm main" href="#/gramatyka/cwicz">Ćwicz zdania</a></div><div id="ulub"></div><input id="gq" type="search" placeholder="Szukaj, np. weil, Dativ, Perfekt" aria-label="Szukaj w gramatyce"><ul class="toc" id="toc"></ul>`;
   const draw=()=>{ const q=fold($('#gq').value.trim()), f=ulubione(), hits=CH.filter(c=>q?hay(c).includes(q):!f.includes(c.id));
     $('#ulubh').style.visibility=!q&&f.length?'':'hidden';
     $('#ulub').innerHTML=!q&&f.length?`<ul class="toc fav">${CH.filter(c=>f.includes(c.id)).map(c=>wiersz(c,true)).join('')}</ul>`:'';
-    $('#toc').innerHTML=hits.map(c=>wiersz(c,f.includes(c.id))).join('')||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>';
+    $('#toc').innerHTML=(q?hits.map(c=>wiersz(c,f.includes(c.id))).join(''):POZIOMY.map(([n,l])=>{ const w=hits.filter(c=>l.includes(c.id)); return w.length?`<li class="poz"><h2>${n}</h2></li>`+w.map(c=>wiersz(c,false)).join(''):''; }).join(''))||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>';
     $$('[data-fav]').forEach(b=>b.onclick=()=>{ przelacz(b.dataset.fav); draw(); }); };
   $('#gq').oninput=draw; draw();
 }
 function chapter(ch){
-  const secs=sections(ch), i=CH.indexOf(ch), prev=CH[i-1], next=CH[i+1], named=secs.map((s,n)=>[s,n]).filter(([s])=>s.title);
+  const secs=sections(ch), g=lekcjaDla(ch), T=chapterDrill.TYPES, i=CH.indexOf(ch), prev=CH[i-1], next=CH[i+1], named=secs.map((s,n)=>[s,n]).filter(([s])=>s.title);
   view.innerHTML=head(ch.title,ch.short,'gramatyka')+
     (named.length>2?`<nav class="jump" aria-label="Spis działu">${named.map(([s,n])=>`<button class="mini" data-j="${n}">${esc(s.title)}</button>`).join('')}</nav>`:'')+
+    /* @@GRAM-CWICZENIA: wszystkie zadania działu w jednym miejscu, nad tekstem */
+    `<section class="drill"><a class="btn primary" href="${trasaCw(ch)}">${svgIc('hantle')}Ćwicz ten dział</a><div class="dtypy">${ch.id==='przymiotnik'?`<a class="mini" href="#/gramatyka/${ch.id}/powtorka">Wymieszane</a>`:''}${Object.entries(T).map(([k,t])=>t.from(ch.id).length>=3?`<a class="mini" href="#/gramatyka/${ch.id}/powtorka/${k}">${t.n}</a>`:'').join('')}${g?`<a class="mini" href="#/gramatyka/${ch.id}/sprawdzian">Sprawdzian${S.checks['g:'+g.id]?' ✓':''}</a>`:''}${ch.links.filter(([,r])=>!r.startsWith('gramatyka/')).map(([n,r])=>`<a class="mini" href="#/${r}">${esc(n)}</a>`).join('')}</div></section>`+
+    (g?`<details class="card prose skrot"><summary>W skrócie</summary>${g.body}</details>`:'')+
     `<article class="card prose komp">${secs.map((s,n)=>`<section id="s${n}">${s.title?`<h2>${esc(s.title)}</h2>`:''}${s.html}</section>`).join('')}</article>
-    ${ch.links.length?`<section class="card"><h2>Przećwicz</h2><div class="row">${ch.links.map(([n,r])=>`<a class="btn" href="#/${r}">${esc(n)}</a>`).join('')}</div></section>`:''}
+    <a class="btn wide" href="${trasaCw(ch)}">Ćwicz ten dział</a>
     <div class="row between">${prev?`<a class="btn" href="#/gramatyka/${prev.id}">Wstecz: ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#/gramatyka/${next.id}">Dalej: ${esc(next.title)}</a>`:''}</div>`;
-  /* @@GRAM-HEAD: „Ćwicz” i gwiazdka w jednej linii z podtytułem działu */
+  /* @@GRAM-HEAD: gwiazdka w jednej linii z podtytułem działu */
   const sub=$('.ph p'), line=document.createElement('div'); line.className='gline'; (sub||$('.ph h1')).after(line); if(sub) line.append(sub);
-  line.insertAdjacentHTML('beforeend',`<a class="gcta" href="#/gramatyka/${ch.id}/${ch.id==='przymiotnik'?'trening':'powtorka'}">Ćwicz</a>`);
   const star=()=>{ const on=ulubione().includes(ch.id); $('.ph .gstar')?.remove(); line.insertAdjacentHTML('beforeend',gwiazdka(ch,on)); $('.ph .gstar').onclick=()=>{ przelacz(ch.id); star(); }; };
   star();
   $$('[data-j]').forEach(b=>b.onclick=()=>$('#s'+b.dataset.j).scrollIntoView({block:'start'}));
 }
-const lesson=ROUTES.gramatyka;
-ROUTES.gramatyka=id=>{ const ch=CH.find(c=>c.id===id); if(ch) return chapter(ch); if(GRAMMAR.some(g=>g.id===id)) return lesson(id); index(); };
+const sprawdzian=ch=>{ const g=lekcjaDla(ch); let good=0; quizRun({title:'Sprawdzian: '+ch.title,back:'gramatyka/'+ch.id,items:g.quiz,render:(box,[q,a,opts],end)=>
+  choice(box,`<p class="prompt">${esc(q)}</p>`,opts,a,ok=>{ if(ok&&++good===g.quiz.length){ S.checks['g:'+g.id]=true; save(); } end(ok); })}); };
+ROUTES.gramatyka=(id,a)=>{ const ch=CH.find(c=>c.id===id); if(ch) return a==='sprawdzian'&&lekcjaDla(ch)?sprawdzian(ch):chapter(ch);
+  /* dawne adresy lekcji */
+  if(LEKCJA[id]) return location.replace('#/gramatyka/'+LEKCJA[id]); index(); };
 })();

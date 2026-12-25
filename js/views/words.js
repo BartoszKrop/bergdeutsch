@@ -32,12 +32,12 @@ const vSlowka=(id)=>{
   view.innerHTML=head('Słówka','Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
   pileSeg()+(due=>`<section class="card lead powt"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
   <div class="row decktop">${due?`<a class="btn primary" href="#/fiszki/due">Powtarzaj</a>`:''}<a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe słówka</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
-  <h2 class="deckh">Moje foldery</h2><div class="teczki">${[{id:'my',name:'Moje słówka'},...moje].map((d,i)=>`<a class="teczka t${i%4}" href="#/slowka/${esc(d.id)}">${svgIc('folder')}<b>${esc(d.name)}</b><span>${ileCzego(deckWords(d.id).length,['słówko','słówka','słówek'])}</span></a>`).join('')}<button class="teczka nowa" id="newf">+ Nowy folder</button></div>
+  <h2 class="deckh">Moje foldery</h2><div class="teczki">${[{id:'my',name:'Moje słówka'},...moje].map((d,i)=>`<a class="teczka t${d.id==='my'?0:folderKol(d.id.slice(2))}" href="#/slowka/${esc(d.id)}">${svgIc('folder')}<b>${esc(d.name)}</b><span>${ileCzego(deckWords(d.id).length,['słówko','słówka','słówek'])}</span></a>`).join('')}<button class="teczka nowa" id="newf">+ Nowy folder</button></div>
 `+
   `<div class="list"><a class="tile" href="#/slowka/tematy"><span class="ti">${svgIc('cards')}</span><div><h3>${p==='biz'?'Talie biznesowe':'Gotowe tematy'}</h3><p>${ileCzego(decks.length,['temat','tematy','tematów'])}${busy.length?`, w trakcie ${busy.length}`:''}${inne.length?' · słówka innych':''}</p></div></a></div>
   <input id="q" class="search" placeholder="Szukaj po polsku lub niemiecku…" aria-label="Szukaj"><ul class="words" id="found"></ul>`;
   CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&/^#\/slowka(\/tematy)?$/.test(location.hash)&&!$('#q')?.value) route(); }).catch(()=>{});
-  $('#newf').onclick=()=>nowyFolder($('.teczki'),f=>{ S.folder=f; save(); go('slowka/f:'+f); });
+  $('#newf').onclick=()=>nowyFolder(f=>{ S.folder=f; save(); go('slowka/f:'+f); });
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
     $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||`<li>Nic nie ma. <a href="#/dodaj/${encodeURIComponent(e.target.value.trim())}">Dodaj „${esc(e.target.value.trim())}”</a></li>`;};
 };
@@ -45,7 +45,7 @@ const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id), f=id.startsWith('f:')?id.slice(2):'', moja=id==='my'||!!f;
   view.innerHTML=head(d.name, ileCzego(ws.length,['słówko','słówka','słówek']),moja?'slowka':'slowka/tematy')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
+  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="edf">Zmień nazwę i kolor</button><button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
   (moja?`<a class="btn primary block" href="#/dodaj" id="szybko">+ Dodaj słówka</a>
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
   (moja&&ws.length?'<button class="mini zazn" id="zazn">Zaznacz</button>':'')+`<ul class="words" id="talia"></ul>`;
@@ -53,6 +53,7 @@ const vDeck=id=>{
   $('#qz').onclick=()=>{ const t=ws.filter(w=>w.de&&w.pl).map(w=>w.de+'\t'+w.pl).join('\n');
     if(!t) return toast('Ta talia jest pusta.');
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Skopiowane. W Quizlecie: Utwórz → Importuj i wklej.'),()=>prompt('Skopiuj:',t)); };
+  if($('#edf')) $('#edf').onclick=()=>nowyFolder(()=>route(),S.folders.find(x=>x.id===f));
   if($('#delf')) $('#delf').onclick=()=>{ if(confirm(`Usunąć folder „${d.name}”? Słówka zostaną w Moich słówkach.`)){ removeFolder(f); go('slowka'); } };
   if($('#szybko')) $('#szybko').onclick=()=>{ S.folder=f; save(); };
   {

@@ -277,14 +277,6 @@ const vDialogi=id=>{
 const GRAM_LEGEND=`<div class="card legend"><p><b>Kolory w całej apce</b></p>
   <p>Rodzaj (kolor tekstu): <b class="g-m">der</b> męski · <b class="g-f">die</b> żeński · <b class="g-n">das</b> nijaki · <b class="g-p">die</b> liczba mnoga</p>
   <p>Przypadek (kolor tła): <b class="c-nom">Nom</b> <b class="c-akk">Akk</b> <b class="c-dat">Dat</b> <b class="c-gen">Gen</b></p></div>`;
-const vGram=id=>{
-  const g=GRAMMAR.find(x=>x.id===id);
-  if(!g){ view.innerHTML=head('Gramatyka w pigułce','Tylko to, co realnie słychać w rozmowie.')+`<div class="list">${GRAMMAR.map(g=>tile('#/gramatyka/'+g.id,g.title,g.short,S.checks['g:'+g.id]?'<span class="badge">✓ zaliczone</span>':'')).join('')}</div>`; return; }
-  view.innerHTML=head(g.title,g.short,'gramatyka')+`<article class="card prose gplain">${g.body}</article><button class="btn primary" id="q">Sprawdź się (${g.quiz.length} pytania)</button>`;
-  $('#q').onclick=()=>{let good=0; quizRun({title:g.title,back:'gramatyka',items:g.quiz,render:(box,[q,a,opts],end)=>
-    choice(box,`<p class="prompt">${esc(q)}</p>`,opts,a,ok=>{ if(ok&&++good===g.quiz.length){S.checks['g:'+g.id]=true;save();} end(ok); })});};
-};
-
 /* ================= SLANG ================= */
 const vSlang=()=>{
   let tag='';

@@ -730,11 +730,11 @@ def nawigacja(new):
     assert app.js(visible) == ['start', 'ucz', 'dodaj', 'gramatyka', 'gry']
     # każda trasa w najwyżej 2 stuknięciach od dowolnego ekranu
     reach = set()
-    app.click('#avatar')
+    app.click('#avatar'); assert 'z 30' in app.text('#ark .kolko'); app.click('#ark a[href="#/profil"]')
     assert app.js("location.hash") == '#/profil'
     reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {'profil'}
     for tab in ['start', 'ucz', 'dodaj', 'gramatyka', 'gry', 'mow']:
-        app.click('#nav a[data-id=ucz]' if tab == 'mow' else f'#nav a[data-id={tab}]')
+        app.go('dodaj') if tab == 'dodaj' else app.click('#nav a[data-id=ucz]' if tab == 'mow' else f'#nav a[data-id={tab}]')  # „+” otwiera arkusz
         if tab == 'mow': app.click('#view a[href="#/mow"]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
     missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura', 'dialogi', 'sym', 'rozmowki'}  # slang, swiss i rozmowki: przekierowania; dialogi i sym: o krok dalej, w Sytuacjach; biznes: tylko w trybie SGH, zgloszenia: tylko admin
@@ -1232,7 +1232,7 @@ def podpowiedzi_slowek(new):
     pisz('zam'); P.keyboard.press('Escape'); assert P.locator('#dpod').is_hidden()
     pisz('pies = Hund'); assert P.locator('#dpod').is_hidden()
     # wejście z ekranu Słówka
-    app.go('slowka'); app.click('#nav a[data-id=dodaj]'); assert P.locator('#dde').count() == 1
+    app.go('slowka'); app.click('#nav a[data-id=dodaj]'); assert P.locator('#ark #dde').count() == 1; app.click('#ark header a'); P.wait_for_function("!document.querySelector('#ark')"); assert P.locator('#dde').count() == 1 and app.js('location.hash') == '#/dodaj'
     # złośliwy wpis ze wspólnej bazy nie wykona się
     app.js("PACZKA.wspolne([{k:'xhack',src:'reczne',w:{de:'xhack<img src=x onerror=window.zle=1>',pl:'yhack<img src=x onerror=window.zle=1>',plural:'',pos:'o',syn:[],ex:''}}])"); pisz('xhack'); P.locator('#dpod li').first.click(); P.wait_for_timeout(200); assert not app.js('window.zle')
 
@@ -1460,8 +1460,8 @@ def materialy_wygenerowane(new):
     app.go('biznes/lic/prasa/p1'); assert 'Pytania komisji' in app.text('#view')
     app.go('biznes/lic/nagr'); assert 'Z materiałów' in app.text('#view')
     # gramatyka: kolorowe tabele i nowa lekcja
-    app.go('gramatyka/adj'); assert app.page.locator('table.gt td.g-m').count() >= 6
-    app.go('gramatyka/trenn'); assert 'um … zu' in app.text('#view') and 'ohne … zu' in app.text('#view')
+    app.go('gramatyka/adj'); app.page.wait_for_selector('.skrot'); assert app.page.locator('table.gt td.g-m').count() >= 6
+    app.go('gramatyka/trenn'); app.click('.skrot>summary'); assert 'um … zu' in app.text('#view') and 'ohne … zu' in app.text('#view')
     # Quizlet: przycisk eksportu w talii i import wklejoną listą z tabulatorami
     app.go('slowka/my')
     assert app.page.locator('#qz').count() == 1
@@ -1542,7 +1542,7 @@ def biznes_swobodny(new):
     """tryb Biznesowy: losowe przykłady bez powtórek, bez celu, serii, punktów i rankingu"""
     app = new(mode='sgh', save={'tests': {'2026-01-01': {'a': [1]*12, 'd': 0, 'before': 900}}, 'rating': 900, 'decayed': '2026-01-01', 'hist': {}})
     assert app.js('S.rating') == 900, 'ranking nie spada w trybie Biznesowym'
-    assert not app.page.locator('.hud>span').first.is_visible() and not app.page.locator('#goaltrack').is_visible()
+    app.click('#avatar'); assert app.page.locator('#ark').count() == 0 and app.js('location.hash') == '#/profil', 'bez celu i serii'
     app.go('sghstart'); assert app.text('#view .ph h1').strip() == 'Licencjat' and app.page.locator('#view .ph a, #view .hero, #view .droga').count() == 0
     n = app.js('EXAM.gaps.filter(x=>!x.og).length'); seen = []
     # kategoria prowadzi do listy, nie do losowego przykładu
@@ -1588,7 +1588,7 @@ def powtorka_dzialu(new):
     for ch in app.js('CHAPTERS.map(c=>c.id)'):
         assert app.js(f"chapterDrill.total('{ch}')") >= 40, ch
         assert all(n >= 4 for n in app.js(f"Object.values(chapterDrill.TYPES).map(t=>t.from('{ch}').length)")), ch
-    app.go('gramatyka/szyk'); assert app.page.locator('.drill a').count() == 5 and 'Znajdź błąd' not in app.text('.drill')
+    app.go('gramatyka/szyk'); assert app.page.locator('.drill a[href*="powtorka"]').count() == 5 and 'Znajdź błąd' not in app.text('.drill')
     app.go('gramatyka/szyk/powtorka'); assert '1 z 10' in app.text('.cnt')
     app.go('gramatyka/szyk/powtorka/wybor')
     for _ in range(10):
@@ -1702,8 +1702,39 @@ def kompendium(new):
         assert '**' not in app.text('#view') and 'undefined' not in app.text('#view'), i
         for href in app.js("[...document.querySelectorAll('#view .row .btn')].map(a=>a.getAttribute('href'))"):
             assert app.js(f"!!ROUTES[{json.dumps(href[2:].split('/')[0])}]"), (i, href)
-    app.go('gramatyka/ende')
-    assert app.page.locator('#q').count() == 1
+    # dawna lekcja prowadzi do działu; sprawdzian jest wśród ćwiczeń
+    app.go('gramatyka/ende'); app.page.wait_for_function("location.hash==='#/gramatyka/szyk'"); assert app.page.locator('.skrot').count() == 1
+    app.click('.drill a[href$="/sprawdzian"]'); assert app.page.locator('[data-o]').count() == 3
+    assert app.js("GRAMMAR.length===CHAPTERS.filter(c=>{ go('gramatyka/'+c.id); route(); return !!document.querySelector('.skrot'); }).length"), 'każda lekcja ma dział'
+    # od najtrudniejszych, przy każdym dziale znaczek ćwiczenia
+    app.go('gramatyka'); assert app.js("[...document.querySelectorAll('#toc .poz')].map(x=>x.textContent)") == ['Najtrudniejsze', 'Średnie', 'Łatwiejsze']
+    assert app.js("[...document.querySelectorAll('#ulub li, #toc li:not(.poz)')].length===CHAPTERS.length && [...document.querySelectorAll('#ulub li, #toc li:not(.poz)')].every(l=>l.querySelector('.gcw svg')&&!l.querySelector('.gcw').textContent)")
+
+@scenario
+def szybkie_dodawanie(new):
+    """„+” otwiera arkusz nad ekranem: dialog zostaje na swoim miejscu, polskie słowa działają bez ogonków"""
+    app = new(); slowniki(app); app.js('PACZKA_PELNA()'); P = app.page; d = 'dialogi/' + app.js('DLG[0].id'); app.go(d); przed = app.js("view.innerHTML")
+    app.click('#nav a[data-id=dodaj]'); assert app.js('document.activeElement.id') == 'dde' and app.js('location.hash') == '#/' + d
+    P.fill('#dde', 'naprawde'); P.wait_for_selector('#dpod li'); bez = app.js("[...document.querySelectorAll('#dpod b')].map(b=>b.textContent)")
+    P.fill('#dde', 'naprawdę'); P.wait_for_timeout(150); assert bez[0] == app.text('#dpod li b') and 'tatsächlich' in bez, bez
+    P.fill('#dde', 'ksiazke'); P.wait_for_function("document.querySelector('#dpod b')?.textContent==='das Buch'"); P.locator('#dpod li').first.click()
+    assert app.js("S.custom.some(w=>w.de==='das Buch')") and 'das Buch' in app.text('#ark #dlist')
+    P.fill('#dde', 'swiat'); P.keyboard.press('Enter'); P.wait_for_function("S.custom.some(w=>w.de==='die Welt')")
+    P.keyboard.press('Escape'); P.keyboard.press('Escape'); assert P.locator('#ark').count() == 0 and app.js('view.innerHTML') == przed
+    # nowy folder: nazwa i kolor, potem zmiana
+    app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'Praca'); app.click('.nowyf [data-kol="3"]'); P.keyboard.press('Enter')
+    app.click('.nowyf .btn') if P.locator('.nowyf').count() else None
+    P.wait_for_timeout(80); assert app.js('S.folders[0].k') == 3 and 'Praca' in app.text('#view h1')
+    app.click('.menu-more>summary'); app.click('#edf'); P.fill('.nowyf input', 'Biuro'); app.click('.nowyf .btn'); P.wait_for_timeout(80); assert 'Biuro' in app.text('#view h1')
+
+@scenario
+def slowka_w_glowie(new):
+    """wykres w Wynikach: tylko zmierzone dni, przerywana linia od startu nauki, cel do zmiany"""
+    app = new(save={'days': {'2026-12-04': 20}, 'trip': {'n': 'do Liechtensteinu', 'd': '2099-02-01'}})
+    app.go('wyniki'); assert app.page.locator('.gwyk').count() == 0
+    app.js("WORDS.slice(0,40).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,due:Date.now()+10*DAY}); save()"); app.go('start'); app.go('wyniki')
+    assert app.js("S.glowa[today()]") == 40 and app.page.locator('.gwyk .przed').count() == 1 and app.text('.gcel') == 'cel 50'
+    app.page.fill('#gcel', '200'); app.page.keyboard.press('Tab'); assert app.text('.gcel') == 'cel 200' and 'brakuje 160' in app.text('#glowa')
 
 @scenario
 def na_miejscu(new):
@@ -2019,7 +2050,7 @@ def ulubione_i_odmiana(new):
     zle = app.js("""(()=>{ const ex=[['nom','ein',0,'er'],['akk','der',0,'en'],['nom','der',0,'e'],['dat','bez',0,'em'],['nom','bez',2,'es'],['gen','bez',1,'er'],['nom','ein',3,'en'],['nom','bez',3,'e']];
       return ex.filter(([c,d,g,e])=>adjDrill.END[d][c][g]!==e); })()""")
     assert zle == [] and app.js("Array.from({length:2000},()=>adjDrill.make()).every(x=>x&&x.forma&&!/undefined| {2}/.test(x.przed+x.forma+x.po))")
-    app.go('gramatyka/przymiotnik'); app.click('a[href="#/gramatyka/przymiotnik/trening"]')
+    app.go('gramatyka/przymiotnik'); app.page.locator('a[href="#/gramatyka/przymiotnik/trening"]').first.click()
     app.click('#go'); app.page.locator('#box [data-o]').first.click(); assert 'końcówka' in app.text('#view') or app.page.locator('#fb').count() == 1
 
 

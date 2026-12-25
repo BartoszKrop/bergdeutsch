@@ -31,7 +31,7 @@ function zaznaczanie(ws){
     $('#zusun').onclick=()=>{ usunSlowka([...wyb],y); window.syncPush&&syncPush(); };
     const przenies=id=>{ const byly=[...wyb].map(w=>[w,w.f]); byly.forEach(([w])=>{ if(id) w.f=id; else delete w.f; }); save(); y(); window.syncPush&&syncPush();
       snack(`${id?'W folderze '+folderName(id):'Bez folderu'}: ${byly.length}`,'Cofnij',()=>{ byly.forEach(([w,f])=>{ if(f) w.f=f; else delete w.f; }); save(); y(); }); };
-    $('#zfold').onchange=e=>{ const v=e.target.value; if(v==='-') return; if(v==='+'){ e.target.value='-'; nowyFolder($('#zazn'),przenies); $('.nowyf')?.scrollIntoView({block:'center'}); } else przenies(v); };
+    $('#zfold').onchange=e=>{ const v=e.target.value; if(v==='-') return; if(v==='+'){ e.target.value='-'; nowyFolder(przenies); } else przenies(v); };
   };
   $('#zazn').onclick=start;
 }

@@ -10,7 +10,7 @@ const PACZKA=(()=>{
   const bezUml=s=>!/[äöüß]/i.test(s)?low(s):low(s).replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
   const PLZ={ą:'a',ć:'c',ę:'e',ł:'l',ń:'n',ó:'o',ś:'s',ź:'z',ż:'z'}, bezOg=s=>!/[ąćęłńóśźż]/i.test(s)?low(s):low(s).replace(/[ąćęłńóśźż]/g,c=>PLZ[c]);
   const PRZEDR=/^(ab|an|auf|aus|bei|ein|fest|her|hin|los|mit|nach|vor|weg|weiter|zu|zurück|zusammen|um|durch|über|unter|statt|teil|fern|frei|hoch|kennen|raus|rein|runter|rauf|vorbei)$/;
-  let H=null, DE=new Map(), FOLD=new Map(), PL=new Map(), PLFOLD=new Map(), FORMY=new Map(), FORMYPL=new Map(), POSORT=[], PLSORT=[], TDE=new Map(), TPL=new Map(), WDE=new Map(), WPL=new Map();
+  let H=null, DE=new Map(), FOLD=new Map(), PL=new Map(), PLFOLD=new Map(), FPLFOLD=new Map(), FORMY=new Map(), FORMYPL=new Map(), POSORT=[], PLSORT=[], TDE=new Map(), TPL=new Map(), WDE=new Map(), WPL=new Map();
   const dodaj=(m,k,v)=>{ const a=m.get(k); if(a) a.push(v); else m.set(k,[v]); };
   function* linie(t){ for(let i=0,n=0;i<t.length;){ let k=t.indexOf('\n',i); if(k<0) k=t.length; if(k>i) yield t.slice(i,k); i=k+1; } }
   /* wczytywanie idzie krokami (yield co KROK wierszy): wczytaj() robi wszystko naraz (testy), wczytajPorcjami() oddaje sterowanie co kilka milisekund.
@@ -33,11 +33,13 @@ const PACZKA=(()=>{
     const fold=new Map(), plf=new Map(), hf=[], pf=[], pp=[], ps=[], pls=[]; let n=0;
     for(const h of H){ const k=bezUml(h.goly), l=low(h.goly); if(k!==l||/ss/.test(k)) dodaj(fold,k,h); if(h.f>=2) hf.push([k,h]); ps.push([l,h]); if(++n%KROK===0) yield; }
     for(const l of linie(pl)){ const p=l.slice(0,l.indexOf('|')), b=bezOg(p); if(b!==low(p)){ const [,f,z,de]=l.split('|'); dodaj(plf,b,{p,f:+f/10,z,de}); } if(++n%KROK===0) yield; }
-    for(const x of PL.values()){ if(x.f>=2.5){ pp.push(x); pf.push(bezOg(x.p)); } pls.push([low(x.p),x]); if(++n%KROK===0) yield; }
+    for(const x of PL.values()){ if(x.f>=2.5){ pp.push(x); pf.push(bezOg(x.p)); } pls.push([bezOg(x.p),x]); if(++n%KROK===0) yield; }
+    /* formy bez ogonków: ksiazke → książkę */
+    const ff=new Map(); for(const k of FORMYPL.keys()){ const b=bezOg(k); if(b!==k&&!FORMYPL.has(b)&&!PL.has(b)&&!ff.has(b)) ff.set(b,k); if(++n%KROK===0) yield; }
     const hm=new Int32Array(hf.length), hl=new Uint8Array(hf.length), pm=new Int32Array(pf.length), pll=new Uint8Array(pf.length);
     for(let i=0;i<hf.length;i++){ hm[i]=bity(hf[i][0]); hl[i]=Math.min(255,hf[i][0].length); if(i%2000===0) yield; } for(let i=0;i<pf.length;i++){ pm[i]=bity(pf[i]); pll[i]=Math.min(255,pf[i].length); if(i%2000===0) yield; }
     const a=yield* posortuj(ps), b=yield* posortuj(pls);
-    FOLD=fold; PLFOLD=plf; HF=hf; HM=hm; HL=hl; PF=pf; PP=pp; PM=pm; PLL=pll; POSORT=a; PLSORT=b;
+    FOLD=fold; PLFOLD=plf; FPLFOLD=ff; HF=hf; HM=hm; HL=hl; PF=pf; PP=pp; PM=pm; PLL=pll; POSORT=a; PLSORT=b;
   }
   const doKonca=g=>{ while(!g.next().done); };
   const dokoncz=()=>{ if(leniwe){ const g=leniwe; leniwe=null; doKonca(g); } };
@@ -130,6 +132,9 @@ const PACZKA=(()=>{
       const b=niemieckie(rzecz?s:x)[0]; return !!b&&low(b.title)===k&&(b.pos==='n')===!!rzecz; }; }
   const rdzen3=s=>s.slice(0,3);
   const OGON=/[ąćęłńóśźż]/i;
+  /* @@BEZ-OGONKOW: „naprawde” to to samo co „naprawdę”, „ksiazke” to „książkę”; pewne trafienie, nie literówka */
+  function bezOgonkow(q){ if(OGON.test(q)) return []; const k=low(q), l=PLFOLD.get(k)||[], f=l.length?null:FPLFOLD.get(k);
+    return (f?[{p:f}]:l).flatMap(x=>polskie(x.p).slice(0,4).map((y,i)=>({...y,typ:'haslo',jak:f?y.jak:x.p,p:(x.f??3)-i*.5}))).sort((a,b)=>b.p-a.p); }
   function szukaj(q,tylkoPewne){
     q=String(q||'').trim().slice(0,80).replace(/[.,!?;:]+$/,'').replace(/\s+/g,' '); if(q.length<2) return [];
     /* bez paczki odpowiadają tylko wspólne uzupełnienia, resztę sprawdza sieć */
@@ -140,15 +145,15 @@ const PACZKA=(()=>{
     if(nd.length||pl.length){
       /* rzadkie trafienie bywa literówką częstego słowa (interesant, a miało być interessant): bliskie częste słowo dokładamy na drugie miejsce */
       const blisko=x=>!tylkoPewne&&x[0].f<3&&(x[0].plf??0)<3.2?literowki(q,ogon).filter(y=>y.f>=3.8&&y.p>3).slice(0,2):[];
-      if(!nd.length) return bez([pl[0],...blisko(pl),...pl.slice(1)]); if(!pl.length) return bez([nd[0],...blisko(nd),...nd.slice(1)]);
+      if(!nd.length) return bez([pl[0],...blisko(pl),...pl.slice(1),...bezOgonkow(q)]); if(!pl.length) return bez([nd[0],...blisko(nd),...nd.slice(1),...bezOgonkow(q)]);
       /* to samo słowo w obu językach (los, most, stok): duża litera, rodzajnik i częstość decydują, drugie zostaje na liście */
       const imie=nd[0].pos==='n'&&!nd[0].art&&!nd[0].plural; /* „udo” to nie Udo */
       const de1=/^[A-ZÄÖÜ]/.test(q)||!imie&&(/^(der|die|das|sich) /i.test(q)||nd[0].typ!=='forma'&&nd[0].f+(nd[0].pos==='n'?-.7:.7)>=pl[0].plf); /* rzeczownik małą literą rzadziej jest niemiecki (most) */
-      return bez(de1?[...nd.slice(0,3),...pl]:[...pl.slice(0,3),...nd]);
+      return bez([...(de1?[...nd.slice(0,3),...pl]:[...pl.slice(0,3),...nd]),...bezOgonkow(q)]);
     }
-    if(tylkoPewne) return [];
+    if(tylkoPewne){ const [x]=bezOgonkow(q); return x&&!FOLD.has(bezUml(q))?bezOgonkow(q):[]; }
     dokoncz();
-    const k=q.replace(/^(der|die|das|sich)\s+/i,''), um=ogon?[]:(FOLD.get(bezUml(k))||[]).map(h=>[wynik(h,{typ:'literowka',jak:k}),h.f+(/^[A-ZÄÖÜ]/.test(k)===(h.pos==='n')?1:0)]), og=ogon?[]:(PLFOLD.get(low(k))||[]).flatMap(x=>polskie(x.p).slice(0,3).map((y,i)=>[{...y,typ:'literowka',jak:x.p},x.f-i*.5]));
+    const k=q.replace(/^(der|die|das|sich)\s+/i,''), um=ogon?[]:(FOLD.get(bezUml(k))||[]).map(h=>[wynik(h,{typ:'literowka',jak:k}),h.f+(/^[A-ZÄÖÜ]/.test(k)===(h.pos==='n')?1:0)]), og=bezOgonkow(k).map(x=>[x,x.p]);
     if(um.length||og.length) return bez([...um,...og].sort((a,b)=>b[1]-a[1]).map(([x,s])=>({...x,p:s})));
     const z=ogon?[]:zlozenie(q), l=literowki(q,ogon), blisko=l.filter(x=>odl(bezUml(k),bezUml(x.lang==='pl'?x.jak:x.title),1)<=1);
     return bez([...blisko,...z,...l]);
@@ -159,7 +164,8 @@ const PACZKA=(()=>{
     q=String(q||'').trimStart(); const k=low(q).replace(/^(der|die|das|sich)\s+/,''); if(!H||k.trim().length<2) return [];
     dokoncz(); const pelne=szukaj(q,true).slice(0,3), duze=/^[A-ZÄÖÜ]/.test(q);
     const de=OGON.test(q)?[]:zakres(POSORT,k).map(h=>[()=>wynik(h),h.f+(TDE.has(low(h.goly))?1.2:0)+(duze&&h.pos==='n'?1.5:0)]);
-    const pl=duze?[]:zakres(PLSORT,k).map(x=>[()=>{ const y=polskie(x.p)[0]; return y&&{...y,wpis:x.p}; },x.f+(TPL.has(low(x.p))?1.2:0)]);
+    /* po polsku bez różnicy między ogonkami; wpisane ogonki i całe słowo tylko podnoszą wynik */
+    const kb=bezOg(k).trimEnd(), og=OGON.test(q), pl=duze&&de.length?[]:zakres(PLSORT,kb).map(x=>[()=>{ const y=polskie(x.p)[0]; return y&&{...y,wpis:x.p}; },x.f+(TPL.has(low(x.p))?1.2:0)+(og&&low(x.p).startsWith(k)?2:0)+(bezOg(x.p)===kb?2.5:0)]);
     /* pierwsze polskie słowo z kilkoma znaczeniami (zamek) pokazuje do trzech odpowiedników, reszta po jednym */
     if(pl.length&&!pelne.length){ const x=pl.reduce((a,b)=>b[1]>a[1]?b:a), z=x[0](), l=z?bez(polskie(z.wpis),3):[]; if(new Set(l.map(y=>y.opis).filter(Boolean)).size>1) pl.push(...l.slice(1).map((y,i)=>[()=>({...y,wpis:z.wpis}),x[1]-.01*(i+1)])); }
     if(k.length>2) WDE.forEach(l=>l.forEach(x=>{ if(zna(x.goly)) return; if(low(x.goly).startsWith(k)) de.push([()=>({...x.r}),3]); else { const p=x.pl.find(p=>p.startsWith(k)); if(p) pl.push([()=>({...x.r,lang:'pl',wpis:p}),3]); } }));
