@@ -343,3 +343,24 @@ def gwiazdka_slowka(new):
     app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
     app.click('#snack button'); assert app.js(ma) == [0, True, True]
     app.go('slang'); app.click('[data-rg]'); assert app.js('S.custom.length') == 1; app.click('[data-rg]'); assert app.js('S.custom.length') == 0
+
+
+@scenario
+def synonimy_w_oknie(new):
+    """okno po dotknięciu słowa pokazuje synonimy; dotknięcie synonimu otwiera go i można go dodać"""
+    app = new(); P = app.page; P.evaluate("PACZKA_PELNA()")
+    app.js("document.querySelector('#view').innerHTML='<p>'+tap('Das Haus ist alt.')+'</p>'"); P.locator('.w', has_text='Haus').click()
+    P.wait_for_selector('#psyn button'); assert 'Heim' in app.text('#psyn')
+    P.locator('#psyn button', has_text='Heim').click(); P.wait_for_function("document.querySelector('#pm b')?.textContent==='das Heim'")
+    app.click('#padd'); P.wait_for_timeout(100); assert app.js("S.custom.some(w=>w.de==='das Heim')")
+
+
+@scenario
+def pole_nie_skacze(new):
+    """tłumaczenie na telefonie: przyciski stoją pod polem z klawiaturą i bez; dotknięcie nie zdejmuje fokusu przed kliknięciem"""
+    app = new(); P = app.page; app.go('tlumacz/mix'); y = "Math.round(document.querySelector('#check').getBoundingClientRect().top+scrollY)"
+    P.locator('#ans').focus(); a = app.js(y); app.js("document.documentElement.style.setProperty('--kb','336px')"); assert app.js(y) == a
+    app.js("document.querySelector('#ans').blur()"); assert app.js(y) == a
+    assert 0 < app.js("document.querySelector('#check').getBoundingClientRect().top-document.querySelector('#ans').getBoundingClientRect().bottom") < 40
+    P.locator('#ans').fill('Ich'); assert app.js("(()=>{ const e=new MouseEvent('mousedown',{bubbles:true,cancelable:true}); document.querySelector('#check').dispatchEvent(e); return e.defaultPrevented; })()")
+    app.click('#check'); assert P.locator('#fb').is_visible() and app.js("getComputedStyle(document.documentElement).getPropertyValue('--kb')") == '0px'
