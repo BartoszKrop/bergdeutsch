@@ -25,19 +25,8 @@ const vSim=id=>{
 
 /* ====== mówienie z nagrywaniem ====== */
 let timer=null;
-/* nagrania monologów w IndexedDB: po jednym na temat i dzień */
-const takes=()=>new Promise((ok,no)=>{ const r=indexedDB.open('bergdeutsch-nagrania',1); r.onupgradeneeded=()=>r.result.createObjectStore('takes'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
-async function keepTake(topic,blob){
-  try{
-    const db=await takes(), prefix=KEY+'|'+topic+'|', store=()=>db.transaction('takes','readwrite').objectStore('takes');
-    const keys=await new Promise(ok=>{ const r=store().getAllKeys(IDBKeyRange.bound(prefix,prefix+'~')); r.onsuccess=()=>ok(r.result); });
-    const past=keys.filter(k=>k<prefix+today());
-    /* najlepiej sprzed co najmniej tygodnia, inaczej najstarsze */
-    const week=prefix+today(new Date(Date.now()-7*DAY)), old=past.filter(k=>k<=week).pop()||past[0];
-    store().put(blob,prefix+today());
-    if(old) store().get(old).onsuccess=e=>{ const el=$('#old'); if(el) el.innerHTML=`<p class="muted">Ten sam temat, ${old.slice(prefix.length)}:</p>${MIK.audio(e.target.result)}`; };
-  }catch(e){ toast('Nie udało się zapisać nagrania.'); }
-}
+/* głosu nie zapisujemy nigdzie: nagranie jest tylko w pamięci i znika przy wyjściu (MIK.porzuc). Dawne wersje trzymały monologi w tej bazie, więc ją kasujemy. */
+try{ indexedDB.deleteDatabase('bergdeutsch-nagrania'); }catch(e){}
 function stopMedia(){ clearInterval(timer); MIK.porzuc(); }
 const vTalk=()=>{
   const topics=lines(TOPICS); let t=topics[Math.floor(Math.random()*topics.length)], len=60;
@@ -60,7 +49,7 @@ const vTalk=()=>{
     const gotowe=html=>{ clearInterval(timer); if(!btn.isConnected) return; out.innerHTML=html+'<button class="btn primary" id="ok">Zaliczone</button>'; btn.textContent='● Jeszcze raz'; btn.disabled=false; btn.onclick=start;
       $('#ok').onclick=()=>{ track(5); SES?sessionNext():draw(); }; };
     try{ nagrywa=await MIK.nagraj(blob=>{ if(!btn.isConnected) return; if(!blob.size) return gotowe('<p class="note">Nagranie jest puste. Spróbuj jeszcze raz.</p>');
-      gotowe(MIK.audio(blob)+'<p class="muted">Zapisane na tym urządzeniu.</p><div id="old"></div>'); keepTake(t[0],blob); }); if(!nagrywa) return; }
+      gotowe(MIK.audio(blob)+'<p class="muted">Nagranie nie jest nigdzie zapisywane. Zniknie, gdy stąd wyjdziesz.</p>'); }); if(!nagrywa) return; }
     catch(e){ if(!btn.isConnected) return; out.innerHTML=`<p class="note">${MIK.blad(e)} Licznik i tak działa.</p>`; }
     let left=len; const licz=()=>{ const c=$('#clock'); if(c) c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); return c; };
     licz(); btn.disabled=false; btn.textContent='■ Stop';

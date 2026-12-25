@@ -36,7 +36,8 @@ const MIK=(()=>{
     const daj=()=>navigator.mediaDevices.getUserMedia({audio:true});
     try{ return await daj(); }catch(e){ if(!['NotReadableError','AbortError'].includes(e?.name)) throw e; await new Promise(ok=>setTimeout(ok,400)); return daj(); } } /* mikrofon bywa zajęty jeszcze chwilę */
   /* @@NAGRYWANIE: jedno na całą apkę. nagraj(oddaj) zaczyna, zakoncz() oddaje nagranie, porzuc() (wyjście, następne zadanie) od razu
-     wyłącza mikrofon i kasuje nagranie razem z odtwarzaczem. audio(blob) daje odtwarzacz, który porzuc() umie posprzątać. */
+     wyłącza mikrofon i kasuje nagranie razem z odtwarzaczem. audio(blob) daje odtwarzacz, który porzuc() umie posprzątać.
+     Zasada: głosu użytkownika nigdy nie zapisujemy (ani na urządzeniu, ani w chmurze). */
   let nag=null, proba=0, adresy=[];
   const zamknij=s=>s.getTracks().forEach(t=>t.stop());
   function porzuc(){ proba++; const n=nag; nag=null;

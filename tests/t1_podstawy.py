@@ -84,6 +84,10 @@ def mikrofon(new):
     app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1, 'drugie nagranie na tym samym ekranie'
     # wyjście i „Następne” gaszą mikrofon i kasują nagranie w tej samej chwili
     app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js("(document.querySelector('#other').click(), TR.every(t=>!t.on) && !MIK.nagrywa)")
+    # głos nigdzie nie zostaje: ani nowa, ani dawna baza nagrań
+    app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); app.js("window.AU=document.querySelector('#out audio')"); app.go('start'); assert app.js("!AU.hasAttribute('src')")
+    P.evaluate("new Promise(ok=>{ const r=indexedDB.open('bergdeutsch-nagrania',1); r.onupgradeneeded=()=>r.result.createObjectStore('takes'); r.onsuccess=()=>{ r.result.close(); ok(1); }; })")
+    P.reload(); P.wait_for_timeout(500); assert 'bergdeutsch-nagrania' not in P.evaluate("indexedDB.databases().then(l=>l.map(x=>x.name))")
     app.go('wymowa'); app.click('[data-tab=shadow]')
     for _ in range(3):
         app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js("(document.querySelector('#next').click(), TR.every(t=>!t.on) && !MIK.nagrywa)")
