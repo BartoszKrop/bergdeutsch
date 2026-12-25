@@ -79,7 +79,11 @@ function press(el, f){
   document.addEventListener('focusin',e=>{ const t=e.target;
     if(t.matches('input[lang=de],textarea[lang=de]')){ field=t; bar.hidden=!!window.KLAW?.wlasna; document.body.classList.add('typing'); place();
       pilnuj.disconnect(); pilnuj.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']}); } });
-  document.addEventListener('focusout',e=>{ if(e.target===field) chowaj(); });
+  /* dolny pasek nie może wskoczyć pod palec w trakcie kliknięcia (przycisk przy krawędzi traciłby klik): chowamy dopiero po puszczeniu */
+  let wcisk=false; document.addEventListener('pointerdown',()=>wcisk=true,true); ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>wcisk=false,true));
+  document.addEventListener('focusout',e=>{ if(e.target!==field) return; if(!wcisk) return chowaj();
+    const stare=field, po=()=>setTimeout(()=>{ if(field===stare&&document.activeElement!==stare) chowaj(); },60);
+    ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,po,{once:true})); });
   bar.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'); if(!b||!field) return;
     field.setRangeText(b.textContent,field.selectionStart,field.selectionEnd,'end'); field.dispatchEvent(new Event('input',{bubbles:true})); });
   window.visualViewport?.addEventListener('resize',place); window.visualViewport?.addEventListener('scroll',place);

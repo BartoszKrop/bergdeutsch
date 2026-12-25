@@ -528,7 +528,7 @@ def trening_do_konca(new):
             if app.js('!SES'): break
             assert odpowiedz(app)
         assert 'Trening zrobiony' in app.text() and app.js('SES') is None; P.screenshot(path=str(OUT / f'trening-{th}.png'))
-        dni = app.js('S.days[today()]'); P.reload(); P.wait_for_timeout(300); app.go('start'); assert app.text('#start') == 'Zaczynamy' and app.js('S.days[today()]') == dni > 25
+        dni = app.js('S.days[today()]'); P.reload(); P.wait_for_timeout(300); app.go('start'); assert app.text('#start') == 'Jeszcze raz' and app.js('S.days[today()]') == dni > 25
 
 
 @scenario
@@ -624,14 +624,16 @@ def wzorzec_po_bledzie(new):
 @scenario
 def slowka_grupy(new):
     app = new()
-    app.go('slowka')
-    assert app.page.locator('.deckgroup').count() == 6 and app.page.locator('.deckgroup[open]').count() == 0
-    assert app.page.locator('.teczki a[href="#/slowka/my"]').count() == 1 and 'W trakcie' not in app.text('#view')
+    app.go('slowka'); assert app.page.locator('.teczki a[href="#/slowka/my"]').count() == 1 and app.page.locator('.deck').count() == 0
+    assert app.js('document.documentElement.scrollHeight') <= 844, 'Słówka mieszczą się na jednym ekranie'
+    app.click('a[href="#/slowka/tematy"]')
+    assert app.page.locator('.deckgroup').count() == 6 and app.page.locator('.deckgroup[open]').count() == 0 and 'W trakcie' not in app.text('#view')
     # cała lista mieści się na mniej niż dwóch ekranach
     assert app.js('document.documentElement.scrollHeight') < 844 * 1.5
     app.click('.deckgroup[data-g=gory] summary'); app.click('.deckgroup[data-g=gory] a.deck[href="#/slowka/berge"]')
     app.js("S.srs[deckWords('berge')[0].id]={ivl:1,due:0,reps:1};save()")
-    app.go('slowka')
+    app.go('slowka/berge'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/slowka/tematy'
+    app.go('slowka'); assert 'w trakcie 1' in app.text('#view'); app.go('slowka/tematy')
     assert 'W trakcie' in app.text('#view') and app.page.locator('.deckgroup[data-g=gory][open]').count() == 1
     assert app.js("DECKS().filter(d=>d.id!=='my'&&!d.grupa).length") < 12
 
@@ -782,6 +784,24 @@ def nowy_wyglad(new):
         assert k.js("document.documentElement.scrollHeight<=innerHeight+1"), (w, h, k.js("document.documentElement.scrollHeight")); assert 'gemütlich' in k.text('.ostatnie')
         k.go('sytuacje'); assert k.js("document.querySelector('.ph').offsetHeight") <= 130 and k.js("(()=>{const n=document.querySelector('#nav');return n.scrollHeight<=n.clientHeight+1})()"), (w, h)
         k.go('gramatyka/szyk'); s, a = k.page.locator('.jump').bounding_box(), k.page.locator('article.komp').bounding_box(); assert a['x'] + a['width'] <= s['x'], (s, a)
+
+
+@scenario
+def pora_szlak_kropki(new):
+    """pora dnia, flaga po treningu, cichy nagłówek podstron, kropki znajomości na fiszce"""
+    app = new(); P = app.page
+    assert app.js("[0,4,5,8,9,16,17,20,21,23].map(h=>pora(h)).join()") == 'noc,noc,rano,rano,dzien,dzien,wieczor,wieczor,noc,noc'
+    for p in ('rano', 'dzien', 'wieczor', 'noc'):
+        app.js(f"window.PORA='{p}'"); app.go('ucz'); app.go('start'); assert app.js("document.body.dataset.pora") == p
+    app.js("startSession(20); SES.i=2; keepSession()"); app.go('start'); assert P.locator('.kroki .juz').count() == 2 and P.locator('.gora .przeszl').count() == 2 and P.locator('.gora .flaga').count() == 0
+    app.js("SES.i=SES.steps.length-1; sessionNext()"); assert 'Trening zrobiony' in app.text('#view') and P.locator('.fin .flaga').count() == 1
+    app.go('start'); assert app.text('.dzis h1') == 'Dziś zrobione' and app.text('#start') == 'Jeszcze raz' and P.locator('.gora .flaga').count() == 1 and P.locator('.kroki .juz').count() == P.locator('.kroki li').count()
+    app.js("S.zdobyte='2020-01-01'"); app.go('ucz'); app.go('start'); assert app.text('#start') == 'Zaczynamy' and P.locator('.flaga').count() == 0
+    tlo = lambda: app.js("getComputedStyle(document.querySelector('#top')).backgroundColor")
+    app.go('ucz'); niebo = tlo(); app.go('slowka'); assert tlo() == 'rgb(255, 255, 255)' != niebo and app.js("document.querySelector('.ph').offsetHeight") <= 90
+    for ivl, n in ((None, 0), (0, 1), (3, 2), (10, 3), (30, 4), (90, 5)):
+        app.js(f"S.srs={{}}; WORDS.forEach(w=>{{ if({'true' if ivl is not None else 'false'}) S.srs[w.id]={{ivl:{ivl or 0},ease:2.4,reps:1,lapses:0,due:1}} }}); save()"); app.go('start'); app.go('fiszki/essen')
+        assert P.locator('.znasz i.on').count() == n and app.js("document.querySelector('.znasz').getAttribute('aria-label')") == f'Znasz: {n} z 5', (ivl, n)
 
 
 @scenario
@@ -1551,7 +1571,7 @@ def stosy_slowek(new):
     app.js("(()=>{S.srs={};const c={ivl:1,ease:2.4,reps:1,lapses:0,due:1};deckWords('essen').slice(0,3).forEach(w=>S.srs[w.id]={...c});deckWords('biz-tematy').slice(0,2).forEach(w=>S.srs[w.id]={...c});save()})()")
     assert app.js('dueWords().length') == 3
     app.go('slowka'); assert 'słówka biznesowe: 2' in app.text('#view')
-    app.click('[data-pile=biz]'); assert 'Do powtórki: 2' in app.text('.lead') and app.page.locator('.deck').count() == 6
+    app.click('[data-pile=biz]'); assert 'Do powtórki: 2' in app.text('.lead') ; app.go('slowka/tematy'); assert app.page.locator('.deck').count() == 6; app.go('slowka')
     app.click('[data-pile=all]'); assert 'Do powtórki: 5' in app.text('.lead')
     app.click('[data-pile=og]')
     app.js("addCustom('die Zeile','wiersz'); S.mode='sgh'; addCustom('die Bilanzsumme','suma bilansowa')")
