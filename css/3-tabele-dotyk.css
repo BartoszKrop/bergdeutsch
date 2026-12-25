@@ -1,0 +1,101 @@
+/* dawny tryb SGH, kolory rodzaju i przypadków, tabele, PDF, odstępy, pola dotyku */
+/* ===== tryb SGH: akademicki, granat i złoto ===== */
+
+
+@media(min-width:720px){.parts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.ptile{position:relative}
+.pts{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--warm);border:1px solid var(--warm);border-radius:999px;padding:1px 9px}
+.logo svg{flex:0 0 28px}
+@media(max-width:480px){body[data-mode=sgh] .logo{font-size:.92rem;gap:5px}body[data-mode=sgh] .hud{gap:8px}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}}.logo{min-height:44px;min-width:44px;margin:-6px 0}
+.scheme{margin:8px 0 8px 20px}.scheme li{margin:4px 0}
+.chips.bank.sticky{position:sticky;top:var(--toph,64px);z-index:4;background:var(--card);margin:0 -4px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px #0003;overflow:auto}
+
+.chips.bank.sticky{gap:5px;padding:6px 4px;max-height:26vh}
+.chips.bank.sticky button{min-height:30px;padding:2px 9px;font-size:.84rem;border-radius:10px}
+.qaw{display:grid;gap:10px}.qaw textarea{width:100%}
+.qaw .model{background:color-mix(in srgb,var(--warm,var(--acc)) 12%,transparent);border-radius:12px;padding:8px 12px}.qaw .model p{margin:2px 0 0}
+@media(min-width:720px){.qaw{grid-template-columns:1fr 1fr}}
+
+/* kolory rodzaju także w tabelach gramatyki: m niebieski, f różowy, n zielony, mn. pomarańczowy */
+.g-p{color:var(--warm)}
+table.gt th.g-m,table.gt th.g-f,table.gt th.g-n,table.gt th.g-p{background:color-mix(in srgb,currentColor 12%,transparent)}
+table.gt td b{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.prose h3{font-size:1rem;margin:14px 0 6px}
+.tag.gen{color:var(--mut)}.tag.real{color:var(--ok);border-color:var(--ok)}
+.ex small{display:block;color:var(--mut)}
+table.gt{font-size:.82rem}table.gt td,table.gt th{padding:5px 4px}table.gt td:first-child,table.gt th:first-child{width:2.2em;font-size:.75rem;color:var(--mut)}
+
+/* start SGH: oddech między sekcjami */
+.sec{margin-top:28px}
+
+/* awatar profilu w pasku u góry */
+#avatar{align-items:center;justify-content:center;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none}
+#avatar.on{outline:2px solid var(--warm)}
+
+/* przypadki: kolor tła etykiety (rodzaj zostaje kolorem tekstu) */
+.c-nom,.c-akk,.c-dat,.c-gen{border-radius:5px;padding:0 6px;font-weight:700}
+.c-nom{background:var(--c-nom)}.c-akk{background:var(--c-akk)}.c-dat{background:var(--c-dat)}.c-gen{background:var(--c-gen)}
+td.c-nom,td.c-akk,td.c-dat,td.c-gen{border-radius:0;color:var(--ink)}
+.legend p{margin:4px 0}
+
+/* tłumacz na zaznaczenie */
+#trchip{position:fixed;z-index:12;padding:8px 14px;box-shadow:0 6px 20px #0004}
+#tr{position:fixed;z-index:13;left:10px;right:10px;bottom:76px;max-width:420px;margin:auto;background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:16px;box-shadow:0 18px 50px #0006}
+#tr .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--mut);font-size:1.6rem;cursor:pointer}
+#tr .de{font-weight:700;margin:0 24px 6px 0}#tr .pl{margin:0 0 10px}
+.case{padding:0 .3em;border-radius:5px;font-size:.92em}
+
+/* tabele: zwykły tekst, kolorem tylko to, co się zmienia (rodzajnik, końcówka) */
+table.gt td.g-m,table.gt td.g-f,table.gt td.g-n,table.gt td.g-p{color:inherit}
+table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-n b{color:var(--n)}table.gt td.g-p b{color:var(--warm)}
+.pa.g-m,.pa.g-f,.pa.g-n,.pa.g-p{font-weight:700}
+
+/* zestawy z gramatyki, zwijane „oczywiste”, pogrubione końcówki, PDF */
+.sech{display:flex;align-items:center;justify-content:space-between;gap:10px}.sech h2{margin:0;min-width:0;overflow-wrap:anywhere;hyphens:auto}.obv{flex:0 0 auto}
+.obv{white-space:nowrap;opacity:.8}
+.komp section.gmin>*:not(.sech){display:none}.komp section.gmin h2{font-size:1rem;color:var(--mut);font-weight:600}.komp section.gmin{padding-bottom:0}
+.komp b.end,table.gt b.end{font-weight:800}
+.gapx{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--acc);text-align:center}
+.zset summary{cursor:pointer}.zset .check{display:flex;gap:10px;align-items:center;padding:6px 0}
+.pdfdoc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.pdfdoc h1{font-size:1.5rem}.pdftasks{padding-left:1.4em}.pdftasks li{margin:.7em 0;line-height:1.7}.pdfopt{margin-right:1em;white-space:nowrap}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #top,#nav,#umlbar,#toast,#fb,.noprint,.ph,.back{display:none!important}
+  body{background:#fff;color:#000}#view{padding:0!important;margin:0!important;max-width:none!important}
+  .pdfdoc{border:0;padding:0}.pdfbreak{break-before:page}.pdfdoc section,.pdfdoc table{break-inside:avoid}
+  .pdfdoc .scroll{overflow:visible}
+}
+.opts .btn:disabled{opacity:1}
+.gapbtn.unfl{background:#fff3a3;border:1px solid #e0b400;color:#5a4500}
+.gapin{font:inherit;padding:2px 8px;border:2px solid var(--acc);border-radius:8px;background:var(--bg);color:var(--ink);max-width:60vw}
+
+.dsw{max-width:260px;margin:0 0 10px auto}.dsw.trzy{max-width:330px}.dsw.trzy button{padding-inline:6px}
+textarea#ti{resize:vertical;width:100%}
+#cwin,#zin{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+/* telefon: w górnym pasku sama ikona, seria, cel dnia, profil i lupa */
+@media(max-width:480px){.logo .lt{display:none}#top{padding-left:12px;padding-right:12px}.hud{gap:8px}}
+@media(max-width:360px){#nav{padding-left:2px;padding-right:2px}body[data-mode=sgh] #nav a.tab{font-size:.62rem;padding-left:0;padding-right:0;letter-spacing:-.02em}}
+/* @@CSS-SPACING: odstępy między sąsiednimi kontrolkami w ćwiczeniach */
+.btn.block{display:block;margin-bottom:12px}
+#view input+.btn,#view textarea+.btn,#view .row+.btn{margin-top:12px}
+#view .btn.block+input[type=search]{margin-bottom:4px}
+.phase>summary h2{display:inline;margin:0}.phase>summary span{display:block}
+/* @@CSS-TOUCH: pola dotyku min. 44x44 */
+.ph .back{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:-6px 0 2px;padding-right:12px}
+#avatar,#find{width:44px;height:44px;min-width:44px;flex:0 0 44px;display:inline-grid;place-items:center}
+#avatar{padding:6px;background-clip:content-box}#avatar.on{outline-offset:-4px}#find{padding:0}#top .hud{margin:-6px -6px -6px 0}
+.acts{gap:8px;flex:0 0 auto;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+.acts .mini{min-width:44px;min-height:44px}
+.icon{position:relative}.icon::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.words li{flex-wrap:wrap}.words li>div{flex:1 1 0;min-width:0}.words li>div>span{min-width:0;overflow-wrap:anywhere}
+.words li>.acts.own{flex-wrap:nowrap;gap:0}.acts.own .mini{border:0;color:var(--mut);display:grid;place-items:center;font-size:1.5rem;line-height:1;padding:0}.acts.own svg{width:20px;height:20px}
+/* pasek treningu w jednej linii */
+.sbar{flex-wrap:nowrap}.sbar .sname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .mini{flex:0 0 auto;min-height:44px;min-width:44px;white-space:nowrap}
+.menu-more{position:relative}.menu-more>summary{list-style:none;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.menu-more>summary::-webkit-details-marker{display:none}
+.menu-more>div{position:absolute;right:0;top:calc(100% + 4px);z-index:8;display:grid;gap:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0004;min-width:200px}
+.kbd{display:none}@media(hover:hover){.kbd{display:inline}}
+.report{margin-top:28px}.linklike{font:inherit;font-size:.8rem;border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
+.row>.menu-more{margin-left:auto}

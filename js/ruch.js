@@ -1,6 +1,6 @@
 'use strict';
 /* @@RUCH: animacje przez Web Animations, bez wpływu na logikę: ekran jest gotowy od razu, animacja tylko go pokazuje.
-   Przy systemowym ograniczeniu ruchu wszystko jest wyłączone. Style stałych elementów: @@CSS-RUCH w css/style.css */
+   Przy systemowym ograniczeniu ruchu wszystko jest wyłączone. Style stałych elementów: @@CSS-RUCH w css/7-gramatyka-listy.css */
 const RUCH=(()=>{
   const cicho=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate;
   const E='cubic-bezier(.2,.8,.2,1)', graj=(el,k,ms,o={})=>el&&!cicho()?el.animate(k,{duration:ms,easing:E,...o}):null;

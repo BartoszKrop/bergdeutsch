@@ -1,0 +1,31 @@
+/* najnowsze: ćwiczenia w gramatyce, małe kafelki, strzałki działów, wykres */
+/* gramatyka: znaczek ćwiczenia obok gwiazdki, ćwiczenia nad tekstem, poziomy na spisie */
+.toc li>a.gcw{flex:none!important;width:44px;height:44px;padding:11px;color:var(--acc);display:block}.gcw svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.toc:not(.plain) li{gap:0}#res li.poz,.toc li.poz{grid-column:1/-1;border:0!important;padding:18px 0 2px!important}li.poz h2{margin:0;font-size:.95rem;font-weight:700;color:var(--mut)}
+.drill{margin:0 0 14px}.drill>.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px}.drill>.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.dtypy{display:flex;flex-wrap:wrap;gap:8px}.dtypy .mini{border-radius:99px;padding:4px 14px;font-size:.92rem;background:var(--card)}
+.skrot.card{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;margin-top:0;margin-bottom:22px}.skrot>summary{font-weight:650;min-height:28px;cursor:pointer}
+@media(max-width:959px){.drill>.btn{display:flex;width:100%}}
+#view>.skrot.card{padding:12px 8px;margin-bottom:22px}@media(min-width:1200px){#view>.jump~.skrot.card{margin-right:276px}}
+/* @@CSS-GLOWA: wykres słówek w głowie */
+.gteraz{margin:0 0 6px}.gteraz b{font-size:1.7rem;font-variant-numeric:tabular-nums}.gteraz span{color:var(--mut)}
+.gwyk{position:relative;height:170px;border-bottom:1px solid var(--line);touch-action:pan-y;cursor:crosshair}.gwyk svg{display:block;width:100%;height:100%;overflow:visible}
+.gwyk :is(polyline,line){fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.gwyk .przed{stroke:var(--mut);stroke-dasharray:2 6}.gwyk .cel{stroke:var(--warm);stroke-dasharray:7 5}.gwyk polygon{fill:color-mix(in srgb,var(--acc) 12%,transparent)}
+.gcel{position:absolute;left:0;transform:translateY(-100%);font-size:.84rem;color:var(--mut);padding-bottom:3px}
+.gdot{position:absolute;width:10px;height:10px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);border:2px solid var(--card);box-sizing:content-box}.gkur{position:absolute;top:0;bottom:0;width:1px;background:var(--mut);opacity:.5}
+.gos{display:flex;justify-content:space-between;margin:4px 0 10px;font-size:.84rem;color:var(--mut)}.gcelu{display:flex;align-items:center;gap:10px}.gcelu input{width:110px;margin:0}
+/* pasek na „Dalej”, gdy zadanie samo idzie dalej (js/more.js @@OD-RAZU) */
+.fb.idzie #next{position:relative;overflow:hidden}.fb.idzie #next::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:currentColor;opacity:.6;transform-origin:left;animation:odraz var(--ms) linear both}@keyframes odraz{from{transform:scaleX(0)}}
+.progress.pusty{visibility:hidden}
+/* @@CSS-MALE-KAFELKI: wielkość pobocznych przycisków w całej apce, jedno miejsce. Duże zostają: główny przycisk, odpowiedzi, oceny, dół ćwiczenia (.exact, .fb-row).
+   Pole dotyku jest większe niż kafelek dzięki ::after (test naglowki_i_cele: min. 40 px) */
+#view{--maly:34px;--sredni:40px}
+#view :is(.dtypy,.jump,.foldery,.znacz,.dalt,.words li) .mini:not(.star,.obv,.acts *),#view .gsm{position:relative;min-height:var(--maly);min-width:0;padding:2px 12px;font-size:.84rem}
+#view :is(.dtypy,.jump,.foldery,.znacz,.dalt,.words li) .mini:not(.star,.obv,.acts *)::after{content:"";position:absolute;inset:-5px -3px}
+.dtypy,.foldery{gap:8px 6px}.jump{gap:6px;padding:6px 0 10px}.drill>.btn{min-height:42px;padding:7px 16px;font-size:.98rem}.drill>.btn svg{width:19px;height:19px}
+#view .seg :is(button,a){position:relative;min-height:var(--maly);padding-top:3px;padding-bottom:3px}#view .seg :is(button,a)::after{content:"";position:absolute;inset:-5px 0}
+#view .row:not(.exact,.fb-row,.nextrow,.decktop,.artr,:has(>input))>.btn,#view .menu-more:not(.exmenu)>.btn{min-height:var(--sredni);padding:6px 14px;font-size:.94rem;border-radius:12px}
+/* @@CSS-GNAST: poprzedni i następny dział w jednej linijce, małe strzałki */
+.gnast{display:flex;gap:16px;margin:4px 0 8px}.gnast a{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;font-size:.86rem;color:var(--mut);text-decoration:none}.gnast a:hover{color:var(--acc)}
+.gnast a[rel=next]{margin-left:auto}.gnast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gnast svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gnast [rel=prev] svg{transform:scaleX(-1)}

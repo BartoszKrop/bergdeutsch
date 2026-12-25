@@ -1,0 +1,334 @@
+"""Scenariusze: trasy, nagłówki, fiszki, mikrofon, kopia, test dnia, profile, gry, stary zapis."""
+import datetime, json, pathlib, re
+
+from apka import *
+
+
+@scenario
+def wszystkie_trasy(new):
+    app = new()
+    assert app.js('route.count') == 1, 'start powinien renderować widok raz'
+    for name in app.js('Object.keys(ROUTES)'):
+        app.go(name)
+        assert app.text().strip(), f'pusty widok: {name}'
+        assert app.js('document.documentElement.scrollWidth') <= 390, f'poziome przewijanie: {name}'
+        app.page.screenshot(path=OUT / f'trasa-{name}.png')
+    return app
+
+
+@scenario
+def naglowki_i_cele(new):
+    """podstrony na telefonie: treść od 170 px, opis najwyżej w jednej linii; pole dotyku przycisków poza tekstem (razem z ::after) ma co najmniej 40 px"""
+    for mode in ('ogolny', 'sgh'):
+        app = new(mode=mode)
+        for name in app.js('Object.keys(ROUTES)') + ['slowka/alltag', 'regio/s', 'gramatyka/przymiotnik', 'dialogi/' + app.js('DLG[0].id')]:
+            app.go(name)
+            h, p = app.js("(()=>{const h=document.querySelector('#view .ph:not(.exh)'); if(!h||!h.children.length) return [0,0]; const p=h.querySelector('p'); return [h.getBoundingClientRect().bottom,p?p.offsetHeight:0]})()")
+            assert h <= 170 and p <= 26, (mode, name, h, p)
+            male = app.js("[...document.querySelectorAll('#view button, #view summary, #view select, #view .btn')].filter(e=>{ const a=getComputedStyle(e,'::after'), p=a.content!=='none'&&a.position==='absolute', d=(k,o)=>Math.max(o,p&&parseFloat(a[k])||0); return e.offsetParent&&(d('height',e.offsetHeight)<40||d('width',e.offsetWidth)<40); }).map(e=>e.outerHTML.slice(0,80))")
+            assert not male, (mode, name, male[:3])
+
+
+@scenario
+def fiszki(new):
+    app = new()
+    app.go('fiszki/new')
+    for _ in range(3):
+        app.page.keyboard.press(' ')
+        app.page.keyboard.press('2')
+    assert app.js('Object.keys(S.srs).length') == 3
+    assert app.js('S.days[today()]') == 3 and app.js('S.xp') == 3
+    app.page.reload()
+    app.page.wait_for_timeout(300)
+    assert app.js('Object.keys(S.srs).length') == 3, 'postęp nie przetrwał odświeżenia'
+    return app
+
+
+@scenario
+def fiszki_na_glos(new):
+    """przód czytany po polsku, tył po niemiecku; bez pisania karta z etapu pisania jest zwykłą fiszką"""
+    app = new(ruch=True); app.js("window.CZYT=[]; tts=(t,s,e,l)=>CZYT.push([l,t]); S.rev=true; const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs={[w.id]:{ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,due:1}}; save(); go('fiszki/due')"); app.page.wait_for_timeout(100)
+    assert app.page.locator('#writebox').count() == 1 and app.js("CZYT.map(x=>x[0])") == ['pl-PL']
+    app.js("document.querySelector('#bezp').click()"); assert app.page.locator('#flash').count() == 1 and app.js("CZYT.at(-1)[0]") == 'pl-PL'
+    app.click('#flash'); assert app.js("CZYT.at(-1)") == ['de-DE', 'das Portemonnaie']
+    app.page.wait_for_timeout(500); assert app.page.locator('.kopia').count() == 0
+    r = app.page.locator('#flash').bounding_box(); m = app.page.mouse; y = r['y'] + 20; m.move(200, y); m.down(); m.move(330, y, steps=4); m.up()
+    assert app.js("Object.values(S.srs)[0].ivl") > 3
+
+
+@scenario
+def mikrofon(new):
+    """rozpoznawanie: apka milknie, przycisk pokazuje słuchanie, błędy po ludzku, wyjście wyłącza; nagrywanie nie zostawia włączonego mikrofonu"""
+    app = new(); P = app.page
+    P.add_init_script("""window.R=[]; window.webkitSpeechRecognition=window.SpeechRecognition=class{ constructor(){R.push(this)} start(){this.on=1} stop(){this.on=0;setTimeout(()=>this.onend(),5)} abort(){this.on=0;this.ab=1;this.onerror({error:'aborted'});this.onend()} };
+      window.wynik=(t,f=true)=>R.at(-1).onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:f})]});
+      window.TR=[]; window.puscic=null; navigator.mediaDevices.getUserMedia=()=>new Promise((ok,nie)=>{ window.puscic=()=>{ const t={on:1,stop(){this.on=0}}; TR.push(t); ok({getTracks:()=>[t]}); }; window.odmow=()=>nie(new DOMException('','NotAllowedError')); });
+      window.MediaRecorder=class{ constructor(){this.state='inactive'} start(){this.state='recording'} stop(){this.state='inactive';setTimeout(()=>{this.ondataavailable({data:new Blob(['x'],{type:'audio/webm'})});this.onstop()},5)} };""")
+    P.reload(); P.wait_for_timeout(300); app.go('wymowa'); napis = app.text('#mic')
+    app.js("window.CI=0; const s=stopSpeak; stopSpeak=()=>{CI++; s();}"); app.click('#mic'); assert app.js('CI') > 0 and 'Słucham' in app.text('#mic')
+    app.js("wynik(document.querySelector('.prompt').textContent)"); P.wait_for_timeout(50); assert '100%' in app.text('#out') and app.text('#mic') == napis
+    app.click('#mic'); app.js("wynik('Hallo',false); R.at(-1).onend()"); assert 'Hallo' in app.text('#out')  # Safari: bez wyniku końcowego
+    for kod, slowo in (('not-allowed', 'zgody'), ('network', 'internetu'), ('no-speech', 'Nic nie')):
+        app.click('#mic'); app.js(f"R.at(-1).onerror({{error:'{kod}'}}); R.at(-1).onend()"); assert slowo in app.text('#toast') and app.text('#mic') == napis
+    app.click('#mic'); app.click('#mic'); P.wait_for_timeout(50); assert not app.js('MIK.slucha')
+    app.click('#mic'); app.js("speak('Hallo')"); assert app.js('R.at(-1).ab') == 1 and not app.js('MIK.slucha')
+    app.click('#mic'); app.go('start'); assert app.js('R.at(-1).ab') == 1 and not app.js('MIK.slucha')
+    app.go('wymowa'); app.click('[data-tab=pytania]'); app.click('#mic'); app.js("wynik('Ja')"); app.js("wynik('gern')"); assert app.js("document.querySelector('#ans').value") == 'Ja gern' and app.js('MIK.slucha')
+    app.click('[data-tab=shadow]'); assert not app.js('MIK.slucha')
+    app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec'); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
+    app.click('#rec'); app.go('start'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js('TR.length') == 2 and app.js('TR.every(t=>!t.on)'), 'mikrofon został włączony'
+    app.go('wymowa'); app.click('[data-tab=shadow]'); app.click('#rec'); app.js('odmow()'); P.wait_for_timeout(30); assert 'zgody' in app.text('#out') and P.locator('#rec').is_enabled()
+    app.go('dodaj'); ikona = app.js("document.querySelector('#dmic').innerHTML"); app.click('#dmic'); app.js("wynik('Hund.')"); P.wait_for_timeout(50); assert app.js("document.querySelector('#dde').value") == 'Hund' and app.js('S.custom.length') == 0 and app.js("document.querySelector('#dmic').innerHTML") == ikona
+    app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
+
+
+@scenario
+def uczciwe_zadania(new):
+    """żadna dobra odpowiedź nie jest podana jako zła, odpowiedzi się nie powtarzają"""
+    app = new()
+    for _ in range(25):
+        app.go('start'); app.go('cwicz/kolok')
+        q, o = app.js("[document.querySelector('.prompt').textContent.replace(' …',''),[...document.querySelectorAll('.opts button')].map(b=>b.textContent)]")
+        assert len(o) == 4 and not set(o) & set(app.js(f"(KOLOK_TEZ[{json.dumps(q)}]||'-').split(',')")), (q, o)
+        app.go('skad'); o = app.js("[...document.querySelectorAll('.opts button')].map(b=>b.textContent)"); assert len(set(o)) == 4, o
+    assert app.js("Object.keys(KOLOK_TEZ).filter(k=>!deckWords('kolok').some(w=>w.ex.replace(/\\s*\\[.+?\\]/,'')===k))") == []
+    assert app.js("SIMS.every(s=>s.turns.every(t=>t[1].filter(o=>o[1]).length===1&&new Set(t[1].map(o=>o[0])).size===3))") and app.js('SIMS.length') == 12
+    assert app.js("lines(FILLERS).every(l=>l.length===5&&l[0].includes('___')&&new Set(l.slice(1,4)).size===3)")
+    app.js("WORDS.filter(w=>['start','ski'].includes(w.deck)).slice(0,20).forEach(w=>S.srs[w.id]={ivl:1,ease:2,reps:1,lapses:0,due:1,t:Date.now()})")
+    for _ in range(8):
+        app.go('start'); app.go('cwicz/zbuduj'); app.click('#inne'); assert app.text('.prompt').count('·') == 2
+
+
+@scenario
+def tlumaczenie(new):
+    app = new()
+    app.go('tlumacz/mix')
+    model = app.js("SENT.find(s=>s.pl===document.querySelector('.prompt').textContent).de[0]")
+    app.page.fill('#ans', model)
+    app.click('#check')
+    assert 'Dobrze' in app.text('#fb')
+    app.click('[data-ok="1"]')
+    assert '2 z 8' in app.text()
+
+
+@scenario
+def blad_i_enter(new):
+    app = new()
+    app.go('tlumacz/mix')
+    app.page.fill('#ans', 'zupelnie zle')
+    app.page.keyboard.press('Enter')
+    assert app.js("document.activeElement.dataset.ok") == '0', 'po błędzie fokus na „Muszę powtórzyć”'
+    assert app.js("document.querySelector('#fb .btn.primary').dataset.ok") == '0'
+    app.page.keyboard.press('Enter')
+    assert app.js('S.mistakes.length') == 1, 'błąd + Enter ma zapisać błąd'
+    return app
+
+
+@scenario
+def wroc_wszedzie(new):
+    for mode in ('ogolny','sgh'):
+        app = new(mode=mode)
+        tabs = app.js("[...document.querySelectorAll('#nav a.tab')].map(a=>a.dataset.id)")
+        for name in app.js('Object.keys(ROUTES)'):
+            if name in tabs or (mode=='ogolny' and name=='start') or (mode=='sgh' and name=='start'): continue
+            app.go(name)
+            if app.js("location.hash.slice(2).split('/')[0]") in tabs: continue
+            if not app.page.locator('#view .ph').count(): continue
+            assert app.page.locator('#view .ph .back').count() == 1, (mode, name)
+        app.go('sytuacje'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/mow'
+        app.go('dialogi/wg'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/sytuacje/mieszkanie'
+        app.go('slowka'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/ucz'
+
+
+@scenario
+def kopia_i_ochrona(new):
+    srs = {f'start:x{i}': {'ivl': 1, 'ease': 2.4, 'reps': 1, 'lapses': 0, 'due': 9e12} for i in range(60)}
+    app = new(save={'v': 7, 'srs': srs, 'days': {}, 'met': {}, 'custom': [], 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 0, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'lastBackup': 1})
+    app.go('start')
+    with app.page.expect_download():
+        app.click('#bknow')
+    assert app.js('S.lastBackup') > 1 and app.page.locator('#bknow').count() == 0
+    app.go('wiecej'); app.page.wait_for_timeout(200)
+    assert app.js("document.querySelector('#persist').textContent.length") > 20
+    return app
+
+
+@scenario
+def wszystkie_trasy_waskie(new):
+    """każda trasa w obu trybach przy 320 i 390 px: bez błędów, bez przewijania w bok, bez pustego ekranu"""
+    for mode in ('ogolny', 'sgh'):
+        for width in (320, 390):
+            app = new(mode=mode, width=width)
+            for name in app.js('Object.keys(ROUTES)'):
+                app.go(name)
+                assert len(app.text().strip()) > 10, (mode, width, name, 'pusty ekran')
+                assert app.js('document.documentElement.scrollWidth') <= width, (mode, width, name, 'przewijanie w bok')
+            assert not app.errors, (mode, width, app.errors[:3])
+            app.close()
+
+
+@scenario
+def duzy_tekst(new):
+    """największy rozmiar tekstu przy 320 px: zakładki się nie nachodzą, nic nie wystaje w bok, także tabele gramatyki"""
+    for mode in ('ogolny', 'sgh'):
+        app = new(mode=mode, width=320)
+        app.go('wiecej'); app.click('.sgroup[data-s=wyglad]>summary'); app.page.select_option('#tsize', 'd')
+        assert app.js('getComputedStyle(document.documentElement).fontSize') == '22px'
+        names = app.js('Object.keys(ROUTES)') + ['gramatyka/' + i for i in app.js("[...new Set((window.CH||[]).map(c=>c.id))]")]
+        app.go('gramatyka'); names += app.js("[...document.querySelectorAll('#view a[href^=\"#/gramatyka/\"]')].map(a=>a.getAttribute('href').slice(2))")
+        for name in dict.fromkeys(names):
+            app.go(name)
+            assert app.js('document.documentElement.scrollWidth') <= 320, (mode, name, 'przewijanie w bok')
+            assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).every(a=>a.scrollWidth<=a.clientWidth+1)"), (mode, name, 'zakładki')
+        assert not app.errors, app.errors[:3]
+        app.close()
+
+
+@scenario
+def test_dnia(new):
+    app = new()
+    app.go('test')
+    app.click('#go')
+    for i in range(12):
+        app.page.wait_for_function(f"document.querySelector('#view .ph .cnt')?.textContent==='{i + 1} z 12' && !!document.querySelector('[data-o]:not([disabled]), #tt:not([disabled])')")
+        q = app.js(f"(({{kind,right}})=>({{kind,right}}))(testSet(today())[{i}])")
+        if q['kind'] == 'type':
+            app.page.locator('#tt').fill(q['right'])
+            app.click('#tgo')
+        else:
+            app.page.locator(f'[data-o={json.dumps(q["right"], ensure_ascii=False)}]').click()
+    app.page.wait_for_selector('#share')
+    assert '12/12' in app.text()
+    assert app.js('S.rating') > 800
+    app.go('test')
+    assert app.page.locator('#go').count() == 0, 'druga próba tego samego dnia'
+
+
+@scenario
+def kontrakt(new):
+    app = new()
+    app.go('wyniki')
+    app.click('[data-ct="3:15"]')
+    assert app.js('S.contract.days') == 3 and app.js('S.contract.stake') == 15
+    app.js("S.contract.from=addDays(today(),-4); settle()")
+    assert app.js('S.contract.result') == 'lost' and app.js('S.rating') == 785
+
+
+@scenario
+def zapamietane_logowanie(new):
+    app = new(login=False)
+    app.click('#login [data-u="t"]')
+    app.page.wait_for_function("typeof ME!=='undefined' && ME && ME.id==='t'")
+    # „zamknięcie apki”: sessionStorage znika, localStorage zostaje
+    with app.page.expect_navigation():
+        app.page.evaluate("sessionStorage.clear(); location.reload()")
+    app.page.wait_for_function("typeof ME!=='undefined' && ME && ME.id==='t'")
+    assert app.page.locator('#login').count() == 0, 'ekran logowania mimo zapamiętanego profilu'
+    # wylogowanie czyści zapamiętanie
+    with app.page.expect_navigation():
+        app.page.evaluate("logout()")
+    app.page.wait_for_selector('#login [data-u="t"]')
+    assert app.page.evaluate("localStorage.getItem('bergdeutsch.last')") is None
+    # po restarcie dalej ekran wyboru
+    with app.page.expect_navigation():
+        app.page.evaluate("sessionStorage.clear(); location.reload()")
+    app.page.wait_for_selector('#login [data-u="t"]')
+
+
+@scenario
+def profile_i_pin(new):
+    app = new(login=False, profiles=[{'id': 't', 'name': 'Test', 'key': KEY}])
+    app.click('#login [data-u="t"]')
+    app.page.wait_for_function("typeof ME!=='undefined' && ME && ME.id==='t'")
+    app.page.evaluate("PROFILES[0].pin=pinHash('1234'); saveProfiles(); logout()")
+    app.page.wait_for_selector('#login [data-u="t"]')
+    app.click('#login [data-u="t"]')
+    app.page.fill('#pinbox input', '0000')
+    app.page.keyboard.press('Enter')
+    assert app.page.locator('#login').count() == 1
+    app.page.fill('#pinbox input', '1234')
+    app.page.keyboard.press('Enter')
+    app.page.wait_for_selector('#login', state='detached')
+
+
+@scenario
+def cwiczenia(new):
+    app = new()
+    for name in app.js('Object.keys(EX)'):
+        app.go('cwicz/' + name)
+        assert app.text().strip(), name
+    app.go('cwicz/rodzaj')
+    app.click('[data-o="der"]')
+    assert app.page.locator('#fb').count() == 1
+    app.click('#next')
+    assert '2 z 12' in app.text()
+
+
+@scenario
+def gra_laczenie(new):
+    app = new()
+    app.go('laczenie')
+    app.page.fill('textarea[name=p]', 'Test')
+    app.click('#pl button')
+    for wid in app.js("[...document.querySelectorAll('.pair[data-k=de]')].map(b=>b.dataset.id)"):
+        app.click(f'.pair[data-k=de][data-id="{wid}"]')
+        app.click(f'.pair[data-k=pl][data-id="{wid}"]')
+    app.page.wait_for_selector('#again')
+    assert app.js('S.bestMatch') > 0
+
+
+@scenario
+def gra_pojedynek(new):
+    app = new()
+    app.go('pojedynek')
+    app.click('#pl button')
+    app.page.wait_for_selector('#duel .side')
+    word = app.text('#duel .s0 .prompt')
+    right = app.js(f"gWords().find(w=>w.de==={json.dumps(word)}).pl")
+    app.page.locator(f'#duel .s0 [data-o={json.dumps(right, ensure_ascii=False)}]').click()
+    app.page.wait_for_function("document.querySelector('#duel .s0 small')?.textContent.includes('1:0')")
+    app.go('start')
+    assert app.page.locator('#duel').count() == 0
+
+
+@scenario
+def gry_na_czas(new):
+    app = new()
+    app.go('bomba')
+    app.click('#pl button')
+    app.click('[data-a="der"]')
+    app.go('przetrwanie')
+    app.click('#go')
+    app.click('[data-a="die"]')
+    app.go('sprint')
+    app.click('#go')
+    app.click('[data-o]')
+
+
+@scenario
+def stary_zapis(new):
+    old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
+           'days': {'2026-12-01': 12, '2026-12-02': 3}}
+    app = new(save=old)
+    assert app.js('S.v') == 10
+    assert app.js('S.srs["start:x"].reps') == 3
+    assert app.js('Object.keys(S.met)') == ['2026-12-01']
+    assert app.js('S.xp') == 15 and app.js('S.rating') == 800
+    app.page.reload()
+    app.page.wait_for_timeout(300)
+    assert app.js('S.xp') == 15
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 10
+
+
+@scenario
+def powtorzone_slowka(new):
+    """v10: postęp słówek usuniętych z drugiej talii przechodzi na pierwszą, lepiej utrwalona karta wygrywa; gwiazdki i ustawienia też"""
+    k = lambda ivl, reps: {'ivl': ivl, 'ease': 2.4, 'reps': reps, 'lapses': 0, 'due': 1}
+    app = new(save={'v': 9, 'mode': 'ogolny', 'days': {'2026-12-01': 5}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 7, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'artq': {'biz-tematy:der Standort': 1}, 'stars': {'czat:sich melden': 1},
+                    'srs': {'czat:sich melden': k(20, 5), 'start:sich melden': k(3, 2), 'czat:Bescheid geben': k(1, 1), 'kolok:Bescheid geben': k(8, 4), 'biz-tematy:die Werbung': k(5, 3)}})
+    s = app.js('S'); ile = {x: c['reps'] for x, c in s['srs'].items()}
+    assert ile == {'start:sich melden': 5, 'kolok:Bescheid geben': 4, 'biz-tematy:die Werbung': 3}, ile
+    assert s['v'] == 10 and s['xp'] == 7 and s['artq'] == {'biz-tematy:der Standort': 1} and s['stars'] == {'start:sich melden': 1} and s['sluch'] and s['mowa']
+    assert all(app.js(f"!!BY_ID[{json.dumps(x)}]") for x in ile), 'postęp wskazuje na istniejące słówka'
+    assert app.js("Object.entries(POWTORZONE).every(([a,t])=>!BY_ID[a]&&!!BY_ID[t+a.slice(a.indexOf(':'))])")
+    app.page.reload(); app.page.wait_for_timeout(300); assert app.js('Object.keys(S.srs).length') == 3

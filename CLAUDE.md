@@ -1,10 +1,30 @@
 # Bergdeutsch: instrukcje dla Claude
 
-Przeczytaj `docs/MAP.md` (mapa kodu, gdzie czego szukać) zamiast przeglądać całe repo. `grep -rn "@@" js css` pokazuje znaczniki przy najważniejszych miejscach.
+Szukaj, nie czytaj całych plików (oszczędza tokeny):
+- `python3 tools/where.py słowo`: gdzie to jest (mapa, znaczniki `@@`, funkcje, testy).
+- `python3 tools/where.py --kod @@NAZWA` albo `--kod funkcja`: sam ten fragment kodu.
+- `python3 tools/where.py --css .klasa`: wszystkie reguły tej klasy. `--pliki`: spis plików z opisem.
+- `docs/MAP.md` w całości tylko wtedy, gdy wyszukiwarka nie wystarcza; `ROADMAP.md` przez `grep -n "\- \[ \]"`.
+
+Gdzie co leży:
+| Obszar | Pliki |
+|---|---|
+| Stan, powtórki, mowa, porównanie odpowiedzi | `js/core.js`, `js/mowa.js`, `js/porownanie.js` |
+| Start, Słówka, fiszki, Ustawienia | `js/views/` |
+| Wspólne zadania i nagłówek ćwiczeń | `js/more.js`, `js/exercise.js`, `js/cwicz.js` |
+| Gramatyka | `js/kompendium.js`, `js/dzial.js`, `js/zestaw.js`, treść `data/kompendium.js` |
+| Dodawanie słówek, słownik | `js/dodaj.js`, `js/moje.js`, `js/slownik.js`, `js/paczka.js` |
+| Trening dnia, mówienie, lupa | `js/sesja.js`, `js/mowienie.js`, `js/szukaj.js` |
+| Biznes i egzaminy, Artykuły | `js/biznes*.js` |
+| Gry, test dnia, Wyniki | `js/games.js`, `js/games2.js`, `js/game.js`, `js/wyniki.js` |
+| Profile, chmura | `js/profile.js`, `js/chmura.js` |
+| Wygląd | `css/1-…` do `css/8-…` (późniejszy nadpisuje), najpierw `--css` |
+| Testy | `tests/t1_…` do `t6_…`, narzędzia `tests/apka.py` |
 
 Zasady pracy:
 - Po zmianie plików podbij wersję `V` w `sw.js` (nowy plik dopisz też do `FILES` i `index.html`).
-- Uruchom `python3 tests/run.py`; ma przejść bez błędów.
+- W trakcie pracy uruchamiaj tylko pasujące testy (`python3 tests/run.py nazwa` albo `t3`), a przed publikacją raz całość (ok. 7 min); ma przejść bez błędów.
+- Plik, który przekracza ok. 25 kB, podziel; pierwsza linia komentarza mówi, co w nim jest.
 - PR przez `gh api .../pulls` (GraphQL zablokowane).
 - Przy większych zmianach dopisz znacznik `@@NAZWA` w kodzie i wiersz w `docs/MAP.md`.
 - Język interfejsu: polski. Nie używaj pogrubień w tekstach apki.

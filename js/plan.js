@@ -1,4 +1,5 @@
 'use strict';
+/* router, motyw, aktualizacja apki */
 function applyTheme(){ document.documentElement.dataset.size = S.textSize||'n';
   document.documentElement.dataset.theme = S.theme==='auto' ? (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : S.theme;
   document.querySelector('meta[name=theme-color]').content = (d=>S.mode==='sgh'?(d?'#161d26':'#f2f4f7'):d?'#31506b':'#c4e1f6')(document.documentElement.dataset.theme==='dark'); }

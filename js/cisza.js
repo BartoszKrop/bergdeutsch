@@ -1,6 +1,6 @@
 'use strict';
 /* @@CISZA: wyłącznik zadań ze słuchu i z mówieniem. Na stałe w Ustawieniach (S.sluch, S.mowa), do końca dnia z menu „…” zadania (S.ciszaDo = {sluch:data, mowa:data}).
-   wolno('sluch') pytają: plan treningu (js/extra.js), test dnia, Regio, czytanie fiszek i zdań na głos (samo()). Wejść w takie zadanie ręcznie można zawsze. */
+   wolno('sluch') pytają: plan treningu (js/sesja.js), test dnia, Regio, czytanie fiszek i zdań na głos (samo()). Wejść w takie zadanie ręcznie można zawsze. */
 const CISZA={
   trasy:{dyktando:'sluch',rozumienie:'sluch',sluchanie:'sluch',radio:'sluch',liczby:'sluch',wymowa:'mowa',mowienie:'mowa'},
   nazwa:{sluch:'słuchać',mowa:'mówić'},
