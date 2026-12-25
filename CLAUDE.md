@@ -11,9 +11,10 @@ Gdzie co leży:
 |---|---|
 | Stan, powtórki, mowa, porównanie odpowiedzi | `js/core.js`, `js/mowa.js`, `js/porownanie.js` |
 | Start, Słówka, fiszki, Ustawienia | `js/views/` |
-| Wspólne zadania i nagłówek ćwiczeń | `js/more.js`, `js/exercise.js`, `js/cwicz.js` |
+| Wspólne zadania i nagłówek ćwiczeń | `js/more.js`, `js/zadania.js`, `js/exercise.js`, `js/cwicz.js` |
 | Gramatyka | `js/kompendium.js`, `js/dzial.js`, `js/zestaw.js`, treść `data/kompendium.js` |
-| Dodawanie słówek, słownik | `js/dodaj.js`, `js/moje.js`, `js/slownik.js`, `js/paczka.js` |
+| Dodawanie słówek, słownik | `js/dodaj.js` (ekran), `js/dodaj-silnik.js`, `js/moje.js`, `js/slownik.js`, `js/paczka.js` |
+| Mikrofon, nagrywanie, wymowa | `js/mikrofon.js`, `js/audio.js`, `js/mowienie.js` |
 | Trening dnia, mówienie, lupa | `js/sesja.js`, `js/mowienie.js`, `js/szukaj.js` |
 | Biznes i egzaminy, Artykuły | `js/biznes*.js` |
 | Gry, test dnia, Wyniki | `js/games.js`, `js/games2.js`, `js/game.js`, `js/wyniki.js` |
