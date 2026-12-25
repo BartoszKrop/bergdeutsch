@@ -117,7 +117,8 @@
   /* arkusz szybkiego dodawania pokazuje tylko to, co weszło, odkąd jest otwarty */
   let przed=null; const tkniete=new Set();
   const naGore=w=>{ tkniete.add(w.id); S.custom=[...S.custom.filter(x=>x!==w),w]; };
-  const folder=()=>folderName(S.folder)?S.folder:'';
+  /* „+” dodaje ogólnie; folder wybiera się na #/dodaj albo potem w folderze (zMoich w js/foldery.js) */
+  const folder=()=>!przed&&folderName(S.folder)?S.folder:'';
   /* ---------- lista: wszystkie własne słówka (albo z wybranego folderu), najnowsze u góry ---------- */
   /* znaczenia ze słownika do wyboru w edycji: dotknięcie ustawia polskie słowo i synonimy tego znaczenia */
   const znacz=w=>{ const t=low(goly(w.de)).replace(/^sich /,''), m=/^(der|die|das) /i.exec(w.de), o=[]; (PACZKA.szukaj(goly(w.de)).find(x=>low(x.title)===t&&(!m||x.art===low(m[1])))?.zn||[]).forEach(z=>{ const pl=z.pl.slice(0,3).join(', '); if(!o.some(x=>x.pl===pl)) o.push({pl,syn:z.syn}); }); return o.slice(0,6); };
@@ -156,7 +157,6 @@
       :`${sug}<div class="row"><button class="mini" data-mimo="${i}">Dodaj mimo to</button>${x.siec===false?`<button class="mini" data-potem="${i}">Sprawdź później</button>`:''}<button class="mini" data-pomin="${i}">Pomiń</button></div>`}</section>`; }).join('');
     if(b._karty!==karty){ b._karty=karty; b.innerHTML=karty; $$('.dnowe',b).forEach(f=>{ const x=brak[+f.dataset.i]; f.de.value=x.nde??x.de; f.pl.value=x.pl??x.mt??''; }); }
     const f=folder(), m=(f?deckWords('f:'+f):S.custom.filter(w=>w.deck==='my'&&inPile(w))).filter(w=>!przed||!przed.has(w.id)||tkniete.has(w.id)).reverse();
-    if($('#dsel')) $('#dsel').innerHTML=folderyOpcje(f);
     if(!przed){ $('#dfold').innerHTML=[['','Wszystkie'],...S.folders.map(x=>[x.id,x.n])].map(([id,n])=>`<button type="button" class="mini ${id===f?'on':''}" data-f="${id}" aria-pressed="${id===f}">${id?`<i class="kropka t${folderKol(id)}"></i>`:''}${esc(n)}</button>`).join('')+'<button type="button" class="mini nowy" data-nowy>+ Nowy folder</button>';
     $('#dnazwa').textContent=f?'Folder '+folderName(f):'Twoje słówka';
     $('#dgdzie').innerHTML=f?`Nowe słówka trafią do tego folderu. <a href="#/slowka/f:${f}">Fiszki i ćwiczenia z folderu</a>`:m.length?'Dotknij słówka, żeby je poprawić. <a href="#/fiszki/my">Ćwicz swoje słówka</a>':''; }
@@ -192,7 +192,6 @@
   }
   const poId=id=>S.custom.find(w=>w.id===id);
   const formularz=()=>`<form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dpod" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hund, pies" aria-label="Słówko po niemiecku lub po polsku">${SR&&wolno('mowa')?'<button type="button" class="btn mikon" id="dmic" aria-label="Powiedz słówko po niemiecku"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':''}<button class="btn primary">Dodaj</button><ul id="dpod" role="listbox" aria-label="Podpowiedzi" hidden></ul></form>`;
-  const folderyOpcje=f=>[['','bez folderu'],...S.folders.map(x=>[x.id,x.n])].map(([id,n])=>`<option value="${id}" ${id===f?'selected':''}>${esc(n)}</option>`).join('');
   function page(start=''){
     edyt=''; ile=30; przed=null;
     view.innerHTML=head('Dodaj słówka',S.mode==='sgh'?'W dowolnej formie. Trafi do biznesowych.':'Po niemiecku albo po polsku, w dowolnej formie.',S.mode==='sgh'?'sghstart':'start')+
@@ -207,9 +206,8 @@
   /* @@SZYBKO: „+” nad bieżącym ekranem (js/arkusz.js); ten sam formularz i te same karty co na #/dodaj */
   function szybko(){
     edyt=''; ile=30; przed=new Set(S.custom.map(w=>w.id)); tkniete.clear();
-    const a=arkusz('Dodaj słówko',`${formularz()}<div class="arkl"><div id="dbrak"></div><ul class="words" id="dlist"></ul></div>${S.folders.length?'<label class="dsel">Do folderu<select id="dsel"></select></label>':''}`,
+    const a=arkusz('Dodaj słówko',`${formularz()}<div class="arkl"><div id="dbrak"></div><ul class="words" id="dlist"></ul></div>`,
       {cls:'szybko',link:'<a class="mini" href="#/dodaj">Wszystkie</a>',po:trasa=>{ const n=tkniete.size||S.custom.some(w=>!przed?.has(w.id)); przed=null; if(n&&!trasa&&/^#\/slowka/.test(location.hash)&&!$('#zbar')){ const y=scrollY; route(); scrollTo(0,y); } }});
-    if($('#dsel')) $('#dsel').onchange=e=>{ S.folder=e.target.value; save(); draw(); };
     zepnij(''); return a;
   }
   document.addEventListener('click',e=>{ const l=e.target.closest?.('#nav a[data-id=dodaj]'); if(!l||e.ctrlKey||e.metaKey||e.shiftKey||/^#\/dodaj/.test(location.hash)) return; e.preventDefault(); szybko(); });

@@ -46,13 +46,14 @@ const vDeck=id=>{
   const ws=deckWords(id), f=id.startsWith('f:')?id.slice(2):'', moja=id==='my'||!!f;
   view.innerHTML=head(d.name, ileCzego(ws.length,['słówko','słówka','słówek']),moja?'slowka':'slowka/tematy')+
   `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="edf">Zmień nazwę i kolor</button><button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
-  (moja?`<a class="btn primary block" href="#/dodaj" id="szybko">+ Dodaj słówka</a>
+  (moja?`<a class="btn primary block" href="#/dodaj" id="szybko">${f?'+ Nowe słówka':'+ Dodaj słówka'}</a>${f?'<button class="btn" id="zmoich">Wybierz z moich</button>':''}
    ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
   (moja&&ws.length?'<button class="mini zazn" id="zazn">Zaznacz</button>':'')+`<ul class="words" id="talia"></ul>`;
   listaSlowek($('#talia'),ws,f?'Ten folder jest jeszcze pusty.':'Pusto. Kliknij dowolne niemieckie słowo w apce, żeby je tu dodać.'); if(moja&&ws.length) zaznaczanie(ws);
   $('#qz').onclick=()=>{ const t=ws.filter(w=>w.de&&w.pl).map(w=>w.de+'\t'+w.pl).join('\n');
     if(!t) return toast('Ta talia jest pusta.');
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Skopiowane. W Quizlecie: Utwórz → Importuj i wklej.'),()=>prompt('Skopiuj:',t)); };
+  if($('#zmoich')) $('#zmoich').onclick=()=>zMoich(f,()=>route());
   if($('#edf')) $('#edf').onclick=()=>nowyFolder(()=>route(),S.folders.find(x=>x.id===f));
   if($('#delf')) $('#delf').onclick=()=>{ if(confirm(`Usunąć folder „${d.name}”? Słówka zostaną w Moich słówkach.`)){ removeFolder(f); go('slowka'); } };
   if($('#szybko')) $('#szybko').onclick=()=>{ S.folder=f; save(); };

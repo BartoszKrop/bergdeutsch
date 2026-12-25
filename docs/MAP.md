@@ -35,11 +35,12 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Kolejność działów gramatyki (od najtrudniejszych), dawne krótkie lekcje w działach („W skrócie”, sprawdzian) | `js/kompendium.js` `@@GRAM-KOLEJNOSC`, `@@GRAM-LEKCJE`, treść `data/grammar.js` |
 | Arkusz od dołu nad ekranem (`arkusz()`) | `js/arkusz.js` `@@ARKUSZ`, `css/style.css` `@@CSS-ARKUSZ` |
 | Szybkie dodawanie słówka z „+” | `js/dodaj.js` `@@SZYBKO` |
-| Nowy folder, zmiana nazwy i koloru | `js/foldery.js` `@@NOWY-FOLDER` |
+| Nowy folder, zmiana nazwy i koloru; dokładanie słówek z „Moich” do folderu | `js/foldery.js` `@@NOWY-FOLDER`, `@@Z-MOICH` |
 | Cel dnia: kółko wokół inicjału, szczegóły po dotknięciu | `js/app.js` `@@KOLKO`, `js/nav.js`, `css/style.css` `@@CSS-KOLKO` |
 | Wykres „słówka w głowie” (`S.glowa`, `S.glowaCel`) | `js/game.js` `@@GLOWA`, `css/style.css` `@@CSS-GLOWA` |
 | Powrót na listę w to samo miejsce (`SLAD`) | `js/plan.js` `@@POWROT` |
 | Błędy w gramatyce: zadania do poprawy na początek, „Tu mylisz się najczęściej” | `js/kompendium.js` `@@GRAM-BLEDY` (`gramWynik`), `js/dzial.js` `build`, `js/przymiotniki.js` |
+| Błąd wraca w tej samej rundzie, samo przejście dalej, „Nie wiem” przy pustym polu | `js/more.js` `@@POPRAWKA`, `@@OD-RAZU` (`S.odrazu`), `@@NIE-WIEM` |
 | Lupa: apka, słownik, zdania | `js/extra.js` `@@SZUKAJ` |
 | Szukanie bez polskich ogonków | `js/paczka.js` `@@BEZ-OGONKOW`, `fold` w `js/core.js` |
 | Karty przy dodawaniu: wybór znaczenia, literówka, złożenie, tłumaczenie do zatwierdzenia, „Dodaj mimo to” | `js/dodaj.js` `@@KARTY`, `js/slowo.js` `ask` |

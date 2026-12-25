@@ -1,22 +1,37 @@
 'use strict';
 /* ================= ĆWICZENIA ================= */
 // @@QUIZ-RUNNER: quizRun() = wspólna pętla ćwiczeń z pytaniami
-/* po(zadanie, dobrze) po każdej odpowiedzi */
+/* @@POPRAWKA: zadanie z błędem wraca raz w tej samej rundzie, po trzech innych; wynik i statystyki liczą pierwszą odpowiedź.
+   @@OD-RAZU: po dobrym wyborze samo idzie dalej (S.odrazu, Ustawienia); dotknięcie ekranu zatrzymuje. po(zadanie, dobrze) po pierwszej odpowiedzi */
 function quizRun({title,back,items,render,miss,po}){
-  items=items.slice(odKtorego(items.length)); let i=0,pts=0; const missed=[], again=[];
+  items=items.slice(odKtorego(items.length)); const n=items.length, popr=new Set(); let i=0,nr=0,pts=0; const missed=[], again=[]; let kol=items.map(x=>({x}));
   const draw=()=>{
-    if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss,po}):null});
-    view.innerHTML=exHead(title,back,i,items.length)+'<div class="card slide" id="box"></div>';
+    if(i>=kol.length) return done('Gotowe',`Wynik: ${pts} z ${n}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss,po}):null});
+    const {x,drugi}=kol[i]; if(!drugi) nr++;
+    view.innerHTML=exHead(title,back,Math.max(0,nr-1),n)+'<div class="card slide" id="box"></div>';
+    if(drugi) $('.cnt').textContent='jeszcze raz';
     let answeredOnce=false;
-    render($('#box'), items[i], (state,info='')=>{
+    render($('#box'), x, (state,info='')=>{
       if(answeredOnce) return; answeredOnce=true;
-      const ok=!!state; if(ok) pts++; emit('answer',ok); po?.(items[i],ok); track(1);
-      panelFb({state, html:info, onNext:()=>{i++;draw();}});
-      if(!ok){ again.push(items[i]); const m=miss?miss(items[i]):missOf(items[i],$('#box')); if(m) missed.push(m); }
+      const ok=!!state, dalej=()=>{i++;draw();}, wybor=!!$('#box .opts button')&&!$('#ti');
+      if(!drugi){ if(ok) pts++; emit('answer',ok); po?.(x,ok); if(!ok) kol.splice(Math.min(i+4,kol.length),0,{x,drugi:true}); } track(1);
+      const fb=panelFb({state, html:info, onNext:dalej});
+      if(state===true&&wybor&&S.odrazu!==false) odRazu(fb,info?1700:900,dalej);
+      if(!ok&&!drugi){ again.push(x); const m=miss?miss(x):missOf(x,$('#box')); if(m) missed.push(m); }
     });
   };
   draw();
 }
+function odRazu(fb,ms,dalej){
+  let t; const stop=()=>{ clearTimeout(t); document.removeEventListener('pointerdown',stop,true); fb.classList.remove('idzie'); };
+  const idz=()=>{ if(!fb.isConnected||document.hidden||ARKUSZ) return stop(); if(window.speechSynthesis?.speaking||SPK.audio&&!SPK.audio.paused) return t=setTimeout(idz,250); stop(); dalej(); };
+  fb.style.setProperty('--ms',ms+'ms'); fb.classList.add('idzie'); t=setTimeout(idz,ms);
+  /* puszczenie palca po samej odpowiedzi nie zatrzymuje, dopiero następne dotknięcie */
+  setTimeout(()=>document.addEventListener('pointerdown',stop,true),50);
+}
+/* @@NIE-WIEM: puste pole: przycisk mówi „Nie wiem”, a przypadkowy Enter nic nie robi */
+function nieWiem(t,b){ if(!t||!b) return; const f=()=>{ if(!t.disabled) b.textContent=t.value.trim()?'Sprawdź':'Nie wiem'; }; t.addEventListener('input',f); f();
+  t.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!t.value.trim()){ e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); } },true); }
 /* przełącznik Prościej (wybór, klocki) / Trudniej (wpisz sam) / Całe zdanie; zapamiętany w S.hard i S.full.
    „Całe zdanie” jest tylko tam, gdzie host ma data-cale (ćwiczenie z luką w zdaniu) */
 window.dsw=(host,redo,where='afterbegin',tylko=false)=>{
@@ -49,10 +64,10 @@ function caleZdanie(box,z,pl,end,info,redo,tylko){
   box._miss={de:z.pelne[0],pl:pl||''};
   const p=$('#podp',box); if(p) p.onclick=()=>{ p.outerHTML=luka; $('#ti',box).focus(); };
   const t=$('#ti',box); t.focus();
-  const run=()=>{ if($('#go').disabled||!t.value.trim()) return; $('#go').disabled=true; t.disabled=true;
+  const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true;
     const ok=judge(t.value,z.pelne), m=z.pelne[0];
     end(ok,(ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>`:modelHTML(closest(t.value,z.pelne),t.value,m))+(info?info():'')); };
-  $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} };
+  $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} }; nieWiem(t,$('#go'));
   dsw(box,redo,'afterbegin',tylko);
 }
 /* ustawia data-cale na karcie i w trybie „Całe zdanie” rysuje pytanie; true = już narysowane */
@@ -78,6 +93,8 @@ function wypelnij(box,right){
   const q=$('.prompt',box); if(!q||!right) return;
   const w=document.createTreeWalker(q,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())&&!/_{2,}/.test(n.data));
   if(!n) return;
+  /* całe zdanie do posłuchania po każdej odpowiedzi */
+  const zd=zdanieZLuki(q.outerHTML,right)?.pelne[0]; if(zd&&!$('[data-say]',q)) q.insertAdjacentHTML('beforeend',' '+say(zd));
   const m=/_{2,}/.exec(n.data), t=n.data.replace(/_{2,}/,right), od=m.index, dd=od+right.length;
   const wst=document.createElement('span'); wst.className='wst'+({der:' g-m',die:' g-f',das:' g-n'}[right]&&od===0&&/^\S+\s+\S+$/.test(t.trim())?{der:' g-m',die:' g-f',das:' g-n'}[right]:''); wst.textContent=right;
   const g=[...t.matchAll(GRUPA)].find(x=>x.index<=od&&x.index+x[0].length>=dd), c=g&&od+dd>right.length&&przypadek(t.slice(0,g.index),g[0]);
@@ -110,7 +127,7 @@ const typed=(box,html,right,end,info,pl,slowko)=>{
     if(syn){ pytany=true; t.insertAdjacentHTML('afterend',`<p class="note" id="syn" role="status">${synonimHTML(syn,slowko)}</p>`); t.value=''; t.focus(); return; }
     $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
     end(judge(t.value,right), `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };
-  $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} };
+  $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} }; nieWiem(t,$('#go'));
   if(box.hasAttribute('data-cale')) dsw(box,znow,'afterbegin',true);
 };
 /* słowa do ćwiczeń: najpierw moje i te, które sprawiają kłopot */
