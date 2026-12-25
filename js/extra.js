@@ -224,11 +224,18 @@ const vWeak=()=>{
 /* ====== wyszukiwarka wszystkiego ====== */
 const vSearch=()=>{
   view.innerHTML=head('Szukaj','Po polsku lub niemiecku, w całej apce.')+'<input class="search" id="q" placeholder="np. klucz, Schlüssel"><ul class="words" id="res"></ul>';
-  const pool=[...allWords().map(w=>[w.de,w.pl,'słówko']),...SENT.map(s=>[s.de[0],s.pl,'zdanie']),...PHRASES.flatMap(([,t])=>lines(t).map(([a,b])=>[a,b,'rozmówki'])),...SLANGS.map(s=>[s.de,s.pl,'slang']),...DLG.flatMap(d=>d.lines.map(l=>[l.de,l.pl,'dialog']))];
-  const i=$('#q'); i.focus();
-  i.oninput=()=>{const q=fold(i.value.trim()); const hit=q.length<2?[]:pool.filter(([a,b])=>fold(a+' '+b).includes(q)).sort((a,b)=>a[0].length-b[0].length).slice(0,40);
-    $('#res').innerHTML=hit.map(([a,b,k])=>`<li><div>${say(a)}<span><b>${tap(a)}</b> <em class="tag">${k}</em><br>${esc(b)}</span></div></li>`).join('')||(q.length<2?'':'<li>Nic nie znalazłem.</li>');
-    if(q.length>1) $('#res').insertAdjacentHTML('beforeend',`<li><a href="#/dodaj/${encodeURIComponent(i.value.trim())}">Dodaj „${esc(i.value.trim())}” do słówek</a></li>`);};
+  /* @@SZUKAJ: słówka z apki, potem słownik (js/paczka.js, „+” dodaje do Twoich), na końcu zdania */
+  const slowa=allWords().filter(w=>w.de&&w.pl).map(w=>[w.de,w.pl,'słówko']), zdania=[...SENT.map(s=>[s.de[0],s.pl,'zdanie']),...PHRASES.flatMap(([,t])=>lines(t).map(([a,b])=>[a,b,'rozmówki'])),...SLANGS.map(s=>[s.de,s.pl,'slang']),...DLG.flatMap(d=>d.lines.map(l=>[l.de,l.pl,'dialog']))];
+  const i=$('#q'), res=$('#res'); let zeSl=[]; i.focus();
+  const goly=t=>fold(t).replace(/^(der|die|das|sich) /,''), rysuj=()=>{ const v=i.value.trim(), q=fold(v); if(q.length<2) return res.innerHTML='';
+    /* całe słowo przed słowem w środku innego */
+    const cale=([a,b])=>goly(a)===q||fold(b).split(/\s*[,;/]\s*/).includes(q)?0:1, szuk=(l,n)=>l.filter(([a,b])=>fold(a+' '+b).includes(q)).sort((a,b)=>cale(a)-cale(b)||a[0].length-b[0].length).slice(0,n);
+    const pocz=b=>(' '+fold(b).replace(/[(),;/-]/g,' ')).includes(' '+q), w=szuk(slowa.filter(([a,b])=>fold(a).includes(q)||pocz(b)),12), z=szuk(zdania,28), mam=new Set(slowa.map(([a])=>a.toLowerCase()));
+    zeSl=PACZKA.pelna?PACZKA.podpowiedz(v,8).map(x=>zPaczki(x,x.wpis||v)).filter(x=>x.pl&&!mam.has(x.de.toLowerCase())).slice(0,6):[];
+    const wiersz=([a,b,k])=>`<li><div>${say(a)}<span><b class="${k==='słówko'?gender(a):''}">${tap(a)}</b> ${k==='słówko'?'':`<em class="tag">${k}</em>`}<br>${esc(b)}</span></div></li>`, grupa=(n,l)=>l.length?`<li class="poz"><h2>${n}</h2></li>`+l.join(''):'';
+    res.innerHTML=grupa('W apce',w.map(wiersz))+grupa('Ze słownika',zeSl.map((x,k)=>`<li><div>${say(x.de)}<span><b class="${gender(x.de)}">${esc(x.de)}</b>${x.plural?` <em>mn. ${esc(x.plural)}</em>`:''}<br>${esc(x.pl)}</span></div><span class="acts"><button class="mini" data-dod="${k}" aria-label="Dodaj do słówek: ${esc(x.de)}" title="Dodaj do słówek">${svgIc('plus')}</button></span></li>`))+grupa('W zdaniach',z.map(wiersz))+(w.length||z.length||zeSl.length?'':'<li>Nic nie znalazłem.</li>')+`<li><a href="#/dodaj/${encodeURIComponent(v)}">Dodaj „${esc(v)}” do słówek</a></li>`; };
+  i.oninput=rysuj; if(!PACZKA.pelna) PACZKA_PELNA().then(ok=>{ if(ok&&i.isConnected) rysuj(); });
+  res.addEventListener('click',e=>{ const b=e.target.closest('[data-dod]'), x=b&&zeSl[b.dataset.dod]; if(!x) return; quickAdd(x.de,x.pl,'',x.plural,true); b.disabled=true; b.innerHTML='✓'; toast('Dodane do Twoich słówek'); });
 };
 
 /* ====== podpięcie do apki ====== */

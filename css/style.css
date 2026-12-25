@@ -799,7 +799,7 @@ body[data-mode=sgh] #avatar{background:none!important}
 #ark .list{margin:0;border:0;background:none;border-radius:0}
 /* gramatyka: znaczek ćwiczenia obok gwiazdki, ćwiczenia nad tekstem, poziomy na spisie */
 .toc li>a.gcw{flex:none!important;width:44px;height:44px;padding:11px;color:var(--acc);display:block}.gcw svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.toc:not(.plain) li{gap:0}.toc li.poz{grid-column:1/-1;border:0!important;padding:18px 0 2px!important}.toc li.poz h2{margin:0;font-size:.95rem;font-weight:700;color:var(--mut)}
+.toc:not(.plain) li{gap:0}#res li.poz,.toc li.poz{grid-column:1/-1;border:0!important;padding:18px 0 2px!important}li.poz h2{margin:0;font-size:.95rem;font-weight:700;color:var(--mut)}
 .drill{margin:0 0 14px}.drill>.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px}.drill>.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
 .dtypy{display:flex;flex-wrap:wrap;gap:8px}.dtypy .mini{border-radius:99px;padding:4px 14px;font-size:.92rem;background:var(--card)}
 .skrot.card{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;margin-top:0;margin-bottom:22px}.skrot>summary{font-weight:650;min-height:28px;cursor:pointer}

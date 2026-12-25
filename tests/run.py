@@ -1737,6 +1737,31 @@ def slowka_w_glowie(new):
     app.page.fill('#gcel', '200'); app.page.keyboard.press('Tab'); assert app.text('.gcel') == 'cel 200' and 'brakuje 160' in app.text('#glowa')
 
 @scenario
+def lupa_i_powrot(new):
+    """lupa pokazuje też słownik i dodaje z niego; „wróć” i wstecz wracają w to samo miejsce, zakładka na górę"""
+    app = new(); slowniki(app); app.js('PACZKA_PELNA()'); P = app.page; app.go('szukaj'); P.fill('#q', 'wiewiorka')
+    P.wait_for_selector('[data-dod]'); assert 'das Eichhörnchen' in app.text('#res'); app.click('[data-dod="0"]'); assert app.js("S.custom.length") == 1
+    P.fill('#q', 'pies'); assert app.text('#res li:nth-child(2) b') == 'der Hund', app.text('#res li:nth-child(2)')
+    app.go('gramatyka'); app.js('scrollTo(0,500)'); app.js("document.querySelector('#toc a[href=\"#/gramatyka/bierna\"]').click()"); P.wait_for_selector('.komp'); assert app.js('scrollY') == 0
+    app.js('scrollTo(0,300)'); app.js("document.querySelector('.drill a[href$=\"/powtorka/wybor\"]').click()"); P.wait_for_selector('#box'); P.go_back(); P.wait_for_selector('.komp'); P.wait_for_timeout(50); assert app.js('scrollY') == 300
+    app.js("document.querySelector('.ph .back').click()"); P.wait_for_selector('#toc'); P.wait_for_timeout(50); assert app.js('scrollY') == 500
+    app.go('gramatyka/szyk'); app.click('#nav a[data-id=gramatyka]'); P.wait_for_selector('#toc'); P.wait_for_timeout(50); assert app.js('scrollY') == 0
+
+@scenario
+def bledy_w_gramatyce(new):
+    """zadanie z błędem wraca na początek następnej rundy, dobra odpowiedź je zdejmuje; słaby dział idzie na górę spisu"""
+    app = new(); k = app.js("(()=>{ const x=chapterDrill.TYPES.wybor.from('bierna')[3].de; gramWynik('bierna',x,false); return x; })()")
+    for t in ('', 'wybor'): assert app.js(f"chapterDrill.build('bierna','{t}')[0].x.de") == k
+    app.js(f"gramWynik('bierna',{json.dumps(k)},true)"); assert app.js("S.gBl.bierna") == []
+    app.go('gramatyka'); assert 'mylisz' not in app.text('#toc')
+    app.js("for(let i=0;i<8;i++) gramWynik('liczby','',i%2)"); app.go('start'); app.go('gramatyka')
+    assert app.text('#toc li:nth-child(1)') == 'Tu mylisz się najczęściej' and app.page.locator('#toc li:nth-child(2) a[href="#/gramatyka/liczby"]').count() == 1 and app.page.locator('#toc a[href="#/gramatyka/liczby"]').count() == 1
+    # odpowiedź w ćwiczeniu zapisuje się przy dziale, w przymiotnikach według końcówki
+    app.go('gramatyka/szyk/powtorka/wybor'); app.click('#box [data-o]'); assert app.js("S.gSt.szyk.length") == 1
+    app.js("S.gBl.przymiotnik=['dat|der|0']; S.hard=false; save()"); app.go('gramatyka/przymiotnik/trening'); app.click('#go'); app.page.wait_for_selector('#box [data-o]')
+    app.page.locator('#box [data-o]').first.click(); assert app.js("S.gSt.przymiotnik.length") == 1
+
+@scenario
 def na_miejscu(new):
     app = new()
     app.go('namiejscu')

@@ -1,15 +1,16 @@
 'use strict';
 /* ================= ĆWICZENIA ================= */
 // @@QUIZ-RUNNER: quizRun() = wspólna pętla ćwiczeń z pytaniami
-function quizRun({title,back,items,render,miss}){
+/* po(zadanie, dobrze) po każdej odpowiedzi */
+function quizRun({title,back,items,render,miss,po}){
   items=items.slice(odKtorego(items.length)); let i=0,pts=0; const missed=[], again=[];
   const draw=()=>{
-    if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss}):null});
+    if(i>=items.length) return done('Gotowe',`Wynik: ${pts} z ${items.length}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss,po}):null});
     view.innerHTML=exHead(title,back,i,items.length)+'<div class="card slide" id="box"></div>';
     let answeredOnce=false;
     render($('#box'), items[i], (state,info='')=>{
       if(answeredOnce) return; answeredOnce=true;
-      const ok=!!state; if(ok) pts++; emit('answer',ok); track(1);
+      const ok=!!state; if(ok) pts++; emit('answer',ok); po?.(items[i],ok); track(1);
       panelFb({state, html:info, onNext:()=>{i++;draw();}});
       if(!ok){ again.push(items[i]); const m=miss?miss(items[i]):missOf(items[i],$('#box')); if(m) missed.push(m); }
     });
