@@ -70,10 +70,12 @@ function press(el, f){
   bar.innerHTML=['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button" tabindex="-1">${c}</button>`).join('');
   document.body.append(bar);
   let field=null;
-  const place=()=>{ const v=window.visualViewport, kb=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; 
+  const pisze=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
+  /* bez aktywnego pola klawiatura już się chowa: od razu 0, żeby przyciski na dole nie zjeżdżały za nią */
+  const place=()=>{ const v=window.visualViewport, kb=(v&&pisze()?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; 
     /* „Dodaj” jest zakładką: dopóki klawiatura się nie wysunie, dolny pasek zostaje, a umlauty stoją nad nim */
     const pasek=/^#\/dodaj/.test(location.hash)&&parseFloat(kb)<80; document.body.classList.toggle('znav',pasek&&!!field); bar.style.bottom=pasek?$('#nav').offsetHeight+'px':kb; document.documentElement.style.setProperty('--kb',kb); };
-  const chowaj=()=>{ bar.hidden=true; document.body.classList.remove('typing','znav'); field=null; pilnuj.disconnect(); };
+  const chowaj=()=>{ bar.hidden=true; document.body.classList.remove('typing','znav'); field=null; pilnuj.disconnect(); place(); };
   /* zablokowane po „Sprawdź” albo usunięte pole nie zawsze wysyła focusout, więc pilnujemy go osobno */
   const pilnuj=new MutationObserver(()=>{ if(field&&(field.disabled||!field.isConnected)) chowaj(); });
   document.addEventListener('focusin',e=>{ const t=e.target;
@@ -86,6 +88,12 @@ function press(el, f){
     ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,po,{once:true})); });
   bar.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'); if(!b||!field) return;
     field.setRangeText(b.textContent,field.selectionStart,field.selectionEnd,'end'); field.dispatchEvent(new Event('input',{bubbles:true})); });
+  /* @@POLE-I-PRZYCISKI: przyciski pod polem stoją w miejscu (css @@CSS-POLE), a dotknięcie ich nie chowa klawiatury przed kliknięciem.
+     iPhone zdejmuje fokus między dotknięciem a kliknięciem: układ się przesuwał i pierwsze dotknięcie przepadało. */
+  document.addEventListener('mousedown',e=>{ if(field&&e.target.closest('.exact button, .fb-row button')) e.preventDefault(); });
+  /* klawiatura właśnie się wysunęła i zasłania główny przycisk: raz podjeżdżamy, potem nic się już nie rusza */
+  let bylaKl=false; window.visualViewport?.addEventListener('resize',()=>{ const v=window.visualViewport, jest=pisze()&&innerHeight-v.height>120; if(jest&&!bylaKl) setTimeout(()=>{
+    const b=field&&innerWidth<960&&$('#view .ph.exh')&&$('#view .exact .primary'); if(!b) return; const d=b.getBoundingClientRect().bottom-(v.offsetTop+v.height-(bar.hidden?0:bar.offsetHeight)-8); if(d>0) scrollBy(0,d); },80); bylaKl=jest; });
   window.visualViewport?.addEventListener('resize',place); window.visualViewport?.addEventListener('scroll',place);
   on('route',chowaj);
 })();

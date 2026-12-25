@@ -323,3 +323,44 @@ def wspolny_slownik(new):
     d = osoba(kod=False); wpisz(d, 'Xsache = sprawka'); ma(d, 'Xsache', 'sprawka'); wpisz(d, 'zażółcony = xgelb'); ma(d, 'xgelb', 'zażółcony'); d.page.wait_for_timeout(1500); assert baza.h == n
     d.js("CHMURA.dolacz('tajny kod').then(()=>WSPOLNE.wyslij())"); d.page.wait_for_timeout(300); assert baza.h['xsache']['src'] == 'reczne' and baza.h['xgelb']['w']['pl'] == 'zażółcony'
     for x in (a, b, c, d): x.errors.clear()
+
+
+@scenario
+def gwiazdka_slowka(new):
+    """gwiazdka: pierwsze dotknięcie dodaje do „Moich”, drugie usuwa, „Cofnij” przywraca, postęp z talii zostaje"""
+    app = new(); P = app.page
+    app.go('slowka/ski'); i = app.js("document.querySelector('[data-star]').dataset.star"); g = f'[data-star="{i}"]'
+    app.js(f"S.srs[{json.dumps(i)}]={{ivl:5,ease:2,reps:1,lapses:0,due:1,t:1}}")
+    ma = f"[S.custom.length, deckWords('my').some(w=>w.de===BY_ID[{json.dumps(i)}].de), document.querySelector({json.dumps(g)}).classList.contains('on')]"
+    assert app.js(ma) == [0, False, False]
+    app.click(g); assert app.js(ma) == [1, True, True]
+    app.click(g); assert app.js(ma) == [0, False, False] and app.js(f"S.srs[{json.dumps(i)}].ivl") == 5
+    app.click('#snack button'); assert app.js(ma) == [1, True, True]
+    app.click(g); app.click(g); assert app.js(ma) == [1, True, True] and app.js("Object.keys(S.gone).length") == 0
+    app.click(g); P.reload(); P.wait_for_timeout(400); app.go('slowka/ski'); assert app.js(ma) == [0, False, False]
+    # gwiazdka po błędzie w teście dnia, bez własnej kopii
+    app.js(f"addCustomStar(BY_ID[{json.dumps(i)}]); save(); route()"); assert app.js(ma) == [0, True, True]
+    app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
+    app.click('#snack button'); assert app.js(ma) == [0, True, True]
+    app.go('regio/s/k0'); app.click('[data-rg]'); assert app.js('S.custom.length') == 1; app.click('[data-rg]'); assert app.js('S.custom.length') == 0
+
+
+@scenario
+def synonimy_w_oknie(new):
+    """okno po dotknięciu słowa pokazuje synonimy; dotknięcie synonimu otwiera go i można go dodać"""
+    app = new(); P = app.page; P.evaluate("PACZKA_PELNA()")
+    app.js("document.querySelector('#view').innerHTML='<p>'+tap('Das Haus ist alt.')+'</p>'"); P.locator('.w', has_text='Haus').click()
+    P.wait_for_selector('#psyn button'); assert 'Heim' in app.text('#psyn')
+    P.locator('#psyn button', has_text='Heim').click(); P.wait_for_function("document.querySelector('#pm b')?.textContent==='das Heim'")
+    app.click('#padd'); P.wait_for_timeout(100); assert app.js("S.custom.some(w=>w.de==='das Heim')")
+
+
+@scenario
+def pole_nie_skacze(new):
+    """tłumaczenie na telefonie: przyciski stoją pod polem z klawiaturą i bez; dotknięcie nie zdejmuje fokusu przed kliknięciem"""
+    app = new(); P = app.page; app.go('tlumacz/mix'); y = "Math.round(document.querySelector('#check').getBoundingClientRect().top+scrollY)"
+    P.locator('#ans').focus(); a = app.js(y); app.js("document.documentElement.style.setProperty('--kb','336px')"); assert app.js(y) == a
+    app.js("document.querySelector('#ans').blur()"); assert app.js(y) == a
+    assert 0 < app.js("document.querySelector('#check').getBoundingClientRect().top-document.querySelector('#ans').getBoundingClientRect().bottom") < 40
+    P.locator('#ans').fill('Ich'); assert app.js("(()=>{ const e=new MouseEvent('mousedown',{bubbles:true,cancelable:true}); document.querySelector('#check').dispatchEvent(e); return e.defaultPrevented; })()")
+    app.click('#check'); assert P.locator('#fb').is_visible() and app.js("getComputedStyle(document.documentElement).getPropertyValue('--kb')") == '0px'

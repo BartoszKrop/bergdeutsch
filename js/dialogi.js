@@ -50,7 +50,7 @@ const vSlang=()=>{
   `<div class="row"><input id="q" class="search" placeholder="Szukaj…"><button class="btn primary" id="quiz">Quiz ze slangu</button></div>
    <div class="seg">${['','spoko','młodzież','mocne','AT'].map(t=>`<button data-t="${t}" class="${t===''?'on':''}">${t||'wszystko'}</button>`).join('')}</div><ul class="words" id="list"></ul>`;
   const list=()=>{const q=fold($('#q').value);
-    $('#list').innerHTML=SLANGS.filter(s=>(!tag||s.tag===tag)&&fold(s.de+s.pl).includes(q)).map(s=>`<li><div>${say(s.de)}<span><b>${esc(s.de)}</b> <em class="tag t-${s.tag}">${s.tag}</em><br>${esc(s.pl)}<small>${tap(s.ex)}</small></span></div><button class="mini star" data-slang="${esc(s.de)}" title="Do moich słówek">★</button></li>`).join('');};
+    $('#list').innerHTML=SLANGS.filter(s=>(!tag||s.tag===tag)&&fold(s.de+s.pl).includes(q)).map(s=>`<li><div>${say(s.de)}<span><b>${esc(s.de)}</b> <em class="tag t-${s.tag}">${s.tag}</em><br>${esc(s.pl)}<small>${tap(s.ex)}</small></span></div><button class="mini star ${wMoich(s.de)?'on':''}" aria-pressed="${wMoich(s.de)}" data-slang="${esc(s.de)}" title="${wMoich(s.de)?'Usuń z moich':'Dodaj do moich'}" aria-label="W moich słówkach: ${esc(s.de)}">★</button></li>`).join('');};
   $('#q').oninput=list; $$('[data-t]').forEach(b=>b.onclick=()=>{tag=b.dataset.t;$$('[data-t]').forEach(x=>x.classList.toggle('on',x===b));list();});
   $('#quiz').onclick=()=>quizRun({title:'Slang',back:'slang',items:shuffle(SLANGS).slice(0,10),render:(box,s,end)=>
     choice(box,`<p class="prompt">${esc(s.de)}</p><p class="muted">${esc(s.ex)}</p>`,[s.pl,...shuffle(SLANGS.filter(x=>x.pl!==s.pl)).slice(0,3).map(x=>x.pl)],s.pl,end)});

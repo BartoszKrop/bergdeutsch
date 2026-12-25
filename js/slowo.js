@@ -16,16 +16,32 @@
     const s=Math.max(txt.lastIndexOf('. ',a),txt.lastIndexOf('? ',a),txt.lastIndexOf('! ',a))+1, e=txt.slice(b).search(/[.!?](\s|$)/);
     return {form,sentence:txt.slice(s,e<0?txt.length:b+e+1).trim().slice(0,200)};
   };
+  /* @@SYNONIMY-OKNO: podobne słowa w oknie znaczenia: ze słownika dla tego znaczenia, potem słówka z apki o tym samym pierwszym znaczeniu.
+     Dotknięcie otwiera synonim w tym samym oknie, więc można go też dodać. */
+  function podobne(de,pl){
+    const g=low(goly(de)).replace(/^sich /,''), rzecz=/^[A-ZÄÖÜ]/.test(goly(de)), art=(/^(der|die|das) /i.exec(de)||[])[1], zn=PACZKA.szukaj(goly(de)).find(x=>low(x.title)===g&&(!art||!x.art||x.art===low(art)))?.zn||[];
+    const wl=S.custom.find(w=>low(w.de)===low(de)), p1=znaczenia(pl)[0], o=[...synDla(zn,pl),...(zn.length===1?zn[0].syn:[]),...(wl?.syn||[]),
+      ...(p1?allWords().filter(w=>w.de&&/^[A-ZÄÖÜ]/.test(goly(w.de))===rzecz&&znaczenia(w.pl)[0]===p1&&goly(w.de).replace(/^sich /,'').split(' ').length<2).map(w=>w.de):[])];
+    const by=new Map(); o.forEach(x=>{ const k=low(goly(x)).replace(/^sich /,''); if(k!==g&&!by.has(k)) by.set(k,x); }); return [...by.values()].slice(0,5);
+  }
+  function pokazSyn(de,pl){
+    const rys=()=>{ const el=$('#psyn'); if(!el||el.dataset.de!==de) return; const l=pl?podobne(de,pl):[]; el.hidden=!l.length;
+      el.innerHTML='<small class="muted">Podobne:</small> '+l.map(x=>`<button type="button" class="mini" lang="de" data-syn="${esc(x)}"><span class="${gender(x)}">${esc(x)}</span></button>`).join(' ');
+      $$('[data-syn]',el).forEach(b=>b.onclick=e=>{ e.stopPropagation(); open(b.dataset.syn.replace(/^(der|die|das|sich) /,''),'',false); }); };
+    const el=$('#psyn'); if(!el) return; el.dataset.de=de; el.hidden=true; if(PACZKA.pelna) rys(); else PACZKA_PELNA().then(rys).catch(()=>{});
+  }
+  let nr=0;
   async function open(form,sentence,add){
+    const moje=++nr;
     const hit=lookup(form), mini=(typeof MINI!=='undefined')&&MINI[form.toLowerCase()];
     const p=$('#pop'); p.hidden=false;
     let base=hit?hit.de:form, dnote='';
-    p.innerHTML=`<button class="x" aria-label="Zamknij">×</button><h3>${esc(form)} ${say(form)}</h3><p id="pm" class="muted">Tłumaczę…</p><p id="pn"></p>
+    p.innerHTML=`<button class="x" aria-label="Zamknij">×</button><h3>${esc(form)} ${say(form)}</h3><p id="pm" class="muted">Tłumaczę…</p><p id="psyn" hidden></p><p id="pn"></p>
       <div class="row"><button class="btn primary" id="padd">★ Dodaj do nowych słówek</button><a class="btn" target="_blank" rel="noopener" href="https://de.pons.com/%C3%BCbersetzung/deutsch-polnisch/${encodeURIComponent(form)}">PONS</a></div>
       <p class="muted"><small>Dotknięcie pokazuje znaczenie. Dwa razy albo przytrzymanie od razu dodaje słowo.</small></p>`;
     $('.x',p).onclick=()=>p.hidden=true;
     let pl=hit?hit.pl:(mini||''), src=hit?'ze słownika':'';
-    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; };
+    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; pokazSyn(base,pl); };
     let mn=hit?.plural||'', pewne=!!hit, nieznane=false;
     /* słowa nie ma w słowniku: przed dodaniem można wpisać własne tłumaczenie */
     /* @@SLOWO-MASZYNA: znaczenie z tłumacza (albo jego brak) nie zapisuje się samo: pole z podpowiedzią i „Zapisz” */
@@ -37,10 +53,10 @@
     if(pl) shown();
     /* słowa spoza apki i trafienia „po końcówce” sprawdza słownik: forma podstawowa, rodzajnik, znaczenie */
     const dokl=hit&&[low(goly(hit.de)),low(hit.plural)].includes(low(form));
-    if(!dokl){ const r=await slowo(form); if(p.hidden||!$('#pm')) return;
+    if(!dokl){ const r=await slowo(form); if(moje!==nr||p.hidden||!$('#pm')) return;
       if(r.state==='ok'&&(!hit||low(r.title)!==low(goly(hit.de)))){ base=r.de; mn=r.plural; pl=r.pl; pewne=!r.u; src=pl?'słownik':''; if(low(r.title)!==low(form)) dnote=', forma podstawowa'; if(!pl){ const m=await wordMeaning(r.title); pl=m.pl; src=m.src; } }
       else if(!hit){ const m=await wordMeaning(form); pl=m.pl; src=m.src; nieznane=r.state==='none'&&src!=='z Twoich słówek'; if(r.state==='none') dnote=' · nie ma takiego słowa w słowniku'+(r.suggest.length?' (może: '+r.suggest.map(x=>x.de).join(', ')+')':''); }
-      if(!p.hidden&&$('#pm')) shown(); }
+      if(moje!==nr) return; if(!p.hidden&&$('#pm')) shown(); }
     if(add) doAdd();
   }
   /* podmiana okna po dotknięciu słowa z plan.js: jedno dotknięcie = znaczenie, drugie w ciągu 0,4 s = dodanie */

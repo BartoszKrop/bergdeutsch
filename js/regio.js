@@ -45,12 +45,12 @@
     const x=TAGS[t]; if(!x) return hub(); const kat=cats(t), cat=k===undefined?null:kat[k]; if(k!==undefined&&!cat) return location.replace('#/regio/'+t);
     view.innerHTML=head(cat?esc(cat):`${x.name} (${x.tag})`,cat?`${x.name}: ${ileCzego(ofTag(t).filter(e=>e.cat===cat).length,['wyrażenie','wyrażenia','wyrażeń'])}`:x.sub,cat?'regio/'+t:'regio')+
       `<div class="row regq"><input id="q" class="search" placeholder="Szukaj w całej liście…" aria-label="Szukaj w całej liście"><a class="btn primary" href="#/regio/${t}/cwicz">Ćwicz</a></div><div id="out"></div>`;
-    const wiersz=e=>`<li><div>${dialect(e)?'':say(e.de)}<span><b lang="de">${esc(e.de)}</b><br>${esc(e.pl)}${e.ex?`<small lang="de">${bold(e)}${e.exPl?` · <span class="muted">${esc(e.exPl)}</span>`:''}</small>`:''}${e.std?`<small class="muted">neutralnie: ${esc(e.std)}</small>`:''}</span></div><button class="mini star ${S.custom.some(c=>c.de===e.de)?'on':''}" data-rg="${esc(e.id)}" title="Do moich słówek" aria-label="Do moich słówek: ${esc(e.de)}">★</button></li>`;
+    const wiersz=e=>`<li><div>${dialect(e)?'':say(e.de)}<span><b lang="de">${esc(e.de)}</b><br>${esc(e.pl)}${e.ex?`<small lang="de">${bold(e)}${e.exPl?` · <span class="muted">${esc(e.exPl)}</span>`:''}</small>`:''}${e.std?`<small class="muted">neutralnie: ${esc(e.std)}</small>`:''}</span></div><button class="mini star ${wMoich(e.de)?'on':''}" aria-pressed="${wMoich(e.de)}" data-rg="${esc(e.id)}" title="${wMoich(e.de)?'Usuń z moich':'Dodaj do moich'}" aria-label="W moich słówkach: ${esc(e.de)}">★</button></li>`;
     const draw=q=>{ const out=$('#out');
       if(!q&&!cat){ out.innerHTML=`<div class="list" id="cats">${kat.map((c,i)=>`<a class="tile" data-c="${i}" href="#/regio/${t}/k${i}"><div><h3>${esc(c)}</h3><p>${ileCzego(ofTag(t).filter(e=>e.cat===c).length,['wyrażenie','wyrażenia','wyrażeń'])}</p></div></a>`).join('')}</div>`; return; }
       out.innerHTML='<ul class="words"></ul>'; wPorcjach($('ul',out),ofTag(t).filter(e=>q?fold(e.de+' '+e.pl+' '+e.std).includes(q):e.cat===cat),wiersz,'<li>Nic nie pasuje.</li>');
     };
-    $('#out').onclick=e=>{ const b=e.target.closest('[data-rg]'); if(!b) return; const x=ALL.find(z=>z.id===b.dataset.rg); addCustom(x.de,x.pl,x.ex); b.classList.add('on'); toast('W Twoich słówkach: '+x.de); };
+    $('#out').onclick=e=>{ const b=e.target.closest('[data-rg]'); if(!b) return; const x=ALL.find(z=>z.id===b.dataset.rg); gwiazdkaSlowa(x,b); };
     $('#q').oninput=e=>draw(fold(e.target.value.trim())); draw('');
   }
 

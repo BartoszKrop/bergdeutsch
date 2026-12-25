@@ -42,8 +42,8 @@ document.addEventListener('click',e=>{
   const t=e.target;
   const sp=t.closest('[data-say]'); if(sp){ speak(sp.dataset.say, sp.dataset.slow); return; }
   const w=t.closest('.w'); if(w){ popup(w); return; }
-  const st=t.closest('[data-star]'); if(st){ const x=BY_ID[st.dataset.star]; addCustom(x.de,x.pl,x.ex.replace(/[\[\]]/g,'')); st.classList.add('on'); toast('W Twoich słówkach'); return; }
-  const sl=t.closest('[data-slang]'); if(sl){ const x=SLANGS.find(s=>s.de===sl.dataset.slang); addCustom(x.de,x.pl,x.ex); sl.classList.add('on'); toast('W Twoich słówkach'); return; }
+  const st=t.closest('[data-star]'); if(st){ gwiazdkaSlowa(BY_ID[st.dataset.star],st); return; }
+  const sl=t.closest('[data-slang]'); if(sl){ gwiazdkaSlowa(SLANGS.find(s=>s.de===sl.dataset.slang),sl); return; }
   const del=t.closest('[data-del]'); if(del){ const x=S.custom.find(w=>w.id===del.dataset.del); if(x){ const y=scrollY; usunSlowko(x,()=>{ route(); scrollTo(0,y); }); } return; }
 });
 window.addEventListener('hashchange',route);
