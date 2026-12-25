@@ -1892,13 +1892,13 @@ def chmura_dwa_urzadzenia(new):
     r = b.p['t']['rev']; a.js('CHMURA.sync()'); c.js('CHMURA.sync()')
     assert b.p['t']['rev'] == r, 'bez zmian nic się nie wysyła'
     # nowsze dane czekają przy starcie
-    c.js("addCustom('Xtuer','drzwi'); CHMURA.sync()"); a.page.reload()
+    a.js('CHMURA.sync()'); c.js("addCustom('Xtuer','drzwi'); CHMURA.sync()"); a.page.reload()  # sync: bez wysyłki w trakcie przeładowania
     a.page.wait_for_function("window.route&&S.custom.some(w=>w.de==='Xtuer')"); a.page.wait_for_timeout(300)
     # bez połączenia nauka trwa, potem dołącza
     a.ctx.set_offline(True); a.js("track(1); CHMURA.sync()"); assert a.js('S.days[today()]') == 13
     a.ctx.set_offline(False); a.errors.clear(); a.js('CHMURA.sync()'); c.js('CHMURA.sync()'); assert c.js('S.days[today()]') == 13
     # PIN ustawiony na jednym, zapomniany i usunięty na drugim
-    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
+    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('CHMURA.sync()'); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
     c.click('#login [data-u="t"]'); c.click('#forgot'); c.page.wait_for_selector('#login', state='detached')
     assert b.p['t']['pin'] == ''
     # usunięcie profilu w chmurze nie kasuje go na drugim urządzeniu
@@ -1906,6 +1906,7 @@ def chmura_dwa_urzadzenia(new):
     assert a.js('ME.lokalny') is True and a.js("S.custom.filter(w=>w.de[0]==='X').length") == 4
     a.go('wiecej'); assert 'usunięto z chmury' in a.page.locator('#chstan').text_content()
     a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); a.click('#chnow'); a.page.wait_for_timeout(300); assert 't' in b.p
+    for x in (a, c): x.js('CHMURA.sync()')
 
 
 @scenario
