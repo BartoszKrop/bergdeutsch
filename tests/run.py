@@ -1805,6 +1805,20 @@ def uwagi_z_telefonu(new):
     app.js("document.querySelector('#dde').blur()"); P.wait_for_timeout(150); assert P.locator('#dpod').is_visible() and app.js("new Set([...document.querySelectorAll('#dpod b')].map(b=>getComputedStyle(b).fontSize)).size") == 1
 
 @scenario
+def uklad_gramatyki(new):
+    """każdy sam układa działy według trudności: strzałki i przeciąganie między poziomami, zapis, powrót do domyślnego"""
+    app = new(); P = app.page; app.go('gramatyka'); app.click('.ukl a'); P.wait_for_selector('.uklad')
+    grupa = lambda i: app.js(f"[...document.querySelectorAll('.uklad li')].reduce((o,l)=>(l.dataset.id?o[l.dataset.id]=o.g:o.g=(o.g??-1)+1,o),{{}})['{i}']")
+    n = P.locator('.uklad li[data-id]').count(); assert n == app.js('CHAPTERS.length') and grupa('wzgledne') == 0
+    app.click('.uklad li[data-id=wzgledne] [data-o="1"]'); assert grupa('wzgledne') == 1
+    P.locator('.uklad li[data-id=szyk]').scroll_into_view_if_needed(); a = P.locator('.uklad li[data-id=szyk] .uchw').bounding_box(); b = P.locator('.uklad li[data-id=przypadki]').bounding_box()
+    P.mouse.move(a['x'] + 20, a['y'] + 20); P.mouse.down(); P.mouse.move(a['x'] + 20, a['y'] - 30, steps=4); P.mouse.move(a['x'] + 20, b['y'] + 6, steps=12); P.mouse.up()
+    k = app.js("S.gKol.split('|')[0].split(',')"); assert k.index('szyk') < k.index('przypadki') and len(app.js("S.gKol.split(/[|,]/)")) == n, k
+    app.page.reload(); P.wait_for_timeout(300); app.go('gramatyka'); r = app.js("[...document.querySelectorAll('#toc li')].map(l=>l.querySelector('h2')?.textContent||l.querySelector('a').hash.split('/').pop())")
+    assert r[r.index('Średnie') + 1] == 'wzgledne' and app.js('CHAPTERS.map(c=>c.id)').index('szyk') < app.js('CHAPTERS.map(c=>c.id)').index('przypadki')
+    app.go('gramatyka/uklad'); app.click('#domyslna'); assert app.js('S.gKol') is None and grupa('wzgledne') == 0
+
+@scenario
 def do_folderu(new):
     """„+” dodaje ogólnie, nawet gdy na #/dodaj wybrany jest folder; w folderze zaznacza się słówka z „Moich”"""
     app = new(); slowniki(app); app.js("S.folders=[{id:'a',n:'Praca'},{id:'b',n:'Dom'}]; S.folder='a'; for(let i=0;i<9;i++) addCustom('Wort'+i,'słowo '+i); S.custom[0].f='b'; save(); PACZKA_PELNA()"); P = app.page

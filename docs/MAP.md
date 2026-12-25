@@ -44,6 +44,7 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Inna poprawna kolejność zdania (`szyki`, `zSzykiem`) | `js/exercise.js` `@@SZYKI` |
 | Pisanie, gdy kursor wypadł z pola | `js/exercise.js` `@@PISANIE` |
 | Własne nagranie obok wzoru w wymowie | `js/audio.js` `@@ODSLUCH` |
+| Własne ułożenie działów gramatyki według trudności (`S.gKol`) | `js/kompendium.js` `@@GRAM-UKLAD`, `poziomy()` |
 | Lupa: apka, słownik, zdania | `js/extra.js` `@@SZUKAJ` |
 | Szukanie bez polskich ogonków | `js/paczka.js` `@@BEZ-OGONKOW`, `fold` w `js/core.js` |
 | Karty przy dodawaniu: wybór znaczenia, literówka, złożenie, tłumaczenie do zatwierdzenia, „Dodaj mimo to” | `js/dodaj.js` `@@KARTY`, `js/slowo.js` `ask` |

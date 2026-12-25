@@ -821,3 +821,8 @@ body[data-mode=sgh] #avatar{background:none!important}
 /* arkusz z polem jest u góry, więc klawiatura nigdy go nie przesuwa */
 #ark:has(.dform,.nowyf,.zm){align-items:flex-start}#ark:has(.dform,.nowyf,.zm) .arkb{border-radius:0 0 22px 22px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:16px}#ark:has(.zm) .zm{height:min(40vh,340px)}}
 .nagr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nagr .btn{margin:0}
+/* układanie działów gramatyki (js/kompendium.js @@GRAM-UKLAD) */
+.ukl{display:flex;justify-content:flex-end;height:0;position:relative;z-index:1}.ukl .gcw{flex:none;width:44px;height:44px;padding:11px;margin-top:8px;color:var(--mut)}
+.toc.uklad:not(.plain,.card *){display:block}.uklad li:not(.poz){display:flex;align-items:center;min-height:52px;background:var(--card)}.uklad li b{flex:1;min-width:0}
+.uklad button{flex:none;width:44px;height:44px;padding:11px;border:0;background:none;color:var(--mut);cursor:pointer}.uklad button svg{display:block;width:22px;height:22px}.uklad .uchw{touch-action:none;cursor:grab;margin-left:-10px}.uklad .uchw svg{stroke-width:3}
+.uklad li.niesie{position:relative;z-index:2;border-radius:12px;box-shadow:0 6px 20px #0003;outline:2px solid var(--acc)}
