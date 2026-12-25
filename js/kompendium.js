@@ -8,6 +8,11 @@ const CH=KOMPENDIUM.split('\n=== ').slice(1).map(block=>{
 /* @@GRAM-KOLEJNOSC: spis od najtrudniejszych; ta sama kolejność obowiązuje w „Dalej” */
 const POZIOMY=[['Najtrudniejsze',['przymiotnik','przypadki','przyimki','rekcja','szyk','zlozone','wzgledne']],['Średnie',['tryby','bierna','przeszlosc','bezokolicznik','rzeczownik','zaimki','styl']],['Łatwiejsze',['partykuly','czasownik','modalne','przeczenie','liczby','szwajcaria']]];
 const KOLEJ=POZIOMY.flatMap(([,l])=>l), miejsce=c=>{ const i=KOLEJ.indexOf(c.id); return i<0?99:i; }; CH.sort((a,b)=>miejsce(a)-miejsce(b));
+/* @@GRAM-BLEDY: S.gSt[dział] = ostatnie 20 odpowiedzi (1/0), S.gBl[dział] = zadania do poprawy (dobra odpowiedź je zdejmuje) */
+window.gramWynik=(id,klucz,ok)=>{ const st=S.gSt||={}, bl=S.gBl||={}; st[id]=[...(st[id]||[]),ok?1:0].slice(-20);
+  if(klucz){ const l=(bl[id]||[]).filter(k=>k!==klucz); if(!ok) l.push(klucz); bl[id]=l.slice(-30); } save(); };
+/* działy z co najmniej 8 odpowiedziami i 30% błędów, od najgorszego */
+const slabe=()=>{ const zle=c=>{ const l=S.gSt?.[c.id]||[]; return l.length<8?0:1-l.reduce((a,b)=>a+b,0)/l.length; }; return CH.filter(c=>zle(c)>=.3).sort((a,b)=>zle(b)-zle(a)).slice(0,5); };
 /* @@GRAM-LEKCJE: dawne krótkie lekcje (data/grammar.js) są w działach: „W skrócie” na górze i sprawdzian wśród ćwiczeń */
 const LEKCJA={ende:'szyk',perfekt:'przeszlosc',trenn:'czasownik',kasus:'przypadki',konj:'tryby',partikel:'partykuly',adj:'przymiotnik',ktora:'liczby'}, lekcjaDla=ch=>GRAMMAR.find(g=>LEKCJA[g.id]===ch.id);
 const trasaCw=c=>`#/gramatyka/${c.id}/${c.id==='przymiotnik'?'trening':'powtorka'}`;
@@ -81,7 +86,7 @@ function index(){
   const draw=()=>{ const q=fold($('#gq').value.trim()), f=ulubione(), hits=CH.filter(c=>q?hay(c).includes(q):!f.includes(c.id));
     $('#ulubh').style.visibility=!q&&f.length?'':'hidden';
     $('#ulub').innerHTML=!q&&f.length?`<ul class="toc fav">${CH.filter(c=>f.includes(c.id)).map(c=>wiersz(c,true)).join('')}</ul>`:'';
-    $('#toc').innerHTML=(q?hits.map(c=>wiersz(c,f.includes(c.id))).join(''):POZIOMY.map(([n,l])=>{ const w=hits.filter(c=>l.includes(c.id)); return w.length?`<li class="poz"><h2>${n}</h2></li>`+w.map(c=>wiersz(c,false)).join(''):''; }).join(''))||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>';
+    $('#toc').innerHTML=(q?hits.map(c=>wiersz(c,f.includes(c.id))).join(''):[['Tu mylisz się najczęściej',null],...POZIOMY].map(([n,l])=>{ const s=slabe(), w=l?hits.filter(c=>l.includes(c.id)&&!s.includes(c)):s.filter(c=>hits.includes(c)); return w.length?`<li class="poz"><h2>${n}</h2></li>`+w.map(c=>wiersz(c,false)).join(''):''; }).join(''))||'<li class="muted">Nic nie pasuje. Spróbuj jednego słowa.</li>';
     $$('[data-fav]').forEach(b=>b.onclick=()=>{ przelacz(b.dataset.fav); draw(); }); };
   $('#gq').oninput=draw; draw();
 }
@@ -101,7 +106,7 @@ function chapter(ch){
   star();
   $$('[data-j]').forEach(b=>b.onclick=()=>$('#s'+b.dataset.j).scrollIntoView({block:'start'}));
 }
-const sprawdzian=ch=>{ const g=lekcjaDla(ch); let good=0; quizRun({title:'Sprawdzian: '+ch.title,back:'gramatyka/'+ch.id,items:g.quiz,render:(box,[q,a,opts],end)=>
+const sprawdzian=ch=>{ const g=lekcjaDla(ch); let good=0; quizRun({title:'Sprawdzian: '+ch.title,back:'gramatyka/'+ch.id,items:g.quiz,po:(x,ok)=>gramWynik(ch.id,'',ok),render:(box,[q,a,opts],end)=>
   choice(box,`<p class="prompt">${esc(q)}</p>`,opts,a,ok=>{ if(ok&&++good===g.quiz.length){ S.checks['g:'+g.id]=true; save(); } end(ok); })}); };
 ROUTES.gramatyka=(id,a)=>{ const ch=CH.find(c=>c.id===id); if(ch) return a==='sprawdzian'&&lekcjaDla(ch)?sprawdzian(ch):chapter(ch);
   /* dawne adresy lekcji */

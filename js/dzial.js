@@ -39,15 +39,16 @@
   const missOf_=({x})=>x.de?{de:strip(x.de),pl:x.pl}:{de:x.res[0],pl:x.task+': '+x.src};
   function build(id,type){
     const types=type?[type]:Object.keys(TYPES), seen=(S.gSeen ||= {})[id]||[], used=new Set(), out=[];
-    const pools=types.map(t=>{ const p=shuffle(TYPES[t].from(id)); return [t,p.sort((a,b)=>seen.indexOf(keyOf(a))-seen.indexOf(keyOf(b)))]; });
+    const pools=types.map(t=>{ const p=shuffle(TYPES[t].from(id)), bl=S.gBl?.[id]||[], m=x=>bl.includes(keyOf(x))?-2:seen.indexOf(keyOf(x)); return [t,p.sort((a,b)=>m(a)-m(b))]; });
     for(let i=0;out.length<N&&pools.some(([,p])=>p.length);i++){ const [t,p]=pools[i%pools.length]; let x; while((x=p.shift())&&used.has(keyOf(x))); if(!x) continue; used.add(keyOf(x)); out.push({t,x}); }
     S.gSeen[id]=[...seen.filter(k=>!used.has(k)),...used].slice(-120); save();
-    return shuffle(out);
+    /* zadania, w których ostatnio był błąd, idą pierwsze */
+    const bl=S.gBl?.[id]||[], zle=o=>bl.includes(keyOf(o.x)), l=shuffle(out); return [...l.filter(zle),...l.filter(o=>!zle(o))];
   }
   const total=id=>Object.values(TYPES).reduce((n,t)=>n+t.from(id).length,0);
   function drill(id,type){
     const ch=CH.find(c=>c.id===id), back='gramatyka/'+id;
-    quizRun({title:'Powtórka: '+ch.title,back,items:build(id,TYPES[type]?type:''),miss:missOf_,render:(box,{t,x},end)=>TYPES[t].q(box,x,end)});
+    quizRun({title:'Powtórka: '+ch.title,back,items:build(id,TYPES[type]?type:''),miss:missOf_,po:({x},ok)=>gramWynik(id,keyOf(x),ok),render:(box,{t,x},end)=>TYPES[t].q(box,x,end)});
   }
   window.chapterDrill={total,build,TYPES};
   const prev=ROUTES.gramatyka;

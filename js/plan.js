@@ -7,13 +7,22 @@ function applyTheme(){ document.documentElement.dataset.size = S.textSize||'n';
 // @@ROUTER: tabela tras ROUTES, go(), route(); inne pliki dopisują ROUTES.xxx=
 const ROUTES={start:vStart,slowka:vSlowka,fiszki:vFiszki,tlumacz:vTlumacz,cwicz:vCwicz,dialogi:vDialogi,slang:vSlang,swiss:vSwiss,plan:vPlan,wiecej:vSet};
 function go(p){ if(location.hash==='#/'+p) route(); else location.hash='#/'+p; }
+/* @@POWROT: „wróć” i wstecz stawiają listę tam, gdzie była; dotknięcie zakładki zaczyna od góry. SLAD = odwiedzone ekrany {h, y} */
+const SLAD=[]; let klik=''; history.scrollRestoration='manual';
+document.addEventListener('click',e=>{ klik=e.target.closest?.('#nav a')?'nav':e.target.closest?.('a.back')?'back':''; },true);
+function slad(){
+  const h=location.hash||'#/start', ost=SLAD.at(-1); if(ost?.h===h) return 0; if(ost) ost.y=scrollY;
+  const k=klik==='back'?SLAD.findLastIndex(x=>x.h===h):klik!=='nav'&&SLAD.at(-2)?.h===h?SLAD.length-2:-1; klik='';
+  if(k>=0) return SLAD.splice(k+1),SLAD[k].y; SLAD.push({h,y:0}); if(SLAD.length>40) SLAD.shift(); return 0;
+}
 function route(){
+  const y=slad();
   route.count=(route.count||0)+1;
   const [name='start',...args]=location.hash.slice(2).split('/').map(decodeURIComponent);
   keys(null); stopSpeak(); $('#pop').hidden=true;
   emit('route',name,args);
   (ROUTES[name]||(S.mode==='sgh'?ROUTES.sghstart:ROUTES.start))(...args);
-  window.scrollTo(0,0); updateChrome();
+  window.scrollTo(0,y); updateChrome();
   emit('routed',name,args);
 }
 function popup(el){

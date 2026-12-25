@@ -90,11 +90,16 @@
     $$('[data-set] button').forEach(b=>b.onclick=()=>{ if(b.parentElement.dataset.set==='k') kase=b.dataset.v; else det=b.dataset.v; setup(); });
     $('#go').onclick=run;
   }
+  const wzor=x=>[x.c,x.grupa,x.g].join('|');
   function run(){
     const seen=new Set(), items=[];
     for(let i=0;items.length<N&&i<600;i++){ const x=make(kase,det); if(!x) break; const k=x.przed+x.forma+x.po; if(!seen.has(k)){ seen.add(k); items.push(x); } }
+    /* najpierw końcówki, w których ostatnio był błąd (S.gBl.przymiotnik: przypadek|grupa|rodzaj) */
+    const bl=(S.gBl?.przymiotnik||[]).filter(k=>/\|/.test(k)).slice(-4).reverse(), pocz=[]; for(const k of bl) for(let i=0;i<300;i++){ const x=make(kase,det); if(x&&wzor(x)===k&&!pocz.some(p=>p.adj===x.adj&&p.po===x.po)){ pocz.push(x); break; } }
+    items.splice(0,pocz.length,...pocz);
     if(!items.length) return toast('Dla tego połączenia nie ma zdań. Zmień wybór.');
     quizRun({title:'Odmiana przymiotników',back:'gramatyka/przymiotnik/trening',items,
+      po:(x,ok)=>gramWynik('przymiotnik',wzor(x),ok),
       miss:x=>({de:x.przed+x.forma+x.po,pl:why(x)}),
       render:(box,x,end)=>{
         const full=x.przed+x.forma+x.po, info=()=>`<p class="muted">${why(x)}</p><p class="model" lang="de">${esc(full)} ${say(full)}</p>`;
