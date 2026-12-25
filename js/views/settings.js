@@ -1,4 +1,5 @@
 'use strict';
+/* Ustawienia */
 const PLAN={
  goals:['Przedstawię się i poprowadzę 5 minut small talku bez przechodzenia na angielski','Zamówię jedzenie, kupię bilet i zapytam o drogę bez przygotowania','Zgłoszę problem w mieszkaniu i umówię wizytę przez telefon','Umówię się ze znajomymi: kiedy, gdzie, jak dojedziemy','Opowiem, co robiłem w weekend (Perfekt)','Opowiem o swoim kanale, górach i nartach','Zrozumiem większość potocznej rozmowy w Hochdeutsch, gdy proszę o wolniej','Rozpoznam podstawowe powitania i słowa dialektu','600 słówek w obiegu i 250 utrwalonych'],
  phases:[

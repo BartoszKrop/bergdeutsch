@@ -1,0 +1,317 @@
+"""Scenariusze: treść, chmura, artykuły, foldery, całe zdanie, rundy fiszek, radio."""
+import datetime, json, pathlib, re
+
+from apka import *
+
+
+@scenario
+def tresc_k(new):
+    app = new()
+    for ex in ('kolok', 'wstaw'):
+        app.go('cwicz/' + ex)
+        assert app.page.locator('[data-o]').count() >= 3, ex
+    assert app.js("WORDS.filter(w=>w.core).length") == 300
+    assert app.js("newWords().slice(0,300).every(w=>w.core)")
+    assert app.js("deckWords('kolok').length") >= 150
+    assert app.js("deckWords('kolok').every(w=>/\\[.+\\]/.test(w.ex))")
+
+class Baza:
+    """Udawany Supabase: te same reguły co docs/supabase.sql."""
+
+    def __init__(self):
+        self.p = {}; self.h = {}; self.braki = {}; self.zegar = 0
+
+    def podlacz(self, app):
+        app.ctx.route('**/rest/v1/rpc/*', self.obsluz)
+
+    def obsluz(self, route):
+        f = route.request.url.rsplit('bergdeutsch_', 1)[1]
+        a = json.loads(route.request.post_data)
+        if a['kod'] != 'tajny kod':
+            return route.fulfill(status=400, content_type='application/json', body='{"message":"zly_kod"}')
+        w, out = self.p.get(a.get('profil')), None
+        if f == 'lista':
+            out = [{'id': k, 'name': x['name'], 'pin': x['pin'], 'rev': x['rev']} for k, x in self.p.items()]
+        elif f == 'wczytaj':
+            out = [{'data': None if w['rev'] == a['znana'] else json.loads(w['data']), 'rev': w['rev']}] if w else []
+        elif f == 'zapisz':
+            if a['znana'] == 0 and not w:
+                w = self.p[a['profil']] = {'name': a['nazwa'], 'pin': a['pin_'], 'rev': 0}
+            if w and w['rev'] == a['znana']:
+                w['data'] = json.dumps(a['dane'], sort_keys=True); w['rev'] += 1; out = w['rev']
+        elif f == 'hasla_od':
+            out = sorted(({'k': k, **x} for k, x in self.h.items() if x['updated_at'] > (a['od'] or '')), key=lambda x: x['updated_at'])
+        elif f == 'hasla_dodaj':
+            assert len(a['wpisy']) <= 100; rangi = ['maszyna', 'wikislownik', 'reczne']
+            for x in a['wpisy']:
+                st = self.h.get(x['k'])
+                if not (2 <= len(x['k']) <= 80 and x['w'].get('de') and x['w'].get('pl') and x['src'] in rangi): continue
+                if st is None or (st['w'] != x['w'] and (x['src'] == 'reczne' or rangi.index(x['src']) > rangi.index(st['src']))):
+                    self.zegar += 1; self.h[x['k']] = {'w': x['w'], 'src': x['src'], 'updated_at': f'2026-12-24T10:00:{self.zegar:06d}+00:00'}
+            out = len(a['wpisy'])
+        elif f == 'braki_dodaj':
+            for q in a['slowa'][:50]: self.braki[q] = self.braki.get(q, 0) + 1
+        elif f == 'pin':
+            w['pin'] = a['pin_']
+        elif f == 'usun':
+            self.p.pop(a['profil'], None)
+        route.fulfill(status=200, content_type='application/json', body=json.dumps(out))
+
+
+@scenario
+def chmura_dwa_urzadzenia(new):
+    b = Baza()
+    a = new(save={'custom': [{'id': 'my:Xtisch', 'deck': 'my', 'de': 'Xtisch', 'pl': 'stół', 'ex': '', 'expl': '', 'plural': ''}]}); b.podlacz(a)
+    a.page.evaluate("addCustom('Xlampe','lampa'); track(5)")
+    # zły kod, potem dobry
+    a.go('wiecej'); a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)")
+    a.page.fill('#chkod', 'zly'); a.click('#chmura form button'); a.page.wait_for_selector('#cherr:not([hidden])')
+    assert 'nie pasuje' in a.text('#cherr'); a.errors.clear()
+    a.page.fill('#chkod', 'tajny kod'); a.click('#chmura form button')
+    a.page.wait_for_function("window.route&&CHMURA.kod==='tajny kod'"); a.page.wait_for_timeout(500)
+    assert b.p['t']['rev'] >= 1 and 'Xlampe' in b.p['t']['data']
+    # drugie urządzenie: kod, kliknięcie profilu, te same postępy
+    c = new(login=False, profiles=[], mode=None); b.podlacz(c)
+    c.click('#login #kod'); c.page.fill('#login [name=k]', 'tajny kod'); c.click('#login .primary')
+    c.page.wait_for_selector('#login [data-u="t"]'); c.click('#login [data-u="t"]')
+    c.page.wait_for_function("window.route&&ME&&ME.id==='t'&&S.custom.some(w=>w.de==='Xlampe')")
+    assert c.js('S.days[today()]') == 5
+    c.page.wait_for_timeout(300); c.js("S.mode='ogolny'; save(); CHMURA.sync()")
+    # równoległa nauka: liczniki się dodają, słówka z obu, usunięte znika
+    a.js("track(3); rate('my:Xlampe',2,true); addCustom('Xstuhl','krzesło'); CHMURA.sync()")
+    c.js("track(4); removeCustom(S.custom.find(w=>w.de==='Xtisch')); addCustom('Xbett','łóżko'); CHMURA.sync()")
+    a.js("CHMURA.sync()")
+    for x in (a, c):
+        assert x.js("S.custom.map(w=>w.de).filter(x=>x[0]==='X').sort().join()") == 'Xbett,Xlampe,Xstuhl', x.js("S.custom.map(w=>w.de).join()")
+        assert x.js('S.days[today()]') == 12, x.js('S.days[today()]')
+        assert x.js("S.srs['my:Xlampe'].reps") == 1 and x.js("!!BY_ID['my:Xbett']&&!BY_ID['my:Xtisch']")
+    r = b.p['t']['rev']; a.js('CHMURA.sync()'); c.js('CHMURA.sync()')
+    assert b.p['t']['rev'] == r, 'bez zmian nic się nie wysyła'
+    # nowsze dane czekają przy starcie
+    a.js('CHMURA.sync()'); c.js("addCustom('Xtuer','drzwi'); CHMURA.sync()"); a.page.reload()  # sync: bez wysyłki w trakcie przeładowania
+    a.page.wait_for_function("window.route&&S.custom.some(w=>w.de==='Xtuer')"); a.page.wait_for_timeout(300)
+    # bez połączenia nauka trwa, potem dołącza
+    a.ctx.set_offline(True); a.js("track(1); CHMURA.sync()"); assert a.js('S.days[today()]') == 13
+    a.ctx.set_offline(False); a.errors.clear(); a.js('CHMURA.sync()'); c.js('CHMURA.sync()'); assert c.js('S.days[today()]') == 13
+    # PIN ustawiony na jednym, zapomniany i usunięty na drugim
+    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('CHMURA.sync()'); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
+    c.click('#login [data-u="t"]'); c.click('#forgot'); c.page.wait_for_selector('#login', state='detached')
+    assert b.p['t']['pin'] == ''
+    # usunięcie profilu w chmurze nie kasuje go na drugim urządzeniu
+    c.page.wait_for_timeout(300); c.js("CHMURA.usun(ME)"); a.js('CHMURA.sync()')
+    assert a.js('ME.lokalny') is True and a.js("S.custom.filter(w=>w.de[0]==='X').length") == 4
+    a.go('wiecej'); assert 'usunięto z chmury' in a.page.locator('#chstan').text_content()
+    a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); a.click('#chnow'); a.page.wait_for_timeout(300); assert 't' in b.p
+    for x in (a, c): x.js('CHMURA.sync()')
+
+
+@scenario
+def chmura_to_samo_imie(new):
+    b = Baza()
+    b.p['x9'] = {'name': 'test', 'pin': '', 'rev': 3, 'data': json.dumps({'v': 7, 'srs': {}, 'custom': [], 'days': {'2026-01-02': 9}, 'met': {}, 'goal': 40, 'xp': 50})}
+    a = new(save={'days': {'2026-01-02': 4, '2026-01-03': 6}}); b.podlacz(a)
+    a.page.goto(a.url + '?n=1#kod=tajny%20kod')
+    a.page.wait_for_function("window.route&&ME.id==='x9'&&S.days['2026-01-02']===9"); a.page.wait_for_timeout(400)
+    assert a.js("S.days['2026-01-03']") == 6 and a.js('S.goal') == 40 and 'kod=' not in a.js('location.href')
+    assert list(b.p) == ['x9'] and '2026-01-03' in b.p['x9']['data']
+
+
+@scenario
+def chmura_auto_kod(new):
+    b = Baza()
+    b.p['x9'] = {'name': 'Ola', 'pin': '', 'rev': 1, 'data': json.dumps({'v': 9, 'srs': {}, 'custom': [], 'days': {}, 'met': {}})}
+    # nowa osoba: sama się łączy, widzi profile i może założyć swój
+    a = new(login=False, profiles=[], mode=None); b.podlacz(a)
+    a.ctx.add_init_script("window.AUTO_KOD='tajny kod'"); a.page.reload()
+    a.page.wait_for_selector('#login [data-u="x9"]')
+    assert a.page.locator('#login #kod').count() == 0
+    # ktoś z dotychczasowym profilem: trafia do chmury bez wpisywania kodu, a po „Odłącz” już nie wraca
+    c = new(); b.podlacz(c)
+    c.ctx.add_init_script("window.AUTO_KOD='tajny kod'"); c.page.reload()
+    c.page.wait_for_function("window.route&&CHMURA.kod==='tajny kod'"); c.page.wait_for_timeout(500)
+    assert 't' in b.p
+    c.go('wiecej'); c.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); c.click('#choff')
+    c.page.reload(); c.page.wait_for_timeout(500)
+    assert not c.js('CHMURA.kod')
+
+
+@scenario
+def usuwanie_tylko_admin(new):
+    # zapis przy zamykaniu strony omija podstawione odpowiedzi testu, dlatego przed odświeżeniem CHMURA.sync()
+    b = Baza(); auto = "window.AUTO_KOD='tajny kod'"; otworz = "document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"
+    # zwykła osoba: bez zerowania i usuwania
+    o = new(save={'days': {'2026-01-02': 4}, 'xp': 4}); b.podlacz(o); o.ctx.add_init_script(auto); o.page.reload()
+    o.page.wait_for_function("window.route&&CHMURA.kod"); o.page.wait_for_timeout(500)
+    o.go('wiecej'); o.page.evaluate(otworz)
+    assert o.page.locator('#reset,#delme,#osobyadm').count() == 0 and 'poproś Bartka' in o.text() and o.page.locator('#out').count() == 1
+    # admin: zeruje i usuwa cudzy profil, zawsze z kopią
+    a = new(profiles=[{'id': 'b', 'name': 'Bartek', 'key': 'bergdeutsch.b'}], save={}); b.podlacz(a); a.ctx.add_init_script(auto); a.page.reload()
+    a.page.wait_for_function("window.route&&CHMURA.kod"); a.page.wait_for_timeout(500)
+    a.js("S.mode='ogolny'; save(); CHMURA.sync()"); a.page.reload(); a.page.wait_for_timeout(500); a.go('wiecej'); a.page.evaluate(otworz); a.page.wait_for_timeout(300)
+    assert a.page.locator('#reset').count() == 1 and a.page.locator('#delme').count() == 1 and a.page.locator('[data-skasuj]').count() == 1
+    with a.page.expect_download() as d: a.click('[data-zeruj="t"]')
+    assert '2026-01-02' in pathlib.Path(d.value.path()).read_text(); a.page.wait_for_timeout(400)
+    assert '2026-01-02' not in b.p['t']['data']
+    o.js('CHMURA.sync()'); assert o.js("S.days['2026-01-02']||0") == 0 and o.js('S.xp||0') == 0
+    o.js("track(1)"); o.go('start'); o.go('slowka'); o.page.wait_for_timeout(200); o.js('CHMURA.sync()'); o.page.reload(); o.page.wait_for_timeout(500); assert o.js('S.days[today()]') == 1
+    with a.page.expect_download(): a.click('[data-skasuj="t"]')
+    a.page.wait_for_timeout(400); assert 't' not in b.p and 'b' in b.p; a.page.screenshot(path=str(OUT / 'admin.png'), full_page=True); o.go('wiecej'); o.page.evaluate(otworz); o.page.screenshot(path=str(OUT / 'osoba.png'), full_page=True)
+
+
+@scenario
+def randka(new):
+    app = new()
+    app.go('sytuacje/randka'); app.click('#zwall'); assert app.page.locator('#zw .syth').count() >= 3; app.page.screenshot(path=str(OUT / 'randka.png'), full_page=True)
+    app.click('a[href="#/randka/odpowiedzi"]'); app.go('sytuacje/randka')
+    assert app.js("deckWords('randka').length") >= 38 and app.js("deckWords('czat').length") == 16
+    app.go('randka/odpowiedzi')
+    for _ in range(8):
+        de = app.page.locator('#view .prompt').inner_text().strip()
+        ok = app.js(f"lines(RANDKA_ODP).find(r=>{json.dumps(de)}.startsWith(r[0]))[2]")
+        app.page.locator(f'[data-o="{ok}"]').click()
+        assert app.page.locator('[data-o].right').count() == 1
+        app.page.keyboard.press('Enter'); app.page.wait_for_timeout(120)
+    assert app.page.locator('[data-o]').count() == 0, 'po ośmiu odpowiedziach jest koniec'
+    app.go('dialogi/randka-kawa'); assert 'Pierwsza randka' in app.text()
+    app.go('tlumacz/randka'); app.go('fiszki/randka')
+    app.go('mow'); assert app.page.locator('#view a[href="#/randka"]').count() == 0
+
+
+@scenario
+def uzupelniona_luka(new):
+    app = new()
+    app.js("""quizRun({title:'x',back:'cwicz',items:[1],render:(box,x,end)=>choice(box,'<p class="prompt">Ich fahre mit dem ___ Lift auf den Gipfel.</p>',['neue','neuen'],'neuen',end)})""")
+    assert app.page.locator('.wst').count() == 0
+    app.click('[data-o=neue]')
+    assert app.text('.grupa.c-dat') == 'dem neuen Lift' and app.text('.wst') == 'neuen'
+    for zd, w, c in (('Das ist für ___ Kind.', 'das', 'c-akk'), ('Ich stelle es auf ___ Tisch.', 'den', ''), ('Ich helfe ___ Freund.', 'meinem', 'c-dat'), ('Ich will ___.', 'schlafen', '')):
+        app.js(f"view.innerHTML='<div id=b><p class=prompt>{zd}</p></div>'; wypelnij($('#b'),'{w}')")
+        assert app.text('.prompt').strip() == zd.replace('___', w) and app.page.locator('.grupa').count() == (1 if c else 0), zd
+        if c: assert app.page.locator('.grupa.' + c).count() == 1, zd
+    app.go('cwicz/rodzaj'); assert app.js("[...document.querySelectorAll('.rodz [data-o]')].map(b=>b.dataset.o).join()") == 'der,die,das'
+
+
+@scenario
+def artykuly(new):
+    """góry i regionalne teksty są w części ogólnej, biznesowa zostaje czysto gospodarcza"""
+    app = new()
+    gorskie = "/Liechtenstein|Vaduz|Malbun|Skigebiet|Alpen|Wanderweg|Bergwetter|narciar/i"
+    app.go('ucz'); assert app.page.locator('#view a[href="#/artykuly"]').count() == 1
+    app.go('artykuly'); n = app.js("document.querySelectorAll('.dgr a.tile').length")
+    assert n >= 26 and app.page.locator('.dgr').count() == 3 and 'Zadania z tekstem' in app.text(), n
+    app.click('#view .lead a'); app.page.wait_for_selector('#tekst'); h = app.js('location.hash')
+    app.click('#schowaj'); assert not app.page.locator('#tekst').is_visible(); app.click('#schowaj')
+    app.click('#gotowe'); app.page.wait_for_function(f"location.hash!=={json.dumps(h)}"); assert app.js("Object.keys(S.art).length") == 1
+    for r in ('luki/g11', 'stresz/s6', 'tlum/t4'):
+        app.go('artykuly/' + r); assert app.js("document.querySelector('.ph .back').getAttribute('href')") == '#/artykuly', r
+    b = new(mode='sgh', save={'sghLv': 'lic'})
+    for r in ('sluch', 'prasa', 'luki', 'stresz'):
+        b.go('biznes/lic/' + r); ids = b.js("[...document.querySelectorAll('#view .list a.tile')].map(a=>a.getAttribute('href').split('/').pop())")
+        zle = b.js(f"{json.dumps(ids)}.filter(i=>{gorskie}.test(JSON.stringify([...EXAM.listening,...EXAM.press,...EXAM.gaps,...EXAM.summaries].find(x=>x.id===i))))")
+        assert ids and not zle and not any(i.startswith('u:') for i in ids), (r, zle)
+    b.go('biznes/mgr/tlum'); assert b.page.locator('#view a[href$="/t4"]').count() == 0
+    b.go('ucz'); assert b.page.locator('#view a[href="#/artykuly"]').count() == 0
+
+
+
+@scenario
+def wlasne_i_foldery(new):
+    # nowy profil ma puste „Moje”; dawne wspólne słówka są w taliach
+    app = new(); app.page.wait_for_timeout(600)
+    assert app.js("S.custom.length") == 0 and app.js("deckWords('verkehr').some(w=>w.de==='das Velo')")
+    # stary zapis: wspólne wracają do talii razem z postępem, własne zostają
+    old = new(save={'v': 8, 'mode': 'ogolny', 'days': {}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 0, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'custom': [
+        {'id': 'my:das Velo (CH)', 'deck': 'my', 'de': 'das Velo (CH)', 'pl': 'rower', 'ex': ''},
+        {'id': 'my:der Zauberstab', 'deck': 'my', 'de': 'der Zauberstab', 'pl': 'różdżka', 'ex': ''}],
+        'srs': {'my:das Velo (CH)': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}})
+    assert old.js("[S.custom.map(w=>w.de), Object.keys(S.srs)]") == [['der Zauberstab'], ['verkehr:das Velo']]
+    # folder: nowy folder, słówka dodane przy nim trafiają do niego, osobna talia
+    app.go('dodaj'); app.click('#dfold [data-nowy]'); app.page.fill('.nowyf input', 'HP'); app.page.keyboard.press('Enter')
+    app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
+    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.click('#dgo')
+    f = app.js("S.folders[0].id")
+    assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['der Besen']
+    app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1
+    app.go('slowka'); assert app.page.locator(f'a.teczka[href="#/slowka/f:{f}"]').count() == 1
+    app.js(f"removeFolder('{f}')"); assert app.js("[S.folders.length, S.custom.length, !!S.custom[0].f]") == [0, 1, False]
+
+
+@scenario
+def cale_zdanie(new):
+    app = new(); app.go('gramatyka/przymiotnik/trening'); app.click('#go')
+    assert app.page.locator('#box .dsw [data-h]').count() == 3
+    app.click('#box .dsw [data-h="2"]')
+    assert app.page.locator('#box textarea#ti').count() == 1 and app.js("S.full&&S.hard")
+    zdanie = app.js("document.getElementById('box')._miss.de")
+    assert len(zdanie.split()) > 2 and '_' not in zdanie
+    app.page.fill('#ti', zdanie); app.click('#go')
+    assert 'Dobrze' in app.text('#fb')
+    # ćwiczenie z samym wpisywaniem: jedno słowo / całe zdanie
+    for _ in range(15):  # przy krótkim haśle („Freundschaft schließen”) nie ma „Całego zdania”, wtedy losujemy dalej
+        app.go('start'); app.go('cwicz/luki')
+        if app.page.locator('#box .dsw').count(): break
+    assert app.page.locator('#box .dsw [data-h]').count() == 2 and app.page.locator('textarea#ti').count() == 1
+    app.click('#box .dsw [data-h="1"]'); assert app.page.locator('input#ti').count() == 1 and app.js("!S.full")
+    app.click('#box .dsw [data-h="2"]'); app.page.fill('#ti', 'xyz'); app.click('#go'); assert 'Nie tym razem' in app.text('#fb')
+    app.go('gramatyka/cwicz'); assert app.page.locator('#cwq textarea#ti').count() == 1
+    app.click('#cwq .dsw [data-h="0"]'); assert app.page.locator('#cwo button').count() > 1 and app.js("!S.full&&!S.hard")
+    z = app.js("[zdanieZLuki('<p class=prompt>Ich ___ dich um acht ___. (abholen)</p>','hole … ab').pelne[0], zdanieZLuki('<p class=prompt>___ Tisch</p>','der')]")
+    assert z == ['Ich hole dich um acht ab.', None]
+
+
+@scenario
+def ulubione_i_odmiana(new):
+    app = new(); app.go('gramatyka')
+    assert app.page.locator('.toc.fav a[href="#/gramatyka/przymiotnik"]').count() == 1
+    app.click('#toc [data-fav="szyk"]'); assert app.page.locator('.toc.fav li').count() == 2
+    app.click('.toc.fav [data-fav="przymiotnik"]'); assert app.js("S.gFav") == ['szyk']
+    # końcówki zgodne z tabelami
+    zle = app.js("""(()=>{ const ex=[['nom','ein',0,'er'],['akk','der',0,'en'],['nom','der',0,'e'],['dat','bez',0,'em'],['nom','bez',2,'es'],['gen','bez',1,'er'],['nom','ein',3,'en'],['nom','bez',3,'e']];
+      return ex.filter(([c,d,g,e])=>adjDrill.END[d][c][g]!==e); })()""")
+    assert zle == [] and app.js("Array.from({length:2000},()=>adjDrill.make()).every(x=>x&&x.forma&&!/undefined| {2}/.test(x.przed+x.forma+x.po))")
+    app.go('gramatyka/przymiotnik'); app.page.locator('a[href="#/gramatyka/przymiotnik/trening"]').first.click()
+    app.click('#go'); app.page.locator('#box [data-o]').first.click(); assert 'końcówka' in app.text('#view') or app.page.locator('#fb').count() == 1
+
+
+
+@scenario
+def rundy_fiszek(new):
+    app = new(); app.js("WORDS.slice(0,20).forEach((w,i)=>S.srs[w.id]={ivl:3,ease:2.4,reps:1,lapses:0,due:Date.now()-1000*i}); save()")
+    app.go('fiszki/due'); assert '1 z 10' in app.text('.cnt')
+    def karta(g): app.page.keyboard.press(' '); app.page.keyboard.press(g)
+    front = lambda: app.text('#flash .front')
+    zle = []
+    for i in range(10):
+        if i >= 6: zle.append(front())
+        karta('1' if i >= 6 else '2')
+    assert 'Do powtórki: 4 z 10' in app.text('#runda') and 'następne 10' in app.text('#rdal')
+    assert app.js("Object.values(S.srs).filter(c=>c.lapses===1).length") == 4
+    app.click('#rpow'); drugie = []
+    for i in range(4): drugie.append(front()); karta('1' if i == 3 else '2')
+    assert sorted(drugie) == sorted(zle) and drugie[0] != zle[-1]
+    # dobra powtórka nie kasuje pomyłki: słówko czeka do jutra; zła wraca jeszcze dziś
+    c = app.js("Object.values(S.srs).filter(c=>c.lapses).map(c=>[c.lapses,c.ivl])")
+    assert len(c) == 4 and all(x == [1, 0] for x in c), c
+    assert app.js("Object.values(S.srs).filter(c=>c.lapses&&c.due<Date.now()+6.1e5&&c.due>Date.now()+5e5).length") == 1
+    assert 'Do powtórki: 1 z 4' in app.text('#runda')
+    app.click('#undo'); app.page.keyboard.press('1'); app.click('#rdal'); assert '1 z 10' in app.text('.cnt')
+    for _ in range(10): karta('2')
+    assert 'Od razu dobrze: 16 z 20' in app.text('#view') and app.js("hardWords().length") == 4
+
+
+@scenario
+def klawiatura_i_radio(new):
+    app = new(); app.go('start'); assert app.page.locator('#klawinfo').count() == 0
+    app.go('cwicz/pisz'); app.page.locator('#ti').focus(); assert app.page.locator('#umlbar').is_visible()
+    app.page.fill('#ti', 'x'); app.click('#go'); app.page.wait_for_timeout(50); assert not app.page.locator('#umlbar').is_visible()
+    app.js("Object.defineProperty(KLAW,'telefon',{get:()=>true}); Object.defineProperty(KLAW,'wlasna',{get:()=>KLAW.get()==='mam'})")
+    app.go('start'); app.page.locator('#klawinfo a').click(); app.page.wait_for_selector('#kmam'); app.click('#kmam')
+    app.page.wait_for_timeout(100); assert app.page.locator('#klawinfo').count() == 0
+    app.go('cwicz/pisz'); app.page.locator('#ti').focus(); assert not app.page.locator('#umlbar').is_visible()
+    app.go('radio'); app.page.wait_for_selector('#view a.tile'); assert app.page.locator('#view a.tile').count() == 1 and '3:20 min' in app.text('#view a.tile')
+    app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra'); assert app.page.get_attribute('#ra', 'src').startswith('https://')
+    app.click('#wol'); assert app.js("document.querySelector('#ra').playbackRate") == .8
+    assert app.page.locator('#view textarea[data-q]').count() == 4
+    app.click('#ok'); app.page.wait_for_selector('#view a.tile'); assert 'odsłuchane' in app.text('#view a.tile')
+    app.page.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body='zle()', content_type='text/javascript'))
+    app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/prasa'); app.page.wait_for_selector('#znow')

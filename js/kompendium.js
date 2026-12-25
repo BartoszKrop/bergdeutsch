@@ -98,10 +98,9 @@ function chapter(ch){
     `<section class="drill"><a class="btn primary" href="${trasaCw(ch)}">${svgIc('hantle')}Ćwicz ten dział</a><div class="dtypy">${ch.id==='przymiotnik'?`<a class="mini" href="#/gramatyka/${ch.id}/powtorka">Wymieszane</a>`:''}${Object.entries(T).map(([k,t])=>t.from(ch.id).length>=3?`<a class="mini" href="#/gramatyka/${ch.id}/powtorka/${k}">${t.n}</a>`:'').join('')}${g?`<a class="mini" href="#/gramatyka/${ch.id}/sprawdzian">Sprawdzian${S.checks['g:'+g.id]?' ✓':''}</a>`:''}${ch.links.filter(([,r])=>!r.startsWith('gramatyka/')).map(([n,r])=>`<a class="mini" href="#/${r}">${esc(n)}</a>`).join('')}</div></section>`+
     (g?`<details class="card prose skrot"><summary>W skrócie</summary>${g.body}</details>`:'')+
     `<article class="card prose komp">${secs.map((s,n)=>`<section id="s${n}">${s.title?`<h2>${esc(s.title)}</h2>`:''}${s.html}</section>`).join('')}</article>
-    <a class="btn wide" href="${trasaCw(ch)}">Ćwicz ten dział</a>
-    <div class="row between">${prev?`<a class="btn" href="#/gramatyka/${prev.id}">Wstecz: ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#/gramatyka/${next.id}">Dalej: ${esc(next.title)}</a>`:''}</div>`;
+    <nav class="gnast" aria-label="Sąsiednie działy">${prev?`<a href="#/gramatyka/${prev.id}" rel="prev" aria-label="Poprzedni dział: ${esc(prev.title)}">${svgIc('arrow')}<span>${esc(prev.title)}</span></a>`:''}${next?`<a href="#/gramatyka/${next.id}" rel="next" aria-label="Następny dział: ${esc(next.title)}"><span>${esc(next.title)}</span>${svgIc('arrow')}</a>`:''}</nav>`;
   /* @@GRAM-HEAD: gwiazdka w jednej linii z podtytułem działu */
-  const sub=$('.ph p'), line=document.createElement('div'); line.className='gline'; (sub||$('.ph h1')).after(line); if(sub) line.append(sub);
+  const sub=$('.ph p'), line=document.createElement('div'); line.className='gline'; (sub||$('.ph h1')).after(line); if(sub) line.append(sub); $('.phd')?.remove();
   const star=()=>{ const on=ulubione().includes(ch.id); $('.ph .gstar')?.remove(); line.insertAdjacentHTML('beforeend',gwiazdka(ch,on)); $('.ph .gstar').onclick=()=>{ przelacz(ch.id); star(); }; };
   star();
   $$('[data-j]').forEach(b=>b.onclick=()=>$('#s'+b.dataset.j).scrollIntoView({block:'start'}));

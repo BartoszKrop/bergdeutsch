@@ -1,0 +1,105 @@
+/* tryb Biznesowy i układ na komputer (od 960 px) */
+/* @@CSS-MODE-SGH: tryb Biznesowy: jasnoszare tło, białe karty, granat; bez obrazków i ozdób */
+body[data-mode=sgh]{--bg:#f2f4f7;--sky1:#f2f4f7;--sky2:#f2f4f7;--card:#fff;--ink:#1c2733;--mut:#5a6572;--line:#dfe3e9;--acc:#23486f;--acc-ink:#fff;--warm:#23486f;--shadow:none;background:var(--bg)}
+[data-theme=dark] body[data-mode=sgh]{--bg:#161d26;--sky1:#161d26;--sky2:#161d26;--card:#212b37;--ink:#eef2f6;--mut:#b2bdc9;--line:#364353;--acc:#a3c8ee;--acc-ink:#14212f;--warm:#a3c8ee}
+body[data-mode=sgh] .logo svg{fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body[data-mode=sgh] #avatar{background-color:var(--acc);color:var(--acc-ink)}
+body[data-mode=sgh] .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+body[data-mode=sgh] .ph{background:none}body[data-mode=sgh] .ph:not(.exh){padding:6px 20px 10px}body[data-mode=sgh] .ph:not(.exh) p{color:var(--mut)}body[data-mode=sgh] .ph h1{font-size:1.4rem}
+body[data-mode=sgh] .ph::before,body[data-mode=sgh] .ph::after{display:none}
+body[data-mode=sgh] :is(.list,.words,table){background:var(--card)}body[data-mode=sgh] main>:is(input,textarea),body[data-mode=sgh] .ph.exh~.card :is(input,textarea){background:var(--card)}
+body[data-mode=sgh] .fin .arkusz{margin-top:0;background:none}
+body[data-mode=sgh] .menu{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:2px 10px}
+body[data-mode=sgh] :is(.tiles3 .tile,.card.lead){background:var(--card);border:1px solid var(--line)}
+body[data-mode=sgh] .losuj{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;font-size:1.1rem;margin:4px 0 0}.losuj svg{width:22px;height:22px}.losuj+.sec{margin-top:20px}
+body[data-mode=sgh] h2.sec{font-size:.95rem;color:var(--mut)}
+body[data-mode=sgh] .dform input{background:var(--card)}
+body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%,var(--bg))}body[data-mode=sgh] .exrow .progress i{background:var(--acc)}
+/* @@CSS-DESKTOP: komputer (od 960 px). Menu po lewej, nagłówek na całą szerokość, treść w kolumnie --w, listy w dwóch kolumnach */
+@media(min-width:960px){
+  body{--sb:248px;--w:1000px;--pad:max(32px,calc((100vw - var(--sb) - var(--w))/2))}
+  body:has(#view :is(.ph.exh,.artt,.fin,.sbar)){--w:760px}
+  #top{height:64px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+  .hud{font-size:.95rem;gap:16px}
+  #nav{top:64px;width:var(--sb);padding:16px 12px;gap:4px;background:var(--card)}
+  #nav a.tab,body[data-mode=sgh] #nav a.tab{display:flex;font-size:1rem;font-weight:600;min-height:46px;padding:0 14px;border-radius:12px;gap:14px;color:var(--ink)}
+  #nav a.side{font-size:.94rem;min-height:38px;padding:0 14px 0 26px;gap:12px}#nav a.side svg{width:18px;height:18px}
+  #nav a:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+  #nav a.on,body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,transparent)}
+  #nav a.tab.on:has(~a.side.on){background:none}
+  main,body:has(#view .ph.exh) main{max-width:none;margin:0 0 0 var(--sb);padding:0 var(--pad) 72px}
+  /* nagłówek niski (ok. 120 px): treść ma się zacząć od razu, góry leżą za tytułem po prawej */
+  .ph:not(.exh){margin:0 calc(-1*var(--pad)) 24px;padding:16px var(--pad) 42px;min-height:116px}.ph:not(.exh)::before{height:38px}.ph h1{font-size:2rem}.ph:not(.exh) p{font-size:1.02rem;max-width:62ch;margin-top:2px}
+  .ph:not(.exh) .back{position:absolute;right:var(--pad);top:14px;margin:0;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+  .ph::after{height:0}
+  body[data-mode=sgh] .ph:not(.exh){margin-bottom:16px;padding:24px var(--pad) 0;min-height:0}body[data-mode=sgh] .ph h1{font-size:2rem}
+  .sbar{margin:0 calc(-1*var(--pad)) 20px;padding:8px var(--pad)}
+  /* start: pejzaż u góry, pod nim plan w poziomie i jeden przycisk, niżej skróty i ostatnie słówka; wszystko mieści się w oknie */
+  main:has(>.dzien){padding-top:0;padding-bottom:16px}
+  .dzien{display:flex;flex-direction:column;margin:0 calc(-1*var(--pad));text-align:left}
+  .dzien .hero{height:clamp(140px,calc(100vh - 575px),260px)}.panorama{display:block;position:absolute;inset:0;width:100%;height:100%}.scena,.oblok{display:none}
+  .slonko{right:11%;top:28px;width:46px;height:46px}
+  .dzien .hero .odl{left:var(--pad);top:26px;max-width:none;font-size:1.1rem;z-index:2}.odl b{font-size:2.8rem}
+  .dzien .arkusz{order:1;margin:0;padding:28px var(--pad) 0;border-radius:0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .dzis{justify-content:flex-start;gap:16px}.dzis h1{font-size:2.3rem;margin:0}.dzis span{font-size:1.05rem}
+  .rusz{margin:0;display:flex;align-items:center;gap:18px;flex-direction:row-reverse}.today .rusz .btn.big{width:auto;min-width:220px;margin:0}.today .rusz .muted.center{margin:0;white-space:nowrap}
+  .dzien .kroki{order:2;position:static;height:auto;max-width:none;margin:26px var(--pad) 0;display:flex;gap:14px}
+  .kroki li,.kroki li.pr{position:relative;flex:1 1 0;min-width:0;max-width:none;transform:none;flex-direction:column;align-items:flex-start;gap:8px;left:auto;right:auto}
+  .kroki li:not(:last-child)::before{content:"";position:absolute;left:40px;right:-8px;top:16px;border-top:2px dotted var(--ridge)}
+  .kroki i{flex-basis:34px;width:34px;height:34px;border:2px solid var(--ridge);font-size:1rem}.kroki .teraz i{border-color:#bc4c0a;box-shadow:none}.kroki .juz i{border-color:var(--ok)}
+  .kroki div,.kroki .teraz div{padding:0;background:none;box-shadow:none;white-space:normal;font-size:.95rem;border-radius:0;line-height:1.35}.kroki b{display:block;font-size:1.08rem;font-weight:650}.kroki .teraz b{font-weight:750}.kroki span{color:var(--mut)}
+  main:has(>.dzien)>.status{justify-content:flex-start;text-align:left;margin:12px 0 0;padding:0}
+  .dolne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+  .dolne h2,.dolne .tiles3::before{content:"Na szybko";font-size:.95rem;font-weight:700;color:var(--mut);margin:0 0 4px}.tiles3{display:flex;flex-direction:column;gap:0;margin:0}
+  .tiles3 .tile,body[data-mode=sgh] .tiles3 .tile,.ostatnie a{display:flex;align-items:center;gap:14px;min-height:48px;text-align:left;padding:4px 0;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}.tiles3 .tile svg{margin:0;flex:0 0 24px}.tiles3 .tile:hover b,.ostatnie a:hover span{color:var(--acc)}.tiles3 span{font-size:.95rem;margin-left:auto}
+  .ostatnie{display:block}.ostatnie b{font-weight:600}.ostatnie b.g-m{color:var(--m)}.ostatnie b.g-f{color:var(--f)}.ostatnie b.g-n{color:var(--n)}.ostatnie span{margin-left:auto;color:var(--mut)}
+  .today.fin{margin:32px auto 20px;max-width:560px}.today.fin .hero{height:300px;border-radius:24px}.today.fin .arkusz{margin-top:0;border-radius:0}.fin~.card{max-width:560px;margin-left:auto;margin-right:auto}
+  /* działy i listy: zwykłe wiersze w dwóch kolumnach, bez ramek */
+  .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border:0;border-radius:0;background:none!important;overflow:visible}
+  /* działy: grupy obok siebie, bez pustych miejsc po ostatniej pozycji */
+  .dzialy{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 48px}.menu:not(.dzialy .menu){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}body[data-mode=sgh] .menu{border:0;border-radius:0;padding:0;background:none}
+  .menu .tile{min-height:72px;padding:10px 8px}.menu .tile h3{font-size:1.08rem;margin:0}
+  .menu .tile,body[data-mode=sgh] .menu .tile,.list>*,.list>*+*{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+  .list>.tile{min-height:78px;padding:14px 8px}
+  .menu .tile:hover,body[data-mode=sgh] .menu .tile:hover,.list>a.tile:hover{transform:none;background:color-mix(in srgb,var(--acc) 5%,transparent)}
+  .words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.words li,.words li+li{border:0;box-shadow:0 0 0 .5px var(--line)}.words li:only-child{grid-column:1/-1}
+  .btn.wide{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:280px;margin-right:12px}
+  .toc:not(.plain){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toc:not(.plain) li,.toc:not(.plain) li+li{border:0;box-shadow:0 0 0 .5px var(--line)}
+  /* menu boczne: rozwinięte „Mów” (12 pozycji) mieści się w oknie 800 px */
+  #nav:has(a.side.open[data-g=mow]) a.side{min-height:32px}#nav:has(a.side.open[data-g=mow]) a.tab{min-height:42px}
+  /* fiszka: duża karta, przyciski tuż pod nią */
+  .flash{min-height:clamp(320px,calc(100vh - 330px),560px)}.flash .front{font-size:3rem}.flash.open .front{font-size:1.3rem}.flash .back-side{font-size:2.8rem}.flash .exq{font-size:1.3rem}
+  body:has(#view .ph.exh.fi) main .grades{display:grid;padding-top:14px}body:has(.ph.fi) main .grades .btn small{display:inline;margin-left:8px}body:has(#view .ph.exh.fi) main .exact .btn.primary{flex:1 1 100%;min-height:60px}
+  /* słówka: powtórki w jednym wierszu, foldery jako wiersze, nie kafelki */
+  .card.powt{flex-wrap:nowrap;padding:16px 20px}.powt h2,.powt>p{flex:0 0 auto;margin:0}.powt>p{flex:1}.powt .row.decktop{flex:0 0 auto;margin:0;flex-wrap:nowrap}.powt .btn{display:inline-flex;align-items:center;padding:0 20px}
+  .dzialy .menuh,.dzialy>:first-child .menuh{margin:2px 8px 4px}.btn.block{display:inline-flex;align-items:center;margin-right:12px}.toc.fav:has(li:only-child){grid-template-columns:1fr}
+  .teczki{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}.teczka,.teczka.nowa,.teczka.nowa:nth-child(odd){grid-column:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:56px;margin:0;padding:6px 8px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left}.teczka::before{display:none}.teczka svg{display:block;width:24px;height:24px;color:var(--t);flex:0 0 24px}.teczka span{margin-left:auto}.teczka:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+  /* liczby w jednym rzędzie */
+  .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body[data-mode=sgh] .losuj{display:inline-flex}
+  .opts{counter-reset:o}.opts .btn{position:relative;counter-increment:o}.opts .btn::before{content:counter(o);position:absolute;left:10px;top:6px;font-size:.75rem;font-weight:600;color:var(--mut);letter-spacing:0}
+  /* zadanie: przyciski pod odpowiedzią, nie przy dolnej krawędzi okna */
+  .ph.exh{margin:0 calc(-1*var(--pad)) 0;padding:22px var(--pad) 14px}
+  body:has(#view .ph.exh) main>.card:not(.flash){padding:32px 36px}
+  body:has(#view .ph.exh) main :is(.exact,.fb-row,.grades),body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){position:static;padding:16px 0 0;border:0;background:none}
+  body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn{flex:0 1 auto;padding:0 22px}
+  body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn.primary{order:-1;flex:0 1 240px}
+  body:has(#view .ph.exh) main .prompt{font-size:2rem}
+  #umlbar{left:calc(50% + var(--sb)/2);right:auto;bottom:20px!important;transform:translateX(-50%);padding:6px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #0002}#umlbar button{flex:0 0 46px}
+  /* logowanie: obraz po prawej na całą wysokość, wybór osoby po lewej, bez karty */
+  #login{padding:0;background:var(--card)}
+  .hej{width:100%;min-height:100vh;flex-direction:row-reverse;border:0;border-radius:0}
+  .hej-gora{flex:0 0 54%}.hej-gora svg{inset:auto 0 0 0;height:auto;width:100%}.hej-logo{left:48px;top:44px}.hej-logo strong{font-size:3.2rem}.hej-logo span{font-size:1.2rem}
+  .hej-dol{flex:1;margin:0;border-radius:0;padding:48px max(48px,calc((46vw - 420px)/2));display:flex;flex-direction:column;justify-content:center}.hej-dol h1{font-size:2.2rem;margin-bottom:18px}
+  .hej-link{align-self:flex-start}.hej-dol .btn.wide{margin:14px 0 0;align-self:flex-start}.hej-link.srodek{margin:10px 0 0;padding:4px 2px;align-self:flex-start}
+  /* wybór trybu i egzaminu: równe przyciski, opis pod nazwą */
+  .hej-dol .btn.wide{display:block;width:100%;max-width:440px;margin:12px 0 0;padding:14px 20px;text-align:left}.hej-dol .btn.wide small{display:block;font-weight:400;line-height:1.4}
+  /* trzy pozycje w jednym rzędzie, żeby nie zostawała dziura */
+  .list:has(>:first-child:nth-last-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+  /* start biznesowy: opis egzaminu i powrót jako zwykłe wiersze */
+  #view>details.card:has(+#modeback){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 8px}
+  #view>#modeback{min-width:0;margin-top:8px;padding:0 8px;background:none;border:0;color:var(--acc)}
+  /* profil: tryb jako wiersz nad listą; „wróć” zbędne, bo Profil jest w menu */
+  .ph:has(+#modechip) .back{display:none}
+  #view>#modechip{display:flex;justify-content:flex-start;width:100%;min-height:62px;margin:0;padding:0 8px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+}
