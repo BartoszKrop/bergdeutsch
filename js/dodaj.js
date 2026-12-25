@@ -175,7 +175,7 @@
       const v=inp.value; if(!inp.isConnected) return;
       const w=v.trim().length<2||para(v)||/[,\n]/.test(v)?[]:PACZKA.podpowiedz(v); if(!w.length) return zamknij();
       lista=w.map(x=>zPaczki(x,x.wpis||v.trim()));
-      const h=lista.map((x,i)=>`<li id="dp${i}" role="option" aria-selected="false" data-k="${i}"><span><b lang="de" class="${gender(x.de)}">${esc(x.de)}</b> ${esc(x.pl)}${!i&&x.plural?`<small>liczba mnoga: ${esc(x.plural)}</small>`:''}${skad(x)?`<small>${esc(skad(x))}</small>`:''}</span>${mam(x)?'<em>masz</em>':i?'':'<em class="dplus" aria-hidden="true">Dodaj</em>'}</li>`).join('');
+      const h=lista.map((x,i)=>`<li id="dp${i}" role="option" aria-selected="false" data-k="${i}"><span><b lang="de" class="${gender(x.de)}">${esc(x.de)}</b> ${esc(x.pl)}${x.plural?`<small>liczba mnoga: ${esc(x.plural)}</small>`:''}${skad(x)?`<small>${esc(skad(x))}</small>`:''}</span>${mam(x)?'<em>masz</em>':`<em class="dplus" aria-hidden="true">${svgIc('plus')}</em>`}</li>`).join('');
       if(ul._h!==h){ ul._h=h; ul.innerHTML=h; ul.scrollTop=0; } zaznacz(-1); const byl=ul.hidden; ul.hidden=false; inp.setAttribute('aria-expanded','true'); if(byl) miejsce(); else wysokosc();
     }
     /* lista ma się zmieścić nad klawiaturą i paskiem z umlautami: gdy brakuje miejsca, pole podjeżdża pod górny pasek */
@@ -185,7 +185,9 @@
     const wez=k=>{ const x=lista[k]; if(!x) return; const v=inp.value.trim(); inp.value=''; zamknij(); dodajWynik(x,{wpisane:x.typ==='forma'?v:'',f:folder(),alts:[]}); inp.focus({preventScroll:true}); dodane(); };
     inp.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>PACZKA.pelna?pokaz():PACZKA_PELNA().then(ok=>ok&&pokaz()),40); };
     inp.onkeydown=e=>{ if(ul.hidden||e.isComposing) return; if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); const n=lista.length, d=e.key==='ArrowDown'?1:-1; zaznacz(ktory<0?(d>0?0:n-1):(ktory+d+n)%n); } else if(e.key==='Enter'&&ktory>=0){ e.preventDefault(); wez(ktory); } else if(e.key==='Escape'){ e.preventDefault(); zamknij(); } };
-    inp.onblur=zamknij; inp.onfocus=()=>{ if(inp.value.trim()) inp.oninput(); };
+    /* lista zostaje po schowaniu klawiatury; znika po dodaniu, wyczyszczeniu pola, Esc albo dotknięciu czegoś innego na stronie */
+    inp.onfocus=()=>{ if(inp.value.trim()&&ul.hidden) inp.oninput(); };
+    const obok=e=>{ if(!inp.isConnected) return document.removeEventListener('click',obok); if(!wArk&&!e.target.closest('#dform,#umlbar')) zamknij(); }; document.addEventListener('click',obok);
     ul.onpointerdown=ul.onmousedown=e=>e.preventDefault();
     ul.onclick=e=>{ const l=e.target.closest('li'); if(l) wez(+l.dataset.k); };
     return zamknij;

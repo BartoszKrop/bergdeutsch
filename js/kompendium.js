@@ -24,7 +24,7 @@ const colG=h=>{ const t=h.trim().toLowerCase();
 const colC=h=>{ const t=h.trim().toLowerCase(); return /^nom(inativ)?\b/.test(t)?'c-nom':/^akk(usativ)?\b/.test(t)?'c-akk':/^dat(iv)?\b/.test(t)?'c-dat':/^gen(itiv)?\b/.test(t)?'c-gen':''; };
 const table=(cols,rows)=>{ const cg=cols.map(colG);
   const cell=(x,i)=>`<td class="${cg[i]} ${i===0?colC(x||''):''}">${inline(x||'')}</td>`;
-  return `<div class="scroll" tabindex="0"><table class="gt"><thead><tr>${cols.map((c,i)=>`<th scope="col" class="${cg[i]} ${colC(c)}">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((_,i)=>cell(r[i],i)).join('')}</tr>`).join('')}</tbody></table></div>`; };
+  return `<div class="scroll" tabindex="0"><table class="gt${cols[0]==='du'?' rowna':''}"><thead><tr>${cols.map((c,i)=>`<th scope="col" class="${cg[i]} ${colC(c)}">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((_,i)=>cell(r[i],i)).join('')}</tr>`).join('')}</tbody></table></div>`; };
 const cells=l=>l.slice(1).split('|').map(x=>x.trim());
 /* zwraca listę sekcji {title, html, text} */
 function sections(ch){

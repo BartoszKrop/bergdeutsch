@@ -225,7 +225,7 @@ table.gt td b{text-decoration:underline;text-underline-offset:3px;font-weight:80
 .prose h3{font-size:1rem;margin:14px 0 6px}
 .tag.gen{color:var(--mut)}.tag.real{color:var(--ok);border-color:var(--ok)}
 .ex small{display:block;color:var(--mut)}
-table.gt{font-size:.82rem}table.gt td,table.gt th{padding:5px 4px}table.gt td:first-child,table.gt th:first-child{width:2.2em;font-size:.75rem;color:var(--mut)}
+table.gt{font-size:.82rem}table.gt td,table.gt th{padding:5px 4px}table.gt:not(.rowna) td:first-child,table.gt:not(.rowna) th:first-child{width:2.2em;font-size:.75rem;color:var(--mut)}table.gt.rowna{table-layout:fixed}
 
 /* start SGH: oddech między sekcjami */
 .sec{margin-top:28px}
@@ -532,7 +532,7 @@ body:has(#view .ph.exh) .fb.fb-inline{background:none;border-radius:0;padding:0;
 .dform{position:relative}#dpod{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:15;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0003;overflow:hidden auto;overscroll-behavior:contain}
 #dpod li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:7px 14px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}#dpod li+li{border-top:1px solid var(--line)}#dpod li>span{min-width:0}
 #dpod b{font-size:1.08rem;margin-right:4px}
-#dpod li:first-child{padding:14px}#dpod li:first-child b{display:block;font-size:1.55rem;line-height:1.25;letter-spacing:-.02em}#dpod em.dplus{background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:.95rem;border-radius:12px;padding:9px 16px}
+#dpod em.dplus{color:var(--acc);display:block;width:22px;height:22px}#dpod em.dplus svg{display:block;width:22px;height:22px}
 #dpod small{display:block;color:var(--mut);font-size:.84rem}#dpod em{flex:0 0 auto;font-style:normal;font-size:.84rem;color:var(--mut)}
 #dpod li:active,#dpod li[aria-selected=true]{background:var(--bg)}@media(hover:hover){#dpod li:hover{background:var(--bg)}}#dpod li[aria-selected=true]{box-shadow:inset 3px 0 var(--acc)}
 .znacz{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.znacz .mini{min-height:44px;text-align:left;border-radius:12px;padding:6px 12px}.znacz .mini.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
@@ -771,7 +771,7 @@ body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:8
 @media(min-width:960px){.gwiazdy{inset:0 0 40% calc(var(--pad) + 230px)}}
 /* @@CSS-ARKUSZ: arkusz od dołu (js/arkusz.js); stoi nad klawiaturą (--kb) i paskiem umlautów */
 #ark{position:fixed;inset:0;z-index:18;display:flex;align-items:flex-end;justify-content:center;background:#0b1a2a73;padding-bottom:var(--kb,0px);animation:fadein .16s}
-.zarkuszem{overflow:hidden}.szybko .arkb{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+.zarkuszem{overflow:hidden}
 .arkb{width:100%;max-width:560px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));animation:arkw .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes arkw{from{transform:translateY(40px)}}@media(prefers-reduced-motion:reduce){#ark,.arkb{animation:none}}
 .arkb header{display:flex;align-items:center;gap:8px;margin:0 -8px 6px 0}.arkb header h2{flex:1;margin:0;font-size:1.15rem}.arkb header .mini{border:0;color:var(--acc);font-size:.95rem}
@@ -816,3 +816,8 @@ body[data-mode=sgh] #avatar{background:none!important}
 /* pasek na „Dalej”, gdy zadanie samo idzie dalej (js/more.js @@OD-RAZU) */
 .fb.idzie #next{position:relative;overflow:hidden}.fb.idzie #next::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:currentColor;opacity:.6;transform-origin:left;animation:odraz var(--ms) linear both}@keyframes odraz{from{transform:scaleX(0)}}
 .progress.pusty{visibility:hidden}
+/* pole i przycisk razem: „Sprawdź” stoi zaraz pod polem, nie przy klawiaturze (iPhone zasłania to miejsce swoim paskiem) i nie skacze przy dotknięciu pola */
+@media(max-width:959px){body:has(#view .ph.exh) main:has(.card :is(input,textarea)) .exact,body.typing:has(#view .ph.exh) main:has(.card :is(input,textarea)) .exact{position:static;padding:12px 0 0;background:none}
+/* arkusz z polem jest u góry, więc klawiatura nigdy go nie przesuwa */
+#ark:has(.dform,.nowyf,.zm){align-items:flex-start}#ark:has(.dform,.nowyf,.zm) .arkb{border-radius:0 0 22px 22px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:16px}#ark:has(.zm) .zm{height:min(40vh,340px)}}
+.nagr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nagr .btn{margin:0}

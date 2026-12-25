@@ -182,10 +182,13 @@ def mikrofon(new):
     app.click('#mic'); app.go('start'); assert app.js('R.at(-1).ab') == 1 and not app.js('MIK.slucha')
     app.go('wymowa'); app.click('[data-tab=pytania]'); app.click('#mic'); app.js("wynik('Ja')"); app.js("wynik('gern')"); assert app.js("document.querySelector('#ans').value") == 'Ja gern' and app.js('MIK.slucha')
     app.click('[data-tab=shadow]'); assert not app.js('MIK.slucha')
-    app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec'); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
+    app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec'); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out #ja').count() == 1 and app.js('TR.every(t=>!t.on)')
     app.click('#rec'); app.go('start'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js('TR.length') == 2 and app.js('TR.every(t=>!t.on)'), 'mikrofon został włączony'
     app.go('wymowa'); app.click('[data-tab=shadow]'); app.click('#rec'); app.js('odmow()'); P.wait_for_timeout(30); assert 'zgody' in app.text('#out') and P.locator('#rec').is_enabled()
     app.go('dodaj'); ikona = app.js("document.querySelector('#dmic').innerHTML"); app.click('#dmic'); app.js("wynik('Hund.')"); P.wait_for_timeout(50); assert app.js("document.querySelector('#dde').value") == 'Hund' and app.js('S.custom.length') == 0 and app.js("document.querySelector('#dmic').innerHTML") == ikona
+    # wymowa: nagranie idzie obok rozpoznawania i znika przy następnym zdaniu
+    app.js("window.ZW=0; const z=URL.revokeObjectURL.bind(URL); URL.revokeObjectURL=u=>{ZW++; z(u)}; 0"); app.go('wymowa'); app.click('#mic'); app.js('puscic()'); P.wait_for_timeout(30); app.js("wynik('Hallo')"); P.wait_for_timeout(80)
+    assert P.locator('#nagr #ja').count() == 1 and '%' in app.text('#out') and app.js('TR.every(t=>!t.on)'); app.click('#next'); assert app.js('ZW') == 1 and P.locator('#ja').count() == 0
     app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
 
 
@@ -604,7 +607,7 @@ def naglowek_cwiczen(new):
     app.go('tlumacz/mix')
     app.page.wait_for_selector('#check')
     box = app.page.locator('#check').bounding_box()
-    assert box['y'] > 844 - 160 and box['width'] > 340, box
+    pole = app.page.locator('#inp textarea').bounding_box(); assert pole['y'] + pole['height'] < box['y'] < 420 and box['width'] > 300, box  # pod polem, nad klawiaturą telefonu
 
 
 @scenario
@@ -1781,6 +1784,25 @@ def przebieg_zadan(new):
     app.go('gramatyka/szyk/powtorka/wpisz'); assert app.text('#go') == 'Nie wiem'; P.keyboard.press('Enter'); P.wait_for_timeout(50); assert P.locator('#fb').count() == 0
     P.fill('#ti', 'x'); assert app.text('#go') == 'Sprawdź'; P.fill('#ti', ''); app.click('#go'); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
     assert app.js("[slownie('764'),slownie('101'),slownie('30'),slownie('21')]") == ['siebenhundertvierundsechzig', 'einhunderteins', 'dreißig', 'einundzwanzig']
+
+@scenario
+def uwagi_z_telefonu(new):
+    """inny poprawny szyk, pisanie bez kursora w polu, przycisk pod polem, kolory liczby mnogiej, podpowiedzi zostają"""
+    app = new(); P = app.page
+    j = lambda v, m: app.js(f"judge({json.dumps(v)},zSzykiem([{json.dumps(m)}]))")
+    M = 'Heute Abend koche ich für dich.'
+    assert j('Ich koche für dich heute Abend', M) is True and j('Ich koche heute Abend für dich', M) is True and not j('Ich heute Abend koche für dich', M) and not j('Ich koche für dir heute Abend', M)
+    assert app.js("[szyki('Wann kommst du morgen?'),szyki('Ich komme heute nicht, weil ich krank bin.'),szyki('Ich habe den letzten Bus verpasst.'),szyki('Wir freuen uns auf morgen.')].flat().length") == 0
+    # kursor wypadł z pola: litery i Enter i tak trafiają do pola
+    app.go('gramatyka/szyk/powtorka/wpisz'); P.wait_for_selector('#ti'); app.js("document.activeElement.blur()"); P.keyboard.type('ab1'); assert P.input_value('#ti') == 'ab1' and app.text('.cnt') == '1 z 10'
+    r = app.js("(()=>{const a=document.querySelector('#ti').getBoundingClientRect(), b=document.querySelector('#go').getBoundingClientRect(); return b.top-a.bottom})()"); assert 0 <= r < 40, r
+    app.js("document.activeElement.blur()"); P.keyboard.press('Enter'); P.wait_for_selector('#fb'); assert app.text('.cnt') == '1 z 10'
+    # kolory
+    app.go('gramatyka/rzeczownik'); assert app.js("[...document.querySelectorAll('.komp td .g-p')].some(x=>x.textContent==='Lehrer')") and app.js("[...document.querySelectorAll('.komp .note .g-p')].map(x=>x.textContent).join(' ')") == 'den Kindern'
+    app.go('gramatyka/tryby'); w = app.js("[...document.querySelector('.rowna tr').cells].map(c=>[Math.round(c.getBoundingClientRect().width),getComputedStyle(c).fontSize])"); assert max(x[0] for x in w) - min(x[0] for x in w) <= 2 and len({x[1] for x in w}) == 1, w
+    # podpowiedzi: jednakowe wiersze, zostają po schowaniu klawiatury
+    slowniki(app); app.js('PACZKA_PELNA()'); app.go('start'); app.click('#nav a[data-id=dodaj]'); P.fill('#dde', 'żart'); P.wait_for_selector('#dpod li')
+    app.js("document.querySelector('#dde').blur()"); P.wait_for_timeout(150); assert P.locator('#dpod').is_visible() and app.js("new Set([...document.querySelectorAll('#dpod b')].map(b=>getComputedStyle(b).fontSize)).size") == 1
 
 @scenario
 def do_folderu(new):

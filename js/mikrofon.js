@@ -29,7 +29,7 @@ const MIK=(()=>{
     try{ r.start(); }catch(e){ ja.koniec(); toast('Mikrofon nie zadziałał. Spróbuj jeszcze raz.'); }
   }
   /* strumień z mikrofonu; blad() mówi zwykłym językiem, co jest nie tak */
-  async function strumien(){ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder) throw Object.assign(new Error(),{name:'NotSupportedError'}); stop(); stopSpeak(); return navigator.mediaDevices.getUserMedia({audio:true}); }
+  async function strumien(obok){ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder) throw Object.assign(new Error(),{name:'NotSupportedError'}); if(!obok){ stop(); stopSpeak(); } return navigator.mediaDevices.getUserMedia({audio:true}); }
   const blad=e=>({NotAllowedError:BLEDY['not-allowed'],SecurityError:BLEDY['not-allowed'],NotFoundError:BLEDY['audio-capture'],NotReadableError:BLEDY['audio-capture'],NotSupportedError:'Ta przeglądarka nie umie nagrywać.'})[e?.name]||'Mikrofon nie zadziałał. Spróbuj jeszcze raz.';
   on('route',stop); document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); });
   return {listen,stop,strumien,blad,get slucha(){ return !!teraz; }};

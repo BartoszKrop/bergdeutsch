@@ -41,6 +41,9 @@ Zacznij od `grep -rn "@@" js css`: to lista znaczników `@@NAZWA` przy najważni
 | Powrót na listę w to samo miejsce (`SLAD`) | `js/plan.js` `@@POWROT` |
 | Błędy w gramatyce: zadania do poprawy na początek, „Tu mylisz się najczęściej” | `js/kompendium.js` `@@GRAM-BLEDY` (`gramWynik`), `js/dzial.js` `build`, `js/przymiotniki.js` |
 | Błąd wraca w tej samej rundzie, samo przejście dalej, „Nie wiem” przy pustym polu | `js/more.js` `@@POPRAWKA`, `@@OD-RAZU` (`S.odrazu`), `@@NIE-WIEM` |
+| Inna poprawna kolejność zdania (`szyki`, `zSzykiem`) | `js/exercise.js` `@@SZYKI` |
+| Pisanie, gdy kursor wypadł z pola | `js/exercise.js` `@@PISANIE` |
+| Własne nagranie obok wzoru w wymowie | `js/audio.js` `@@ODSLUCH` |
 | Lupa: apka, słownik, zdania | `js/extra.js` `@@SZUKAJ` |
 | Szukanie bez polskich ogonków | `js/paczka.js` `@@BEZ-OGONKOW`, `fold` w `js/core.js` |
 | Karty przy dodawaniu: wybór znaczenia, literówka, złożenie, tłumaczenie do zatwierdzenia, „Dodaj mimo to” | `js/dodaj.js` `@@KARTY`, `js/slowo.js` `ask` |

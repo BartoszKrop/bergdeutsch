@@ -177,7 +177,7 @@ const PACZKA=(()=>{
 /* @@PACZKA-SIEC: pobranie danych. Jedna wspólna obietnica; po błędzie następne wywołanie próbuje znowu.
    PACZKA_PELNA(): jest też to, czego trzeba do literówek i podpowiedzi. PACZKA_CZEKAJ() jak PACZKA_GOTOWA, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.
    Po przebudowie paczki podbij WERSJA_PACZKI (pamięć plików: sw.js, slownik-bergdeutsch). */
-const WERSJA_PACZKI='20261224d';
+const WERSJA_PACZKI='20261225a';
 const PACZKA_PLIKI=['hasla','pl','formy','formy-pl'].map(n=>`data/slownik/${n}.txt?w=${WERSJA_PACZKI}`);
 let PACZKA_GOTOWA, PACZKA_CZEKAJ, PACZKA_PELNA;
 (()=>{
