@@ -20,6 +20,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Lista słówek w talii: zasłanianie kolumny, gęste wiersze, od najsłabszych | `js/dodatki3.js` `@@LISTA`, `css/8-dodatki.css` `@@CSS-LISTA` |
 | Nowe słówka piątkami; dyktando z dwiema lukami | `js/views/fiszki.js` `@@PIATKI`, `js/audio.js` `@@DYKTANDO-LUKI` |
 | Mówienie: zwroty, podsumowanie, trzy rundy; zestaw egzaminacyjny (SGH) | `js/mowienie.js` `@@MOWIENIE-ZWROTY`, `css/8-dodatki.css` `@@CSS-ZWROTY`, `js/biznes-start.js` `@@ZESTAW-EGZAMINU` |
+| Ekran Dodaj: słowa z wklejonego tekstu, ostatnio sprawdzane | `js/dodatki4.js` `@@Z-TEKSTU`, `@@SPRAWDZANE`, `css/8-dodatki.css` `@@CSS-SPRAWDZANE` |
 | Router, tabela tras | `js/plan.js` `@@ROUTER` |
 | Stan, zapis, SRS (`rate`, `dueWords`, `allWords`) | `js/core.js` `@@STATE` |
 | Mowa (głos przeglądarki + nagrania `audio/v`) | `js/mowa.js` `@@SPEECH` (`say1`, `speak`, `isWord`) |

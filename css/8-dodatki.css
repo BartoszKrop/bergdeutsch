@@ -219,3 +219,5 @@ body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
 .lbar .seg{flex-basis:100%;flex-wrap:nowrap}.lbar .seg button{font-size:.82rem;white-space:nowrap;padding-left:6px;padding-right:6px}
 .luki input{height:44px;min-height:44px;padding:0 8px;vertical-align:middle;font-size:1.15rem}
 .zwroty{grid-template-columns:minmax(0,1fr)}.zwroty button{flex-wrap:wrap;min-width:0;white-space:normal}
+/* @@CSS-SPRAWDZANE */
+.zerk{display:flex;flex-wrap:wrap;gap:8px}.zerk .mini{min-height:44px;text-align:left}

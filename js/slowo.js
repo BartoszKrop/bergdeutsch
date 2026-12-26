@@ -49,7 +49,7 @@
     requestAnimationFrame(()=>ustaw(p));
     $('.x',p).onclick=()=>p.hidden=true;
     let pl=hit?hit.pl:(mini||''), src=hit?'ze słownika':'';
-    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; pokazSyn(base,pl); ustaw(p); };
+    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; pokazSyn(base,pl); ustaw(p); if(pewne&&!nieznane&&!add) zerknieto(base,pl,sentence,mn); };
     let mn=hit?.plural||'', pewne=!!hit, nieznane=false;
     /* słowa nie ma w słowniku: przed dodaniem można wpisać własne tłumaczenie */
     /* @@SLOWO-MASZYNA: znaczenie z tłumacza (albo jego brak) nie zapisuje się samo: pole z podpowiedzią i „Zapisz” */
