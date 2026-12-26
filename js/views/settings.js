@@ -71,7 +71,7 @@ const vSet=()=>{
 /* ================= ZWIJANE SEKCJE USTAWIEŃ ================= */
 // @@SETTINGS-GROUPS: groupSettings() rozkłada karty (dokładane przez różne pliki) do sekcji; wywoływane ostatnie (boot.js)
 const openSettings=new Set();
-document.addEventListener('click',e=>{ const a=e.target.closest?.('a[data-sopen]'); if(a) openSettings.add(a.dataset.sopen); });
+document.addEventListener('click',e=>{ const a=e.target.closest?.('a[data-sopen]'); if(a){ openSettings.clear(); openSettings.add(a.dataset.sopen); } });
 const SGROUPS=[['nauka','Nauka'],['dzwiek','Dźwięk'],['wyglad','Wygląd'],['kopia','Kopia i synchronizacja'],['profil','Profil'],['apka','O aplikacji']];
 const sel=(s)=>view.querySelector(s)?.selectedOptions[0]?.textContent||'';
 function settingsNow(k){
@@ -97,7 +97,12 @@ function groupSettings(){
   const rest=[...view.querySelectorAll(':scope>section,:scope>#ver')].filter(x=>x!==main&&!where.has(x));
   put('apka',...rest);
   const groups=SGROUPS.map(([k,name])=>{ const d=document.createElement('details'); d.className='card sgroup'; d.dataset.s=k; d.open=openSettings.has(k);
-    d.innerHTML=`<summary><span>${name}</span><small></small></summary><div></div>`; d.ontoggle=()=>d.open?openSettings.add(k):openSettings.delete(k); return d; });
+    d.innerHTML=`<summary><span>${name}</span><small></small></summary><div></div>`; d.ontoggle=()=>d.open?openSettings.add(k):openSettings.delete(k);
+    /* jeden otwarty dział: dotknięcie nagłówka zamyka pozostałe, a nagłówek zostaje pod palcem */
+    d.firstElementChild.onclick=()=>{ if(d.open) return; const gora=d.firstElementChild.getBoundingClientRect().top;
+      view.querySelectorAll('.sgroup[open]').forEach(x=>{ x.open=false; openSettings.delete(x.dataset.s); });
+      scrollBy(0,d.firstElementChild.getBoundingClientRect().top-gora); };
+    return d; });
   where.forEach((k,el)=>{ if(el.tagName==='SECTION') el.classList.remove('card'); });
   /* w obrębie sekcji kolejność jak w tabeli powyżej */
   groups.forEach(d=>{ const body=d.lastElementChild; where.forEach((k,el)=>{ if(k===d.dataset.s) body.append(el); }); if(body.children.length) view.append(d); });

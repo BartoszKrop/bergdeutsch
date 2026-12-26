@@ -9,4 +9,5 @@
 CHMURA.start();
 on('render:settings',groupSettings);
 route();
+pasekPamieci();
 remindTick();

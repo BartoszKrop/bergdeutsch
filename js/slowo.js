@@ -61,6 +61,9 @@
   }
   /* podmiana okna po dotknięciu słowa z plan.js: jedno dotknięcie = znaczenie, drugie w ciągu 0,4 s = dodanie */
   const tapWord=(form,sentence)=>{ if(performance.now()-lp<900) return; const now=performance.now(), twice=last.f===form.toLowerCase()&&now-last.t<400; last={f:form.toLowerCase(),t:now}; open(form,sentence,twice); };
+  /* zamknięcie: dotknięcie obok (nie w tekst, z którego słowo pochodzi) i Esc */
+  document.addEventListener('pointerdown',e=>{ const p=$('#pop'); if(!p.hidden&&!e.target.closest('#pop,.w,[lang=de]')) p.hidden=true; },true);
+  document.addEventListener('keydown',e=>{ const p=$('#pop'); if(e.key==='Escape'&&!p.hidden){ e.preventDefault(); e.stopImmediatePropagation(); p.hidden=true; } },true);
   window.popup=el=>tapWord(el.dataset.w,el.closest('p,small,li')?.textContent.trim().slice(0,200)||'');
   document.addEventListener('click',e=>{ if(e.target.closest('.w,button,a,label,input,textarea,select,[data-say],#pop,#tr,#trchip')) return; if(getSelection()&&String(getSelection()).trim()) return;
     const h=wordAt(e.clientX,e.clientY); if(h) tapWord(h.form,h.sentence); });

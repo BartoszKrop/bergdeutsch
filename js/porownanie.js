@@ -3,7 +3,8 @@
 
 /* ---------- porównywanie odpowiedzi ---------- */
 const fold = s => s.toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss').replace(/[ąćęłńóśźż]/g,c=>'acelnoszz'['ąćęłńóśźż'.indexOf(c)]); /* do szukania: bez umlautów i bez polskich ogonków */
-const tokens = s => s.replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
+const apo = s => String(s).replace(/[’‘ʼ´`]/g,"'"); /* iPhone wstawia zakrzywiony apostrof */
+const tokens = s => apo(s).replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
 /* do oceny: ae = ä, ss = ß, ale brak umlautu i brak końcówki to różnica (fold jest tylko do szukania: zlewa „neue” z „neu”) */
 const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
 const bezUml = s => s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');

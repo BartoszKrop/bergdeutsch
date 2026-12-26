@@ -42,3 +42,27 @@
 .toc.uklad:not(.plain,.card *){display:block}.uklad li:not(.poz){display:flex;align-items:center;min-height:52px;background:var(--card)}.uklad li b{flex:1;min-width:0}
 .uklad button{flex:none;width:44px;height:44px;padding:11px;border:0;background:none;color:var(--mut);cursor:pointer}.uklad button svg{display:block;width:22px;height:22px}.uklad .uchw{touch-action:none;cursor:grab;margin-left:-10px}.uklad .uchw svg{stroke-width:3}
 .uklad li.niesie{position:relative;z-index:2;border-radius:12px;box-shadow:0 6px 20px #0003;outline:2px solid var(--acc)}
+
+/* @@CSS-POPRAWKI: pasek o pełnej pamięci, segmenty w dwóch rzędach, płynący pasek postępu, fiszka w poziomie */
+#pamiec{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:25;max-width:520px;margin:auto;display:flex;gap:10px;align-items:center;background:var(--badbg);color:var(--ink);border:1px solid var(--bad);border-radius:14px;padding:8px 10px 8px 14px;font-size:.88rem}
+#pamiec span{flex:1}
+.seg{flex-wrap:wrap}
+label.btn{margin-bottom:0}
+@keyframes pasek{from{width:var(--od)}}
+.progress i{animation:pasek .45s ease-out}
+@media(prefers-reduced-motion:reduce){.progress i{animation:none}}
+@media(orientation:landscape) and (max-height:500px){
+  body #view:has(>#flash){display:grid;grid-template-columns:minmax(0,1fr) 200px;column-gap:14px;align-content:start}
+  #view:has(>#flash)>*{grid-column:1/-1}
+  #view>#flash{grid-column:1;grid-row:2/span 3;min-height:0;height:calc(100dvh - 96px);overflow:auto;justify-content:safe center}
+  #view:has(>#flash)>.grades,#view:has(>#flash)>.exact{grid-column:2;grid-row:2;position:static;display:flex;flex-direction:column;gap:8px;margin:0;padding:0;background:none;border:0;align-self:end}
+  #view:has(>#flash)>#undo{grid-column:2;grid-row:3}
+}
+@media(prefers-reduced-motion:no-preference){
+  details[open]:not(.exmenu,.menu-more)>:not(summary),details[open]:not(.exmenu,.menu-more)>div>*{animation:wjazd .24s cubic-bezier(.2,.8,.2,1) backwards}
+  details[open]>:nth-child(3),details[open]>div>:nth-child(2){animation-delay:40ms}
+  details[open]>:nth-child(4),details[open]>div>:nth-child(3){animation-delay:80ms}
+  details[open]>:nth-child(5),details[open]>div>:nth-child(4){animation-delay:120ms}
+  details[open]>:nth-child(6),details[open]>div>:nth-child(5){animation-delay:160ms}
+  details[open]>:nth-child(n+7),details[open]>div>:nth-child(n+6){animation-delay:200ms}
+}

@@ -334,14 +334,14 @@ def stary_zapis(new):
     old = {'srs': {'start:x': {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}}, 'custom': [], 'goal': 10,
            'days': {'2026-12-01': 12, '2026-12-02': 3}}
     app = new(save=old)
-    assert app.js('S.v') == 10
+    assert app.js('S.v') == 11
     assert app.js('S.srs["start:x"].reps') == 3
     assert app.js('Object.keys(S.met)') == ['2026-12-01']
     assert app.js('S.xp') == 15 and app.js('S.rating') == 800
     app.page.reload()
     app.page.wait_for_timeout(300)
     assert app.js('S.xp') == 15
-    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 10
+    assert app.js(f'JSON.parse(localStorage.getItem("{KEY}")).v') == 11
 
 
 @scenario
@@ -351,8 +351,8 @@ def powtorzone_slowka(new):
     app = new(save={'v': 9, 'mode': 'ogolny', 'days': {'2026-12-01': 5}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 7, 'rating': 800, 'decayed': '2999-01-01', 'freeze': 1, 'artq': {'biz-tematy:der Standort': 1}, 'stars': {'czat:sich melden': 1},
                     'srs': {'czat:sich melden': k(20, 5), 'start:sich melden': k(3, 2), 'czat:Bescheid geben': k(1, 1), 'kolok:Bescheid geben': k(8, 4), 'biz-tematy:die Werbung': k(5, 3)}})
     s = app.js('S'); ile = {x: c['reps'] for x, c in s['srs'].items()}
-    assert ile == {'start:sich melden': 5, 'kolok:Bescheid geben': 4, 'biz-tematy:die Werbung': 3}, ile
-    assert s['v'] == 10 and s['xp'] == 7 and s['artq'] == {'biz-tematy:der Standort': 1} and s['stars'] == {'start:sich melden': 1} and s['sluch'] and s['mowa']
+    assert ile == {'start:sich melden': 5, 'kolok:Bescheid geben': 4, 'media:die Werbung': 3}, ile  # v11: druga talia dzieli kartę z pierwszą
+    assert s['v'] == 11 and s['xp'] == 7 and s['artq'] == {'biz-tematy:der Standort': 1} and s['stars'] == {'start:sich melden': 1} and s['sluch'] and s['mowa']
     assert all(app.js(f"!!BY_ID[{json.dumps(x)}]") for x in ile), 'postęp wskazuje na istniejące słówka'
     assert app.js("Object.entries(POWTORZONE).every(([a,t])=>!BY_ID[a]&&!!BY_ID[t+a.slice(a.indexOf(':'))])")
     app.page.reload(); app.page.wait_for_timeout(300); assert app.js('Object.keys(S.srs).length') == 3

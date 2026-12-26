@@ -119,7 +119,7 @@ body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:8
 .znasz{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}.znasz i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--mut) 28%,var(--card))}.znasz i.on{background:var(--ok)}
 @media(min-width:960px){.gwiazdy{inset:0 0 40% calc(var(--pad) + 230px)}}
 /* @@CSS-ARKUSZ: arkusz od dołu (js/arkusz.js); stoi nad klawiaturą (--kb) i paskiem umlautów */
-#ark{position:fixed;inset:0;z-index:18;display:flex;align-items:flex-end;justify-content:center;background:#0b1a2a73;padding-bottom:var(--kb,0px);animation:fadein .16s}
+#ark,.ark-zamyka{position:fixed;inset:0;z-index:18;display:flex;align-items:flex-end;justify-content:center;background:#0b1a2a73;padding-bottom:var(--kb,0px);animation:fadein .16s}
 .zarkuszem{overflow:hidden}
 .arkb{width:100%;max-width:560px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));animation:arkw .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes arkw{from{transform:translateY(40px)}}@media(prefers-reduced-motion:reduce){#ark,.arkb{animation:none}}

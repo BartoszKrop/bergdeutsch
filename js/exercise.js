@@ -50,6 +50,14 @@ function szyki(m){
   if(czas){ o.push([...f,V,S,...R]); if(/^(für|mit|bei)$/.test(R[z]||'')&&!/(en|t|ab|an|auf|aus|ein|mit|vor|zu|zurück|weg|los)$/.test(R.at(-1))) o.push([S,V,...R,...f]); }
   return [...new Set(o.map(x=>D(x.join(' '))+kon))].filter(x=>x!==t);
 }
+/* @@KLOCKI-LITERY: klocek otwierający zdanie nie zdradza się wielką literą. Małą dostaje tylko słowo, które w zdaniach apki
+   bywa pisane małą w środku (rzeczowniki i imiona tak nie występują) */
+let MALE=null;
+function klocek(w){
+  if(!MALE){ MALE=new Set(); [...SENT.flatMap(s=>s.de),...WORDS.map(x=>x.ex.replace(/[\[\]]/g,'')),...(typeof GRAMMAR_SENT==='undefined'?[]:GRAMMAR_SENT).flatMap(s=>s.de)].forEach(z=>tokens(z).slice(1).forEach(t=>{ if(t[0]===t[0].toLowerCase()) MALE.add(t); })); }
+  const m=w.toLowerCase(); return MALE.has(m)&&!/^(Sie|Ihnen|Ihr\w*|Essen|Morgen)$/.test(w)?m:w;
+}
+const wielka=t=>t?t[0].toUpperCase()+t.slice(1):t;
 const zSzykiem=l=>[...l,...l.flatMap(szyki)];
 
 // @@FEEDBACK-PANEL: panelFb() = panel Dobrze / Nie tym razem; opcja into:"#sel" wstawia go do karty zamiast na dół
@@ -71,8 +79,19 @@ function panelFb({state, html='', buttons, onNext, into}){
 const modelHTML=(r,val,m)=>(r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${r.good} ${say(m)}</p>${r.notes?`<p class="why">${r.notes}</p>`:''}`)+
   `<p class="you"><small>Twoja odpowiedź</small>${val.trim()?r.you:'—'}</p>`;
 
+/* @@WIELKA-LITERA: zaliczamy, ale mówimy, które rzeczowniki napisano małą (Haus, nie haus) */
+function maloLiterowe(val,models){
+  const v=tokens(val);
+  for(const m of [].concat(models)){ const t=tokens(m); if(t.length!==v.length||spelled(val)!==spelled(m)) continue;
+    return t.filter((w,i)=>(i>0||t.length===1)&&/^[A-ZÄÖÜ]/.test(w)&&!/^(Sie|Ihnen|Ihr\w*)$/.test(w)&&v[i][0]===v[i][0].toLowerCase()); }
+  return [];
+}
+const malaNota=(val,models)=>{ const l=maloLiterowe(val,models); return l.length?`<p class="note mala">Rzeczownik wielką literą: ${l.map(esc).join(', ')}</p>`:''; };
+
 /* ---------- pasek postępu ---------- */
-const progress=(i,n)=>`<div class="progress" role="progressbar" aria-valuenow="${i}" aria-valuemax="${n}"><i style="width:${n?i/n*100:0}%"></i></div>`;
+let pasek={w:0,n:0,i:0}; /* skąd pasek ma płynąć (nagłówek jest rysowany od nowa) */
+const progress=(i,n)=>{ const w=n?i/n*100:0, od=pasek.n===n&&i>=pasek.i?pasek.w:w; pasek={w,n,i};
+  return `<div class="progress" role="progressbar" aria-valuenow="${i}" aria-valuemax="${n}"><i style="width:${w}%;--od:${od}%"></i></div>`; };
 
 // @@EX-HEADER: exHead() = jeden wiersz w ćwiczeniach z serią: wróć, pasek postępu, „3 z 10”, menu „…” (do niego trafia też trening)
 const exMenu=body=>`<details class="menu-more exmenu"><summary class="mini" aria-label="Więcej opcji">…</summary><div>${body}</div></details>`;

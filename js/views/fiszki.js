@@ -45,7 +45,9 @@ const vFiszki=(src='due')=>{
     stopSpeak(); say1(de?w.de:w.pl.replace(/\([^)]*\)/g,' '),false,null,de?'de-DE':'pl-PL');
   };
   const koniec=()=>{
-      if(!total) return done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
+      if(!total){ done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
+        const rz=view.querySelector('.row.center'), ile=Math.min(S.newN||10,newWords('all').length); if(src!=='due'||!rz||!ile||SES) return;
+        rz.querySelector('.primary')?.classList.remove('primary'); rz.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="nowe">Weź ${ile} ${ile===1?'nowe':'nowych'}</button>`); $('#nowe').onclick=()=>vFiszki('new'); return; }
       done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',{missed,retry:()=>vFiszki([...missed])});
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
       const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
@@ -97,11 +99,11 @@ const vFiszki=(src='due')=>{
       if(syn){ pytany=true; $('#go').disabled=$('#dunno').disabled=t.disabled=false; $('#syn').innerHTML=synonimHTML(syn,w); t.value=''; t.focus(); return; }
       if(article){ (S.artq ||= {})[w.id]=1; save(); }
       emit('answer',!!state);
-      panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
+      panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${state===true?malaNota(val,[w.de,w.de.replace(/^sich /,'')]):''}${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
         onNext:()=>{ undo=null; mark(w,state?2:0); i++; shown=false; draw(); }});
     };
     $('#go').onclick=()=>check(t.value); $('#dunno').onclick=()=>check('');
-    t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); check(t.value); } };
+    t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); if(t.value.trim()) check(t.value); } };
   };
   const grade=(g,dx)=>{
     const w=q[i], stara=RUCH.kopia($('#flash'));

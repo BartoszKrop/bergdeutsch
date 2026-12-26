@@ -127,7 +127,7 @@ const typed=(box,html,right,end,info,pl,slowko)=>{
     const syn=slowko&&!pytany&&!judge(t.value,right)&&synonim(t.value,slowko);
     if(syn){ pytany=true; t.insertAdjacentHTML('afterend',`<p class="note" id="syn" role="status">${synonimHTML(syn,slowko)}</p>`); t.value=''; t.focus(); return; }
     $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
-    end(judge(t.value,right), `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(info?info():'')); };
+    const oc=judge(t.value,right); end(oc, `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(oc===true?malaNota(t.value,right):'')+(info?info():'')); };
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} }; nieWiem(t,$('#go'));
   if(box.hasAttribute('data-cale')) dsw(box,znow,'afterbegin',true);
 };

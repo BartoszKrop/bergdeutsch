@@ -219,7 +219,7 @@ def powtorka_dzialu(new):
     pl = app.text('#box .prompt')
     de = app.js(f"chapterDrill.TYPES.uloz.from('przypadki').find(x=>x.pl==={json.dumps(pl)}).de.replace(/\\*\\*/g,'')")
     for w in de.rstrip('.!?').split():
-        app.page.locator('[data-a]').filter(has_text=w).evaluate_all("(els,w)=>els.find(e=>e.textContent===w).click()", w)
+        app.page.locator('[data-a]').evaluate_all("(els,w)=>els.find(e=>e.textContent.toLowerCase()===w.toLowerCase()).click()", w)
     app.click('#go'); assert 'Dobrze' in app.text('#fb')
 
 

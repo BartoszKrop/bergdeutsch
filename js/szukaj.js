@@ -42,7 +42,7 @@ on('render:settings',()=>{
   if(isAdmin()) $('#delme').onclick=async()=>{ if(!confirm('Usunąć profil „'+ME.name+'” razem z postępami'+(CHMURA.kod?', także z chmury':'')+'?')) return; try{ await CHMURA.usun(ME); }catch(e){ return toast(CHMURA.tekst(e)); } localStorage.removeItem(KEY); PROFILES=PROFILES.filter(p=>p.id!==ME.id); saveProfiles(); logout(); };
   $('#goal').closest('.card').insertAdjacentHTML('afterend',`<section class="card"><h2>Nowe słówka</h2><label>Ile naraz<input type="number" id="newN" min="3" max="50" value="${S.newN||10}"></label>
   <label>Porcja powtórek<select id="dueN">${[10,20,40,0].map(n=>`<option value="${n}" ${(S.dueN??20)===n?'selected':''}>${n||'wszystko'}</option>`).join('')}</select></label>
-  <label>Na czym się skupić<select id="focus"><option value="">automatycznie (najpierw najprzydatniejsze)</option>${VOCAB.map(d=>`<option value="${d.id}" ${S.focus===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label></section>`);
+  <label>Na czym się skupić<select id="focus"><option value="">automatycznie</option>${VOCAB.map(d=>`<option value="${d.id}" ${S.focus===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></label></section>`);
   $('#dueN').onchange=e=>{S.dueN=+e.target.value;save();};
   $('#newN').onchange=e=>{S.newN=Math.min(50,Math.max(3,+e.target.value||10));save();};
   $('#focus').onchange=e=>{S.focus=e.target.value;save();};

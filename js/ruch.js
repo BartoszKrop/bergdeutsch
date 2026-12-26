@@ -11,8 +11,8 @@ const RUCH=(()=>{
   const odejdz=(c,k,ms)=>{ if(!c) return; $$('body>.kopia').forEach(x=>x.remove()); document.body.append(c); c.animate(k,{duration:ms,easing:'ease-in',fill:'forwards'}); setTimeout(()=>c.remove(),ms); };
   /* odwrócenie fiszki: stary bok do połowy obrotu, potem nowy */
   function odwroc(stary){ const n=$('#flash'); if(!stary||!n) return; const P='perspective(1100px) ';
-    odejdz(stary,[{transform:P+'rotateY(0)'},{transform:P+'rotateY(90deg)'}],130);
-    graj(n,[{transform:P+'rotateY(-90deg)',opacity:1},{transform:P+'rotateY(0)',opacity:1}],240,{delay:130,fill:'backwards'}); }
+    odejdz(stary,[{transform:P+'rotateY(0)'},{transform:P+'rotateY(90deg)'}],120);
+    graj(n,[{transform:P+'rotateY(-90deg)',opacity:1},{transform:P+'rotateY(0)',opacity:1}],120,{delay:120,fill:'backwards',easing:'ease-out'}); }
   /* ocena: karta odlatuje w stronę oceny, następna wyłania się spod niej */
   function rzuc(stary,prawo,dx=0){ if(!stary) return; const z=prawo?1:-1; stary.style.boxShadow=`inset 0 0 0 100vmax ${prawo?'rgba(20,128,74,.2)':'rgba(192,43,60,.2)'}`;
     odejdz(stary,[{transform:`translateX(${dx}px) rotate(${dx/30}deg)`,opacity:1},{transform:`translateX(${z*(innerWidth*.6+240)}px) rotate(${z*16}deg)`,opacity:.5}],260);

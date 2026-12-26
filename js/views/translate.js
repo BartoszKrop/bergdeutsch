@@ -46,6 +46,7 @@ const vTlumacz=(set,dir)=>{
       ${s.back?`<p><small>Twoje</small><br>${esc(val)}</p>`:''}${s.back||exact?'':modelHTML(best,val,best.m)}
       ${s.back||exact?`<p class="model">${s.back?'<small>Wzorzec</small><br>':''}${tap(best.m)} ${say(best.m)}</p>`:''}
       ${s.de.length>1?`<details><summary>Inne poprawne wersje</summary>${s.de.filter(m=>m!==best.m).map(m=>`<p>${tap(m)}</p>`).join('')}</details>`:''}
+      ${exact?malaNota(val,mod):''}
       ${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}
       ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}`,
       buttons:grade?'<button class="btn primary" data-ok="1">Dalej</button>':grade===false
