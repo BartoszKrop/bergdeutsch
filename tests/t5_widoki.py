@@ -358,7 +358,7 @@ def lupa_i_powrot(new):
     """lupa pokazuje też słownik i dodaje z niego; „wróć” i wstecz wracają w to samo miejsce, zakładka na górę"""
     app = new(); slowniki(app); app.js('PACZKA_PELNA()'); P = app.page; app.go('szukaj'); P.fill('#q', 'wiewiorka')
     P.wait_for_selector('[data-dod]'); assert 'das Eichhörnchen' in app.text('#res'); app.click('[data-dod="0"]'); assert app.js("S.custom.length") == 1
-    P.fill('#q', 'pies'); assert app.text('#res li:nth-child(2) b') == 'der Hund', app.text('#res li:nth-child(2)')
+    P.fill('#q', 'pies'); assert app.text('#res li.naj b') == 'der Hund', app.text('#res li.naj')
     app.go('gramatyka'); app.js('scrollTo(0,500)'); app.js("document.querySelector('#toc a[href=\"#/gramatyka/bierna\"]').click()"); P.wait_for_selector('.komp'); assert app.js('scrollY') == 0
     app.js('scrollTo(0,300)'); app.js("document.querySelector('.drill a[href$=\"/powtorka/wybor\"]').click()"); P.wait_for_selector('#box'); P.go_back(); P.wait_for_selector('.komp'); P.wait_for_timeout(50); assert app.js('scrollY') == 300
     app.js("document.querySelector('.ph .back').click()"); P.wait_for_selector('#toc'); P.wait_for_timeout(50); assert app.js('scrollY') == 500

@@ -18,10 +18,11 @@ const EX={
       let bank=shuffle(tokens(s.de[0]).map((t,i)=>({t:i?t:klocek(t),i}))), line=[];
       if(S.hard){ typed(box,`<p class="prompt">${esc(s.pl)}</p><p class="muted">Przetłumacz na niemiecki.</p>`,zSzykiem(s.de),end,()=>`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`); dsw(box,()=>EX.szyk.run()); return; }
       const draw=()=>{
-        box.innerHTML=`<p class="prompt">${esc(s.pl)}</p><div class="chips line">${line.map((x,k)=>`<button data-l="${k}">${esc(k?x.t:wielka(x.t))}</button>`).join('')}</div><div class="chips">${bank.map((x,k)=>`<button data-b="${k}">${esc(x.t)}</button>`).join('')}</div>`;
-        $$('[data-b]',box).forEach(b=>b.onclick=()=>{line.push(...bank.splice(+b.dataset.b,1)); if(!bank.length){draw(); $$('button',box).forEach(x=>x.disabled=true);
+        box.innerHTML=`<p class="prompt">${esc(s.pl)}</p><div class="chips line">${line.map((x,k)=>`<button data-l="${k}">${esc(k?x.t:wielka(x.t))}</button>`).join('')}</div><div class="chips">${bank.map((x,k)=>`<button data-b="${k}" class="${line.includes(x)?'duch':''}" ${line.includes(x)?'disabled':''}>${esc(x.t)}</button>`).join('')}</div>`;
+        ciagnij($('.chips.line',box),(a,b)=>{ line.splice(b,0,...line.splice(a,1)); draw(); });
+        $$('[data-b]:not(.duch)',box).forEach(b=>b.onclick=()=>{line.push(bank[+b.dataset.b]); if(line.length===bank.length){draw(); $$('button',box).forEach(x=>x.disabled=true);
           const got=line.map(x=>x.t).join(' '); const ok=zSzykiem(s.de).some(m=>same(got,m)); end(ok,`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`);} else draw();});
-        $$('[data-l]',box).forEach(b=>b.onclick=()=>{bank.push(...line.splice(+b.dataset.l,1));draw();});
+        $$('[data-l]',box).forEach(b=>b.onclick=()=>{line.splice(+b.dataset.l,1);draw();});
         if(!$('.dsw',box)) dsw(box,()=>EX.szyk.run());
       };
       draw();

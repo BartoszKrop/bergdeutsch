@@ -78,23 +78,27 @@ function mediaControls(){
 }
 function stopPlay(){ if(!play) return; play.audio?.pause(); clearTimeout(play.t); play.lock?.release?.().catch(()=>{}); play=null; stopSpeak(); }
 const vListen=()=>{
-  view.innerHTML=head('Słuchanie','Najpierw polski, pauza na Twoją odpowiedź, potem niemiecki dwa razy. Działa jako tryb słuchawek. Na części telefonów, zwłaszcza iPhonie, wygaszenie ekranu może przerwać czytanie.')+`
-  <div class="card"><label>Co odtwarzać<select id="src"><option value="phr">Rozmówki</option><option value="my">Moje słówka</option>${S.folders.map(f=>`<option value="f:${f.id}">${esc(f.n)}</option>`).join('')}<option value="hard">Trudne słówka</option><option value="sent">Zdania</option>${VOCAB.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>
-  <label>Pauza na odpowiedź (s)<input type="range" id="gap" min="2" max="10" value="4"></label>
-  <div class="row"><button class="btn primary" id="go">▶ Start</button><button class="btn" id="st">■ Stop</button></div></div><div class="card center" id="now"><p class="muted">Tu pojawi się to, czego słuchasz.</p></div>`;
+  view.innerHTML=head('Słuchanie','Polski, pauza, potem niemiecki dwa razy.')+`
+  <div class="card center" id="now" aria-live="polite"><p class="muted">Naciśnij start. Możesz schować telefon.</p></div>
+  <div class="odtw"><button type="button" class="btn" id="wstecz" aria-label="Poprzedni">⏮</button><button class="btn primary" id="go">▶ Start</button><button type="button" class="btn" id="dalej" aria-label="Następny">⏭</button></div>
+  <div class="row center"><button class="btn" id="st">■ Stop</button></div>
+  <details class="card"><summary>Ustawienia słuchania</summary><label>Co odtwarzać<select id="src"><option value="phr">Rozmówki</option><option value="my">Moje słówka</option>${S.folders.map(f=>`<option value="f:${f.id}">${esc(f.n)}</option>`).join('')}<option value="hard">Trudne słówka</option><option value="sent">Zdania</option>${VOCAB.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>
+  <label>Pauza na odpowiedź (s)<input type="range" id="gap" min="2" max="10" value="4"></label><p class="muted">Na części telefonów, zwłaszcza iPhonie, wygaszenie ekranu może przerwać czytanie.</p></details>`;
   const items=v=> v==='phr'?PHRASES.flatMap(([,t])=>lines(t)) : v==='sent'?SENT.map(s=>[s.de[0],s.pl]) : deckWords(v).filter(w=>w.de&&w.pl).map(w=>[w.de,w.pl]);
+  let kol=[], gdzie=0;
   $('#st').onclick=()=>stopPlay();
-  $('#go').onclick=async()=>{
-    stopPlay(); stopSpeak();
-    const q=shuffle(items($('#src').value)); if(!q.length) return toast('Ta lista jest pusta.');
+  $('#wstecz').onclick=()=>kol.length&&graj(Math.max(0,gdzie-1)); $('#dalej').onclick=()=>kol.length&&graj(gdzie+1);
+  $('#go').onclick=()=>{ kol=shuffle(items($('#src').value)); if(!kol.length) return toast('Ta lista jest pusta.'); graj(0); };
+  const graj=async start=>{
+    stopPlay(); stopSpeak(); const q=kol;
     const me=play={t:null,lock:null,audio:mediaControls()};
     navigator.wakeLock?.request('screen').then(l=>{ if(play===me) me.lock=l; else l.release(); }).catch(()=>{});
     const talk=(text,lang,then)=>say1(text,false,()=>{ if(play===me) then(); },lang);
     const wait=(ms,f)=>me.t=setTimeout(()=>{ if(play===me) f(); },ms);
-    const next=i=>{ if(!$('#now')) return stopPlay(); const [de,pl]=q[i%q.length];
+    const next=i=>{ if(!$('#now')) return stopPlay(); gdzie=i; const [de,pl]=q[i%q.length];
       $('#now').innerHTML=`<p class="prompt">${esc(pl)}</p><p class="model muted">…</p>`;
       talk(pl,'pl-PL',()=>wait($('#gap').value*1000,()=>{ $('#now .model').textContent=de; talk(de,'de-DE',()=>wait(1500,()=>talk(de,'de-DE',()=>wait(1200,()=>{track(1);next(i+1);})))); })); };
-    next(0);
+    next(start);
   };
 };
 

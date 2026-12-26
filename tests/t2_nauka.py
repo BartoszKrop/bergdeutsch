@@ -46,7 +46,7 @@ def odpowiedz(app):
     elif ma('#ti'): P.fill('#ti', 'x'); app.click('#go')
     elif ma('.opts [data-o]'): app.click('.opts [data-o]')
     elif ma('.opts [data-i]'): app.click('.opts [data-i]')
-    elif ma('[data-b]'): app.click('[data-b]')
+    elif ma('[data-b]:not(.duch)'): app.click('[data-b]:not(.duch)')
     elif ma('#fin'): app.click('#fin')
     elif ma('#ok'): app.click('#ok')
     elif ma('#rec'): app.click('#rec'); P.wait_for_timeout(150)

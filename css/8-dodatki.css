@@ -167,3 +167,21 @@ body #umlbar button{flex:none;width:52px;font-size:1.3rem;font-weight:600}
   .flash{position:relative;touch-action:none}.gest{display:block}
   body #view>.grades{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
 }
+
+.list>a[hidden]{display:none!important}.tile .bar.rek{width:100%;flex-basis:100%}
+.pasmo svg{display:block;width:100%;height:auto}.pasmo path{fill:var(--peak)}
+.today.fin.zachod .hero{background:linear-gradient(#3d3a6b,#f2a071);--peak:#5b5486;--ridge:#8b6f9c}
+@media(prefers-reduced-motion:no-preference){.today.fin.zachod .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--sky1),var(--sky2));animation:zachod 2.6s .9s forwards}.today.fin.zachod .hero>svg{position:absolute;z-index:1}}
+@keyframes zachod{to{opacity:0}}
+.wz{width:100%;height:34px}.wz polyline{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}.wzl{font-size:.86rem;color:var(--mut)}
+/* @@CSS-POKAZ: w pionie niemieckie zdanie stoi bokiem (dla rozmówcy, bez obracania telefonu), polskie małe po Twojej stronie */
+@media(orientation:portrait){.big-show>div{height:100%;width:100%;display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-items:center}
+.big-show .bs-de{writing-mode:vertical-rl;max-height:68dvh;margin:0;font-size:clamp(2.4rem,12vw,4rem)}}
+.odtw{display:flex;gap:var(--odstep);align-items:center;justify-content:center;margin:6px 0}.odtw .btn{min-width:64px;min-height:64px;font-size:1.3rem}.odtw .primary{flex:1;max-width:220px}#now{min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.chips button.duch{visibility:hidden}.chips.line button{touch-action:none;position:relative}
+@media(prefers-reduced-motion:no-preference){.chips.line button:last-child{animation:laduj .3s cubic-bezier(.3,1.7,.5,1)}}@keyframes laduj{from{transform:translateY(22px) scale(.9)}}
+#res li.naj{font-size:1.15rem;border:2px solid var(--acc);border-radius:var(--btn-r);padding:14px;grid-column:1/-1}#res li.naj b{font-size:1.5rem}#res li.skok{grid-column:1/-1}#res li.skok a{display:block;width:100%;min-height:36px;font-weight:600}
+/* @@CSS-ARTYKUL */
+.artt .w{border-bottom:0}.artt .zd.czyta{background:color-mix(in srgb,var(--warm) 18%,transparent);border-radius:4px}
+.artplayer{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:6px;padding:8px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--btn-r);box-shadow:0 6px 20px #0002}.artplayer .btn{flex:1 1 auto;padding:0 8px;font-size:.9rem}
+body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
