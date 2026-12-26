@@ -94,6 +94,14 @@ class App:
         self.page.locator(selector).first.click()
         self.page.wait_for_timeout(60)
 
+    def piatka(self):
+        """nowe słówka: najpierw ekran z pięcioma do przeczytania"""
+        if self.page.locator('#pdalej').count(): self.click('#pdalej')
+
+    def rozwin(self):
+        """gęsta lista słówek: przyciski wiersza widać po jego rozwinięciu"""
+        self.js("document.querySelectorAll('#talia li').forEach(l=>l.classList.add('otw'))")
+
     def text(self, selector='#view'):
         return self.page.locator(selector).first.inner_text()
 

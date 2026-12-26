@@ -33,6 +33,7 @@ def naglowki_i_cele(new):
 def fiszki(new):
     app = new()
     app.go('fiszki/new')
+    app.piatka()
     for _ in range(3):
         app.page.keyboard.press(' ')
         app.page.keyboard.press('2')

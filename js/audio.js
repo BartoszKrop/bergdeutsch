@@ -8,11 +8,28 @@ const shortSentences=()=>[...SENT.map(s=>[s.de[0],s.pl]),...DLG.flatMap(d=>d.lin
 function dictation(){
   const items=shuffle(shortSentences()).slice(0,8);
   quizRun({title:'Dyktando zdań',back:'mow',items,miss:([de,pl])=>({de,pl}),render:(box,[de,pl],end)=>{
-    box.innerHTML=`<p class="prompt">Napisz, co słyszysz</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(de)}" data-slow="1">Wolno</button></div>
+    /* @@DYKTANDO-LUKI: domyślnie brakują dwa dłuższe słowa; „Całe zdanie” zostaje w przełączniku */
+    const seg=()=>`<div class="seg dyk" role="group" aria-label="Ile wpisujesz">${[['','Dwa słowa'],['1','Całe zdanie']].map(([v,n])=>`<button type="button" data-dyk="${v}" class="${(S.dyktPelne?'1':'')===v?'on':''}">${n}</button>`).join('')}</div>`;
+    const przelacz=()=>$$('[data-dyk]',box).forEach(x=>x.onclick=()=>{ S.dyktPelne=!!x.dataset.dyk; save(); rysuj(); });
+    const rysuj=()=>{
+      const slowa=de.split(/\s+/), goly=w=>w.replace(/[.,!?;:„“"…()]/g,''), dlugie=slowa.map((w,i)=>i).filter(i=>goly(slowa[i]).length>2).sort((a,b)=>goly(slowa[b]).length-goly(slowa[a]).length).slice(0,2);
+      if(S.dyktPelne||dlugie.length<2) return pelne();
+      box.innerHTML=seg()+`<p class="prompt">Uzupełnij, co słyszysz</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(de)}" data-slow="1">Wolno</button></div>
+        <p class="luki" lang="de">${slowa.map((w,i)=>dlugie.includes(i)?`<input lang="de" data-luka="${i}" size="${goly(w).length+1}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Brakujące słowo">${esc(w.slice(goly(w).length+w.indexOf(goly(w))))}`:esc(w)).join(' ')}</p><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
+      przelacz(); const pola=$$('[data-luka]',box); pola[0].focus({preventScroll:true});
+      pola.forEach((p,k)=>p.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); if(k<pola.length-1&&!pola[k+1].value) pola[k+1].focus(); else $('#go').click(); } });
+      $('#go').onclick=()=>{ if(pola.every(p=>!p.value.trim())) return pola[0].focus(); $('#go').disabled=true;
+        const v=slowa.map((w,i)=>{ const p=pola.find(p=>+p.dataset.luka===i); return p?p.value.trim()+w.slice(goly(w).length+w.indexOf(goly(w))):w; }).join(' '); pola.forEach(p=>p.disabled=true);
+        const ok=judge(v,[de]); end(ok,(ok===true?`<p class="model">${tap(de)} ${say(de)}</p>`:modelHTML(diff(v,de),v,de))+`<p class="muted">${esc(pl)}</p>`); };
+    };
+    const pelne=()=>{
+    box.innerHTML=seg()+`<p class="prompt">Napisz, co słyszysz</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Jeszcze raz</button><button class="btn" data-say="${esc(de)}" data-slow="1">Wolno</button></div>
       <textarea id="ti" lang="de" rows="3" autocomplete="off" spellcheck="false" placeholder="Po niemiecku…" aria-label="Co słyszysz"></textarea><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
-    speak(de); $('#ti').focus({preventScroll:true}); $('#ti').onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); $('#go').click(); } }; nieWiem($('#ti'),$('#go'));
+    przelacz(); $('#ti').focus({preventScroll:true}); $('#ti').onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); $('#go').click(); } }; nieWiem($('#ti'),$('#go'));
     $('#go').onclick=()=>{ const v=$('#ti').value; $('#go').disabled=$('#ti').disabled=true;
       const ok=judge(v,[de]); end(ok,(ok===true?`<p class="model">${tap(de)} ${say(de)}</p>`:modelHTML(diff(v,de),v,de))+`<p class="muted">${esc(pl)}</p>`); };
+    };
+    rysuj(); speak(de);
   }});
 }
 

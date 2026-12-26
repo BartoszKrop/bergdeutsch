@@ -21,7 +21,7 @@ const vFiszki=(src='due')=>{
   q=q.filter(w=>w.de&&w.pl);
   /* @@FLASH-ROUNDS: rundy po RUNDA kart; po rundzie pytanie, czy powtórzyć nieumiane (losowo, ostatnia karta nie wychodzi pierwsza) */
   const RUNDA=10, total=q.length; let reszta=q.slice(RUNDA), zle=[], powt=false; q=q.slice(0,RUNDA);
-  let i=0, shown=false, rev=S.rev??true;
+  let i=0, shown=false, rev=S.rev??true; const przeczytane=new Set();
   const ustaw=(karty,p)=>{ q=karty; powt=p; zle=[]; i=0; shown=false; said=''; undo=null; draw(); };
   const powtorz=()=>{ const ost=q[q.length-1], k=shuffle(zle);
     if(k.length>1&&k[0]===ost){ const j=1+Math.floor(Math.random()*(k.length-1)); [k[0],k[j]]=[k[j],k[0]]; }
@@ -69,6 +69,8 @@ const vFiszki=(src='due')=>{
   const draw=()=>{
     if(i>=q.length) return zle.length?pytaj():dalej();
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
+    /* @@PIATKI: nowe słówka najpierw pięć do przeczytania, potem pytania o te pięć */
+    if(src==='new'&&!powt&&!S.bezPiatek&&!S.srs[w.id]&&!przeczytane.has(w.id)) return piatka();
     if(!extra&&!S.bezPisania&&S.srs[w.id]?.stage===1) return write(w);
     view.innerHTML=glowa()+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
@@ -87,6 +89,11 @@ const vFiszki=(src='due')=>{
     if(shown&&(S.gesty||0)<5) f.insertAdjacentHTML('beforeend','<span class="gest gl" aria-hidden="true">← Nie wiem</span><span class="gest gg" aria-hidden="true">↑ Trudne</span><span class="gest gp" aria-hidden="true">Wiem →</span>');
     $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
     const u=$('#undo'); if(u) u.onclick=takeBack;
+  };
+  const piatka=()=>{
+    const p=q.slice(i,i+5).filter(w=>!S.srs[w.id]);
+    view.innerHTML=glowa()+`<div class="card slide" id="piatka"><p class="muted">Przeczytaj ${p.length===1?'nowe słówko':`te ${p.length}`}, potem zapytam.</p><ul class="words">${p.map(w=>`<li><div>${say(w.de)}<span><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b><br>${esc(w.pl)}</span></div></li>`).join('')}</ul></div><div class="exact"><button class="btn primary" id="pdalej">Sprawdź mnie</button></div>`;
+    $('#pdalej').onclick=()=>{ p.forEach(w=>przeczytane.add(w.id)); draw(); };
   };
   const write=w=>{
     view.innerHTML=glowa()+`
@@ -113,7 +120,7 @@ const vFiszki=(src='due')=>{
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
     S.gesty=(S.gesty||0)+1; emit('answer',g>0); mark(w,g); i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
-  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });
+  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#piatka')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('#pdalej').click(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });
   draw();
 };
 

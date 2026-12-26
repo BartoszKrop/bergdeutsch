@@ -1,7 +1,7 @@
 'use strict';
 /* Słówka: lista talii, tematy, jedna talia */
 /* ================= SŁÓWKA ================= */
-const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${esc(w.de||'(uzupełnij)')}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<br>${esc(w.pl||'(brak tłumaczenia)')}${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>
+const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${esc(w.de||'(uzupełnij)')}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<br><span class="wpl">${esc(w.pl||'(brak tłumaczenia)')}</span>${w.ex?`<small>${tap(w.ex.replace(/[\[\]]/g,''))}</small>`:''}</span></div>
  ${w.deck==='my'?`<span class="acts own"><button class="mini" data-edit="${esc(w.id)}" aria-label="Popraw ${esc(w.de||w.pl)}" title="Popraw">${svgIc('edit')}</button><button class="mini" data-del="${esc(w.id)}" aria-label="Usuń ${esc(w.de||w.pl)}" title="Usuń">×</button></span>`:`<span class="acts"><button class="mini star ${wMoich(w.de)?'on':''}" aria-pressed="${wMoich(w.de)}" data-star="${esc(w.id)}" title="${wMoich(w.de)?'Usuń z moich':'Dodaj do moich'}" aria-label="W moich słówkach: ${esc(w.de)}">${svgIc('star')}</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku" aria-label="Zgłoś błąd: ${esc(w.de)}">${svgIc('flag')}</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
 // @@DECK-LIST: ekran Słówka: Powtórki, Nowe, foldery, wejście do tematów, Szukaj; tematy (@@TEMATY): „W trakcie”, potem zwinięte grupy (pole talii `grupa`)

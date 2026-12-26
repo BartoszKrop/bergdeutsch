@@ -185,3 +185,29 @@ body #umlbar button{flex:none;width:52px;font-size:1.3rem;font-weight:600}
 .artt .w{border-bottom:0}.artt .zd.czyta{background:color-mix(in srgb,var(--warm) 18%,transparent);border-radius:4px}
 .artplayer{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:6px;padding:8px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--btn-r);box-shadow:0 6px 20px #0002}.artplayer .btn{flex:1 1 auto;padding:0 8px;font-size:.9rem}
 body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
+
+/* @@CSS-PLAN-LISTA: na telefonie niższa góra, a pod nią czytelna lista etapów z czasem */
+.kropka{display:none}
+@media(max-width:959px){
+  .dzien{--hh:clamp(170px,calc(100svh - 440px),280px);display:flex;flex-direction:column}
+  .dzien .arkusz{order:1;padding-bottom:12px}.dzien .kroki{order:2;width:100%;box-sizing:border-box;min-width:0}
+  .kropka{display:block;position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#bc4c0a;border:3px solid #fff;box-sizing:border-box}
+  .dzien .kroki{position:static;height:auto;margin:0 auto;padding:4px 16px 26px;background:var(--card)}
+  .dzien .kroki li,.dzien .kroki li.pr{position:static;transform:none;max-width:none;display:flex;flex-direction:row;gap:10px;min-height:34px;border-bottom:1px solid var(--line)}
+  .dzien .kroki i{flex-basis:24px;height:24px;font-size:.78rem}
+  .dzien .kroki div{flex:1;background:none;box-shadow:none;padding:0;font-size:.94rem}
+  .dzien .czas{color:var(--mut);white-space:nowrap}
+}
+@media(min-width:960px){.dzien .czas{display:none}}
+.luki{font-size:1.3rem;line-height:2.6}.luki input{width:auto;max-width:100%;display:inline-block;margin:0;padding:2px 8px;min-height:44px}
+.msg.slychac>p,.msg.slychac>details{visibility:hidden}.msg>p{transition:opacity .2s}
+.glosno{display:block;margin:6px auto 0;min-height:44px;color:var(--mut)}
+/* @@CSS-LISTA */
+.lbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lbar .seg{flex:1 1 220px}.lbar .mini{min-height:44px}.lbar .mini[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#talia.gesta li:not(.poz,.edyt,:has(.zw)){align-items:center;cursor:pointer;min-height:48px;padding-top:4px;padding-bottom:4px}
+#talia.gesta li:not(.otw,.poz,.edyt) :is(.icon,small,em,.acts){display:none}#talia.gesta li:not(.otw,.poz,.edyt,:has(.zw)) br{display:none}
+#talia.gesta li:not(.otw,.poz,.edyt,:has(.zw)) div,#talia.gesta li:not(.otw,.poz,.edyt,:has(.zw)) div>span{display:block;width:100%}
+#talia.gesta li:not(.otw,.poz,.edyt) div>span:has(.wpl){display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+#talia.gesta li[data-zn]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--line);align-self:center}
+#talia.gesta li[data-zn="0"]::before{background:var(--bad)}#talia.gesta li[data-zn="1"]::before{background:var(--warm)}#talia.gesta li[data-zn="2"]::before{background:var(--ok)}
+#talia[data-zas=pl] li:not(.odk) .wpl,#talia[data-zas=de] li:not(.odk) b{background:var(--line);color:transparent!important;border-radius:6px}

@@ -246,7 +246,7 @@ def historia(new):
 @scenario
 def sluch_i_mowa(new):
     app = new()
-    app.go('dyktando'); app.page.locator('#ti').fill('Ich'); app.click('#go'); assert app.page.locator('#fb').count()==1
+    app.go('dyktando'); app.page.locator('[data-luka]').first.fill('Ich'); app.click('#go'); assert app.page.locator('#fb').count()==1
     app.go('rozumienie'); assert app.page.locator('a[href^="#/rozumienie/"]').count()==17
     app.go('rozumienie/wg'); assert app.page.locator('[data-o]').count()==3
     for tab in ('wymowa','shadow','pytania'):

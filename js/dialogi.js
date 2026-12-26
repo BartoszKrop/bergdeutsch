@@ -6,7 +6,7 @@ const DLG_GRUPY=[['Randka',/randk/i],['Mieszkanie',/akademik|mieszk|\bwg\b|praln
 const grupaDlg=d=>DLG_GRUPY.find(([,rx])=>rx.test(d.where+' '+d.title))[0];
 const vDialogi=id=>{
   const d=DLG.find(x=>x.id===id); /* lista dialogów jest w Sytuacjach (js/sytuacje.js) */
-  let mode='read', shown=new Set();
+  let mode='read', shown=new Set(), ile=1;
   /* widzisz polskie kwestie swojej postaci, mówisz albo piszesz po niemiecku */
   const reverse=()=>{
     $('.chat').innerHTML=d.lines.map((l,i)=>l.who!=='Du'
@@ -25,11 +25,15 @@ const vDialogi=id=>{
     view.innerHTML=head(d.title,d.where,SYTUACJE.dlaDialogu(d))+`
     <div class="seg">${[['read','Czytaj'],['role','Zagraj rolę'],['ear','Tylko słuchaj'],['rev','Z pamięci']].map(([m,n])=>`<button data-m="${m}" class="${mode===m?'on':''}">${n}</button>`).join('')}</div>
     <div class="row"><button class="btn" id="all">▶ Cały dialog</button><button class="btn" id="stop">■ Stop</button></div>
-    <div class="chat">${d.lines.map((l,i)=>{const hide=!shown.has(i)&&(mode==='ear'||mode==='role'&&l.who==='Du');
+    <div class="chat">${d.lines.slice(0,mode==='read'?ile:d.lines.length).map((l,i)=>{const hide=!shown.has(i)&&(mode==='ear'||mode==='role'&&l.who==='Du');
       return `<div class="msg ${l.who==='Du'?'me':''}"><small>${esc(l.who)}</small>${hide?`<p class="muted">${mode==='ear'?'(słuchaj)':esc(l.pl)+' — powiedz po niemiecku'}</p><button class="mini" data-show="${i}">pokaż</button>`:`<p>${tap(l.de)}</p><details><summary>po polsku</summary>${esc(l.pl)}</details>`}${say(l.de)}</div>`;}).join('')}</div>
-    <button class="btn primary" id="fin">Zaliczone</button>`;
-    $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;shown.clear();draw();});
+    ${mode==='read'&&ile<d.lines.length?`<div class="row"><button class="btn primary" id="kw">Następna kwestia</button><button class="btn" id="kwsz">Pokaż całość</button></div>`:''}<button class="btn ${mode==='read'&&ile<d.lines.length?'':'primary'}" id="fin">Zaliczone</button>`;
+    $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;shown.clear();ile=1;draw();});
     if(mode==='rev') return reverse();
+    /* najpierw słychać, po chwili widać tekst */
+    const kw=$('#kw'); if(kw){ $('#kwsz').onclick=()=>{ ile=d.lines.length; draw(); };
+      kw.onclick=()=>{ const l=d.lines[ile++]; const y=scrollY; draw(); scrollTo(0,y); const ost=$$('.chat .msg').at(-1); ost.classList.add('slychac'); ost.scrollIntoView({block:'nearest'});
+        let juz=false; const widac=()=>{ if(juz) return; juz=true; ost.classList.remove('slychac'); }; stopSpeak(); say1(l.de,false,widac); setTimeout(widac,1800); }; }
     $$('[data-show]').forEach(b=>b.onclick=()=>{shown.add(+b.dataset.show);draw();});
     $('#all').onclick=()=>speakSeq(d.lines);
     $('#stop').onclick=()=>stopSpeak();

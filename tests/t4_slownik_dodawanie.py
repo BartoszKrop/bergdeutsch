@@ -191,10 +191,10 @@ def moje_edycja_i_zaznaczanie(new):
     """„Moje”: edycja w miejscu jak na ekranie Dodaj, wiele słówek naraz do folderu albo do usunięcia z „Cofnij”, folder bez okienka przeglądarki"""
     app = new(); P = app.page; slowniki(app); app.js("window.prompt=()=>{throw Error('okienko')}; for(let i=0;i<70;i++) addCustom('Wort'+i,'słowo'+i); addCustom('das Haus','dom'); save()")
     app.go('slowka/my'); assert P.locator('#talia li').count() == 60; app.click('.wiecej'); assert P.locator('#talia li').count() == 71 and P.locator('.wiecej').count() == 0
-    app.click('[data-edit="my:das Haus"]'); P.locator('.edyt [data-zn]', has_text='budynek').click(); app.click('.edyt .btn.primary')
+    app.rozwin(); app.click('[data-edit="my:das Haus"]'); P.locator('.edyt [data-zn]', has_text='budynek').click(); app.click('.edyt .btn.primary')
     assert app.js("S.custom.find(w=>w.de==='das Haus').pl").startswith('budynek') and P.locator('.edyt').count() == 0 and P.locator('#talia li').count() == 71 and 'budynek' in app.text('#talia')
-    app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
-    app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
+    app.rozwin(); app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
+    app.rozwin(); app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
     # zaznaczone do nowego folderu, cofnięcie
     app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('#zazn'); app.click('.zw b >> nth=0'); app.click('.zw b >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile') and P.locator('#pop').is_hidden(), 'zaznaczanie nie otwiera tłumaczenia'
     P.select_option('#zfold', '+'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); P.wait_for_timeout(80)
@@ -234,7 +234,7 @@ def dodawanie_slowek(new):
     app.click('[data-edytuj="my:das Haus"]'); app.page.fill('.dedit [name=pl]', 'dom, chata'); app.page.keyboard.press('Enter')
     assert app.js("S.custom.find(w=>w.de==='das Haus').pl") == 'dom, chata'
     # lista słówek: usuwanie bez pytania
-    app.go('slowka/my'); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
+    app.go('slowka/my'); app.rozwin(); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
     # bez internetu słówko zostaje i sprawdza się później
     app.page.unroute('https://*.wiktionary.org/**'); app.page.route('https://*.wiktionary.org/**', lambda r: r.abort()); app.ctx.set_offline(True); app.go('dodaj'); wpisz('Quaxel'); app.click('[data-potem]'); app.page.wait_for_function("S.custom.some(w=>w.n)")
     wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&w.pl&&!w.n)")  # paczka działa bez internetu
@@ -333,14 +333,14 @@ def gwiazdka_slowka(new):
     app.js(f"S.srs[{json.dumps(i)}]={{ivl:5,ease:2,reps:1,lapses:0,due:1,t:1}}")
     ma = f"[S.custom.length, deckWords('my').some(w=>w.de===BY_ID[{json.dumps(i)}].de), document.querySelector({json.dumps(g)}).classList.contains('on')]"
     assert app.js(ma) == [0, False, False]
-    app.click(g); assert app.js(ma) == [1, True, True]
-    app.click(g); assert app.js(ma) == [0, False, False] and app.js(f"S.srs[{json.dumps(i)}].ivl") == 5
+    app.rozwin(); app.click(g); assert app.js(ma) == [1, True, True]
+    app.rozwin(); app.click(g); assert app.js(ma) == [0, False, False] and app.js(f"S.srs[{json.dumps(i)}].ivl") == 5
     app.click('#snack button'); assert app.js(ma) == [1, True, True]
-    app.click(g); app.click(g); assert app.js(ma) == [1, True, True] and app.js("Object.keys(S.gone).length") == 0
-    app.click(g); P.reload(); P.wait_for_timeout(400); app.go('slowka/ski'); assert app.js(ma) == [0, False, False]
+    app.rozwin(); app.click(g); app.rozwin(); app.click(g); assert app.js(ma) == [1, True, True] and app.js("Object.keys(S.gone).length") == 0
+    app.rozwin(); app.click(g); P.reload(); P.wait_for_timeout(400); app.go('slowka/ski'); assert app.js(ma) == [0, False, False]
     # gwiazdka po błędzie w teście dnia, bez własnej kopii
     app.js(f"addCustomStar(BY_ID[{json.dumps(i)}]); save(); route()"); assert app.js(ma) == [0, True, True]
-    app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
+    app.rozwin(); app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
     app.click('#snack button'); assert app.js(ma) == [0, True, True]
     app.go('regio/s/k0'); app.click('[data-rg]'); assert app.js('S.custom.length') == 1; app.click('[data-rg]'); assert app.js('S.custom.length') == 0
 
