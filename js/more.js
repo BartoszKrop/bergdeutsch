@@ -66,8 +66,8 @@ function caleZdanie(box,z,pl,end,info,redo,tylko){
   const p=$('#podp',box); if(p) p.onclick=()=>{ p.outerHTML=luka; $('#ti',box).focus(); };
   const t=$('#ti',box); t.focus();
   const run=()=>{ if($('#go').disabled) return; $('#go').disabled=true; t.disabled=true;
-    const ok=judge(t.value,z.pelne), m=z.pelne[0];
-    end(ok,(ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>`:modelHTML(closest(t.value,z.pelne),t.value,m))+(info?info():'')); };
+    const mod=zSzykiem(z.pelne), ok=judge(t.value,mod), r=closest(t.value,mod), m=ok?z.pelne[0]:r.m;
+    end(ok,(ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>`:modelHTML(r,t.value,m))+(info?info():'')); };
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} }; nieWiem(t,$('#go'));
   dsw(box,redo,'afterbegin',tylko);
 }

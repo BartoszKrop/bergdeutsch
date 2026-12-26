@@ -12418,7 +12418,7 @@ Kaktus|n|m|Kakteen|31|kaktus=Kaktee
 Kalabrien|n|||28|Kalabria
 Kalatsch|n|m|Kalatschen|13|kołacz,Kałacz
 Kalatsch am Don|n|m||13|Kałacz nad Donem
-Kalauer|n|m|=|27|płaski dowcip,zart
+Kalauer|n|m|=|27|płaski dowcip,żart
 Kalaumes|n|n||0|gadanina
 Kalb|n|n|Kälber|35|cielę,cielak
 Kalbe|n|f|Kalben|26|jałówka

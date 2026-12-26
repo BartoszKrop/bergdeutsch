@@ -4,7 +4,7 @@
 (()=>{
   let NOUN=null;
   /* rzeczowniki z przykładów, których nie ma w słowniku apki */
-  const EXTRA={m:'Bus Bürgersteig Film Freund Herr Herrn Kaffee Lehrer Mai Mann Mannes Mensch Name Park Praktikant Student Tag Preisanstiegs Regens',
+  const EXTRA={m:'Bus Bürgersteig Film Freund Herr Herrn Kunde Kunden Kaffee Lehrer Mai Mann Mannes Mensch Name Park Praktikant Student Tag Preisanstiegs Regens',
     f:'Entscheidung Frage Frau Karte Lage Million Oma Schule Schweiz Straßenbahn Tür Wand Ware Zeit',
     n:'Bier Billett Ende Handy Haus Jahr Natel Poulet Prüfungsamt Ticket Trottoir Velo Kindes Geschenks Wetters',
     p:'Bergen Büchern Films Frauen Kindern Leuten Tage'};
@@ -49,10 +49,10 @@
       const t=n.data, cell=n.parentElement.closest('td[class*=g-]'), cg=cell&&/g-[mfnp]/.exec(cell.className);
       const hits=[]; let m;
       if(cg){ ARTX.lastIndex=0; while((m=ARTX.exec(t))) hits.push([m.index,m.index+m[0].length,cg[0],'art']);
-        { const row=(cell.parentElement.cells[0]?.textContent||'').trim(), pl=/g-p/.test(cg[0]); for(const x of t.matchAll(/\b[A-ZÄÖÜ][a-zäöüß]{3,}\b/g)){ const e=nounEnd(x[0],row,pl); if(e) hits.push([x.index+x[0].length-e,x.index+x[0].length,cg[0],'nend']); } }
+        { const row=(cell.parentElement.cells[0]?.textContent||'').trim(), pl=/g-p/.test(cg[0]); for(const x of t.matchAll(/\b[A-ZÄÖÜ][a-zäöüß]{3,}\b/g)){ const baza=(cell.closest('table').rows[0].cells[cell.cellIndex]?.textContent||'').trim().split(' ').pop(), e=nounEnd(x[0],row,pl)||(baza.length>3&&x[0]!==baza&&x[0].startsWith(baza)&&/^(e?n|e?ns)$/.test(x[0].slice(baza.length))?x[0].length-baza.length:0); if(e) hits.push([x.index+x[0].length-e,x.index+x[0].length,cg[0],'nend']); } }
         for(const x of t.matchAll(/\b[a-zäöüß]{3,}\b/g)) if(!new RegExp('^('+ART+')$').test(x[0]) && !hits.some(h=>x.index<h[1]&&x.index+x[0].length>h[0])) hits.push([x.index,x.index+x[0].length,cg[0],'adj']); }
       else { RX.lastIndex=0;
-        while((m=RX.exec(t))){ const g=NOUN[m[3]]||guess(m[3]); if(g) hits.push([m.index,m.index+m[1].length,g,'art'],...[...m[2].matchAll(/[a-zäöüß]+/g)].map(x=>[m.index+m[1].length+x.index,m.index+m[1].length+x.index+x[0].length,g,'full']),[m.index+m[0].length-m[3].length,m.index+m[0].length,g,'full']);
+        while((m=RX.exec(t))){ let g=NOUN[m[3]]||guess(m[3]); /* die Lehrer, keine Fenster: przy męskim i nijakim „die” to liczba mnoga */ if(/^(g-m|g-n)$/.test(g)&&/^(die|keine|meine|deine|unsere|diese)$/i.test(m[1])) g='g-p'; if(g) hits.push([m.index,m.index+m[1].length,g,'art'],...[...m[2].matchAll(/[a-zäöüß]+/g)].map(x=>[m.index+m[1].length+x.index,m.index+m[1].length+x.index+x[0].length,g,'full']),[m.index+m[0].length-m[3].length,m.index+m[0].length,g,'full']);
         } }
       CASE.lastIndex=0; while((m=CASE.exec(t))) hits.push([m.index,m.index+m[0].length,CK[m[1]],'case']);
       if(!hits.length) return; hits.sort((x,y)=>x[0]-y[0]);

@@ -37088,7 +37088,6 @@ zarozumiałość|20||Hochmut
 zarozumiały|25||überheblich;naseweis
 zarośla|26||Gestrüpp
 zarośnięcie|10||Atresie
-zart|33||Kalauer
 zarys|37||Umriss~podstawy jakiegoś pomysłu lub zagadnienia / ogólny kształt jakiegoś obiektu;Abriss~podstawy jakiegoś pomysłu lub zagadnienia / ogólny kształt jakiegoś obiektu;Entwurf
 zarysować|20||abzeichnen
 zaryzykować|36||wagen;riskieren

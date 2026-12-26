@@ -23,7 +23,7 @@ table.gt td b{text-decoration:underline;text-underline-offset:3px;font-weight:80
 .prose h3{font-size:1rem;margin:14px 0 6px}
 .tag.gen{color:var(--mut)}.tag.real{color:var(--ok);border-color:var(--ok)}
 .ex small{display:block;color:var(--mut)}
-table.gt{font-size:.82rem}table.gt td,table.gt th{padding:5px 4px}table.gt td:first-child,table.gt th:first-child{width:2.2em;font-size:.75rem;color:var(--mut)}
+table.gt{font-size:.82rem}table.gt td,table.gt th{padding:5px 4px}table.gt:not(.rowna) td:first-child,table.gt:not(.rowna) th:first-child{width:2.2em;font-size:.75rem;color:var(--mut)}table.gt.rowna{table-layout:fixed}
 
 /* start SGH: oddech między sekcjami */
 .sec{margin-top:28px}

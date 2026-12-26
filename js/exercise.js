@@ -32,6 +32,26 @@ function judge(val, models){
   return false;
 }
 
+/* @@SZYKI: inna poprawna kolejność prostego zdania oznajmującego z zaimkiem jako podmiotem:
+   „Heute Abend koche ich für dich.” = „Ich koche heute Abend für dich.” = „Ich koche für dich heute Abend.”
+   Zdania z przecinkiem, spójnikiem, pytania i rozkazy zostają bez zmian. */
+const CZAS_RX=/^(heute|morgen|gestern|übermorgen|vorgestern|jetzt|später|bald|nachher|am (\S+tag|abend|morgen|nachmittag|vormittag|wochenende)|um (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\d+)( Uhr)?|jeden (tag|morgen|abend|\S+tag)|(nächste|letzte)[ns]? (woche|monat|jahr|\S+tag|sommer|winter))( (früh|morgen|vormittag|mittag|nachmittag|abend|nacht))?$/i;
+function szyki(m){
+  const t=m.trim(); if(/[,;:?!–]/.test(t)||/ (und|oder|aber|denn|sondern) /i.test(t)) return [];
+  const w=t.replace(/\.$/,'').split(/\s+/), kon=/\.$/.test(t)?'.':''; if(w.length<4||w.length>13) return [];
+  const P=/^(ich|du|er|es|wir|ihr|man)$/i, i=P.test(w[0])?0:w.findIndex((x,k)=>k>=2&&P.test(x)); if(i<0||i>4) return [];
+  let S=w[i].toLowerCase(), V=i?w[i-1]:w[1], F=i?w.slice(0,i-1):[], R=w.slice(i?i+1:2); if(!/^[a-zäöüß]+$/.test(V)) return [];
+  if(/^(wer|was|wann|wo|wie|warum|wohin|woher|welche[rsnm]?)$/i.test(F[0]||'')) return [];
+  if(!F.length) for(let n=Math.min(3,R.length);n&&!F.length;n--) for(let k=0;k+n<=R.length;k++) if(!/^(auf|für|bis|seit|ab|von|als)$/.test(R[k-1]||'')&&CZAS_RX.test(R.slice(k,k+n).join(' '))){ F=R.splice(k,n); break; }
+  if(!F.length||!R.length||R.some((x,k)=>[1,2,3].some(n=>CZAS_RX.test(R.slice(k,k+n).join(' '))))) return []; /* dwa określenia czasu: nie zgadujemy */
+  const czas=CZAS_RX.test(F.join(' ')), rzecz=F.length===1&&!czas&&nounClass(F[0]), f=[rzecz?F[0]:F[0][0].toLowerCase()+F[0].slice(1),...F.slice(1)];
+  let z=0; while(/^(mich|dich|sich|mir|dir|ihm|ihn|ihnen|uns|euch|es|[Ss]ie)$/.test(R[z]||'')) z++;
+  const D=x=>x[0].toUpperCase()+x.slice(1), o=[[S,V,...R.slice(0,z),...f,...R.slice(z)]];
+  if(czas){ o.push([...f,V,S,...R]); if(/^(für|mit|bei)$/.test(R[z]||'')&&!/(en|t|ab|an|auf|aus|ein|mit|vor|zu|zurück|weg|los)$/.test(R.at(-1))) o.push([S,V,...R,...f]); }
+  return [...new Set(o.map(x=>D(x.join(' '))+kon))].filter(x=>x!==t);
+}
+const zSzykiem=l=>[...l,...l.flatMap(szyki)];
+
 // @@FEEDBACK-PANEL: panelFb() = panel Dobrze / Nie tym razem; opcja into:"#sel" wstawia go do karty zamiast na dół
 /* ---------- panel po odpowiedzi: zawsze w tym samym miejscu ---------- */
 const VERDICTS={true:['ok','✓ Dobrze'], almost:['almost','≈ Prawie, zaliczone'], false:['bad','✗ Nie tym razem']};
@@ -63,6 +83,17 @@ function press(el, f){
   el.onpointerdown=e=>{ if(e.button) return; f(el); };
   el.onclick=e=>{ if(e.detail===0) f(el); };
 }
+
+/* @@PISANIE: gdy na ekranie jest pole do wpisania, a kursor z niego wypadł, pisanie i tak trafia do pola (Enter sprawdza),
+   zamiast uruchamiać skróty albo zmieniać ekran */
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||!(e.key.length===1||e.key==='Backspace'||e.key==='Enter')) return;
+  const a=document.activeElement; if(a&&(a.matches('input:not([type=checkbox],[type=radio]),textarea,select')||a.isContentEditable)) return;
+  if(a?.matches('button,a,summary')&&(e.key==='Enter'||e.key===' ')) return;
+  const t=$$('#ti,#ni,#cwin,#zin,#tt,#dde,#ans,.card:not(details) textarea,.nowyf input',ARKUSZ?.el||view).find(x=>!x.disabled&&x.offsetParent); if(!t) return;
+  e.stopImmediatePropagation(); t.focus({preventScroll:true}); if(t.setSelectionRange) t.setSelectionRange(t.value.length,t.value.length);
+  if(e.key==='Enter'){ e.preventDefault(); t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true})); }
+},true);
 
 /* ---------- pasek z umlautami nad klawiaturą, dla wszystkich pól po niemiecku ---------- */
 (()=>{

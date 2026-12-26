@@ -82,6 +82,12 @@ def mikrofon(new):
     app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
     app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec') and P.locator('#out audio').count() == 0
     app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1, 'drugie nagranie na tym samym ekranie'
+    # wymowa: nagranie obok rozpoznawania (komputer), osobnym przyciskiem na telefonie; znika przy następnym zdaniu
+    app.go('wymowa'); app.click('#mic'); app.js('puscic()'); P.wait_for_timeout(30); app.js("wynik('Hallo')"); P.wait_for_timeout(500)
+    assert P.locator('#nagr audio').count() == 1 and '%' in app.text('#out') and app.js('TR.every(t=>!t.on)'); app.click('#next'); assert P.locator('audio[data-nag]').count() == 0
+    app.js("Object.defineProperty(navigator,'userAgent',{get:()=>'iPhone',configurable:true}); 0"); app.click('#next'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50)
+    assert P.locator('#nagr audio').count() == 1 and app.js('TR.every(t=>!t.on)'); app.go('start'); assert P.locator('audio[data-nag]').count() == 0
+    app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50)
     # wyjście i „Następne” gaszą mikrofon i kasują nagranie w tej samej chwili
     app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js("(document.querySelector('#other').click(), TR.every(t=>!t.on) && !MIK.nagrywa)")
     # głos nigdzie nie zostaje: ani nowa, ani dawna baza nagrań

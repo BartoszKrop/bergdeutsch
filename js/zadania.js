@@ -16,11 +16,11 @@ const EX={
     const items=[...pool.filter(s=>sub.test(s.de[0])).slice(0,5),...pool.filter(s=>!sub.test(s.de[0])&&tokens(s.de[0]).length>3).slice(0,3)];
     quizRun({title:'Szyk zdania',back:'cwicz',items:shuffle(items),render:(box,s,end)=>{
       let bank=shuffle(tokens(s.de[0]).map((t,i)=>({t,i}))), line=[];
-      if(S.hard){ typed(box,`<p class="prompt">${esc(s.pl)}</p><p class="muted">Przetłumacz na niemiecki.</p>`,s.de,end,()=>`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`); dsw(box,()=>EX.szyk.run()); return; }
+      if(S.hard){ typed(box,`<p class="prompt">${esc(s.pl)}</p><p class="muted">Przetłumacz na niemiecki.</p>`,zSzykiem(s.de),end,()=>`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`); dsw(box,()=>EX.szyk.run()); return; }
       const draw=()=>{
         box.innerHTML=`<p class="prompt">${esc(s.pl)}</p><div class="chips line">${line.map((x,k)=>`<button data-l="${k}">${esc(x.t)}</button>`).join('')}</div><div class="chips">${bank.map((x,k)=>`<button data-b="${k}">${esc(x.t)}</button>`).join('')}</div>`;
         $$('[data-b]',box).forEach(b=>b.onclick=()=>{line.push(...bank.splice(+b.dataset.b,1)); if(!bank.length){draw(); $$('button',box).forEach(x=>x.disabled=true);
-          const got=line.map(x=>x.t).join(' '); const ok=s.de.some(m=>same(got,m)); end(ok,`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`);} else draw();});
+          const got=line.map(x=>x.t).join(' '); const ok=zSzykiem(s.de).some(m=>same(got,m)); end(ok,`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`);} else draw();});
         $$('[data-l]',box).forEach(b=>b.onclick=()=>{bank.push(...line.splice(+b.dataset.l,1));draw();});
         if(!$('.dsw',box)) dsw(box,()=>EX.szyk.run());
       };
