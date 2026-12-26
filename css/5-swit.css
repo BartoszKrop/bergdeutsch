@@ -93,7 +93,7 @@ body:has(#view .ph.exh) .fb.fb-inline{background:none;border-radius:0;padding:0;
 .dform{position:relative}#dpod{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:15;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0003;overflow:hidden auto;overscroll-behavior:contain}
 #dpod li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:7px 14px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}#dpod li+li{border-top:1px solid var(--line)}#dpod li>span{min-width:0}
 #dpod b{font-size:1.08rem;margin-right:4px}
-#dpod li:first-child{padding:14px}#dpod li:first-child b{display:block;font-size:1.55rem;line-height:1.25;letter-spacing:-.02em}#dpod em.dplus{background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:.95rem;border-radius:12px;padding:9px 16px}
+#dpod em.dplus{color:var(--acc);display:block;width:22px;height:22px}#dpod em.dplus svg{display:block;width:22px;height:22px}
 #dpod small{display:block;color:var(--mut);font-size:.84rem}#dpod em{flex:0 0 auto;font-style:normal;font-size:.84rem;color:var(--mut)}
 #dpod li:active,#dpod li[aria-selected=true]{background:var(--bg)}@media(hover:hover){#dpod li:hover{background:var(--bg)}}#dpod li[aria-selected=true]{box-shadow:inset 3px 0 var(--acc)}
 .znacz{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.znacz .mini{min-height:44px;text-align:left;border-radius:12px;padding:6px 12px}.znacz .mini.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}

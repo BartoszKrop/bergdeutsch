@@ -120,7 +120,7 @@ body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:8
 @media(min-width:960px){.gwiazdy{inset:0 0 40% calc(var(--pad) + 230px)}}
 /* @@CSS-ARKUSZ: arkusz od dołu (js/arkusz.js); stoi nad klawiaturą (--kb) i paskiem umlautów */
 #ark{position:fixed;inset:0;z-index:18;display:flex;align-items:flex-end;justify-content:center;background:#0b1a2a73;padding-bottom:var(--kb,0px);animation:fadein .16s}
-.zarkuszem{overflow:hidden}.szybko .arkb{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+.zarkuszem{overflow:hidden}
 .arkb{width:100%;max-width:560px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));animation:arkw .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes arkw{from{transform:translateY(40px)}}@media(prefers-reduced-motion:reduce){#ark,.arkb{animation:none}}
 .arkb header{display:flex;align-items:center;gap:8px;margin:0 -8px 6px 0}.arkb header h2{flex:1;margin:0;font-size:1.15rem}.arkb header .mini{border:0;color:var(--acc);font-size:.95rem}

@@ -97,7 +97,7 @@ Zaimek względny ma **rodzaj i liczbę** od słowa, do którego się odnosi, a *
 | -er (z umlautem) | wiele nijakich jednosylabowych | das Buch, die Bücher
 | bez końcówki | -er, -el, -en, -chen | der Lehrer, die Lehrer
 | -s | zapożyczenia, skróty | das Auto, die Autos
-! W Dativ liczby mnogiej dochodzi -n: mit den Kinder**n** (nie dotyczy form na -s).
+! W Dativ liczby mnogiej dochodzi -n: mit den Kindern (nie dotyczy form na -s).
 ## n-Deklination
 Część męskich rzeczowników dostaje -(e)n we wszystkich przypadkach poza Nominativ: der Student, der Kollege, der Nachbar, der Mensch, der Herr, der Praktikant, der Kunde.
 | Nom. | der Kunde | der Herr

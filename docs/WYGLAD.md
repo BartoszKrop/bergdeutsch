@@ -44,3 +44,4 @@ Reguły są w jednym bloku na końcu `css/` i nie dotykają telefonu. Menu po le
 - Krótka czynność nad ekranem (dodanie słówka, nowy folder, cel dnia) otwiera się w arkuszu od dołu (`arkusz()`), nie na nowej stronie.
 - Gramatyka: przy każdym dziale znaczek ćwiczenia i gwiazdka, bez napisów. W dziale najpierw zadania, potem „W skrócie” i pełny tekst.
 - Górny pasek nie ma liczb: cel dnia to kółko wokół inicjału.
+- Zadanie z polem do wpisania: „Sprawdź” stoi zaraz pod polem, a arkusz z polem jest u góry ekranu; nic nie może zależeć od miejsca przy klawiaturze.

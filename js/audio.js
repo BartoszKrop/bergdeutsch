@@ -35,6 +35,13 @@ const score=(said,model)=>{ const a=tokens(said).map(fold), b=tokens(model); con
   const marks=b.map(w=>{ const i=pool.indexOf(fold(w)); if(i<0) return false; pool.splice(i,1); return true; });
   return {pct:Math.round(marks.filter(Boolean).length/b.length*100), html:b.map((w,i)=>`<span class="${marks[i]?'ok':'bad'}">${esc(w)}</span>`).join(' ')}; };
 const logPron=p=>{ const d=(S.pron ||= {}), k=today(), [sum,n]=d[k]||[0,0]; d[k]=[sum+p,n+1]; save(); };
+/* @@ODSLUCH: własne nagranie obok wzoru, w „Wymowie” i „Powtarzaniu”. Kasuje je MIK.porzuc() */
+function odsluch(host,blob,de){
+  host.innerHTML=MIK.audio(blob)+'<button class="btn" id="both">▶ Wzór, potem ja</button>'; const au=$('audio',host);
+  $('#both',host).onclick=()=>{ au.pause(); stopSpeak(); say1(de,false,()=>{ if(au.isConnected){ au.currentTime=0; au.play().catch(()=>toast('Dotknij ▶ przy nagraniu.')); } }); };
+}
+/* telefon bywa, że nie umie naraz rozpoznawać mowy i nagrywać, tam nagranie ma osobny przycisk */
+const osobno=()=>/iP(hone|ad|od)|Android/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const TABS=[['wymowa','Wymowa'],['shadow','Powtarzanie'],['pytania','Pytania']];
 function speaking(tab='wymowa'){
   const frame=body=>{ view.innerHTML=head('Wymowa','Mów, porównuj, poprawiaj.','mow')+`<div class="seg">${TABS.map(([id,n])=>`<button data-tab="${id}" class="${id===tab?'on':''}">${n}</button>`).join('')}</div><div class="card">${body}</div>`;
@@ -45,8 +52,7 @@ function speaking(tab='wymowa'){
     speak(de); $('#next').onclick=()=>{ MIK.porzuc(); MIK.stop(); speaking(tab); };
     $('#rec').onclick=async()=>{ const b=$('#rec'), out=$('#out'); if(MIK.nagrywa) return MIK.zakoncz(); b.disabled=true; out.innerHTML='';
       try{ const ok=await MIK.nagraj(blob=>{ if(!b.isConnected) return; b.textContent='● Nagraj jeszcze raz'; b.classList.remove('slucham'); if(!blob.size){ out.innerHTML='<p class="note">Nagranie jest puste. Spróbuj jeszcze raz.</p>'; return; }
-        out.innerHTML=MIK.audio(blob)+'<button class="btn" id="both">▶ Wzór, potem ja</button>';
-        $('#both').onclick=()=>{ stopSpeak(); say1(de,false,()=>{ const au=$('#out audio'); if(au){ au.currentTime=0; au.play().catch(()=>toast('Dotknij ▶ przy nagraniu.')); } }); };
+        odsluch(out,blob,de);
         track(1); }); if(ok){ b.textContent='■ Stop'; b.classList.add('slucham'); } }
       catch(e){ if(b.isConnected) out.innerHTML=`<p class="note">${MIK.blad(e)}</p>`; } b.disabled=false; };
     return;
@@ -61,11 +67,18 @@ function speaking(tab='wymowa'){
     return;
   }
   const [de,pl]=one(shortSentences());
-  frame(`<p class="prompt">${esc(de)}</p><p class="muted">${esc(pl)}</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Posłuchaj</button>${SR?'<button class="btn primary" id="mic">Powiedz</button>':''}<button class="btn" id="next">Następne</button></div>
-    <div id="out">${SR?'':'<p class="note">Ta przeglądarka nie rozpoznaje mowy. Spróbuj w Chrome albo użyj zakładki „Powtarzanie”.</p>'}</div>`);
+  frame(`<p class="prompt">${esc(de)}</p><p class="muted">${esc(pl)}</p><div class="row"><button class="btn" data-say="${esc(de)}">▶ Posłuchaj</button>${SR?'<button class="btn primary" id="mic">Powiedz</button>':''}${osobno()||!SR?'<button class="btn" id="rec">● Nagraj się</button>':''}<button class="btn" id="next">Następne</button></div>
+    <div id="nagr"></div><div id="out">${SR?'':'<p class="note">Ta przeglądarka nie rozpoznaje mowy. Spróbuj w Chrome albo użyj zakładki „Powtarzanie”.</p>'}</div>`);
   $('#next').onclick=()=>{ MIK.porzuc(); MIK.stop(); speaking(tab); };
-  const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ const r=score(t,de); logPron(r.pct); track(1); emit('answer',r.pct>=80);
-    $('#out').innerHTML=`<p class="gain">${r.pct}%</p><p>${r.html}</p><p class="muted">Usłyszane: ${esc(t)}</p>`; });
+  const m=$('#mic'), rb=$('#rec'), nagr=$('#nagr'), gotowe=blob=>{ if(!nagr.isConnected) return; if(rb){ rb.textContent='● Nagraj się'; rb.classList.remove('slucham'); } if(blob.size) odsluch(nagr,blob,de); };
+  if(m) m.onclick=()=>{ const sluchal=MIK.slucha;
+    listen(t=>{ const r=score(t,de); logPron(r.pct); track(1); emit('answer',r.pct>=80);
+      $('#out').innerHTML=`<p class="gain">${r.pct}%</p><p>${r.html}</p><p class="muted">Usłyszane: ${esc(t)}</p>`; });
+    if(rb) return; if(sluchal) return MIK.zakoncz();
+    /* nagranie idzie obok rozpoznawania; gdy się nie uda, wynik i tak jest */
+    nagr.innerHTML=''; MIK.nagraj(gotowe,true).then(ok=>{ if(!ok) return; if(!MIK.slucha) return MIK.porzuc(); const c=setInterval(()=>{ if(!MIK.slucha){ clearInterval(c); MIK.zakoncz(); } },300); }).catch(()=>{}); };
+  if(rb) rb.onclick=async()=>{ if(MIK.nagrywa) return MIK.zakoncz(); rb.disabled=true; nagr.innerHTML='';
+    try{ if(await MIK.nagraj(gotowe)){ rb.textContent='■ Stop'; rb.classList.add('slucham'); } }catch(e){ if(rb.isConnected) $('#out').innerHTML=`<p class="note">${MIK.blad(e)}</p>`; } rb.disabled=false; };
 }
 
 /* historia wymowy w Wynikach */

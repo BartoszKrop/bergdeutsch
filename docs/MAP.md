@@ -46,6 +46,10 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Karty przy dodawaniu: wybór znaczenia, literówka, złożenie, tłumaczenie do zatwierdzenia, „Dodaj mimo to” | `js/dodaj.js` `@@KARTY`, `js/slowo.js` `ask` |
 | Pole do pisania i przyciski pod nim na telefonie (nie skaczą z klawiaturą) | `js/exercise.js` `@@POLE-I-PRZYCISKI`, `css/8-dodatki.css` `@@CSS-POLE` |
 | Synonimy w oknie po dotknięciu słowa | `js/slowo.js` `@@SYNONIMY-OKNO` (`podobne`) |
+| Inna poprawna kolejność zdania (`szyki`, `zSzykiem`) | `js/exercise.js` `@@SZYKI` |
+| Pisanie, gdy kursor wypadł z pola | `js/exercise.js` `@@PISANIE` |
+| Własne ułożenie działów gramatyki według trudności (`S.gKol`) | `js/kompendium.js` `@@GRAM-UKLAD`, `poziomy()` |
+| Własne nagranie obok wzoru (wymowa; na telefonie osobny przycisk) | `js/audio.js` `@@ODSLUCH` |
 | Gwiazdka przy słówku: dodaje do „Moich” i usuwa | `js/slownik.js` `@@GWIAZDKA` (`gwiazdkaSlowa`, `wMoich`) |
 | Lista słówek, talie | `js/views/words.js` (`vSlowka`) |
 | Tłumaczenia (zdania PL→DE) | `js/views/translate.js` `@@TRANSLATE-VIEW` |

@@ -32,7 +32,7 @@ const MIK=(()=>{
     gasnie?gasnie.then(rusz):rusz();
   }
   /* strumień z mikrofonu; blad() mówi zwykłym językiem, co jest nie tak */
-  async function strumien(){ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder) throw Object.assign(new Error(),{name:'NotSupportedError'}); stop(); stopSpeak(); if(gasnie) await gasnie;
+  async function strumien(obok){ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder) throw Object.assign(new Error(),{name:'NotSupportedError'}); if(!obok){ stop(); stopSpeak(); if(gasnie) await gasnie; }
     const daj=()=>navigator.mediaDevices.getUserMedia({audio:true});
     try{ return await daj(); }catch(e){ if(!['NotReadableError','AbortError'].includes(e?.name)) throw e; await new Promise(ok=>setTimeout(ok,400)); return daj(); } } /* mikrofon bywa zajęty jeszcze chwilę */
   /* @@NAGRYWANIE: jedno na całą apkę. nagraj(oddaj) zaczyna, zakoncz() oddaje nagranie, porzuc() (wyjście, następne zadanie) od razu
@@ -45,8 +45,8 @@ const MIK=(()=>{
     $$('audio[data-nag]').forEach(a=>{ a.pause(); a.removeAttribute('src'); a.load(); a.remove(); }); adresy.forEach(u=>URL.revokeObjectURL(u)); adresy=[]; }
   function zakoncz(){ const n=nag; if(!n||n.t) return; n.t=setTimeout(n.koniec,1500); try{ n.r.stop(); }catch(e){ n.koniec(); } }
   /* zwraca false, gdy w czasie pytania o zgodę ktoś wyszedł z ekranu */
-  async function nagraj(oddaj){
-    porzuc(); const nr=proba, s=await strumien(), dane=[]; if(nr!==proba){ zamknij(s); return false; }
+  async function nagraj(oddaj,obok){ /* obok: nie przerywa rozpoznawania */
+    porzuc(); const nr=proba, s=await strumien(obok), dane=[]; if(nr!==proba){ zamknij(s); return false; }
     try{ const r=new MediaRecorder(s), n={r,s,t:0,koniec:()=>{ if(nag!==n) return; nag=null; clearTimeout(n.t); zamknij(s); oddaj(new Blob(dane,{type:dane[0]?.type||r.mimeType||''})); }};
       r.ondataavailable=e=>{ if(e.data.size) dane.push(e.data); }; r.onstop=n.koniec; nag=n; r.start(); }
     catch(e){ nag=null; zamknij(s); throw e; }

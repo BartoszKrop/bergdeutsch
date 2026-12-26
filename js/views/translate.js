@@ -39,7 +39,7 @@ const vTlumacz=(set,dir)=>{
     $('#check').disabled=true;
     const gaps=[...val.matchAll(/\(([^)]+)\)/g)].map(m=>m[1].trim());
     if(s.free) return checkFree(s,val);
-    const best=closest(val,s.de), grade=s.back?null:judge(val,s.de), exact=grade===true;
+    const mod=s.back?s.de:zSzykiem(s.de), best=closest(val,mod), grade=s.back?null:judge(val,mod), exact=grade===true;
     const sugg=gaps.map(g=>({g, w:allWords().find(w=>fold(w.pl).split(/[^a-ząćęłńóśźż]+/).includes(fold(g)))}));
     sugg.forEach(x=>{ if(x.w) addCustom(x.w.de,x.w.pl,x.w.ex.replace(/[\[\]]/g,'')); else addCustom('',x.g); });
     panelFb({into:'#inp', state: s.back?null:grade, html:`

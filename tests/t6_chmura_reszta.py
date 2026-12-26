@@ -315,3 +315,37 @@ def klawiatura_i_radio(new):
     app.click('#ok'); app.page.wait_for_selector('#view a.tile'); assert 'odsłuchane' in app.text('#view a.tile')
     app.page.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body='zle()', content_type='text/javascript'))
     app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/prasa'); app.page.wait_for_selector('#znow')
+@scenario
+def uwagi_z_telefonu(new):
+    """inny poprawny szyk, pisanie bez kursora w polu, przycisk pod polem, kolory liczby mnogiej, podpowiedzi zostają"""
+    app = new(); P = app.page
+    j = lambda v, m: app.js(f"judge({json.dumps(v)},zSzykiem([{json.dumps(m)}]))")
+    M = 'Heute Abend koche ich für dich.'
+    assert j('Ich koche für dich heute Abend', M) is True and j('Ich koche heute Abend für dich', M) is True and not j('Ich heute Abend koche für dich', M) and not j('Ich koche für dir heute Abend', M)
+    assert app.js("[szyki('Wann kommst du morgen?'),szyki('Ich komme heute nicht, weil ich krank bin.'),szyki('Ich habe den letzten Bus verpasst.'),szyki('Wir freuen uns auf morgen.')].flat().length") == 0
+    # kursor wypadł z pola: litery i Enter i tak trafiają do pola
+    app.go('gramatyka/szyk/powtorka/wpisz'); P.wait_for_selector('#ti'); app.js("document.activeElement.blur()"); P.keyboard.type('ab1'); assert P.input_value('#ti') == 'ab1' and app.text('.cnt') == '1 z 10'
+    r = app.js("(()=>{const a=document.querySelector('#ti').getBoundingClientRect(), b=document.querySelector('#go').getBoundingClientRect(); return b.top-a.bottom})()"); assert 0 <= r < 40, r
+    app.js("document.activeElement.blur()"); P.keyboard.press('Enter'); P.wait_for_selector('#fb'); assert app.text('.cnt') == '1 z 10'
+    # kolory
+    app.go('gramatyka/rzeczownik'); assert app.js("[...document.querySelectorAll('.komp td .g-p')].some(x=>x.textContent==='Lehrer')") and app.js("[...document.querySelectorAll('.komp .note .g-p')].map(x=>x.textContent).join(' ')") == 'den Kindern'
+    app.go('gramatyka/tryby'); w = app.js("[...document.querySelector('.rowna tr').cells].map(c=>[Math.round(c.getBoundingClientRect().width),getComputedStyle(c).fontSize])"); assert max(x[0] for x in w) - min(x[0] for x in w) <= 2 and len({x[1] for x in w}) == 1, w
+    # podpowiedzi: jednakowe wiersze, zostają po schowaniu klawiatury
+    from t4_slownik_dodawanie import slowniki
+    slowniki(app); app.js('PACZKA_PELNA()'); app.go('start'); app.click('#nav a[data-id=dodaj]'); P.fill('#dde', 'żart'); P.wait_for_selector('#dpod li')
+    app.js("document.querySelector('#dde').blur()"); P.wait_for_timeout(150); assert P.locator('#dpod').is_visible() and app.js("new Set([...document.querySelectorAll('#dpod b')].map(b=>getComputedStyle(b).fontSize)).size") == 1
+
+@scenario
+def uklad_gramatyki(new):
+    """każdy sam układa działy według trudności: strzałki i przeciąganie między poziomami, zapis, powrót do domyślnego"""
+    app = new(); P = app.page; app.go('gramatyka'); app.click('.ukl a'); P.wait_for_selector('.uklad')
+    grupa = lambda i: app.js(f"[...document.querySelectorAll('.uklad li')].reduce((o,l)=>(l.dataset.id?o[l.dataset.id]=o.g:o.g=(o.g??-1)+1,o),{{}})['{i}']")
+    n = P.locator('.uklad li[data-id]').count(); assert n == app.js('CHAPTERS.length') and grupa('wzgledne') == 0
+    app.click('.uklad li[data-id=wzgledne] [data-o="1"]'); assert grupa('wzgledne') == 1
+    P.locator('.uklad li[data-id=szyk]').scroll_into_view_if_needed(); a = P.locator('.uklad li[data-id=szyk] .uchw').bounding_box(); b = P.locator('.uklad li[data-id=przypadki]').bounding_box()
+    P.mouse.move(a['x'] + 20, a['y'] + 20); P.mouse.down(); P.mouse.move(a['x'] + 20, a['y'] - 30, steps=4); P.mouse.move(a['x'] + 20, b['y'] + 6, steps=12); P.mouse.up()
+    k = app.js("S.gKol.split('|')[0].split(',')"); assert k.index('szyk') < k.index('przypadki') and len(app.js("S.gKol.split(/[|,]/)")) == n, k
+    app.page.reload(); P.wait_for_timeout(300); app.go('gramatyka'); r = app.js("[...document.querySelectorAll('#toc li')].map(l=>l.querySelector('h2')?.textContent||l.querySelector('a').hash.split('/').pop())")
+    assert r[r.index('Średnie') + 1] == 'wzgledne' and app.js('CHAPTERS.map(c=>c.id)').index('szyk') < app.js('CHAPTERS.map(c=>c.id)').index('przypadki')
+    app.go('gramatyka/uklad'); app.click('#domyslna'); assert app.js('S.gKol') is None and grupa('wzgledne') == 0
+
