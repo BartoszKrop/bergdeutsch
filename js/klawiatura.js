@@ -1,7 +1,7 @@
 'use strict';
 /* @@KEYBOARD: podpowiedź niemieckiej klawiatury na telefonie. Strona nie może sama otworzyć ustawień ani sprawdzić,
    jakie klawiatury są dodane, więc prowadzi krok po kroku, a „mam ją” chowa pasek z umlautami (js/exercise.js).
-   Zapis tylko na urządzeniu: 'mam' albo 'nie' (nie pytaj więcej). Na komputerze pasek zostaje zawsze. */
+   Zapis tylko na urządzeniu: 'mam' albo 'nie' (nie pytaj więcej). Na komputerze podpowiedź zostaje zawsze. */
 const KLAW=window.KLAW=(()=>{
   const K='bergdeutsch.klawiatura', dotyk=()=>matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
   const get=()=>{ try{ return localStorage.getItem(K)||''; }catch(e){ return ''; } }, set=v=>{ try{ v?localStorage.setItem(K,v):localStorage.removeItem(K); }catch(e){} };
@@ -18,8 +18,8 @@ const KLAW=window.KLAW=(()=>{
       (ios?lista(IPH,true)+lista(AND):lista(AND,true)+lista(IPH))+
       `<p class="muted">Apka nie może sama otworzyć ustawień telefonu, dlatego te kroki trzeba zrobić ręcznie.</p>
       <label>Wypróbuj, np. „schöne Grüße”<input id="ktest" lang="x-test" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <button class="btn primary wide" id="kmam">${mam?'Pokazuj znowu pasek z umlautami':'Mam ją, ukryj pasek z umlautami'}</button>`+
-      (KLAW.telefon?'':'<p class="muted">Na komputerze pasek zostaje, to ustawienie dotyczy telefonu.</p>');
+      <button class="btn primary wide" id="kmam">${mam?'Pokazuj znowu podpowiedź ä ö ü ß':'Mam ją, ukryj podpowiedź ä ö ü ß'}</button>`+
+      (KLAW.telefon?'':'<p class="muted">Na komputerze podpowiedź zostaje, to ustawienie dotyczy telefonu.</p>');
     $('#kmam').onclick=()=>{ KLAW.set(mam?'nie':'mam'); toast(mam?'Pasek wrócił.':'Pasek ukryty na tym telefonie.'); mam?ROUTES.klawiatura():go('start'); };
   };
   on('routed',name=>{

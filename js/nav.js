@@ -95,6 +95,13 @@
     $$('#nav a').forEach(a=>{ a.classList.toggle('on', a.dataset.id===(a.classList.contains('tab')?dz:id)); if(a.dataset.g) a.classList.toggle('open',wMow(id)?a.dataset.g==='mow'&&id!=='mow':a.dataset.g===dz&&id!==dz); });
   };
   on('routed',mark);
+  /* @@PASEK-RUCH: plama jedzie pod aktywną zakładkę (przy „Dodaj” znika), a przy przewijaniu w dół pasek zjeżdża */
+  const plama=()=>{ const n=$('#nav'), a=$('#nav a.tab.on'); if(!a||a.dataset.id==='dodaj') return n.style.setProperty('--po','0');
+    n.style.setProperty('--px',a.offsetLeft+4+'px'); n.style.setProperty('--pw',a.offsetWidth-8+'px'); n.style.setProperty('--po','1'); };
+  on('routed',plama); addEventListener('resize',plama);
+  let byloY=0; addEventListener('scroll',()=>{ const y=Math.max(0,scrollY), d=y-byloY; if(Math.abs(d)<6) return; byloY=y;
+    document.body.classList.toggle('nschowany',d>0&&y>80&&y+innerHeight<document.documentElement.scrollHeight-40); },{passive:true});
+  on('route',()=>{ byloY=0; document.body.classList.remove('nschowany'); });
 
   /* „wróć” na każdym ekranie poza zakładkami dolnego paska; prowadzi do działu, w którym ekran leży */
   const home=()=>S.mode==='sgh'?'sghstart':'start';

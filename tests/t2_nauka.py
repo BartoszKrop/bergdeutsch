@@ -17,7 +17,7 @@ def cisza(new):
     app.js(mowi); app.go('fiszki/new'); P.keyboard.press(' '); P.wait_for_timeout(100); assert app.js('POW.length') == 0
     # skrót w trwającym zadaniu treningu
     app.js("S.sluch=S.mowa=true; S.ciszaDo={}; save(); SES={who:ME.id,day:today(),steps:[['dyktando','Ćwiczenie'],['tlumacz/mix','Tłumaczenia'],['liczby','Ćwiczenie']],i:0,xp0:0,miss:[]}; go('dyktando')"); P.wait_for_timeout(150)
-    app.click('.exmenu>summary'); assert 'Teraz nie mogę słuchać' in app.text('.exmenu'); app.click('#cisza'); P.wait_for_timeout(100)
+    app.click('.exmenu>summary'); assert 'Teraz nie mogę słuchać' in app.text('#ark'); app.click('#cisza'); P.wait_for_timeout(100)
     assert app.js("[location.hash,SES.i,SES.steps.length,S.sluch,wolno('sluch'),wolno('mowa')]") == ['#/tlumacz/mix', 1, 2, True, False, True]
     app.js("S.ciszaDo={sluch:'2020-01-01'}"); assert app.js("wolno('sluch')"), 'następnego dnia wraca'
     app.js("endSession(); S.ciszaDo={sluch:today()}; save()"); app.go('wiecej'); app.click('#ciszakon'); assert app.js("wolno('sluch')")
@@ -167,8 +167,8 @@ def naglowek_cwiczen(new):
     app.go('tlumacz/mix')
     app.page.wait_for_selector('#check')
     box = app.page.locator('#check').bounding_box()
-    # na telefonie przyciski stoją zaraz pod polem, w karcie
-    pole = app.page.locator('#ans').bounding_box(); assert 0 < box['y'] - pole['y'] - pole['height'] < 40 and box['width'] > 300, box
+    # na telefonie „Sprawdź” to strzałka w polu
+    pole = app.page.locator('#ans').bounding_box(); assert pole['y'] < box['y'] + box['height'] / 2 < pole['y'] + pole['height'] and box['width'] >= 44, box
 
 
 @scenario
@@ -394,7 +394,7 @@ def standard_cwiczen(new):
     assert app.js('Object.keys(S.srs).length') == 0 and app.js('S.days[today()]') is None
     app.go('cwicz/pisz')
     app.page.locator('#ti').focus()
-    assert app.page.locator('#umlbar').is_visible()
+    app.page.keyboard.type('a'); assert app.page.locator('#umlbar').is_visible()
     app.click('#umlbar button')
     assert app.page.input_value('#ti') == 'ä'
 

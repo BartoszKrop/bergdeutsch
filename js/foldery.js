@@ -7,9 +7,9 @@ const FOLDER_KOL=4, folderKol=id=>{ const i=S.folders.findIndex(f=>f.id===id); r
 /* @@NOWY-FOLDER: arkusz z podglądem teczki, nazwą i kolorem; po(id) po zatwierdzeniu (ta sama nazwa = ten sam folder) */
 function nowyFolder(po,stary){
   let k=stary?folderKol(stary.id):(S.folders.length+1)%FOLDER_KOL;
-  const a=arkusz(stary?'Zmień folder':'Nowy folder',`<form class="nowyf"><div class="teczka t${k}"><b>${esc(stary?.n||'Nazwa folderu')}</b><span>${ileCzego(stary?deckWords('f:'+stary.id).length:0,['słówko','słówka','słówek'])}</span></div><input name="n" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="np. Praca, Harry Potter" aria-label="Nazwa folderu">
+  const a=arkusz(stary?'Zmień folder':'Nowy folder',`<form class="nowyf"><div class="teczka t${k}"><input name="n" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="Nazwa folderu" aria-label="Nazwa folderu"><span>${ileCzego(stary?deckWords('f:'+stary.id).length:0,['słówko','słówka','słówek'])}</span></div>
     <div class="kolory" role="group" aria-label="Kolor">${['niebieski','morski','pomarańczowy','oliwkowy'].map((n,i)=>`<button type="button" class="t${i}" data-kol="${i}" aria-label="${n}" aria-pressed="${i===k}"></button>`).join('')}</div><button class="btn primary wide">${stary?'Zapisz':'Utwórz folder'}</button></form>`), f=$('form',a.el), t=$('.teczka',f);
-  f.n.value=stary?.n||''; f.n.focus(); f.n.oninput=()=>{ $('b',t).textContent=f.n.value.trim()||'Nazwa folderu'; };
+  f.n.value=stary?.n||''; f.n.focus(); 
   $$('[data-kol]',f).forEach(b=>b.onclick=()=>{ k=+b.dataset.kol; t.className='teczka t'+k; $$('[data-kol]',f).forEach(x=>x.setAttribute('aria-pressed',x===b)); });
   f.onsubmit=e=>{ e.preventDefault(); const n=f.n.value.trim(); if(!n) return f.n.focus();
     let x=S.folders.find(x=>x.n.toLowerCase()===n.toLowerCase()); if(stary){ if(x&&x!==stary) return toast('Taki folder już jest'); Object.assign(x=stary,{n,k}); save(); } else if(!x){ x={id:'f'+Date.now().toString(36),n,k}; S.folders.push(x); save(); } a.zamknij(); po(x.id); };

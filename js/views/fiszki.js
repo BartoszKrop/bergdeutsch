@@ -56,7 +56,7 @@ const vFiszki=(src='due')=>{
   };
   const odslon=()=>{ const k=RUCH.kopia($('#flash')); shown=true; draw(); RUCH.odwroc(k); };
   /* menu „…”: bez pisania karta z etapu pisania zostaje zwykłą fiszką (nauka na głos, np. w łóżku) */
-  const menu=()=>`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> pytaj po polsku (trudniej)</label> <label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> czytaj na głos, po polsku i niemiecku</label> <label class="switch"><input type="checkbox" id="bezp" ${S.bezPisania?'checked':''}> bez pisania, same fiszki</label>`;
+  const menu=()=>`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> <span>Pytaj po polsku (trudniej)<small>Widzisz polskie słowo, mówisz niemieckie.</small></span></label><label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> <span>Czytaj na głos<small>Po polsku i po niemiecku, przy każdej stronie karty.</small></span></label><label class="switch"><input type="checkbox" id="bezp" ${S.bezPisania?'checked':''}> <span>Bez pisania, same fiszki<small>Utrwalone słówka też tylko odwracasz.</small></span></label>`;
   const menuDziala=w=>{
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;said='';draw();};
     $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};

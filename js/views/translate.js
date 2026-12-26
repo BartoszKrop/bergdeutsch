@@ -26,12 +26,13 @@ const vTlumacz=(set,dir)=>{
     const s=q[i];
     view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length)+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>${s.moje?'<p class="mojz">Z Twoich słówek</p>':''}
-    <div id="inp"><textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
-    <div class="row exact"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
+    <div id="inp"><div class="odp"><textarea id="ans" rows="1" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
+    <div class="wpolu">${SR&&!s.back?`<button type="button" class="wmik" id="mic" aria-label="Odpowiedz">${icon('M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3')}</button>`:''}<button type="button" class="wslij" id="check" aria-label="Sprawdź" title="Sprawdź">${icon('M12 19V5M6 11l6-6 6 6')}</button></div></div>
+    ${s.hint?'<div class="row"><button class="btn" id="hint">Podpowiedź</button></div>':''}
     <div id="res"></div></div></div>`;
-    const a=$('#ans'); a.focus();
+    const a=$('#ans'); a.focus(); const rosnie=()=>{ a.style.height='auto'; a.style.height=a.scrollHeight+2+'px'; }; a.oninput=rosnie;
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};
-    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>a.value=t);
+    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ a.value=t; rosnie(); });
     a.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#check').click();} };
     $('#check').onclick=()=>check(s,a.value);
   };

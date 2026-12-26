@@ -149,12 +149,12 @@ def slownik_paczka(new):
 
 @scenario
 def podpowiedzi_slowek(new):
-    """podpowiedzi w trakcie pisania: jedno dotknięcie dodaje, kursor zostaje; strzałki i Enter; nie zasłaniają paska z umlautami"""
+    """podpowiedzi w trakcie pisania: jedno dotknięcie dodaje, kursor zostaje; strzałki i Enter; mieszczą się na ekranie"""
     app = new(); slowniki(app); app.go('dodaj'); app.js('PACZKA_GOTOWA()'); P = app.page
     pisz = lambda t: (P.fill('#dde', ''), P.type('#dde', t), P.wait_for_timeout(150))
     pisz('zam'); t = [x.split('\n')[0] for x in P.locator('#dpod li').all_inner_texts()]
     assert len(t) == 6 and all(any(d in x for x in t) for d in ('das Schloss', 'die Burg', 'der Reißverschluss')), t
-    m = app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(); return {dol:r('#dpod').bottom, uml:r('#umlbar').top, min:Math.min(...[...document.querySelectorAll('#dpod li')].map(l=>l.offsetHeight)), pole:r('#dde').top, gora:r('#top').bottom}})()")
+    m = app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(); return {dol:r('#dpod').bottom, uml:innerHeight, min:Math.min(...[...document.querySelectorAll('#dpod li')].map(l=>l.offsetHeight)), pole:r('#dde').top, gora:r('#top').bottom}})()")
     assert m['dol'] <= m['uml'] and m['min'] >= 48 and m['pole'] >= m['gora'], m
     P.locator('#dpod li', has_text='die Burg').click()
     assert app.js("S.custom.map(w=>w.de)") == ['die Burg'] and app.js("document.activeElement.id") == 'dde' and P.input_value('#dde') == '' and P.locator('#dpod').is_hidden()
@@ -350,7 +350,7 @@ def synonimy_w_oknie(new):
     """okno po dotknięciu słowa pokazuje synonimy; dotknięcie synonimu otwiera go i można go dodać"""
     app = new(); P = app.page; P.evaluate("PACZKA_PELNA()")
     app.js("document.querySelector('#view').innerHTML='<p>'+tap('Das Haus ist alt.')+'</p>'"); P.locator('.w', has_text='Haus').click()
-    P.wait_for_selector('#psyn button'); assert 'Heim' in app.text('#psyn')
+    app.click('#pwiecej'); P.wait_for_selector('#psyn button'); assert 'Heim' in app.text('#psyn')
     P.locator('#psyn button', has_text='Heim').click(); P.wait_for_function("document.querySelector('#pm b')?.textContent==='das Heim'")
     app.click('#padd'); P.wait_for_timeout(100); assert app.js("S.custom.some(w=>w.de==='das Heim')")
 
@@ -361,6 +361,6 @@ def pole_nie_skacze(new):
     app = new(); P = app.page; app.go('tlumacz/mix'); y = "Math.round(document.querySelector('#check').getBoundingClientRect().top+scrollY)"
     P.locator('#ans').focus(); a = app.js(y); app.js("document.documentElement.style.setProperty('--kb','336px')"); assert app.js(y) == a
     app.js("document.querySelector('#ans').blur()"); assert app.js(y) == a
-    assert 0 < app.js("document.querySelector('#check').getBoundingClientRect().top-document.querySelector('#ans').getBoundingClientRect().bottom") < 40
+    assert app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(), c=r('#check'), a=r('#ans'); return c.top>a.top&&c.bottom<a.bottom})()"), 'strzałka w polu'
     P.locator('#ans').fill('Ich'); assert app.js("(()=>{ const e=new MouseEvent('mousedown',{bubbles:true,cancelable:true}); document.querySelector('#check').dispatchEvent(e); return e.defaultPrevented; })()")
     app.click('#check'); assert P.locator('#fb').is_visible() and app.js("getComputedStyle(document.documentElement).getPropertyValue('--kb')") == '0px'

@@ -26,5 +26,11 @@ function zjedz(el,odRazu){
   b.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:180,easing:'ease-in',fill:'forwards'}); el.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});
   setTimeout(()=>el.remove(),180);
 }
+/* @@MENU-ARKUSZ: menu „…” w ćwiczeniach otwiera arkusz; przełączniki przenoszą się do niego razem z obsługą i wracają po zamknięciu */
+document.addEventListener('click',e=>{ const s=e.target.closest?.('details.exmenu>summary'); if(!s) return; e.preventDefault();
+  const d=s.parentElement, tresc=d.querySelector(':scope>div'); if(!tresc) return;
+  const tu=document.createElement('div'), a=arkusz('Opcje','',{cls:'opcje',po:()=>{ if(d.isConnected) tresc.append(...tu.childNodes); }}), t=$('.arkt',a.el); tu.append(...tresc.childNodes); t.append(tu);
+  t.addEventListener('change',()=>{ if(!d.isConnected) a.zamknij(); });
+  t.addEventListener('click',x=>{ if(x.target.closest('button,a')) setTimeout(a.zamknij,0); }); });
 /* odświeżenie tego samego ekranu w tle nie zamyka arkusza */
 on('route',()=>{ if(ARKUSZ&&ARKUSZ.hash!==location.hash) ARKUSZ.zamknij(true); });

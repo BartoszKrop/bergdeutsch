@@ -45,7 +45,7 @@
       if(ul._h!==h){ ul._h=h; ul.innerHTML=h; ul.scrollTop=0; } zaznacz(-1); const byl=ul.hidden; ul.hidden=false; inp.setAttribute('aria-expanded','true'); if(byl) miejsce(); else wysokosc();
     }
     /* lista ma się zmieścić nad klawiaturą i paskiem z umlautami: gdy brakuje miejsca, pole podjeżdża pod górny pasek */
-    const dol=()=>{ const b=$('#umlbar'), kb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb'))||0; return innerHeight-kb-(b&&!b.hidden?b.offsetHeight+(innerWidth>=960?28:0):0)-8; };
+    const dol=()=>{ const b=$('#umlbar'), kb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb'))||0; return innerHeight-kb-8; };
     const wysokosc=()=>{ if(wArk) return; ul.style.maxHeight=Math.max(104,dol()-ul.getBoundingClientRect().top)+'px'; };
     function miejsce(){ if(wArk) return; ul.style.maxHeight=''; if(ul.getBoundingClientRect().bottom>dol()&&innerWidth<960){ $('#dluz').style.height='60vh'; const g=$('#top'); scrollBy(0,inp.getBoundingClientRect().top-(g&&getComputedStyle(g).display!=='none'?g.getBoundingClientRect().bottom:0)-10); } wysokosc(); }
     const wez=k=>{ const x=lista[k]; if(!x) return; const v=inp.value.trim(); inp.value=''; zamknij(); dodajWynik(x,{wpisane:x.typ==='forma'?v:'',f:folder(),alts:[]}); inp.focus({preventScroll:true}); dodane(); };

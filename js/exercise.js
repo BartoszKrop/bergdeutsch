@@ -114,36 +114,43 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true})); }
 },true);
 
-/* ---------- pasek z umlautami nad klawiaturą, dla wszystkich pól po niemiecku ---------- */
+/* ---------- @@UMLAUTY: dymek nad polem: po a, o, u, s proponuje ä, ö, ü, ß zamiast ostatniej litery ---------- */
 (()=>{
   const bar=document.createElement('div'); bar.id='umlbar'; bar.hidden=true;
-  bar.innerHTML=['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button" tabindex="-1">${c}</button>`).join('');
   document.body.append(bar);
+  const ZAMIANY={a:'ä',o:'ö',u:'ü',s:'ß',A:'Ä',O:'Ö',U:'Ü',ss:'ß'};
   let field=null;
   const pisze=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');
   /* bez aktywnego pola klawiatura już się chowa: od razu 0, żeby przyciski na dole nie zjeżdżały za nią */
   const place=()=>{ const v=window.visualViewport, kb=(v&&pisze()?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'; 
     /* „Dodaj” jest zakładką: dopóki klawiatura się nie wysunie, dolny pasek zostaje, a umlauty stoją nad nim */
-    const pasek=/^#\/dodaj/.test(location.hash)&&parseFloat(kb)<80; document.body.classList.toggle('znav',pasek&&!!field); bar.style.bottom=pasek?$('#nav').offsetHeight+'px':kb; document.documentElement.style.setProperty('--kb',kb); };
+    const pasek=/^#\/dodaj/.test(location.hash)&&parseFloat(kb)<80; document.body.classList.toggle('znav',pasek&&!!field); if(!bar.hidden) dymek(); document.documentElement.style.setProperty('--kb',kb); };
+  const koncowka=()=>{ if(!field) return ''; const v=field.value.slice(0,field.selectionStart??field.value.length); return (/(ss|[aouAOUs])$/.exec(v)||[''])[0]; };
+  const dymek=()=>{ const k=koncowka(); bar.hidden=!k||!!window.KLAW?.wlasna||!field; if(bar.hidden) return;
+    bar.innerHTML=`<button type="button" tabindex="-1">${ZAMIANY[k]}</button>`;
+    const r=field.getBoundingClientRect(); bar.style.top=Math.max(4,r.top-bar.offsetHeight-4)+'px'; bar.style.left=Math.min(innerWidth-bar.offsetWidth-6,r.left+10)+'px'; };
+  document.addEventListener('input',e=>{ if(e.target===field) dymek(); });
+  document.addEventListener('selectionchange',()=>{ if(field&&document.activeElement===field) dymek(); });
+  addEventListener('scroll',()=>{ if(!bar.hidden) dymek(); },{passive:true});
   const chowaj=()=>{ bar.hidden=true; document.body.classList.remove('typing','znav'); field=null; pilnuj.disconnect(); place(); };
   /* zablokowane po „Sprawdź” albo usunięte pole nie zawsze wysyła focusout, więc pilnujemy go osobno */
   const pilnuj=new MutationObserver(()=>{ if(field&&(field.disabled||!field.isConnected)) chowaj(); });
   document.addEventListener('focusin',e=>{ const t=e.target;
-    if(t.matches('input[lang=de],textarea[lang=de]')){ field=t; bar.hidden=!!window.KLAW?.wlasna; document.body.classList.add('typing'); place();
+    if(t.matches('input[lang=de],textarea[lang=de]')){ field=t; document.body.classList.add('typing'); place(); dymek();
       pilnuj.disconnect(); pilnuj.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']}); } });
   /* dolny pasek nie może wskoczyć pod palec w trakcie kliknięcia (przycisk przy krawędzi traciłby klik): chowamy dopiero po puszczeniu */
   let wcisk=false; document.addEventListener('pointerdown',()=>wcisk=true,true); ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>wcisk=false,true));
   document.addEventListener('focusout',e=>{ if(e.target!==field) return; if(!wcisk) return chowaj();
     const stare=field, po=()=>setTimeout(()=>{ if(field===stare&&document.activeElement!==stare) chowaj(); },60);
     ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,po,{once:true})); });
-  bar.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'); if(!b||!field) return;
-    field.setRangeText(b.textContent,field.selectionStart,field.selectionEnd,'end'); field.dispatchEvent(new Event('input',{bubbles:true})); });
+  bar.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'), k=koncowka(); if(!b||!field||!k) return;
+    const c=field.selectionStart; field.setRangeText(b.textContent,c-k.length,field.selectionEnd,'end'); field.dispatchEvent(new Event('input',{bubbles:true})); });
   /* @@POLE-I-PRZYCISKI: przyciski pod polem stoją w miejscu (css @@CSS-POLE), a dotknięcie ich nie chowa klawiatury przed kliknięciem.
      iPhone zdejmuje fokus między dotknięciem a kliknięciem: układ się przesuwał i pierwsze dotknięcie przepadało. */
-  document.addEventListener('mousedown',e=>{ if(field&&e.target.closest('.exact button, .fb-row button')) e.preventDefault(); });
+  document.addEventListener('mousedown',e=>{ if(field&&e.target.closest('.exact button, .fb-row button, .wpolu button')) e.preventDefault(); });
   /* klawiatura właśnie się wysunęła i zasłania główny przycisk: raz podjeżdżamy, potem nic się już nie rusza */
   let bylaKl=false; window.visualViewport?.addEventListener('resize',()=>{ const v=window.visualViewport, jest=pisze()&&innerHeight-v.height>120; if(jest&&!bylaKl) setTimeout(()=>{
-    const b=field&&innerWidth<960&&$('#view .ph.exh')&&$('#view .exact .primary'); if(!b) return; const d=b.getBoundingClientRect().bottom-(v.offsetTop+v.height-(bar.hidden?0:bar.offsetHeight)-8); if(d>0) scrollBy(0,d); },80); bylaKl=jest; });
+    const b=field&&innerWidth<960&&$('#view .ph.exh')&&$('#view .exact .primary'); if(!b) return; const d=b.getBoundingClientRect().bottom-(v.offsetTop+v.height-8); if(d>0) scrollBy(0,d); },80); bylaKl=jest; });
   window.visualViewport?.addEventListener('resize',place); window.visualViewport?.addEventListener('scroll',place);
   on('route',chowaj);
 })();

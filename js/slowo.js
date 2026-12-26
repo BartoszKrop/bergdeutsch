@@ -3,7 +3,11 @@
    i znaczenie. Znaczenie z tłumacza trzeba najpierw zatwierdzić w polu. Działa na słowach z klasą .w
    oraz w każdym elemencie z lang="de" (przykłady w gramatyce, zdania, dialogi). */
 (()=>{
-  let last={f:'',t:0}, lp=0, timer=null;
+  let last={f:'',t:0}, lp=0, timer=null, kotwica=null;
+  addEventListener('pointerdown',e=>{ if(!e.target.closest('#pop')) kotwica=e.target.closest('.w')?.getBoundingClientRect()||{left:e.clientX,right:e.clientX,top:e.clientY-12,bottom:e.clientY+12,width:0}; },true);
+  /* dymek stoi nad słowem, a gdy brak miejsca pod nim */
+  const ustaw=p=>{ const r=kotwica; if(!r) return; const w=p.offsetWidth, nad=r.top>p.offsetHeight+80||r.top>innerHeight/2;
+    p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px'; p.style.top=nad?'auto':r.bottom+8+'px'; p.style.bottom=nad?innerHeight-r.top+8+'px':'auto'; };
   const wordAt=(x,y)=>{
     const pos=document.caretPositionFromPoint?document.caretPositionFromPoint(x,y):null;
     let node,off; if(pos){ node=pos.offsetNode; off=pos.offset; } else if(document.caretRangeFromPoint){ const r=document.caretRangeFromPoint(x,y); if(!r) return null; node=r.startContainer; off=r.startOffset; } else return null;
@@ -36,12 +40,16 @@
     const hit=lookup(form), mini=(typeof MINI!=='undefined')&&MINI[form.toLowerCase()];
     const p=$('#pop'); p.hidden=false;
     let base=hit?hit.de:form, dnote='';
-    p.innerHTML=`<button class="x" aria-label="Zamknij">×</button><h3>${esc(form)} ${say(form)}</h3><p id="pm" class="muted">Tłumaczę…</p><p id="psyn" hidden></p><p id="pn"></p>
-      <div class="row"><button class="btn primary" id="padd">★ Dodaj do nowych słówek</button><a class="btn" target="_blank" rel="noopener" href="https://de.pons.com/%C3%BCbersetzung/deutsch-polnisch/${encodeURIComponent(form)}">PONS</a></div>
-      <p class="muted"><small>Dotknięcie pokazuje znaczenie. Dwa razy albo przytrzymanie od razu dodaje słowo.</small></p>`;
+    p.className='dymek';
+    p.innerHTML=`<div class="dgl"><div class="dsl"><h3>${esc(form)}</h3><p id="pm" class="muted">Tłumaczę…</p></div>${say(form)}<button type="button" class="dgw" id="padd" aria-label="Dodaj do nowych słówek" title="Dodaj do nowych słówek">★</button><button class="x" aria-label="Zamknij">×</button></div><p id="pn"></p>
+      <button type="button" class="linklike" id="pwiecej">więcej</button><div class="dwiecej"><p id="psyn" hidden></p>
+      <p><a class="btn" target="_blank" rel="noopener" href="https://de.pons.com/%C3%BCbersetzung/deutsch-polnisch/${encodeURIComponent(form)}">PONS</a></p>
+      <p class="muted"><small>Dotknięcie pokazuje znaczenie. Dwa razy albo przytrzymanie od razu dodaje słowo.</small></p></div>`;
+    $('#pwiecej',p).onclick=e=>{ p.classList.add('wiecej'); e.target.hidden=true; ustaw(p); };
+    requestAnimationFrame(()=>ustaw(p));
     $('.x',p).onclick=()=>p.hidden=true;
     let pl=hit?hit.pl:(mini||''), src=hit?'ze słownika':'';
-    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; pokazSyn(base,pl); };
+    const shown=()=>{ $('#pm').classList.remove('muted'); $('#pm').innerHTML=pl?`<b class="${gender(base)}">${esc(base)}</b> — ${esc(pl)} <small class="muted">· ${esc(src)}${esc(dnote)}</small>`:'<span class="muted">Brak tłumaczenia (sprawdź internet).</span>'; pokazSyn(base,pl); ustaw(p); };
     let mn=hit?.plural||'', pewne=!!hit, nieznane=false;
     /* słowa nie ma w słowniku: przed dodaniem można wpisać własne tłumaczenie */
     /* @@SLOWO-MASZYNA: znaczenie z tłumacza (albo jego brak) nie zapisuje się samo: pole z podpowiedzią i „Zapisz” */

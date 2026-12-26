@@ -70,5 +70,5 @@ function sessionBar(){
   }
   if(away) $('#sback').onclick=resumeSession;
   $('#sskip').onclick=()=>{ if(!SES.fin) (SES.pom||=[]).push(SES.i); sessionNext(); }; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
-    const m=$('#view .exmenu'); if(m&&!$('div',m).children.length) m.remove(); };
+    const m=$('#view .exmenu'); if(m&&!ARKUSZ&&!$('div',m).children.length) m.remove(); };
 }

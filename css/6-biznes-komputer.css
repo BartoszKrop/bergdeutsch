@@ -22,7 +22,7 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
   #top{height:64px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
   .hud{font-size:.95rem;gap:16px}
   #nav{top:64px;width:var(--sb);padding:16px 12px;gap:4px;background:var(--card)}
-  #nav a.tab,body[data-mode=sgh] #nav a.tab{display:flex;font-size:1rem;font-weight:600;min-height:46px;padding:0 14px;border-radius:12px;gap:14px;color:var(--ink)}
+  #nav a.tab,body[data-mode=sgh] #nav a.tab{display:flex;font-size:1rem;font-weight:600;min-height:46px;padding:0 14px;border-radius:10px;gap:14px;color:var(--ink)}
   #nav a.side{font-size:.94rem;min-height:38px;padding:0 14px 0 26px;gap:12px}#nav a.side svg{width:18px;height:18px}
   #nav a:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
   #nav a.on,body[data-mode=sgh] #nav a.on{color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,transparent)}
@@ -30,7 +30,7 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
   main,body:has(#view .ph.exh) main{max-width:none;margin:0 0 0 var(--sb);padding:0 var(--pad) 72px}
   /* nagłówek niski (ok. 120 px): treść ma się zacząć od razu, góry leżą za tytułem po prawej */
   .ph:not(.exh){margin:0 calc(-1*var(--pad)) 24px;padding:16px var(--pad) 42px;min-height:116px}.ph:not(.exh)::before{height:38px}.ph h1{font-size:2rem}.ph:not(.exh) p{font-size:1.02rem;max-width:62ch;margin-top:2px}
-  .ph:not(.exh) .back{position:absolute;right:var(--pad);top:14px;margin:0;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+  .ph:not(.exh) .back{position:absolute;right:var(--pad);top:14px;margin:0;padding:0 14px;border-radius:10px;background:color-mix(in srgb,var(--card) 70%,transparent)}
   .ph::after{height:0}
   body[data-mode=sgh] .ph:not(.exh){margin-bottom:16px;padding:24px var(--pad) 0;min-height:0}body[data-mode=sgh] .ph h1{font-size:2rem}
   .sbar{margin:0 calc(-1*var(--pad)) 20px;padding:8px var(--pad)}
@@ -53,7 +53,7 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
   .dolne h2,.dolne .tiles3::before{content:"Na szybko";font-size:.95rem;font-weight:700;color:var(--mut);margin:0 0 4px}.tiles3{display:flex;flex-direction:column;gap:0;margin:0}
   .tiles3 .tile,body[data-mode=sgh] .tiles3 .tile,.ostatnie a{display:flex;align-items:center;gap:14px;min-height:48px;text-align:left;padding:4px 0;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}.tiles3 .tile svg{margin:0;flex:0 0 24px}.tiles3 .tile:hover b,.ostatnie a:hover span{color:var(--acc)}.tiles3 span{font-size:.95rem;margin-left:auto}
   .ostatnie{display:block}.ostatnie b{font-weight:600}.ostatnie b.g-m{color:var(--m)}.ostatnie b.g-f{color:var(--f)}.ostatnie b.g-n{color:var(--n)}.ostatnie span{margin-left:auto;color:var(--mut)}
-  .today.fin{margin:32px auto 20px;max-width:560px}.today.fin .hero{height:300px;border-radius:24px}.today.fin .arkusz{margin-top:0;border-radius:0}.fin~.card{max-width:560px;margin-left:auto;margin-right:auto}
+  .today.fin{margin:32px auto 20px;max-width:560px}.today.fin .hero{height:300px;border-radius:10px}.today.fin .arkusz{margin-top:0;border-radius:0}.fin~.card{max-width:560px;margin-left:auto;margin-right:auto}
   /* działy i listy: zwykłe wiersze w dwóch kolumnach, bez ramek */
   .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border:0;border-radius:0;background:none!important;overflow:visible}
   /* działy: grupy obok siebie, bez pustych miejsc po ostatniej pozycji */
@@ -85,7 +85,7 @@ body[data-mode=sgh] .exrow .progress{background:color-mix(in srgb,var(--acc) 20%
   body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn{flex:0 1 auto;padding:0 22px}
   body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn.primary{order:-1;flex:0 1 240px}
   body:has(#view .ph.exh) main .prompt{font-size:2rem}
-  #umlbar{left:calc(50% + var(--sb)/2);right:auto;bottom:20px!important;transform:translateX(-50%);padding:6px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #0002}#umlbar button{flex:0 0 46px}
+  
   /* logowanie: obraz po prawej na całą wysokość, wybór osoby po lewej, bez karty */
   #login{padding:0;background:var(--card)}
   .hej{width:100%;min-height:100vh;flex-direction:row-reverse;border:0;border-radius:0}
