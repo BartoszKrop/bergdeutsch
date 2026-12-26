@@ -64,24 +64,25 @@ const gwiazdka=(c,on)=>`<button class="gstar ${on?'on':''}" data-fav="${c.id}" a
 /* @@GRAM-PRZYKLAD: przykład pod nazwą działu na spisie zamiast opisu; w nawiasie to, o czym jest dział */
 const PRZYKLAD={szyk:'Heute [gehe] ich ins Kino.',
   zlozone:'Ich bleibe zu Hause, weil ich müde [bin].',
-  wzgledne:'der Mann, [der] dort steht',
-  przypadki:'Ich gehe mit [dem] Hund spazieren.',
+  wzgledne:'{m:der} Mann, {m:der} dort steht',
+  przypadki:'Ich gehe mit {m:dem} Hund spazieren.',
   zaimki:'Kannst du [mir] helfen?',
-  przymiotnik:'ein groß[er] Hund, eine klein[e] Katze',
+  przymiotnik:'{m:ein} groß{m:er} Hund, {f:eine} klein{f:e} Katze',
   czasownik:'Ich stehe um sieben [auf].',
   przeszlosc:'Ich [habe] gestern lange [gearbeitet].',
   modalne:'Ich [muss] heute früher gehen.',
-  tryby:'Ich [hätte] gern einen Kaffee.',
-  bierna:'Das Haus [wird] gerade [gebaut].',
+  tryby:'Ich [hätte] gern {m:einen} Kaffee.',
+  bierna:'{n:Das} Haus [wird] gerade [gebaut].',
   bezokolicznik:'Ich lerne, [um] besser [zu] sprechen.',
-  przyimki:'Ich warte vor [dem] Bahnhof.',
-  rekcja:'Ich warte [auf] den Bus.',
+  przyimki:'Ich warte vor {m:dem} Bahnhof.',
+  rekcja:'Ich warte [auf] {m:den} Bus.',
   liczby:'Es ist [halb] acht.',
-  przeczenie:'Ich habe [kein] Auto.',
+  przeczenie:'Ich habe {n:kein} Auto.',
   partykuly:'Komm [doch] mit!',
-  styl:'eine Entscheidung [treffen]',
+  styl:'{f:eine} Entscheidung [treffen]',
   szwajcaria:'[Strasse] statt Straße, [Velo] statt Fahrrad'};
-const przyklad=c=>c.id==='rzeczownik'?'<i class="g-m">der</i> Tisch, <i class="g-f">die</i> Tasche, <i class="g-n">das</i> Buch':PRZYKLAD[c.id]?esc(PRZYKLAD[c.id]).replace(/\[(.+?)\]/g,'<i>$1</i>'):'';
+/* [ ] = to, o czym jest dział; {m: }, {f: }, {n: } = rodzajnik i końcówka w kolorze rodzaju */
+const przyklad=c=>c.id==='rzeczownik'?'<i class="g-m">der</i> Tisch, <i class="g-f">die</i> Tasche, <i class="g-n">das</i> Buch':PRZYKLAD[c.id]?esc(PRZYKLAD[c.id]).replace(/\[(.+?)\]/g,'<i>$1</i>').replace(/\{([mfn]):(.+?)\}/g,'<i class="g-$1">$2</i>'):'';
 const wiersz=(c,on)=>`<li><a href="#/gramatyka/${c.id}"><b>${esc(c.title)}</b>${przyklad(c)?`<span class="gprz" lang="de">${przyklad(c)}</span>`:`<span>${esc(c.short)}</span>`}</a><a class="gcw" href="${trasaCw(c)}" aria-label="Ćwicz: ${esc(c.title)}" title="Ćwicz">${svgIc('hantle')}</a>${gwiazdka(c,on)}</li>`;
 /* @@GRAM-UKLAD: każdy ustawia sam, co jest dla niego trudne: przeciąganie za uchwyt albo strzałki; zapis od razu */
 function ukladanie(){
