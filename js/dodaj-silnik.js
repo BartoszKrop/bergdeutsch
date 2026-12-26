@@ -129,14 +129,20 @@
   const edycjaHTML=w=>{ const id=esc(w.id); return `<form class="dedit" data-id="${id}"><input name="de" lang="de" value="${esc(w.de)}" aria-label="po niemiecku" autocapitalize="off"><input name="pl" value="${esc(w.pl)}" aria-label="po polsku">${znaczHTML(w)}<input name="ex" lang="de" value="${esc((w.ex||'').replace(/[\[\]]/g,''))}" aria-label="zdanie z tym słowem" placeholder="zdanie z tym słowem (opcjonalnie)">${S.folders.length?`<select name="fold" aria-label="folder"><option value="">bez folderu</option>${S.folders.map(f=>`<option value="${f.id}" ${w.f===f.id?'selected':''}>${esc(f.n)}</option>`).join('')}</select>`:''}<div class="row"><button class="btn primary">Zapisz</button><button type="button" class="btn" data-anuluj>Anuluj</button></div></form>`; };
   /* zapis formularza edycji; zwraca słówko (po zmianie pisowni może to być inny obiekt) */
   function zapiszEdycje(f){
-    const w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); if(!w||!(de||pl)) return w; const bylo=w.pl; info.delete(w.id);
+    const w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); if(!w||!(de||pl)) return w; const bylo=w.pl, przed={de:w.de,pl:w.pl,ex:w.ex||'',expl:w.expl||'',f:w.f}; info.delete(w.id);
     const zn=znacz(w), n=de&&de!==w.de?renameCustom(w,de):w, wyb=f._znacz; n.pl=pl;
     if(pl!==bylo){ const syn=wyb&&wyb.pl===pl?wyb.syn:zn.length?synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),pl):n.syn; if(syn?.length) n.syn=syn; else delete n.syn; }
     delete n.u; delete n.n; const ex=f.ex.value.trim(); if(ex!==(n.ex||'').replace(/[\[\]]/g,'')) n.expl=''; n.ex=zLuka(ex,n.de); indexWord(n);
-    if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); if(pl&&pl!==bylo) WSPOLNE.dodaj(n,'reczne'); return n;
+    if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); if(pl&&pl!==bylo) WSPOLNE.dodaj(n,'reczne');
+    if(n.de!==przed.de||n.pl!==przed.pl||(n.ex||'')!==przed.ex||n.f!==przed.f) setTimeout(()=>snack('Zapisane','Cofnij',()=>{ const x=n.de!==przed.de?renameCustom(n,przed.de):n; x.pl=przed.pl; x.ex=przed.ex; x.expl=przed.expl; if(przed.f) x.f=przed.f; else delete x.f; indexWord(x); save(); if(location.hash.startsWith('#/dodaj')||ARKUSZ) D.draw?.(); else { const y=scrollY; route(); scrollTo(0,y); } window.syncPush&&syncPush(); }),0);
+    return n;
   }
   document.addEventListener('click',e=>{ const b=e.target.closest?.('.dedit [data-zn]'); if(!b) return; const w=poId(b.form.dataset.id), z=w&&znacz(w)[+b.dataset.zn]; if(!z) return;
     b.form.pl.value=z.pl; b.form._znacz=z; $$('[data-zn]',b.form).forEach(x=>x.classList.toggle('on',x===b)); });
+  /* zapis po wyjściu z pól; dotknięcie przycisku w formularzu nie jest wyjściem */
+  document.addEventListener('mousedown',e=>{ if(e.target.closest?.('.dedit button')) e.preventDefault(); });
+  document.addEventListener('focusout',e=>{ const f=e.target.closest?.('.dedit[data-id]'); if(!f) return;
+    setTimeout(()=>{ if(f.isConnected&&!f.contains(document.activeElement)&&document.hasFocus()) f.requestSubmit(); },120); });
   window.EDYCJA={html:edycjaHTML,zapisz:zapiszEdycje};
   /* dotknięcie słowa w tekście (js/slowo.js) */
   window.wordMeaning=async form=>{ const t=own(form); if(t) return {pl:t,src:'z Twoich słówek'}; const x=(await szukajP(form)).find(x=>x.lang==='de'&&x.pewne&&x.typ!=='literowka'&&x.pl); if(x) return {pl:x.pl,src:'słownik'}; try{ return {pl:fit(form,await remote(form)),src:'tłumaczenie maszynowe'}; }catch(e){ return {pl:'',src:''}; } };

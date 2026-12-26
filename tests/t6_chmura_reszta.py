@@ -302,7 +302,7 @@ def rundy_fiszek(new):
 @scenario
 def klawiatura_i_radio(new):
     app = new(); app.go('start'); assert app.page.locator('#klawinfo').count() == 0
-    app.go('cwicz/pisz'); app.page.locator('#ti').focus(); assert app.page.locator('#umlbar').is_visible()
+    app.go('cwicz/pisz'); app.page.locator('#ti').focus(); app.page.fill('#ti','a'); assert app.page.locator('#umlbar').is_visible()
     app.page.fill('#ti', 'x'); app.click('#go'); app.page.wait_for_timeout(50); assert not app.page.locator('#umlbar').is_visible()
     app.js("Object.defineProperty(KLAW,'telefon',{get:()=>true}); Object.defineProperty(KLAW,'wlasna',{get:()=>KLAW.get()==='mam'})")
     app.go('start'); app.page.locator('#klawinfo a').click(); app.page.wait_for_selector('#kmam'); app.click('#kmam')

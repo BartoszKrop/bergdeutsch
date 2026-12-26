@@ -19,7 +19,7 @@ Jeden styl: obrys 1,8, zaokrąglone końce, siatka 24×24, bez wypełnienia i be
 
 ## Niebo i arkusz (`@@CSS-SWIT`)
 Każdy ekran to obraz u góry i biały arkusz z zaokrąglonymi rogami pod nim. Codzienny („Świt”): niebo i góry. Biznesowy: jasnoszare tło, białe karty, granatowe akcenty, bez obrazków i ozdób (`@@CSS-MODE-SGH`).
-- Start: plan dnia jako wejście na szczyt (`gora()`, `etapy()` w `js/views/start.js`, `@@CSS-SZLAK-DNIA`); wysokość sceny `--hh` jest tak dobrana, żeby „Zaczynamy” było widać bez przewijania. Ukończenie: scena `hills()`.
+- Start: plan dnia jako wejście na szczyt (`gora()`, `etapy()` w `js/views/start.js`, `@@CSS-SZLAK-DNIA`); wysokość sceny `--hh` jest tak dobrana, żeby „Zaczynamy” było widać bez przewijania. Na telefonie góra jest niska, a etapy z czasem stoją jako lista pod przyciskiem (`@@CSS-PLAN-LISTA`). Ukończenie: scena `hills()`.
 - Fiszka: karta na cały ekran, pasek postępu zamiast scenerii, oceny Nie wiem / Trudne / Wiem przy dolnej krawędzi (`@@CSS-FISZKA`).
 - Spis gramatyki: pod nazwą działu krótki przykład po niemiecku z wyróżnionym tym, o czym jest dział (`@@GRAM-PRZYKLAD`).
 - Zwykły ekran: nagłówek `.ph` z granią (zmienna `--gran`), w biznesowym sam tekst. Na telefonie „wróć” i tytuł są w jednym wierszu, podtytuł do ok. 50 znaków, treść zaczyna się najdalej na 170 px; dłuższy opis `head()` stawia pod nagłówkiem.
@@ -45,3 +45,9 @@ Reguły są w jednym bloku na końcu `css/` i nie dotykają telefonu. Menu po le
 - Gramatyka: przy każdym dziale znaczek ćwiczenia i gwiazdka, bez napisów. W dziale najpierw zadania, potem „W skrócie” i pełny tekst.
 - Górny pasek nie ma liczb: cel dnia to kółko wokół inicjału.
 - Zadanie z polem do wpisania: „Sprawdź” stoi zaraz pod polem, a arkusz z polem jest u góry ekranu; nic nie może zależeć od miejsca przy klawiaturze.
+
+## Po przeglądzie z grudnia 2026 (decyzje właściciela)
+- Rogi: karty 0, przyciski i pola 10–14 px; wartości w zmiennych `@@CSS-WYMIARY`.
+- Ustawienia to wiersze z przełącznikami; otwarta jest jedna sekcja naraz.
+- Menu „…” w zadaniu i opcje wysuwają się arkuszem od dołu. Na telefonie „wróć” i tytuł stoją w górnym pasku.
+- Lista słówek w talii: gęste wiersze z kropką znajomości, przyciski po dotknięciu wiersza.

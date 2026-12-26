@@ -15,10 +15,14 @@ function emit(event,...args){ (HOOKS[event]||[]).forEach(f=>f(...args)); }
 
 /* ---------- treść ---------- */
 const WORDS = [], BY_ID = {};
+/* @@WSPOLNE-KARTY: to samo słówko w drugiej talii ma to samo id, więc jeden postęp; ALIAS = dawne id → wspólne.
+   Wyjątek: słowa o innym znaczeniu w drugiej talii. */
+const ALIAS = {}, OSOBNE = new Set(['kurzfristig']), PIERWSZE = {};
 VOCAB.forEach(deck => lines(deck.text).forEach(([de,pl,ex,expl]) => {
   const [head,plural] = de.split('~');
   const w = {id:deck.id+':'+head, deck:deck.id, de:head, plural:plural||'', pl, ex:ex||'', expl:expl||''};
-  WORDS.push(w); BY_ID[w.id]=w;
+  const p=OSOBNE.has(head)?null:PIERWSZE[head]; if(p){ ALIAS[w.id]=p.id; w.id=p.id; } else PIERWSZE[head]=w;
+  WORDS.push(w); BY_ID[w.id] ||= w;
 }));
 const SENT = [];
 SENTENCES.forEach(g => lines(g.text).forEach(([pl,de,hint]) =>
@@ -34,10 +38,26 @@ let S;
 try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }
 catch(e) { S = structuredClone(DEFAULT); }
 let storageOk = true;
-function save(){ if(!PKEY) return; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk=false; } emit('save'); }
+/* @@ZAPIS: zapisane = to, co ta karta ostatnio widziała w pamięci; gdy w międzyczasie zapisała inna karta, oba stany są łączone jak przy chmurze */
+let zapisane = null; try{ zapisane=localStorage.getItem(KEY); }catch(e){}
+function zapisz(){ const t=JSON.stringify(S); localStorage.setItem(KEY,t); zapisane=t; }
+function save(){ if(!PKEY) return;
+  try{ const teraz=localStorage.getItem(KEY); if(teraz&&zapisane&&teraz!==zapisane) podmien(CHMURA.polacz(JSON.parse(zapisane),JSON.parse(JSON.stringify(S)),JSON.parse(teraz))); }catch(e){}
+  try{ zapisz(); storageOk=true; }catch(e){ storageOk=false; }
+  if(window.pasekPamieci) pasekPamieci(); emit('save'); }
+/* stan S na nowy, w miejscu: te same obiekty własnych słówek */
+function podmien(m){
+  const stare=new Map((S.custom||[]).map(w=>[w.id,w]));
+  m={...m,custom:(m.custom||[]).map(w=>{ const o=stare.get(w.id); if(!o) return w; Object.keys(o).forEach(k=>delete o[k]); return Object.assign(o,w); })};
+  Object.keys(S).forEach(k=>{ if(!(k in m)) delete S[k]; });
+  Object.assign(S,m);
+  const teraz=new Set(S.custom.map(w=>w.id));
+  stare.forEach((w,id)=>{ if(!teraz.has(id)) delete BY_ID[id]; });
+  S.custom.forEach(w=>{ if(!stare.has(w.id)) indexWord(w); BY_ID[w.id]=w; });
+}
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=10;
+const SAVE_V=11;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -57,6 +77,7 @@ function migrate(S){
   if((S.v||0)<8&&S.v) S.trip ??= {n:'do Liechtensteinu',m:'w Liechtensteinie',f:'2026-12-04',d:'2027-02-01',e:'2027-06-30'};
   if((S.v||0)<9) zabierzWspolne(S);
   if((S.v||0)<10){ S.sluch ??= true; S.mowa ??= true; przeniesPowtorzone(S); }
+  if((S.v||0)<11) przeniesAlias(S);
   S.folders ||= [];
   S.v=SAVE_V;
   return S;
@@ -79,6 +100,14 @@ function przeniesPowtorzone(S){
     const a=S.srs?.[stare], b=S.srs?.[nowe]; if(a){ if(!b||(a.ivl||0)>(b.ivl||0)) S.srs[nowe]=a; delete S.srs[stare]; }
     ['stars','artq'].forEach(k=>{ if(S[k]?.[stare]!==undefined){ S[k][nowe]??=S[k][stare]; delete S[k][stare]; } }); }
 }
+/* v11: postęp z drugiej talii przechodzi na wspólną kartę (wygrywa lepiej utrwalona) */
+function przeniesAlias(S){
+  for(const [stare,nowe] of Object.entries(ALIAS)){
+    const a=S.srs?.[stare], b=S.srs?.[nowe]; if(a){ if(!b||(a.ivl||0)>(b.ivl||0)) S.srs[nowe]=a; delete S.srs[stare]; }
+    ['stars','artq'].forEach(k=>{ if(S[k]?.[stare]!==undefined){ S[k][nowe]??=S[k][stare]; delete S[k][stare]; } }); }
+}
+/* to samo słówko z dwóch talii liczy się na liście raz */
+const raz = l => { const s=new Set(); return l.filter(w=>!s.has(w.id)&&s.add(w.id)); };
 migrate(S); save();
 S.custom.forEach(w=>BY_ID[w.id]=w);
 const allWords = () => WORDS.concat(S.custom);
@@ -95,7 +124,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest?.('[data-pile]')
 const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...S.folders.map(f=>({id:'f:'+f.id,name:f.n,icon:''})), ...cudze().map(c=>({id:'p:'+c.id,name:'Słówka: '+c.name,icon:''})), ...(S.custom.some(w=>w.deck==='story')?[{id:'story',name:'Historia',icon:''}]:[]), ...VOCAB];
 /* słówko z talii, które użytkownik ma też u siebie: w „Moich” i w nowych liczy się tylko jego kopia */
 const maKopie = w => w.deck!=='my'&&S.custom.some(c=>c.deck==='my'&&c.de.toLowerCase()===w.de.toLowerCase());
-const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(2)) : id.startsWith('p:') ? cudzeSlowka(id.slice(2)) : id==='all' ? allWords().filter(w=>inPile(w)) : id==='hard' ? allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0) : id==='my' ? allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred&&!maKopie(w))) : allWords().filter(w=>w.deck===id);
+const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(2)) : id.startsWith('p:') ? cudzeSlowka(id.slice(2)) : id==='all' ? raz(allWords().filter(w=>inPile(w))) : id==='hard' ? raz(allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0)) : id==='my' ? raz(allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred&&!maKopie(w)))) : allWords().filter(w=>w.deck===id);
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;
@@ -105,12 +134,14 @@ function rate(id, g, quiet){ // 0 nie wiem, 1 trudne (wiem, ale wróci szybciej)
   else{
     if(g===1) c.ease=Math.max(1.4,c.ease-.1);
     c.ivl=c.ivl<1?1:g===1?c.ivl*1.2:c.ivl<3?3:c.ivl*c.ease;
-    c.ivl=Math.min(120,c.ivl); c.due=new Date().setHours(3,0,0,0)+Math.round(c.ivl)*DAY;
+    c.ivl=Math.min(120,c.ivl); let dni=Math.round(c.ivl);
+    if(dni>=7) dni=Math.round(dni*(.9+Math.random()*.2)); /* ±10%: słówka z jednego dnia nie wracają wszystkie naraz */
+    c.due=new Date().setHours(3,0,0,0)+dni*DAY;
   }
   c.reps++; S.srs[id]=c; if(quiet) save(); else track(1);
   emit('rated',id,g);
 }
-const dueWords = (p=pile()) => allWords().filter(w=>inPile(w,p) && S.srs[w.id] && S.srs[w.id].due<=Date.now());
+const dueWords = (p=pile()) => raz(allWords().filter(w=>inPile(w,p) && S.srs[w.id] && S.srs[w.id].due<=Date.now()));
 /* porcja powtórek (S.dueN: 10, 20, 40, 0 = wszystko): najpierw najbardziej zaległe i najczęściej mylone (pomyłka waży jak 3 dni zaległości) */
 const dueSize = () => S.dueN===0 ? Infinity : S.dueN||20;
 const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*(S.srs[w.id].lapses||0);

@@ -23,20 +23,29 @@ const vTlumacz=(set,dir)=>{
   if(!Array.isArray(set)) q=q.slice(odKtorego(q.length)); let i=0, pts=0; const missed=[]; /* zdania z błędem, każde raz */
   const draw=()=>{
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz',{missed:missed.map(s=>s.back?{de:s.pl,pl:s.de[0]}:{de:s.de[0],pl:s.pl}),retry:()=>vTlumacz([...missed])});
-    const s=q[i];
+    const s=q[i]; let druga=false;
     view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length)+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>${s.moje?'<p class="mojz">Z Twoich słówek</p>':''}
-    <div id="inp"><textarea id="ans" rows="3" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
-    <div class="row exact"><button class="btn primary" id="check">Sprawdź</button>${s.hint?'<button class="btn" id="hint">Podpowiedź</button>':''}${SR&&!s.back?'<button class="btn" id="mic">Odpowiedz</button>':''}</div>
-    <div id="res"></div></div></div>`;
-    const a=$('#ans'); a.focus();
+    <div id="inp"><div class="odp"><textarea id="ans" rows="1" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
+    <div class="wpolu">${SR&&!s.back?`<button type="button" class="wmik" id="mic" aria-label="Odpowiedz">${icon('M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3')}</button>`:''}<button type="button" class="wslij" id="check" aria-label="Sprawdź" title="Sprawdź">${icon('M12 19V5M6 11l6-6 6 6')}</button></div></div>
+    ${s.hint?'<div class="row"><button class="btn" id="hint">Podpowiedź</button></div>':''}
+    <div id="res"></div></div>${s.back||s.free?'':`<button type="button" class="linklike glosno" id="glosno">${S.glosno?'Wolę pisać':'Powiem na głos, bez pisania'}</button>`}</div>`;
+    const a=$('#ans'); a.focus(); const rosnie=()=>{ a.style.height='auto'; a.style.height=a.scrollHeight+2+'px'; }; a.oninput=rosnie;
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};
-    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>a.value=t);
+    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ a.value=t; rosnie(); });
     a.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#check').click();} };
-    $('#check').onclick=()=>check(s,a.value);
+    $('#check').onclick=()=>{
+      if(!s.back&&!s.free&&!druga){ const mod=zSzykiem(s.de), b=closest(a.value,mod), zle=(b.you.match(/class="bad"/g)||[]).length, brak=Math.max(0,tokens(b.m).length-tokens(a.value).length);
+        if(judge(a.value,mod)===false&&!b.far&&zle+brak>0&&!/\([^)]+\)/.test(a.value)){ druga=true; const n=zle+brak;
+          $('#res').innerHTML=`<div class="note" id="szansa"><b>${n===1?'Jedno miejsce':n<5?n+' miejsca':n+' miejsc'} do poprawy.</b>${zle?`<p>${b.you}</p>`:''}${brak?`<p>Brakuje słów: ${brak}.</p>`:''}<p class="muted">Popraw i sprawdź jeszcze raz.</p></div>`; a.focus(); return; } }
+      check(s,a.value,druga); };
+    const g=$('#glosno'); if(g) g.onclick=()=>{ S.glosno=!S.glosno; save(); draw(); };
+    if(S.glosno&&g){ $('#inp .odp').remove(); $('#inp').insertAdjacentHTML('afterbegin','<div class="row exact"><button class="btn primary" id="pokazw">Pokaż wzorzec</button></div>'); $('#hint')?.closest('.row').remove();
+      $('#pokazw').onclick=()=>{ panelFb({into:'#inp', state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`, buttons:'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiałem</button>'});
+        $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr'); rate(s.id,ok?2:0,true); track(1); i++; draw(); }); }; }
   };
-  const check=(s,val)=>{
-    $('#check').disabled=true;
+  const check=(s,val,poprawione)=>{
+    $('#check').disabled=true; $('#glosno')?.remove();
     const gaps=[...val.matchAll(/\(([^)]+)\)/g)].map(m=>m[1].trim());
     if(s.free) return checkFree(s,val);
     const mod=s.back?s.de:zSzykiem(s.de), best=closest(val,mod), grade=s.back?null:judge(val,mod), exact=grade===true;
@@ -46,6 +55,7 @@ const vTlumacz=(set,dir)=>{
       ${s.back?`<p><small>Twoje</small><br>${esc(val)}</p>`:''}${s.back||exact?'':modelHTML(best,val,best.m)}
       ${s.back||exact?`<p class="model">${s.back?'<small>Wzorzec</small><br>':''}${tap(best.m)} ${say(best.m)}</p>`:''}
       ${s.de.length>1?`<details><summary>Inne poprawne wersje</summary>${s.de.filter(m=>m!==best.m).map(m=>`<p>${tap(m)}</p>`).join('')}</details>`:''}
+      ${exact?malaNota(val,mod):''}
       ${s.hint?`<p class="note">${esc(s.hint)}</p>`:''}
       ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}`,
       buttons:grade?'<button class="btn primary" data-ok="1">Dalej</button>':grade===false
@@ -53,7 +63,7 @@ const vTlumacz=(set,dir)=>{
         ?'<button class="btn primary" data-ok="0">Muszę powtórzyć</button><button class="btn" data-ok="1">Miałem dobrze</button>'
         :'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr');
-      if(!s.back) rate(s.id,ok?2:0,true); S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
+      if(!s.back) rate(s.id,ok?poprawione?1:2:0,true); S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val,d:today()}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
     $('#fb .btn.primary').focus();
   };
   const checkFree=(s,val)=>{

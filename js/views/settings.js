@@ -49,7 +49,7 @@ const vSet=()=>{
   <label>Rozmiar tekstu<select id="tsize">${[['n','normalny'],['w','większy'],['d','duży']].map(([v,n])=>`<option value="${v}" ${(S.textSize||'n')===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
   <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label>${isAdmin()?'<button class="btn" id="reset">Wyzeruj postępy</button>':''}</div><p class="muted" id="persist">${persistText()}</p></section>
-  <section class="card prose"><h2>Niemiecka klawiatura</h2><p><a href="#/klawiatura">Jak dodać ją w telefonie i ukryć pasek z umlautami</a></p></section>
+  <section class="card prose"><h2>Niemiecka klawiatura</h2><p><a href="#/klawiatura">Jak dodać ją w telefonie i ukryć podpowiedź ä ö ü ß</a></p></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
   $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
   const odl=()=>{ const d=$('#tripd').value, n=$('#tripn').value.trim(); if(d===S.trip?.d) S.trip={...S.trip,n}; else S.trip=d?{n,d,f:today()}:null; save(); };
@@ -71,7 +71,7 @@ const vSet=()=>{
 /* ================= ZWIJANE SEKCJE USTAWIEŃ ================= */
 // @@SETTINGS-GROUPS: groupSettings() rozkłada karty (dokładane przez różne pliki) do sekcji; wywoływane ostatnie (boot.js)
 const openSettings=new Set();
-document.addEventListener('click',e=>{ const a=e.target.closest?.('a[data-sopen]'); if(a) openSettings.add(a.dataset.sopen); });
+document.addEventListener('click',e=>{ const a=e.target.closest?.('a[data-sopen]'); if(a){ openSettings.clear(); openSettings.add(a.dataset.sopen); } });
 const SGROUPS=[['nauka','Nauka'],['dzwiek','Dźwięk'],['wyglad','Wygląd'],['kopia','Kopia i synchronizacja'],['profil','Profil'],['apka','O aplikacji']];
 const sel=(s)=>view.querySelector(s)?.selectedOptions[0]?.textContent||'';
 function settingsNow(k){
@@ -97,12 +97,29 @@ function groupSettings(){
   const rest=[...view.querySelectorAll(':scope>section,:scope>#ver')].filter(x=>x!==main&&!where.has(x));
   put('apka',...rest);
   const groups=SGROUPS.map(([k,name])=>{ const d=document.createElement('details'); d.className='card sgroup'; d.dataset.s=k; d.open=openSettings.has(k);
-    d.innerHTML=`<summary><span>${name}</span><small></small></summary><div></div>`; d.ontoggle=()=>d.open?openSettings.add(k):openSettings.delete(k); return d; });
+    d.innerHTML=`<summary><span>${name}</span><small></small></summary><div></div>`; d.ontoggle=()=>d.open?openSettings.add(k):openSettings.delete(k);
+    /* jeden otwarty dział: dotknięcie nagłówka zamyka pozostałe, a nagłówek zostaje pod palcem */
+    d.firstElementChild.onclick=()=>{ if(d.open) return; const gora=d.firstElementChild.getBoundingClientRect().top;
+      view.querySelectorAll('.sgroup[open]').forEach(x=>{ x.open=false; openSettings.delete(x.dataset.s); });
+      scrollBy(0,d.firstElementChild.getBoundingClientRect().top-gora); };
+    return d; });
   where.forEach((k,el)=>{ if(el.tagName==='SECTION') el.classList.remove('card'); });
   /* w obrębie sekcji kolejność jak w tabeli powyżej */
   groups.forEach(d=>{ const body=d.lastElementChild; where.forEach((k,el)=>{ if(k===d.dataset.s) body.append(el); }); if(body.children.length) view.append(d); });
   main.remove(); if(foot.children.length) view.append(foot);
+  view.querySelectorAll('.sgroup select').forEach(wierszWyboru);
   view.onchange=paintSettings; paintSettings();
+}
+/* @@WIERSZ-WYBORU: lista rozwijana jako wiersz z wartością; dotknięcie otwiera mały arkusz z opcjami. Sam select zostaje (schowany) i dostaje „change” */
+function wierszWyboru(sel){
+  const l=sel.closest('label'); if(!l||l.classList.contains('wybor')) return; l.classList.add('wybor'); sel.tabIndex=-1;
+  const b=document.createElement('button'); b.type='button'; b.className='wart'; l.append(b);
+  const nazwa=[...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
+  const pokaz=()=>{ b.textContent=sel.selectedOptions[0]?.textContent||''; b.setAttribute('aria-label',nazwa+': '+b.textContent); }; pokaz();
+  sel.addEventListener('change',pokaz);
+  l.onclick=e=>{ if(e.target===sel) return; e.preventDefault();
+    const a=arkusz(nazwa,`<div class="wybory">${[...sel.options].map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${o.selected}">${esc(o.textContent)}</button>`).join('')}</div>`), t=$('.arkt',a.el);
+    t.onclick=x=>{ const w=x.target.closest('[data-i]'); if(!w) return; sel.selectedIndex=+w.dataset.i; a.zamknij(); sel.dispatchEvent(new Event('change',{bubbles:true})); }; };
 }
 on('route',()=>{ view.onchange=null; });
 

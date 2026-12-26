@@ -13,11 +13,11 @@ def cisza(new):
     app.js("window.D0=Date"); plany = app.js("[...Array(14)].map((_,i)=>{ const G=Date.prototype.getDay; Date.prototype.getDay=()=>i%7; const p=planSteps(40).map(s=>s[0]); Date.prototype.getDay=G; return p; }).flat()")
     assert not {'dyktando', 'liczby', 'mowienie'} & set(plany) and 'sym' in plany, set(plany)
     app.go('mow'); assert app.js("[...document.querySelectorAll('.menuh')].at(-1).textContent") == 'Wyłączone teraz' and P.locator('#view .menu a.tile').count() == 10
-    app.click('#view .menu a[href="#/dyktando"]'); assert P.locator('#ti').count() == 1, 'ręcznie nadal można'
+    app.click('#view .menu a[href="#/dyktando"]'); assert P.locator('[data-luka]').count() == 2, 'ręcznie nadal można'
     app.js(mowi); app.go('fiszki/new'); P.keyboard.press(' '); P.wait_for_timeout(100); assert app.js('POW.length') == 0
     # skrót w trwającym zadaniu treningu
     app.js("S.sluch=S.mowa=true; S.ciszaDo={}; save(); SES={who:ME.id,day:today(),steps:[['dyktando','Ćwiczenie'],['tlumacz/mix','Tłumaczenia'],['liczby','Ćwiczenie']],i:0,xp0:0,miss:[]}; go('dyktando')"); P.wait_for_timeout(150)
-    app.click('.exmenu>summary'); assert 'Teraz nie mogę słuchać' in app.text('.exmenu'); app.click('#cisza'); P.wait_for_timeout(100)
+    app.click('.exmenu>summary'); assert 'Teraz nie mogę słuchać' in app.text('#ark'); app.click('#cisza'); P.wait_for_timeout(100)
     assert app.js("[location.hash,SES.i,SES.steps.length,S.sluch,wolno('sluch'),wolno('mowa')]") == ['#/tlumacz/mix', 1, 2, True, False, True]
     app.js("S.ciszaDo={sluch:'2020-01-01'}"); assert app.js("wolno('sluch')"), 'następnego dnia wraca'
     app.js("endSession(); S.ciszaDo={sluch:today()}; save()"); app.go('wiecej'); app.click('#ciszakon'); assert app.js("wolno('sluch')")
@@ -38,6 +38,8 @@ def odpowiedz(app):
     P = app.page; ma = lambda s: P.locator(s).count() and P.locator(s).first.is_visible() and P.locator(s).first.is_enabled()
     if ma('#fb .btn.primary'): app.click('#fb .btn.primary')
     elif ma('#rdal'): app.click('#rdal')
+    elif ma('#pdalej'): app.click('#pdalej')
+    elif ma('[data-luka]'): P.locator('[data-luka]').first.fill('x'); app.click('#go')
     elif ma('[data-g="2"]'): app.click('[data-g="2"]')
     elif ma('#flash'): app.click('#flash')
     elif ma('#ans'): P.fill('#ans', 'Ich weiß nicht.'); app.click('#check')
@@ -46,7 +48,7 @@ def odpowiedz(app):
     elif ma('#ti'): P.fill('#ti', 'x'); app.click('#go')
     elif ma('.opts [data-o]'): app.click('.opts [data-o]')
     elif ma('.opts [data-i]'): app.click('.opts [data-i]')
-    elif ma('[data-b]'): app.click('[data-b]')
+    elif ma('[data-b]:not(.duch)'): app.click('[data-b]:not(.duch)')
     elif ma('#fin'): app.click('#fin')
     elif ma('#ok'): app.click('#ok')
     elif ma('#rec'): app.click('#rec'); P.wait_for_timeout(150)
@@ -66,7 +68,7 @@ def trening_do_konca(new):
         while not P.locator('#snext').count(): assert odpowiedz(app)
         P.reload(); P.wait_for_timeout(300); assert nr() == 1 and app.js('location.hash') == '#/fiszki/new', 'skończony etap nie zaczyna się od nowa'
         # odświeżenie w środku nowych słówek: zostaje reszta porcji
-        for _ in range(8): odpowiedz(app)
+        for _ in range(9): odpowiedz(app)
         n = app.js('SES.nowe.length'); assert n == 4, n; P.reload(); P.wait_for_timeout(300); assert '1 z 6' in app.text('.cnt') and nr() == 1, app.text('.cnt')
         while not P.locator('#snext').count(): assert odpowiedz(app)
         app.click('#snext'); assert app.js('location.hash') == '#/tlumacz/mix'
@@ -125,7 +127,7 @@ def ukonczenie(new):
     app = new()
     app.go('fiszki/new')
     for i in range(10):
-        app.page.keyboard.press(' '); app.page.keyboard.press('1' if i < 2 else '2')
+        app.piatka(); app.page.keyboard.press(' '); app.page.keyboard.press('1' if i < 2 else '2')
     assert 'Do powtórki: 2 z 10' in app.text('#runda')
     app.click('#rdal')
     assert app.page.locator('.missed li').count() == 2 and app.page.locator('.missed [data-say]').count() == 2
@@ -167,8 +169,8 @@ def naglowek_cwiczen(new):
     app.go('tlumacz/mix')
     app.page.wait_for_selector('#check')
     box = app.page.locator('#check').bounding_box()
-    # na telefonie przyciski stoją zaraz pod polem, w karcie
-    pole = app.page.locator('#ans').bounding_box(); assert 0 < box['y'] - pole['y'] - pole['height'] < 40 and box['width'] > 300, box
+    # na telefonie „Sprawdź” to strzałka w polu
+    pole = app.page.locator('#ans').bounding_box(); assert pole['y'] < box['y'] + box['height'] / 2 < pole['y'] + pole['height'] and box['width'] >= 44, box
 
 
 @scenario
@@ -334,8 +336,8 @@ def nowy_wyglad(new):
     """Start jako szlak, fiszka na cały ekran z oceną „Trudne”, przykłady w gramatyce, komputer bez przewijania startu."""
     for w, h in ((360, 640), (390, 844), (430, 932)):
         app = new(width=w, height=h); P = app.page; app.js("S.sesLen=40; WORDS.slice(0,30).forEach(w=>S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,due:1}); save()"); app.go('ucz'); app.go('start')
-        r = app.js("(()=>{const b=x=>x.getBoundingClientRect(), l=[...document.querySelectorAll('.kroki li')].map(b), nav=b(document.querySelector('#nav')).top; return {n:l.length, lewo:Math.min(...l.map(x=>x.left)), prawo:Math.max(...l.map(x=>x.right)), odstep:Math.min(...l.slice(1).map((x,i)=>l[i].top-x.bottom)), gora:Math.min(...l.map(x=>x.top)), dol:Math.max(...l.map(x=>x.bottom)), odl:b(document.querySelector('.odl')).bottom, ark:b(document.querySelector('.arkusz')).top, start:b(document.querySelector('#start')).bottom, nav}})()")
-        assert r['n'] == 7 and r['lewo'] >= 0 and r['prawo'] <= w and r['odstep'] >= 0 and r['gora'] >= r['odl'] and r['dol'] <= r['ark'] + 1 and r['start'] <= r['nav'], (w, r)
+        r = app.js("(()=>{const b=x=>x.getBoundingClientRect(), l=[...document.querySelectorAll('.kroki li')].map(b), nav=b(document.querySelector('#nav')).top; return {n:l.length, lewo:Math.min(...l.map(x=>x.left)), prawo:Math.max(...l.map(x=>x.right)), odstep:Math.min(...l.slice(1).map((x,i)=>x.top-l[i].bottom)), gora:Math.min(...l.map(x=>x.top)), dol:Math.max(...l.map(x=>x.bottom)), odl:b(document.querySelector('.odl')).bottom, ark:b(document.querySelector('.arkusz')).top, start:b(document.querySelector('#start')).bottom, nav}})()")
+        assert r['n'] == 7 and r['lewo'] >= 0 and r['prawo'] <= w and r['odstep'] >= 0 and r['odl'] <= r['ark'] + 1 and r['gora'] >= r['start'] and r['start'] <= r['nav'], (w, r)
         app.go('fiszki/due'); app.click('#pokaz'); assert P.locator('.grades .btn').count() == 3
         f, g = P.locator('#flash').bounding_box(), P.locator('.grades').bounding_box(); assert f['y'] + f['height'] <= g['y'] + 1, (w, f, g)
     app = new(); P = app.page; app.js("WORDS.slice(0,3).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,ok:1,due:1}); save()"); app.go('fiszki/due'); app.click('#pokaz'); app.click('[data-g="1"]')
@@ -394,7 +396,7 @@ def standard_cwiczen(new):
     assert app.js('Object.keys(S.srs).length') == 0 and app.js('S.days[today()]') is None
     app.go('cwicz/pisz')
     app.page.locator('#ti').focus()
-    assert app.page.locator('#umlbar').is_visible()
+    app.page.keyboard.type('a'); assert app.page.locator('#umlbar').is_visible()
     app.click('#umlbar button')
     assert app.page.input_value('#ti') == 'ä'
 

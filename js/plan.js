@@ -49,14 +49,14 @@ document.addEventListener('click',e=>{
 window.addEventListener('hashchange',route);
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
 applyTheme();
-/* @@UPDATE: sprawdza nową wersję przy starcie i po powrocie do apki; gdy się zainstaluje, przeładowuje stronę, ale nie w środku ćwiczenia */
+/* @@UPDATE: nowa wersja instaluje się w tle i czeka. Włącza się przy następnym otwarciu apki, i to tylko na Starcie,
+   więc nic nie przeładowuje się w środku nauki, gry ani czytania */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  let nowa=false; const bylo=!!navigator.serviceWorker.controller;
-  const wolne=()=>!document.querySelector('#view .ph.exh, #login')&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&!document.body.classList.contains('typing');
-  const przeladuj=()=>{ if(nowa&&wolne()){ nowa=false; location.reload(); } };
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!bylo) return; nowa=true; przeladuj(); });
-  on('routed',()=>setTimeout(przeladuj,0));
+  let prosba=false;
+  const wolne=()=>/^(#\/start)?$/.test(location.hash)&&!ARKUSZ&&!document.querySelector('#login')&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'');
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(prosba&&wolne()){ prosba=false; location.reload(); } });
   const rej=navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>null);
-  const sprawdz=()=>rej.then(r=>r?.update()).catch(()=>{}); sprawdz();
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ sprawdz(); przeladuj(); } });
+  const sprawdz=()=>rej.then(r=>r?.update()).catch(()=>{});
+  rej.then(r=>{ if(r?.waiting&&navigator.serviceWorker.controller&&wolne()){ prosba=true; r.waiting.postMessage('teraz'); } else sprawdz(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sprawdz(); });
 }

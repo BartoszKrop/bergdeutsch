@@ -15,7 +15,7 @@ function sghHome(){
     ['slucha','Słuchanie','Nagranie i pytania, nagrania z egzaminów']];
   /* sam tytuł i spis: bez planu, celu i serii */
   view.innerHTML=`<header class="ph"><h1>${esc(f.name)}</h1><p>Niemiecki biznesowy, egzamin SGH</p></header>
-    <h2 class="sec">Egzamin</h2><div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}</div>
+    <h2 class="sec">Egzamin</h2><button type="button" class="btn primary wide" id="zestaw">Losuj zestaw egzaminacyjny</button><div id="zlos">${zestawHTML(lv)}</div><div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}</div>
     <h2 class="sec">Materiał</h2>`+
     grid(tile('#/slowka','Słówka biznesowe','Fiszki i powtórki')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+tile('#/gramatyka','Gramatyka','Zasady i zadania do każdego działu')+(lv==='mgr'?
       tile(`#/${b}/slowka`,'Słówka magisterskie','Fiszki z przykładami')+tile(`#/${b}/zdania`,'Zdania z lukami',M.sentences.length+' zdań')+
@@ -23,6 +23,9 @@ function sghHome(){
       tile(`#/${b}/teksty`,'Teksty z pliku','Wczytaj własne teksty z lukami'):''))+
     `<details class="card"><summary>Jak wygląda egzamin</summary><p>${esc(f.note)}</p>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details><button class="btn wide" id="modeback">Wróć do niemieckiego codziennego</button>`;
 }
+/* @@ZESTAW-EGZAMINU: luki, pismo i temat ustny wylosowane razem */
+const zestawHTML=lv=>S.zestaw?.lv===lv?`<h2 class="sec">Twój zestaw</h2><div class="list">${S.zestaw.r.map((h,i)=>tile('#/'+h,['Luki w tekście','Pismo','Temat ustny'][i],'wylosowane')).join('')}</div>`:'';
+document.addEventListener('click',e=>{ if(!e.target.closest?.('#zestaw')) return; const lv=sghLv(); S.zestaw={lv,r:['luki','pisma','tematy'].map(k=>drawOne(lv,k))}; save(); $('#zlos').innerHTML=zestawHTML(lv); });
 /* kategoria otwiera listę przykładów; losowanie jest przyciskiem na tej liście, nigdy od razu po wejściu */
 function sghCzesci(){
   const lv=sghLv(), b=`biznes/${lv}`, r=(k,t,d)=>[`${b}/${k}`,t,d];
@@ -47,12 +50,18 @@ function artykul(id){
   const x=artyk().find(l=>l.id===id); if(!x) return location.replace('#/artykuly');
   const n=artyk().filter(a=>a.id!==x.id), nast=n.find(a=>!S.art?.[a.id]&&grupaArt(a)===grupaArt(x))||n.find(a=>!S.art?.[a.id])||n[0];
   view.innerHTML=head(esc(x.title),'Dotknij słowa, żeby zobaczyć znaczenie.','artykuly')+
-    `<div class="row artr"><button class="btn" id="play">▶ Posłuchaj</button><button class="btn" id="slow">Wolniej</button><button class="btn" id="stop">Stop</button><button class="btn" id="schowaj" aria-pressed="false">Schowaj tekst</button></div>
-    <article class="artt" id="tekst" lang="de">${(x.text.match(/[^.!?]+[.!?]+["“”]?\s*/g)||[x.text]).reduce((a,z,i)=>{ if(i%3===0) a.push(''); a[a.length-1]+=z; return a; },[]).map(p=>`<p>${tap(p.trim())}</p>`).join('')}</article>`+
+    `<p class="muted artn">Każde słowo możesz dotknąć.</p>
+    <article class="artt" id="tekst" lang="de">${(x.text.match(/[^.!?]+[.!?]+["“”]?\s*/g)||[x.text]).reduce((a,z,i)=>{ if(i%3===0) a.push([]); a[a.length-1].push(z); return a; },[]).map(p=>`<p>${p.map(z=>`<span class="zd">${tap(z.trim())}</span>`).join(' ')}</p>`).join('')}</article>`+
     (x.qs?`<h2>Pytania</h2>${x.qs.map(([q,a],i)=>`<details class="card"><summary lang="de"><b>${i+1}. ${esc(q)}</b></summary><p class="model">${tap(a)} ${say(a)}</p></details>`).join('')}<p class="muted">Najpierw odpowiedz na głos, potem dotknij pytania.</p>`:'')+
     (x.ask?`<h2>Do rozmowy</h2><ul class="words">${x.ask.map(q=>`<li><div>${say(q)}<span>${tap(q)}</span></div></li>`).join('')}</ul>`:'')+
-    `<button class="btn primary wide" id="gotowe">${S.art?.[x.id]?'Następny artykuł':'Przeczytane, następny'}</button>`;
-  $('#play').onclick=()=>speakAll(x.text); $('#slow').onclick=()=>speakAll(x.text,true); $('#stop').onclick=()=>stopSpeak();
+    `<button class="btn primary wide" id="gotowe">${S.art?.[x.id]?'Następny artykuł':'Przeczytane, następny'}</button>`+
+    `<div class="artr artplayer"><button class="btn primary" id="play" aria-label="Posłuchaj">▶ Posłuchaj</button><button class="btn" id="slow" aria-pressed="false">Wolniej</button><button class="btn" id="stop" aria-label="Stop">■</button><button class="btn" id="schowaj" aria-pressed="false">Schowaj tekst</button></div>`;
+  /* czytanie zdanie po zdaniu: bieżące zdanie jest zaznaczone */
+  let wolno_=false, nr=0;
+  const zdania=x.text.match(/[^.!?]+[.!?]+["“”]?\s*/g)||[x.text];
+  const zaznacz=i=>{ $$('#tekst .zd').forEach((z,k)=>z.classList.toggle('czyta',k===i)); };
+  const czytaj=od=>{ stopSpeak(); const my=SPK.tok; const go_=i=>{ if(SPK.tok!==my||!$('#tekst')) return; if(i>=zdania.length){ nr=0; return zaznacz(-1); } nr=i; zaznacz(i); say1(zdania[i].trim(),wolno_,()=>setTimeout(()=>go_(i+1),250)); }; go_(od); };
+  $('#play').onclick=()=>czytaj(0); $('#slow').onclick=e=>{ wolno_=!wolno_; e.currentTarget.setAttribute('aria-pressed',wolno_); e.currentTarget.classList.toggle('sel',wolno_); if($('#tekst .czyta')) czytaj(nr); }; $('#stop').onclick=()=>{ stopSpeak(); zaznacz(-1); };
   $('#schowaj').onclick=e=>{ const h=$('#tekst').hidden=!$('#tekst').hidden; e.target.textContent=h?'Pokaż tekst':'Schowaj tekst'; e.target.setAttribute('aria-pressed',h); };
   $('#gotowe').onclick=()=>{ stopSpeak(); if(!S.art?.[x.id]){ (S.art ||= {})[x.id]=1; save(); track(5); } go('artykuly/czytaj/'+nast.id); };
 }

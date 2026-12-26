@@ -149,12 +149,12 @@ def slownik_paczka(new):
 
 @scenario
 def podpowiedzi_slowek(new):
-    """podpowiedzi w trakcie pisania: jedno dotknięcie dodaje, kursor zostaje; strzałki i Enter; nie zasłaniają paska z umlautami"""
+    """podpowiedzi w trakcie pisania: jedno dotknięcie dodaje, kursor zostaje; strzałki i Enter; mieszczą się na ekranie"""
     app = new(); slowniki(app); app.go('dodaj'); app.js('PACZKA_GOTOWA()'); P = app.page
     pisz = lambda t: (P.fill('#dde', ''), P.type('#dde', t), P.wait_for_timeout(150))
     pisz('zam'); t = [x.split('\n')[0] for x in P.locator('#dpod li').all_inner_texts()]
     assert len(t) == 6 and all(any(d in x for x in t) for d in ('das Schloss', 'die Burg', 'der Reißverschluss')), t
-    m = app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(); return {dol:r('#dpod').bottom, uml:r('#umlbar').top, min:Math.min(...[...document.querySelectorAll('#dpod li')].map(l=>l.offsetHeight)), pole:r('#dde').top, gora:r('#top').bottom}})()")
+    m = app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(); return {dol:r('#dpod').bottom, uml:innerHeight, min:Math.min(...[...document.querySelectorAll('#dpod li')].map(l=>l.offsetHeight)), pole:r('#dde').top, gora:r('#top').bottom}})()")
     assert m['dol'] <= m['uml'] and m['min'] >= 48 and m['pole'] >= m['gora'], m
     P.locator('#dpod li', has_text='die Burg').click()
     assert app.js("S.custom.map(w=>w.de)") == ['die Burg'] and app.js("document.activeElement.id") == 'dde' and P.input_value('#dde') == '' and P.locator('#dpod').is_hidden()
@@ -191,10 +191,10 @@ def moje_edycja_i_zaznaczanie(new):
     """„Moje”: edycja w miejscu jak na ekranie Dodaj, wiele słówek naraz do folderu albo do usunięcia z „Cofnij”, folder bez okienka przeglądarki"""
     app = new(); P = app.page; slowniki(app); app.js("window.prompt=()=>{throw Error('okienko')}; for(let i=0;i<70;i++) addCustom('Wort'+i,'słowo'+i); addCustom('das Haus','dom'); save()")
     app.go('slowka/my'); assert P.locator('#talia li').count() == 60; app.click('.wiecej'); assert P.locator('#talia li').count() == 71 and P.locator('.wiecej').count() == 0
-    app.click('[data-edit="my:das Haus"]'); P.locator('.edyt [data-zn]', has_text='budynek').click(); app.click('.edyt .btn.primary')
+    app.rozwin(); app.click('[data-edit="my:das Haus"]'); P.locator('.edyt [data-zn]', has_text='budynek').click(); app.click('.edyt .btn.primary')
     assert app.js("S.custom.find(w=>w.de==='das Haus').pl").startswith('budynek') and P.locator('.edyt').count() == 0 and P.locator('#talia li').count() == 71 and 'budynek' in app.text('#talia')
-    app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
-    app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
+    app.rozwin(); app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
+    app.rozwin(); app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
     # zaznaczone do nowego folderu, cofnięcie
     app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('#zazn'); app.click('.zw b >> nth=0'); app.click('.zw b >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile') and P.locator('#pop').is_hidden(), 'zaznaczanie nie otwiera tłumaczenia'
     P.select_option('#zfold', '+'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); P.wait_for_timeout(80)
@@ -234,7 +234,7 @@ def dodawanie_slowek(new):
     app.click('[data-edytuj="my:das Haus"]'); app.page.fill('.dedit [name=pl]', 'dom, chata'); app.page.keyboard.press('Enter')
     assert app.js("S.custom.find(w=>w.de==='das Haus').pl") == 'dom, chata'
     # lista słówek: usuwanie bez pytania
-    app.go('slowka/my'); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
+    app.go('slowka/my'); app.rozwin(); app.click('[data-del="my:das Haus"]'); assert 'das Haus' not in app.js(S) and app.page.locator('#snack').count() == 1
     # bez internetu słówko zostaje i sprawdza się później
     app.page.unroute('https://*.wiktionary.org/**'); app.page.route('https://*.wiktionary.org/**', lambda r: r.abort()); app.ctx.set_offline(True); app.go('dodaj'); wpisz('Quaxel'); app.click('[data-potem]'); app.page.wait_for_function("S.custom.some(w=>w.n)")
     wpisz('gemütliches'); app.page.wait_for_function("S.custom.some(w=>w.de==='gemütlich'&&w.pl&&!w.n)")  # paczka działa bez internetu
@@ -333,14 +333,14 @@ def gwiazdka_slowka(new):
     app.js(f"S.srs[{json.dumps(i)}]={{ivl:5,ease:2,reps:1,lapses:0,due:1,t:1}}")
     ma = f"[S.custom.length, deckWords('my').some(w=>w.de===BY_ID[{json.dumps(i)}].de), document.querySelector({json.dumps(g)}).classList.contains('on')]"
     assert app.js(ma) == [0, False, False]
-    app.click(g); assert app.js(ma) == [1, True, True]
-    app.click(g); assert app.js(ma) == [0, False, False] and app.js(f"S.srs[{json.dumps(i)}].ivl") == 5
+    app.rozwin(); app.click(g); assert app.js(ma) == [1, True, True]
+    app.rozwin(); app.click(g); assert app.js(ma) == [0, False, False] and app.js(f"S.srs[{json.dumps(i)}].ivl") == 5
     app.click('#snack button'); assert app.js(ma) == [1, True, True]
-    app.click(g); app.click(g); assert app.js(ma) == [1, True, True] and app.js("Object.keys(S.gone).length") == 0
-    app.click(g); P.reload(); P.wait_for_timeout(400); app.go('slowka/ski'); assert app.js(ma) == [0, False, False]
+    app.rozwin(); app.click(g); app.rozwin(); app.click(g); assert app.js(ma) == [1, True, True] and app.js("Object.keys(S.gone).length") == 0
+    app.rozwin(); app.click(g); P.reload(); P.wait_for_timeout(400); app.go('slowka/ski'); assert app.js(ma) == [0, False, False]
     # gwiazdka po błędzie w teście dnia, bez własnej kopii
     app.js(f"addCustomStar(BY_ID[{json.dumps(i)}]); save(); route()"); assert app.js(ma) == [0, True, True]
-    app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
+    app.rozwin(); app.click(g); assert app.js(ma) == [0, False, False] and app.js('Object.keys(S.stars).length') == 0
     app.click('#snack button'); assert app.js(ma) == [0, True, True]
     app.go('regio/s/k0'); app.click('[data-rg]'); assert app.js('S.custom.length') == 1; app.click('[data-rg]'); assert app.js('S.custom.length') == 0
 
@@ -350,7 +350,7 @@ def synonimy_w_oknie(new):
     """okno po dotknięciu słowa pokazuje synonimy; dotknięcie synonimu otwiera go i można go dodać"""
     app = new(); P = app.page; P.evaluate("PACZKA_PELNA()")
     app.js("document.querySelector('#view').innerHTML='<p>'+tap('Das Haus ist alt.')+'</p>'"); P.locator('.w', has_text='Haus').click()
-    P.wait_for_selector('#psyn button'); assert 'Heim' in app.text('#psyn')
+    app.click('#pwiecej'); P.wait_for_selector('#psyn button'); assert 'Heim' in app.text('#psyn')
     P.locator('#psyn button', has_text='Heim').click(); P.wait_for_function("document.querySelector('#pm b')?.textContent==='das Heim'")
     app.click('#padd'); P.wait_for_timeout(100); assert app.js("S.custom.some(w=>w.de==='das Heim')")
 
@@ -361,6 +361,6 @@ def pole_nie_skacze(new):
     app = new(); P = app.page; app.go('tlumacz/mix'); y = "Math.round(document.querySelector('#check').getBoundingClientRect().top+scrollY)"
     P.locator('#ans').focus(); a = app.js(y); app.js("document.documentElement.style.setProperty('--kb','336px')"); assert app.js(y) == a
     app.js("document.querySelector('#ans').blur()"); assert app.js(y) == a
-    assert 0 < app.js("document.querySelector('#check').getBoundingClientRect().top-document.querySelector('#ans').getBoundingClientRect().bottom") < 40
+    assert app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(), c=r('#check'), a=r('#ans'); return c.top>a.top&&c.bottom<a.bottom})()"), 'strzałka w polu'
     P.locator('#ans').fill('Ich'); assert app.js("(()=>{ const e=new MouseEvent('mousedown',{bubbles:true,cancelable:true}); document.querySelector('#check').dispatchEvent(e); return e.defaultPrevented; })()")
     app.click('#check'); assert P.locator('#fb').is_visible() and app.js("getComputedStyle(document.documentElement).getPropertyValue('--kb')") == '0px'

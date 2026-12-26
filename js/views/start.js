@@ -71,13 +71,16 @@ const slowek=n=>typeof n==='string'&&/\D/.test(n)?n+' słówek':ileCzego(+n,['s�
 const stepInfo=r=>{ if(r==='fiszki/due') return slowek(porcja()); if(r==='fiszki/new') return slowek(S.newN||10);
   if(r.startsWith('dialogi/')) return DLG.find(d=>d.id===r.slice(8))?.title||''; return STEP_INFO[r]||''; };
 
+/* ile minut zajmie etap: wagi etapów rozłożone na długość treningu */
+const WAGI={fiszki:4,tlumacz:6,dialogi:4,sym:6,mowienie:4};
+const minut=(plan,i)=>{ const w=r=>WAGI[r.split('/')[0]]||4, suma=plan.reduce((a,[r])=>a+w(r),0); return Math.max(1,Math.round((S.sesLen||20)*w(plan[i][0])/suma)); };
 const vStart=()=>{
   emit('before:start');
   const test=S.tests[today()], st=statusLine(), tr=trip(), plan=SES?SES.steps:planSteps(S.sesLen), miejsca=etapy(plan.length), gotowe=!SES&&zdobyte(), krok=gotowe?plan.length:SES?SES.i:0, swoje=S.custom.filter(w=>w.de&&w.pl&&w.deck==='my'&&inPile(w)).slice(-3).reverse();
   view.innerHTML=`
   <section class="today dzien">
-    <div class="hero"><i class="gwiazdy"></i><i class="slonko"></i><i class="oblok"></i>${panorama(gotowe)}<div class="scena">${gora(plan.length,krok,gotowe)}</div><p class="odl"><b>${esc(tr.big)}</b><span>${esc(tr.small)}</span></p></div>
-    <ol class="kroki" aria-label="Plan na dziś">${plan.map(([r,n],i)=>{ const juz=i<krok, [x,y]=miejsca[i]; return `<li class="${juz?'juz':i===krok?'teraz':''} ${i%2?'pr':''}" style="--x:${x.toFixed(1)}%;--y:${y.toFixed(1)}%"><i aria-hidden="true">${juz?'✓':i+1}</i><div><b>${esc(n)}</b> <span>${juz?(SES?.pom?.includes(i)?'pominięte':'zrobione'):esc(stepInfo(r))}</span></div></li>`; }).join('')}</ol>
+    <div class="hero"><i class="gwiazdy"></i><i class="slonko"></i><i class="oblok"></i>${panorama(gotowe)}<div class="scena">${gora(plan.length,krok,gotowe)}${gotowe?'':`<i class="kropka" style="left:${miejsca[Math.min(krok,plan.length-1)][0]}%;top:${miejsca[Math.min(krok,plan.length-1)][1]}%" aria-hidden="true"></i>`}</div><p class="odl"><b>${esc(tr.big)}</b><span>${esc(tr.small)}</span></p></div>
+    <ol class="kroki" aria-label="Plan na dziś">${plan.map(([r,n],i)=>{ const juz=i<krok, [x,y]=miejsca[i]; return `<li class="${juz?'juz':i===krok?'teraz':''} ${i%2?'pr':''}" style="--x:${x.toFixed(1)}%;--y:${y.toFixed(1)}%"><i aria-hidden="true">${juz?'✓':i+1}</i><div><b>${esc(n)}</b> <span>${juz?(SES?.pom?.includes(i)?'pominięte':'zrobione'):esc(stepInfo(r))}</span></div>${juz?'':`<small class="czas">${minut(plan,i)} min</small>`}</li>`; }).join('')}</ol>
     <div class="arkusz">
       <div class="dzis"><h1>${gotowe?'Dziś zrobione':'Dziś'}</h1><span>${S.days[today()]||0} z ${S.goal}${streak()?`, seria ${ileCzego(streak(),['dzień','dni','dni'])}`:''}</span></div>
       <div class="rusz"><button class="btn primary big" id="start">${SES?'Kontynuuj':gotowe?'Jeszcze raz':'Zaczynamy'}</button>

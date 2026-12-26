@@ -131,8 +131,9 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
     assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.js("document.querySelector('.logo').textContent")
-    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','egzamin','dodaj','gramatyka','ucz']
-    app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='egzamin'
+    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','slowka','dodaj','gramatyka','ucz']
+    app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='sghstart'
+    app.go('sghstart'); app.click('#zestaw'); assert app.page.locator('#zlos a.tile').count()==3; app.js("delete S.zestaw; save()")
     app.go('ucz'); assert app.page.locator('#view a.tile[href="#/mow"]').count()==1; app.go('sghstart')
     assert app.page.locator('#lvseg').count()==0
     assert app.page.locator('#view a.ptile').count()==3
@@ -219,7 +220,7 @@ def powtorka_dzialu(new):
     pl = app.text('#box .prompt')
     de = app.js(f"chapterDrill.TYPES.uloz.from('przypadki').find(x=>x.pl==={json.dumps(pl)}).de.replace(/\\*\\*/g,'')")
     for w in de.rstrip('.!?').split():
-        app.page.locator('[data-a]').filter(has_text=w).evaluate_all("(els,w)=>els.find(e=>e.textContent===w).click()", w)
+        app.page.locator('[data-a]').evaluate_all("(els,w)=>els.find(e=>e.textContent.toLowerCase()===w.toLowerCase()).click()", w)
     app.click('#go'); assert 'Dobrze' in app.text('#fb')
 
 
@@ -246,7 +247,7 @@ def historia(new):
 @scenario
 def sluch_i_mowa(new):
     app = new()
-    app.go('dyktando'); app.page.locator('#ti').fill('Ich'); app.click('#go'); assert app.page.locator('#fb').count()==1
+    app.go('dyktando'); app.page.locator('[data-luka]').first.fill('Ich'); app.click('#go'); assert app.page.locator('#fb').count()==1
     app.go('rozumienie'); assert app.page.locator('a[href^="#/rozumienie/"]').count()==17
     app.go('rozumienie/wg'); assert app.page.locator('[data-o]').count()==3
     for tab in ('wymowa','shadow','pytania'):
@@ -358,7 +359,7 @@ def lupa_i_powrot(new):
     """lupa pokazuje też słownik i dodaje z niego; „wróć” i wstecz wracają w to samo miejsce, zakładka na górę"""
     app = new(); slowniki(app); app.js('PACZKA_PELNA()'); P = app.page; app.go('szukaj'); P.fill('#q', 'wiewiorka')
     P.wait_for_selector('[data-dod]'); assert 'das Eichhörnchen' in app.text('#res'); app.click('[data-dod="0"]'); assert app.js("S.custom.length") == 1
-    P.fill('#q', 'pies'); assert app.text('#res li:nth-child(2) b') == 'der Hund', app.text('#res li:nth-child(2)')
+    P.fill('#q', 'pies'); assert app.text('#res li.naj b') == 'der Hund', app.text('#res li.naj')
     app.go('gramatyka'); app.js('scrollTo(0,500)'); app.js("document.querySelector('#toc a[href=\"#/gramatyka/bierna\"]').click()"); P.wait_for_selector('.komp'); assert app.js('scrollY') == 0
     app.js('scrollTo(0,300)'); app.js("document.querySelector('.drill a[href$=\"/powtorka/wybor\"]').click()"); P.wait_for_selector('#box'); P.go_back(); P.wait_for_selector('.komp'); P.wait_for_timeout(50); assert app.js('scrollY') == 300
     app.js("document.querySelector('.ph .back').click()"); P.wait_for_selector('#toc'); P.wait_for_timeout(50); assert app.js('scrollY') == 500
@@ -395,9 +396,9 @@ def przebieg_zadan(new):
     app.js("S.odrazu=true"); app.go('start'); app.go('gramatyka/partykuly/sprawdzian'); odp(True); assert P.locator('.fb.idzie').count() == 1; P.wait_for_function(f"document.querySelector('.cnt').textContent==='2 z {n}'")
     odp(True); P.wait_for_timeout(120); P.mouse.click(200, 60); P.wait_for_timeout(1900); assert app.text('.cnt') == f'2 z {n}'; nast()
     odp(False); P.wait_for_timeout(1900); assert P.locator('#fb').count() == 1, 'po błędzie czeka'
-    # puste pole
-    app.go('gramatyka/szyk/powtorka/wpisz'); assert app.text('#go') == 'Nie wiem'; P.keyboard.press('Enter'); P.wait_for_timeout(50); assert P.locator('#fb').count() == 0
-    P.fill('#ti', 'x'); assert app.text('#go') == 'Sprawdź'; P.fill('#ti', ''); app.click('#go'); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
+    # puste pole: „Sprawdź” blade, „Nie wiem” małym napisem pod spodem
+    app.go('gramatyka/szyk/powtorka/wpisz'); assert app.text('#go') == 'Sprawdź' and 'blady' in P.get_attribute('#go', 'class'); P.keyboard.press('Enter'); app.click('#go'); P.wait_for_timeout(50); assert P.locator('#fb').count() == 0
+    P.fill('#ti', 'x'); assert 'blady' not in P.get_attribute('#go', 'class') and P.locator('.niewiem').is_hidden(); P.fill('#ti', ''); app.click('.niewiem'); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
     assert app.js("[slownie('764'),slownie('101'),slownie('30'),slownie('21')]") == ['siebenhundertvierundsechzig', 'einhunderteins', 'dreißig', 'einundzwanzig']
 
 @scenario

@@ -3,7 +3,8 @@
 
 /* ---------- porównywanie odpowiedzi ---------- */
 const fold = s => s.toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss').replace(/[ąćęłńóśźż]/g,c=>'acelnoszz'['ąćęłńóśźż'.indexOf(c)]); /* do szukania: bez umlautów i bez polskich ogonków */
-const tokens = s => s.replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
+const apo = s => String(s).replace(/[’‘ʼ´`]/g,"'"); /* iPhone wstawia zakrzywiony apostrof */
+const tokens = s => apo(s).replace(/\([^)]*\)/g,' ').replace(/[.,!?;:„“"…()\[\]–—-]/g,' ').split(/\s+/).filter(Boolean);
 /* do oceny: ae = ä, ss = ß, ale brak umlautu i brak końcówki to różnica (fold jest tylko do szukania: zlewa „neue” z „neu”) */
 const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
 const bezUml = s => s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
@@ -56,7 +57,14 @@ function diff(user, model){
   const list=(t,f)=>b.map((w,j)=>type[j]===t?f(w,j):null).filter(Boolean).join(', ');
   const notes=far?'':[['miss','Brakuje',w=>esc(w)],['fix','Zła końcówka',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['uml','Umlaut',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['ord','Zły szyk',w=>esc(w)]]
     .map(([t,name,f])=>{ const l=list(t,f); return l&&`${name}: ${l}`; }).filter(Boolean).join('<br>');
-  return {you, good, notes, far, score: m? L[0][0]/Math.max(m,n) : 0};
+  /* jedno zdanie: to, co było źle, na oczach przechodzi w dobre */
+  const uzyte=new Set(was.filter(Boolean)); let n2=0;
+  const morf=far?'':String(model).split(/(\([^)]*\)|[^\s.,!?;:„“"…()\[\]–—-]+)/).map((part,x)=>{
+    if(!(x%2)||part[0]==='(') return esc(part);
+    const t=type[n2], u=was[n2]; n2++;
+    return !t?esc(part):t==='miss'||t==='ord'?`<span class="morf ${t}"><b>${esc(part)}</b></span>`:`<span class="morf"><s>${esc(u)}</s> <b>${esc(part)}</b></span>`;
+  }).join('');
+  return {you, good, morf, notes, far, score: m? L[0][0]/Math.max(m,n) : 0};
 }
 const closest = (user, models) => models.map(m=>({m,...diff(user,m)})).sort((x,y)=>y.score-x.score)[0];
 

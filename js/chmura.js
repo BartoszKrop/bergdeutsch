@@ -89,14 +89,9 @@ const CHMURA=(()=>{
     try{ localStorage.setItem(p.key,JSON.stringify(n)); }catch(e){ throw blad('miejsce'); }
   }
   function wstaw(m){ /* w trakcie używania apki: podmiana w miejscu, te same obiekty słówek */
-    const stare=new Map(S.custom.map(w=>[w.id,w]));
-    m={...m,custom:(m.custom||[]).map(w=>{ const o=stare.get(w.id); if(!o) return w; Object.keys(o).forEach(k=>delete o[k]); return Object.assign(o,w); })};
-    Object.keys(S).forEach(k=>{ if(!(k in m)&&!LOKALNE.includes(k)) delete S[k]; });
-    Object.assign(S,m);
-    const teraz=new Set(S.custom.map(w=>w.id));
-    stare.forEach((w,id)=>{ if(!teraz.has(id)) delete BY_ID[id]; });
-    S.custom.forEach(w=>{ if(!stare.has(w.id)) indexWord(w); BY_ID[w.id]=w; });
-    try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ throw blad('miejsce'); }
+    const n={...m}; LOKALNE.forEach(k=>{ if(S[k]!==undefined) n[k]=S[k]; else delete n[k]; });
+    podmien(n);
+    try{ zapisz(); }catch(e){ throw blad('miejsce'); }
     if(/^(#\/start)?$/.test(location.hash)) route(); else updateChrome();
   }
   async function jeden(p,start){
