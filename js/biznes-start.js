@@ -15,7 +15,7 @@ function sghHome(){
     ['slucha','Słuchanie','Nagranie i pytania, nagrania z egzaminów']];
   /* sam tytuł i spis: bez planu, celu i serii */
   view.innerHTML=`<header class="ph"><h1>${esc(f.name)}</h1><p>Niemiecki biznesowy, egzamin SGH</p></header>
-    <h2 class="sec">Egzamin</h2><div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}</div>
+    <h2 class="sec">Egzamin</h2><button type="button" class="btn primary wide" id="zestaw">Losuj zestaw egzaminacyjny</button><div id="zlos">${zestawHTML(lv)}</div><div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}</div>
     <h2 class="sec">Materiał</h2>`+
     grid(tile('#/slowka','Słówka biznesowe','Fiszki i powtórki')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+tile('#/gramatyka','Gramatyka','Zasady i zadania do każdego działu')+(lv==='mgr'?
       tile(`#/${b}/slowka`,'Słówka magisterskie','Fiszki z przykładami')+tile(`#/${b}/zdania`,'Zdania z lukami',M.sentences.length+' zdań')+
@@ -23,6 +23,9 @@ function sghHome(){
       tile(`#/${b}/teksty`,'Teksty z pliku','Wczytaj własne teksty z lukami'):''))+
     `<details class="card"><summary>Jak wygląda egzamin</summary><p>${esc(f.note)}</p>${table('Pisemny',f.written)}${table('Ustny',f.oral)}<p class="muted">Według <a href="${E.source}" target="_blank" rel="noopener">zasad SGH na 2025/26</a>. Przed egzaminem sprawdź aktualne.</p></details><button class="btn wide" id="modeback">Wróć do niemieckiego codziennego</button>`;
 }
+/* @@ZESTAW-EGZAMINU: luki, pismo i temat ustny wylosowane razem */
+const zestawHTML=lv=>S.zestaw?.lv===lv?`<h2 class="sec">Twój zestaw</h2><div class="list">${S.zestaw.r.map((h,i)=>tile('#/'+h,['Luki w tekście','Pismo','Temat ustny'][i],'wylosowane')).join('')}</div>`:'';
+document.addEventListener('click',e=>{ if(!e.target.closest?.('#zestaw')) return; const lv=sghLv(); S.zestaw={lv,r:['luki','pisma','tematy'].map(k=>drawOne(lv,k))}; save(); $('#zlos').innerHTML=zestawHTML(lv); });
 /* kategoria otwiera listę przykładów; losowanie jest przyciskiem na tej liście, nigdy od razu po wejściu */
 function sghCzesci(){
   const lv=sghLv(), b=`biznes/${lv}`, r=(k,t,d)=>[`${b}/${k}`,t,d];

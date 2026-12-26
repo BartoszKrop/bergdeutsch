@@ -131,8 +131,9 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
     assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.js("document.querySelector('.logo').textContent")
-    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','egzamin','dodaj','gramatyka','ucz']
-    app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='egzamin'
+    assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','slowka','dodaj','gramatyka','ucz']
+    app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='sghstart'
+    app.go('sghstart'); app.click('#zestaw'); assert app.page.locator('#zlos a.tile').count()==3; app.js("delete S.zestaw; save()")
     app.go('ucz'); assert app.page.locator('#view a.tile[href="#/mow"]').count()==1; app.go('sghstart')
     assert app.page.locator('#lvseg').count()==0
     assert app.page.locator('#view a.ptile').count()==3

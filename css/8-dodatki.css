@@ -211,3 +211,11 @@ body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
 #talia.gesta li[data-zn]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--line);align-self:center}
 #talia.gesta li[data-zn="0"]::before{background:var(--bad)}#talia.gesta li[data-zn="1"]::before{background:var(--warm)}#talia.gesta li[data-zn="2"]::before{background:var(--ok)}
 #talia[data-zas=pl] li:not(.odk) .wpl,#talia[data-zas=de] li:not(.odk) b{background:var(--line);color:transparent!important;border-radius:6px}
+
+/* @@CSS-ZWROTY */
+.zwroty{list-style:none;padding:0;display:grid;gap:6px;text-align:left}.zwroty button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:4px 12px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit}
+.zwroty small{color:var(--mut)}.zwroty button[aria-pressed=true]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.zwroty button[aria-pressed=true] span::before{content:"✓ "}
+.podsum{list-style:none;padding:0;text-align:left}
+.lbar .seg{flex-basis:100%;flex-wrap:nowrap}.lbar .seg button{font-size:.82rem;white-space:nowrap;padding-left:6px;padding-right:6px}
+.luki input{height:44px;min-height:44px;padding:0 8px;vertical-align:middle;font-size:1.15rem}
+.zwroty{grid-template-columns:minmax(0,1fr)}.zwroty button{flex-wrap:wrap;min-width:0;white-space:normal}

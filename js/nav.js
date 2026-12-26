@@ -49,11 +49,11 @@
       wyniki:'Wykres słówek, seria i ranking', tydzien:'Podsumowanie i cel', plan:'Cele na 1 lutego', wiecej:'Kopia, profile, motyw'}}
   };
   // tryb nauki: zakładki zależą od wyboru „Ogólny niemiecki” albo „SGH”
-  const TABS_BY={ogolny:['start','ucz','dodaj','gramatyka','gry'], sgh:['sghstart','egzamin','dodaj','gramatyka','ucz']};
+  const TABS_BY={ogolny:['start','ucz','dodaj','gramatyka','gry'], sgh:['sghstart','slowka','dodaj','gramatyka','ucz']};
   const tabs=()=>TABS_BY[S.mode==='sgh'?'sgh':'ogolny'];
-  /* „Mów” leży w „Ucz się”, części egzaminu w „Egzamin” */
+  /* „Mów” leży w „Ucz się”, części egzaminu na Starcie trybu SGH */
   const EGZ=['ustna','pisemna','slucha'], wMow=id=>id==='mow'||id in GROUPS.mow.items;
-  const groupOf=id=>tabs().includes(id)?id:EGZ.includes(id)?'egzamin':wMow(id)?'ucz':tabs().find(t=>GROUPS[t]?.items[id]) || id;
+  const groupOf=id=>tabs().includes(id)?id:EGZ.includes(id)||id==='egzamin'?'sghstart':wMow(id)?'ucz':tabs().find(t=>GROUPS[t]?.items[id]) || id;
   // pozycja, która w tym trybie jest osobną zakładką, nie powtarza się w grupie
   const itemsOf=g=>Object.entries(GROUPS[g].items).filter(([id])=>!tabs().includes(id)&&!(S.mode==='sgh'&&['wyniki','tydzien','plan','artykuly'].includes(id)));
 

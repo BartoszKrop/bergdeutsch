@@ -162,7 +162,8 @@ def wroc_wszedzie(new):
             assert app.page.locator('#view .ph .back').count() == 1, (mode, name)
         app.go('sytuacje'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/mow'
         app.go('dialogi/wg'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/sytuacje/mieszkanie'
-        app.go('slowka'); assert app.js("document.querySelector('.back').getAttribute('href')") == '#/ucz'
+        app.go('slowka')
+        if mode=='ogolny': assert app.js("document.querySelector('.back').getAttribute('href')") == '#/ucz'
 
 
 @scenario

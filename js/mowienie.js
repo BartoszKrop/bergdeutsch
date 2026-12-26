@@ -25,33 +25,57 @@ const vSim=id=>{
 
 /* ====== mówienie z nagrywaniem ====== */
 let timer=null;
+/* @@MOWIENIE-ZWROTY: pięć zwrotów do odhaczenia i podsumowanie po nagraniu (nic nie jest zapisywane) */
+const ZWROTY=[['Meiner Meinung nach','Moim zdaniem'],['Zum Beispiel','Na przykład'],['Einerseits … andererseits','Z jednej strony … z drugiej'],['Das hängt davon ab','To zależy'],['Zusammenfassend','Podsumowując']];
+const RUNDY=[90,60,40];
+/* najdłuższa cisza w nagraniu, w sekundach; null, gdy przeglądarka nie umie go odczytać */
+async function najdluzszaPauza(blob){
+  try{ const C=window.AudioContext||window.webkitAudioContext, c=new C(), a=await c.decodeAudioData(await blob.arrayBuffer()), d=a.getChannelData(0), n=Math.round(a.sampleRate/10), g=[];
+    for(let i=0;i+n<=d.length;i+=n){ let s=0; for(let j=i;j<i+n;j+=8) s+=d[j]*d[j]; g.push(Math.sqrt(s/(n/8))); }
+    c.close(); if(!g.length) return null; const prog=[...g].sort((x,y)=>x-y)[Math.floor(g.length*.95)]*.15; let max=0,ile=0;
+    g.forEach(v=>{ ile=v<prog?ile+1:0; max=Math.max(max,ile); }); return max/10; }catch(e){ return null; }
+}
+function podsumowanie(tekst,uzyte){
+  const sl=tekst.split(/\s+/).filter(Boolean), m=' '+fold(tekst.replace(/[.,!?]/g,''))+' ';
+  const moje=S.custom.filter(w=>w.de&&m.includes(' '+fold(w.de.replace(/^(der|die|das|sich) /,''))+' ')).map(w=>w.de);
+  return `<ul class="podsum"><li>Zwroty: <b>${uzyte} z ${ZWROTY.length}</b></li>${sl.length?`<li>Słowa: <b>${sl.length}</b>, różnych ${new Set(sl.map(x=>x.toLowerCase())).size}</li><li>Twoje słówka w użyciu: <b>${moje.length?moje.slice(0,6).map(esc).join(', '):'żadne'}</b></li>`:''}<li id="pauza" hidden></li></ul>`;
+}
 /* głosu nie zapisujemy nigdzie: nagranie jest tylko w pamięci i znika przy wyjściu (MIK.porzuc). Dawne wersje trzymały monologi w tej bazie, więc ją kasujemy. */
 try{ indexedDB.deleteDatabase('bergdeutsch-nagrania'); }catch(e){}
 function stopMedia(){ clearInterval(timer); MIK.porzuc(); }
 const vTalk=()=>{
-  const topics=lines(TOPICS); let t=topics[Math.floor(Math.random()*topics.length)], len=60;
+  const topics=lines(TOPICS); let t=topics[Math.floor(Math.random()*topics.length)], len=60, runda=0;
+  const sek=()=>len==='r'?RUNDY[runda]:len, zegar=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const draw=()=>{
     stopMedia();
     view.innerHTML=head('Mówienie','Mów cały czas, nawet z błędami.')+`
     <div class="card center"><p class="prompt">${esc(t[0])}</p><p class="muted">Na start: ${esc(t[1])}</p>
-    <div class="seg">${[60,120,180].map(s=>`<button data-len="${s}" class="${s===len?'on':''}">${s/60} min</button>`).join('')}</div>
-    <p class="clock" id="clock">${len/60}:00</p>
+    <div class="seg">${[60,120,180].map(s=>`<button data-len="${s}" class="${s===len?'on':''}">${s/60} min</button>`).join('')}<button data-len="r" class="${len==='r'?'on':''}">3 rundy</button></div>
+    ${len==='r'?`<p class="muted">Runda ${runda+1} z 3: ten sam temat, coraz krócej (90, 60, 40 s).</p>`:''}
+    <ul class="zwroty" aria-label="Użyj tych zwrotów">${ZWROTY.map(([de,pl],i)=>`<li><button type="button" data-zw="${i}" aria-pressed="false"><span lang="de">${de}</span><small>${pl}</small></button></li>`).join('')}</ul>
+    <p class="clock" id="clock">${zegar(sek())}</p>
     <div class="row center"><button class="btn primary" id="rec">● Start</button><button class="btn" id="other">Inny temat</button></div>
     <div id="out"></div></div>`;
-    $$('[data-len]').forEach(b=>b.onclick=()=>{len=+b.dataset.len;draw();});
-    $('#other').onclick=()=>{t=topics[Math.floor(Math.random()*topics.length)];draw();};
+    $$('[data-len]').forEach(b=>b.onclick=()=>{len=b.dataset.len==='r'?'r':+b.dataset.len;runda=0;draw();});
+    $$('[data-zw]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+    $('#other').onclick=()=>{runda=0;t=topics[Math.floor(Math.random()*topics.length)];draw();};
     $('#rec').onclick=start;
   };
   const start=async()=>{
     const btn=$('#rec'), out=$('#out'); let nagrywa=false;
     stopMedia(); out.innerHTML=''; btn.disabled=true;
+    let tekst=''; const uzyj=()=>$$('[data-zw][aria-pressed=true]').length;
+    /* rozpoznawanie obok nagrywania działa na komputerze; na telefonie zwroty odhacza się dotknięciem */
+    if(SR&&!/Android|iPhone|iPad/.test(navigator.userAgent)) MIK.listen(x=>{ tekst+=' '+x; const m=fold(tekst); ZWROTY.forEach(([de],i)=>{ if(de.split(' … ').every(c=>m.includes(fold(c)))) $(`[data-zw="${i}"]`)?.setAttribute('aria-pressed','true'); }); },{btn:null,dlugo:true});
     /* po nagraniu można od razu nagrać jeszcze raz, bez zmiany tematu */
-    const gotowe=html=>{ clearInterval(timer); if(!btn.isConnected) return; out.innerHTML=html+'<button class="btn primary" id="ok">Zaliczone</button>'; btn.textContent='● Jeszcze raz'; btn.disabled=false; btn.onclick=start;
+    const gotowe=html=>{ clearInterval(timer); if(!btn.isConnected) return; MIK.stop(); out.innerHTML=html+podsumowanie(tekst,uzyj())+(len==='r'&&runda<2?`<button class="btn" id="runda">Runda ${runda+2}: ${RUNDY[runda+1]} s</button>`:'')+'<button class="btn primary" id="ok">Zaliczone</button>'; btn.textContent='● Jeszcze raz';
+      if($('#runda')) $('#runda').onclick=()=>{ runda++; draw(); }; btn.disabled=false; btn.onclick=start;
       $('#ok').onclick=()=>{ track(5); SES?sessionNext():draw(); }; };
     try{ nagrywa=await MIK.nagraj(blob=>{ if(!btn.isConnected) return; if(!blob.size) return gotowe('<p class="note">Nagranie jest puste. Spróbuj jeszcze raz.</p>');
-      gotowe(MIK.audio(blob)+'<p class="muted">Nagranie nie jest nigdzie zapisywane. Zniknie, gdy stąd wyjdziesz.</p>'); }); if(!nagrywa) return; }
+      gotowe(MIK.audio(blob)+'<p class="muted">Nagranie nie jest nigdzie zapisywane. Zniknie, gdy stąd wyjdziesz.</p>');
+      najdluzszaPauza(blob).then(p=>{ const li=$('#pauza'); if(li&&p!=null){ li.hidden=false; li.innerHTML=`Najdłuższa przerwa: <b>${p.toFixed(1).replace('.',',')} s</b>`; } }); },true); if(!nagrywa) return; }
     catch(e){ if(!btn.isConnected) return; out.innerHTML=`<p class="note">${MIK.blad(e)} Licznik i tak działa.</p>`; }
-    let left=len; const licz=()=>{ const c=$('#clock'); if(c) c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); return c; };
+    let left=sek(); const licz=()=>{ const c=$('#clock'); if(c) c.textContent=zegar(left); return c; };
     licz(); btn.disabled=false; btn.textContent='■ Stop';
     const finish=()=>{ clearInterval(timer); btn.disabled=true; nagrywa?MIK.zakoncz():gotowe(''); };
     btn.onclick=finish;
