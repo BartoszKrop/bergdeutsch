@@ -30,8 +30,13 @@ function odRazu(fb,ms,dalej){
   /* puszczenie palca po samej odpowiedzi nie zatrzymuje, dopiero następne dotknięcie */
   setTimeout(()=>document.addEventListener('pointerdown',stop,true),50);
 }
-/* @@NIE-WIEM: puste pole: przycisk mówi „Nie wiem”, a przypadkowy Enter nic nie robi */
-function nieWiem(t,b){ if(!t||!b) return; const f=()=>{ if(!t.disabled) b.textContent=t.value.trim()?'Sprawdź':'Nie wiem'; }; t.addEventListener('input',f); f();
+/* @@NIE-WIEM: puste pole: „Sprawdź” jest blade i nic nie robi, przypadkowy Enter też; poddanie się to mały napis pod spodem */
+function nieWiem(t,b){ if(!t||!b) return;
+  const l=document.createElement('button'); l.type='button'; l.className='linklike niewiem'; l.textContent='Nie wiem'; (b.closest('.row')||b).after(l);
+  let poddaje=false;
+  const f=()=>{ const pusto=!t.value.trim(); b.classList.toggle('blady',pusto&&!t.disabled); l.hidden=!pusto||t.disabled; }; t.addEventListener('input',f); f();
+  b.addEventListener('click',e=>{ if(!t.value.trim()&&!poddaje){ e.stopImmediatePropagation(); e.preventDefault(); t.focus(); } else setTimeout(f,0); },true);
+  l.onmousedown=e=>e.preventDefault(); l.onclick=()=>{ poddaje=true; b.click(); poddaje=false; l.hidden=true; };
   t.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!t.value.trim()){ e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); } },true); }
 /* przełącznik Prościej (wybór, klocki) / Trudniej (wpisz sam) / Całe zdanie; zapamiętany w S.hard i S.full.
    „Całe zdanie” jest tylko tam, gdzie host ma data-cale (ćwiczenie z luką w zdaniu) */

@@ -57,7 +57,14 @@ function diff(user, model){
   const list=(t,f)=>b.map((w,j)=>type[j]===t?f(w,j):null).filter(Boolean).join(', ');
   const notes=far?'':[['miss','Brakuje',w=>esc(w)],['fix','Zła końcówka',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['uml','Umlaut',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['ord','Zły szyk',w=>esc(w)]]
     .map(([t,name,f])=>{ const l=list(t,f); return l&&`${name}: ${l}`; }).filter(Boolean).join('<br>');
-  return {you, good, notes, far, score: m? L[0][0]/Math.max(m,n) : 0};
+  /* jedno zdanie: to, co było źle, na oczach przechodzi w dobre */
+  const uzyte=new Set(was.filter(Boolean)); let n2=0;
+  const morf=far?'':String(model).split(/(\([^)]*\)|[^\s.,!?;:„“"…()\[\]–—-]+)/).map((part,x)=>{
+    if(!(x%2)||part[0]==='(') return esc(part);
+    const t=type[n2], u=was[n2]; n2++;
+    return !t?esc(part):t==='miss'||t==='ord'?`<span class="morf ${t}"><b>${esc(part)}</b></span>`:`<span class="morf"><s>${esc(u)}</s> <b>${esc(part)}</b></span>`;
+  }).join('');
+  return {you, good, morf, notes, far, score: m? L[0][0]/Math.max(m,n) : 0};
 }
 const closest = (user, models) => models.map(m=>({m,...diff(user,m)})).sort((x,y)=>y.score-x.score)[0];
 

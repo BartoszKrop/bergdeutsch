@@ -395,9 +395,9 @@ def przebieg_zadan(new):
     app.js("S.odrazu=true"); app.go('start'); app.go('gramatyka/partykuly/sprawdzian'); odp(True); assert P.locator('.fb.idzie').count() == 1; P.wait_for_function(f"document.querySelector('.cnt').textContent==='2 z {n}'")
     odp(True); P.wait_for_timeout(120); P.mouse.click(200, 60); P.wait_for_timeout(1900); assert app.text('.cnt') == f'2 z {n}'; nast()
     odp(False); P.wait_for_timeout(1900); assert P.locator('#fb').count() == 1, 'po błędzie czeka'
-    # puste pole
-    app.go('gramatyka/szyk/powtorka/wpisz'); assert app.text('#go') == 'Nie wiem'; P.keyboard.press('Enter'); P.wait_for_timeout(50); assert P.locator('#fb').count() == 0
-    P.fill('#ti', 'x'); assert app.text('#go') == 'Sprawdź'; P.fill('#ti', ''); app.click('#go'); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
+    # puste pole: „Sprawdź” blade, „Nie wiem” małym napisem pod spodem
+    app.go('gramatyka/szyk/powtorka/wpisz'); assert app.text('#go') == 'Sprawdź' and 'blady' in P.get_attribute('#go', 'class'); P.keyboard.press('Enter'); app.click('#go'); P.wait_for_timeout(50); assert P.locator('#fb').count() == 0
+    P.fill('#ti', 'x'); assert 'blady' not in P.get_attribute('#go', 'class') and P.locator('.niewiem').is_hidden(); P.fill('#ti', ''); app.click('.niewiem'); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
     assert app.js("[slownie('764'),slownie('101'),slownie('30'),slownie('21')]") == ['siebenhundertvierundsechzig', 'einhunderteins', 'dreißig', 'einundzwanzig']
 
 @scenario

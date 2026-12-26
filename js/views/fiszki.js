@@ -73,7 +73,7 @@ const vFiszki=(src='due')=>{
     view.innerHTML=glowa()+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       ${shown?'':`<p class="muted pyt">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p>`}<div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>${shown?'':znasz(w)}
-      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}
+      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}${drugieSlowo(w)}
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:''}
     </div>
     ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
@@ -83,14 +83,15 @@ const vFiszki=(src='due')=>{
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown) odslon(); };
     const po=$('#pokaz'); if(po) po.onclick=odslon;
-    swipe(f,()=>true,(right,dx)=>grade(right?2:0,dx));
+    swipe(f,()=>true,(right,dx)=>grade(right?2:0,dx),()=>shown&&grade(1));
+    if(shown&&(S.gesty||0)<5) f.insertAdjacentHTML('beforeend','<span class="gest gl" aria-hidden="true">← Nie wiem</span><span class="gest gg" aria-hidden="true">↑ Trudne</span><span class="gest gp" aria-hidden="true">Wiem →</span>');
     $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
     const u=$('#undo'); if(u) u.onclick=takeBack;
   };
   const write=w=>{
     view.innerHTML=glowa()+`
     <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
-    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button><button class="btn" id="dunno">Nie wiem</button></div><p class="note" id="syn" role="status"></p></div>`;
+    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary blady" id="go">Sprawdź</button></div><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><p class="note" id="syn" role="status"></p></div>`;
     menuDziala(w); if(rev) readSide(w); /* tylko polska strona, niemiecka byłaby odpowiedzią */
     const t=$('#ti'); t.focus(); let pytany=false;
     const check=val=>{
@@ -102,26 +103,28 @@ const vFiszki=(src='due')=>{
       panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${state===true?malaNota(val,[w.de,w.de.replace(/^sich /,'')]):''}${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
         onNext:()=>{ undo=null; mark(w,state?2:0); i++; shown=false; draw(); }});
     };
-    $('#go').onclick=()=>check(t.value); $('#dunno').onclick=()=>check('');
+    $('#go').onclick=()=>{ if(t.value.trim()) check(t.value); else t.focus(); }; $('#dunno').onclick=()=>check(''); $('#dunno').onmousedown=e=>e.preventDefault();
+    t.oninput=()=>{ const p=!t.value.trim(); $('#go').classList.toggle('blady',p); $('#dunno').hidden=!p; };
     t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); if(t.value.trim()) check(t.value); } };
   };
   const grade=(g,dx)=>{
     const w=q[i], stara=RUCH.kopia($('#flash'));
     undo={state:snapshot(w.id), i, zle:[...zle], missed:[...missed]};
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
-    emit('answer',g>0); mark(w,g); i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
+    S.gesty=(S.gesty||0)+1; emit('answer',g>0); mark(w,g); i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
   keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });
   draw();
 };
 
 /* ---------- przesunięcie fiszki palcem ---------- */
-function swipe(el,ready,act){
-  let x0=null, dx=0;
-  el.onpointerdown=e=>{ if(!ready() || e.target.closest('button,.w')) return; x0=e.clientX; dx=0; el.setPointerCapture?.(e.pointerId); };
-  el.onpointermove=e=>{ if(x0===null) return; dx=e.clientX-x0; const a=Math.min(.35,Math.abs(dx)/300);
-    el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`; el.style.boxShadow=`inset 0 0 0 100vmax ${dx>0?`rgba(20,128,74,${a})`:`rgba(192,43,60,${a})`}`; };
-  el.onpointerup=el.onpointercancel=e=>{ if(x0===null) return; x0=null; const z=el.style.transform; el.style.transform=el.style.boxShadow=''; if(e.type==='pointerup'&&Math.abs(dx)>90) act(dx>0,dx); else if(z) RUCH.graj(el,[{transform:z},{transform:'none'}],280,{easing:'cubic-bezier(.3,1.5,.5,1)'}); };
+function swipe(el,ready,act,gora){
+  let x0=null, y0=0, dx=0, dy=0;
+  el.onpointerdown=e=>{ if(!ready() || e.target.closest('button,.w')) return; x0=e.clientX; y0=e.clientY; dx=dy=0; el.setPointerCapture?.(e.pointerId); };
+  el.onpointermove=e=>{ if(x0===null) return; dx=e.clientX-x0; dy=e.clientY-y0; const wGore=gora&&dy<0&&-dy>Math.abs(dx), a=Math.min(.35,Math.abs(wGore?dy:dx)/300);
+    el.style.transform=wGore?`translateY(${dy}px)`:`translateX(${dx}px) rotate(${dx/30}deg)`; el.style.boxShadow=`inset 0 0 0 100vmax ${wGore?`rgba(188,76,10,${a})`:dx>0?`rgba(20,128,74,${a})`:`rgba(192,43,60,${a})`}`; };
+  el.onpointerup=el.onpointercancel=e=>{ if(x0===null) return; x0=null; const z=el.style.transform; el.style.transform=el.style.boxShadow=''; const ok=e.type==='pointerup';
+    if(ok&&gora&&dy<-90&&-dy>Math.abs(dx)) gora(); else if(ok&&Math.abs(dx)>90) act(dx>0,dx); else if(z) RUCH.graj(el,[{transform:z},{transform:'none'}],280,{easing:'cubic-bezier(.3,1.5,.5,1)'}); };
 }
 
 /* ---------- cofnięcie oceny: stan sprzed odpowiedzi ---------- */

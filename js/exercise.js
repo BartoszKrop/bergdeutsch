@@ -76,7 +76,7 @@ function panelFb({state, html='', buttons, onNext, into}){
 }
 
 /* ---------- wzorzec po błędzie: najpierw czysty model z głośnikiem, pod nim mniejszą czcionką odpowiedź ---------- */
-const modelHTML=(r,val,m)=>(r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${r.good} ${say(m)}</p>${r.notes?`<p class="why">${r.notes}</p>`:''}`)+
+const modelHTML=(r,val,m)=>(r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${r.morf||r.good} ${say(m)}</p>${r.notes?`<p class="why">${r.notes}</p>`:''}`)+
   `<p class="you"><small>Twoja odpowiedź</small>${val.trim()?r.you:'—'}</p>`;
 
 /* @@WIELKA-LITERA: zaliczamy, ale mówimy, które rzeczowniki napisano małą (Haus, nie haus) */

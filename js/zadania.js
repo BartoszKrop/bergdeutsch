@@ -31,7 +31,7 @@ const EX={
     const items=pick(deck,w=>/^(der|die|das) /.test(w.de),12);
     quizRun({title:'Rodzajniki',back:'cwicz',items,render:(box,w,end)=>{
       const [art,...r]=w.de.split(' ');
-      choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ if(!ok) rate(w.id,0,true); else if(S.artq) delete S.artq[w.id]; end(ok,`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
+      choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ if(!ok) rate(w.id,0,true); else if(S.artq) delete S.artq[w.id]; end(ok,koncowkaRodzaju(w.de)||`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
     }});
   }},
   pary:{n:'Pary',d:'połącz słówka na czas',run:deck=>{
