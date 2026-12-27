@@ -1,0 +1,141 @@
+"""Scenariusze: gry online poza pojedynkiem (warianty, kto pierwszy, bomba, kategorie, tabu) na udawanej bazie."""
+from apka import *
+from t6_chmura_reszta import Baza, dwoje
+
+
+def pokoj(a, b, gra, tryb=None):
+    a.go(f'razem/nowy/{gra}')
+    if tryb is not None:
+        a.click(f'.seg [data-v="{tryb}"]')
+    a.click('#rnowy'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
+    b.go(f'razem/{kod}'); b.page.wait_for_selector('.rosoby')
+    return kod
+
+
+def start(a, b):
+    a.page.wait_for_selector('#rstart:not(:disabled)'); a.page.wait_for_selector('.rosoby li:nth-child(2)'); a.click('#rstart')
+
+
+def rozwiaz(x, i):
+    x.page.wait_for_function(f"document.querySelector('.cnt')?.textContent.startsWith('{i+1} z')&&document.querySelector('#box:not(.rkoniec) #rq button:not(:disabled)')", timeout=12000)
+    q = x.js(f'RAZEM.P.dane.p[{i}]')
+    if q.get('t') == 'zd':
+        for w in q['de'].split(' '):
+            x.page.locator(f'#rq [data-w="{w}"]:not(:disabled)').first.click()
+    elif q.get('t') == 'pa':
+        for k in range(6):
+            x.click(f'#rq [data-s="0"][data-i="{k}"]'); x.click(f'#rq [data-s="1"][data-i="{k}"]')
+    elif q.get('t') == 'wi':
+        for c in sorted(set(q['de'][4:].lower())):
+            x.click(f'#rq [data-c="{c}"]')
+    else:
+        x.click(f'#rq [data-k="{q["a"]}"]')
+
+
+@scenario
+def razem_warianty(new):
+    """zdania, pary, wisielec, rodzajniki, liczby i sytuacje: te same zadania na dwóch telefonach, wynik na końcu"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    a.go('razem'); assert a.page.locator('a[href^="#/razem/nowy/"]').count() == 11
+    for gra in ('zdania', 'pary', 'wisielec', 'rodzaj', 'liczby', 'skad'):
+        kod = pokoj(a, b, gra); start(a, b); n = a.js('RAZEM.P.dane.p.length'); assert n >= 3, gra
+        for i in range(n):
+            for x in (a, b):
+                rozwiaz(x, i)
+        for x in (a, b):
+            x.page.wait_for_selector('#rrew', timeout=12000)
+        a.page.wait_for_function(f"document.querySelector('.board').textContent.split('dobrze {n} z {n}').length===3")
+        assert len(baza.pokoje[kod]['gracze']) == 2, gra
+    for x in (a, b):
+        x.go('gry')
+    a.page.wait_for_timeout(1500)
+
+
+@scenario
+def razem_kto_pierwszy(new):
+    """to samo pytanie naraz: punkt dla szybszego, po błędzie druga osoba nadal może trafić"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    kod = pokoj(a, b, 'liczby', 1); start(a, b)
+    n = a.js('RAZEM.P.dane.p.length')
+    for i in range(n):
+        for x in (a, b):
+            x.page.wait_for_function(f"document.querySelector('.ph')?.textContent.includes('Pytanie {i+1} z')&&document.querySelector('#box [data-k]:not(:disabled)')", timeout=15000)
+        k = a.js(f'RAZEM.P.dane.p[{i}].a'); zly = (k + 1) % 4
+        if i % 2:
+            a.click(f'#box [data-k="{zly}"]'); b.click(f'#box [data-k="{k}"]')
+        else:
+            a.click(f'#box [data-k="{k}"]')
+    for x in (a, b):
+        x.page.wait_for_selector('#rrew', timeout=15000)
+    a.page.wait_for_function(f"RAZEM.gracze().every(([,g])=>g.koniec)&&RAZEM.moj().pkt==={(n+1)//2*10}")
+    assert b.js('RAZEM.moj().pkt') == n // 2 * 10
+    for x in (a, b):
+        x.go('gry')
+    a.page.wait_for_timeout(1500)
+
+
+@scenario
+def razem_bomba(new):
+    """bomba: jeden telefon ją trzyma, po dobrej odpowiedzi leci dalej, oba liczą to samo aż do zwycięzcy"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    kod = pokoj(a, b, 'bomba')
+    baza.pokoje[kod]['dane']['l'] = [5000] * 20
+    a.js(f"RAZEM.P.dane.l=Array(20).fill(5000)"); b.js(f"RAZEM.P.dane.l=Array(20).fill(5000)")
+    start(a, b)
+    a.page.wait_for_selector('#box [data-a]', timeout=9000); assert b.page.locator('#box [data-a]').count() == 0 and 'Bombę ma' in b.text('#view')
+    art = a.js("RAZEM.P.dane.s[0][0].slice(0,3)"); a.click(f'#box [data-a="{art}"]')
+    b.page.wait_for_selector('#box [data-a]'); a.page.wait_for_function("document.querySelector('#view').textContent.includes('Bombę ma')")
+    b.page.wait_for_function("document.querySelector('#view').textContent.includes('Tracisz życie')", timeout=9000)
+    a.page.wait_for_function("document.querySelector('#view').textContent.includes('traci życie')")
+    a.page.wait_for_function("document.querySelector('.ph h1')?.textContent==='Wygrywasz'", timeout=40000)
+    b.page.wait_for_function("document.querySelector('.ph h1')?.textContent.startsWith('Wygrywa Ala')")
+    a.page.wait_for_function("RAZEM.moj().koniec", timeout=9000)
+    for x in (a, b):
+        x.go('gry')
+    a.page.wait_for_timeout(1200)
+
+
+@scenario
+def razem_kategorie(new):
+    """kategorie: cudze słowa dopiero po oddaniu, 2 za jedyne, 1 za powtórzone, nieuznane za 0"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    kod = pokoj(a, b, 'kategorie'); start(a, b)
+    for r in range(3):
+        lit = a.js(f'RAZEM.P.dane.r[{r}].l')
+        for x, inne in ((a, 'aaa'), (b, 'bbb')):
+            x.page.wait_for_selector('#kf', timeout=9000)
+            x.page.fill('[data-c="0"]', f'der {lit}gleich'); x.page.fill('[data-c="1"]', lit + inne)
+            if x is b:
+                assert lit + 'aaa' not in b.text('#view')
+            x.click('#kf .primary'); x.page.wait_for_selector('.rpor')
+        a.page.wait_for_function(f"document.querySelector('#view').textContent.includes('{lit}bbb')")
+        if r == 0:
+            a.click('[data-v="0.1.b"]'); b.page.wait_for_function("RAZEM.punktyKategorii(RAZEM.P,0).b[1]===0")
+            assert b.js('RAZEM.punktyKategorii(RAZEM.P,0)') == {'a': [1, 2, 0, 0, 0], 'b': [1, 0, 0, 0, 0]}
+        for x in (a, b):
+            x.click('#kdalej')
+    a.page.wait_for_function("RAZEM.moj().pkt===9"); b.page.wait_for_function("RAZEM.moj().pkt===7")
+    for x in (a, b):
+        x.go('gry')
+    a.page.wait_for_timeout(2800)
+
+
+@scenario
+def razem_tabu(new):
+    """tabu: opis bez zakazanych słów, druga osoba zgaduje pisząc, punkt dla obu"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    pokoj(a, b, 'tabu'); start(a, b)
+    a.page.wait_for_selector('#tf', timeout=9000); b.page.wait_for_selector('#tf', timeout=9000)
+    slowo = a.js('RAZEM.turaTabu(RAZEM.P,RAZEM.sklad(),0).karta[0]'); assert slowo in a.text('#view') and slowo not in b.text('#view')
+    zle = a.js('RAZEM.turaTabu(RAZEM.P,RAZEM.sklad(),0).karta[1].split(",")[0]')
+    a.page.fill('#tf input', f'Das ist {zle}.'); a.click('#tf button'); assert 'Nie wolno' in a.text('body') and not a.js('RAZEM.moj().o0')
+    a.page.fill('#tf input', 'Xyz qqq.'); a.click('#tf button'); b.page.wait_for_selector('#rlog .opis')
+    b.page.fill('#tf input', 'falsch'); b.click('#tf button'); a.page.wait_for_function("document.querySelector('#rlog').textContent.includes('falsch')")
+    b.page.fill('#tf input', slowo.split(' ')[-1].lower()); b.click('#tf button')
+    for x in (a, b):
+        x.page.wait_for_function("document.querySelector('.note[role=status]')?.textContent.includes('dobrze')")
+    assert a.js('RAZEM.turaTabu(RAZEM.P,RAZEM.sklad(),0).c') == 1
+    a.click('#tskip'); a.page.wait_for_function('RAZEM.turaTabu(RAZEM.P,RAZEM.sklad(),0).c===2')
+    for x in (a, b):
+        x.go('gry')
+    a.page.wait_for_timeout(1200)

@@ -30,7 +30,7 @@ const RAZEM=(()=>{
   async function petla(id,my){
     let raz1=true;
     while(my===tok&&tu(id)){
-      await new Promise(r=>setTimeout(r,raz1?150:document.hidden?5000:P?.typ==='pojedynek'?1000:2500)); raz1=false;
+      await new Promise(r=>setTimeout(r,raz1?150:document.hidden?5000:P?.dane.tryb==='kto'||P?.typ==='bomba'?600:P?.typ==='zestaw'||P?.typ==='kategorie'?2500:1000)); raz1=false;
       if(my!==tok||!tu(id)) return; if(document.hidden) continue;
       if(czeka()[id]) await wyslij(id);
       try{ const w=await rpc('pokoj_czytaj',{pokoj:id,znana:P?.rev||0}); siec(true); if(my!==tok) return; if(w.brak) return nieMa(); if(przyjmij(w)) rysuj?.(); }catch(e){ siec(false); }
@@ -57,17 +57,20 @@ const RAZEM=(()=>{
   const adres=id=>location.href.split('#')[0]+'#/razem/'+id;
   /* zaproszenie: kod i link; każdy, kto ma profil w apce, widzi je też na swoim starcie */
   const zapros=()=>`<section class="card center zapros"><p class="muted">Kod pokoju</p><p class="kodp" aria-label="Kod ${P.id.split('').join(' ')}">${esc(P.id)}</p><button class="btn wide" id="rlink">Wyślij zaproszenie</button><p class="muted">Znajomi z apki zobaczą je też u siebie na starcie.</p></section>`;
-  document.addEventListener('click',async e=>{ if(!e.target.closest?.('#rlink')||!P) return; const u=adres(P.id), t=P.typ==='zestaw'?'Zróbmy razem zestaw zadań z niemieckiego':'Pojedynek na niemieckie słówka';
+  document.addEventListener('click',async e=>{ if(!e.target.closest?.('#rlink')||!P) return; const u=adres(P.id), t=P.typ==='zestaw'?'Zróbmy razem zestaw zadań z niemieckiego':`Zagrajmy po niemiecku. ${P.dane.tytul}`;
     try{ if(navigator.share) await navigator.share({title:'Bergdeutsch',text:`${t}. Kod: ${P.id}`,url:u}); else { await navigator.clipboard.writeText(u); toast('Link skopiowany.'); } }catch(x){ if(x.name!=='AbortError') prompt('Link do pokoju:',u); } });
   const pasekSieci='<p class="note" id="rsiec" role="status" hidden>Brak połączenia. Odpowiedzi są zapisane i wyślą się same.</p>';
 
   /* ---------- lista pokoi ---------- */
-  const TYP={pojedynek:'Pojedynek',zestaw:'Zestaw'}, reszta=x=>Object.entries(x.gracze||{}).filter(([id])=>id!==ja).map(([,g])=>g.n);
+  const TYP={pojedynek:'Pojedynek',zestaw:'Zestaw',bomba:'Bomba',kategorie:'Kategorie',tabu:'Tabu'}, IKONA={pojedynek:'#/pojedynek',zestaw:'#/proba',bomba:'#/bomba',kategorie:'#/kategorie',tabu:'#/tabu'};
+  /* gry do wyboru poza pojedynkiem i zestawem: [ekran zakładania, ikona, nazwa, opis] */
+  const WIECEJ=[['bomba','bomba','Bomba','Na żywo. Bomba leci z telefonu na telefon'],['tabu','tabu','Tabu','Na żywo. Jedno opisuje, reszta zgaduje'],['kategorie','kategorie','Kategorie','Państwa-miasta po niemiecku'],['zdania','wyscig','Wyścig zdań','Ułóżcie zdanie z klocków'],['pary','pary1v1','Łączenie par','3 rundy po 6 par'],
+    ['rodzaj','przetrwanie','Rodzajniki','der, die czy das na czas'],['liczby','liczby1v1','Liczby ze słuchu','Ceny i godziny'],['wisielec','wisielec','Wisielec','To samo słowo dla wszystkich'],['skad','skad','Gdzie to padło?','Zdanie z dialogu, zgadnijcie sytuację']], reszta=x=>Object.entries(x.gracze||{}).filter(([id])=>id!==ja).map(([,g])=>g.n);
   const wMoim=x=>!!x.gracze?.[ja], obcy=x=>!wMoim(x), gotowy=x=>Object.keys(x.gracze||{}).length>1&&Object.values(x.gracze).every(g=>g.koniec);
   const opis=x=>{ const g=Object.entries(x.gracze||{}), z=reszta(x);
     if(gotowy(x)) return g.sort(([,a],[,b])=>(b.pkt||0)-(a.pkt||0)).map(([,a])=>`${esc(a.n)} ${a.pkt||0}${x.typ==='zestaw'?'%':''}`).join(' · ');
     return !z.length?'czeka na drugą osobę':x.gracze[ja]?.koniec?'czekasz: '+esc(g.filter(([,a])=>!a.koniec).map(([,a])=>a.n).join(', ')):'z: '+esc(z.join(', ')); };
-  const wiersz=x=>`<a class="tile" href="#/razem/${esc(x.id)}">${tileIcon(x.typ==='zestaw'?'#/proba':'#/pojedynek')}<div><h3>${esc(x.tytul||TYP[x.typ]||'')}</h3><p>${obcy(x)?'zaprasza: '+esc(x.gracze?.[x.autor]?.n||''):opis(x)}</p></div></a>`;
+  const wiersz=x=>`<a class="tile" href="#/razem/${esc(x.id)}">${tileIcon(IKONA[x.typ]||'#/pojedynek')}<div><h3>${esc(x.tytul||TYP[x.typ]||'')}</h3><p>${obcy(x)?'zaprasza: '+esc(x.gracze?.[x.autor]?.n||''):opis(x)}</p></div></a>`;
   /* bilans pojedynków z każdą osobą, tylko gry we dwoje */
   function bilans(l){ const b={}; l.filter(x=>x.typ==='pojedynek'&&wMoim(x)&&gotowy(x)&&Object.keys(x.gracze).length===2).forEach(x=>{ const [id,o]=Object.entries(x.gracze).find(([k])=>k!==ja), m=x.gracze[ja], r=b[id]||=[o.n,0,0]; if(m.pkt>o.pkt) r[1]++; else if(m.pkt<o.pkt) r[2]++; }); return Object.values(b); }
   const lista=async()=>await rpc('pokoje_lista',{profil:ja})||[];
@@ -76,7 +79,7 @@ const RAZEM=(()=>{
     view.innerHTML=head('Razem','Każdy na swoim telefonie, w tym samym czasie albo gdy ma chwilę.',S.mode==='sgh'?'sghstart':'gry')+
       `<div class="list"><a class="tile" href="#/razem/nowy/pojedynek">${tileIcon('#/pojedynek')}<div><h3>Pojedynek na słówka</h3><p>Te same pytania, liczy się też szybkość</p></div></a>
       <a class="tile" href="#/razem/nowy/zestaw">${tileIcon('#/proba')}<div><h3>Zestaw zadań</h3><p>Robicie to samo, potem sprawdzacie się nawzajem</p></div></a></div>
-      <form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div>`;
+      <form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div><h2 class="sec">Więcej gier</h2><div class="list">${WIECEJ.map(([g,i,n,o])=>`<a class="tile" href="#/razem/nowy/${g}">${tileIcon('#/'+i)}<div><h3>${n}</h3><p>${o}</p></div></a>`).join('')}</div>`;
     $('#rkod').onsubmit=e=>{ e.preventDefault(); const k=e.target.k.value.trim().toUpperCase(); /^[A-Z]{4}$/.test(k)?go('razem/'+k):toast('Kod ma cztery litery.'); };
     lista().then(l=>{ if(my!==tok||!$('#rlista')) return; const cz=(t,x)=>x.length?`<h2 class="sec">${t}</h2><div class="list">${x.map(wiersz).join('')}</div>`:'', m=l.filter(wMoim), b=bilans(l);
       $('#rlista').innerHTML=cz('Zaproszenia',l.filter(x=>obcy(x)&&!gotowy(x)))+cz('W trakcie',m.filter(x=>!gotowy(x)))+(b.length?`<h2 class="sec">Bilans pojedynków</h2><table class="board">${b.map(([n,w,p])=>`<tr><td>${esc(n)}</td><td>Ty ${w} : ${p} ${esc(n)}</td></tr>`).join('')}</table>`:'')+cz('Zakończone',m.filter(gotowy).slice(0,12)); },

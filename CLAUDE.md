@@ -18,10 +18,10 @@ Gdzie co leży:
 | Trening dnia, mówienie, lupa | `js/sesja.js`, `js/mowienie.js`, `js/szukaj.js` |
 | Biznes i egzaminy, Artykuły | `js/biznes*.js` |
 | Gry, test dnia, Wyniki | `js/games.js`, `js/games2.js`, `js/game.js`, `js/wyniki.js` |
-| Razem przez internet (pokoje) | `js/razem.js`, `js/razem-gra.js`, `js/razem-zestaw.js` |
+| Razem przez internet (pokoje) | `js/razem.js`, `js/razem-gra.js`, `js/razem-zestaw.js`, inne gry online `js/razem-{rodzaje,kto,bomba,kategorie,tabu}.js` |
 | Profile, chmura | `js/profile.js`, `js/chmura.js` |
 | Wygląd | `css/1-…` do `css/9-…` (późniejszy nadpisuje), najpierw `--css` |
-| Testy | `tests/t1_…` do `t6_…`, narzędzia `tests/apka.py` |
+| Testy | `tests/t1_…` do `t7_…`, narzędzia `tests/apka.py` |
 
 Zasady pracy:
 - Po zmianie plików podbij wersję `V` w `sw.js` (nowy plik dopisz też do `FILES` i `index.html`).

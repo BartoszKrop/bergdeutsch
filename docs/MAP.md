@@ -93,6 +93,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Slang, austriacki, szwajcarski | `js/regio.js`, `data/regio-*.js` |
 | Gry (pary, pojedynek, bomba, tabu...) | `js/games.js`, `js/games2.js`, `js/game.js` (ranking, test dnia) |
 | Razem przez internet: pokoje, zaproszenia, pojedynek na słówka, zestaw zadań z wzajemną oceną | `js/razem.js` `@@RAZEM`, `js/razem-gra.js` `@@RAZEM-POJEDYNEK`, `js/razem-zestaw.js` `@@RAZEM-ZESTAW`, `css/9-razem.css`, baza `docs/supabase.sql` `@@POKOJE` |
+| Gry online: warianty pojedynku, kto pierwszy, bomba, kategorie, tabu | `js/razem-rodzaje.js` `@@RAZEM-RODZAJE`, `js/razem-kto.js` `@@RAZEM-KTO`, `js/razem-bomba.js` `@@RAZEM-BOMBA` `@@RAZEM-SKLAD`, `js/razem-kategorie.js` `@@RAZEM-KATEGORIE`, `js/razem-tabu.js` `@@RAZEM-TABU` |
 | Nawyki, seria, przypomnienia | `js/habit.js`, `js/streak.js` |
 | Dodawanie / import własnych słówek | ekran `js/dodaj.js`, silnik (kolejka, słownik, zapis) `js/dodaj-silnik.js` (wspólny obiekt `DODAJ`), `js/import.js`, `js/sync.js` (zapis do GitHub) |
 | Projekt słownika w apce, pomiary, czego nie robić | `docs/SLOWNIK.md`, plan `docs/PLAN-SLOWNIK.md`, zadania S1–S7 w `ROADMAP.md` |
@@ -146,5 +147,5 @@ Skrypty dzielą globalne nazwy (bez modułów), więc liczy się kolejność w `
 - Testy: `python3 tests/run.py` (Playwright + Chromium). Cały zestaw ma przechodzić bez błędów.
 - Przepływ: gałąź → commit → push → PR przez `gh api repos/BartoszKrop/bergdeutsch/pulls` (GraphQL jest zablokowane, `gh pr create` nie zadziała) → merge.
 
-- Testy są w `tests/t1_…` do `t6_…`, wspólne narzędzia (`App`, `zapora`) w `tests/apka.py`. W trakcie pracy uruchamiaj tylko potrzebne: `python3 tests/run.py nazwa_scenariusza` albo `run.py t3`; całość raz, na końcu.
+- Testy są w `tests/t1_…` do `t7_…`, wspólne narzędzia (`App`, `zapora`) w `tests/apka.py`. W trakcie pracy uruchamiaj tylko potrzebne: `python3 tests/run.py nazwa_scenariusza` albo `run.py t3`; całość raz, na końcu.
 - Teksty gramatyki są w `data/kompendium.js` (znaczniki w pierwszej linii pliku); dział zaczyna się od `=== id|...`, podrozdział od `## `.
