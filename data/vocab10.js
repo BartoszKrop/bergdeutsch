@@ -177,4 +177,4 @@ fordern|żądać, domagać się
 verkünden|ogłaszać
 warnen vor|ostrzegać przed
 der Anstieg~Anstiege|wzrost
-`,'zycie');
+`,'sgh');

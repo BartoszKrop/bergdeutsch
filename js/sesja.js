@@ -5,7 +5,7 @@ const PRIORITY=['my','start','zwroty','rede','fehler','alltag','essen','verkehr'
 function newQueue(n){
   const rank=w=>{const i=PRIORITY.indexOf(w.deck); return i<0?99:i;};
   let pool=newWords().filter(w=>w.de&&w.pl);
-  if(S.focus) pool=pool.filter(w=>w.deck===S.focus||w.deck==='my');
+  if(S.focus&&pool.some(w=>w.deck===S.focus)) pool=pool.filter(w=>w.deck===S.focus||w.deck==='my');
   // przeplatamy talie, żeby nie uczyć się 20 słów z jednej kategorii naraz
   const by={}; pool.sort((a,b)=>rank(a)-rank(b)).forEach(w=>(by[w.deck]??=[]).push(w));
   /* własne słówka mają pierwszeństwo: do 7 z 10 nowych, reszta z talii */
