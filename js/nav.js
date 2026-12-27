@@ -72,6 +72,8 @@
     view.innerHTML=head(x.name,g==='profil'&&S.mode==='sgh'?'Tryb nauki i ustawienia.':x.sub)+(parts
       ? `<div class="dzialy">${parts.map(([name,ids])=>`<section><h2 class="menuh">${name}</h2>${menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))}</section>`).join('')}</div>`
       : menu(all));
+    /* gry wspólne w trybie biznesowym: z „Ucz się”, żeby przy egzaminie był sam egzamin */
+    if(g==='ucz'&&S.mode==='sgh') view.querySelector('.dzialy').insertAdjacentHTML('beforeend',`<section><h2 class="menuh">We dwoje i w grupie</h2><div class="menu"><a class="card tile" href="#/razem">${tileIcon('#/razem')}<div><h3>Gry wspólne</h3><p>Pojedynek, bomba, tabu i inne, każdy na swoim telefonie</p></div></a></div></section>`);
   };
 
   // profil: kółko z pierwszą literą imienia w prawym górnym rogu
@@ -88,7 +90,7 @@
     const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry').replace(/^(randka|dialogi|sym|rozmowki)$/,'sytuacje');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
     const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
-    const id=gameIds.includes(name)?'gry':name==='razem'?(S.mode==='sgh'?'sghstart':'gry'):name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
+    const id=gameIds.includes(name)?'gry':name==='razem'?(S.mode!=='sgh'?'gry':/razem\/(egzamin|nowy\/zestaw)/.test(location.hash)?'sghstart':'ucz'):name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
     document.body.dataset.sec=S.mode==='sgh'?'sgh':wMow(id)?'mow':groupOf(id); /* kolor ikon działu, @@CSS-ICONS */
     $('#avatar')?.classList.toggle('on',id==='profil'||!!GROUPS.profil.items[id]);
     const dz=id==='profil'||GROUPS.profil.items[id]?'profil':groupOf(id);
@@ -150,7 +152,7 @@
   /* tryby są dwa, więc przełącznik od razu wybiera ten drugi; okno wyboru tylko przy pierwszym wejściu na profil */
   function ustawTryb(m){
     if(m==='sgh'&&!S.sghLv) return pickLevel(()=>ustawTryb(m));
-    S.mode=m; save(); buildNav(); applyMode(); mark(); location.hash=m==='sgh'?'#/sghstart':'#/start'; route(); }
+    S.mode=m; save(); buildNav(); applyMode(); mark(); /* zaproszenie z linku zostaje na ekranie także po pierwszym wyborze trybu */ if(!/^#\/(fiszki-od|razem)\//.test(location.hash)) location.hash=m==='sgh'?'#/sghstart':'#/start'; route(); }
   const drugi=()=>S.mode==='sgh'?'ogolny':'sgh', przelacz=()=>{ ustawTryb(drugi()); if(!$('#login')) toast('Tryb: '+MODES[S.mode]); };
   function pickMode(first){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);

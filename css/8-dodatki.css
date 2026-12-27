@@ -231,3 +231,9 @@ body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
 .msw button::after{content:"";position:absolute;inset:-4px 0}
 @media(max-width:360px){.msw button{font-size:.76rem;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){.msw::before{transition:none}}
+
+/* @@CSS-SGH-ROGI: w trybie biznesowym kafelki i karty mają zaokrąglone rogi */
+body[data-mode=sgh]{--r:18px;--karta-r:18px}
+
+/* wzorzec po błędzie: opakowanie słowa bez własnego tła, żeby nie wystawało spod zielonego */
+.model span.morf{background:none;border:0;padding:0}

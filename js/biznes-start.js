@@ -15,7 +15,7 @@ function sghHome(){
     ['slucha','Słuchanie','Nagranie i pytania, nagrania z egzaminów']];
   /* sam tytuł i spis: bez planu, celu i serii */
   view.innerHTML=`<header class="ph"><h1>${esc(f.name)}</h1><p>Niemiecki biznesowy, egzamin SGH</p></header>
-    <h2 class="sec">Egzamin</h2><div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}${tile('#/razem','Razem','Zestaw albo pojedynek ze znajomym, potem porównanie')}</div>
+    <h2 class="sec">Egzamin</h2><div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}${tile('#/razem/egzamin','Egzamin we dwoje','Te same zadania, potem sprawdzacie się nawzajem')}</div>
     <h2 class="sec">Materiał</h2>`+
     grid(tile('#/slowka','Słówka biznesowe','Fiszki i powtórki')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+tile('#/gramatyka','Gramatyka','Zasady i zadania do każdego działu')+(lv==='mgr'?
       tile(`#/${b}/slowka`,'Słówka magisterskie','Fiszki z przykładami')+tile(`#/${b}/zdania`,'Zdania z lukami',M.sentences.length+' zdań')+

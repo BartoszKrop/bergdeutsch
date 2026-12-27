@@ -37,7 +37,7 @@ const RAZEM=(()=>{
     }
   }
   const nieMa=()=>{ P=null; view.innerHTML=head('Nie ma takiego pokoju','Mógł zostać usunięty albo w kodzie jest literówka.','razem')+'<a class="btn primary wide" href="#/razem">Do pokoi</a>'; };
-  const bezChmury=()=>{ view.innerHTML=head('Razem','Wspólna gra i zadania przez internet.',S.mode==='sgh'?'sghstart':'gry')+'<section class="card"><p>Najpierw połącz to urządzenie wspólnym kodem. Potem każdy gra na swoim telefonie.</p><a class="btn primary wide" href="#/wiecej">Ustawienia: Kilka urządzeń</a></section>'; };
+  const bezChmury=()=>{ view.innerHTML=head('Razem','Wspólna gra i zadania przez internet.',wroc())+'<section class="card"><p>Najpierw połącz to urządzenie wspólnym kodem. Potem każdy gra na swoim telefonie.</p><a class="btn primary wide" href="#/wiecej">Ustawienia: Kilka urządzeń</a></section>'; };
   async function pokoj(id,rest){
     const my=++tok; id=id.toUpperCase(); rysuj=null;
     if(P?.id!==id){
@@ -74,18 +74,22 @@ const RAZEM=(()=>{
   /* bilans pojedynków z każdą osobą, tylko gry we dwoje */
   function bilans(l){ const b={}; l.filter(x=>x.typ==='pojedynek'&&wMoim(x)&&gotowy(x)&&Object.keys(x.gracze).length===2).forEach(x=>{ const [id,o]=Object.entries(x.gracze).find(([k])=>k!==ja), m=x.gracze[ja], r=b[id]||=[o.n,0,0]; if(m.pkt>o.pkt) r[1]++; else if(m.pkt<o.pkt) r[2]++; }); return Object.values(b); }
   const lista=async()=>await rpc('pokoje_lista',{profil:ja})||[];
-  function start(){
-    P=null; const my=++tok;
-    view.innerHTML=head('Razem','Każdy na swoim telefonie, w tym samym czasie albo gdy ma chwilę.',S.mode==='sgh'?'sghstart':'gry')+
-      `<div class="list"><a class="tile" href="#/razem/nowy/pojedynek">${tileIcon('#/pojedynek')}<div><h3>Pojedynek na słówka</h3><p>Te same pytania, liczy się też szybkość</p></div></a>
-      <a class="tile" href="#/razem/nowy/zestaw">${tileIcon('#/proba')}<div><h3>Zestaw zadań</h3><p>Robicie to samo, potem sprawdzacie się nawzajem</p></div></a></div>
-      <form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div><h2 class="sec">Więcej gier</h2><div class="list">${WIECEJ.map(([g,i,n,o])=>`<a class="tile" href="#/razem/nowy/${g}">${tileIcon('#/'+i)}<div><h3>${n}</h3><p>${o}</p></div></a>`).join('')}</div>`;
+  /* @@RAZEM-LISTA: w trybie codziennym wszystko razem; w biznesowym „Egzamin we dwoje” (razem/egzamin: same zestawy) i osobno gry (z „Ucz się”) */
+  const wroc=()=>S.mode==='sgh'?'ucz':'gry';
+  function start(egz){
+    P=null; const my=++tok, sgh=S.mode==='sgh', tu_=x=>egz?x.typ==='zestaw':!sgh||x.typ!=='zestaw';
+    const kodf=`<form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div>`;
+    view.innerHTML=egz?head('Egzamin we dwoje','Oboje dostajecie te same zadania. Każdy robi je u siebie, potem sprawdzacie się nawzajem.','sghstart')+`<a class="btn primary wide" href="#/razem/nowy/zestaw">Nowy wspólny egzamin</a>`+kodf
+      :head(sgh?'Gry wspólne':'Razem','Każdy na swoim telefonie, w tym samym czasie albo gdy ma chwilę.',wroc())+
+      `<div class="list"><a class="tile" href="#/razem/nowy/pojedynek">${tileIcon('#/pojedynek')}<div><h3>Pojedynek na słówka</h3><p>Te same pytania, liczy się też szybkość</p></div></a>${sgh?'':`
+      <a class="tile" href="#/razem/nowy/zestaw">${tileIcon('#/proba')}<div><h3>Zestaw zadań</h3><p>Robicie to samo, potem sprawdzacie się nawzajem</p></div></a>`}</div>
+      ${kodf}<h2 class="sec">Więcej gier</h2><div class="list">${WIECEJ.map(([g,i,n,o])=>`<a class="tile" href="#/razem/nowy/${g}">${tileIcon('#/'+i)}<div><h3>${n}</h3><p>${o}</p></div></a>`).join('')}</div>`;
     $('#rkod').onsubmit=e=>{ e.preventDefault(); const k=e.target.k.value.trim().toUpperCase(); /^[A-Z]{4}$/.test(k)?go('razem/'+k):toast('Kod ma cztery litery.'); };
-    lista().then(l=>{ if(my!==tok||!$('#rlista')) return; const cz=(t,x)=>x.length?`<h2 class="sec">${t}</h2><div class="list">${x.map(wiersz).join('')}</div>`:'', m=l.filter(wMoim), b=bilans(l);
+    lista().then(w=>{ if(my!==tok||!$('#rlista')) return; const l=w.filter(tu_), cz=(t,x)=>x.length?`<h2 class="sec">${t}</h2><div class="list">${x.map(wiersz).join('')}</div>`:'', m=l.filter(wMoim), b=bilans(l);
       $('#rlista').innerHTML=cz('Zaproszenia',l.filter(x=>obcy(x)&&!gotowy(x)))+cz('W trakcie',m.filter(x=>!gotowy(x)))+(b.length?`<h2 class="sec">Bilans pojedynków</h2><table class="board">${b.map(([n,w,p])=>`<tr><td>${esc(n)}</td><td>Ty ${w} : ${p} ${esc(n)}</td></tr>`).join('')}</table>`:'')+cz('Zakończone',m.filter(gotowy).slice(0,12)); },
       e=>{ if(my===tok&&$('#rlista')) $('#rlista').innerHTML=`<p class="note">${esc(CHMURA.tekst(e))}</p>`; });
   }
-  ROUTES.razem=(id,...rest)=>!ME?null:!CHMURA.kod?bezChmury():!id?start():id==='nowy'?(tok++,P=null,EKRAN['nowy-'+rest[0]]||start)():pokoj(id,rest);
+  ROUTES.razem=(id,...rest)=>!ME?null:!CHMURA.kod?bezChmury():!id||id==='egzamin'?start(!!id&&S.mode==='sgh'):id==='nowy'?(tok++,P=null,EKRAN['nowy-'+rest[0]]||start)():pokoj(id,rest);
   on('route',n=>{ if(n!=='razem') tok++; });
   /* @@RAZEM-ZAPROSZENIA: świeże zaproszenie znajomego na górze startu; pytanie do bazy co pół minuty, tylko gdy start jest na ekranie */
   let spr=0, zapr=[];

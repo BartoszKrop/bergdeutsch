@@ -27,7 +27,7 @@ const uklad=u=>({tytul:'Zestaw: '+POZ[u.lv][0].toLowerCase(),u,z:u.k.map(k=>zada
 R.EKRAN['nowy-zestaw']=()=>{
   const u={lv:S.mode==='sgh'?(S.sghLv==='mgr'?'mgr':'lic'):'og'}; u.k=[...POZ[u.lv][2]];
   const rys=()=>{
-    view.innerHTML=head('Nowy zestaw','','razem')+`<section class="card rwyb"><h2>Poziom</h2><div class="seg">${Object.entries(POZ).map(([k,x])=>`<button type="button" data-lv="${k}" class="${u.lv===k?'on':''}" aria-pressed="${u.lv===k}">${x[0]}</button>`).join('')}</div>
+    view.innerHTML=head(S.mode==='sgh'?'Nowy egzamin':'Nowy zestaw','',S.mode==='sgh'?'razem/egzamin':'razem')+`<section class="card rwyb"><h2>Poziom</h2><div class="seg">${Object.entries(POZ).filter(([k])=>S.mode!=='sgh'||k!=='og').map(([k,x])=>`<button type="button" data-lv="${k}" class="${u.lv===k?'on':''}" aria-pressed="${u.lv===k}">${x[0]}</button>`).join('')}</div>
       <h2>Zadania</h2>${POZ[u.lv][1].map(k=>`<label class="check"><input type="checkbox" data-k="${k}" ${u.k.includes(k)?'checked':''}><span>${RODZ[k][0]}<br><small class="muted">${k==='pisma'&&u.lv==='mgr'?'Anfrage, Angebot, Lieferverzug i inne':RODZ[k][1]}</small></span></label>`).join('')}</section><button class="btn primary wide" id="rnowy" ${u.k.length?'':'disabled'}>Losuj i załóż pokój</button>`;
     $$('[data-lv]').forEach(b=>b.onclick=()=>{ u.lv=b.dataset.lv; u.k=[...POZ[u.lv][2]]; rys(); });
     $$('[data-k]').forEach(c=>c.onchange=()=>{ u.k=POZ[u.lv][1].filter(k=>$(`[data-k=${k}]`).checked); $('#rnowy').disabled=!u.k.length; });

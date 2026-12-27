@@ -388,7 +388,7 @@ def razem_pojedynek(new):
     for z in ('biz', 'ws', 'og'): a.click(f'[data-p=z] [data-v={z}]'); assert a.page.locator('#rnowy').is_enabled(), z
     assert a.js("(()=>{const og=new Set(WORDS.filter(w=>!isBiz(w)).map(w=>w.id));return RAZEM.pytania('ws',10,'mix').every(q=>og.has(q.id)&&q.o.length===4&&new Set(q.o).size===4)&&RAZEM.pytania('biz',10,'pl').every(q=>isBiz(BY_ID[q.id])||BIZ_DECKS.has(q.id.split(':')[0])||WORDS.some(w=>w.id===q.id&&isBiz(w)))})()")
     a.click('#rnowy'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp'); assert a.js("RAZEM.P.dane.p.length") == 10
-    b.js("go('gry')"); b.page.reload(); b.go('start'); b.page.wait_for_selector('#zaproszenie'); assert 'Ala zaprasza' in b.text('#zaproszenie')
+    b.js("go('gry')"); b.page.wait_for_timeout(700); b.page.reload(); b.go('start'); b.page.wait_for_selector('#zaproszenie'); assert 'Ala zaprasza' in b.text('#zaproszenie')
     b.click('#zaproszenie'); b.page.wait_for_selector('.rosoby'); a.page.wait_for_selector('.rosoby li:nth-child(2)'); assert '<b>Bo</b>' in a.text('.rosoby')
     a.click('#rstart'); a.page.wait_for_selector('#box [data-k]', timeout=9000); b.page.wait_for_selector('#box [data-k]', timeout=9000)
     for i in range(10):
@@ -432,9 +432,14 @@ def razem_zestaw(new):
     a.click('#roddaj'); a.page.wait_for_timeout(400); assert 'z2' not in baza.pokoje[kod]['gracze']['a']
     a.ctx.unroute('**/rest/v1/rpc/*'); baza.podlacz(a); a.errors.clear(); a.page.wait_for_timeout(3200); assert 'z2' in baza.pokoje[kod]['gracze']['a']; a.errors.clear()
     b.go(f'razem/{kod}/2'); b.page.fill('#draft', 'Ich denke, das ist ein großes Problem heute.'); b.click('#roddaj'); b.go(f'razem/{kod}')
-    b.page.wait_for_selector('#rrew'); assert 'Sprawdź: Ala' in b.text('#view'); a.go('razem'); a.page.wait_for_selector('#rlista .tile'); assert 'Zakończone' in a.text('#rlista')
+    b.page.wait_for_selector('#rrew'); assert 'Sprawdź: Ala' in b.text('#view'); a.go('razem/egzamin'); a.page.wait_for_selector('#rlista .tile'); assert 'Zakończone' in a.text('#rlista')
     b.go('razem/ZZZZ'); b.page.wait_for_timeout(300); assert 'Nie ma takiego pokoju' in b.text('#view')
     # codzienny: zdania liczą się same
-    a.go('razem/nowy/zestaw'); a.click('[data-lv=og]'); a.click('#rnowy'); a.page.wait_for_selector('.kodp'); k2 = a.text('.kodp'); a.go(f'razem/{k2}/0'); a.page.fill('[data-z="0"]', a.js("RAZEM.P.dane.z[0].l[0][1][0]")); a.click('#rzd .primary'); a.page.wait_for_selector('.rpor'); assert '1 z 5' in a.text('.board')
+    a.go('sghstart'); a.click('#msw [data-tryb=ogolny]'); a.go('razem/nowy/zestaw'); a.click('[data-lv=og]'); a.click('#rnowy'); a.page.wait_for_selector('.kodp'); k2 = a.text('.kodp'); a.go(f'razem/{k2}/0'); a.page.fill('[data-z="0"]', a.js("RAZEM.P.dane.z[0].l[0][1][0]")); a.click('#rzd .primary'); a.page.wait_for_selector('.rpor'); assert '1 z 5' in a.text('.board')
+    # tryb biznesowy: przy egzaminie same zestawy, gry wspólne z „Ucz się”
+    b.go('sghstart'); b.click('a[href="#/razem/egzamin"]'); b.page.wait_for_selector('#rlista .tile')
+    assert b.page.locator('a[href="#/razem/nowy/pojedynek"]').count() == 0 and b.page.locator('a[href="#/razem/nowy/zestaw"]').count() == 1
+    b.go('ucz'); b.click('a[href="#/razem"]'); b.page.wait_for_selector('#rkod')
+    assert b.page.locator('a[href="#/razem/nowy/pojedynek"]').count() == 1 and b.page.locator('a[href="#/razem/nowy/zestaw"]').count() == 0
     for x in (a, b): x.go('sghstart')
     a.page.wait_for_timeout(2700)
