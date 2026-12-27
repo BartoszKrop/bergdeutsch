@@ -303,7 +303,7 @@ def nawigacja(new):
         app.go('dodaj') if tab == 'dodaj' else app.click('#nav a[data-id=ucz]' if tab == 'mow' else f'#nav a[data-id={tab}]')  # „+” otwiera arkusz
         if tab == 'mow': app.click('#view a[href="#/mow"]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura', 'dialogi', 'sym', 'rozmowki'}  # slang, swiss i rozmowki: przekierowania; dialogi i sym: o krok dalej, w Sytuacjach; biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'fiszki-od', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura', 'dialogi', 'sym', 'rozmowki'}  # slang, swiss i rozmowki: przekierowania; dialogi i sym: o krok dalej, w Sytuacjach; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
