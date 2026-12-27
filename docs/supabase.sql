@@ -139,7 +139,7 @@ grant execute on function public.bergdeutsch_hasla_od(text, timestamptz), public
 -- Każdy dopisuje tylko swój stan (scalany po stronie bazy), więc dwie osoby nie nadpisują się nawzajem.
 create table if not exists public.bergdeutsch_pokoje (
   id text primary key check (id ~ '^[A-Z]{4}$'),
-  typ text not null check (typ in ('pojedynek', 'zestaw')),
+  typ text not null constraint bergdeutsch_pokoje_typ_check check (typ in ('pojedynek', 'zestaw', 'bomba', 'kategorie', 'tabu')),
   autor text not null,
   dane jsonb not null check (length(dane::text) <= 30000),
   gracze jsonb not null default '{}'::jsonb,
@@ -148,6 +148,9 @@ create table if not exists public.bergdeutsch_pokoje (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+-- istniejąca tabela: nowe rodzaje gier
+alter table public.bergdeutsch_pokoje drop constraint if exists bergdeutsch_pokoje_typ_check;
+alter table public.bergdeutsch_pokoje add constraint bergdeutsch_pokoje_typ_check check (typ in ('pojedynek', 'zestaw', 'bomba', 'kategorie', 'tabu'));
 create index if not exists bergdeutsch_pokoje_czas on public.bergdeutsch_pokoje (updated_at);
 alter table public.bergdeutsch_pokoje enable row level security;
 revoke all on public.bergdeutsch_pokoje from anon, authenticated;

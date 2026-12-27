@@ -20,3 +20,7 @@
 #view .card>.board{border:0;margin:0}#view .card>.board td{border-width:0 0 1px;padding:9px 2px}#view .card>.board tr:last-child td{border:0}
 .seg[data-p=z]{flex-wrap:nowrap}.seg[data-p=z] button{padding-left:4px;padding-right:4px}
 .rwyb .check span{text-decoration:none!important;opacity:1;color:var(--ink)}
+
+.rlog{list-style:none;padding:0;margin:12px 0;max-height:34vh;overflow:auto}.rlog li{padding:6px 0;border-top:1px solid var(--line)}.rlog .opis{font-weight:700}
+.rkat .mini{margin-left:6px}
+.rkoniec{pointer-events:none}

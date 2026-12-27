@@ -15,6 +15,7 @@ import t3_biznes_gramatyka
 import t4_slownik_dodawanie
 import t5_widoki
 import t6_chmura_reszta
+import t7_razem_gry
 
 
 def main():

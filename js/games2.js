@@ -1,5 +1,16 @@
 'use strict';
 /* ================= GRY cd.: 1 na 1 i grupowe (jeden telefon) ================= */
+/* losowa cena albo godzina ze słuchu; też dla gry online (js/razem-rodzaje.js) */
+function liczbaPytanie(){
+  const rnd=n=>Math.floor(Math.random()*n);
+  if(rnd(2)){ const fr=2+rnd(88), rp=rnd(19)*5+5; const f=(a,b)=>`CHF ${a}.${String(b).padStart(2,'0')}`;
+    return {text:`Das macht ${fr} Franken ${rp}.`, right:f(fr,rp), wrong:[f(fr+10,rp),f(fr,100-rp),f((fr%10)*10+Math.floor(fr/10)||fr+1,rp)]}; }
+  const h=1+rnd(11), kind=rnd(3), f=(a,m)=>`${a}:${m}`;
+  if(kind===0) return {text:`Es ist halb ${h+1}.`, right:f(h,30), wrong:[f(h+1,30),f(h+1,15),f(h,15)]};
+  if(kind===1) return {text:`Es ist Viertel nach ${h}.`, right:f(h,15), wrong:[f(h,45),f(h-1,45),f(h+1,15)]};
+  return {text:`Es ist Viertel vor ${h+1}.`, right:f(h,45), wrong:[f(h+1,45),f(h+1,15),f(h,15)]};
+}
+const CATS=[['ein Land oder eine Stadt','kraj lub miasto'],['ein Tier','zwierzę'],['etwas zu essen','coś do jedzenia'],['ein Beruf','zawód'],['etwas im Rucksack','coś w plecaku'],['ein Verb','czasownik'],['ein Adjektiv','przymiotnik'],['etwas in der Wohnung','coś w mieszkaniu'],['Kleidung','ubranie'],['etwas in den Bergen','coś w górach'],['ein Verkehrsmittel','środek transportu'],['ein Körperteil','część ciała']];
 (()=>{
 const finish=(game,players,scores,again)=>{
   const order=players.map((p,i)=>[p,scores[i]]).sort((a,b)=>b[1]-a[1]);
@@ -40,17 +51,8 @@ ROUTES.liczby1v1=()=>{
   stopGames();
   setup('Liczby 1 na 1','Telefon mówi cenę albo godzinę. Kto pierwszy wybierze dobrą, ma punkt. Gra do 7.',2,2,players=>{
     const box=screen(), score=[0,0];
-    const rnd=n=>Math.floor(Math.random()*n);
-    const make=()=>{
-      if(rnd(2)){ const fr=2+rnd(88), rp=rnd(19)*5+5; const f=(a,b)=>`CHF ${a}.${String(b).padStart(2,'0')}`;
-        return {text:`Das macht ${fr} Franken ${rp}.`, right:f(fr,rp), wrong:[f(fr+10,rp),f(fr,100-rp),f((fr%10)*10+Math.floor(fr/10)||fr+1,rp)]}; }
-      const h=1+rnd(11), kind=rnd(3), f=(a,m)=>`${a}:${m}`;
-      if(kind===0) return {text:`Es ist halb ${h+1}.`, right:f(h,30), wrong:[f(h+1,30),f(h+1,15),f(h,15)]};
-      if(kind===1) return {text:`Es ist Viertel nach ${h}.`, right:f(h,15), wrong:[f(h,45),f(h-1,45),f(h+1,15)]};
-      return {text:`Es ist Viertel vor ${h+1}.`, right:f(h,45), wrong:[f(h+1,45),f(h+1,15),f(h,15)]};
-    };
     const round=()=>{
-      const q=make(), opts=shuffle([q.right,...new Set(q.wrong.filter(x=>x!==q.right))]), out=[false,false]; let over=false;
+      const q=liczbaPytanie(), opts=shuffle([q.right,...new Set(q.wrong.filter(x=>x!==q.right))]), out=[false,false]; let over=false;
       const sides=halves(box,p=>`<small>${esc(players[p])} · ${score[p]}:${score[1-p]}</small><button class="btn say">▶ Jeszcze raz</button><div class="quad">${opts.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div>`);
       sides.forEach((side,p)=>{ $('.say',side).onclick=()=>speak(q.text);
         $$('[data-o]',side).forEach(b=>b.onpointerdown=()=>{
@@ -137,7 +139,6 @@ ROUTES.czolo=()=>{
 };
 
 /* ---------- kategorie ---------- */
-const CATS=[['ein Land oder eine Stadt','kraj lub miasto'],['ein Tier','zwierzę'],['etwas zu essen','coś do jedzenia'],['ein Beruf','zawód'],['etwas im Rucksack','coś w plecaku'],['ein Verb','czasownik'],['ein Adjektiv','przymiotnik'],['etwas in der Wohnung','coś w mieszkaniu'],['Kleidung','ubranie'],['etwas in den Bergen','coś w górach'],['ein Verkehrsmittel','środek transportu'],['ein Körperteil','część ciała']];
 ROUTES.kategorie=()=>{
   stopGames();
   setup('Kategorie','Litera i 5 kategorii, 90 sekund na kartkach. Potem sprawdzacie razem: 2 punkty za słowo, którego nikt inny nie ma, 1 za powtórzone.',2,8,players=>{
