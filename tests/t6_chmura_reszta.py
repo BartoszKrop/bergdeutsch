@@ -19,7 +19,7 @@ class Baza:
     """Udawany Supabase: te same reguły co docs/supabase.sql."""
 
     def __init__(self):
-        self.p = {}; self.h = {}; self.braki = {}; self.zegar = 0
+        self.p = {}; self.pokoje = {}; self.h = {}; self.braki = {}; self.zegar = 0
 
     def podlacz(self, app):
         app.ctx.route('**/rest/v1/rpc/*', self.obsluz)
@@ -53,9 +53,29 @@ class Baza:
             for q in a['slowa'][:50]: self.braki[q] = self.braki.get(q, 0) + 1
         elif f == 'pin':
             w['pin'] = a['pin_']
+        elif f.startswith('pokoj'):
+            out = self.pokoj(f, a)
         elif f == 'usun':
             self.p.pop(a['profil'], None)
         route.fulfill(status=200, content_type='application/json', body=json.dumps(out))
+
+
+    def pokoj(self, f, a):
+        teraz = datetime.datetime.now(datetime.timezone.utc); iso = lambda t: t.isoformat()
+        if f == 'pokoje_lista':
+            return [{'id': k, 'typ': x['typ'], 'autor': x['autor'], 'tytul': x['dane'].get('tytul'), 'start': x['start'], 'gracze': {g: {p: v.get(p) for p in ('n', 'pkt', 'koniec')} for g, v in x['gracze'].items()}} for k, x in reversed(self.pokoje.items())]
+        if f == 'pokoj_nowy':
+            k = 'TES' + chr(65 + len(self.pokoje)); self.pokoje[k] = {'id': k, 'typ': a['typ_'], 'autor': a['profil'], 'dane': a['dane_'], 'gracze': {a['profil']: {'n': a['nazwa']}}, 'start': None, 'rev': 1}
+            assert len(json.dumps(a['dane_'])) <= 30000; return k
+        x = self.pokoje.get(a['pokoj'])
+        if not x: return {'brak': True}
+        if f == 'pokoj_usun':
+            if x['autor'] == a['profil']: del self.pokoje[a['pokoj']]
+            return None
+        if f == 'pokoj_czytaj' and x['rev'] == a['znana']: return {'rev': x['rev'], 'teraz': iso(teraz)}
+        if f == 'pokoj_stan': x['gracze'][a['profil']] = {**x['gracze'].get(a['profil'], {}), **a['stan'], 'n': a['nazwa']}; x['rev'] += 1
+        if f == 'pokoj_start' and not x['start']: x['start'] = iso(teraz + datetime.timedelta(seconds=4)); x['rev'] += 1
+        return {**x, 'teraz': iso(teraz)}
 
 
 @scenario
@@ -349,3 +369,72 @@ def uklad_gramatyki(new):
     assert r[r.index('Średnie') + 1] == 'wzgledne' and app.js('CHAPTERS.map(c=>c.id)').index('szyk') < app.js('CHAPTERS.map(c=>c.id)').index('przypadki')
     app.go('gramatyka/uklad'); app.click('#domyslna'); assert app.js('S.gKol') is None and grupa('wzgledne') == 0
 
+
+
+def dwoje(new, baza, **kw):
+    """dwie osoby na dwóch telefonach, połączone z tą samą bazą"""
+    out = []
+    for i, n in (('a', 'Ala'), ('b', '<b>Bo</b>')):
+        x = new(profiles=[{'id': i, 'name': n, 'key': KEY}], save={}, **kw); baza.podlacz(x)
+        x.js("localStorage.setItem('bergdeutsch.chmura',JSON.stringify({kod:'tajny kod',rev:{}}))"); x.page.reload(); x.page.wait_for_timeout(500); out.append(x)
+    return out
+
+
+@scenario
+def razem_pojedynek(new):
+    """zaproszenie na starcie, te same pytania, punkty rywala na żywo, wynik, nauka od siebie i rewanż"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    a.go('gry'); a.click('a[href="#/razem"]'); a.click('a[href="#/razem/nowy/pojedynek"]')
+    for z in ('biz', 'ws', 'og'): a.click(f'[data-p=z] [data-v={z}]'); assert a.page.locator('#rnowy').is_enabled(), z
+    assert a.js("(()=>{const og=new Set(WORDS.filter(w=>!isBiz(w)).map(w=>w.id));return RAZEM.pytania('ws',10,'mix').every(q=>og.has(q.id)&&q.o.length===4&&new Set(q.o).size===4)&&RAZEM.pytania('biz',10,'pl').every(q=>isBiz(BY_ID[q.id])||BIZ_DECKS.has(q.id.split(':')[0])||WORDS.some(w=>w.id===q.id&&isBiz(w)))})()")
+    a.click('#rnowy'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp'); assert a.js("RAZEM.P.dane.p.length") == 10
+    b.js("go('gry')"); b.page.reload(); b.go('start'); b.page.wait_for_selector('#zaproszenie'); assert 'Ala zaprasza' in b.text('#zaproszenie')
+    b.click('#zaproszenie'); b.page.wait_for_selector('.rosoby'); a.page.wait_for_selector('.rosoby li:nth-child(2)'); assert '<b>Bo</b>' in a.text('.rosoby')
+    a.click('#rstart'); a.page.wait_for_selector('#box [data-k]', timeout=9000); b.page.wait_for_selector('#box [data-k]', timeout=9000)
+    for i in range(10):
+        for x, dobrze in ((a, True), (b, i % 2 == 0)):
+            x.page.wait_for_function(f"document.querySelector('.cnt')?.textContent.startsWith('{i+1} z')&&document.querySelector('#box [data-k]:not(:disabled)')")
+            k = x.js(f"RAZEM.P.dane.p[{i}].a"); x.click(f'#box [data-k="{k if dobrze else (k + 1) % 4}"]')
+        if i == 4: a.page.wait_for_function("RAZEM.inni()[0][1].odp?.length>=4"); assert a.page.locator('#rgr > div').count() == 2
+    b.page.wait_for_selector('#rrew'); a.page.wait_for_function("document.querySelector('.ph h1')?.textContent==='Wygrywasz'"); b.page.wait_for_function("document.querySelector('.ph h1')?.textContent==='Wygrywa Ala'")
+    assert 'To możesz wytłumaczyć' in a.text('#view') and 'Tego uczysz się od innych' in b.text('#view') and 'dobrze 5 z 10' in b.text('.board')
+    b.click('#rpowt'); assert b.js("RAZEM.P.dane.p.filter((q,i)=>i%2).every(q=>S.srs[q.id]?.lapses===1)") and b.page.locator('#rpowt').is_disabled()
+    a.click('#rrew'); a.page.wait_for_selector('.kodp'); b.page.wait_for_function("document.querySelector('#rrew')?.textContent==='Dołącz do rewanżu'"); b.click('#rrew'); a.page.wait_for_selector('.rosoby li:nth-child(2)')
+    b.go('razem'); b.page.wait_for_selector('#rlista .board'); assert '0 : 1' in b.text('#rlista .board') and len(baza.pokoje) == 2
+    for x in (a, b): x.go('gry')
+    a.page.wait_for_timeout(1200)
+
+
+@scenario
+def razem_zestaw(new):
+    """wspólny zestaw: szkic, oddanie, cudzy tekst dopiero po swoim, wzajemna ocena, wynik; bez sieci nic nie ginie"""
+    baza = Baza(); a, b = dwoje(new, baza, mode='sgh'); a.js("S.sghLv='lic';save()")
+    a.go('razem/nowy/zestaw'); a.click('[data-k=pisma]'); a.click('#rnowy'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
+    assert [z['k'] for z in baza.pokoje[kod]['dane']['z']] == ['luki', 'pisma', 'tematy']
+    b.go('razem'); b.page.fill('[name=k]', kod.lower()); b.click('#rkod .btn'); b.page.wait_for_selector('.rstan')
+    for x, tekst in ((a, 'Sehr geehrte Damen und Herren, wir interessieren uns für Ihre Produkte.'), (b, 'Guten Tag, <i>ich</i> möchte ein Angebot von Ihnen bekommen.')):
+        x.go(f'razem/{kod}/1'); x.page.fill('#draft', tekst); x.go(f'razem/{kod}'); x.go(f'razem/{kod}/1'); assert x.page.input_value('#draft') == tekst
+        if x is b: b.page.wait_for_function("document.querySelector('#rinni').textContent.includes('Ala: oddane')"); assert 'Sehr geehrte' not in b.text('#view')
+        x.click('#roddaj'); x.page.wait_for_selector('.rtekst')
+    assert 'Sehr geehrte' in b.text('#view') and b.page.locator('.rtekst').count() == 2
+    a.page.wait_for_selector('[data-ocen]'); assert '<i>ich</i>' in a.text('#view')
+    a.click('[data-c="0"]'); a.click('[data-c="4"]'); a.page.fill('[data-u]', 'Dodaj Betreff'); a.page.wait_for_timeout(2800); assert a.page.input_value('[data-u]') == 'Dodaj Betreff'
+    a.click('[data-ocen]'); b.page.wait_for_selector('.ruwaga'); assert 'Dodaj Betreff' in b.text('.ruwaga') and '2 z 5' in b.text('.ruwaga')
+    b.click('[data-c="0"]'); b.click('[data-ocen]')
+    for x in (a, b):
+        x.go(f'razem/{kod}/0'); x.page.wait_for_selector('#chk')
+        if x is a:
+            for w in x.js("RAZEM.tresc(RAZEM.P.dane.z[0],'lic').g.text.match(/\\{([^}|]+)/g).map(t=>t.slice(1))"): x.page.locator(f'[data-ans="{w}"]:not(:disabled)').first.click()
+        x.click('#chk'); x.page.wait_for_selector('.rpor')
+    b.page.wait_for_selector('.rpor .rozne'); assert b.page.locator('.rpor .rozne').count() > 3
+    # bez sieci: odpowiedź czeka w telefonie i idzie sama
+    a.go(f'razem/{kod}/2'); a.page.fill('#draft', 'Meiner Meinung nach ist das sehr wichtig für uns.'); a.ctx.unroute('**/rest/v1/rpc/*'); a.ctx.route('**/rest/v1/rpc/*', lambda r: r.abort())
+    a.click('#roddaj'); a.page.wait_for_timeout(400); assert 'z2' not in baza.pokoje[kod]['gracze']['a']
+    a.ctx.unroute('**/rest/v1/rpc/*'); baza.podlacz(a); a.errors.clear(); a.page.wait_for_timeout(3200); assert 'z2' in baza.pokoje[kod]['gracze']['a']; a.errors.clear()
+    b.go(f'razem/{kod}/2'); b.page.fill('#draft', 'Ich denke, das ist ein großes Problem heute.'); b.click('#roddaj'); b.go(f'razem/{kod}')
+    b.page.wait_for_selector('#rrew'); assert 'Sprawdź: Ala' in b.text('#view'); a.go('razem'); a.page.wait_for_selector('#rlista .tile'); assert 'Zakończone' in a.text('#rlista')
+    b.go('razem/ZZZZ'); b.page.wait_for_timeout(300); assert 'Nie ma takiego pokoju' in b.text('#view')
+    # codzienny: zdania liczą się same
+    a.go('razem/nowy/zestaw'); a.click('[data-lv=og]'); a.click('#rnowy'); a.page.wait_for_selector('.kodp'); k2 = a.text('.kodp'); a.go(f'razem/{k2}/0'); a.page.fill('[data-z="0"]', a.js("RAZEM.P.dane.z[0].l[0][1][0]")); a.click('#rzd .primary'); a.page.wait_for_selector('.rpor'); assert '1 z 5' in a.text('.board')
+    for x in (a, b): x.go('sghstart')
+    a.page.wait_for_timeout(2700)

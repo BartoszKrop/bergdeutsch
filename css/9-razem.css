@@ -1,0 +1,22 @@
+/* @@CSS-RAZEM: wspólna gra i zestawy przez internet (js/razem*.js) */
+.kodp{font-size:2.6rem;font-weight:800;letter-spacing:.18em;margin:2px 0 10px;padding-left:.18em;line-height:1.1}
+.zapros .btn{margin:0 0 10px}
+.kodf{flex-wrap:nowrap;align-items:stretch;margin:14px 0}.kodf input{flex:1 1 0;min-width:0;margin:0;text-transform:uppercase}.kodf input::placeholder{text-transform:none}.kodf .btn{flex:0 0 auto;margin:0}
+.rosoby{list-style:none;padding:0!important;margin:0}.rosoby li{padding:8px 0;border-top:1px solid var(--line)}.rosoby li:first-child{border:0}
+.rgracze{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;margin:4px 6px 14px}
+.rgracze>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:baseline}
+.rgracze span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}.rgracze b{font-variant-numeric:tabular-nums}
+.rgracze i{grid-column:1/-1;height:6px;border-radius:3px;background:linear-gradient(var(--mut),var(--mut)) 0/var(--p) 100% no-repeat var(--line)}
+.rgracze .ja i{background-image:linear-gradient(var(--acc),var(--acc))}.rgracze .ja span{font-weight:700}
+.rodl{font-size:5rem;font-weight:800;text-align:center;margin:18vh 0;color:var(--acc);font-variant-numeric:tabular-nums}
+.rczas{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 0 18px}.rczas i{display:block;height:100%;background:var(--acc);transform-origin:left;animation:rczas linear forwards}
+@keyframes rczas{to{transform:scaleX(0)}}
+.rstan{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px}.rstan .jest{color:var(--ok)}
+.rpor{list-style:none;padding:0;margin:14px 0}.rpor li{padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}.rpor p{margin:0 0 4px}.rpor .ok{color:var(--ok)}.rpor .zle{color:var(--bad)}
+.rpor .rozne{background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.ruwaga{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.ruwaga p{margin:0 0 4px}
+.zaproszenie{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:10px 0;padding:13px 16px;min-height:44px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--ink)}
+.zaproszenie b{font-weight:inherit}.zaproszenie span{color:var(--mut)}
+#view .card>.board{border:0;margin:0}#view .card>.board td{border-width:0 0 1px;padding:9px 2px}#view .card>.board tr:last-child td{border:0}
+.seg[data-p=z]{flex-wrap:nowrap}.seg[data-p=z] button{padding-left:4px;padding-right:4px}
+.rwyb .check span{text-decoration:none!important;opacity:1;color:var(--ink)}

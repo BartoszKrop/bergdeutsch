@@ -92,6 +92,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Gramatyka: kompendium, kolory, zestawy | `js/kompendium.js`, `js/kolory.js`, `js/zestaw.js` |
 | Slang, austriacki, szwajcarski | `js/regio.js`, `data/regio-*.js` |
 | Gry (pary, pojedynek, bomba, tabu...) | `js/games.js`, `js/games2.js`, `js/game.js` (ranking, test dnia) |
+| Razem przez internet: pokoje, zaproszenia, pojedynek na słówka, zestaw zadań z wzajemną oceną | `js/razem.js` `@@RAZEM`, `js/razem-gra.js` `@@RAZEM-POJEDYNEK`, `js/razem-zestaw.js` `@@RAZEM-ZESTAW`, `css/9-razem.css`, baza `docs/supabase.sql` `@@POKOJE` |
 | Nawyki, seria, przypomnienia | `js/habit.js`, `js/streak.js` |
 | Dodawanie / import własnych słówek | ekran `js/dodaj.js`, silnik (kolejka, słownik, zapis) `js/dodaj-silnik.js` (wspólny obiekt `DODAJ`), `js/import.js`, `js/sync.js` (zapis do GitHub) |
 | Projekt słownika w apce, pomiary, czego nie robić | `docs/SLOWNIK.md`, plan `docs/PLAN-SLOWNIK.md`, zadania S1–S7 w `ROADMAP.md` |

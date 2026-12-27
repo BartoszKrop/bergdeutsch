@@ -182,15 +182,17 @@ def biznes_swobodny(new):
 
 @scenario
 def stosy_slowek(new):
-    """słówka codzienne i biznesowe zbierają się osobno, przełącznik je łączy"""
+    """słówka codzienne i biznesowe są osobno: o tym, które widać, decyduje tylko tryb"""
     due = {'ivl': 1, 'ease': 2.4, 'reps': 1, 'lapses': 0, 'due': 1}
     app = new(save={'srs': {'start:hallo': due}})
     app.js("(()=>{S.srs={};const c={ivl:1,ease:2.4,reps:1,lapses:0,due:1};deckWords('essen').slice(0,3).forEach(w=>S.srs[w.id]={...c});deckWords('biz-tematy').slice(0,2).forEach(w=>S.srs[w.id]={...c});save()})()")
     assert app.js('dueWords().length') == 3
-    app.go('slowka'); assert 'słówka biznesowe: 2' in app.text('#view')
-    app.click('[data-pile=biz]'); assert 'Do powtórki: 2' in app.text('.lead') ; app.go('slowka/tematy'); assert app.page.locator('.deck').count() == 7; app.go('slowka')
-    app.click('[data-pile=all]'); assert 'Do powtórki: 5' in app.text('.lead')
-    app.click('[data-pile=og]')
+    app.go('slowka'); assert app.page.locator('[data-pile]').count() == 0 and 'Do powtórki: 3' in app.text('.lead')
+    app.js("S.mode='sgh'"); app.go('slowka'); assert 'Do powtórki: 2' in app.text('.lead'); app.go('slowka/tematy'); assert app.page.locator('.deck').count() == 15
+    # talie do tematów ustnych: komplet pól, luka w przykładzie, idą jako pierwsze w nowych; inne znaczenie na co dzień = osobna karta
+    assert app.js("['firma','rynek','marketing','finanse','koniunktura','handel','praca','polityka'].every(d=>deckWords('biz-'+d).length===30&&deckWords('biz-'+d).every(w=>w.pl&&w.expl&&/\\[.+\\]/.test(w.ex)))")
+    assert app.js("newQueue(10).every(w=>/^biz-/.test(w.deck))&&WORDS.filter(w=>w.de==='aufnehmen').map(w=>w.id).length===new Set(WORDS.filter(w=>w.de==='aufnehmen').map(w=>w.id)).size")
+    app.js("S.mode='ogolny'")
     app.js("addCustom('die Zeile','wiersz'); S.mode='sgh'; addCustom('die Bilanzsumme','suma bilansowa')")
     assert app.js("pile()") == 'biz' and app.js("deckWords('my').map(w=>w.de)") == ['die Bilanzsumme']
     app.js("addCustom('die Zeile','wiersz')")
@@ -428,3 +430,19 @@ def na_miejscu(new):
     app.click('#ds')
     assert app.js('S.diary[today()]') == 'Heute war ich in Vaduz.'
     assert app.js('MISSIONS.trim().split("\\n").length') == 30
+
+
+@scenario
+def reset_biznesu(new):
+    """v12: część biznesowa startuje od zera, codzienna zostaje"""
+    c = {'ivl': 8, 'ease': 2.4, 'reps': 3, 'lapses': 0, 'due': 1}
+    w = lambda de, b: dict({'id': 'my:' + de, 'deck': 'my', 'de': de, 'pl': 'x', 'ex': '', 'expl': '', 'plural': ''}, **({'b': b} if b else {}))
+    app = new(save={'v': 11, 'srs': {'biz-tematy:der Umsatz': c, 'my:raubeinig': c, 'start:woher': c}, 'custom': [w('raubeinig', 1), w('die Zeile', 0), w('der Preis', 2)],
+                    'biz': {'d': {'s:x': 'tekst'}, 'ok': {}, 'intro': {}}, 'zestaw': {'lv': 'lic', 'r': []}, 'days': {}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 0, 'rating': 800, 'decayed': '2999-01-01'})
+    s = app.js('({srs:Object.keys(S.srs),my:S.custom.map(w=>w.de),biz:S.biz,z:S.zestaw||null,old:S.przedResetem,v:S.v})')
+    assert s['v'] == 12 and s['srs'] == ['start:woher'] and s['my'] == ['die Zeile', 'der Preis']
+    assert s['biz'] == {'d': {}, 'ok': {}, 'intro': {}} and s['z'] is None
+    assert [x['de'] for x in s['old']['slowka']] == ['raubeinig']
+    # słówko z obu stron ma jeden postęp
+    assert app.js("(()=>{const b=deckWords; S.mode='sgh'; const w=WORDS.find(w=>BIZ_DECKS.has(w.deck)&&!BIZ_DECKS.has(w.id.split(':')[0])); rate(w.id,2); S.mode='ogolny'; return newWords().some(x=>x.id===w.id)})()") is False
+    assert app.js("(()=>{addCustom('die Zeile2','a'); rate('my:die Zeile2',2); S.mode='sgh'; S.custom.find(w=>w.id==='my:die Zeile2').b=2; const r=!!S.srs['my:die Zeile2']; S.mode='ogolny'; return r})()")

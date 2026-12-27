@@ -1,7 +1,7 @@
 'use strict';
 /* kolejność nowych słówek i Trening dnia (sesja) */
 /* ====== kolejność nowych słówek: najpierw najbardziej przydatne ====== */
-const PRIORITY=['my','start','zwroty','rede','fehler','alltag','essen','verkehr','verben','pytania','liczby','ski','berge'];
+const PRIORITY=['my','biz-tematy','biz-firma','biz-rynek','biz-marketing','biz-finanse','biz-koniunktura','biz-handel','biz-praca','biz-polityka','start','zwroty','rede','fehler','alltag','essen','verkehr','verben','pytania','liczby','ski','berge'];
 function newQueue(n){
   const rank=w=>{const i=PRIORITY.indexOf(w.deck); return i<0?99:i;};
   let pool=newWords().filter(w=>w.de&&w.pl);

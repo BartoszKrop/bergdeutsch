@@ -193,7 +193,7 @@ def slowka_grupy(new):
     app.go('slowka'); assert app.page.locator('.teczki a[href="#/slowka/my"]').count() == 1 and app.page.locator('.deck').count() == 0
     assert app.js('document.documentElement.scrollHeight') <= 844, 'Słówka mieszczą się na jednym ekranie'
     app.click('a[href="#/slowka/tematy"]')
-    assert app.page.locator('.deckgroup').count() == 6 and app.page.locator('.deckgroup[open]').count() == 0 and 'W trakcie' not in app.text('#view')
+    assert app.page.locator('.deckgroup').count() == 5 and app.page.locator('.deckgroup[open]').count() == 0 and 'W trakcie' not in app.text('#view')
     # cała lista mieści się na mniej niż dwóch ekranach
     assert app.js('document.documentElement.scrollHeight') < 844 * 1.5
     app.click('.deckgroup[data-g=gory] summary'); app.click('.deckgroup[data-g=gory] a.deck[href="#/slowka/berge"]')

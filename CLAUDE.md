@@ -18,8 +18,9 @@ Gdzie co leży:
 | Trening dnia, mówienie, lupa | `js/sesja.js`, `js/mowienie.js`, `js/szukaj.js` |
 | Biznes i egzaminy, Artykuły | `js/biznes*.js` |
 | Gry, test dnia, Wyniki | `js/games.js`, `js/games2.js`, `js/game.js`, `js/wyniki.js` |
+| Razem przez internet (pokoje) | `js/razem.js`, `js/razem-gra.js`, `js/razem-zestaw.js` |
 | Profile, chmura | `js/profile.js`, `js/chmura.js` |
-| Wygląd | `css/1-…` do `css/8-…` (późniejszy nadpisuje), najpierw `--css` |
+| Wygląd | `css/1-…` do `css/9-…` (późniejszy nadpisuje), najpierw `--css` |
 | Testy | `tests/t1_…` do `t6_…`, narzędzia `tests/apka.py` |
 
 Zasady pracy:

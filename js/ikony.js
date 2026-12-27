@@ -36,7 +36,7 @@ const ICON_OF={
   luki:'gap',szyk:'blocks',rodzaj:'cards',pary:'pairs',pisz:'pen',trenn:'split',odmiana:'table',przypadki:'table',zbuduj:'plus',wstaw:'chat',
   /* gry */
   wyniki:'slupki',profil:'osoba',
-  laczenie:'pairs',pojedynek:'versus',bomba:'bomb',przetrwanie:'heart',sprint:'timer',wyscig:'blocks',liczby1v1:'hash',pary1v1:'pairs',tabu:'ban',czolo:'people',kategorie:'list',wisielec:'letters',skad:'pin',turniej:'trophy',
+  laczenie:'pairs',pojedynek:'versus',razem:'people',bomba:'bomb',przetrwanie:'heart',sprint:'timer',wyscig:'blocks',liczby1v1:'hash',pary1v1:'pairs',tabu:'ban',czolo:'people',kategorie:'list',wisielec:'letters',skad:'pin',turniej:'trophy',
   /* symulacje */
   nachbar:'people',bar:'glass',bus2:'bus',dozent:'cap',piste2:'snow',coop:'bag',gemeinde:'doc',arzt2:'health',wg2:'home',verleih:'snow',date2:'heart',zug2:'bus',
   /* biznes */
@@ -52,7 +52,7 @@ function iconKey(href){
   if(a==='gramatyka') return 'list';
   if(a==='historia') return 'flag';
   if(a==='biznes') return ICON_OF[d?c:c||b]||'work';
-  if(/^mgr-/.test(b||'')) return 'work';
+  if(/^(mgr|biz)-/.test(b||'')) return 'work';
   return ICON_OF[b||a]||'chat';
 }
 const tileIcon=href=>`<span class="ti">${svgIc(iconKey(href))}</span>`;

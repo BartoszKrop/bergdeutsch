@@ -88,7 +88,7 @@
     const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry').replace(/^(randka|dialogi|sym|rozmowki)$/,'sytuacje');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
     const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
-    const id=gameIds.includes(name)?'gry':name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
+    const id=gameIds.includes(name)?'gry':name==='razem'?(S.mode==='sgh'?'sghstart':'gry'):name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
     document.body.dataset.sec=S.mode==='sgh'?'sgh':wMow(id)?'mow':groupOf(id); /* kolor ikon działu, @@CSS-ICONS */
     $('#avatar')?.classList.toggle('on',id==='profil'||!!GROUPS.profil.items[id]);
     const dz=id==='profil'||GROUPS.profil.items[id]?'profil':groupOf(id);
@@ -105,7 +105,7 @@
 
   /* „wróć” na każdym ekranie poza zakładkami dolnego paska; prowadzi do działu, w którym ekran leży */
   const home=()=>S.mode==='sgh'?'sghstart':'start';
-  const GAME_PAGES=['laczenie','pojedynek','bomba','przetrwanie','sprint','wyscig','tabu','czolo','liczby1v1','kategorie','pary1v1','wisielec','turniej','kto'];
+  const GAME_PAGES=['razem','laczenie','pojedynek','bomba','przetrwanie','sprint','wyscig','tabu','czolo','liczby1v1','kategorie','pary1v1','wisielec','turniej','kto'];
   function parentOf(name){
     const g=Object.keys(GROUPS).find(g=>name in GROUPS[g].items);
     if(g) return g;

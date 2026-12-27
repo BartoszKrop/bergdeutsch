@@ -106,7 +106,9 @@ function addCustom(de, pl, ex=''){
   if(rdz && i>=0) e=e.slice(0,i)+'['+e.slice(i,i+rdz.length)+']'+e.slice(i+rdz.length);
   const w={id:'my:'+de, deck:'my', de, pl, ex:e, expl:'', plural:''};
   if(S.mode==='sgh') w.b=1;
-  S.custom.push(w); BY_ID[w.id]=w; indexWord(w); save(); return true;
+  S.custom.push(w); BY_ID[w.id]=w; indexWord(w);
+  const t=blizniaki(w).find(x=>S.srs[x.id]); if(t) S.srs[w.id]={...S.srs[t.id]};
+  save(); return true;
 }
 
 function toast(msg){
