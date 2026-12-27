@@ -129,7 +129,6 @@ body{--sec:var(--mut)}
 /* swobodny tryb: bez serii, celu i paska postępu dnia */
 .nextrow .btn{flex:1 1 140px}
 .card.center>p+.btn,.muted+details.card{margin-top:12px}
-.seg.pile{margin:0 0 12px}
 /* powtórka działu gramatyki */
 
 /* Randka: dłuższe odpowiedzi jedna pod drugą */

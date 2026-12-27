@@ -71,7 +71,7 @@ const PREPS=[['mit','dat'],['bei','dat'],['von','dat'],['aus','dat'],['für','ak
 const CASE_ART={dat:{der:'dem',die:'der',das:'dem'},akk:{der:'den',die:'die',das:'das'}};
 /* tylko rzeczowniki, które się nie odmieniają inaczej niż przez rodzajnik */
 function caseNouns(){
-  return allWords().filter(w=>{ const m=w.de.match(/^(der|die|das) (\S+)$/); if(!m||!w.plural) return false;
+  return allWords().filter(w=>{ if(!inPile(w)) return false; const m=w.de.match(/^(der|die|das) (\S+)$/); if(!m||!w.plural) return false;
     const [,art,n]=m; if(art==='die' && w.plural===n && !/(er|el|en)$/.test(n)) return false;
     return !(art==='der' && (/e$/.test(n) || /en$/.test(w.plural) && !w.plural.startsWith(n+'n'))); });
 }

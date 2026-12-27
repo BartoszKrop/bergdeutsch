@@ -87,7 +87,7 @@ function bindContract(){ $$('[data-ct]').forEach(b=>b.onclick=()=>{ const [days,
 function seeded(seed){ let h=2166136261; for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}
   return ()=>{ h=Math.imul(h^(h>>>15),2246822507); h=Math.imul(h^(h>>>13),3266489909); return ((h^=h>>>16)>>>0)/4294967296; }; }
 function testSet(day){
-  const rnd=seeded('test:'+day), pool=WORDS.filter(w=>w.de&&w.pl), nouns=pool.filter(w=>/^(der|die|das) /.test(w.de)), take=a=>a[Math.floor(rnd()*a.length)];
+  const rnd=seeded('test:'+day), pool=WORDS.filter(w=>!BIZ_DECKS.has(w.deck)&&w.de&&w.pl), nouns=pool.filter(w=>/^(der|die|das) /.test(w.de)), take=a=>a[Math.floor(rnd()*a.length)];
   const mix=a=>a.map(o=>[rnd(),o]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
   const qs=[];
   /* 4 rozpoznania, 4 rodzajniki, 2 wpisywane, 2 ze słuchu */

@@ -6,7 +6,7 @@ const every=(f,ms)=>{ const t=setInterval(f,ms); gameTimers.push(t); return t; }
 function stopGames(){ gameTimers.forEach(t=>{clearTimeout(t);clearInterval(t);}); gameTimers=[]; $('#duel')?.remove(); }
 on('route',stopGames);
 
-const gWords=()=>WORDS.filter(w=>w.de&&w.pl&&w.de.length<24&&w.pl.length<28);
+const gWords=()=>WORDS.filter(w=>!BIZ_DECKS.has(w.deck)&&w.de&&w.pl&&w.de.length<24&&w.pl.length<28);
 const NOUNS=()=>gWords().filter(w=>/^(der|die|das) /.test(w.de));
 const artOf=w=>w.de.slice(0,3), bare=w=>w.de.slice(4);
 /* n słówek bez powtarzających się tłumaczeń */
@@ -23,7 +23,8 @@ function setup(title,sub,min,max,start){
 
 ROUTES.gry=()=>{
   stopGames();
-  view.innerHTML=head('Gry','Solo albo przeciwko komuś, na jednym urządzeniu.')+`<div class="list">
+  view.innerHTML=head('Gry','Solo, na jednym telefonie albo przez internet.')+`<div class="list">
+    ${tile('#/razem','Razem przez internet','Każdy na swoim telefonie: pojedynek albo zestaw zadań.')}
     ${tile('#/laczenie','Łączenie par','Kto szybciej połączy. 1–6 osób, na zmianę.',`<p class="muted">Rekord solo: ${S.bestMatch?S.bestMatch.toFixed(1)+' s':'brak'}</p>`)}
     ${tile('#/pojedynek','Pojedynek','1 na 1, ekran podzielony na pół. Pierwszy bierze punkt.')}
     ${tile('#/bomba','Bomba','2–8 osób. der, die czy das, zanim wybuchnie.')}

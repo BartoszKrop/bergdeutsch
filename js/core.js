@@ -17,7 +17,7 @@ function emit(event,...args){ (HOOKS[event]||[]).forEach(f=>f(...args)); }
 const WORDS = [], BY_ID = {};
 /* @@WSPOLNE-KARTY: to samo słówko w drugiej talii ma to samo id, więc jeden postęp; ALIAS = dawne id → wspólne.
    Wyjątek: słowa o innym znaczeniu w drugiej talii. */
-const ALIAS = {}, OSOBNE = new Set(['kurzfristig']), PIERWSZE = {};
+const ALIAS = {}, OSOBNE = new Set(['kurzfristig','die Abgabe','aufsteigen','belegen','aufnehmen']), PIERWSZE = {};
 VOCAB.forEach(deck => lines(deck.text).forEach(([de,pl,ex,expl]) => {
   const [head,plural] = de.split('~');
   const w = {id:deck.id+':'+head, deck:deck.id, de:head, plural:plural||'', pl, ex:ex||'', expl:expl||''};
@@ -57,7 +57,7 @@ function podmien(m){
 }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=11;
+const SAVE_V=12;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -78,9 +78,22 @@ function migrate(S){
   if((S.v||0)<9) zabierzWspolne(S);
   if((S.v||0)<10){ S.sluch ??= true; S.mowa ??= true; przeniesPowtorzone(S); }
   if((S.v||0)<11) przeniesAlias(S);
+  if((S.v||0)<12) zerujBiznes(S);
   S.folders ||= [];
   S.v=SAVE_V;
   return S;
+}
+/* v12: część biznesowa od zera (powtórki, zadania, zestaw, słówka dodane tylko w tym trybie). Słówka wspólne (w talii codziennej i biznesowej albo b:2) zostają z postępem.
+   Usunięte rzeczy leżą w S.przedResetem, żeby dało się je odzyskać. */
+function zerujBiznes(S){
+  const talie=new Set(VOCAB.filter(d=>d.grupa==='sgh').map(d=>d.id)), moje=(S.custom||[]).filter(w=>w.b===1&&!w.x);
+  const wspolne=new Set(WORDS.filter(w=>!talie.has(w.deck)).map(w=>w.id));
+  const ids=new Set([...WORDS.filter(w=>talie.has(w.deck)).map(w=>w.id),...moje.map(w=>w.id),...['srs','stars','artq'].flatMap(k=>Object.keys(S[k]||{})).filter(id=>talie.has(id.split(':')[0]))].filter(id=>!wspolne.has(id))), srs={};
+  ids.forEach(id=>{ if(S.srs?.[id]) srs[id]=S.srs[id]; ['srs','stars','artq','wz'].forEach(k=>{ if(S[k]) delete S[k][id]; }); });
+  const b=S.biz||{}, cos=moje.length||Object.keys(srs).length||S.zestaw||['d','ok','intro','bag'].some(k=>Object.keys(b[k]||{}).length);
+  if(cos) S.przedResetem={slowka:moje,srs,biz:b,zestaw:S.zestaw||null};
+  if(S.custom) S.custom=S.custom.filter(w=>w.b!==1||w.x);
+  S.biz={d:{},ok:{},intro:{}}; delete S.zestaw; delete S.pile;
 }
 /* v9: słówka, które apka sama dopisała z dawnej wspólnej bazy, wracają do talii (razem z postępem). „Moje” to tylko własne. */
 function zabierzWspolne(S){
@@ -111,20 +124,20 @@ const raz = l => { const s=new Set(); return l.filter(w=>!s.has(w.id)&&s.add(w.i
 migrate(S); save();
 S.custom.forEach(w=>BY_ID[w.id]=w);
 const allWords = () => WORDS.concat(S.custom);
-/* @@PILES: dwa osobne stosy słówek: codzienne ('og') i biznesowe ('biz'). Każdy tryb pamięta, z czego korzysta ('all' = razem).
+/* @@PILES: dwa osobne stosy słówek: codzienne ('og') i biznesowe ('biz'), każdy tylko w swoim trybie.
    Biznesowe: talie z grupy „sgh” i własne słówka dodane w trybie Biznesowym (pole b). */
 const BIZ_DECKS=new Set(VOCAB.filter(d=>d.grupa==='sgh').map(d=>d.id));
 const isBiz = w => BIZ_DECKS.has(w.deck)||!!w.b;
-const PILES={og:'Codzienne',biz:'Biznesowe',all:'Razem'};
-const pile = () => (S.pile||{})[S.mode==='sgh'?'sgh':'ogolny'] || (S.mode==='sgh'?'biz':'og');
-const inPile = (w,p=pile()) => p==='all'||w.b===2||isBiz(w)===(p==='biz'); /* b:2 = słówko dodane w obu trybach */
-const setPile = p => { (S.pile ||= {})[S.mode==='sgh'?'sgh':'ogolny']=p; save(); };
-const pileSeg = () => `<div class="seg pile" role="group" aria-label="Które słówka">${Object.entries(PILES).map(([k,n])=>`<button data-pile="${k}" class="${pile()===k?'on':''}" aria-pressed="${pile()===k}">${n}</button>`).join('')}</div>`;
-document.addEventListener('click',e=>{ const b=e.target.closest?.('[data-pile]'); if(b){ setPile(b.dataset.pile); route(); } });
+const pile = () => S.mode==='sgh'?'biz':'og'; /* bez mieszania: o stosie decyduje tylko tryb */
+const inPile = (w,p=pile()) => w.b===2||isBiz(w)===(p==='biz'); /* b:2 = słówko dodane w obu trybach */
 const DECKS = () => [{id:'my',name:'Moje słówka',icon:''}, ...S.folders.map(f=>({id:'f:'+f.id,name:f.n,icon:''})), ...cudze().map(c=>({id:'p:'+c.id,name:'Słówka: '+c.name,icon:''})), ...(S.custom.some(w=>w.deck==='story')?[{id:'story',name:'Historia',icon:''}]:[]), ...VOCAB];
 /* słówko z talii, które użytkownik ma też u siebie: w „Moich” i w nowych liczy się tylko jego kopia */
 const maKopie = w => w.deck!=='my'&&S.custom.some(c=>c.deck==='my'&&c.de.toLowerCase()===w.de.toLowerCase());
-const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(2)) : id.startsWith('p:') ? cudzeSlowka(id.slice(2)) : id==='all' ? raz(allWords().filter(w=>inPile(w))) : id==='hard' ? raz(allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0)) : id==='my' ? raz(allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred&&!maKopie(w)))) : allWords().filter(w=>w.deck===id);
+const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(2)&&inPile(w)) : id.startsWith('p:') ? cudzeSlowka(id.slice(2)).filter(w=>inPile(w)) : id==='all' ? raz(allWords().filter(w=>inPile(w))) : id==='hard' ? raz(allWords().filter(w=>inPile(w)&&S.srs[w.id]?.lapses>0)) : id==='my' ? raz(allWords().filter(w=>inPile(w)&&(w.deck==='my'||w.starred&&!maKopie(w)))) : allWords().filter(w=>w.deck===id);
+
+/* to samo słówko po drugiej stronie (np. dodane samemu w Biznesowym, a w talii codziennej): wie się je w obu */
+const blizniaki=w=>{ if(!w?.de||OSOBNE.has(w.de)) return []; const de=w.de.toLowerCase();
+  return allWords().filter(x=>x.id!==w.id&&x.de.toLowerCase()===de&&(x.deck==='my'||w.deck==='my')&&isBiz(x)!==isBiz(w)); };
 
 /* ---------- powtórki (uproszczone SM-2) ---------- */
 const DAY=864e5;
@@ -138,7 +151,7 @@ function rate(id, g, quiet){ // 0 nie wiem, 1 trudne (wiem, ale wróci szybciej)
     if(dni>=7) dni=Math.round(dni*(.9+Math.random()*.2)); /* ±10%: słówka z jednego dnia nie wracają wszystkie naraz */
     c.due=new Date().setHours(3,0,0,0)+dni*DAY;
   }
-  c.reps++; S.srs[id]=c; if(quiet) save(); else track(1);
+  c.reps++; S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); if(quiet) save(); else track(1);
   emit('rated',id,g);
 }
 const dueWords = (p=pile()) => raz(allWords().filter(w=>inPile(w,p) && S.srs[w.id] && S.srs[w.id].due<=Date.now()));

@@ -11,7 +11,7 @@ const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
   return `<a class="deck" href="#/slowka/${d.id}">${tileIcon('#/slowka/'+d.id)}<span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };
 const talie=()=>{
   const by={}; allWords().forEach(w=>(by[w.deck]||=[]).push(w));
-  const p=pile(), all=DECKS(), inne=all.filter(d=>d.id.startsWith('p:')), moje=all.filter(d=>d.id.startsWith('f:')), decks=all.filter(d=>d.id!=='my'&&!/^[fp]:/.test(d.id)&&(p!=='biz'||BIZ_DECKS.has(d.id))).map(d=>[d,by[d.id]||[]]);
+  const p=pile(), all=DECKS(), inne=all.filter(d=>d.id.startsWith('p:')), moje=all.filter(d=>d.id.startsWith('f:')), decks=all.filter(d=>d.id!=='my'&&!/^[fp]:/.test(d.id)&&BIZ_DECKS.has(d.id)===(p==='biz')).map(d=>[d,by[d.id]||[]]);
   const busy=decks.filter(([,ws])=>ws.some(w=>S.srs[w.id])&&ws.some(w=>!(S.srs[w.id]?.ivl>=21)));
   return {p,all,inne,moje,decks,busy};
 };
@@ -31,8 +31,8 @@ const vSlowka=(id)=>{
   if(id) return vDeck(id);
   const {p,all,inne,moje,decks,busy}=talie();
   view.innerHTML=head('Słówka','Kolor rzeczownika to rodzaj: <span class="g-m">der</span>, <span class="g-f">die</span>, <span class="g-n">das</span>.')+
-  pileSeg()+(due=>`<section class="card lead powt"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
-  <div class="row decktop">${due?`<a class="btn primary" href="#/fiszki/due">Powtarzaj</a>`:''}<a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe słówka</a></div></section>`)(dueWords().length)+(p==='og'&&S.mode!=='sgh'&&dueWords('biz').length?`<p class="muted">Osobno czekają słówka biznesowe: ${dueWords('biz').length}.</p>`:'')+`
+  (due=>`<section class="card lead powt"><h2>${due?`Do powtórki: ${Math.min(due,dueSize())}${due>dueSize()?` <small>zaległe ${due}</small>`:''}`:'Powtórki zrobione'}</h2><p>${due?'Najpierw te, które najłatwiej uciekną.':'Możesz wziąć nowe słówka.'}</p>
+  <div class="row decktop">${due?`<a class="btn primary" href="#/fiszki/due">Powtarzaj</a>`:''}<a class="btn ${due?'':'primary'}" href="#/fiszki/new">Nowe słówka</a></div></section>`)(dueWords().length)+`
   <h2 class="deckh">Moje foldery</h2><div class="teczki">${[{id:'my',name:'Moje słówka'},...moje].map((d,i)=>`<a class="teczka t${d.id==='my'?0:folderKol(d.id.slice(2))}" href="#/slowka/${esc(d.id)}">${svgIc('folder')}<b>${esc(d.name)}</b><span>${ileCzego(deckWords(d.id).length,['słówko','słówka','słówek'])}</span></a>`).join('')}<button class="teczka nowa" id="newf">+ Nowy folder</button></div>
 `+
   `<div class="list"><a class="tile" href="#/slowka/tematy"><span class="ti">${svgIc('cards')}</span><div><h3>${p==='biz'?'Talie biznesowe':'Gotowe tematy'}</h3><p>${ileCzego(decks.length,['temat','tematy','tematów'])}${busy.length?`, w trakcie ${busy.length}`:''}${inne.length?' · słówka innych':''}</p></div></a></div>
@@ -40,7 +40,7 @@ const vSlowka=(id)=>{
   CHMURA.pobierzCudze().then(zmiana=>{ if(zmiana&&/^#\/slowka(\/tematy)?$/.test(location.hash)&&!$('#q')?.value) route(); }).catch(()=>{});
   $('#newf').onclick=()=>nowyFolder(f=>{ S.folder=f; save(); go('slowka/f:'+f); });
   $('#q').oninput=e=>{const q=fold(e.target.value.trim());
-    $('#found').innerHTML= q.length<2?'':allWords().filter(w=>fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||`<li>Nic nie ma. <a href="#/dodaj/${encodeURIComponent(e.target.value.trim())}">Dodaj „${esc(e.target.value.trim())}”</a></li>`;};
+    $('#found').innerHTML= q.length<2?'':allWords().filter(w=>inPile(w)&&fold(w.de+' '+w.pl).includes(q)).slice(0,30).map(wordRow).join('')||`<li>Nic nie ma. <a href="#/dodaj/${encodeURIComponent(e.target.value.trim())}">Dodaj „${esc(e.target.value.trim())}”</a></li>`;};
 };
 const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');

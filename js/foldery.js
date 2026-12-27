@@ -16,7 +16,7 @@ function nowyFolder(po,stary){
 }
 /* @@Z-MOICH: do folderu ze słówek, które już są: zaznaczasz na liście; słówko jest w jednym folderze, więc z innego się przenosi */
 function zMoich(id,po){
-  const l=S.custom.filter(w=>w.deck==='my'&&w.de&&w.pl&&w.f!==id).reverse().sort((a,b)=>!!folderName(a.f)-!!folderName(b.f)), wyb=new Set();
+  const l=S.custom.filter(w=>w.deck==='my'&&w.de&&w.pl&&w.f!==id&&inPile(w)).reverse().sort((a,b)=>!!folderName(a.f)-!!folderName(b.f)), wyb=new Set();
   const a=arkusz('Do folderu '+folderName(id),`${l.length>8?'<input type="search" placeholder="Szukaj w moich słówkach" aria-label="Szukaj w moich słówkach">':''}<ul class="zm"></ul><button type="button" class="btn primary wide" disabled></button>`,{cls:'zmoich'}), ul=$('.zm',a.el), q=$('input[type=search]',a.el), ok=$('.btn.primary',a.el);
   const ile=()=>{ ok.disabled=!wyb.size; ok.textContent=wyb.size?'Dodaj '+ileCzego(wyb.size,['słówko','słówka','słówek']):'Zaznacz słówka'; };
   const rysuj=()=>{ const f=fold(q?.value.trim()||''); ul.innerHTML=l.filter(w=>fold(w.de+' '+w.pl).includes(f)).map(w=>`<li><label class="zw"><input type="checkbox" data-z="${esc(w.id)}" ${wyb.has(w)?'checked':''}><span><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b> ${esc(w.pl)}${folderName(w.f)?`<br><small>teraz w: ${esc(folderName(w.f))}</small>`:''}</span></label></li>`).join('')||`<li class="muted">${l.length?'Nic nie pasuje.':'Nie masz innych słówek. Dodasz je przez „+”.'}</li>`; };
@@ -27,7 +27,7 @@ function zMoich(id,po){
 function removeFolder(id){ S.folders=S.folders.filter(f=>f.id!==id); S.custom.forEach(w=>{ if(w.f===id) delete w.f; }); if(S.folder===id) S.folder=''; save(); }
 
 const CUDZE_KEY='bergdeutsch.cudze';
-const wlasneSlowka=s=>(s.custom||[]).filter(w=>w.deck==='my'&&w.de&&w.pl&&!w.x).map(w=>({de:w.de,pl:w.pl,ex:w.ex||'',plural:w.plural||''}));
+const wlasneSlowka=s=>(s.custom||[]).filter(w=>w.deck==='my'&&w.de&&w.pl&&!w.x).map(w=>({de:w.de,pl:w.pl,ex:w.ex||'',plural:w.plural||'',...(w.b?{b:w.b}:{})}));
 /* profile z tego urządzenia i z chmury (kopia z js/chmura.js); profil z PIN-em nie pokazuje słówek */
 function cudze(){
   const m=new Map(readJSON(CUDZE_KEY,[]).map(c=>[c.id,c]));

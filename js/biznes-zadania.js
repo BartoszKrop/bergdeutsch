@@ -54,7 +54,7 @@ function gapText(box,{parts,gaps,bank},done){
       const commit=()=>{ if(editing===null) return; const g=editing, v=gi.value.trim(); editing=null; if(!v){ val[g]=null; ed[g]=null; } else ed[g]=v===disp(val[g])?null:v; draw(); };
       gi.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); commit(); } }; gi.onblur=commit; }
     $$('[data-w]',box).forEach(b=>b.onclick=()=>{ val[cur]=+b.dataset.w; ed[cur]=null; const nxt=val.findIndex(v=>v===null); if(nxt>=0) cur=nxt; draw(); });
-    const c=$('#chk',box); if(c) c.onclick=()=>{ checked=true; const n=gaps.filter((g,i)=>okg(i)).length; draw(); track(gaps.length); emit('answer',n*2>=gaps.length); done(n,gaps.length); };
+    const c=$('#chk',box); if(c) c.onclick=()=>{ checked=true; const n=gaps.filter((g,i)=>okg(i)).length; draw(); track(gaps.length); emit('answer',n*2>=gaps.length); done(n,gaps.length,gaps.map((_,i)=>[val[i]===null?'':txt(i),okg(i)?1:0])); };
   };
   draw();
 }
@@ -98,6 +98,9 @@ function summaryView(lv,id){
 const LIC_PISMA=['anfrage','angebot','maengel'];
 const drawLetters=lv=>lv==='lic'?letters(lv).filter(l=>LIC_PISMA.includes(l.id)):letters(lv);
 const letters=lv=>[...E.letters.filter(l=>lv==='mgr'||l.id!=='verzug'), ...(lv==='mgr'?Object.entries(M.letters).map(([id,l])=>({id,title:l.title,context:l.context,structure:l.structure,phrases:l.vocab.map(v=>[v.de,v.pl]),model:l.example_de,tasks:l.tasks})):[])];
+/* listy do sprawdzenia tekstu; tych samych używa wzajemna ocena w js/razem-zestaw.js */
+const SPR={get pisma(){ return CHECKS; },tematy:['Odpowiedź wprost na pytanie','Co najmniej trzy słowa z tematu','Przykład','Krótkie zakończenie'],
+  tlum:['Czas przeszły i teraźniejszy się zgadzają','Czasownik na drugim miejscu / na końcu zdania podrzędnego','Rodzajniki i przypadki','Słownictwo gospodarcze bez opisywania']};
 const CHECKS=['Temat (Betreff) i powitanie','Wszystkie informacje z polecenia','Forma Sie / Ihnen wielką literą','Po przecinku w powitaniu mała litera','Zakończenie: Mit freundlichen Grüßen'];
 function lettersView(lv,id,n){
   const b=`biznes/${lv}`, l=letters(lv).find(x=>x.id===id);
@@ -140,7 +143,7 @@ function topicsView(lv,id){
   const q=t.q[Math.floor(Math.random()*t.q.length)];
   view.innerHTML=head(esc(t.title),'Mów ok. 2 minut, zanim zajrzysz do wzoru.',b+'/tematy')+oralBox(q,'t:'+t.id)+
     `<details class="card"><summary>Słówka do tematu</summary><ul>${t.words.map(([de,pl])=>`<li><b>${esc(de)}</b> – ${esc(pl)}</li>`).join('')}</ul></details>`+
-    reveal(t.model,['Odpowiedź wprost na pytanie','Co najmniej trzy słowa z tematu','Przykład','Krótkie zakończenie']);
+    reveal(t.model,SPR.tematy);
   bindDraft('t:'+t.id,'Odpowiedź ustna na pytanie: '+q); bindReveal('t:'+t.id);
 }
 function pressView(lv,id){
@@ -156,7 +159,7 @@ function translView(lv,id){
   const b=dom(lv), x=E.translations.find(t=>t.id===id);
   if(!x){ view.innerHTML=head('Tłumaczenie','Na egzaminie ok. 120 słów, ustnie.',b)+grid(list(dla(lv,'translations'),b+'/tlum')); return; }
   view.innerHTML=head(esc(x.title),'Przetłumacz na niemiecki.',wroc(lv,'tlum'))+`<div class="card"><p>${esc(x.pl)}</p></div>`+draftBox('x:'+x.id,'Twoje tłumaczenie')+
-    reveal(x.de,['Czas przeszły i teraźniejszy się zgadzają','Czasownik na drugim miejscu / na końcu zdania podrzędnego','Rodzajniki i przypadki','Słownictwo gospodarcze bez opisywania']);
+    reveal(x.de,SPR.tlum);
   bindDraft('x:'+x.id,'Przetłumacz na niemiecki: '+x.pl); bindReveal('x:'+x.id);
 }
 
@@ -204,5 +207,5 @@ const scheme=()=>`<details class="card"><summary><b>Jak streszczać: relacjonuj,
   <li><b>Zum Schluss</b> werden wir informiert, dass …</li></ol>
   <p class="muted">Czasowniki: informieren über · erwähnen · besprechen · beschreiben · nennen · betonen · hinweisen auf · zu dem Schluss kommen</p></details>`;
 
-Object.assign(window.BIZ ||= {},{hub,level,fromImport,gapText,gapsView,listenView,summaryView,drawLetters,letters,lettersView,introView,topicsView,pressView,translView,mockView});
+Object.assign(window.BIZ ||= {},{hub,level,fromImport,parseGap,SPR,gapText,gapsView,listenView,summaryView,drawLetters,letters,lettersView,introView,topicsView,pressView,translView,mockView});
 })();

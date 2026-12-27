@@ -76,8 +76,8 @@ ROUTES.sprint=()=>{
   clearInterval(blitzTimer);
   view.innerHTML=head('Sprint','60 sekund. Błąd kosztuje 3 sekundy.','start')+`<div class="card center"><p>Rekord: <b>${S.blitz||0}</b></p><button class="btn primary" id="go">Start</button></div>`;
   $('#go').onclick=()=>{
-    const seen=allWords().filter(w=>S.srs[w.id]&&w.de&&w.pl);
-    const pool=shuffle(seen.length>=30?seen:allWords().filter(w=>w.de&&w.pl));
+    const seen=allWords().filter(w=>inPile(w)&&S.srs[w.id]&&w.de&&w.pl);
+    const pool=shuffle(seen.length>=30?seen:allWords().filter(w=>inPile(w)&&w.de&&w.pl));
     let i=0, score=0, end=Date.now()+60000;
     const finish=()=>{ clearInterval(blitzTimer); blitzTimer=null; keys(null); const old=S.blitz||0, rec=score>old; if(rec) S.blitz=score; save();
       view.innerHTML=head('Sprint','','start')+`<div class="card center"><p class="rating">${score}</p><p>${rec?`Nowy rekord, +${score-old}.`:score===old?'Wyrównany rekord. Jeden więcej i jest Twój.':`Do rekordu: ${old-score+1}.`}</p><div class="row center"><button class="btn primary" id="again">Jeszcze raz</button><a class="btn" href="#/start">Na start</a></div></div>`;

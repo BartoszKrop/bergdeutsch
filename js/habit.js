@@ -125,7 +125,7 @@ on('render:start',()=>{
 ROUTES.szansa=()=>{
   const left=S.goal-(S.days[today()]||0);
   if(left<=0) return done('Cel zrobiony','Na dziś wystarczy.','start');
-  const all=allWords().filter(w=>w.de&&w.pl), seen=shuffle(all.filter(w=>S.srs[w.id]));
+  const all=allWords().filter(w=>inPile(w)&&w.de&&w.pl), seen=shuffle(all.filter(w=>S.srs[w.id]));
   const items=[...seen,...shuffle(all.filter(w=>!S.srs[w.id]))].slice(0,left);
   quizRun({title:'Ostatnia szansa',back:'start',items,render:(box,w,end)=>{
     const wrong=preferPos(w,shuffle(all.filter(x=>x.deck===w.deck&&x.pl!==w.pl)).concat(shuffle(all)).filter(x=>x.pl!==w.pl));
