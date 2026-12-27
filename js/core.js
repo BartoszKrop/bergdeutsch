@@ -150,7 +150,9 @@ const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*
 const porcja = (n=dueWords().length) => Math.min(n,dueSize())+(n>dueSize()?' z '+n:'');
 /* 300 słówek rdzeniowych: codzienne talie, idą jako pierwsze w nowych */
 ['start','alltag','verben','zeit','rede','adj','essen','verkehr','dzien','zwroty','liczby','lokal'].flatMap(d=>WORDS.filter(w=>w.deck===d)).slice(0,300).forEach(w=>w.core=true);
-const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]&&!(deck==='all'&&maKopie(w))).sort((a,b)=>!!b.core-!!a.core);
+/* spójniki i regułki gramatyczne to nie słownictwo biznesowe: same nie wchodzą do nowych, są tylko w swojej talii */
+const NIE_SAME=new Set(['mgr-la','mgr-gr']);
+const newWords = (deck='all') => deckWords(deck).filter(w=>!S.srs[w.id]&&!(deck==='all'&&(maKopie(w)||NIE_SAME.has(w.deck)))).sort((a,b)=>!!b.core-!!a.core);
 const known = () => Object.entries(S.srs).filter(([id,c])=>!id.startsWith('s:') && c.ivl>=7).length;
 function markGoal(){ const d=today(); if((S.days[d]||0)<S.goal || S.met[d]) return false; S.met[d]=1; return true; }
 /* @@FREE-MODE: w trybie Biznesowym ćwiczy się swobodnie: nic nie liczy się do celu, serii, punktów ani rankingu */

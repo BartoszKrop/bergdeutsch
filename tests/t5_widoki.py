@@ -188,7 +188,7 @@ def stosy_slowek(new):
     app.js("(()=>{S.srs={};const c={ivl:1,ease:2.4,reps:1,lapses:0,due:1};deckWords('essen').slice(0,3).forEach(w=>S.srs[w.id]={...c});deckWords('biz-tematy').slice(0,2).forEach(w=>S.srs[w.id]={...c});save()})()")
     assert app.js('dueWords().length') == 3
     app.go('slowka'); assert 'słówka biznesowe: 2' in app.text('#view')
-    app.click('[data-pile=biz]'); assert 'Do powtórki: 2' in app.text('.lead') ; app.go('slowka/tematy'); assert app.page.locator('.deck').count() == 6; app.go('slowka')
+    app.click('[data-pile=biz]'); assert 'Do powtórki: 2' in app.text('.lead') ; app.go('slowka/tematy'); assert app.page.locator('.deck').count() == 7; app.go('slowka')
     app.click('[data-pile=all]'); assert 'Do powtórki: 5' in app.text('.lead')
     app.click('[data-pile=og]')
     app.js("addCustom('die Zeile','wiersz'); S.mode='sgh'; addCustom('die Bilanzsumme','suma bilansowa')")
