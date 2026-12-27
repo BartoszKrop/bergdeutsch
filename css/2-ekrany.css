@@ -82,7 +82,6 @@ summary{cursor:pointer}details.card>*+*{margin-top:10px}details.card>summary{pad
 
 /* ---------- wygląd: zimowe niebo i grań ---------- */
 body{line-height:1.6}
-.logo svg{color:var(--peak)}
 h1{font-size:1.75rem}
 
 .today .btn.big.primary{background:var(--warm);border-color:var(--warm);color:#fff}[data-theme=dark] .today .btn.big.primary{color:#24140a}
@@ -111,7 +110,7 @@ table th{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 /* ===== wygląd: dopracowanie (oba tryby) ===== */
 body{background:var(--card)}
 #top{background:var(--sky1);border:0;gap:10px}
-.logo{min-width:0;white-space:nowrap;flex:0 1 auto;overflow:hidden}.logo .lt{min-width:0;overflow:hidden;text-overflow:ellipsis}.hud{align-items:center;gap:10px;white-space:nowrap;font-size:.85rem;flex:0 0 auto}
+.hud{align-items:center;gap:10px;white-space:nowrap;font-size:.85rem;flex:0 0 auto}
 .card{border-radius:10px;border-color:color-mix(in srgb,var(--line) 70%,transparent)}
 /* @@CSS-BUTTON-OVERRIDE: nowszy wygląd przycisków, nadpisuje @@CSS-BUTTON */
 .btn{border-radius:10px}.btn.primary{background:var(--acc)}

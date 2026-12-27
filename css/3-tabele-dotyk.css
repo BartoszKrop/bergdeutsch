@@ -5,8 +5,7 @@
 @media(min-width:720px){.parts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 .ptile{position:relative}
 .pts{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--warm);border:1px solid var(--warm);border-radius:10px;padding:1px 9px}
-.logo svg{flex:0 0 28px}
-@media(max-width:480px){body[data-mode=sgh] .logo{font-size:.92rem;gap:5px}body[data-mode=sgh] .hud{gap:8px}body[data-mode=sgh] .logo svg{width:24px;height:24px;flex-basis:24px}}.logo{min-height:44px;min-width:44px;margin:-6px 0}
+@media(max-width:480px){body[data-mode=sgh] .hud{gap:8px}}
 .scheme{margin:8px 0 8px 20px}.scheme li{margin:4px 0}
 .chips.bank.sticky{position:sticky;top:var(--toph,64px);z-index:4;background:var(--card);margin:0 -4px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px #0003;overflow:auto}
 
@@ -73,8 +72,8 @@ table.gt td.g-m b{color:var(--m)}table.gt td.g-f b{color:var(--f)}table.gt td.g-
 .dsw{max-width:260px;margin:0 0 10px auto}.dsw.trzy{max-width:330px}.dsw.trzy button{padding-inline:6px}
 textarea#ti{resize:vertical;width:100%}
 #cwin,#zin{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
-/* telefon: w górnym pasku sama ikona, seria, cel dnia, profil i lupa */
-@media(max-width:480px){.logo .lt{display:none}#top{padding-left:12px;padding-right:12px}.hud{gap:8px}}
+/* telefon: w górnym pasku przełącznik trybu, seria, cel dnia, profil i lupa */
+@media(max-width:480px){#top{padding-left:12px;padding-right:12px}.hud{gap:8px}}
 @media(max-width:360px){#nav{padding-left:2px;padding-right:2px}body[data-mode=sgh] #nav a.tab{font-size:.62rem;padding-left:0;padding-right:0;letter-spacing:-.02em}}
 /* @@CSS-SPACING: odstępy między sąsiednimi kontrolkami w ćwiczeniach */
 .btn.block{display:block;margin-bottom:12px}

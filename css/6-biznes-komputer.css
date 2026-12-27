@@ -2,7 +2,6 @@
 /* @@CSS-MODE-SGH: tryb Biznesowy: jasnoszare tło, białe karty, granat; bez obrazków i ozdób */
 body[data-mode=sgh]{--bg:#f2f4f7;--sky1:#f2f4f7;--sky2:#f2f4f7;--card:#fff;--ink:#1c2733;--mut:#5a6572;--line:#dfe3e9;--acc:#23486f;--acc-ink:#fff;--warm:#23486f;--shadow:none;background:var(--bg)}
 [data-theme=dark] body[data-mode=sgh]{--bg:#161d26;--sky1:#161d26;--sky2:#161d26;--card:#212b37;--ink:#eef2f6;--mut:#b2bdc9;--line:#364353;--acc:#a3c8ee;--acc-ink:#14212f;--warm:#a3c8ee}
-body[data-mode=sgh] .logo svg{fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body[data-mode=sgh] #avatar{background-color:var(--acc);color:var(--acc-ink)}
 body[data-mode=sgh] .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 body[data-mode=sgh] .ph{background:none}body[data-mode=sgh] .ph:not(.exh){padding:6px 20px 10px}body[data-mode=sgh] .ph:not(.exh) p{color:var(--mut)}body[data-mode=sgh] .ph h1{font-size:1.4rem}
