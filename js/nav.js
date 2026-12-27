@@ -128,12 +128,11 @@
   on('routed',()=>{ const t=$('#top'), k=getComputedStyle(t.offsetParent||t.offsetHeight?t:document.body).backgroundColor; if(k&&!/, 0\)/.test(k)) document.querySelector('meta[name=theme-color]').content=k; });
   new MutationObserver(ensureBack).observe(view,{childList:true});
 
-  /* wybór trybu: pokazuje się raz po wejściu na profil, zmiana przez przycisk w górnym pasku */
+  /* @@TRYB: wybór trybu pokazuje się raz po wejściu na profil, potem przełącznik Normal/Business w lewym górnym rogu (#msw) */
   const MODES={ogolny:'Codzienny',sgh:'Biznesowy'};
-  const LOGO0=$('.logo').innerHTML.replace(/(<\/svg>)\s*Bergdeutsch/,'$1<span class="lt">Bergdeutsch</span>');
   function applyMode(){
     const sgh=S.mode==='sgh'; document.body.dataset.mode=sgh?'sgh':'ogolny'; applyTheme();
-    const lg=$('.logo'); lg.innerHTML=sgh?icon('M4 11l8-7 8 7v9h-5v-6H9v6H4z')+'<span class="lt">Wirtschaftsdeutsch</span>':LOGO0; lg.setAttribute('href',sgh?'#/sghstart':'#/start');
+    $('#msw').dataset.on=sgh?'sgh':'ogolny'; $$('#msw [data-tryb]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tryb==='sgh')===sgh));
     document.title=sgh?'Wirtschaftsdeutsch SGH':'Bergdeutsch';
   }
   window.applyMode=applyMode;
@@ -155,7 +154,7 @@
   const drugi=()=>S.mode==='sgh'?'ogolny':'sgh', przelacz=()=>{ ustawTryb(drugi()); if(!$('#login')) toast('Tryb: '+MODES[S.mode]); };
   function pickMode(first){
     const box=document.createElement('div'); box.id='login'; document.body.append(box);
-    box.innerHTML=hej('Czego się uczysz?','Zmienisz to w każdej chwili w Profilu lub w Ustawieniach.',`
+    box.innerHTML=hej('Czego się uczysz?','Zmienisz to w każdej chwili przełącznikiem w lewym górnym rogu.',`
       <button class="btn wide ${S.mode==='ogolny'?'primary':''}" data-m="ogolny">Niemiecki codzienny<br><small>rozmowa, słówka, życie na miejscu</small></button>
       <button class="btn wide ${S.mode==='sgh'?'primary':''}" data-m="sgh">Niemiecki biznesowy (SGH)<br><small>egzamin z niemieckiego, Wirtschaftsdeutsch</small></button>
       ${first?'':'<button class="btn wide" id="mclose">Zamknij</button>'}`);
@@ -168,6 +167,7 @@
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#lvseg [data-lv]'); if(!b) return;
     S.sghLv=b.dataset.lv; save(); $$('#lvseg button').forEach(x=>x.classList.toggle('on',x===b)); toast('Ustawione: '+(S.sghLv==='mgr'?'magisterka':'licencjat')); });
   document.addEventListener('click',e=>{ if(e.target.id==='modebtn'||e.target.id==='modeback') przelacz(); });
+  $$('#msw [data-tryb]').forEach(b=>b.onclick=()=>{ if(b.dataset.tryb!==(S.mode==='sgh'?'sgh':'ogolny')) ustawTryb(b.dataset.tryb); });
   applyMode(); mark();
   // w trybie SGH „Start” prowadzi do własnego startu
   on('route',name=>{ if(S.mode==='sgh' && (!name||name==='start')) location.replace('#/sghstart'); });

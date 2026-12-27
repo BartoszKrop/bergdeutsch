@@ -12,7 +12,7 @@ h1{line-height:1.2;letter-spacing:-.02em}h2{font-size:1.08rem;margin:4px 0 10px}
 [hidden]{display:none!important}
 /* @@CSS-HEADER: górny pasek (#top) */
 #top{position:sticky;top:0;z-index:5;color:var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
-.logo{color:var(--ink);font-weight:700;font-size:1.1rem;display:flex;gap:8px;align-items:center}.logo svg{width:28px;height:28px}
+
 .hud{display:flex}
 
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));scrollbar-width:none}

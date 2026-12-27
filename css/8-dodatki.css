@@ -112,9 +112,9 @@ label{margin-bottom:var(--odstep)}
 .switch input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;border:1px solid color-mix(in srgb,var(--mut) 35%,transparent)}
 .switch input[type=checkbox]::before{content:"";position:absolute;width:22px;height:22px;left:2px;top:2px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .18s}
 .switch input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}.switch input[type=checkbox]:checked::before{transform:translateX(18px)}
-/* @@CSS-PASEK-TYTUL: na podstronie w telefonie znika logo, a strzałka i tytuł stoją w górnym pasku */
+/* @@CSS-PASEK-TYTUL: na podstronie w telefonie znika przełącznik trybu, a strzałka i tytuł stoją w górnym pasku */
 @media(max-width:959px){
-  body:has(#view>.ph:not(.exh)>.back) #top .logo{visibility:hidden}
+  body:has(#view>.ph:not(.exh)>.back) #top .msw{visibility:hidden}
   #view>.ph:not(.exh)>.back{position:fixed;left:6px;top:calc(env(safe-area-inset-top) + 9px);z-index:6;width:44px;height:44px;margin:0;padding:0;font-size:0;display:grid;place-items:center}
   #view>.ph:not(.exh)>.back::before{content:"←";font-size:1.35rem}
   #view>.ph:not(.exh)>.back~h1{position:fixed;left:52px;right:118px;top:calc(env(safe-area-inset-top) + 9px);z-index:6;margin:0;font-size:1.2rem;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -221,3 +221,13 @@ body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
 .zwroty{grid-template-columns:minmax(0,1fr)}.zwroty button{flex-wrap:wrap;min-width:0;white-space:normal}
 /* @@CSS-SPRAWDZANE */
 .zerk{display:flex;flex-wrap:wrap;gap:8px}.zerk .mini{min-height:44px;text-align:left}
+
+/* @@CSS-TRYB: przełącznik Normal/Business w miejscu logo; podświetlenie jedzie pod wybraną stronę */
+.msw{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:0 0 auto;padding:3px;margin:-6px 0;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.msw::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--acc);transition:transform .22s ease}
+.msw[data-on=sgh]::before{transform:translateX(100%)}
+.msw button{position:relative;font:inherit;font-size:.84rem;font-weight:700;min-height:36px;padding:0 11px;border:0;background:none;color:var(--ink);border-radius:999px;cursor:pointer}
+.msw button[aria-pressed=true]{color:var(--card)}
+.msw button::after{content:"";position:absolute;inset:-4px 0}
+@media(max-width:360px){.msw button{font-size:.76rem;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.msw::before{transition:none}}

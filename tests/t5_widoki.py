@@ -130,7 +130,7 @@ def tryb_nauki(new):
     app.page.wait_for_selector('#login [data-lv]'); app.click('#login [data-lv=lic]')
     app.page.wait_for_selector('#view h1')
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
-    assert app.js("document.body.dataset.mode")=='sgh' and 'Wirtschaftsdeutsch' in app.js("document.querySelector('.logo').textContent")
+    assert app.js("document.body.dataset.mode")=='sgh' and app.page.get_attribute('#msw [data-tryb=sgh]','aria-pressed')=='true'
     assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','slowka','dodaj','gramatyka','ucz']
     app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='sghstart'
     app.go('sghstart'); app.click('#zestaw'); assert app.page.locator('#zlos a.tile').count()==3; app.js("delete S.zestaw; save()")
@@ -150,7 +150,7 @@ def tryb_nauki(new):
     assert '⇄' in app.text('#modechip')
     app.go('sghstart'); app.click('#modeback')
     assert app.js("S.mode")=='ogolny' and app.js("document.body.dataset.mode")=='ogolny' and app.page.locator('#nav a.tab[data-id=gramatyka]').count()==1
-    assert 'Bergdeutsch' in app.js("document.querySelector('.logo').textContent")
+    assert app.page.get_attribute('#msw [data-tryb=ogolny]','aria-pressed')=='true'
     app.page.reload(); app.page.wait_for_selector('#view h1')
     assert app.page.locator('#login').count()==0
 
@@ -446,3 +446,12 @@ def reset_biznesu(new):
     # słówko z obu stron ma jeden postęp
     assert app.js("(()=>{const b=deckWords; S.mode='sgh'; const w=WORDS.find(w=>BIZ_DECKS.has(w.deck)&&!BIZ_DECKS.has(w.id.split(':')[0])); rate(w.id,2); S.mode='ogolny'; return newWords().some(x=>x.id===w.id)})()") is False
     assert app.js("(()=>{addCustom('die Zeile2','a'); rate('my:die Zeile2',2); S.mode='sgh'; S.custom.find(w=>w.id==='my:die Zeile2').b=2; const r=!!S.srs['my:die Zeile2']; S.mode='ogolny'; return r})()")
+
+
+@scenario
+def przelacznik_trybu(new):
+    """Normal/Business w lewym górnym rogu: jedno dotknięcie przełącza tryb w obie strony, mieści się na wąskim telefonie"""
+    app = new(width=320, save={'sghLv': 'lic'})
+    app.go('start'); app.click('#msw [data-tryb=sgh]'); assert app.js('S.mode') == 'sgh' and app.js('location.hash') == '#/sghstart'
+    app.click('#msw [data-tryb=ogolny]'); assert app.js('S.mode') == 'ogolny' and app.js('location.hash') == '#/start'
+    assert app.js("(()=>{const a=document.querySelector('#msw').getBoundingClientRect(),b=document.querySelector('#top .hud').getBoundingClientRect();return a.right<=b.left+1&&b.right<=innerWidth+1})()")
