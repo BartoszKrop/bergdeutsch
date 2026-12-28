@@ -54,6 +54,8 @@ body:has(#view .ph.exh) .card .prompt{margin-bottom:12px}body:has(#view .ph.exh)
 .flash em{font-style:normal;color:var(--mut)}.flash .exq{font-size:1.15rem;font-weight:600;margin-top:18px}
 .grades .btn{min-height:60px;border:0;font-weight:700}.g0{background:var(--badbg)}.btn.trud{color:#a13f08;background:#fdeade}.g2{background:var(--okbg)}[data-theme=dark] .btn.trud{color:#ffb185;background:#4d3527}
 body:has(.ph.fi) #undo{position:absolute;left:50%;transform:translateX(-50%);z-index:3;margin-top:-56px;background:var(--card)}
+/* na formach z kartą niższą niż ekran (wybór, pole) „cofnij” stoi pod kartą, żeby nie zasłaniało „Nie wiem” */
+body:has(.ph.fi) #wybbox~#undo,body:has(.ph.fi) #writebox~#undo{position:static;transform:none;display:block;margin:10px auto 0}
 .kbd{font-weight:400;opacity:.75}
 @media(max-width:959px){body:has(.ph.fi) main{padding-bottom:0}.flash{min-height:calc(100svh - 74px - 62px - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
 /* @@CSS-NAGLOWEK: na telefonie nagłówek podstrony to jeden wiersz (wróć i tytuł), jedna linia podtytułu i niskie góry; pełna scena tylko na starcie.

@@ -296,7 +296,7 @@ def ulubione_i_odmiana(new):
 
 @scenario
 def rundy_fiszek(new):
-    app = new(); app.js("WORDS.slice(0,20).forEach((w,i)=>S.srs[w.id]={ivl:3,ease:2.4,reps:1,lapses:0,due:Date.now()-1000*i}); save()")
+    app = new(); app.js("S.bezPisania=true; WORDS.slice(0,20).forEach((w,i)=>S.srs[w.id]={ivl:3,ease:2.4,reps:1,lapses:0,due:Date.now()-1000*i}); save()")
     app.go('fiszki/due'); assert '1 z 10' in app.text('.cnt')
     def karta(g): app.page.keyboard.press(' '); app.page.keyboard.press(g)
     front = lambda: app.text('#flash .front')

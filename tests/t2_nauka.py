@@ -124,7 +124,7 @@ def szlak(new):
 @scenario
 def ukonczenie(new):
     """po sesji widać błędy z głośnikiem, a „powtórz te” bierze tylko je i nie zmienia terminów"""
-    app = new()
+    app = new(); app.js('S.bezPisania=true')
     app.go('fiszki/new')
     for i in range(10):
         app.piatka(); app.page.keyboard.press(' '); app.page.keyboard.press('1' if i < 2 else '2')
@@ -335,12 +335,12 @@ def nawigacja(new):
 def nowy_wyglad(new):
     """Start jako szlak, fiszka na cały ekran z oceną „Trudne”, przykłady w gramatyce, komputer bez przewijania startu."""
     for w, h in ((360, 640), (390, 844), (430, 932)):
-        app = new(width=w, height=h); P = app.page; app.js("S.sesLen=40; WORDS.slice(0,30).forEach(w=>S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,due:1}); save()"); app.go('ucz'); app.go('start')
+        app = new(width=w, height=h); P = app.page; app.js("S.sesLen=40; S.bezPisania=true; WORDS.slice(0,30).forEach(w=>S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,due:1}); save()"); app.go('ucz'); app.go('start')
         r = app.js("(()=>{const b=x=>x.getBoundingClientRect(), l=[...document.querySelectorAll('.kroki li')].map(b), nav=b(document.querySelector('#nav')).top; return {n:l.length, lewo:Math.min(...l.map(x=>x.left)), prawo:Math.max(...l.map(x=>x.right)), odstep:Math.min(...l.slice(1).map((x,i)=>x.top-l[i].bottom)), gora:Math.min(...l.map(x=>x.top)), dol:Math.max(...l.map(x=>x.bottom)), odl:b(document.querySelector('.odl')).bottom, ark:b(document.querySelector('.arkusz')).top, start:b(document.querySelector('#start')).bottom, nav}})()")
         assert r['n'] == 7 and r['lewo'] >= 0 and r['prawo'] <= w and r['odstep'] >= 0 and r['odl'] <= r['ark'] + 1 and r['gora'] >= r['start'] and r['start'] <= r['nav'], (w, r)
         app.go('fiszki/due'); app.click('#pokaz'); assert P.locator('.grades .btn').count() == 3
         f, g = P.locator('#flash').bounding_box(), P.locator('.grades').bounding_box(); assert f['y'] + f['height'] <= g['y'] + 1, (w, f, g)
-    app = new(); P = app.page; app.js("WORDS.slice(0,3).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,ok:1,due:1}); save()"); app.go('fiszki/due'); app.click('#pokaz'); app.click('[data-g="1"]')
+    app = new(); P = app.page; app.js("S.bezPisania=true; WORDS.slice(0,3).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,ok:1,due:1}); save()"); app.go('fiszki/due'); app.click('#pokaz'); app.click('[data-g="1"]')
     k = app.js("Object.values(S.srs).find(c=>c.reps===4)"); assert 12 < k['ivl'] < 15 and k['ok'] == 1 and k['lapses'] == 0, k
     app.go('gramatyka'); assert app.js("[...document.querySelectorAll('#ulub a:first-child, #toc a:first-child')].every(a=>a.querySelector('.gprz'))") and 'gehe' in app.text('#toc')
     app.go('ucz'); assert app.js("[...document.querySelectorAll('.menuh')].map(x=>x.textContent)") == ['Słowa', 'Zdania', 'Rozmowa'] and app.text('.menu .ile') == '2'
@@ -383,7 +383,7 @@ def standard_cwiczen(new):
     app = new()
     assert app.js("[judge('die Tür',['die Tür']), judge('die Tur',['die Tür']), judge('die Tuer',['die Tür']), judge('der Schlusel',['der Schlüssel'])]") == [True, 'almost', True, 'almost']
     assert app.js("[judge('mit einem Auto',['mit einen Auto']), judge('die Tür',['der Tür']), judge('Ich komme morgan',['Ich komme morgen'])]") == [False, False, False]
-    app.go('fiszki/new')
+    app.js('S.bezPisania=true'); app.go('fiszki/new')
     app.page.keyboard.press(' ')
     box = app.page.locator('#flash').bounding_box()
     y = box['y'] + 20
@@ -405,7 +405,7 @@ def standard_cwiczen(new):
 def produkcja(new):
     app = new()
     wid = app.js("WORDS.find(w=>/^der /.test(w.de)).id")
-    app.js(f"S.srs[{json.dumps(wid)}]={{ivl:3,ease:2.4,reps:3,ok:3,stage:1,lapses:0,due:1}}; save()")
+    app.js(f"S.srs[{json.dumps(wid)}]={{ivl:3,ease:2.4,reps:3,ok:3,stage:1,p:70,pi:3,lapses:0,due:1}}; save()")
     app.go('fiszki/due')
     noun = app.js(f"BY_ID[{json.dumps(wid)}].de.slice(4)")
     app.page.fill('#ti', 'die ' + noun)
@@ -461,3 +461,54 @@ def wroc_z_cwiczenia(new):
     app = new()
     for r in ('gramatyka/przymiotnik/trening', 'regio/s/cwicz'):
         app.go(r); app.page.locator('#view .btn.primary').first.click(); app.page.wait_for_selector('.ph.exh'); app.click('.ph.exh .back'); app.page.wait_for_selector('.ph:not(.exh)', timeout=3000)
+
+
+@scenario
+def forma_pytania(new):
+    """forma fiszki zależy od paska: wybór, fiszka, luka, pisanie, całe zdanie; po błędzie łatwiej, „same fiszki” wyłącza"""
+    app = new(save={'rev': True}); P = app.page
+    app.js("window.X=allWords().find(w=>inPile(w)&&zdanieDoTlum(w)); 0")
+    forma = lambda p, z=0, reps=3: app.js(f"(S.srs[X.id]={{ivl:5,pi:5,p:{p},z:{z},reps:{reps},lapses:0,due:1}}, formaPytania(X))")
+    assert app.js("(delete S.srs[X.id], formaPytania(X))") == 'wybor'
+    assert [forma(p) for p in (9, 10, 24, 25, 64, 65, 79)] == ['wybor', 'luka', 'luka', 'fiszka', 'fiszka', 'pisanie', 'pisanie']
+    assert [forma(84, reps=4), forma(84, reps=3), forma(70, reps=4)] == ['zdanie', 'pisanie', 'pisanie'] and forma(84, reps=4) == forma(84, reps=4)
+    assert [forma(70, z=1), forma(70, z=2), forma(50, z=1), forma(70, z=9), forma(84, z=1, reps=4)] == ['fiszka', 'luka', 'luka', 'wybor', 'fiszka']
+    assert app.js("lukaZ({ex:'[Guten Tag]!',expl:'Dzień dobry!'})===null && lukaZ({ex:'[a] und [b]',expl:'x'})===null && lukaZ({ex:'Ich [gehe].',expl:''})===null && !!lukaZ({ex:'Ich [gehe].',expl:'Idę.'})")
+    assert app.js("(S.srs[X.id]={ivl:5,pi:5,p:15,reps:1,lapses:0,due:1}, formaPytania({...X,ex:''}))") == 'fiszka'
+    # opcje: cztery różne, z dobrą, bez słówek o tym samym znaczeniu
+    zle = app.js("""shuffle(allWords().filter(w=>inPile(w)&&w.de&&w.pl)).slice(0,120).flatMap(w=>[true,false].map(n=>{
+      const k=n?'de':'pl', o=opcjeWyboru(w,n), z=new Set(znaczenia(w.pl));
+      if(!o||o.length!==4||new Set(o.map(x=>x.toLowerCase())).size!==4||!o.includes(w[k])) return w.de;
+      const syn=o.filter(x=>x!==w[k]).some(x=>allWords().filter(y=>inPile(y)&&y[k]===x).every(y=>znaczenia(y.pl).some(m=>z.has(m))));
+      return syn?w.de:null; })).filter(Boolean)""")
+    assert zle == [], zle
+    ekran = lambda p, reps=3: app.js(f"S.srs={{[X.id]:{{ivl:5,pi:5,p:{p},reps:{reps},lapses:0,due:1}}}}; save(); go('start'); go('fiszki/due')") or P.wait_for_timeout(120)
+    karta = lambda: app.js("S.srs[X.id]")
+    # wybór: cyfra, 10 punktów, „Nie wiem” to błąd
+    ekran(0); assert P.locator('#wybbox [data-o]').count() == 4 and P.locator('#wybbox .znasz').count() == 1
+    nr = app.js("[...document.querySelectorAll('#wybbox [data-o]')].findIndex(b=>b.dataset.o===X.de)+1"); P.keyboard.press(str(nr)); app.click('#next'); assert karta()['p'] == 10, karta()
+    ekran(0); app.click('#wybbox #dunno'); assert P.locator('#wybbox .btn.right').count() == 1; app.click('#next'); assert karta()['lapses'] == 1
+    ekran(15); assert P.locator('#writebox .gap').count() == 1; P.fill('#ti', app.js("lukaZ(X).odp")); app.click('#go'); app.click('#next'); assert karta()['p'] == 27, karta()
+    ekran(70); assert P.locator('#writebox input').count() == 1 and P.locator('#writebox .gap').count() == 0; P.fill('#ti', app.js('X.de')); app.click('#go'); app.click('#next'); assert karta()['p'] == 90
+    # całe zdanie: dobre = 24 pkt, dobre słówko i zła reszta = bez kary, samo zło = błąd
+    ekran(70 + 10, 4); assert P.locator('#writebox textarea').count() == 1
+    P.fill('#ti', app.js('zdanieDoTlum(X).de')); app.click('#go'); assert 'Dobrze' in app.text('#fb'); app.click('#next'); assert karta()['p'] == 100
+    ekran(84, 4); P.fill('#ti', 'Blabla ' + app.js('zdanieDoTlum(X).slowo') + ' blabla blabla'); app.click('#go')
+    assert 'Słówko dobrze, reszta zdania do poprawy.' in app.text('#fb') and 'Nie tym razem' not in app.text('#fb'); app.click('#next')
+    assert karta()['lapses'] == 0 and karta()['p'] == 90 and karta()['ivl'] > 1 and app.page.locator('#runda').count() == 0, karta()
+    ekran(84, 4); P.fill('#ti', 'x'); app.click('#go'); app.click('#next'); assert karta()['lapses'] == 1
+    # ocena cyfrą na fiszce nie wybiera od razu odpowiedzi na następnej karcie
+    app.js("window.Y=allWords().find(w=>inPile(w)&&w.id!==X.id&&w.de&&w.pl); S.srs={[X.id]:{ivl:2,pi:2,p:20,reps:2,lapses:0,due:Date.now()-9e8},[Y.id]:{ivl:0,pi:0,p:0,reps:1,lapses:0,due:1}}; go('start'); go('fiszki/due')"); P.wait_for_timeout(120)
+    for _ in range(2):
+        if P.locator('#wybbox').count(): app.click('#dunno'); app.click('#next')
+        if P.locator('#flash').count(): P.keyboard.press(' '); P.keyboard.press('2'); break
+    if P.locator('#wybbox').count():
+        assert P.locator('#fb').count() == 0 and P.locator('#undo').count() == 1; app.click('#undo'); assert P.locator('#flash.open').count() == 1
+    # luka: „der” wpisane razem ze słówkiem jest dobrze, dobre słówko w złej formie bez kary
+    app.js("window.STARE=X; window.X=WORDS.find(w=>{ const l=lukaZ(w); return l&&inPile(w)&&/^(der|die|das) /.test(w.de)&&w.de.slice(4)===l.odp; }); 0")
+    ekran(15); P.fill('#ti', app.js('X.de')); app.click('#go'); app.click('#next'); assert karta()['p'] == 27, karta()
+    app.js("window.X=WORDS.find(w=>{ const l=lukaZ(w); return l&&inPile(w)&&/^[a-zäöü]+en$/.test(w.de)&&!judge(w.de,[l.odp]); }); 0")
+    ekran(15); P.fill('#ti', app.js('X.de')); app.click('#go'); assert 'inną formę' in app.text('#fb'); app.click('#next'); assert karta()['p'] == 21 and karta()['lapses'] == 0, karta()
+    app.js("window.X=STARE; 0")
+    # „same fiszki”
+    ekran(0); app.js("document.querySelector('#bezp').click()"); assert P.locator('#flash').count() == 1 and app.js('S.bezPisania')

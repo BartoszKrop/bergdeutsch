@@ -16,7 +16,7 @@ def ocena_umlaut_i_synonim(new):
     assert 'Umlaut: könnte' in app.js("diff('Ich konnte morgen kommen','Ich könnte morgen kommen').notes")
     assert 'Zła końcówka: neue' in app.js("diff('Ich habe eine neu Wohnung','Ich habe eine neue Wohnung').notes")
     # synonim: drugie podejście bez kary
-    app.js("S.srs={}; {const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,due:1};} save(); go('fiszki/due')")
+    app.js("S.srs={}; {const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,p:70,pi:3,due:1};} save(); go('fiszki/due')")
     app.page.wait_for_selector('#writebox'); app.page.fill('#ti', 'der Geldbeutel'); app.click('#go')
     assert 'też pasuje' in app.text('#syn') and app.page.locator('#fb').count() == 0 and not app.js("Object.values(S.srs)[0].lapses")
     app.page.fill('#ti', 'das Portemonnaie'); app.click('#go'); assert 'Dobrze' in app.text('#fb')
