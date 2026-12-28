@@ -4,6 +4,7 @@ Czysty HTML + CSS + JS, bez budowania. Hostowane z gałęzi `main` na GitHub Pag
 Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasujące wiersze tabeli, znaczniki `@@` i funkcje, a `where.py --kod @@NAZWA` sam fragment kodu.
 
 ## Jak to działa
+- Zasady działania (powtórki, ocenianie, punkty, chmura, gry) opisuje `docs/MECHANIZMY.md`; aktualizuj go razem z kodem.
 - `index.html` ładuje skrypty po kolei (kolejność ma znaczenie), `js/boot.js` na końcu robi pierwszy render.
 - Trasy (`#/nazwa/arg1/arg2`) → `ROUTES` w `js/plan.js`; wiele plików dopisuje własne `ROUTES.xxx=` (grep `ROUTES\.` i `Object.assign(ROUTES`). Ostatnie przypisanie wygrywa (np. `gramatyka` jest nadpisywane w kompendium, cwicz, zestaw).
 - Stan profilu: globalne `S` (`js/core.js`, `save()`), localStorage `bergdeutsch.<profil>`. Profile: `js/profile.js`.
