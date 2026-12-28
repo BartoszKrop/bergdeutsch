@@ -7,7 +7,7 @@ const EX={
     const items=pick(deck,w=>/\[/.test(w.ex),10);
     quizRun({title:'Luki',back:'cwicz',items,render:(box,w,end)=>{
       const ans=[...w.ex.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]).join(' ');
-      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>${mojeZnak(w)}`,[ans],(ok,...r)=>{ if(ok) zZadania(w); punkt(w.id,!!ok,PKT.luka); end(ok,...r); },()=>say(w.ex),w.expl);
+      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>${mojeZnak(w)}`,[ans],(ok,...r)=>{ if(ok!=='syn'){ if(ok) zZadania(w); punkt(w.id,!!ok,PKT.luka); } end(ok,...r); },()=>say(w.ex),w.expl,w);
     }});
   }},
   szyk:{n:'Szyk zdania',d:'ułóż zdanie z klocków, ćwiczy czasownik na końcu',run:()=>{
@@ -49,7 +49,7 @@ const EX={
   }},
   pisz:{n:'Pisanie słówek',d:'widzisz po polsku, piszesz po niemiecku',run:deck=>{
     quizRun({title:'Pisanie',back:'cwicz',items:pick(deck,w=>true,10),render:(box,w,end)=>{
-      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{rate(w.id,ok?2:0,true,PKT.pisanie);end(ok,i);},()=>say(w.de),undefined,w);
+      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{ok==='syn'?jutro(w.id):rate(w.id,ok?2:0,true,PKT.pisanie);end(ok,i);},()=>say(w.de),undefined,w);
     }});
   }},
   trenn:{n:'Rozdzielne i Perfekt',d:'czasowniki, które się rozpadają i zmieniają w przeszłości',run:()=>{

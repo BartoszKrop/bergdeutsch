@@ -2,23 +2,30 @@
 /* wspólne zadania: quizRun, choice, całe zdanie, wypełnianie luki */
 /* ================= ĆWICZENIA ================= */
 // @@QUIZ-RUNNER: quizRun() = wspólna pętla ćwiczeń z pytaniami
-/* @@POPRAWKA: zadanie z błędem wraca raz w tej samej rundzie, po trzech innych; wynik i statystyki liczą pierwszą odpowiedź.
+/* @@POPRAWKA: zadanie z błędem nie wraca w tej samej rundzie; na końcu można powtórzyć same błędy albo je pominąć (jak w fiszkach).
+   Niedokończona runda (SERIE, do zamknięcia apki) czeka: po powrocie na ten sam adres to samo zadanie i wynik.
    @@OD-RAZU: po dobrym wyborze samo idzie dalej (S.odrazu, Ustawienia); dotknięcie ekranu zatrzymuje. po(zadanie, dobrze) po pierwszej odpowiedzi */
-function quizRun({title,back,items,render,miss,po}){
-  items=items.slice(odKtorego(items.length)); const n=items.length, popr=new Set(); let i=0,nr=0,pts=0; const missed=[], again=[]; let kol=items.map(x=>({x}));
+const SERIE={}, odNowa='<button class="mini" id="odnowa">zacznij od nowa</button>';
+function quizRun({title,back,items,render,miss,po,powt}){
+  const adr=S.mode+location.hash+'|'+title, stara=!powt&&SERIE[adr]?.day===today()?SERIE[adr]:null, od=powt?0:odKtorego(items.length);
+  const swieze=items; items=stara?stara.items:items.slice(od); const n=items.length; let i=stara?.i||0, pts=stara?.pts||0; const missed=stara?.missed||[], again=stara?.again||[];
+  const zapamietaj=k=>{ if(powt) return; if(k>0&&k<n) SERIE[adr]={day:today(),items,i:k,pts,missed:[...missed],again:[...again]}; else delete SERIE[adr]; };
   const draw=()=>{
-    if(i>=kol.length) return done('Gotowe',`Wynik: ${pts} z ${n}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss,po}):null});
-    const {x,drugi}=kol[i]; if(!drugi) nr++;
-    view.innerHTML=exHead(title,back,Math.max(0,nr-1),n)+'<div class="card slide" id="box"></div>';
-    if(drugi) $('.cnt').textContent='jeszcze raz';
+    zapamietaj(i);
+    if(i>=n) return pominZadanie=null,done('Gotowe',`Wynik: ${pts} z ${n}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss,po,powt:true}):null});
+    const x=items[i];
+    view.innerHTML=exHead(title,back,i,n,i&&!powt?odNowa:'')+'<div class="card slide" id="box"></div>';
+    const on_=$('#odnowa'); if(on_) on_.onclick=()=>{ delete SERIE[adr]; if(wEtapie()){ SES.k=0; keepSession(); } if(stara) return quizRun({title,back,items:swieze,render,miss,po}); items=shuffle(items); i=pts=0; missed.length=again.length=0; draw(); };
     let answeredOnce=false;
+    pominZadanie=()=>{ if(answeredOnce) return; answeredOnce=true; pts++; emit('pomin'); if(BY_ID[x?.id]) znamJuz(x.id); i++; draw(); };
     render($('#box'), x, (state,info='')=>{
       if(answeredOnce) return; answeredOnce=true;
       const ok=!!state, dalej=()=>{i++;draw();}, wybor=!!$('#box .opts button')&&!$('#ti');
-      if(!drugi){ if(ok) pts++; emit('answer',ok); po?.(x,ok); if(!ok) kol.splice(Math.min(i+4,kol.length),0,{x,drugi:true}); } track(1);
+      if(ok) pts++; emit('answer',ok); po?.(x,ok); track(1);
       const fb=panelFb({state, html:info, onNext:dalej});
       if(state===true&&wybor&&S.odrazu!==false) odRazu(fb,info?1700:900,dalej);
-      if(!ok&&!drugi){ again.push(x); const m=miss?miss(x):missOf(x,$('#box')); if(m) missed.push(m); }
+      if(!ok){ again.push(x); const m=miss?miss(x):missOf(x,$('#box')); if(m) missed.push(m); }
+      zapamietaj(i+1);
     });
   };
   draw();
@@ -31,12 +38,16 @@ function odRazu(fb,ms,dalej){
   setTimeout(()=>document.addEventListener('pointerdown',stop,true),50);
 }
 /* @@NIE-WIEM: puste pole: „Sprawdź” jest blade i nic nie robi, przypadkowy Enter też; poddanie się to mały napis pod spodem */
+/* pomija bieżące zadanie quizRun („Wiem”): bez błędu i bez punktów; poza quizRun puste */
+let pominZadanie=null; on('route',()=>pominZadanie=null);
 function nieWiem(t,b){ if(!t||!b) return;
-  const l=document.createElement('button'); l.type='button'; l.className='linklike niewiem'; l.textContent='Nie wiem'; (b.closest('.row')||b).after(l);
+  const l=document.createElement('button'); l.type='button'; l.className='linklike niewiem'; l.textContent='Nie wiem';
+  const d=document.createElement('div'); d.className='dwa'; d.append(l); (b.closest('.row')||b).after(d);
+  if(pominZadanie){ const m=pominZadanie, z=l.cloneNode(true); z.textContent='Wiem'; z.onmousedown=e=>e.preventDefault(); z.onclick=()=>m(); d.append(z); }
   let poddaje=false;
-  const f=()=>{ const pusto=!t.value.trim(); b.classList.toggle('blady',pusto&&!t.disabled); l.hidden=!pusto||t.disabled; }; t.addEventListener('input',f); f();
+  const f=()=>{ const pusto=!t.value.trim(); b.classList.toggle('blady',pusto&&!t.disabled); d.hidden=!pusto||t.disabled; }; t.addEventListener('input',f); f();
   b.addEventListener('click',e=>{ if(!t.value.trim()&&!poddaje){ e.stopImmediatePropagation(); e.preventDefault(); t.focus(); } else setTimeout(f,0); },true);
-  l.onmousedown=e=>e.preventDefault(); l.onclick=()=>{ poddaje=true; b.click(); poddaje=false; l.hidden=true; };
+  l.onmousedown=e=>e.preventDefault(); l.onclick=()=>{ poddaje=true; b.click(); poddaje=false; d.hidden=true; };
   t.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!t.value.trim()){ e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); } },true); }
 /* przełącznik Prościej (wybór, klocki) / Trudniej (wpisz sam) / Całe zdanie; zapamiętany w S.hard i S.full.
    „Całe zdanie” jest tylko tam, gdzie host ma data-cale (ćwiczenie z luką w zdaniu) */
@@ -124,15 +135,14 @@ const choice=(box,html,opts,right,end,info,pl)=>{
   if(box.hasAttribute('data-cale')) dsw(box,znow);
 };
 const typed=(box,html,right,end,info,pl,slowko)=>{
-  const znow=()=>typed(box,html,right,end,info,pl,slowko); let pytany=false;
+  const znow=()=>typed(box,html,right,end,info,pl,slowko);
   if(probujCale(box,html,right,pl,end,info,znow,true)) return;
   box.innerHTML=html+`<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary" id="go">Sprawdź</button></div>`;
-  const t=$('#ti'); t.focus();
+  const t=$('#ti'); t.focus(); if(slowko) PACZKA_GOTOWA();
   const run=()=>{ if($('#go').disabled) return;
-    const syn=slowko&&!pytany&&!judge(t.value,right)&&synonim(t.value,slowko);
-    if(syn){ pytany=true; t.insertAdjacentHTML('afterend',`<p class="note" id="syn" role="status">${synonimHTML(syn,slowko)}</p>`); t.value=''; t.focus(); return; }
+    const syn=slowko&&!judge(t.value,right)&&synonim(t.value,slowko);
     $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
-    const oc=judge(t.value,right); end(oc, `<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(oc===true?malaNota(t.value,right):'')+(info?info():'')); };
+    const oc=syn?'syn':judge(t.value,right); end(oc, (syn?synonimHTML(syn,slowko):'')+`<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(oc===true?malaNota(t.value,right):'')+(info?info():'')); };
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} }; nieWiem(t,$('#go'));
   if(box.hasAttribute('data-cale')) dsw(box,znow,'afterbegin',true);
 };

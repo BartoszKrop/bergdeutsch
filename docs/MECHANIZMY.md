@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v131 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v132 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -43,6 +43,7 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`, `rate()` w `js/core.js`).
 | wybór z kilku (ćwiczenia) | 3 |
 | pary, sprint | 2 |
 
+- Pod słówkiem widać sam pasek, bez liczby; procent pokazuje się na 2 sekundy po dotknięciu.
 - Jednego dnia słówko zyskuje najwyżej 30 pkt.
 - Błąd na fiszce: −20%, drugi z rzędu −40%, trzeci i dalej −60%; słówko wraca po 10 minutach.
 - Błąd w ćwiczeniu pobocznym (`punkt()`): połowa tej straty, powtórka najpóźniej jutro. Ćwiczenia poboczne nie dodają słówek do nauki.
@@ -70,6 +71,7 @@ Od najłatwiejszej: wybór, luka, fiszka, pisanie.
 | od 65 | pisanie słówka | 20 |
 | od 80, co druga odpowiedź, bez świeżych błędów | całe zdanie po niemiecku (przykład ma 3–9 słów) | 24 |
 
+- Małe „Wiem” obok „Nie wiem” pomija słówko: pasek skacze do 80 (kolejne pominięcie +10), więc wraca po ok. 6 tygodniach. Bez punktów i bez wpływu na cel dnia, można cofnąć przez 3 sekundy. „Nie wiem” liczy się jak błąd. W ćwiczeniach z wpisywaniem „Wiem” działa tak samo i nie obniża wyniku.
 - Każdy błąd z rzędu cofa o jedną formę, najniżej do wyboru.
 - Bez przykładu z dokładnie jedną luką i tłumaczeniem zamiast luki jest fiszka; bez 3 błędnych odpowiedzi zamiast wyboru też.
 - Błędne odpowiedzi w wyborze: z tego samego stosu, najpierw ta sama talia i część mowy; nigdy o wspólnym znaczeniu.
@@ -82,14 +84,17 @@ Od najłatwiejszej: wybór, luka, fiszka, pisanie.
 - Prawie: brak umlautu lub jedna literówka w słowie od 5 liter, z niezmienioną końcówką.
 - Błąd w rodzajniku, zaimku, końcówce albo umlaut zmieniający znaczenie (wurde/würde) to źle.
 - W prostych zdaniach uznawany jest też inny poprawny szyk.
-- Synonim zamiast szukanego słowa nie jest błędem: apka pyta jeszcze raz.
+- Synonim zamiast szukanego słowa nie jest błędem: żółty panel z właściwym słówkiem, pasek bez zmian, powtórka jutro. Synonimy rozpoznaje po wspólnym polskim znaczeniu w taliach i w słowniku apki.
 
 ## Ćwiczenia
-- Wspólna pętla `quizRun` (`js/more.js`): błędne zadanie wraca raz po trzech innych, wynik liczy pierwszą odpowiedź.
+- Wspólna pętla `quizRun` (`js/more.js`): błędne zadanie nie wraca w tej samej rundzie. Na końcu można powtórzyć same błędy albo je pominąć, tak jak w fiszkach i tłumaczeniach; wracają później w zwykłych powtórkach.
+- Niedokończona seria czeka do końca dnia: po wyjściu i powrocie jest to samo zadanie i ten sam wynik. Tłumaczenia pamiętają ją także po zamknięciu apki, ćwiczenia do jej zamknięcia. „Zacznij od nowa” jest w menu „…”.
+- W tłumaczeniach „Nie wiem” od razu pokazuje wzorzec, „Wiem” pomija zdanie jako znane.
 - Poziomy: Prościej (wybór, klocki), Trudniej (wpisywanie), Całe zdanie.
 - Typy w `#/cwicz` (`js/zadania.js`): luki, szyk, rodzajniki, pary, pisanie, czasowniki, odmiana, przypadki, budowanie zdania, kolokacje, wypełniacze.
 - Tłumaczenia: zdania mają własne karty (`s:…`) w tym samym systemie powtórek; mieszanka to własne, zaległe, potknięcia i nowe.
 - Słuch i mówienie można wyłączyć na stałe albo do końca dnia (`js/cisza.js`).
+- Mikrofon: słucha do dotknięcia „Gotowe” (pasek na dole) albo drugiego dotknięcia przycisku; pauzy nie przerywają. Sam kończy po 30 s ciszy albo w tłumaczeniu i wymowie, gdy powiedziane jest już całe poprawne zdanie.
 - Nagrania głosu są tylko w pamięci, do wyjścia z ekranu; nigdzie się nie zapisują.
 
 ## Trening dnia
@@ -108,6 +113,7 @@ Od najłatwiejszej: wybór, luka, fiszka, pisanie.
 ## Tryb Biznesowy
 - Przełącznik w lewym górnym rogu. Osobny stos słówek, egzaminy SGH, inne menu.
 - Nic nie liczy się do celu, serii, punktów ani rankingu (`freeMode()`); powtórki słówek działają normalnie.
+- „Ucz się słówek” na starcie: do 15 zaległych i 5–15 nowych, razem ok. 20 (im mniej zaległych, tym więcej nowych). Pasek, formy pytań i odstępy są te same co w trybie codziennym, tylko na słówkach biznesowych.
 - Zadania egzaminu losowane bez powtórek, aż pula się wyczerpie.
 
 ## Dodawanie słówek i słownik

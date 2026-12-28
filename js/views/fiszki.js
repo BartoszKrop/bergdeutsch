@@ -2,6 +2,8 @@
 /* fiszki: rundy, czytanie na głos, przesuwanie, cofanie oceny */
 // @@FLASHCARDS: vFiszki, ocena Nie wiem / Trudne / Wiem (przesunięcie, 1/2/3, ←/→, ↑ dalej, ↓ wstecz), tryb pisania
 /* ---------- fiszki ---------- */
+/* ile nowych w „Ucz się słówek” przy tylu zaległych: razem ok. 20, nowych od 5 do 15 */
+const naukaNowe=d=>Math.max(5,Math.min(15,20-d));
 const vFiszki=(src='due')=>{
   const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
   /* po odświeżeniu w treningu tylko reszta z porcji, nie kolejna cała */
@@ -11,11 +13,14 @@ const vFiszki=(src='due')=>{
      dobra powtórka tylko odkłada słówko na jutro, zła albo pominięta zostawia je w dzisiejszych powtórkach */
   const mark=(w,g,pkt)=>{
     if(!g){ if(!missed.includes(w)) missed.push(w); if(!zle.includes(w)) zle.push(w); }
+    if(g==='syn'){ jutro(w.id); return track(1); } /* synonim: bez kary i bez punktów */
     if(!extra&&!powt) return rate(w.id,g,false,pkt);
     const c=S.srs[w.id]; if(powt&&c&&c.ivl===0){ c.due=g?new Date().setHours(3,0,0,0)+DAY:Date.now()+6e5; c.t=Date.now(); }
     track(1);
   };
-  let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(Math.max(1,newN-zrobione))
+  /* @@NAUKA: „Ucz się słówek” w Biznesowym (#/fiszki/nauka): zaległe (do 15), potem nowe; im mniej zaległych, tym więcej nowych */
+  const nauka=()=>{ const d=shuffle(duePortion().slice(0,15)); return [...d,...newQueue(naukaNowe(d.length))]; };
+  let q = extra ? shuffle(src) : src==='nauka' ? nauka() : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(Math.max(1,newN-zrobione))
         : freeMode() ? dobierz(deckWords(src).filter(w=>w.de&&w.pl),20)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
@@ -49,6 +54,7 @@ const vFiszki=(src='due')=>{
         const rz=view.querySelector('.row.center'), ile=Math.min(S.newN||10,newWords('all').length); if(src!=='due'||!rz||!ile||SES) return;
         rz.querySelector('.primary')?.classList.remove('primary'); rz.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="nowe">Weź ${ile} ${ile===1?'nowe':'nowych'}</button>`); $('#nowe').onclick=()=>vFiszki('new'); return; }
       done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',{missed,retry:()=>vFiszki([...missed])});
+      if(src==='nauka'){ const r=view.querySelector('.row.center'); if(r&&newWords().length){ r.querySelector('.primary')?.classList.remove('primary'); r.insertAdjacentHTML('afterbegin','<button class="btn primary" id="more">Ucz się dalej</button>'); $('#more').onclick=()=>vFiszki('nauka'); } return; }
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
       const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
@@ -70,7 +76,7 @@ const vFiszki=(src='due')=>{
     if(i>=q.length) return zle.length?pytaj():dalej();
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     /* @@PIATKI: nowe słówka najpierw pięć do przeczytania, potem pytania o te pięć */
-    if(src==='new'&&!powt&&!S.bezPiatek&&!S.srs[w.id]&&!przeczytane.has(w.id)) return piatka();
+    if((src==='new'||src==='nauka')&&!powt&&!S.bezPiatek&&!S.srs[w.id]&&!przeczytane.has(w.id)) return piatka();
     /* @@FORMA-EKRAN: forma pytania z paska (js/formy.js); „fiszka” to ekran niżej */
     if(!extra&&!S.bezPisania){ const f=formaPytania(w);
       if(f==='wybor'){ const o=opcjeWyboru(w,rev); if(o) return wybor(w,o); }
@@ -100,17 +106,19 @@ const vFiszki=(src='due')=>{
   };
   /* odpowiedź na formach innych niż fiszka: ocena zapisuje się przy przejściu dalej */
   const nastepne=(w,g,pkt)=>{ undo=null; mark(w,g,pkt); i++; shown=false; draw(); };
-  const poOdpowiedzi=(w,{state,g,pkt,html})=>{ $('#undo')?.remove(); emit('answer',g>0); return panelFb({state, html, onNext:()=>nastepne(w,g,pkt)}); };
+  const poOdpowiedzi=(w,{state,g,pkt,html})=>{ $('#undo')?.remove(); emit('answer',!!g); return panelFb({state, html, onNext:()=>nastepne(w,g,pkt)}); };
   const slowkoHTML=w=>`<p><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b> ${say(w.de)}</p>`;
-  const podpiecie=w=>{ menuDziala(w); const u=$('#undo'); if(u) u.onclick=takeBack; };
+  /* „Wiem” bez odpowiadania (js/pasek.js znamJuz); w powtórce po rundzie to zwykła dobra odpowiedź */
+  const pomin=w=>{ zapamietaj(w); powt?mark(w,2):znamJuz(w.id); i++; shown=false; draw(); };
+  const podpiecie=w=>{ $('#wiem').onclick=()=>pomin(w); $('#wiem').onmousedown=e=>e.preventDefault(); menuDziala(w); const u=$('#undo'); if(u) u.onclick=takeBack; };
   const wybor=(w,opcje)=>{
     const dobra=rev?w.de:w.pl;
     view.innerHTML=glowa()+`
     <div class="card slide" id="wybbox"><p class="muted">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p><p class="prompt ${rev?'':gender(w.de)}">${esc(rev?w.pl:w.de)}</p>${znasz(w)}
-    <div class="opts ${opcje.every(o=>o.length<=13)?'kr':''}">${opcje.map(o=>`<button class="btn" data-o="${esc(o)}"${rev?' lang="de"':''}>${esc(o)}</button>`).join('')}</div><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button></div>${cofnij()}`;
+    <div class="opts ${opcje.every(o=>o.length<=13)?'kr':''}">${opcje.map(o=>`<button class="btn" data-o="${esc(o)}"${rev?' lang="de"':''}>${esc(o)}</button>`).join('')}</div><div class="dwa"><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><button type="button" class="linklike niewiem" id="wiem">Wiem</button></div></div>${cofnij()}`;
     podpiecie(w); readSide(w);
     const check=b=>{
-      if($('#dunno').disabled) return; $('#dunno').disabled=true; $('#dunno').hidden=true;
+      if($('#dunno').disabled) return; $('#dunno').disabled=true; $('.dwa').hidden=true;
       $$('#wybbox [data-o]').forEach(x=>{ x.disabled=true; if(x.dataset.o===dobra) x.classList.add('right'); });
       const ok=b?.dataset.o===dobra; if(b&&!ok) b.classList.add('wrong');
       const fb=poOdpowiedzi(w,{state:ok, g:ok?2:0, pkt:PKT_FORMY.wybor, html:ok?'':slowkoHTML(w)+`<p>${esc(w.pl)}</p>`});
@@ -119,29 +127,27 @@ const vFiszki=(src='due')=>{
     $$('#wybbox [data-o]').forEach(b=>press(b,()=>check(b))); $('#dunno').onclick=()=>check();
   };
   /* wspólne dla form z polem: karta #writebox, blady przycisk, „Nie wiem”, Enter.
-     ocen(odpowiedź) daje {state,g,pkt,html} albo {syn}: synonim, prosimy o właściwe słowo (raz) */
+     ocen(odpowiedź) daje {state,g,pkt,html}; synonim to stan i ocena 'syn' */
   const zPolem=(w,tresc,pole,ocen)=>{
     view.innerHTML=glowa()+`
     <div class="card slide" id="writebox">${tresc}
-    ${pole}<div class="row exact"><button class="btn primary blady" id="go">Sprawdź</button></div><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><p class="note" id="syn" role="status"></p></div>${cofnij()}`;
+    ${pole}<div class="row exact"><button class="btn primary blady" id="go">Sprawdź</button></div><div class="dwa"><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><button type="button" class="linklike niewiem" id="wiem">Wiem</button></div></div>${cofnij()}`;
     podpiecie(w);
-    const t=$('#ti'); t.focus(); let pytany=false;
-    const blok=b=>$('#go').disabled=$('#dunno').disabled=t.disabled=b;
+    const t=$('#ti'); t.focus(); PACZKA_GOTOWA(); /* słownik do synonimów */
+    const blok=b=>$('#go').disabled=$('#dunno').disabled=$('#wiem').disabled=t.disabled=b;
     const check=val=>{
       if($('#go').disabled) return; blok(true);
-      const o=ocen(val,pytany);
-      if(o.syn){ pytany=true; blok(false); $('#syn').innerHTML=synonimHTML(o.syn,w); t.value=''; t.focus(); return; }
-      poOdpowiedzi(w,o);
+      poOdpowiedzi(w,ocen(val));
     };
     $('#go').onclick=()=>{ if(t.value.trim()) check(t.value); else t.focus(); }; $('#dunno').onclick=()=>check(''); $('#dunno').onmousedown=e=>e.preventDefault();
-    t.oninput=()=>{ const p=!t.value.trim(); $('#go').classList.toggle('blady',p); $('#dunno').hidden=!p; };
+    t.oninput=()=>{ const p=!t.value.trim(); $('#go').classList.toggle('blady',p); $('.dwa').hidden=!p; };
     t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); if(t.value.trim()) check(t.value); } };
   };
   const INPUT='<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de">';
   const write=w=>{
-    zPolem(w,`<p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>${znasz(w)}`,INPUT,(val,pytany)=>{
-      const {state,article}=judgeWord(val,w), syn=!state&&!pytany&&synonim(val,w);
-      if(syn) return {syn};
+    zPolem(w,`<p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>${znasz(w)}`,INPUT,val=>{
+      const {state,article}=judgeWord(val,w), syn=!state&&!article&&synonim(val,w);
+      if(syn) return {state:'syn', g:'syn', html:synonimHTML(syn,w)+slowkoHTML(w)};
       if(article){ (S.artq ||= {})[w.id]=1; save(); }
       return {state, g:state?2:0, pkt:PKT_FORMY.pisanie, html:slowkoHTML(w)+`${state===true?malaNota(val,[w.de,w.de.replace(/^sich /,'')]):''}${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`};
     });
@@ -149,11 +155,11 @@ const vFiszki=(src='due')=>{
   };
   const luka=w=>{
     const {przed,odp,po}=lukaZ(w), cale=przed+odp+po;
-    zPolem(w,`<p class="muted">Uzupełnij lukę po niemiecku</p><p class="prompt" lang="de">${esc(przed)}<span class="gap">_____</span>${esc(po)}</p><p class="muted">${esc(w.expl)}<br>Szukane: ${esc(w.pl)}</p>${znasz(w)}`,INPUT,(val,pytany)=>{
+    zPolem(w,`<p class="muted">Uzupełnij lukę po niemiecku</p><p class="prompt" lang="de">${esc(przed)}<span class="gap">_____</span>${esc(po)}</p><p class="muted">${esc(w.expl)}<br>Szukane: ${esc(w.pl)}</p>${znasz(w)}`,INPUT,val=>{
       /* słówko z rodzajnikiem lub „sich”, choć w zdaniu już są, to dobra odpowiedź; dobre słówko w złej formie liczy się jak „Trudne” */
       const gole=w.de.replace(/^(der|die|das|sich) /,''), state=judge(val,[odp,...(norm(gole)===norm(odp)?[w.de]:[])]);
-      const forma=!state&&!!judge(val,[w.de,gole]), syn=!state&&!forma&&!pytany&&synonim(val,w);
-      if(syn) return {syn};
+      const forma=!state&&!!judge(val,[w.de,gole]), syn=!state&&!forma&&synonim(val,w);
+      if(syn) return {state:'syn', g:'syn', html:synonimHTML(syn,w)+`<p class="model" lang="de">${tap(cale)} ${say(w.ex)}</p>`+slowkoHTML(w)};
       return {state:forma?'almost':state, g:state?2:forma?1:0, pkt:PKT_FORMY.luka, html:`${forma?'<p class="note">Dobre słówko, ale w tym zdaniu ma inną formę.</p>':''}<p class="model" lang="de">${tap(cale)} ${say(w.ex)}</p>${slowkoHTML(w)}${state===true?malaNota(val,[odp]):''}`};
     });
     if(rev) readSide(w);
@@ -169,10 +175,11 @@ const vFiszki=(src='due')=>{
         (ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>${malaNota(val,mod)}`:modelHTML(r,val,m))+slowkoHTML(w)};
     });
   };
+  const zapamietaj=w=>{ undo={state:snapshot(w.id), i, zle:[...zle], missed:[...missed]};
+    clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000); };
   const grade=(g,dx)=>{
     const w=q[i], stara=RUCH.kopia($('#flash'));
-    undo={state:snapshot(w.id), i, zle:[...zle], missed:[...missed]};
-    clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
+    zapamietaj(w);
     S.gesty=(S.gesty||0)+1; emit('answer',g>0); mark(w,g); i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
   keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#piatka')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('#pdalej').click(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); e.stopImmediatePropagation(); /* cyfra nie może od razu wybrać odpowiedzi na następnej karcie */ grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });

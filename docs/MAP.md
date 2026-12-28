@@ -49,7 +49,8 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Wykres „słówka w głowie” (`S.glowa`, `S.glowaCel`) | `js/wyniki.js` `@@GLOWA`, `css/8-dodatki.css` `@@CSS-GLOWA` |
 | Powrót na listę w to samo miejsce (`SLAD`) | `js/plan.js` `@@POWROT` |
 | Błędy w gramatyce: zadania do poprawy na początek, „Tu mylisz się najczęściej” | `js/kompendium.js` `@@GRAM-BLEDY` (`gramWynik`), `js/dzial.js` `build`, `js/przymiotniki.js` |
-| Błąd wraca w tej samej rundzie, samo przejście dalej, „Nie wiem” przy pustym polu | `js/more.js` `@@POPRAWKA`, `@@OD-RAZU` (`S.odrazu`), `@@NIE-WIEM` |
+| Błędy do powtórzenia po rundzie, niedokończona runda czeka, samo przejście dalej, „Nie wiem” przy pustym polu | `js/more.js` `@@POPRAWKA`, `@@OD-RAZU` (`S.odrazu`), `@@NIE-WIEM` |
+| Niedokończona seria tłumaczeń (powrót do tego samego zdania) | `js/views/translate.js` `@@SERIA`, ćwiczenia `SERIE` w `js/more.js` |
 | Lupa: apka, słownik, zdania | `js/szukaj.js` `@@SZUKAJ` |
 | Szukanie bez polskich ogonków | `js/paczka.js` `@@BEZ-OGONKOW`, `fold` w `js/core.js` |
 | Karty przy dodawaniu: wybór znaczenia, literówka, złożenie, tłumaczenie do zatwierdzenia, „Dodaj mimo to” | `js/dodaj.js` `@@KARTY`, `js/slowo.js` `ask` |
@@ -112,6 +113,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Podpowiedzi w trakcie pisania słówka | `js/dodaj.js` `@@PODPOWIEDZI`, `css/5-swit.css` `@@CSS-PODPOWIEDZI` |
 | Zdanie do własnego słówka z treści apki | `js/zdania.js` `@@ZDANIA` (`zdanieDo`), z Wikisłownika `zdaniaWiki` w `js/slownik.js` |
 | Limit tłumacza MyMemory, e-mail | `js/dodaj-silnik.js` `@@LIMIT-TLUMACZA` (`tlumMasz`) |
+| Business: „Ucz się słówek” na starcie | `js/biznes-start.js` `naukaHTML`, kolejka `js/views/fiszki.js` `@@NAUKA` |
 | Synonim zamiast właściwego słówka | `js/learn.js` `@@SYNONIMY` |
 | Sprawdzanie słowa i rodzajnik (paczka, potem Wikisłownik) | `js/slownik.js` `@@DICT` (`slowo`, `szukajP`, `synDla`, `dictCheck`), użycie w `js/dodaj.js`, `js/slowo.js`, `js/translate.js` |
 | Tłumacz na zaznaczenie, dotknięcie słowa | `js/translate.js`, `js/slowo.js` |
@@ -123,7 +125,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Artykuły (część ogólna) | `js/biznes-start.js`, `js/biznes.js` `@@ARTICLES`, `@@OG`; podział tekstów ogólne / biznesowe: `data/artykuly.js` |
 | Układ na komputer | `css/6-biznes-komputer.css` `@@CSS-DESKTOP`, menu boczne `js/nav.js` (`boczne`, `mark`) |
 | Aktualizacja apki (nowa wersja sama się wczytuje) | `sw.js`, `js/plan.js` `@@UPDATE` |
-| Mikrofon: rozpoznawanie mowy, nagrywanie (`MIK.nagraj`, `zakoncz`, `porzuc`), komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`, `@@NAGRYWANIE`; w Dodaj przycisk `#dmic` |
+| Mikrofon: rozpoznawanie mowy, nagrywanie (`MIK.nagraj`, `zakoncz`, `porzuc`), komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`, `@@SLUCHANIE` (słucha do „Gotowe”, pasek `#mikpas`), `@@NAGRYWANIE`; w Dodaj przycisk `#dmic` |
 | Animacje: ekrany, fiszki, reakcje | `js/ruch.js` `@@RUCH`, `@@CSS-RUCH` |
 | Fiszki linkiem (udostępnij folder, podgląd i dodanie, wklejenie linku) | `js/udostepnij.js` `@@UDOSTEPNIJ`, przyciski w `js/views/words.js` |
 | Pasek słówka 0–100: punkty za zadania, strata za błąd, odstępy, losowanie do ćwiczeń | `js/pasek.js` `@@PASEK-SLOWKA`, `rate()` w `js/core.js`, `pick()` w `js/more.js` |

@@ -23,14 +23,23 @@ function judgeWord(val,w){
   return {state:r, article:false};
 }
 
-/* @@SYNONIMY: inne słówko o tym samym polskim znaczeniu. Nie jest błędem: prosimy o to właściwe i pytamy jeszcze raz. */
+/* @@SYNONIMY: inne słówko o tym samym polskim znaczeniu. Nie jest błędem: żółty panel (stan 'syn'), pasek stoi, słówko wraca jutro (jutro() w js/pasek.js). */
 const znaczenia=pl=>String(pl||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(x=>x.length>1);
 function synonim(val,w){
   if(!val.trim()) return null; const z=new Set(znaczenia(w.pl));
   const zeSlownika=(w.syn||[]).find(x=>norm(x)!==norm(w.de.replace(/^(der|die|das|sich) /,''))&&judge(val.trim().replace(/^(der|die|das)\s+/i,''),[x])); if(zeSlownika) return {de:zeSlownika};
-  return allWords().find(x=>x.de&&norm(x.de)!==norm(w.de)&&znaczenia(x.pl).some(p=>z.has(p))&&judgeWord(val,x).state)||null;
+  return allWords().find(x=>x.de&&norm(x.de)!==norm(w.de)&&znaczenia(x.pl).some(p=>z.has(p))&&judgeWord(val,x).state)||synZPaczki(val,w,z);
 }
-const synonimHTML=(x,w)=>{ const g=w.de.replace(/^(der|die|das|sich) /,''); return `<b lang="de">${esc(x.de)}</b> też pasuje. Tu chodzi o inne słowo: zaczyna się na „${esc(g[0])}”, liter: ${g.length}.`; };
+/* słowa spoza talii (jetzt): słownik w apce, jeśli jest już wczytany (ekrany z polem wczytują go same) */
+function synZPaczki(val,w,z){
+  if(!PACZKA.gotowa) return null; const g=x=>String(x).trim().replace(/^(der|die|das|sich)\s+/i,'').toLowerCase(), v=g(val), cel=g(w.de), art=/^(der|die|das)\s/i.test(val.trim());
+  if(v===cel) return null; const hasla=(q,t)=>PACZKA.szukaj(q,true).filter(h=>h.lang==='de'&&h.pewne&&g(h.title)===t), syn=h=>h.zn.flatMap(m=>m.syn).map(g);
+  const jego=hasla(w.de,cel).flatMap(syn);
+  const h=hasla(val.trim(),v).find(h=>(!art||h.de.toLowerCase()===val.trim().toLowerCase())&&(h.zn.some(m=>m.pl.some(p=>z.has(p.toLowerCase())))||syn(h).includes(cel)||jego.includes(v)));
+  return h?{de:h.de,pl:h.zn.flatMap(m=>m.pl).join(', ')}:null;
+}
+const synonimHTML=(x,w)=>{ const z=new Set(znaczenia(w.pl)), p=znaczenia(x.pl).find(m=>z.has(m));
+  return `<p class="note"><span lang="de">${esc(x.de)}</span> ${p?`też znaczy „${esc(p)}”`:'znaczy prawie to samo'}, ale tu chodziło o <span lang="de">${esc(w.de)}</span>. Bez kary, wróci jutro.</p>`; };
 
 /* ---------- zdania z przykładów do słówek, które już przerabiasz ---------- */
 const exampleSentences=()=>allWords().filter(w=>inPile(w) && S.srs[w.id] && w.ex && w.expl)

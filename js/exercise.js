@@ -62,7 +62,7 @@ const zSzykiem=l=>[...l,...l.flatMap(szyki)];
 
 // @@FEEDBACK-PANEL: panelFb() = panel Dobrze / Nie tym razem; opcja into:"#sel" wstawia go do karty zamiast na dół
 /* ---------- panel po odpowiedzi: zawsze w tym samym miejscu ---------- */
-const VERDICTS={true:['ok','✓ Dobrze'], almost:['almost','≈ Prawie, zaliczone'], false:['bad','✗ Nie tym razem']};
+const VERDICTS={true:['ok','✓ Dobrze'], almost:['almost','≈ Prawie, zaliczone'], syn:['almost','≈ Chodziło o inne słówko'], false:['bad','✗ Nie tym razem']};
 function panelFb({state, html='', buttons, onNext, into}){
   $('#fb')?.remove();
   const [cls,title]=VERDICTS[state]||['info',''], host=into&&$(into);

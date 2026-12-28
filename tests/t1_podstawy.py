@@ -68,10 +68,15 @@ def mikrofon(new):
     P.reload(); P.wait_for_timeout(300); app.go('wymowa'); napis = app.text('#mic')
     app.js("window.CI=0; const s=stopSpeak; stopSpeak=()=>{CI++; s();}"); app.click('#mic'); assert app.js('CI') > 0 and 'Słucham' in app.text('#mic')
     app.js("wynik(document.querySelector('.prompt').textContent)"); P.wait_for_timeout(50); assert '100%' in app.text('#out') and app.text('#mic') == napis
-    app.click('#mic'); app.js("wynik('Hallo',false); R.at(-1).onend()"); assert 'Hallo' in app.text('#out')  # Safari: bez wyniku końcowego
-    for kod, slowo in (('not-allowed', 'zgody'), ('network', 'internetu'), ('no-speech', 'Nic nie')):
+    app.click('#mic'); app.js("wynik('Hallo',false); R.at(-1).onend()"); assert app.js('MIK.slucha') and 'Hallo' in app.text('#mikpas')  # pauza (Safari: bez wyniku końcowego) nie kończy
+    P.wait_for_timeout(250); assert app.js('R.at(-1).on') == 1; app.js("wynik('zusammen')"); assert 'Hallo zusammen' in app.text('#mikpas') and app.js('MIK.slucha')
+    app.click('#mikpas button'); P.wait_for_timeout(60); assert 'Usłyszane: Hallo zusammen' in app.text('#out') and P.locator('#mikpas').count() == 0 and app.text('#mic') == napis
+    for kod, slowo in (('not-allowed', 'zgody'), ('network', 'internetu')):
         app.click('#mic'); app.js(f"R.at(-1).onerror({{error:'{kod}'}}); R.at(-1).onend()"); assert slowo in app.text('#toast') and app.text('#mic') == napis
     app.click('#mic'); app.click('#mic'); P.wait_for_timeout(50); assert not app.js('MIK.slucha')
+    # cisza: telefon przerywa, apka słucha dalej, dopiero po 30 s kończy sama
+    app.js("window.ZEGAR=Date.now; window.T0=0; Date.now=()=>ZEGAR()+T0; 0"); app.click('#mic'); app.js("R.at(-1).onerror({error:'no-speech'}); R.at(-1).onend()"); P.wait_for_timeout(250); assert app.js('MIK.slucha')
+    app.js('T0=31000; 0'); P.wait_for_timeout(700); assert not app.js('MIK.slucha') and 'Nic nie' in app.text('#toast'); app.js('Date.now=ZEGAR; 0')
     app.click('#mic'); app.js("speak('Hallo')"); assert app.js('R.at(-1).ab') == 1 and not app.js('MIK.slucha')
     app.click('#mic'); app.go('start'); assert app.js('R.at(-1).ab') == 1 and not app.js('MIK.slucha')
     app.go('wymowa'); app.click('[data-tab=pytania]'); app.click('#mic'); app.js("wynik('Ja')"); app.js("wynik('gern')"); assert app.js("document.querySelector('#ans').value") == 'Ja gern' and app.js('MIK.slucha')
@@ -79,12 +84,12 @@ def mikrofon(new):
     app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec'); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
     app.click('#rec'); app.go('start'); app.js('puscic()'); P.wait_for_timeout(30); assert app.js('TR.length') == 2 and app.js('TR.every(t=>!t.on)'), 'mikrofon został włączony'
     app.go('wymowa'); app.click('[data-tab=shadow]'); app.click('#rec'); app.js('odmow()'); P.wait_for_timeout(30); assert 'zgody' in app.text('#out') and P.locator('#rec').is_enabled()
-    app.go('dodaj'); ikona = app.js("document.querySelector('#dmic').innerHTML"); app.click('#dmic'); app.js("wynik('Hund.')"); P.wait_for_timeout(50); assert app.js("document.querySelector('#dde').value") == 'Hund' and app.js('S.custom.length') == 0 and app.js("document.querySelector('#dmic').innerHTML") == ikona
+    app.go('dodaj'); ikona = app.js("document.querySelector('#dmic').innerHTML"); app.click('#dmic'); app.js("wynik('Hund.')"); app.click('#mikpas button'); P.wait_for_timeout(50); assert app.js("document.querySelector('#dde').value") == 'Hund' and app.js('S.custom.length') == 0 and app.js("document.querySelector('#dmic').innerHTML") == ikona
     app.go('mowienie'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1 and app.js('TR.every(t=>!t.on)')
     app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); assert 'Stop' in app.text('#rec') and P.locator('#out audio').count() == 0
     app.click('#rec'); P.wait_for_timeout(50); assert P.locator('#out audio').count() == 1, 'drugie nagranie na tym samym ekranie'
     # wymowa: nagranie obok rozpoznawania (komputer), osobnym przyciskiem na telefonie; znika przy następnym zdaniu
-    app.go('wymowa'); app.click('#mic'); app.js('puscic()'); P.wait_for_timeout(30); app.js("wynik('Hallo')"); P.wait_for_timeout(500)
+    app.go('wymowa'); app.click('#mic'); app.js('puscic()'); P.wait_for_timeout(30); app.js("wynik('Hallo')"); app.click('#mikpas button'); P.wait_for_timeout(500)
     assert P.locator('#nagr audio').count() == 1 and '%' in app.text('#out') and app.js('TR.every(t=>!t.on)'); app.click('#next'); assert P.locator('audio[data-nag]').count() == 0
     app.js("Object.defineProperty(navigator,'userAgent',{get:()=>'iPhone',configurable:true}); 0"); app.click('#next'); app.click('#rec'); app.js('puscic()'); P.wait_for_timeout(30); app.click('#rec'); P.wait_for_timeout(50)
     assert P.locator('#nagr audio').count() == 1 and app.js('TR.every(t=>!t.on)'); app.go('start'); assert P.locator('audio[data-nag]').count() == 0

@@ -19,6 +19,19 @@ function punkt(id,ok,ile=PKT.wybor){
   if(ok) dolicz(c,ile); else { odejmij(c,.5); c.due=Math.min(c.due,new Date().setHours(3,0,0,0)+DAY); }
   c.pi=c.ivl; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); save();
 }
+/* „Wiem” obok „Nie wiem”: pominięcie słówka, które jest oczywiste albo zbędne. Pasek skacze do ZNAM, więc wraca po ok. półtora miesiąca,
+   a przy kolejnym pominięciu jeszcze później. Nie liczy się do celu dnia ani punktów. */
+const ZNAM=80;
+function znamJuz(id){
+  const c=S.srs[id]||{ivl:0,ease:2.4,reps:0,lapses:0,p:0,pi:0}, p=pasekZ(c);
+  c.p=p<ZNAM?ZNAM:naPasku(p+10); c.z=0; c.ivl=c.pi=odstep(c.p); c.reps++; c.due=new Date().setHours(3,0,0,0)+Math.round(c.ivl*(.9+Math.random()*.2))*DAY;
+  S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); save(); emit('rated',id,2);
+}
+/* synonim zamiast szukanego słówka: pasek bez zmian, powtórka jutro */
+function jutro(id){
+  const c=S.srs[id]||{ivl:0,ease:2.4,reps:0,lapses:0,p:0,pi:0}; c.reps++; c.due=new Date().setHours(3,0,0,0)+DAY;
+  S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); save(); emit('rated',id,1);
+}
 /* całe zdanie dobrze: po trochu dla każdego słówka z nauki, które w nim było */
 function punktyZdania(de){ const ids=new Set((String(de).match(/[A-Za-zÄÖÜäöüß]+/g)||[]).map(f=>lookup(f)?.id).filter(id=>id&&S.srs[id])); ids.forEach(id=>punkt(id,true,PKT.zdanie)); }
 /* szansa, że słówko z nauki wpadnie do ćwiczenia: im pełniejszy pasek, tym rzadziej; dziś już było = cztery razy rzadziej */
@@ -31,4 +44,6 @@ function dobierz(pula,n){
   const ile=Math.min(Math.round(n*.6),Math.floor(zn.reduce((s,w)=>s+szansa(w),0)/3+Math.random())), z=wazone(zn);
   return shuffle([...z.slice(0,ile),...nowe,...z.slice(ile)].slice(0,n));
 }
-const pasekHTML=id=>{ const n=znaPkt(id); return `<span class="znasz" role="img" aria-label="${n?`Znasz: ${n} na 100`:'Nowe słówko'}"><i><b style="width:${n}%"></b></i><small>${n?n+' / 100':'nowe'}</small></span>`; };
+/* pod słówkiem sam cienki pasek, bez liczby; dotknięcie pokazuje procent na 2 sekundy */
+const pasekHTML=id=>{ const n=znaPkt(id); return `<button type="button" class="znasz" aria-label="${n?`Znasz w ${n}%`:'Nowe słówko'}"><i><b style="width:${n}%"></b></i><small aria-hidden="true">${n?n+'%':'nowe'}</small></button>`; };
+document.addEventListener('click',e=>{ const z=e.target.closest?.('.znasz'); if(!z) return; clearTimeout(z._t); if(z.classList.toggle('widac')) z._t=setTimeout(()=>z.classList.remove('widac'),2000); });

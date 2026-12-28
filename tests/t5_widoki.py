@@ -15,11 +15,15 @@ def ocena_umlaut_i_synonim(new):
     assert app.js("same('die blau Jacke','die blaue Jacke')") is False
     assert 'Umlaut: könnte' in app.js("diff('Ich konnte morgen kommen','Ich könnte morgen kommen').notes")
     assert 'Zła końcówka: neue' in app.js("diff('Ich habe eine neu Wohnung','Ich habe eine neue Wohnung').notes")
-    # synonim: drugie podejście bez kary
+    # synonim: żółty panel, bez kary i bez punktów, powtórka jutro
     app.js("S.srs={}; {const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,p:70,pi:3,due:1};} save(); go('fiszki/due')")
     app.page.wait_for_selector('#writebox'); app.page.fill('#ti', 'der Geldbeutel'); app.click('#go')
-    assert 'też pasuje' in app.text('#syn') and app.page.locator('#fb').count() == 0 and not app.js("Object.values(S.srs)[0].lapses")
-    app.page.fill('#ti', 'das Portemonnaie'); app.click('#go'); assert 'Dobrze' in app.text('#fb')
+    assert app.page.locator('#fb.fb-almost').count() == 1 and 'chodziło o das Portemonnaie' in app.text('#fb'); app.click('#next')
+    assert app.js("(c=>[c.lapses,c.p,c.due>Date.now()&&c.due<Date.now()+2*DAY])(Object.values(S.srs)[0])") == [0, 70, True]
+    # synonim spoza talii, ze słownika w apce
+    assert app.js("PACZKA_GOTOWA()") is True
+    s = lambda v, de: app.js(f"synonim({json.dumps(v)},allWords().find(w=>w.de==={json.dumps(de)}))?.de||null")
+    assert [s('jetzt', 'gerade'), s('gerade', 'gerade'), s('gestern', 'gerade'), s('x', 'gerade')] == ['jetzt', None, None, None]
     app.js("S.srs={}; S.custom=[]; addCustom('das Buch','książka')"); assert app.js("[deckWords('my').length, newWords().filter(w=>w.de==='das Buch').length]") == [1, 1]
     # własne słówka pierwsze w nowych, ale nie jedyne
     app.js("S.srs={}; S.custom=[]; for(let i=0;i<20;i++) addCustom('Wort'+i,'slowo'+i)")
@@ -133,6 +137,11 @@ def tryb_nauki(new):
     assert app.js("document.body.dataset.mode")=='sgh' and app.page.get_attribute('#msw [data-tryb=sgh]','aria-pressed')=='true'
     assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','slowka','dodaj','gramatyka','ucz']
     app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='sghstart'
+    # nauka słówek na wierzchu: tylko biznesowe, zaległe najpierw, przy mniejszej zaległości więcej nowych
+    app.js("S.srs={}; newWords().slice(0,8).forEach(w=>S.srs[w.id]={ivl:2,pi:2,p:30,reps:1,lapses:0,due:1}); save()"); app.go('ucz'); app.go('sghstart')
+    assert '8 powtórek i 12 nowych' in app.text('.nauka') and app.js("[0,8,15].map(naukaNowe)") == [15, 12, 5]
+    app.click('.nauka a'); app.page.wait_for_selector('#flash'); assert app.page.locator('.cnt').inner_text() == '1 z 10' and app.js("newQueue(12).every(w=>inPile(w,'biz'))")
+    app.js("S.srs={}; save()")
     app.go('sghstart'); app.click('#zestaw'); assert app.page.locator('#zlos a.tile').count()==3; app.js("delete S.zestaw; save()")
     app.go('ucz'); assert app.page.locator('#view a.tile[href="#/mow"]').count()==1; app.go('sghstart')
     assert app.page.locator('#lvseg').count()==0
@@ -385,24 +394,26 @@ def bledy_w_gramatyce(new):
 
 @scenario
 def przebieg_zadan(new):
-    """błąd wraca raz w tej samej rundzie, wynik liczy pierwszą odpowiedź; po dobrej odpowiedzi samo idzie dalej; pusty Enter nic nie robi"""
+    """błąd nie wraca w tej samej rundzie, na końcu można go powtórzyć; niedokończona runda czeka; po dobrej odpowiedzi samo idzie dalej; pusty Enter nic nie robi"""
     app = new(); P = app.page; nast = lambda: (app.click('#next'), P.wait_for_timeout(30))
     app.go('gramatyka/partykuly/sprawdzian'); n = app.js("GRAMMAR.find(g=>g.id==='partikel').quiz.length"); D = "GRAMMAR.find(g=>g.id==='partikel').quiz.find(q=>document.querySelector('.prompt').textContent.includes(q[0].split('___')[0].trim()))[1]"
     odp = lambda ok: app.js(f"(()=>{{ const d={D}; [...document.querySelectorAll('#box [data-o]')].find(b=>(b.dataset.o===d)==={'true' if ok else 'false'}).onclick({{detail:0}}) }})()")
     odp(False); assert app.text('.verdict').startswith('✗'); nast()
     for _ in range(n - 1): assert 'z ' + str(n) in app.text('.cnt'); odp(True); nast()
-    assert app.text('.cnt') == 'jeszcze raz'; odp(True); nast()
-    assert f'{n-1} z {n}' in app.text('#view') and not app.js("S.checks['g:partikel']") and app.js("S.gSt.partykuly.length") == n
+    assert P.locator('#retry').count() == 1; assert f'{n-1} z {n}' in app.text('#view') and not app.js("S.checks['g:partikel']") and app.js("S.gSt.partykuly.length") == n
     app.go('start'); app.go('gramatyka/partykuly/sprawdzian')
     for _ in range(n): odp(True); nast()
     assert app.js("S.checks['g:partikel']") is True
+    # wyjście w trakcie i powrót: następne zadanie i ten sam wynik; „zacznij od nowa” w menu
+    app.go('start'); app.go('gramatyka/partykuly/sprawdzian'); odp(False); app.go('start'); app.go('gramatyka/partykuly/sprawdzian'); assert app.text('.cnt') == f'2 z {n}'
+    app.js("document.querySelector('#odnowa').click()"); assert app.text('.cnt') == f'1 z {n}'
     # samo dalej; dotknięcie zatrzymuje
     app.js("S.odrazu=true"); app.go('start'); app.go('gramatyka/partykuly/sprawdzian'); odp(True); assert P.locator('.fb.idzie').count() == 1; P.wait_for_function(f"document.querySelector('.cnt').textContent==='2 z {n}'")
     odp(True); P.wait_for_timeout(120); P.mouse.click(200, 60); P.wait_for_timeout(1900); assert app.text('.cnt') == f'2 z {n}'; nast()
     odp(False); P.wait_for_timeout(1900); assert P.locator('#fb').count() == 1, 'po błędzie czeka'
     # puste pole: „Sprawdź” blade, „Nie wiem” małym napisem pod spodem
     app.go('gramatyka/szyk/powtorka/wpisz'); assert app.text('#go') == 'Sprawdź' and 'blady' in P.get_attribute('#go', 'class'); P.keyboard.press('Enter'); app.click('#go'); P.wait_for_timeout(50); assert P.locator('#fb').count() == 0
-    P.fill('#ti', 'x'); assert 'blady' not in P.get_attribute('#go', 'class') and P.locator('.niewiem').is_hidden(); P.fill('#ti', ''); app.click('.niewiem'); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
+    P.fill('#ti', 'x'); assert 'blady' not in P.get_attribute('#go', 'class') and P.locator('.dwa').is_hidden(); P.fill('#ti', ''); P.locator('.niewiem').first.click(); assert P.locator('.fb-bad').count() == 1 and P.locator('.prompt [data-say]').count() == 1
     assert app.js("[slownie('764'),slownie('101'),slownie('30'),slownie('21')]") == ['siebenhundertvierundsechzig', 'einhunderteins', 'dreißig', 'einundzwanzig']
 
 @scenario
