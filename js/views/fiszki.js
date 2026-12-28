@@ -9,14 +9,14 @@ const vFiszki=(src='due')=>{
   const extra=Array.isArray(src), missed=[]; /* extra: „powtórz te” po sesji, bez zmiany terminów powtórek */
   /* do postępu liczy się pierwsza odpowiedź. Powtórka po rundzie jej nie poprawia: pomyłka zostaje zapisana,
      dobra powtórka tylko odkłada słówko na jutro, zła albo pominięta zostawia je w dzisiejszych powtórkach */
-  const mark=(w,g)=>{
+  const mark=(w,g,pkt)=>{
     if(!g){ if(!missed.includes(w)) missed.push(w); if(!zle.includes(w)) zle.push(w); }
-    if(!extra&&!powt) return rate(w.id,g);
+    if(!extra&&!powt) return rate(w.id,g,false,pkt);
     const c=S.srs[w.id]; if(powt&&c&&c.ivl===0){ c.due=g?new Date().setHours(3,0,0,0)+DAY:Date.now()+6e5; c.t=Date.now(); }
     track(1);
   };
   let q = extra ? shuffle(src) : src==='due' ? shuffle(duePortion()) : src==='new' ? newQueue(Math.max(1,newN-zrobione))
-        : freeMode() ? shuffle(deckWords(src).filter(w=>w.de&&w.pl)).slice(0,20)
+        : freeMode() ? dobierz(deckWords(src).filter(w=>w.de&&w.pl),20)
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   /* @@FLASH-ROUNDS: rundy po RUNDA kart; po rundzie pytanie, czy powtórzyć nieumiane (losowo, ostatnia karta nie wychodzi pierwsza) */
@@ -62,9 +62,8 @@ const vFiszki=(src='due')=>{
     $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
     $('#bezp').onchange=e=>{S.bezPisania=e.target.checked;save();shown=false;said='';draw();}; };
   /* @@FISZKA-EKRAN: karta wypełnia ekran, nad nią sam pasek postępu, pod nią przyciski (.fi, @@CSS-FISZKA) */
-  /* @@ZNASZ: pięć kropek pod słówkiem = jak długo słówko już trzyma (odstęp powtórek: <1, <7, <21, <60 dni i więcej) */
-  const znasz=w=>{ const c=S.srs[w.id], n=!c?0:c.ivl<1?1:c.ivl<7?2:c.ivl<21?3:c.ivl<60?4:5;
-    return `<span class="znasz" role="img" aria-label="Znasz: ${n} z 5" title="${n?`Znasz: ${n} z 5`:'Nowe słówko'}">${[1,2,3,4,5].map(k=>`<i${k<=n?' class="on"':''}></i>`).join('')}</span>`; };
+  /* @@ZNASZ: pasek 0–100 pod słówkiem (js/pasek.js) */
+  const znasz=w=>pasekHTML(w.id);
   const glowa=()=>exHead('Fiszki','slowka',i,q.length,menu()).replace('ph exh','ph exh fi');
   const draw=()=>{
     if(i>=q.length) return zle.length?pytaj():dalej();
@@ -108,7 +107,7 @@ const vFiszki=(src='due')=>{
       if(article){ (S.artq ||= {})[w.id]=1; save(); }
       emit('answer',!!state);
       panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${state===true?malaNota(val,[w.de,w.de.replace(/^sich /,'')]):''}${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
-        onNext:()=>{ undo=null; mark(w,state?2:0); i++; shown=false; draw(); }});
+        onNext:()=>{ undo=null; mark(w,state?2:0,PKT.pisanie); i++; shown=false; draw(); }});
     };
     $('#go').onclick=()=>{ if(t.value.trim()) check(t.value); else t.focus(); }; $('#dunno').onclick=()=>check(''); $('#dunno').onmousedown=e=>e.preventDefault();
     t.oninput=()=>{ const p=!t.value.trim(); $('#go').classList.toggle('blady',p); $('#dunno').hidden=!p; };

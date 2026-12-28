@@ -124,6 +124,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Mikrofon: rozpoznawanie mowy, nagrywanie (`MIK.nagraj`, `zakoncz`, `porzuc`), komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`, `@@NAGRYWANIE`; w Dodaj przycisk `#dmic` |
 | Animacje: ekrany, fiszki, reakcje | `js/ruch.js` `@@RUCH`, `@@CSS-RUCH` |
 | Fiszki linkiem (udostępnij folder, podgląd i dodanie, wklejenie linku) | `js/udostepnij.js` `@@UDOSTEPNIJ`, przyciski w `js/views/words.js` |
+| Pasek słówka 0–100: punkty za zadania, strata za błąd, odstępy, losowanie do ćwiczeń | `js/pasek.js` `@@PASEK-SLOWKA`, `rate()` w `js/core.js`, `pick()` w `js/more.js` |
 | Przełącznik Normal/Business w lewym górnym rogu | `index.html` `#msw`, `js/nav.js` `@@TRYB`, `css/8-dodatki.css` `@@CSS-TRYB` |
 | Nawigacja, zakładki (`TABS_BY`; „Dodaj” na środku w obu trybach, „Mów” w „Ucz się”) | `js/nav.js`, `@@NAV-DODAJ` w `css/7-gramatyka-listy.css`, `@@EGZAMIN` w `js/biznes-start.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |

@@ -52,7 +52,9 @@ function mixQueue(n=8){
   const fresh=shuffle(sentencePool().filter(s=>!used.has(s.id)));
   const bad=fresh.filter(s=>S.mistakes.includes(s.id)).slice(0,3);
   const unseen=fresh.filter(s=>!S.srs[s.id] && !bad.includes(s));
-  const ex=unseen.filter(s=>s.set==='ex').slice(0,2), own=unseen.filter(s=>s.set!=='ex');
+  /* przykład ze słówka dobrze znanego wpada rzadziej */
+  const slowkoZ=s=>BY_ID[INDEX[fold(s.hint.replace(/^(der|die|das|sich) /,''))]?.id]||{};
+  const ex=wazone(unseen.filter(s=>s.set==='ex'),s=>szansa(slowkoZ(s))).slice(0,2), own=unseen.filter(s=>s.set!=='ex');
   /* własne nie wracają tego samego dnia: po ocenie mają termin powtórki */
   const moje=wlasneZdania().filter(s=>!S.srs[s.id]||S.srs[s.id].due<=Date.now()).slice(0,2);
   return [...moje,...due,...bad,...ex,...own,...fresh].filter((s,i,a)=>a.findIndex(x=>x.id===s.id)===i).slice(0,n);

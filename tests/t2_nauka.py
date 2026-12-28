@@ -341,7 +341,7 @@ def nowy_wyglad(new):
         app.go('fiszki/due'); app.click('#pokaz'); assert P.locator('.grades .btn').count() == 3
         f, g = P.locator('#flash').bounding_box(), P.locator('.grades').bounding_box(); assert f['y'] + f['height'] <= g['y'] + 1, (w, f, g)
     app = new(); P = app.page; app.js("WORDS.slice(0,3).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,ok:1,due:1}); save()"); app.go('fiszki/due'); app.click('#pokaz'); app.click('[data-g="1"]')
-    k = app.js("Object.values(S.srs).find(c=>c.reps===4)"); assert k['ivl'] == 12 and k['ok'] == 1 and k['lapses'] == 0, k
+    k = app.js("Object.values(S.srs).find(c=>c.reps===4)"); assert 12 < k['ivl'] < 15 and k['ok'] == 1 and k['lapses'] == 0, k
     app.go('gramatyka'); assert app.js("[...document.querySelectorAll('#ulub a:first-child, #toc a:first-child')].every(a=>a.querySelector('.gprz'))") and 'gehe' in app.text('#toc')
     app.go('ucz'); assert app.js("[...document.querySelectorAll('.menuh')].map(x=>x.textContent)") == ['Słowa', 'Zdania', 'Rozmowa'] and app.text('.menu .ile') == '2'
     app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); app.go('slowka'); assert app.text('.teczki .t1 b') == 'HP'
@@ -365,9 +365,9 @@ def pora_szlak_kropki(new):
     app.js("S.zdobyte='2020-01-01'"); app.go('ucz'); app.go('start'); assert app.text('#start') == 'Zaczynamy' and P.locator('.flaga').count() == 0
     tlo = lambda: app.js("getComputedStyle(document.querySelector('#top')).backgroundColor")
     app.go('ucz'); niebo = tlo(); app.go('slowka'); assert tlo() == 'rgb(255, 255, 255)' != niebo and app.js("document.querySelector('.ph').offsetHeight") <= 90
-    for ivl, n in ((None, 0), (0, 1), (3, 2), (10, 3), (30, 4), (90, 5)):
+    for ivl, n in ((None, 0), (0, 8), (3, 23), (10, 48), (30, 71), (90, 94)):
         app.js(f"S.srs={{}}; WORDS.forEach(w=>{{ if({'true' if ivl is not None else 'false'}) S.srs[w.id]={{ivl:{ivl or 0},ease:2.4,reps:1,lapses:0,due:1}} }}); save()"); app.go('start'); app.go('fiszki/essen')
-        assert P.locator('.znasz i.on').count() == n and app.js("document.querySelector('.znasz').getAttribute('aria-label')") == f'Znasz: {n} z 5', (ivl, n)
+        assert app.js("document.querySelector('.znasz').getAttribute('aria-label')") == (f'Znasz: {n} na 100' if n else 'Nowe słówko'), (ivl, n)
 
 
 @scenario
@@ -434,3 +434,30 @@ def produkcja(new):
     n = app.js('caseNouns().length')
     assert n > 100, n
     assert app.js('VERB_LIST.length') >= 100 and app.js("VERB_LIST.every(v=>v.perf&&v.er)")
+
+
+@scenario
+def pasek_slowka(new):
+    """pasek 0–100: zysk zależny od zadania, strata procentowa rosnąca z każdym błędem z rzędu, znane słówka wpadają rzadziej"""
+    app = new(); app.js("window.K=WORDS[0].id; window.dzien=()=>{S.srs[K].dd='x'}; rate(K,2,true); 0")
+    assert app.js('[znaPkt(K),Math.round(S.srs[K].ivl)]') == [16, 2]
+    app.js("rate(K,2,true);0"); assert app.js('znaPkt(K)') == 30, 'dzienny limit'
+    app.js("Object.assign(S.srs[K],{p:80,pi:S.srs[K].ivl,z:0}); rate(K,0,true); 0"); assert app.js('znaPkt(K)') == 64
+    app.js("rate(K,0,true); 0"); assert app.js('znaPkt(K)') == 38
+    app.js("dzien(); rate(K,2,true); 0"); assert app.js('znaPkt(K)') == 54 and app.js('S.srs[K].z') == 0 and app.js('S.srs[K].ivl') < 6
+    app.js("dzien(); punkt(K,true); 0"); assert app.js('znaPkt(K)') == 57
+    app.js("punkt(K,false); 0"); assert app.js('znaPkt(K)') == 52 and app.js("S.srs[K].due<=Date.now()+DAY+4e7")
+    app.js("punkt(WORDS[9].id,true); 0"); assert app.js('!S.srs[WORDS[9].id]')
+    # dobrze znane wpadają do ćwiczeń dużo rzadziej niż świeże; jedno słówko w nauce nie wraca za każdym razem
+    ile = app.js("""(()=>{S.srs={}; const l=WORDS.filter(w=>inPile(w)&&w.de&&w.pl).slice(0,40); l.forEach((w,i)=>S.srs[w.id]={ivl:i<20?1:90,ease:2.4,reps:3,lapses:2,due:9e12});
+      let s=0,d=0; for(let k=0;k<200;k++) pick('all',()=>true,10).forEach(w=>{const i=l.indexOf(w); if(i>=0) i<20?s++:d++;});
+      S.srs={[K]:{ivl:3,ease:2.4,reps:3,lapses:5,due:9e12}}; let u=0; for(let k=0;k<200;k++) if(pick('all',()=>true,10).some(w=>w.id===K)) u++; return [s,d,u]})()""")
+    assert ile[0] > 5 * ile[1] and ile[0] > 600 and ile[2] < 90, ile
+
+
+@scenario
+def wroc_z_cwiczenia(new):
+    """„wróć” działa także wtedy, gdy ćwiczenie działa pod adresem swojego działu"""
+    app = new()
+    for r in ('gramatyka/przymiotnik/trening', 'regio/s/cwicz'):
+        app.go(r); app.page.locator('#view .btn.primary').first.click(); app.page.wait_for_selector('.ph.exh'); app.click('.ph.exh .back'); app.page.wait_for_selector('.ph:not(.exh)', timeout=3000)

@@ -1,7 +1,7 @@
 'use strict';
 /* Słabe punkty, lupa, trasy tych widoków i podpięcia do apki */
 /* ====== słabe punkty i statystyki ====== */
-const hardWords=()=>allWords().filter(w=>inPile(w) && S.srs[w.id]?.lapses>0 && S.srs[w.id].ivl<21).sort((a,b)=>S.srs[b.id].lapses-S.srs[a.id].lapses);
+const hardWords=()=>allWords().filter(w=>inPile(w) && S.srs[w.id]?.lapses>0 && S.srs[w.id].ivl<21 && znaPkt(w.id)<70).sort((a,b)=>S.srs[b.id].lapses-S.srs[a.id].lapses);
 const vWeak=()=>{
   const hw=hardWords(), log=(S.log||[]).slice().reverse();
   const per=VOCAB.map(d=>{const ws=deckWords(d.id); return [d,ws.filter(w=>S.srs[w.id]).length,ws.length];}).filter(x=>x[1]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);

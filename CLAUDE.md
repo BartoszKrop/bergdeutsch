@@ -9,7 +9,7 @@ Szukaj, nie czytaj całych plików (oszczędza tokeny):
 Gdzie co leży:
 | Obszar | Pliki |
 |---|---|
-| Stan, powtórki, mowa, porównanie odpowiedzi | `js/core.js`, `js/mowa.js`, `js/porownanie.js` |
+| Stan, powtórki, pasek słówka, mowa, porównanie odpowiedzi | `js/core.js`, `js/pasek.js`, `js/mowa.js`, `js/porownanie.js` |
 | Start, Słówka, fiszki, Ustawienia | `js/views/` |
 | Wspólne zadania i nagłówek ćwiczeń | `js/more.js`, `js/zadania.js`, `js/exercise.js`, `js/cwicz.js` |
 | Gramatyka | `js/kompendium.js`, `js/dzial.js`, `js/zestaw.js`, treść `data/kompendium.js` |
