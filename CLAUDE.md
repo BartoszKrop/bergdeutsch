@@ -1,5 +1,7 @@
 # Bergdeutsch: instrukcje dla Claude
 
+Zanim zaczniesz szukać w kodzie, jak coś działa, zajrzyj do `docs/MECHANIZMY.md` (opis zasad: powtórki, ocenianie, punkty, chmura, gry).
+
 Szukaj, nie czytaj całych plików (oszczędza tokeny):
 - `python3 tools/where.py słowo`: gdzie to jest (mapa, znaczniki `@@`, funkcje, testy).
 - `python3 tools/where.py --kod @@NAZWA` albo `--kod funkcja`: sam ten fragment kodu.
@@ -24,6 +26,7 @@ Gdzie co leży:
 | Testy | `tests/t1_…` do `t7_…`, narzędzia `tests/apka.py` |
 
 Zasady pracy:
+- Każda zmiana zasady, liczby albo zachowania (także nowy mechanizm) ma w tym samym PR poprawkę w `docs/MECHANIZMY.md`.
 - Po zmianie plików podbij wersję `V` w `sw.js` (nowy plik dopisz też do `FILES` i `index.html`).
 - W trakcie pracy uruchamiaj tylko pasujące testy (`python3 tests/run.py nazwa` albo `t3`), a przed publikacją raz całość (ok. 7 min); ma przejść bez błędów.
 - Plik, który przekracza ok. 25 kB, podziel; pierwsza linia komentarza mówi, co w nim jest.
