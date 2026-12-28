@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v133 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v134 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -27,52 +27,59 @@ Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 - Słówko należące do obu stosów ma wspólny postęp.
 - „Moje” to słówka dodane samemu i oznaczone gwiazdką.
 
-## Znajomość słówka i powtórki
-Pasek 0–100 na każdym słówku (`js/pasek.js`, `rate()` w `js/core.js`).
+## Pamięć słówka i powtórki
+Terminy liczy model pamięci FSRS-6 (`js/pamiec.js`; wzory i parametry z open-spaced-repetition/py-fsrs, test `model_pamieci` pilnuje zgodności). Nie zależy od języka.
 
-| Dobra odpowiedź | Punkty |
+- Każda karta ma trwałość (po tylu dniach szansa, że pamiętasz, spada do 90%) i trudność 1–10. Powtórka wypada wtedy, gdy ta szansa spada do celu: 90% (`CEL_PAMIECI`). Odstęp od 1 do 365 dni; od 7 dni losowe ±10%.
+- Czas się liczy: dobra odpowiedź po długiej przerwie wzmacnia dużo, a kilka powtórek tego samego dnia prawie nic.
+- Słówko bez błędów: dzień 0, 2, ok. 11, ok. 42, ok. 140, potem raz w roku.
+- Błąd na fiszce: trwałość spada do kilku dni, trudność rośnie, słówko wraca po 10 minutach. „Trudne”: mniejszy zysk i większa trudność.
+- Odpowiedzi mają wagę (nasze ustalenie, nie z badań), czyli jaką część zmiany z modelu dają:
+
+| Odpowiedź | Waga |
 |---|---|
-| fiszki: całe zdanie | 24 |
-| fiszki: pisanie słówka | 20 |
-| fiszka „Wiem” | 16 |
-| fiszki: luka | 12 |
-| fiszki: wybór z czterech | 10 |
-| luka (ćwiczenia) | 8 |
-| fiszka „Trudne” | 6 |
-| słówko w dobrym zdaniu | 4 |
-| wybór z kilku (ćwiczenia) | 3 |
-| pary, sprint | 2 |
+| fiszki: fiszka, pisanie, całe zdanie | 1 |
+| fiszki: luka | 0,8 |
+| fiszki: wybór z czterech | 0,5 |
+| to samo z podpowiedzią | połowa |
+| ćwiczenia: pisanie | 1 |
+| ćwiczenia: luka | 0,8 |
+| ćwiczenia: wybór, słówko w dobrym zdaniu | 0,3 |
+| ćwiczenia: pary, sprint | 0,2 |
 
-- Pod słówkiem widać sam pasek, bez liczby; procent pokazuje się na 2 sekundy po dotknięciu.
-- Jednego dnia słówko zyskuje najwyżej 30 pkt.
-- Błąd na fiszce: −20%, drugi z rzędu −40%, trzeci i dalej −60%; słówko wraca po 10 minutach.
-- Błąd w ćwiczeniu pobocznym (`punkt()`): połowa tej straty, powtórka najpóźniej jutro. Ćwiczenia poboczne nie dodają słówek do nauki.
-- Odstęp w dniach: 1,049^pasek, od 1 do 120. Pierwsza dobra po błędzie: 35% tego. Od 7 dni dochodzi losowe ±10%.
+- Ćwiczenia obok fiszek (`punkt()`): dobra odpowiedź może tylko odsunąć powtórkę, błąd waży połowę i ściąga ją najpóźniej na jutro. Nie dodają słówek do nauki.
+- Dopasowanie do osoby (`mnoznik()`): apka porównuje, ile słówek model przewidywał, z tym, ile naprawdę pamiętałeś (90 dni, `S.pam`), i wydłuża albo skraca wszystkie odstępy, od 0,5 do 2 razy. Przy kilkudziesięciu odpowiedziach prawie nie działa, po kilkuset wyraźnie. Wynik jest w Wynikach: „Ile pamiętasz przy powtórce”; z podpowiedzią to nie jest „pamiętam”.
+- Historia: pole `h` karty, ostatnie 24 odpowiedzi, np. `w20 l20 F22`: litera formy (wielka = z podpowiedzią, `n` = pominięte „Wiem”), ocena 0–2 (`n` ma 3), dni od poprzedniego razu. Z niej da się policzyć własne parametry modelu.
+- Stare karty (bez trwałości) przechodzą same przy pierwszej odpowiedzi: trwałość z dawnego odstępu i paska, trudność z liczby błędów. Terminy się nie zmieniają.
+
+Pasek 0–100 na każdym słówku (`js/pasek.js`) to ta sama trwałość na skali logarytmicznej: 3 dni to 23, 10 dni 48, 30 dni 71, 120 dni 100. Widać sam pasek; procent pokazuje się na 2 sekundy po dotknięciu.
 - Porcja powtórek (10, 20, 40 albo wszystko): najpierw mocno zaległe, z krótkim paskiem i świeżymi błędami.
-- Losowanie do ćwiczeń: szansa maleje z paskiem (poniżej 25 pkt pełna, od 80 pkt 5%); ćwiczone dziś 4 razy rzadziej.
+- Losowanie do ćwiczeń: szansa maleje z paskiem (poniżej 25 pełna, od 80 już 5%); ćwiczone dziś 4 razy rzadziej.
 - W zadaniu najpierw do 3 własnych słówek, których jeszcze w zadaniach nie było, i do połowy z pomylonym rodzajnikiem; resztę dobiera pasek.
-- Fiszki pytają w formie zależnej od paska (tabela w „Fiszki”). Pole `stage` (po 3 ocenach „Wiem”) zostaje w statystykach, o formie nie decyduje.
-- „Znane” w statystykach: odstęp co najmniej 7 dni.
+- Pole `stage` (po 3 ocenach „Wiem”) zostaje w statystykach, o formie nie decyduje.
+- „Znane” w statystykach: odstęp co najmniej 7 dni. „W głowie”: suma szans z modelu.
 
 ## Fiszki
 - Rundy po 10. Po rundzie można powtórzyć nieumiane; powtórka nie zmienia już zapisanej oceny, dobra tylko przesuwa na jutro.
-- Nowe słówka najpierw 5 do przeczytania, potem pytania o nie.
+- Nowe słówka najpierw 5 do przeczytania, potem pytania o nie. Trafione w wyborze wracają na końcu tej samej rundy, już z głowy (luka albo fiszka).
 - Nowe: domyślnie 10; do 7 z 10 to własne, reszta przeplatana z talii według ważności.
 - Ocenę można cofnąć przez 3 sekundy. „Powtórz te” po sesji nie zmienia terminów.
 
 ### Forma pytania (`js/formy.js`)
-Od najłatwiejszej: wybór, luka, fiszka, pisanie.
+Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 
-| Pasek | Forma | Punkty |
-|---|---|---|
-| nowe lub poniżej 10 | wybór z czterech (klawisze 1–4, „Nie wiem”) | 10 |
-| 10–24 | luka w zdaniu z przykładu, pod nią tłumaczenie zdania i szukane słowo po polsku | 12 |
-| 25–64 | fiszka | 16 („Trudne” 6) |
-| od 65 | pisanie słówka | 20 |
-| od 80, co druga odpowiedź, bez świeżych błędów | całe zdanie po niemiecku (przykład ma 3–9 słów) | 24 |
+| Poziom | Forma |
+|---|---|
+| 0 | wybór z czterech (klawisze 1–4, „Nie wiem”) |
+| 1 | luka w zdaniu z przykładu, pod nią tłumaczenie zdania i szukane słowo po polsku |
+| 2 | fiszka |
+| 3 | pisanie słówka |
+| 4 | na zmianę całe zdanie po niemiecku (przykład ma 3–9 słów) i pisanie słówka |
 
-- Małe „Wiem” obok „Nie wiem” pomija słówko: pasek skacze do 80 (kolejne pominięcie +10), więc wraca po ok. 6 tygodniach. Bez punktów i bez wpływu na cel dnia, można cofnąć przez 3 sekundy. „Nie wiem” liczy się jak błąd. W ćwiczeniach z wpisywaniem „Wiem” działa tak samo i nie obniża wyniku.
-- Każdy błąd z rzędu cofa o jedną formę, najniżej do wyboru.
+- Dobra odpowiedź bez podpowiedzi: poziom wyżej. „Trudne” albo podpowiedź: ten sam. Błąd: poziom niżej. Karty sprzed pola `f` mają poziom z paska.
+- Podpowiedź (fiszka, luka, pisanie): najpierw pierwsza litera, bez rodzajnika i „sich”, potem zdanie z luką. W luce tylko litera, przy pytaniu po niemiecku tylko przykład. Połowa zysku, bez kary.
+- Gdy polskie słowo pasuje też do innego słówka na inną literę, litera jest widoczna od razu i nic nie kosztuje.
+- Małe „Wiem” obok „Nie wiem” pomija słówko: wraca po ok. tygodniu do napisania i dopiero potem znika na dłużej. Bez punktów i bez wpływu na cel dnia, można cofnąć przez 3 sekundy. „Nie wiem” liczy się jak błąd. W ćwiczeniach z wpisywaniem „Wiem” działa tak samo i nie obniża wyniku.
 - Bez przykładu z dokładnie jedną luką i tłumaczeniem zamiast luki jest fiszka; bez 3 błędnych odpowiedzi zamiast wyboru też.
 - Błędne odpowiedzi w wyborze: z tego samego stosu, najpierw ta sama talia i część mowy; nigdy o wspólnym znaczeniu.
 - W luce: rodzajnik lub „sich” dopisane do słówka nie szkodzi, a dobre słówko w złej formie liczy się jak „Trudne”.
@@ -113,7 +120,7 @@ Od najłatwiejszej: wybór, luka, fiszka, pisanie.
 ## Tryb Biznesowy
 - Przełącznik w lewym górnym rogu. Osobny stos słówek, egzaminy SGH, inne menu.
 - Nic nie liczy się do celu, serii, punktów ani rankingu (`freeMode()`); powtórki słówek działają normalnie.
-- „Ucz się słówek” na starcie: do 15 zaległych i 5–15 nowych, razem ok. 20 (im mniej zaległych, tym więcej nowych). Pasek, formy pytań i odstępy są te same co w trybie codziennym, tylko na słówkach biznesowych.
+- „Ucz się słówek” na starcie: do 15 zaległych i 5–15 nowych, razem ok. 20 (im mniej zaległych, tym więcej nowych). Model pamięci, formy pytań i odstępy są te same co w trybie codziennym, tylko na słówkach biznesowych.
 - Zadania egzaminu losowane bez powtórek, aż pula się wyczerpie.
 
 ## Dodawanie słówek i słownik

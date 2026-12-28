@@ -139,18 +139,19 @@ const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(
 const blizniaki=w=>{ if(!w?.de||OSOBNE.has(w.de)) return []; const de=w.de.toLowerCase();
   return allWords().filter(x=>x.id!==w.id&&x.de.toLowerCase()===de&&(x.deck==='my'||w.deck==='my')&&isBiz(x)!==isBiz(w)); };
 
-/* ---------- powtórki: odstęp wynika z paska słówka (js/pasek.js) ---------- */
+/* ---------- powtórki: terminy liczy model pamięci (js/pamiec.js) ---------- */
 const DAY=864e5;
-function rate(id, g, quiet, pkt=PKT.fiszka){ // 0 nie wiem, 1 trudne (wiem, ale wróci szybciej), 2 wiem
-  const c = S.srs[id] || {ivl:0, ease:2.4, reps:0, lapses:0, p:0, pi:0};
-  if(g===0){ odejmij(c); c.ivl=0; c.lapses++; c.due=Date.now()+6e5; }
+/* g: 0 nie wiem, 1 trudne (wiem, ale wróci szybciej), 2 wiem; forma pytania mówi, ile ta odpowiedź znaczy, pomoc = z podpowiedzią */
+function rate(id, g, quiet, {forma='fiszka',pomoc=false}={}){
+  const c = S.srs[id] || nowaKarta(), poziom=poziomFormy(c), {dni,r}=zapamietajOdp(c,g,g?WAGA_FORMY[forma]*(pomoc?WAGA_POMOCY:1):1);
+  if(g===0){ c.f=Math.max(0,poziom-1); c.z=(c.z||0)+1; c.ivl=0; c.lapses++; c.due=Date.now()+6e5; }
   else{
-    dolicz(c,g===1?PKT.trudne:pkt); c.ivl=odstep(c.p,c.z>0); c.z=0; let dni=Math.round(c.ivl);
-    if(dni>=7) dni=Math.round(dni*(.9+Math.random()*.2)); /* ±10%: słówka z jednego dnia nie wracają wszystkie naraz */
-    c.due=new Date().setHours(3,0,0,0)+dni*DAY;
+    c.f=g===2&&!pomoc?Math.min(4,poziom+1):poziom; /* następna, trudniejsza forma dopiero po odpowiedzi bez podpowiedzi */
+    c.ivl=odstepZ(c.s); c.z=0; c.due=termin(c.ivl);
   }
-  c.pi=c.ivl;
-  c.reps++; S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); if(quiet) save(); else track(1);
+  c.si=c.ivl; dopiszHistorie(c,forma,pomoc,g,dni);
+  if(dni&&!id.startsWith('s:')){ const x=(S.pam||={})[today()]||={n:0,o:0,r:0}; x.n++; if(g&&!pomoc) x.o++; x.r+=Math.round(r*100); }
+  c.reps++; zapiszKarte(id,c); if(quiet) save(); else track(1);
   emit('rated',id,g);
 }
 const dueWords = (p=pile()) => raz(allWords().filter(w=>inPile(w,p) && S.srs[w.id] && S.srs[w.id].due<=Date.now()));

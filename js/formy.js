@@ -1,7 +1,9 @@
 'use strict';
-/* @@FORMA-PYTANIA: w jakiej formie fiszki pytają o słówko (wybór, fiszka, luka, pisanie, całe zdanie) zależy od paska 0–100 (js/pasek.js).
-   Same funkcje bez rysowania; ekrany są w js/views/fiszki.js. */
-const FORMY=['wybor','luka','fiszka','pisanie']; /* od najłatwiejszej: luka ma polskie podpowiedzi */
+/* @@FORMA-PYTANIA: w jakiej formie fiszki pytają o słówko (wybór, fiszka, luka, pisanie, całe zdanie) zależy od tego, co już się udało (pole f karty).
+   Każda dobra odpowiedź bez podpowiedzi przenosi o jedną formę wyżej, błąd o jedną niżej. Same funkcje bez rysowania; ekrany są w js/views/fiszki.js. */
+const FORMY=['wybor','luka','fiszka','pisanie']; /* 0–3 od najłatwiejszej: rozpoznanie, wpisanie z pomocą zdania, przypomnienie bez pomocy, napisanie bez pomocy; 4 = na zmianę całe zdanie i pisanie */
+/* karty sprzed pola f: poziom z paska, minus świeże błędy */
+const poziomFormy=c=>{ if(!c) return 0; if(typeof c.f==='number') return c.f; if(!c.reps&&!c.ivl) return 0; const p=typeof c.p==='number'&&c.pi===c.ivl?c.p:pasekZ(c); return Math.max(0,(p<10?0:p<22?1:p<34?2:p<80?3:4)-(c.z||0)); };
 /* luka: dokładnie jeden fragment [..] w przykładzie, tłumaczenie i coś poza samą luką */
 function lukaZ(w){
   const cz=String(w.ex||'').split(/\[([^\]]+)\]/); if(cz.length!==3||!w.expl) return null;
@@ -26,11 +28,25 @@ function opcjeWyboru(w,naNiem){
 }
 /* ten sam stan karty daje zawsze tę samą formę */
 function formaPytania(w){
-  const c=S.srs[w.id], p=pasekZ(c);
-  const poziom=Math.max(0,(!c||p<10?0:p<25?1:p<65?2:3)-(c?.z||0));
-  if(poziom===3&&p>=80&&!c.z&&c.reps%2===0&&zdanieDoTlum(w)) return 'zdanie';
-  const f=FORMY[poziom];
+  const c=S.srs[w.id], poziom=poziomFormy(c);
+  if(poziom>3&&c.reps%2===0&&zdanieDoTlum(w)) return 'zdanie';
+  const f=FORMY[Math.min(3,poziom)];
   if(f==='luka'&&!lukaZ(w)) return 'fiszka';
   if(f==='wybor'&&!opcjeWyboru(w,true)) return 'fiszka';
   return f;
+}
+
+/* @@PODPOWIEDZ: najpierw pierwsza litera, potem zdanie z luką. Rodzajnik i „sich” się pomija: „d” przy der Schnee nic nie mówi */
+const pierwszaLitera=de=>(String(de).replace(/^(der|die|das|sich) /,'').match(/[A-Za-zÄÖÜäöüß]/)||[''])[0];
+/* kolejne podpowiedzi (HTML) dla formy; pusta lista = nie ma czego podpowiedzieć */
+function podpowiedzi(w,forma,naNiem=true){
+  const l=lukaZ(w), zdanie=l?`<span lang="de">${esc(l.przed)}<span class="gap">_____</span>${esc(l.po)}</span>`:'';
+  if(!naNiem) return w.ex?[`<span lang="de">${esc(w.ex.replace(/[\[\]]/g,''))}</span>`]:[]; /* pytanie o polskie znaczenie: pomaga przykład po niemiecku */
+  const lit=pierwszaLitera(forma==='luka'?l.odp:w.de), a=lit?`Zaczyna się na <span class="lit" lang="de">${esc(lit)}</span>`:'';
+  return (forma==='luka'?[a]:[a,zdanie]).filter(Boolean);
+}
+/* polskie słowo pasuje też do innego słówka z nauki na inną literę: bez litery nie wiadomo, o które chodzi, więc widać ją od razu i bez utraty punktów */
+function dwuznaczne(w){
+  const z=new Set(znaczenia(w.pl)), lit=pierwszaLitera(w.de).toLowerCase();
+  return !!lit&&allWords().some(x=>x.de&&x.id!==w.id&&inPile(x)&&norm(x.de)!==norm(w.de)&&pierwszaLitera(x.de).toLowerCase()!==lit&&znaczenia(x.pl).some(m=>z.has(m)));
 }

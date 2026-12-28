@@ -49,7 +49,7 @@ const EX={
   }},
   pisz:{n:'Pisanie słówek',d:'widzisz po polsku, piszesz po niemiecku',run:deck=>{
     quizRun({title:'Pisanie',back:'cwicz',items:pick(deck,w=>true,10),render:(box,w,end)=>{
-      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{ok==='syn'?jutro(w.id):rate(w.id,ok?2:0,true,PKT.pisanie);end(ok,i);},()=>say(w.de),undefined,w);
+      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{ok==='syn'?jutro(w.id):rate(w.id,ok?2:0,true,{forma:'pisanie'});end(ok,i);},()=>say(w.de),undefined,w);
     }});
   }},
   trenn:{n:'Rozdzielne i Perfekt',d:'czasowniki, które się rozpadają i zmieniają w przeszłości',run:()=>{

@@ -54,10 +54,7 @@ function decay(){
 
 /* ---------- ile słówek siedzi w głowie (szacunek z powtórek) ---------- */
 function inHead(at=Date.now()){
-  return Math.round(wordCards().reduce((sum,[,c])=>{
-    if(!c.ivl) return sum+.3;
-    const since=Math.max(0,(at-(c.due-c.ivl*DAY))/DAY);
-    return sum+Math.pow(.9,since/c.ivl); },0));
+  return Math.round(wordCards().reduce((sum,[,c])=>sum+(c.ivl?pamietaZ(c,at):.3),0));
 }
 
 /* ---------- kontrakt: stawiasz punkty rankingu ---------- */

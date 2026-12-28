@@ -42,6 +42,12 @@ function bindGlowa(){
     kur.hidden=false; kur.style.left=poz(d)+'%'; dot.style.left=poz(d)+'%'; const pl=$$('polyline:not(.przed)',w)[0].getAttribute('points').split(' ')[dni.indexOf(d)]; dot.style.top=pl.split(',')[1]+'%'; pokaz(d); };
   w.onpointerleave=()=>{ kur.hidden=true; dot.setAttribute('style',dom); pokaz(dni.at(-1)); };
 }
+/* @@ILE-PAMIETASZ: odsetek słówek przypomnianych bez podpowiedzi przy powtórkach z ostatnich 30 dni i jak apka przez to zmienia odstępy (js/pamiec.js mnoznik) */
+function ilePamietasz(){
+  const {n,o}=bilansPamieci(30); if(n<20) return `<p class="muted">Pokaże się po 20 powtórkach zrobionych co najmniej dzień po nauce${n?` (na razie ${n})`:''}.</p>`;
+  const p=Math.round(o/n*100), m=mnoznik(), zm=Math.round(Math.abs(m-1)*100);
+  return `<p class="gteraz"><b>${p}%</b> <span>z ${n} powtórek w 30 dni</span></p><p class="muted">Bez podpowiedzi. Cel to ok. ${CEL_PAMIECI*100}%: wyżej szkoda czasu na za częste powtórki, niżej za dużo uczysz się od nowa. ${zm<3?'Odstępy są takie, jak dla przeciętnej pamięci.':`Odstępy są dopasowane do Ciebie: o ${zm}% ${m>1?'dłuższe':'krótsze'} niż zwykle.`}</p>`;
+}
 /* kalendarz miesiąca: pełne kółko = cel zrobiony, jasne = była nauka */
 let calShift=0;
 function calendar(){
@@ -61,6 +67,7 @@ ROUTES.wyniki=()=>{
   view.innerHTML=head('Wyniki','','start')+
   nums([[streak(),'dni z rzędu',`rekord ${bestStreak()}`+(S.freeze?`, zamrożenia: ${S.freeze}`:'')],[inHead(),'słówek w głowie',`z ${wordCards().length} w obiegu`],[known(),'utrwalonych','7 dni i więcej'],[activeWords(),'piszesz z pamięci','']])+
   `<section class="card" id="glowa"><h2>Słówka w głowie</h2>${wykresGlowa()}</section>
+  <section class="card" id="ilepam"><h2>Ile pamiętasz przy powtórce</h2>${ilePamietasz()}</section>
   <section class="card" id="calbox">${calendar()}</section>
   <section class="card"><h2>Ranking</h2><p class="rating">${S.rating}</p>${plot?plot+`<p class="muted">Ostatnie 30 dni. Szczyt: ${best}.</p>`:`<p class="muted">${tests.length?'Bez zmian od 30 dni. Ranking ruszy po następnym teście dnia.':'Ranking ruszy po pierwszym teście dnia. Wtedy pojawi się tu wykres.'}</p>`}${S.tests[today()]?'':'<a class="btn" href="#/test">Test dnia</a>'}</section>
   ${contractCard()}
