@@ -7,6 +7,9 @@ let viaMix=false;
 const sum=a=>a.reduce((n,[,p])=>n+p,0);
 const sghLv=()=>E.formats[S.sghLv]?S.sghLv:'lic';
 const ptile=(href,t,d)=>`<a class="tile ptile" href="${href}">${tileIcon(href)}<div><h3>${t}</h3><p>${d}</p></div></a>`;
+/* nauka słówek biznesowych na wierzchu: jeden przycisk, ta sama kolejka i pasek co w codziennym (js/views/fiszki.js @@NAUKA) */
+const naukaHTML=()=>{ const d=Math.min(15,dueSize(),dueWords().length), n=Math.min(naukaNowe(d),newWords().length);
+  return d+n?`<section class="nauka"><a class="btn primary wide" href="#/fiszki/nauka">Ucz się słówek</a><p class="muted center">${[d?ileCzego(d,['powtórka','powtórki','powtórek']):'',n?ileCzego(n,['nowe słówko','nowe słówka','nowych słówek']):''].filter(Boolean).join(' i ')}</p></section>`:''; };
 function sghHome(){
   const lv=sghLv(), f=E.formats[lv], b=`biznes/${lv}`;
   const table=(t,rows)=>`<h2>${t}</h2><table><tbody>${rows.map(([n,p])=>`<tr><td>${esc(n)}</td><td>${p} pkt</td></tr>`).join('')}</tbody></table>`;
@@ -15,6 +18,7 @@ function sghHome(){
     ['slucha','Słuchanie','Nagranie i pytania, nagrania z egzaminów']];
   /* sam tytuł i spis: bez planu, celu i serii */
   view.innerHTML=`<header class="ph"><h1>${esc(f.name)}</h1><p>Niemiecki biznesowy, egzamin SGH</p></header>
+    ${naukaHTML()}
     <h2 class="sec">Egzamin</h2><div class="list">${parts.map(([r,t,d])=>ptile('#/'+r,t,esc(d))).join('')}${tile('#/razem/egzamin','Egzamin we dwoje','Te same zadania, potem sprawdzacie się nawzajem')}</div>
     <h2 class="sec">Materiał</h2>`+
     grid(tile('#/slowka','Słówka biznesowe','Fiszki i powtórki')+tile(`#/${b}/slownik`,'Słówka z tematów','Lista z kart tematów ustnych')+tile('#/gramatyka','Gramatyka','Zasady i zadania do każdego działu')+(lv==='mgr'?

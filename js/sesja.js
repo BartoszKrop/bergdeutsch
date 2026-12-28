@@ -39,7 +39,7 @@ function resumeSession(){ if(SES.fin) return sessionNext(); wznow=SES.k||0; go(S
 const wEtapie=()=>{ const seg=h=>h.replace(/^#?\/?/,'').split('/')[0]; return !!SES&&seg(location.hash)===seg(SES.steps[SES.i][0]); };
 /* ile odpowiedzi etapu już było przed odświeżeniem albo wyjściem; bierze się raz */
 const odKtorego=ile=>{ const n=wEtapie()?wznow:0; wznow=0; return n>0&&n<ile?n:0; };
-on('answer',()=>{ if(wEtapie()&&!SES.fin){ SES.k=(SES.k||0)+1; keepSession(); } });
+['answer','pomin'].forEach(z=>on(z,()=>{ if(wEtapie()&&!SES.fin){ SES.k=(SES.k||0)+1; keepSession(); } }));
 on('rated',id=>{ if(wEtapie()&&!SES.fin){ SES.nowe=[...new Set([...(SES.nowe||[]),id])]; keepSession(); } });
 function endSession(){ SES=null; keepSession(); }
 function sessionNext(){

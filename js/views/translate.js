@@ -11,8 +11,11 @@ const vTlumacz=(set,dir)=>{
     ${tile('#/tlumacz/dlg/back','Z niemieckiego na polski','sprawdź, ile rozumiesz')}</div>`;
     return;
   }
+  /* @@SERIA: niedokończona seria czeka do końca dnia: po wyjściu i powrocie (także po odświeżeniu) to samo zdanie, ten sam wynik */
+  const SK='bergdeutsch.seria.'+(ME?.id||''), stara=Array.isArray(set)?null:readJSON(SK,null), dalej=stara&&stara.set===set&&stara.mode===S.mode&&stara.day===today()&&stara.i>0&&stara.i<stara.q.length;
+  const zapisz=()=>{ if(Array.isArray(set)) return; try{ i>0&&i<q.length?localStorage.setItem(SK,JSON.stringify({set,mode:S.mode,day:today(),q,i,pts,zle:missed.map(s=>q.indexOf(s))})):localStorage.removeItem(SK); }catch(e){} };
   let q;
-  if(Array.isArray(set)) q=set; else if(set==='mix') q=mixQueue(8);
+  if(dalej) q=stara.q; else if(Array.isArray(set)) q=set; else if(set==='mix') q=mixQueue(8);
   else if(set==='due') q=dueSentences().slice(0,15);
   else if(set==='words') q=shuffle(allWords().filter(w=>inPile(w)&&w.de&&w.pl&&(w.deck==='my'||w.starred||S.srs[w.id]?.lapses))).slice(0,10)
       .map(w=>w.ex&&w.expl ? {id:'s:'+w.expl,pl:w.expl,de:[w.ex.replace(/[\[\]]/g,'')],hint:w.de}
@@ -20,19 +23,23 @@ const vTlumacz=(set,dir)=>{
   else if(set==='dlg') q=shuffle(DLG.flatMap(d=>d.lines)).slice(0,10).map(l=>({id:'r:'+l.de,pl:l.de,de:[l.pl],hint:'',back:true}));
   else q=shuffle(SENT.filter(s=>s.set===set));
   if(!q.length) return done('Jeszcze nic tu nie ma','Oznacz słówka gwiazdką albo dodaj własne.','tlumacz');
-  if(!Array.isArray(set)) q=q.slice(odKtorego(q.length)); let i=0, pts=0; const missed=[]; /* zdania z błędem, każde raz */
-  const draw=()=>{
+  const od=Array.isArray(set)?0:odKtorego(q.length); if(!dalej) q=q.slice(od); let i=dalej?stara.i:0, pts=dalej?stara.pts:0;
+  const missed=dalej?stara.zle.map(k=>q[k]).filter(Boolean):[]; /* zdania z błędem, każde raz; nie wracają w tej serii, na końcu można je powtórzyć albo pominąć */
+  const draw=()=>{ zapisz();
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz',{missed:missed.map(s=>s.back?{de:s.pl,pl:s.de[0]}:{de:s.de[0],pl:s.pl}),retry:()=>vTlumacz([...missed])});
     const s=q[i]; let druga=false;
-    view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length)+`
+    view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length,i&&!Array.isArray(set)?odNowa:'')+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>${s.moje?'<p class="mojz">Z Twoich słówek</p>':''}
     <div id="inp"><div class="odp"><textarea id="ans" rows="1" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
     <div class="wpolu">${SR&&!s.back?`<button type="button" class="wmik" id="mic" aria-label="Odpowiedz">${icon('M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3')}</button>`:''}<button type="button" class="wslij" id="check" aria-label="Sprawdź" title="Sprawdź">${icon('M12 19V5M6 11l6-6 6 6')}</button></div></div>
     ${s.hint?'<div class="row"><button class="btn" id="hint">Podpowiedź</button></div>':''}
-    <div id="res"></div></div>${s.back||s.free?'':`<button type="button" class="linklike glosno" id="glosno">${S.glosno?'Wolę pisać':'Powiem na głos, bez pisania'}</button>`}</div>`;
+    <div id="res"></div><div class="dwa"><button type="button" class="linklike niewiem" id="tnie">Nie wiem</button><button type="button" class="linklike niewiem" id="twiem">Wiem</button></div></div>${s.back||s.free?'':`<button type="button" class="linklike glosno" id="glosno">${S.glosno?'Wolę pisać':'Powiem na głos, bez pisania'}</button>`}</div>`;
+    const on_=$('#odnowa'); if(on_) on_.onclick=()=>{ try{ localStorage.removeItem(SK); }catch(e){} wznow=0; if(wEtapie()){ SES.k=0; keepSession(); } vTlumacz(set,dir); };
+    /* „Wiem” pomija zdanie jako znane (js/pasek.js znamJuz), „Nie wiem” od razu pokazuje wzorzec */
+    $('#twiem').onclick=()=>{ pts++; emit('pomin'); if(!s.back&&!s.free) znamJuz(s.id); S.mistakes=S.mistakes.filter(x=>x!==s.id); save(); i++; draw(); }; $('#tnie').onclick=()=>check(s,'',false);
     const a=$('#ans'); a.focus(); const rosnie=()=>{ a.style.height='auto'; a.style.height=a.scrollHeight+2+'px'; }; a.oninput=rosnie;
     const h=$('#hint'); if(h) h.onclick=()=>{$('#res').innerHTML=`<p class="note">${esc(s.hint)}</p>`;};
-    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ a.value=t; rosnie(); });
+    const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ a.value=t; rosnie(); },{pelne:t=>judge(t,zSzykiem(s.de))===true});
     a.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#check').click();} };
     $('#check').onclick=()=>{
       if(!s.back&&!s.free&&!druga){ const mod=zSzykiem(s.de), b=closest(a.value,mod), zle=(b.you.match(/class="bad"/g)||[]).length, brak=Math.max(0,tokens(b.m).length-tokens(a.value).length);
@@ -41,11 +48,11 @@ const vTlumacz=(set,dir)=>{
       check(s,a.value,druga); };
     const g=$('#glosno'); if(g) g.onclick=()=>{ S.glosno=!S.glosno; save(); draw(); };
     if(S.glosno&&g){ $('#inp .odp').remove(); $('#inp').insertAdjacentHTML('afterbegin','<div class="row exact"><button class="btn primary" id="pokazw">Pokaż wzorzec</button></div>'); $('#hint')?.closest('.row').remove();
-      $('#pokazw').onclick=()=>{ panelFb({into:'#inp', state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`, buttons:'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiałem</button>'});
+      $('#pokazw').onclick=()=>{ $('#view .dwa')?.remove(); panelFb({into:'#inp', state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`, buttons:'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiałem</button>'});
         $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr'); rate(s.id,ok?2:0,true); track(1); i++; draw(); }); }; }
   };
   const check=(s,val,poprawione)=>{
-    $('#check').disabled=true; $('#glosno')?.remove();
+    $('#check').disabled=true; $('#glosno')?.remove(); $('#view .dwa')?.remove();
     const gaps=[...val.matchAll(/\(([^)]+)\)/g)].map(m=>m[1].trim());
     if(s.free) return checkFree(s,val);
     const mod=s.back?s.de:zSzykiem(s.de), best=closest(val,mod), grade=s.back?null:judge(val,mod), exact=grade===true;
@@ -63,7 +70,7 @@ const vTlumacz=(set,dir)=>{
         ?'<button class="btn primary" data-ok="0">Muszę powtórzyć</button><button class="btn" data-ok="1">Miałem dobrze</button>'
         :'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr');
-      if(!s.back){ rate(s.id,ok?poprawione?1:2:0,true); if(ok) punktyZdania(best.m); } S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val,d:today()}].slice(-60);} if(!ok){S.mistakes.push(s.id); q.length<20&&q.push(s);} track(1); i++; draw(); });
+      if(!s.back){ rate(s.id,ok?poprawione?1:2:0,true); if(ok) punktyZdania(best.m); } S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val,d:today()}].slice(-60);} if(!ok) S.mistakes.push(s.id); track(1); i++; draw(); });
     $('#fb .btn.primary').focus();
   };
   const checkFree=(s,val)=>{

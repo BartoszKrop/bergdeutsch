@@ -80,7 +80,7 @@ def trening_do_konca(new):
             while not P.locator('#snext').count(): assert odpowiedz(app)
             assert 'Wróć do treningu' in app.text('#snext') and nr() == 2; app.click('#snext')
         else: app.go('start'); app.click('#start')
-        assert app.js('location.hash') == '#/tlumacz/mix' and '1 z 6' in app.text('.cnt'), app.text('.cnt')
+        assert app.js('location.hash') == '#/tlumacz/mix' and '3 z 8' in app.text('.cnt'), app.text('.cnt')
         while not P.locator('#snext').count(): assert odpowiedz(app)
         app.click('#snext'); assert nr() == 3; P.wait_for_timeout(100)
         while not P.locator('#snext').count(): assert odpowiedz(app), app.js('location.hash')
@@ -367,7 +367,7 @@ def pora_szlak_kropki(new):
     app.go('ucz'); niebo = tlo(); app.go('slowka'); assert tlo() == 'rgb(255, 255, 255)' != niebo and app.js("document.querySelector('.ph').offsetHeight") <= 90
     for ivl, n in ((None, 0), (0, 8), (3, 23), (10, 48), (30, 71), (90, 94)):
         app.js(f"S.srs={{}}; WORDS.forEach(w=>{{ if({'true' if ivl is not None else 'false'}) S.srs[w.id]={{ivl:{ivl or 0},ease:2.4,reps:1,lapses:0,due:1}} }}); save()"); app.go('start'); app.go('fiszki/essen')
-        assert app.js("document.querySelector('.znasz').getAttribute('aria-label')") == (f'Znasz: {n} na 100' if n else 'Nowe słówko'), (ivl, n)
+        assert app.js("document.querySelector('.znasz').getAttribute('aria-label')") == (f'Znasz w {n}%' if n else 'Nowe słówko'), (ivl, n)
 
 
 @scenario
@@ -510,5 +510,34 @@ def forma_pytania(new):
     app.js("window.X=WORDS.find(w=>{ const l=lukaZ(w); return l&&inPile(w)&&/^[a-zäöü]+en$/.test(w.de)&&!judge(w.de,[l.odp]); }); 0")
     ekran(15); P.fill('#ti', app.js('X.de')); app.click('#go'); assert 'inną formę' in app.text('#fb'); app.click('#next'); assert karta()['p'] == 21 and karta()['lapses'] == 0, karta()
     app.js("window.X=STARE; 0")
+    # pasek bez liczby: procent dopiero po dotknięciu, karta się od tego nie odwraca
+    ekran(30); widac = lambda: app.js("getComputedStyle(document.querySelector('.znasz small')).opacity"); assert widac() == '0'
+    app.click('.znasz'); P.wait_for_timeout(300); assert widac() == '1' and app.text('.znasz') == '30%' and P.locator('#flash.open').count() == 0
+    P.wait_for_timeout(2200); assert widac() == '0'
+    # „Wiem”: pominięcie, pasek 80, bez celu dnia, da się cofnąć; w ćwiczeniu słówko też, bez błędu
+    dni = app.js("S.days[today()]||0"); app.js("window.Y=allWords().find(w=>inPile(w)&&w.id!==X.id&&w.de&&w.pl); S.srs={[X.id]:{ivl:0,pi:0,p:0,reps:1,lapses:0,due:1},[Y.id]:{ivl:0,pi:0,p:0,reps:1,lapses:0,due:1}}; go('start'); go('fiszki/due')"); P.wait_for_timeout(120)
+    pkt = lambda: app.js("[X.id,Y.id].map(k=>S.srs[k].p).sort((a,b)=>a-b)")
+    app.click('#wiem'); assert pkt() == [0, 80] and app.js("S.days[today()]||0") == dni and P.locator('#fb').count() == 0; app.click('#undo'); assert pkt() == [0, 0]
+    ekran(70); app.click('#wiem'); assert karta()['p'] == 80 and 35 < karta()['ivl'] < 50 and karta()['lapses'] == 0
+    app.js("S.srs={}; go('start'); go('cwicz/pisz')"); P.wait_for_selector('#ti'); assert P.locator('.dwa button').count() == 2
+    P.locator('.dwa button').last.click(); assert app.js("Object.values(S.srs)[0].p") == 80 and P.locator('.cnt').inner_text().startswith('2 ')
     # „same fiszki”
     ekran(0); app.js("document.querySelector('#bezp').click()"); assert P.locator('#flash').count() == 1 and app.js('S.bezPisania')
+
+
+@scenario
+def seria_tlumaczen(new):
+    """tłumaczenia: błąd nie wraca w tej samej serii, po wyjściu i odświeżeniu wraca się do tego samego zdania, Wiem i Nie wiem"""
+    app = new(); P = app.page; cnt = lambda: app.text('.cnt'); app.go('tlumacz/mix'); assert cnt() == '1 z 8'
+    for _ in range(3): app.click('#tnie'); assert P.locator('.fb-bad .model').count() == 1; app.click('[data-ok="0"]')
+    assert cnt() == '4 z 8'; pl = app.text('.prompt'); app.go('start'); app.go('tlumacz/mix'); assert cnt() == '4 z 8' and app.text('.prompt') == pl
+    P.reload(); P.wait_for_selector('.cnt'); assert cnt() == '4 z 8' and app.text('.prompt') == pl
+    app.js("window.ID=sentencePool().find(s=>s.pl===document.querySelector('.prompt').textContent).id; 0"); app.click('#twiem'); assert app.js("S.srs[ID].p") == 80
+    for _ in range(4): app.click('#twiem')
+    assert 'Zaliczone: 5 z 8' in app.text('#view') and P.locator('.missed li').count() == 3 and P.locator('#retry').count() == 1
+    app.go('start'); app.go('tlumacz/mix'); assert cnt() == '1 z 8'
+    app.click('#twiem'); assert cnt() == '2 z 8'; app.js("document.querySelector('#odnowa').click()"); assert cnt() == '1 z 8'
+    # w treningu tak samo
+    app.js("localStorage.removeItem('bergdeutsch.seria.'+ME.id); startSession(20); SES.i=SES.steps.findIndex(s=>s[0]==='tlumacz/mix'); go('tlumacz/mix')"); P.wait_for_selector('#twiem')
+    for _ in range(2): app.click('#tnie'); app.click('[data-ok="0"]')
+    pl = app.text('.prompt'); app.go('start'); app.click('#start'); assert cnt() == '3 z 8' and app.text('.prompt') == pl

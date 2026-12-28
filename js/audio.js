@@ -90,7 +90,7 @@ function speaking(tab='wymowa'){
   const m=$('#mic'), rb=$('#rec'), nagr=$('#nagr'), gotowe=blob=>{ if(!nagr.isConnected) return; if(rb){ rb.textContent='● Nagraj się'; rb.classList.remove('slucham'); } if(blob.size) odsluch(nagr,blob,de); };
   if(m) m.onclick=()=>{ const sluchal=MIK.slucha;
     listen(t=>{ const r=score(t,de); logPron(r.pct); track(1); emit('answer',r.pct>=80);
-      $('#out').innerHTML=`<p class="gain">${r.pct}%</p><p>${r.html}</p><p class="muted">Usłyszane: ${esc(t)}</p>`; });
+      $('#out').innerHTML=`<p class="gain">${r.pct}%</p><p>${r.html}</p><p class="muted">Usłyszane: ${esc(t)}</p>`; },{pelne:t=>score(t,de).pct===100});
     if(rb) return; if(sluchal) return MIK.zakoncz();
     /* nagranie idzie obok rozpoznawania; gdy się nie uda, wynik i tak jest */
     nagr.innerHTML=''; MIK.nagraj(gotowe,true).then(ok=>{ if(!ok) return; if(!MIK.slucha) return MIK.porzuc(); const c=setInterval(()=>{ if(!MIK.slucha){ clearInterval(c); MIK.zakoncz(); } },300); }).catch(()=>{}); };
