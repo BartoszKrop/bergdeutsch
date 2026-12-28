@@ -129,7 +129,7 @@ ROUTES.test=()=>{
         if(q.kind==='type'){ const t=$('#tt'); t.disabled=$('#tgo').disabled=true; ok=!!judge(t.value,[q.right]); if(!ok) $('#tres').textContent=q.right; }
         else { ok=!!b&&b.dataset.o===q.right; if(b&&!ok) b.classList.add('wrong'); }
         if(ok){ res.a[i]=1; if(end-Date.now()>sec*600) res.fast++; }
-        emit('answer',ok); if(ok) track(1); else { addCustomStar(q.w); if(S.srs[q.w.id]) rate(q.w.id,0,true); }
+        emit('answer',ok); punkt(q.w.id,ok,q.kind==='type'?PKT.luka:PKT.wybor); if(ok) track(1); else addCustomStar(q.w);
         res.d=delta(before,res.a.filter(Boolean).length,res.fast); res.ms=Date.now()-t0; setRating(before+res.d); save(); i++;
         setTimeout(()=>{ if(location.hash==='#/test') next(); },ok?350:1200); };
       btns.forEach(b=>b.onclick=()=>pickOpt(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });

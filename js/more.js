@@ -136,9 +136,9 @@ const typed=(box,html,right,end,info,pl,slowko)=>{
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} }; nieWiem(t,$('#go'));
   if(box.hasAttribute('data-cale')) dsw(box,znow,'afterbegin',true);
 };
-/* słowa do ćwiczeń: najpierw moje i te, które sprawiają kłopot */
+/* słowa do ćwiczeń: do 3 własnych, których jeszcze nie było w zadaniu, i do połowy z pomylonym rodzajnikiem; resztę dobiera pasek słówka (js/pasek.js) */
 function pick(deck,filter,n){
-  const pool=deckWords(deck||'all').filter(w=>w.de&&w.pl&&filter(w));
-  const hard=w=>(doZadan(w)?3:0)+(w.deck==='my'||w.starred?2:0)+(S.srs[w.id]?.lapses?2:0)+(S.artq?.[w.id]?4:0)+(S.srs[w.id]?1:0)+Math.random()*3;
-  return pool.map(w=>[hard(w),w]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
+  const pool=deckWords(deck||'all').filter(w=>w.de&&w.pl&&filter(w)), wl=wazone(pool.filter(doZadan)).slice(0,3), out=[...wl];
+  out.push(...wazone(pool.filter(w=>S.artq?.[w.id]&&!out.includes(w))).slice(0,Math.floor(n/2)));
+  const mam=new Set(out); return [...wl,...shuffle([...out.slice(wl.length),...dobierz(pool.filter(w=>!mam.has(w)),n-out.length)])].slice(0,n);
 }

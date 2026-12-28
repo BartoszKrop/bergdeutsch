@@ -77,7 +77,7 @@ ROUTES.sprint=()=>{
   view.innerHTML=head('Sprint','60 sekund. Błąd kosztuje 3 sekundy.','start')+`<div class="card center"><p>Rekord: <b>${S.blitz||0}</b></p><button class="btn primary" id="go">Start</button></div>`;
   $('#go').onclick=()=>{
     const seen=allWords().filter(w=>inPile(w)&&S.srs[w.id]&&w.de&&w.pl);
-    const pool=shuffle(seen.length>=30?seen:allWords().filter(w=>inPile(w)&&w.de&&w.pl));
+    const pool=seen.length>=30?wazone(seen):shuffle(allWords().filter(w=>inPile(w)&&w.de&&w.pl));
     let i=0, score=0, end=Date.now()+60000;
     const finish=()=>{ clearInterval(blitzTimer); blitzTimer=null; keys(null); const old=S.blitz||0, rec=score>old; if(rec) S.blitz=score; save();
       view.innerHTML=head('Sprint','','start')+`<div class="card center"><p class="rating">${score}</p><p>${rec?`Nowy rekord, +${score-old}.`:score===old?'Wyrównany rekord. Jeden więcej i jest Twój.':`Do rekordu: ${old-score+1}.`}</p><div class="row center"><button class="btn primary" id="again">Jeszcze raz</button><a class="btn" href="#/start">Na start</a></div></div>`;
@@ -91,7 +91,7 @@ ROUTES.sprint=()=>{
       const btns=$$('[data-o]');
       const pickOpt=b=>{ if(btns[0].disabled) return; btns.forEach(x=>{x.disabled=true; if(x.dataset.o===w.pl) x.classList.add('right');});
         const ok=b.dataset.o===w.pl; emit('answer',ok);
-        if(ok){ score++; track(1); } else { b.classList.add('wrong'); end-=3000; if(S.srs[w.id]) rate(w.id,0,true); }
+        punkt(w.id,ok,PKT.pary); if(ok){ score++; track(1); } else { b.classList.add('wrong'); end-=3000; }
         setTimeout(()=>{ if(location.hash==='#/sprint' && blitzTimer) next(); },ok?200:900); };
       btns.forEach(b=>b.onclick=()=>pickOpt(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) pickOpt(b); });
     };

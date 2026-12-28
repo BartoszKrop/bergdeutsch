@@ -116,7 +116,7 @@ body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:8
 @media(max-width:959px){html:not([data-theme=dark]) body[data-pora=noc]:has(.dzien) #top{color:#fff}html:not([data-theme=dark]) body[data-pora=noc]:has(.dzien) #top a:not(#avatar){color:#fff}}
 @media(min-width:960px){body[data-pora=rano] .dzien .slonko,body[data-pora=wieczor] .dzien .slonko{top:50px}}
 /* kropki znajomości na fiszce */
-.znasz{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}.znasz i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--mut) 28%,var(--card))}.znasz i.on{background:var(--ok)}
+.znasz{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 4px}.znasz i{width:120px;height:6px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mut) 28%,var(--card))}.znasz i b{display:block;height:100%;background:var(--ok);border-radius:3px}.znasz small{color:var(--mut);font-variant-numeric:tabular-nums}
 @media(min-width:960px){.gwiazdy{inset:0 0 40% calc(var(--pad) + 230px)}}
 /* @@CSS-ARKUSZ: arkusz od dołu (js/arkusz.js); stoi nad klawiaturą (--kb) i paskiem umlautów */
 #ark,.ark-zamyka{position:fixed;inset:0;z-index:18;display:flex;align-items:flex-end;justify-content:center;background:#0b1a2a73;padding-bottom:var(--kb,0px);animation:fadein .16s}

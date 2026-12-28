@@ -139,25 +139,24 @@ const deckWords = id => id.startsWith('f:') ? S.custom.filter(w=>w.f===id.slice(
 const blizniaki=w=>{ if(!w?.de||OSOBNE.has(w.de)) return []; const de=w.de.toLowerCase();
   return allWords().filter(x=>x.id!==w.id&&x.de.toLowerCase()===de&&(x.deck==='my'||w.deck==='my')&&isBiz(x)!==isBiz(w)); };
 
-/* ---------- powtórki (uproszczone SM-2) ---------- */
+/* ---------- powtórki: odstęp wynika z paska słówka (js/pasek.js) ---------- */
 const DAY=864e5;
-function rate(id, g, quiet){ // 0 nie wiem, 1 trudne (wiem, ale wróci szybciej), 2 wiem
-  const c = S.srs[id] || {ivl:0, ease:2.4, reps:0, lapses:0};
-  if(g===0){ c.ivl=0; c.lapses++; c.ease=Math.max(1.4,c.ease-0.2); c.due=Date.now()+6e5; }
+function rate(id, g, quiet, pkt=PKT.fiszka){ // 0 nie wiem, 1 trudne (wiem, ale wróci szybciej), 2 wiem
+  const c = S.srs[id] || {ivl:0, ease:2.4, reps:0, lapses:0, p:0, pi:0};
+  if(g===0){ odejmij(c); c.ivl=0; c.lapses++; c.due=Date.now()+6e5; }
   else{
-    if(g===1) c.ease=Math.max(1.4,c.ease-.1);
-    c.ivl=c.ivl<1?1:g===1?c.ivl*1.2:c.ivl<3?3:c.ivl*c.ease;
-    c.ivl=Math.min(120,c.ivl); let dni=Math.round(c.ivl);
+    dolicz(c,g===1?PKT.trudne:pkt); c.ivl=odstep(c.p,c.z>0); c.z=0; let dni=Math.round(c.ivl);
     if(dni>=7) dni=Math.round(dni*(.9+Math.random()*.2)); /* ±10%: słówka z jednego dnia nie wracają wszystkie naraz */
     c.due=new Date().setHours(3,0,0,0)+dni*DAY;
   }
+  c.pi=c.ivl;
   c.reps++; S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); if(quiet) save(); else track(1);
   emit('rated',id,g);
 }
 const dueWords = (p=pile()) => raz(allWords().filter(w=>inPile(w,p) && S.srs[w.id] && S.srs[w.id].due<=Date.now()));
-/* porcja powtórek (S.dueN: 10, 20, 40, 0 = wszystko): najpierw najbardziej zaległe i najczęściej mylone (pomyłka waży jak 3 dni zaległości) */
+/* porcja powtórek (S.dueN: 10, 20, 40, 0 = wszystko): najpierw zaległe względem swojego odstępu i z krótkim paskiem; stare pomyłki ważą mało, żeby nie wracały w kółko */
 const dueSize = () => S.dueN===0 ? Infinity : S.dueN||20;
-const duePortion = () => { const weight=w=>(Date.now()-S.srs[w.id].due)/864e5+3*(S.srs[w.id].lapses||0);
+const duePortion = () => { const weight=w=>{ const c=S.srs[w.id]; return Math.min(3,(Date.now()-c.due)/DAY/Math.max(1,c.ivl))+(100-pasekZ(c))/25+(c.z||0)+Math.min(2,c.lapses||0)*.5; };
   return dueWords().filter(w=>w.de&&w.pl).sort((a,b)=>weight(b)-weight(a)).slice(0,dueSize()); };
 /* „20 z 174”: ile teraz z ilu zaległych; bez „z”, gdy porcja to wszystko */
 const porcja = (n=dueWords().length) => Math.min(n,dueSize())+(n>dueSize()?' z '+n:'');

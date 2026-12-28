@@ -79,7 +79,8 @@ input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),se
 #view .row:not(.exact,.fb-row,.nextrow,.decktop,.artr,:has(>input))>.btn::after,#view .menu-more:not(.exmenu)>.btn::after{content:"";position:absolute;inset:-5px 0}
 body:has(#view .ph.exh) main :is(.exact,.fb-row) .btn.primary,.today .btn.big,.btn.big{min-height:var(--btn-h)}
 .card{padding:var(--karta-p)}
-main .card,body:has(#view .ph.exh) main>.card:not(.flash),.flash,body:not([data-mode=sgh]) .flash{border-radius:var(--karta-r)}
+main .card,body:has(#view .ph.exh) main>.card:not(.flash){border-radius:var(--karta-r)}
+.flash{border-radius:20px}body[data-mode=sgh] .flash{border-radius:24px}
 body:has(#view .ph.exh) main>.card:not(.flash){padding:var(--karta-p)}
 .list>.tile,.words li,.menu a{min-height:var(--wiersz-h)}
 .row,.opts{gap:var(--odstep)}
@@ -152,7 +153,7 @@ body #umlbar button{flex:none;width:52px;font-size:1.3rem;font-weight:600}
 .koncowka u{text-decoration-thickness:3px;text-underline-offset:4px;background:color-mix(in srgb,var(--warm) 22%,transparent)}
 /* @@CSS-MORF: złe słowo gaśnie i kurczy się, dobre wchodzi na jego miejsce */
 .morf s{color:var(--bad);text-decoration-thickness:2px;opacity:.55;font-size:.8em}.morf b{color:var(--ok);background:var(--okbg);border-radius:6px;padding:0 3px}.morf.ord b{color:var(--ink);background:color-mix(in srgb,var(--warm) 25%,transparent)}
-@media(prefers-reduced-motion:no-preference){.morf s{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:morfs .9s .5s both}.morf b{display:inline-block;animation:morfb .45s 1.1s backwards}}
+@media(prefers-reduced-motion:no-preference){.morf s{display:inline-block;overflow:clip;overflow-clip-margin:0;white-space:nowrap;vertical-align:baseline;animation:morfs .9s .5s both}.morf b{display:inline-block;animation:morfb .45s 1.1s backwards}}
 @keyframes morfs{from{opacity:1;font-size:1em;max-width:12em}to{opacity:.55;font-size:.8em;max-width:8em}}@keyframes morfb{from{opacity:0;transform:translateY(8px)}}
 .minutka{display:block;color:var(--ink)}.minutka small{display:block;color:var(--warm);font-weight:700}.minutka b{display:block;font-size:1.15rem}.minutka span{color:var(--mut);font-size:.9rem}
 .osth{font-size:.84rem;color:var(--mut);margin:0 0 4px}

@@ -7,7 +7,7 @@ const EX={
     const items=pick(deck,w=>/\[/.test(w.ex),10);
     quizRun({title:'Luki',back:'cwicz',items,render:(box,w,end)=>{
       const ans=[...w.ex.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]).join(' ');
-      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>${mojeZnak(w)}`,[ans],(ok,...r)=>{ if(ok) zZadania(w); end(ok,...r); },()=>say(w.ex),w.expl);
+      typed(box,`<p class="prompt">${esc(w.ex).replace(/\[[^\]]+\]/g,'<span class="gap">_____</span>')}</p><p class="muted">${esc(w.expl||'')}<br>Szukane: ${esc(w.pl)}</p>${mojeZnak(w)}`,[ans],(ok,...r)=>{ if(ok) zZadania(w); punkt(w.id,!!ok,PKT.luka); end(ok,...r); },()=>say(w.ex),w.expl);
     }});
   }},
   szyk:{n:'Szyk zdania',d:'ułóż zdanie z klocków, ćwiczy czasownik na końcu',run:()=>{
@@ -32,7 +32,7 @@ const EX={
     const items=pick(deck,w=>/^(der|die|das) /.test(w.de),12);
     quizRun({title:'Rodzajniki',back:'cwicz',items,render:(box,w,end)=>{
       const [art,...r]=w.de.split(' ');
-      choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ if(!ok) rate(w.id,0,true); else if(S.artq) delete S.artq[w.id]; end(ok,koncowkaRodzaju(w.de)||`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
+      choice(box,`<p class="prompt">___ ${esc(r.join(' '))}</p><p class="muted">${esc(w.pl)}</p>`,['der','die','das'],art,ok=>{ punkt(w.id,ok); if(ok&&S.artq) delete S.artq[w.id]; end(ok,koncowkaRodzaju(w.de)||`<p><b class="${gender(w.de)}">${esc(w.de)}</b></p>`); });
     }});
   }},
   pary:{n:'Pary',d:'połącz słówka na czas',run:deck=>{
@@ -42,14 +42,14 @@ const EX={
     $$('[data-p]').forEach(b=>b.onclick=()=>{
       if(!sel){sel=b;b.classList.add('sel');return;}
       if(sel===b){b.classList.remove('sel');sel=null;return;}
-      if(sel.dataset.p===b.dataset.p){[sel,b].forEach(x=>{x.disabled=true;x.classList.add('right')}); left--; emit('answer',true); track(1);} else {miss++; emit('answer',false); [sel,b].forEach(x=>{x.classList.add('wrong'); setTimeout(()=>x.classList.remove('wrong'),500);});}
+      if(sel.dataset.p===b.dataset.p){[sel,b].forEach(x=>{x.disabled=true;x.classList.add('right')}); left--; punkt(b.dataset.p,true,PKT.pary); emit('answer',true); track(1);} else {miss++; emit('answer',false); [sel,b].forEach(x=>{x.classList.add('wrong'); setTimeout(()=>x.classList.remove('wrong'),500);});}
       sel.classList.remove('sel'); sel=null;
       if(!left) setTimeout(()=>done('Gotowe',`Czas: ${Math.round((Date.now()-t0)/1000)} s, pomyłki: ${miss}.`,'cwicz',{}),600);
     });
   }},
   pisz:{n:'Pisanie słówek',d:'widzisz po polsku, piszesz po niemiecku',run:deck=>{
     quizRun({title:'Pisanie',back:'cwicz',items:pick(deck,w=>true,10),render:(box,w,end)=>{
-      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{rate(w.id,ok?2:0,true);end(ok,i);},()=>say(w.de),undefined,w);
+      typed(box,`<p class="prompt">${esc(w.pl)}</p>${/^(der|die|das) /.test(w.de)?'<p class="muted">z rodzajnikiem</p>':''}`,[w.de],(ok,i)=>{rate(w.id,ok?2:0,true,PKT.pisanie);end(ok,i);},()=>say(w.de),undefined,w);
     }});
   }},
   trenn:{n:'Rozdzielne i Perfekt',d:'czasowniki, które się rozpadają i zmieniają w przeszłości',run:()=>{

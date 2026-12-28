@@ -10,7 +10,9 @@ const ROUTES={start:vStart,slowka:vSlowka,fiszki:vFiszki,tlumacz:vTlumacz,cwicz:
 function go(p){ if(location.hash==='#/'+p) route(); else location.hash='#/'+p; }
 /* @@POWROT: „wróć” i wstecz stawiają listę tam, gdzie była; dotknięcie zakładki zaczyna od góry. SLAD = odwiedzone ekrany {h, y} */
 const SLAD=[]; let klik=''; history.scrollRestoration='manual';
-document.addEventListener('click',e=>{ klik=e.target.closest?.('#nav a')?'nav':e.target.closest?.('a.back')?'back':''; },true);
+document.addEventListener('click',e=>{ klik=e.target.closest?.('#nav a')?'nav':e.target.closest?.('a.back')?'back':'';
+  /* „wróć” do tego samego adresu (ćwiczenie uruchomione na ekranie działu): adres się nie zmieni, więc ekran rysujemy sami */
+  const w=e.target.closest?.('a.back'); if(w&&w.getAttribute('href')===location.hash){ e.preventDefault(); route(); } },true);
 function slad(){
   const h=location.hash||'#/start', ost=SLAD.at(-1); if(ost?.h===h) return 0; if(ost) ost.y=scrollY;
   const k=klik==='back'?SLAD.findLastIndex(x=>x.h===h):klik!=='nav'&&SLAD.at(-2)?.h===h?SLAD.length-2:-1; klik='';

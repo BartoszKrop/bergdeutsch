@@ -12,7 +12,7 @@ const zApki=p=>allWords().filter(w=>inPile(w,p)&&!w.u&&!NIE_SAME.has(w.deck));
 const dobre=k=>{ const de=new Set(); return zbiory[k][1]().filter(w=>w.de&&w.pl&&w.de.length<34&&w.pl.length<44&&w.deck!=='mgr-gr'&&!de.has(w.de.toLowerCase())&&de.add(w.de.toLowerCase())); };
 const rodzaj=w=>/^(der|die|das) /.test(w.de)?'n':/en$/.test(w.de)?'v':'x';
 function pytania(k,n,kier){
-  const pula=dobre(k), zapas=pula.length<40?[...pula,...dobre(k==='biz'?'biz':'og')]:pula, znane=shuffle(pula.filter(w=>S.srs[w.id])), nowe=shuffle(pula.filter(w=>!S.srs[w.id]));
+  const pula=dobre(k), zapas=pula.length<40?[...pula,...dobre(k==='biz'?'biz':'og')]:pula, znane=wazone(pula.filter(w=>S.srs[w.id])), nowe=shuffle(pula.filter(w=>!S.srs[w.id]));
   /* połowa z tego, co zakładający już ćwiczył, żeby gra była też powtórką */
   const ws=shuffle([...znane.slice(0,Math.ceil(n/2)),...nowe,...znane.slice(Math.ceil(n/2))].slice(0,n));
   return ws.map((w,i)=>{ const naDe=kier==='de'||kier==='mix'&&i%2===1, z=new Set(znaczenia(w.pl)), pole=naDe?'de':'pl', o=[w];
@@ -71,7 +71,7 @@ R.EKRAN.pojedynek=()=>{
     const t0=performance.now(); let byl=false;
     const daj=(k,kara=0)=>{ if(byl||!$('#box')) return; byl=true; keys(null); const LIM=limit(q), ms=Math.min(LIM,Math.round(performance.now()-t0)), ok=k===(q.t?1:q.a);
       $('.rczas i').style.animationPlayState='paused'; $$('#box [data-k]').forEach(b=>{ b.disabled=true; if(+b.dataset.k===q.a) b.classList.add('right'); else if(+b.dataset.k===k) b.classList.add('wrong'); });
-      emit('answer',ok); track(1); if(q.t) $('#rq').classList.add('rkoniec');
+      emit('answer',ok); if(q.id) punkt(q.id,ok); track(1); if(q.t) $('#rq').classList.add('rkoniec');
       R.stan({odp:[...l,[k,ms]],pkt:(R.moj().pkt||0)+(ok?Math.max(5,10+Math.round(10*(1-ms/LIM))-kara):0),...(i+1===P.dane.p.length?{koniec:1}:{})}); const g=$('#rgr'); if(g) g.outerHTML=pasek();
       later(()=>{ if(i+1<P.dane.p.length) return pytanie(); gra=false; rys(); },ok?700:1600); };
     later(()=>daj(-1),limit(q));
