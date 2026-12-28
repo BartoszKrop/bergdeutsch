@@ -3,6 +3,8 @@
    Zysk zależy od trudności zadania (PKT), strata jest procentowa i rośnie z każdym błędem z rzędu (c.z).
    c.pi = odstęp, przy którym zapisano p: gdy się nie zgadza (stary zapis, inne urządzenie, test na start), pasek liczy się z odstępu. */
 const PKT={pisanie:20,fiszka:16,luka:8,trudne:6,zdanie:4,wybor:3,pary:2}, PKT_DZIEN=30, STRATA=.2, PASEK_B=1.049;
+/* punkty w fiszkach według formy pytania (js/formy.js) */
+const PKT_FORMY={wybor:10,fiszka:16,luka:12,pisanie:20,zdanie:24};
 const naPasku=n=>Math.max(0,Math.min(100,n));
 const pasekZ=c=>!c?0:typeof c.p==='number'&&c.pi===c.ivl?naPasku(c.p):c.ivl<1?8:naPasku(Math.max(12,Math.log(c.ivl)/Math.log(PASEK_B)));
 const znaPkt=id=>Math.round(pasekZ(S.srs[id]));

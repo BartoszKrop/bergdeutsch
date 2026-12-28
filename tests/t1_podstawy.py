@@ -31,7 +31,7 @@ def naglowki_i_cele(new):
 
 @scenario
 def fiszki(new):
-    app = new()
+    app = new(); app.js('S.bezPisania=true')
     app.go('fiszki/new')
     app.piatka()
     for _ in range(3):
@@ -48,7 +48,7 @@ def fiszki(new):
 @scenario
 def fiszki_na_glos(new):
     """przód czytany po polsku, tył po niemiecku; bez pisania karta z etapu pisania jest zwykłą fiszką"""
-    app = new(ruch=True); app.js("window.CZYT=[]; tts=(t,s,e,l)=>CZYT.push([l,t]); S.rev=true; const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs={[w.id]:{ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,due:1}}; save(); go('fiszki/due')"); app.page.wait_for_timeout(100)
+    app = new(ruch=True); app.js("window.CZYT=[]; tts=(t,s,e,l)=>CZYT.push([l,t]); S.rev=true; const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs={[w.id]:{ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,p:70,pi:3,due:1}}; save(); go('fiszki/due')"); app.page.wait_for_timeout(100)
     assert app.page.locator('#writebox').count() == 1 and app.js("CZYT.map(x=>x[0])") == ['pl-PL']
     app.js("document.querySelector('#bezp').click()"); assert app.page.locator('#flash').count() == 1 and app.js("CZYT.at(-1)[0]") == 'pl-PL'
     app.click('#flash'); assert app.js("CZYT.at(-1)") == ['de-DE', 'das Portemonnaie']

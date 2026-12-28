@@ -55,8 +55,8 @@ const vFiszki=(src='due')=>{
       $('#more').onclick=()=>vFiszki('due');
   };
   const odslon=()=>{ const k=RUCH.kopia($('#flash')); shown=true; draw(); RUCH.odwroc(k); };
-  /* menu „…”: bez pisania karta z etapu pisania zostaje zwykłą fiszką (nauka na głos, np. w łóżku) */
-  const menu=()=>`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> <span>Pytaj po polsku (trudniej)<small>Widzisz polskie słowo, mówisz niemieckie.</small></span></label><label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> <span>Czytaj na głos<small>Po polsku i po niemiecku, przy każdej stronie karty.</small></span></label><label class="switch"><input type="checkbox" id="bezp" ${S.bezPisania?'checked':''}> <span>Bez pisania, same fiszki<small>Utrwalone słówka też tylko odwracasz.</small></span></label>`;
+  /* menu „…”: „same fiszki” wyłącza pozostałe formy pytania (nauka na głos, np. w łóżku) */
+  const menu=()=>`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> <span>Pytaj po polsku (trudniej)<small>Widzisz polskie słowo, mówisz niemieckie.</small></span></label><label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> <span>Czytaj na głos<small>Po polsku i po niemiecku, przy każdej stronie karty.</small></span></label><label class="switch"><input type="checkbox" id="bezp" ${S.bezPisania?'checked':''}> <span>Bez pisania, same fiszki<small>Bez wyboru, luk i pisania: każde słówko tylko odwracasz.</small></span></label>`;
   const menuDziala=w=>{
     $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;said='';draw();};
     $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
@@ -64,20 +64,24 @@ const vFiszki=(src='due')=>{
   /* @@FISZKA-EKRAN: karta wypełnia ekran, nad nią sam pasek postępu, pod nią przyciski (.fi, @@CSS-FISZKA) */
   /* @@ZNASZ: pasek 0–100 pod słówkiem (js/pasek.js) */
   const znasz=w=>pasekHTML(w.id);
+  const cofnij=()=>undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':'';
   const glowa=()=>exHead('Fiszki','slowka',i,q.length,menu()).replace('ph exh','ph exh fi');
   const draw=()=>{
     if(i>=q.length) return zle.length?pytaj():dalej();
     const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     /* @@PIATKI: nowe słówka najpierw pięć do przeczytania, potem pytania o te pięć */
     if(src==='new'&&!powt&&!S.bezPiatek&&!S.srs[w.id]&&!przeczytane.has(w.id)) return piatka();
-    if(!extra&&!S.bezPisania&&S.srs[w.id]?.stage===1) return write(w);
+    /* @@FORMA-EKRAN: forma pytania z paska (js/formy.js); „fiszka” to ekran niżej */
+    if(!extra&&!S.bezPisania){ const f=formaPytania(w);
+      if(f==='wybor'){ const o=opcjeWyboru(w,rev); if(o) return wybor(w,o); }
+      else if(f!=='fiszka') return ({luka,zdanie,pisanie:write})[f](w); }
     view.innerHTML=glowa()+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       ${shown?'':`<p class="muted pyt">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p>`}<div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>${shown?'':znasz(w)}
       ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}${drugieSlowo(w)}
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:''}
     </div>
-    ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}
+    ${cofnij()}
     ${shown?`<div class="grades"><button class="btn g0" data-g="0">Nie wiem<small class="kbd">1 lub ←</small></button><button class="btn trud" data-g="1">Trudne<small class="kbd">2</small></button><button class="btn g2" data-g="2">Wiem<small class="kbd">3 lub →</small></button></div>`:'<div class="exact"><button class="btn primary" id="pokaz">Pokaż odpowiedź<small class="kbd"> spacja</small></button></div>'}`;
     menuDziala(w);
     readSide(w);
@@ -94,24 +98,76 @@ const vFiszki=(src='due')=>{
     view.innerHTML=glowa()+`<div class="card slide" id="piatka"><p class="muted">Przeczytaj ${p.length===1?'nowe słówko':`te ${p.length}`}, potem zapytam.</p><ul class="words">${p.map(w=>`<li><div>${say(w.de)}<span><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b><br>${esc(w.pl)}</span></div></li>`).join('')}</ul></div><div class="exact"><button class="btn primary" id="pdalej">Sprawdź mnie</button></div>`;
     $('#pdalej').onclick=()=>{ p.forEach(w=>przeczytane.add(w.id)); draw(); };
   };
-  const write=w=>{
+  /* odpowiedź na formach innych niż fiszka: ocena zapisuje się przy przejściu dalej */
+  const nastepne=(w,g,pkt)=>{ undo=null; mark(w,g,pkt); i++; shown=false; draw(); };
+  const poOdpowiedzi=(w,{state,g,pkt,html})=>{ $('#undo')?.remove(); emit('answer',g>0); return panelFb({state, html, onNext:()=>nastepne(w,g,pkt)}); };
+  const slowkoHTML=w=>`<p><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b> ${say(w.de)}</p>`;
+  const podpiecie=w=>{ menuDziala(w); const u=$('#undo'); if(u) u.onclick=takeBack; };
+  const wybor=(w,opcje)=>{
+    const dobra=rev?w.de:w.pl;
     view.innerHTML=glowa()+`
-    <div class="card slide" id="writebox"><p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>
-    <input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="row exact"><button class="btn primary blady" id="go">Sprawdź</button></div><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><p class="note" id="syn" role="status"></p></div>`;
-    menuDziala(w); if(rev) readSide(w); /* tylko polska strona, niemiecka byłaby odpowiedzią */
+    <div class="card slide" id="wybbox"><p class="muted">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p><p class="prompt ${rev?'':gender(w.de)}">${esc(rev?w.pl:w.de)}</p>${znasz(w)}
+    <div class="opts ${opcje.every(o=>o.length<=13)?'kr':''}">${opcje.map(o=>`<button class="btn" data-o="${esc(o)}"${rev?' lang="de"':''}>${esc(o)}</button>`).join('')}</div><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button></div>${cofnij()}`;
+    podpiecie(w); readSide(w);
+    const check=b=>{
+      if($('#dunno').disabled) return; $('#dunno').disabled=true; $('#dunno').hidden=true;
+      $$('#wybbox [data-o]').forEach(x=>{ x.disabled=true; if(x.dataset.o===dobra) x.classList.add('right'); });
+      const ok=b?.dataset.o===dobra; if(b&&!ok) b.classList.add('wrong');
+      const fb=poOdpowiedzi(w,{state:ok, g:ok?2:0, pkt:PKT_FORMY.wybor, html:ok?'':slowkoHTML(w)+`<p>${esc(w.pl)}</p>`});
+      if(ok&&S.odrazu!==false) odRazu(fb,900,()=>nastepne(w,2,PKT_FORMY.wybor));
+    };
+    $$('#wybbox [data-o]').forEach(b=>press(b,()=>check(b))); $('#dunno').onclick=()=>check();
+  };
+  /* wspólne dla form z polem: karta #writebox, blady przycisk, „Nie wiem”, Enter.
+     ocen(odpowiedź) daje {state,g,pkt,html} albo {syn}: synonim, prosimy o właściwe słowo (raz) */
+  const zPolem=(w,tresc,pole,ocen)=>{
+    view.innerHTML=glowa()+`
+    <div class="card slide" id="writebox">${tresc}
+    ${pole}<div class="row exact"><button class="btn primary blady" id="go">Sprawdź</button></div><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><p class="note" id="syn" role="status"></p></div>${cofnij()}`;
+    podpiecie(w);
     const t=$('#ti'); t.focus(); let pytany=false;
+    const blok=b=>$('#go').disabled=$('#dunno').disabled=t.disabled=b;
     const check=val=>{
-      if($('#go').disabled) return; $('#go').disabled=$('#dunno').disabled=t.disabled=true;
-      const {state,article}=judgeWord(val,w), syn=!state&&!pytany&&synonim(val,w);
-      if(syn){ pytany=true; $('#go').disabled=$('#dunno').disabled=t.disabled=false; $('#syn').innerHTML=synonimHTML(syn,w); t.value=''; t.focus(); return; }
-      if(article){ (S.artq ||= {})[w.id]=1; save(); }
-      emit('answer',!!state);
-      panelFb({state, html:`<p><b class="${gender(w.de)}">${esc(w.de)}</b> ${say(w.de)}</p>${state===true?malaNota(val,[w.de,w.de.replace(/^sich /,'')]):''}${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`,
-        onNext:()=>{ undo=null; mark(w,state?2:0,PKT.pisanie); i++; shown=false; draw(); }});
+      if($('#go').disabled) return; blok(true);
+      const o=ocen(val,pytany);
+      if(o.syn){ pytany=true; blok(false); $('#syn').innerHTML=synonimHTML(o.syn,w); t.value=''; t.focus(); return; }
+      poOdpowiedzi(w,o);
     };
     $('#go').onclick=()=>{ if(t.value.trim()) check(t.value); else t.focus(); }; $('#dunno').onclick=()=>check(''); $('#dunno').onmousedown=e=>e.preventDefault();
     t.oninput=()=>{ const p=!t.value.trim(); $('#go').classList.toggle('blady',p); $('#dunno').hidden=!p; };
     t.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); if(t.value.trim()) check(t.value); } };
+  };
+  const INPUT='<input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de">';
+  const write=w=>{
+    zPolem(w,`<p class="muted">Napisz po niemiecku${/^(der|die|das) /.test(w.de)?', z rodzajnikiem':''}</p><p class="prompt">${esc(w.pl)}</p>${znasz(w)}`,INPUT,(val,pytany)=>{
+      const {state,article}=judgeWord(val,w), syn=!state&&!pytany&&synonim(val,w);
+      if(syn) return {syn};
+      if(article){ (S.artq ||= {})[w.id]=1; save(); }
+      return {state, g:state?2:0, pkt:PKT_FORMY.pisanie, html:slowkoHTML(w)+`${state===true?malaNota(val,[w.de,w.de.replace(/^sich /,'')]):''}${article?'<p class="note">Zły lub brakujący rodzajnik. Słówko trafi do ćwiczenia rodzajników.</p>':''}${w.ex?`<p>${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}`};
+    });
+    if(rev) readSide(w); /* tylko polska strona, niemiecka byłaby odpowiedzią */
+  };
+  const luka=w=>{
+    const {przed,odp,po}=lukaZ(w), cale=przed+odp+po;
+    zPolem(w,`<p class="muted">Uzupełnij lukę po niemiecku</p><p class="prompt" lang="de">${esc(przed)}<span class="gap">_____</span>${esc(po)}</p><p class="muted">${esc(w.expl)}<br>Szukane: ${esc(w.pl)}</p>${znasz(w)}`,INPUT,(val,pytany)=>{
+      /* słówko z rodzajnikiem lub „sich”, choć w zdaniu już są, to dobra odpowiedź; dobre słówko w złej formie liczy się jak „Trudne” */
+      const gole=w.de.replace(/^(der|die|das|sich) /,''), state=judge(val,[odp,...(norm(gole)===norm(odp)?[w.de]:[])]);
+      const forma=!state&&!!judge(val,[w.de,gole]), syn=!state&&!forma&&!pytany&&synonim(val,w);
+      if(syn) return {syn};
+      return {state:forma?'almost':state, g:state?2:forma?1:0, pkt:PKT_FORMY.luka, html:`${forma?'<p class="note">Dobre słówko, ale w tym zdaniu ma inną formę.</p>':''}<p class="model" lang="de">${tap(cale)} ${say(w.ex)}</p>${slowkoHTML(w)}${state===true?malaNota(val,[odp]):''}`};
+    });
+    if(rev) readSide(w);
+  };
+  const zdanie=w=>{
+    const z=zdanieDoTlum(w); stopSpeak();
+    zPolem(w,`<p class="muted">Napisz całe zdanie po niemiecku</p><p class="prompt">${esc(z.pl)}</p>${znasz(w)}`,
+      '<textarea id="ti" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Całe zdanie po niemiecku"></textarea>',val=>{
+      const mod=zSzykiem([z.de]), ok=judge(val,mod), r=closest(val,mod), m=ok?z.de:r.m;
+      /* szukane słówko jest w odpowiedzi: słówko zna, za resztę zdania nie karzemy */
+      const slowa=s=>' '+norm(tokens(s).join(' '))+' ', jest=!ok&&slowa(val).includes(slowa(z.slowo));
+      return {state:jest?'almost':ok, g:ok?2:jest?1:0, pkt:PKT_FORMY.zdanie, html:(jest?'<p class="note">Słówko dobrze, reszta zdania do poprawy.</p>':'')+
+        (ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>${malaNota(val,mod)}`:modelHTML(r,val,m))+slowkoHTML(w)};
+    });
   };
   const grade=(g,dx)=>{
     const w=q[i], stara=RUCH.kopia($('#flash'));
@@ -119,7 +175,7 @@ const vFiszki=(src='due')=>{
     clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000);
     S.gesty=(S.gesty||0)+1; emit('answer',g>0); mark(w,g); i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
   const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
-  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#piatka')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('#pdalej').click(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });
+  keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#piatka')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('#pdalej').click(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); e.stopImmediatePropagation(); /* cyfra nie może od razu wybrać odpowiedzi na następnej karcie */ grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });
   draw();
 };
 

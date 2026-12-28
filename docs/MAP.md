@@ -34,6 +34,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/4-cwiczenia-listy.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
 | Fiszki (Nie wiem / Trudne / Wiem, pisanie) | `js/views/fiszki.js` `@@FLASHCARDS` |
+| Forma pytania na fiszce według paska (wybór z czterech, luka, fiszka, pisanie, całe zdanie) | `js/formy.js` `@@FORMA-PYTANIA`, ekrany `js/views/fiszki.js` `@@FORMA-EKRAN` |
 | Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/fiszki.js` `@@FLASHCARDS-AUDIO` |
 | Rundy po 10 fiszek, pytanie o powtórkę nieumianych | `js/views/fiszki.js` `@@FLASH-ROUNDS` |
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |

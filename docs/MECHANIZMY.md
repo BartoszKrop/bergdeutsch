@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v130 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v131 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -32,12 +32,15 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`, `rate()` w `js/core.js`).
 
 | Dobra odpowiedź | Punkty |
 |---|---|
-| pisanie słówka | 20 |
+| fiszki: całe zdanie | 24 |
+| fiszki: pisanie słówka | 20 |
 | fiszka „Wiem” | 16 |
-| luka | 8 |
+| fiszki: luka | 12 |
+| fiszki: wybór z czterech | 10 |
+| luka (ćwiczenia) | 8 |
 | fiszka „Trudne” | 6 |
 | słówko w dobrym zdaniu | 4 |
-| wybór z kilku | 3 |
+| wybór z kilku (ćwiczenia) | 3 |
 | pary, sprint | 2 |
 
 - Jednego dnia słówko zyskuje najwyżej 30 pkt.
@@ -47,7 +50,7 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`, `rate()` w `js/core.js`).
 - Porcja powtórek (10, 20, 40 albo wszystko): najpierw mocno zaległe, z krótkim paskiem i świeżymi błędami.
 - Losowanie do ćwiczeń: szansa maleje z paskiem (poniżej 25 pkt pełna, od 80 pkt 5%); ćwiczone dziś 4 razy rzadziej.
 - W zadaniu najpierw do 3 własnych słówek, których jeszcze w zadaniach nie było, i do połowy z pomylonym rodzajnikiem; resztę dobiera pasek.
-- Po 3 ocenach „Wiem” fiszka przechodzi w tryb pisania (można wyłączyć).
+- Fiszki pytają w formie zależnej od paska (tabela w „Fiszki”). Pole `stage` (po 3 ocenach „Wiem”) zostaje w statystykach, o formie nie decyduje.
 - „Znane” w statystykach: odstęp co najmniej 7 dni.
 
 ## Fiszki
@@ -55,6 +58,24 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`, `rate()` w `js/core.js`).
 - Nowe słówka najpierw 5 do przeczytania, potem pytania o nie.
 - Nowe: domyślnie 10; do 7 z 10 to własne, reszta przeplatana z talii według ważności.
 - Ocenę można cofnąć przez 3 sekundy. „Powtórz te” po sesji nie zmienia terminów.
+
+### Forma pytania (`js/formy.js`)
+Od najłatwiejszej: wybór, luka, fiszka, pisanie.
+
+| Pasek | Forma | Punkty |
+|---|---|---|
+| nowe lub poniżej 10 | wybór z czterech (klawisze 1–4, „Nie wiem”) | 10 |
+| 10–24 | luka w zdaniu z przykładu, pod nią tłumaczenie zdania i szukane słowo po polsku | 12 |
+| 25–64 | fiszka | 16 („Trudne” 6) |
+| od 65 | pisanie słówka | 20 |
+| od 80, co druga odpowiedź, bez świeżych błędów | całe zdanie po niemiecku (przykład ma 3–9 słów) | 24 |
+
+- Każdy błąd z rzędu cofa o jedną formę, najniżej do wyboru.
+- Bez przykładu z dokładnie jedną luką i tłumaczeniem zamiast luki jest fiszka; bez 3 błędnych odpowiedzi zamiast wyboru też.
+- Błędne odpowiedzi w wyborze: z tego samego stosu, najpierw ta sama talia i część mowy; nigdy o wspólnym znaczeniu.
+- W luce: rodzajnik lub „sich” dopisane do słówka nie szkodzi, a dobre słówko w złej formie liczy się jak „Trudne”.
+- W całym zdaniu: dobre szukane słowo przy błędach w reszcie liczy się jak „Trudne” (bez kary).
+- „Bez pisania, same fiszki” w menu „…” wyłącza wszystkie formy poza fiszką; „powtórz te” po sesji to zawsze fiszki.
 
 ## Ocena wpisanej odpowiedzi
 - `judge()` (`js/exercise.js`) daje: dobrze, prawie (zaliczone) albo źle.
