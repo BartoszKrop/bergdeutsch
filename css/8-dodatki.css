@@ -150,6 +150,14 @@ body #umlbar button{flex:none;width:52px;font-size:1.3rem;font-weight:600}
 #pop.dymek #pn:empty{display:none}#pop.dymek .dwiecej{display:none}#pop.dymek.wiecej .dwiecej{display:block}#pwiecej{min-height:32px;font-size:.86rem}
 
 .btn.primary.blady{opacity:.45}.dwa{display:flex;justify-content:center;gap:8px;margin-top:2px}.dwa[hidden]{display:none}.niewiem{display:block;margin:0;min-height:44px;padding:0 16px;color:var(--mut)}
+/* @@CSS-PODPOWIEDZ: podpowiedź pod pytaniem: przycisk, litera, zdanie z luką */
+.podp{text-align:center;color:var(--mut)}
+.podp p{margin:4px 0}
+.podp .lit{font-size:1.5rem;color:var(--ink,inherit)}
+.podp #podp{min-height:44px;padding:0 16px}
+/* na fiszce przy dolnej krawędzi: stuknięcie w środek karty ma ją odwracać, a słówko nie może skakać */
+#flash:has(.podp){position:relative}.flash .podp{position:absolute;left:18px;right:18px;bottom:10px}
+#writebox .podp{text-align:left}#writebox .podp #podp{padding:0}
 .koncowka u{text-decoration-thickness:3px;text-underline-offset:4px;background:color-mix(in srgb,var(--warm) 22%,transparent)}
 /* @@CSS-MORF: złe słowo gaśnie i kurczy się, dobre wchodzi na jego miejsce */
 .morf s{color:var(--bad);text-decoration-thickness:2px;opacity:.55;font-size:.8em}.morf b{color:var(--ok);background:var(--okbg);border-radius:6px;padding:0 3px}.morf.ord b{color:var(--ink);background:color-mix(in srgb,var(--warm) 25%,transparent)}

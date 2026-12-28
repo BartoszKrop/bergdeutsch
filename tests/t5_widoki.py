@@ -19,7 +19,7 @@ def ocena_umlaut_i_synonim(new):
     app.js("S.srs={}; {const w=WORDS.find(w=>w.de==='das Portemonnaie'); S.srs[w.id]={ivl:3,ease:2.4,reps:3,lapses:0,ok:3,stage:1,p:70,pi:3,due:1};} save(); go('fiszki/due')")
     app.page.wait_for_selector('#writebox'); app.page.fill('#ti', 'der Geldbeutel'); app.click('#go')
     assert app.page.locator('#fb.fb-almost').count() == 1 and 'chodziło o das Portemonnaie' in app.text('#fb'); app.click('#next')
-    assert app.js("(c=>[c.lapses,c.p,c.due>Date.now()&&c.due<Date.now()+2*DAY])(Object.values(S.srs)[0])") == [0, 70, True]
+    assert app.js("(c=>[c.lapses,Math.round(pasekZ(c)),c.due>Date.now()&&c.due<Date.now()+2*DAY])(Object.values(S.srs)[0])") == [0, 70, True]
     # synonim spoza talii, ze słownika w apce
     assert app.js("PACZKA_GOTOWA()") is True
     s = lambda v, de: app.js(f"synonim({json.dumps(v)},allWords().find(w=>w.de==={json.dumps(de)}))?.de||null")

@@ -1,41 +1,42 @@
 'use strict';
-/* @@PASEK-SLOWKA: jak dobrze znasz słówko, 0–100 (pole p karty w S.srs). Od paska zależy odstęp powtórek i to, jak często słówko wpada do ćwiczeń.
-   Zysk zależy od trudności zadania (PKT), strata jest procentowa i rośnie z każdym błędem z rzędu (c.z).
-   c.pi = odstęp, przy którym zapisano p: gdy się nie zgadza (stary zapis, inne urządzenie, test na start), pasek liczy się z odstępu. */
-const PKT={pisanie:20,fiszka:16,luka:8,trudne:6,zdanie:4,wybor:3,pary:2}, PKT_DZIEN=30, STRATA=.2, PASEK_B=1.049;
-/* punkty w fiszkach według formy pytania (js/formy.js) */
-const PKT_FORMY={wybor:10,fiszka:16,luka:12,pisanie:20,zdanie:24};
+/* @@PASEK-SLOWKA: jak dobrze znasz słówko, 0–100. Pasek to trwałość pamięci (s w js/pamiec.js) na skali logarytmicznej: 3 dni to 23, 10 dni 48, 30 dni 71, 120 dni 100.
+   Od niego zależy, jak często słówko wpada do ćwiczeń. Terminy powtórek liczy model pamięci, nie pasek. */
+/* waga odpowiedzi 0–1: ile mówi o pamięci. Wybór z kilku da się zgadnąć, luka ma zdanie do pomocy, reszta jest z głowy. PKT: ćwiczenia obok fiszek, WAGA_FORMY: fiszki */
+const PKT={pisanie:1,luka:.8,zdanie:.3,wybor:.3,pary:.2}, WAGA_FORMY={wybor:.5,luka:.8,fiszka:1,pisanie:1,zdanie:1}, WAGA_POMOCY=.5, PASEK_B=1.049;
 const naPasku=n=>Math.max(0,Math.min(100,n));
-const pasekZ=c=>!c?0:typeof c.p==='number'&&c.pi===c.ivl?naPasku(c.p):c.ivl<1?8:naPasku(Math.max(12,Math.log(c.ivl)/Math.log(PASEK_B)));
+const pasekZ=c=>{ if(!c) return 0; const s=pamiecZ(c).s; return s<1?8:naPasku(Math.max(12,Math.log(s)/Math.log(PASEK_B))); };
 const znaPkt=id=>Math.round(pasekZ(S.srs[id]));
-/* dni do powtórki: 16 pkt to 2 dni, 48 to 10, 80 to 46, 100 to 120; pierwsza dobra odpowiedź po błędzie wraca szybciej */
-const odstep=(p,poBledzie)=>Math.max(1,Math.min(120,Math.pow(PASEK_B,p)*(poBledzie?.35:1)));
-/* jednego dnia najwyżej PKT_DZIEN punktów: wkuwanie w kółko nie udaje znajomości */
-function dolicz(c,n){ const d=today(), byl=c.dd===d?c.dn||0:0, ile=Math.max(0,Math.min(n,PKT_DZIEN-byl)); c.p=naPasku(pasekZ(c)+ile); c.dd=d; c.dn=byl+ile; }
-function odejmij(c,waga=1){ c.z=(c.z||0)+1; c.p=pasekZ(c)*(1-Math.min(.6,STRATA*c.z)*waga); if(c.dd!==today()){ c.dd=today(); c.dn=0; } }
-/* ćwiczenie obok fiszek: rusza pasek słówka, które już jest w nauce; błąd waży połowę i ściąga powtórkę najpóźniej na jutro */
-function punkt(id,ok,ile=PKT.wybor){
-  const c=S.srs[id]; if(!c) return;
-  if(ok) dolicz(c,ile); else { odejmij(c,.5); c.due=Math.min(c.due,new Date().setHours(3,0,0,0)+DAY); }
-  c.pi=c.ivl; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); save();
+const nowaKarta=()=>({ivl:0,ease:2.4,reps:0,lapses:0});
+/* termin za tyle dni od chwili t, o 3:00; od 7 dni ±10%, żeby słówka z jednego dnia nie wracały wszystkie naraz */
+const termin=(dni,t=Date.now())=>{ let n=Math.round(dni); if(n>=7) n=Math.round(n*(.9+Math.random()*.2)); return new Date(t).setHours(3,0,0,0)+n*DAY; };
+const zapiszKarte=(id,c)=>{ S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); };
+/* ćwiczenie obok fiszek: rusza słówko, które już jest w nauce, w części równej wadze. Dobra odpowiedź może odsunąć powtórkę, błąd waży połowę i ściąga ją najpóźniej na jutro.
+   Ćwiczenie w kółko jednego dnia prawie nic nie daje: model widzi, że od poprzedniego razu nie minął czas. */
+function punkt(id,ok,waga=PKT.wybor){
+  const c=S.srs[id]; if(!c) return; const bylo=pamiecZ(c).o;
+  zapamietajOdp(c,ok?2:0,ok?waga:.5);
+  if(ok){ c.o=bylo+(c.o-bylo)*waga; if(c.ivl>=1){ const dni=odstepZ(c.s), due=termin(dni,c.o); if(due>c.due){ c.due=due; c.ivl=dni; } } }
+  else { c.z=(c.z||0)+1; c.due=Math.min(c.due,new Date().setHours(3,0,0,0)+DAY); }
+  c.si=c.ivl; zapiszKarte(id,c); save();
 }
-/* „Wiem” obok „Nie wiem”: pominięcie słówka, które jest oczywiste albo zbędne. Pasek skacze do ZNAM, więc wraca po ok. półtora miesiąca,
-   a przy kolejnym pominięciu jeszcze później. Nie liczy się do celu dnia ani punktów. */
-const ZNAM=80;
+/* @@ZNAM-JUZ: „Wiem” obok „Nie wiem”: pominięcie słówka, które jest oczywiste albo zbędne. Apka nie wierzy na słowo: wraca po ok. tygodniu do napisania
+   i dopiero potem znika na dłużej. Kolejne pominięcie liczy się jak pół dobrej odpowiedzi. Bez celu dnia i punktów. */
 function znamJuz(id){
-  const c=S.srs[id]||{ivl:0,ease:2.4,reps:0,lapses:0,p:0,pi:0}, p=pasekZ(c);
-  c.p=p<ZNAM?ZNAM:naPasku(p+10); c.z=0; c.ivl=c.pi=odstep(c.p); c.reps++; c.due=new Date().setHours(3,0,0,0)+Math.round(c.ivl*(.9+Math.random()*.2))*DAY;
-  S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); save(); emit('rated',id,2);
+  const c=S.srs[id]||nowaKarta(), m=c.reps||c.ivl?pamiecZ(c):{s:0}, latwe=PAM.start(4);
+  if(m.s<latwe.s){ const byla=!!c.reps, dni=byla?Math.max(0,nrDnia(Date.now())-nrDnia(m.o)):0; c.s=latwe.s; c.d=byla?m.d:latwe.d; c.o=Date.now(); delete c.p; delete c.pi; dopiszHistorie(c,'nauka',false,3,dni); }
+  else dopiszHistorie(c,'nauka',false,3,zapamietajOdp(c,2,.5).dni);
+  c.z=0; c.f=Math.max(c.f??0,3); c.ivl=c.si=odstepZ(c.s); c.reps++; c.due=termin(c.ivl);
+  zapiszKarte(id,c); save(); emit('rated',id,2);
 }
 /* synonim zamiast szukanego słówka: pasek bez zmian, powtórka jutro */
 function jutro(id){
-  const c=S.srs[id]||{ivl:0,ease:2.4,reps:0,lapses:0,p:0,pi:0}; c.reps++; c.due=new Date().setHours(3,0,0,0)+DAY;
-  S.srs[id]=c; blizniaki(BY_ID[id]).forEach(x=>S.srs[x.id]={...c}); save(); emit('rated',id,1);
+  const c=S.srs[id]||nowaKarta(); c.reps++; c.due=new Date().setHours(3,0,0,0)+DAY;
+  zapiszKarte(id,c); save(); emit('rated',id,1);
 }
 /* całe zdanie dobrze: po trochu dla każdego słówka z nauki, które w nim było */
 function punktyZdania(de){ const ids=new Set((String(de).match(/[A-Za-zÄÖÜäöüß]+/g)||[]).map(f=>lookup(f)?.id).filter(id=>id&&S.srs[id])); ids.forEach(id=>punkt(id,true,PKT.zdanie)); }
 /* szansa, że słówko z nauki wpadnie do ćwiczenia: im pełniejszy pasek, tym rzadziej; dziś już było = cztery razy rzadziej */
-const szansa=w=>{ const c=S.srs[w.id], p=pasekZ(c); return (p<25?1:p<40?.6:p<60?.3:p<80?.12:.05)*(c?.dd===today()?.25:1); };
+const szansa=w=>{ const c=S.srs[w.id], p=pasekZ(c); return (p<25?1:p<40?.6:p<60?.3:p<80?.12:.05)*(c&&nrDnia(pamiecZ(c).o)===nrDnia(Date.now())?.25:1); };
 /* losowa kolejność z wagami */
 const wazone=(l,f=szansa)=>l.map(w=>[Math.pow(Math.random(),1/Math.max(.001,f(w))),w]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
 /* n słówek do ćwiczenia: ile znanych, zależy od tego, ile z nich naprawdę wymaga powtórki; reszta nowe */

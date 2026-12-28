@@ -341,7 +341,7 @@ def nowy_wyglad(new):
         app.go('fiszki/due'); app.click('#pokaz'); assert P.locator('.grades .btn').count() == 3
         f, g = P.locator('#flash').bounding_box(), P.locator('.grades').bounding_box(); assert f['y'] + f['height'] <= g['y'] + 1, (w, f, g)
     app = new(); P = app.page; app.js("S.bezPisania=true; WORDS.slice(0,3).forEach(w=>S.srs[w.id]={ivl:10,ease:2.4,reps:3,lapses:0,ok:1,due:1}); save()"); app.go('fiszki/due'); app.click('#pokaz'); app.click('[data-g="1"]')
-    k = app.js("Object.values(S.srs).find(c=>c.reps===4)"); assert 12 < k['ivl'] < 15 and k['ok'] == 1 and k['lapses'] == 0, k
+    k = app.js("Object.values(S.srs).find(c=>c.reps===4)"); assert k['ivl'] > 10 and k['h'].startswith('f1') and k['ok'] == 1 and k['lapses'] == 0, k
     app.go('gramatyka'); assert app.js("[...document.querySelectorAll('#ulub a:first-child, #toc a:first-child')].every(a=>a.querySelector('.gprz'))") and 'gehe' in app.text('#toc')
     app.go('ucz'); assert app.js("[...document.querySelectorAll('.menuh')].map(x=>x.textContent)") == ['Słowa', 'Zdania', 'Rozmowa'] and app.text('.menu .ile') == '2'
     app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); app.go('slowka'); assert app.text('.teczki .t1 b') == 'HP'
@@ -437,17 +437,59 @@ def produkcja(new):
 
 
 @scenario
+def model_pamieci(new):
+    """wzory jak w oficjalnym FSRS-6 (liczby z py-fsrs), dopasowanie odstępów do tego, ile się naprawdę pamięta"""
+    app = new()
+    # s, d, dni, ocena -> trwałość, trudność
+    for s, d, dni, g, ns, nd in WZORZEC:
+        x = app.js(f"[PAM.trwalosc({s},{d},{dni},{g}),PAM.trudnosc({d},{g})]")
+        assert abs(x[0] - ns) < 1e-3 * max(1, ns) and abs(x[1] - nd) < 1e-3, (s, d, dni, g, x)
+    assert app.js("PAM.szansa(12,12).toFixed(4)") == '0.9000' and app.js("Math.round(odstepZ(12))") == 12
+    pam = lambda n, o, r: app.js(f"(S.pam={{[today()]:{{n:{n},o:{o},r:{r * n}}}}},mnoznik())")
+    assert pam(10, 2, 90) == 1 and abs(pam(600, 540, 90) - 1) < .001, 'mało danych albo zgodnie z modelem: bez zmian'
+    assert pam(600, 450, 90) == .5 and pam(600, 576, 90) == 2 and .7 < pam(600, 520, 90) < 1 and .75 < pam(40, 30, 90) < 1, 'granice i ostrożność przy małej próbie'
+    assert app.js("(S.pam={'2020-01-01':{n:900,o:100,r:81000}},mnoznik())") == 1, 'stare dni się nie liczą'
+    app.js("S.pam={[today()]:{n:50,o:42,r:4500}}; save()"); app.go('wyniki'); assert '84%' in app.text('#ilepam') and 'krótsze' in app.text('#ilepam')
+    app.js("S.pam={}; save()"); app.go('start'); app.go('wyniki'); assert 'po 20 powtórkach' in app.text('#ilepam')
+
+
+WZORZEC = [
+    [1.529, 1.93, 10, 4, 38.5952, 1.0],
+    [0.89, 1.6, 10, 3, 16.89207, 1.59363],
+    [66.269, 7.89, 1, 3, 67.46988, 7.87734],
+    [2.006, 2.55, 0, 3, 2.01338, 2.54268],
+    [1.324, 9.35, 200, 3, 8.56717, 9.33588],
+    [66.267, 2.74, 3, 3, 75.694, 2.73249],
+    [20.808, 7.59, 3, 1, 1.69094, 9.19308],
+    [89.102, 4.04, 10, 2, 103.78427, 6.0287],
+    [1.037, 5.26, 0, 3, 1.087, 5.24997],
+    [0.332, 3.63, 200, 3, 12.68817, 3.6216],
+    [91.06, 5.58, 10, 4, 126.57798, 4.08827],
+    [17.252, 4.88, 1, 2, 18.99333, 6.58633],
+    [2.426, 8.31, 0, 1, 0.81254, 9.42974],
+    [0.431, 6.64, 3, 4, 6.79157, 5.50247],
+    [34.084, 2.31, 200, 2, 178.94977, 4.88025],
+    [0.493, 9.22, 200, 4, 7.89761, 8.94459]]
+
+
+@scenario
 def pasek_slowka(new):
-    """pasek 0–100: zysk zależny od zadania, strata procentowa rosnąca z każdym błędem z rzędu, znane słówka wpadają rzadziej"""
-    app = new(); app.js("window.K=WORDS[0].id; window.dzien=()=>{S.srs[K].dd='x'}; rate(K,2,true); 0")
-    assert app.js('[znaPkt(K),Math.round(S.srs[K].ivl)]') == [16, 2]
-    app.js("rate(K,2,true);0"); assert app.js('znaPkt(K)') == 30, 'dzienny limit'
-    app.js("Object.assign(S.srs[K],{p:80,pi:S.srs[K].ivl,z:0}); rate(K,0,true); 0"); assert app.js('znaPkt(K)') == 64
-    app.js("rate(K,0,true); 0"); assert app.js('znaPkt(K)') == 38
-    app.js("dzien(); rate(K,2,true); 0"); assert app.js('znaPkt(K)') == 54 and app.js('S.srs[K].z') == 0 and app.js('S.srs[K].ivl') < 6
-    app.js("dzien(); punkt(K,true); 0"); assert app.js('znaPkt(K)') == 57
-    app.js("punkt(K,false); 0"); assert app.js('znaPkt(K)') == 52 and app.js("S.srs[K].due<=Date.now()+DAY+4e7")
+    """pasek 0–100 z trwałości pamięci: rośnie po odstępie, nie od wkuwania; błąd go obniża; znane słówka wpadają rzadziej"""
+    app = new(); app.js("window.K=WORDS[0].id; window.minelo=n=>{const c=S.srs[K]; c.o-=n*DAY; c.due-=n*DAY}; rate(K,2,true); 0")
+    p = lambda: app.js('znaPkt(K)'); assert p() == 17 and app.js('Math.round(S.srs[K].ivl)') == 2
+    app.js("for(let i=0;i<8;i++) rate(K,2,true); 0"); assert p() < 20, 'powtarzanie w kółko jednego dnia'
+    app.js("minelo(2); rate(K,2,true); 0"); po = p(); assert 40 < po < 60 and app.js("[S.pam[today()].n,S.pam[today()].o]") == [1, 1]
+    # ta sama dobra odpowiedź po dłuższej przerwie znaczy więcej
+    assert app.js("(()=>{const ile=n=>{const c={ivl:10,reps:3,lapses:0,s:10,d:4,si:10,o:Date.now()-n*DAY}; zapamietajOdp(c,2,1); return c.s}; return ile(20)>ile(10)&&ile(10)>ile(3)})()")
+    app.js("minelo(10); rate(K,0,true); 0"); assert p() < po * .6 and app.js("[S.srs[K].z,S.srs[K].ivl,S.srs[K].lapses]") == [1, 0, 1]
+    app.js("minelo(1); rate(K,2,true); 0"); assert app.js('S.srs[K].z') == 0 and 1 < app.js('S.srs[K].ivl') < 15
+    # ćwiczenie obok: dobra odpowiedź trochę podnosi i nie przybliża powtórki, błąd ściąga ją na jutro
+    app.js("minelo(3); window.P0=pasekZ(S.srs[K]); window.D0=S.srs[K].due; punkt(K,true); 0"); assert app.js("pasekZ(S.srs[K])>P0&&S.srs[K].due>=D0&&S.srs[K].reps") == app.js("S.srs[K].reps")
+    app.js("window.P0=pasekZ(S.srs[K]); punkt(K,false); 0"); assert app.js("pasekZ(S.srs[K])<P0") and app.js("S.srs[K].due<=Date.now()+DAY+4e7")
     app.js("punkt(WORDS[9].id,true); 0"); assert app.js('!S.srs[WORDS[9].id]')
+    # stara karta (sprzed modelu) zachowuje swój pasek i termin; po odpowiedzi dostaje zapis pamięci i historię
+    app.js("S.srs[K]={ivl:9.9,ease:2.4,reps:4,lapses:1,p:48,pi:9.9,due:Date.now()}; 0"); assert p() == 48 and .85 < app.js("pamietaZ(S.srs[K])") < .95
+    app.js("rate(K,2,true,{forma:'pisanie',pomoc:true}); 0"); k = app.js("S.srs[K]"); assert k['h'] == 'P210' and k['s'] > 9.9 and 'p' not in k, k
     # dobrze znane wpadają do ćwiczeń dużo rzadziej niż świeże; jedno słówko w nauce nie wraca za każdym razem
     ile = app.js("""(()=>{S.srs={}; const l=WORDS.filter(w=>inPile(w)&&w.de&&w.pl).slice(0,40); l.forEach((w,i)=>S.srs[w.id]={ivl:i<20?1:90,ease:2.4,reps:3,lapses:2,due:9e12});
       let s=0,d=0; for(let k=0;k<200;k++) pick('all',()=>true,10).forEach(w=>{const i=l.indexOf(w); if(i>=0) i<20?s++:d++;});
@@ -465,14 +507,15 @@ def wroc_z_cwiczenia(new):
 
 @scenario
 def forma_pytania(new):
-    """forma fiszki zależy od paska: wybór, fiszka, luka, pisanie, całe zdanie; po błędzie łatwiej, „same fiszki” wyłącza"""
+    """forma fiszki rośnie po dobrej odpowiedzi: wybór, luka, fiszka, pisanie, całe zdanie; po błędzie łatwiej, „same fiszki” wyłącza"""
     app = new(save={'rev': True}); P = app.page
     app.js("window.X=allWords().find(w=>inPile(w)&&zdanieDoTlum(w)); 0")
     forma = lambda p, z=0, reps=3: app.js(f"(S.srs[X.id]={{ivl:5,pi:5,p:{p},z:{z},reps:{reps},lapses:0,due:1}}, formaPytania(X))")
     assert app.js("(delete S.srs[X.id], formaPytania(X))") == 'wybor'
-    assert [forma(p) for p in (9, 10, 24, 25, 64, 65, 79)] == ['wybor', 'luka', 'luka', 'fiszka', 'fiszka', 'pisanie', 'pisanie']
+    assert [forma(p) for p in (9, 10, 21, 22, 33, 34, 79)] == ['wybor', 'luka', 'luka', 'fiszka', 'fiszka', 'pisanie', 'pisanie'], 'karty sprzed pola f: z paska'
+    assert [app.js(f"(S.srs[X.id]={{ivl:5,f:{f},reps:3,lapses:0,due:1}}, formaPytania(X))") for f in range(5)] == ['wybor', 'luka', 'fiszka', 'pisanie', 'pisanie']
     assert [forma(84, reps=4), forma(84, reps=3), forma(70, reps=4)] == ['zdanie', 'pisanie', 'pisanie'] and forma(84, reps=4) == forma(84, reps=4)
-    assert [forma(70, z=1), forma(70, z=2), forma(50, z=1), forma(70, z=9), forma(84, z=1, reps=4)] == ['fiszka', 'luka', 'luka', 'wybor', 'fiszka']
+    assert [forma(70, z=1), forma(70, z=2), forma(30, z=1), forma(70, z=9), forma(84, z=1, reps=4)] == ['fiszka', 'luka', 'luka', 'wybor', 'pisanie']
     assert app.js("lukaZ({ex:'[Guten Tag]!',expl:'Dzień dobry!'})===null && lukaZ({ex:'[a] und [b]',expl:'x'})===null && lukaZ({ex:'Ich [gehe].',expl:''})===null && !!lukaZ({ex:'Ich [gehe].',expl:'Idę.'})")
     assert app.js("(S.srs[X.id]={ivl:5,pi:5,p:15,reps:1,lapses:0,due:1}, formaPytania({...X,ex:''}))") == 'fiszka'
     # opcje: cztery różne, z dobrą, bez słówek o tym samym znaczeniu
@@ -484,18 +527,18 @@ def forma_pytania(new):
     assert zle == [], zle
     ekran = lambda p, reps=3: app.js(f"S.srs={{[X.id]:{{ivl:5,pi:5,p:{p},reps:{reps},lapses:0,due:1}}}}; save(); go('start'); go('fiszki/due')") or P.wait_for_timeout(120)
     karta = lambda: app.js("S.srs[X.id]")
-    # wybór: cyfra, 10 punktów, „Nie wiem” to błąd
+    # wybór: cyfra, „Nie wiem” to błąd; dobra odpowiedź przenosi o formę wyżej
     ekran(0); assert P.locator('#wybbox [data-o]').count() == 4 and P.locator('#wybbox .znasz').count() == 1
-    nr = app.js("[...document.querySelectorAll('#wybbox [data-o]')].findIndex(b=>b.dataset.o===X.de)+1"); P.keyboard.press(str(nr)); app.click('#next'); assert karta()['p'] == 10, karta()
+    nr = app.js("[...document.querySelectorAll('#wybbox [data-o]')].findIndex(b=>b.dataset.o===X.de)+1"); P.keyboard.press(str(nr)); app.click('#next'); assert karta()['f'] == 1 and karta()['h'].startswith('w2'), karta()
     ekran(0); app.click('#wybbox #dunno'); assert P.locator('#wybbox .btn.right').count() == 1; app.click('#next'); assert karta()['lapses'] == 1
-    ekran(15); assert P.locator('#writebox .gap').count() == 1; P.fill('#ti', app.js("lukaZ(X).odp")); app.click('#go'); app.click('#next'); assert karta()['p'] == 27, karta()
-    ekran(70); assert P.locator('#writebox input').count() == 1 and P.locator('#writebox .gap').count() == 0; P.fill('#ti', app.js('X.de')); app.click('#go'); app.click('#next'); assert karta()['p'] == 90
-    # całe zdanie: dobre = 24 pkt, dobre słówko i zła reszta = bez kary, samo zło = błąd
+    ekran(15); assert P.locator('#writebox .gap').count() == 1; P.fill('#ti', app.js("lukaZ(X).odp")); app.click('#go'); app.click('#next'); assert karta()['f'] == 2 and karta()['h'].startswith('l2'), karta()
+    ekran(70); assert P.locator('#writebox input').count() == 1 and P.locator('#writebox .gap').count() == 0; P.fill('#ti', app.js('X.de')); app.click('#go'); app.click('#next'); assert karta()['f'] == 4
+    # całe zdanie: dobre słówko i zła reszta = bez kary, samo zło = błąd
     ekran(70 + 10, 4); assert P.locator('#writebox textarea').count() == 1
-    P.fill('#ti', app.js('zdanieDoTlum(X).de')); app.click('#go'); assert 'Dobrze' in app.text('#fb'); app.click('#next'); assert karta()['p'] == 100
+    P.fill('#ti', app.js('zdanieDoTlum(X).de')); app.click('#go'); assert 'Dobrze' in app.text('#fb'); app.click('#next'); assert karta()['f'] == 4 and karta()['h'].startswith('z2')
     ekran(84, 4); P.fill('#ti', 'Blabla ' + app.js('zdanieDoTlum(X).slowo') + ' blabla blabla'); app.click('#go')
     assert 'Słówko dobrze, reszta zdania do poprawy.' in app.text('#fb') and 'Nie tym razem' not in app.text('#fb'); app.click('#next')
-    assert karta()['lapses'] == 0 and karta()['p'] == 90 and karta()['ivl'] > 1 and app.page.locator('#runda').count() == 0, karta()
+    assert karta()['lapses'] == 0 and karta()['h'].startswith('z1') and karta()['ivl'] > 1 and app.page.locator('#runda').count() == 0, karta()
     ekran(84, 4); P.fill('#ti', 'x'); app.click('#go'); app.click('#next'); assert karta()['lapses'] == 1
     # ocena cyfrą na fiszce nie wybiera od razu odpowiedzi na następnej karcie
     app.js("window.Y=allWords().find(w=>inPile(w)&&w.id!==X.id&&w.de&&w.pl); S.srs={[X.id]:{ivl:2,pi:2,p:20,reps:2,lapses:0,due:Date.now()-9e8},[Y.id]:{ivl:0,pi:0,p:0,reps:1,lapses:0,due:1}}; go('start'); go('fiszki/due')"); P.wait_for_timeout(120)
@@ -506,23 +549,63 @@ def forma_pytania(new):
         assert P.locator('#fb').count() == 0 and P.locator('#undo').count() == 1; app.click('#undo'); assert P.locator('#flash.open').count() == 1
     # luka: „der” wpisane razem ze słówkiem jest dobrze, dobre słówko w złej formie bez kary
     app.js("window.STARE=X; window.X=WORDS.find(w=>{ const l=lukaZ(w); return l&&inPile(w)&&/^(der|die|das) /.test(w.de)&&w.de.slice(4)===l.odp; }); 0")
-    ekran(15); P.fill('#ti', app.js('X.de')); app.click('#go'); app.click('#next'); assert karta()['p'] == 27, karta()
+    ekran(15); P.fill('#ti', app.js('X.de')); app.click('#go'); app.click('#next'); assert karta()['h'].startswith('l2'), karta()
     app.js("window.X=WORDS.find(w=>{ const l=lukaZ(w); return l&&inPile(w)&&/^[a-zäöü]+en$/.test(w.de)&&!judge(w.de,[l.odp]); }); 0")
-    ekran(15); P.fill('#ti', app.js('X.de')); app.click('#go'); assert 'inną formę' in app.text('#fb'); app.click('#next'); assert karta()['p'] == 21 and karta()['lapses'] == 0, karta()
+    ekran(15); P.fill('#ti', app.js('X.de')); app.click('#go'); assert 'inną formę' in app.text('#fb'); app.click('#next'); assert karta()['h'].startswith('l1') and karta()['f'] == 1 and karta()['lapses'] == 0, karta()
     app.js("window.X=STARE; 0")
     # pasek bez liczby: procent dopiero po dotknięciu, karta się od tego nie odwraca
     ekran(30); widac = lambda: app.js("getComputedStyle(document.querySelector('.znasz small')).opacity"); assert widac() == '0'
     app.click('.znasz'); P.wait_for_timeout(300); assert widac() == '1' and app.text('.znasz') == '30%' and P.locator('#flash.open').count() == 0
     P.wait_for_timeout(2200); assert widac() == '0'
-    # „Wiem”: pominięcie, pasek 80, bez celu dnia, da się cofnąć; w ćwiczeniu słówko też, bez błędu
+    # „Wiem”: pominięcie, wraca po ok. tygodniu do napisania, bez celu dnia, da się cofnąć; w ćwiczeniu słówko też, bez błędu
     dni = app.js("S.days[today()]||0"); app.js("window.Y=allWords().find(w=>inPile(w)&&w.id!==X.id&&w.de&&w.pl); S.srs={[X.id]:{ivl:0,pi:0,p:0,reps:1,lapses:0,due:1},[Y.id]:{ivl:0,pi:0,p:0,reps:1,lapses:0,due:1}}; go('start'); go('fiszki/due')"); P.wait_for_timeout(120)
-    pkt = lambda: app.js("[X.id,Y.id].map(k=>S.srs[k].p).sort((a,b)=>a-b)")
-    app.click('#wiem'); assert pkt() == [0, 80] and app.js("S.days[today()]||0") == dni and P.locator('#fb').count() == 0; app.click('#undo'); assert pkt() == [0, 0]
-    ekran(70); app.click('#wiem'); assert karta()['p'] == 80 and 35 < karta()['ivl'] < 50 and karta()['lapses'] == 0
+    pkt = lambda: app.js("[X.id,Y.id].map(k=>S.srs[k].f??0).sort((a,b)=>a-b)")
+    app.click('#wiem'); assert pkt() == [0, 3] and app.js("Math.max(...[X.id,Y.id].map(k=>S.srs[k].ivl))") < 9 and app.js("S.days[today()]||0") == dni and P.locator('#fb').count() == 0; app.click('#undo'); assert pkt() == [0, 0]
+    ekran(0); app.click('#wiem'); assert app.js("formaPytania(X)") == 'pisanie'
+    ekran(70); app.click('#wiem'); assert karta()['ivl'] > 25 and karta()['lapses'] == 0
     app.js("S.srs={}; go('start'); go('cwicz/pisz')"); P.wait_for_selector('#ti'); assert P.locator('.dwa button').count() == 2
-    P.locator('.dwa button').last.click(); assert app.js("Object.values(S.srs)[0].p") == 80 and P.locator('.cnt').inner_text().startswith('2 ')
+    P.locator('.dwa button').last.click(); assert app.js("Object.values(S.srs)[0].f") == 3 and P.locator('.cnt').inner_text().startswith('2 ')
     # „same fiszki”
     ekran(0); app.js("document.querySelector('#bezp').click()"); assert P.locator('#flash').count() == 1 and app.js('S.bezPisania')
+
+
+@scenario
+def podpowiedz(new):
+    """podpowiedź: litera (bez rodzajnika), potem zdanie z luką; mniejszy zysk i ta sama forma, bez kary; dwuznaczne polskie słowo ma literę od razu"""
+    app = new(save={'rev': True}); P = app.page
+    app.js("window.X=allWords().find(w=>inPile(w)&&/^der /.test(w.de)&&zdanieDoTlum(w)&&!dwuznaczne(w)); 0"); lit = app.js("X.de[4]")
+    assert app.js("[pierwszaLitera('der Schnee'),pierwszaLitera('sich melden'),pierwszaLitera('auf jeden Fall'),pierwszaLitera('')]") == ['S', 'm', 'a', '']
+    ekran = lambda f, x='X': app.js(f"S.srs={{[{x}.id]:{{ivl:5,si:5,s:5,d:4,o:Date.now()-5*DAY,f:{f},reps:3,lapses:0,due:1}}}}; S.pam={{}}; save(); go('start'); go('fiszki/due')") or P.wait_for_timeout(120)
+    karta = lambda: app.js("S.srs[X.id]"); widac = lambda: app.text('.podp')
+    ekran(2); app.click('#pokaz'); app.click('[data-g="2"]'); bez = karta(); assert bez['f'] == 3 and app.js("S.pam[today()].o") == 1
+    ekran(2); assert widac().strip() == 'Podpowiedź' and P.locator('#flash.open').count() == 0
+    app.click('#podp'); assert f'Zaczyna się na {lit}' in widac() and P.locator('.podp .gap').count() == 0 and P.locator('#flash.open').count() == 0
+    f, g, s = (P.locator(x).bounding_box() for x in ('#flash', '.podp', '.front')); assert g['y'] > f['y'] + f['height'] / 2 + 20 and g['y'] > s['y'] + s['height'] and g['y'] + g['height'] <= f['y'] + f['height'], 'środek karty wolny, podpowiedź w karcie'
+    app.click('#podp'); assert P.locator('.podp .gap').count() == 1 and P.locator('#podp').count() == 0 and app.js("lukaZ(X).odp") not in widac()
+    app.click('#pokaz'); assert P.locator('.podp').count() == 0; app.click('[data-g="2"]'); z = karta()
+    assert z['f'] == 2 and 5 < z['s'] < bez['s'] and z['lapses'] == 0 and z['h'].startswith('F2') and app.js("[S.pam[today()].n,S.pam[today()].o]") == [1, 0], z
+    # luka: sama litera; pisanie: litera nie zabiera tego, co wpisane; po odpowiedzi następna karta zaczyna bez podpowiedzi
+    ekran(1); app.click('#podp'); assert 'Zaczyna się na' in widac() and P.locator('#podp').count() == 0
+    ekran(3); P.fill('#ti', 'der '); app.click('#podp'); assert P.input_value('#ti') == 'der ' and lit in widac()
+    P.fill('#ti', app.js('X.de')); app.click('#go'); app.click('#next'); assert karta()['f'] == 3 and karta()['h'].startswith('P2')
+    # pytanie po niemiecku: pomaga przykład, bez litery
+    app.js("S.rev=false; 0"); ekran(2); app.click('#podp'); assert 'Zaczyna się' not in widac() and P.locator('#podp').count() == 0; app.js("S.rev=true; 0")
+    app.js("window.Z=allWords().find(w=>inPile(w)&&w.de&&w.pl&&dwuznaczne(w)&&lukaZ(w)); 0"); ekran(3, 'Z')
+    assert 'Zaczyna się na' in widac() and app.text('#podp') == 'Jeszcze podpowiedź'
+    P.fill('#ti', app.js('Z.de')); app.click('#go'); app.click('#next'); assert app.js("S.srs[Z.id].f") == 4, 'litera za darmo'
+
+
+@scenario
+def drugi_raz(new):
+    """nowe słówko trafione w wyborze wraca w tej samej rundzie z głowy (luka albo fiszka)"""
+    app = new(save={'rev': True, 'newN': 5}); P = app.page; app.go('fiszki/new'); app.piatka()
+    for _ in range(5):
+        assert P.locator('#wybbox').count() == 1; app.js("(()=>{const pl=document.querySelector('#wybbox .prompt').textContent, b=[...document.querySelectorAll('#wybbox [data-o]')].find(b=>allWords().some(w=>w.pl===pl&&w.de===b.dataset.o)); b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); })()"); app.click('#next')
+    assert P.locator('#wybbox').count() == 0 and P.locator('#writebox .gap, #flash').count() >= 1 and '1 z 5' in app.text('#view')
+    for _ in range(5):
+        if P.locator('#writebox').count(): app.click('#dunno'); app.click('#next')
+        else: P.keyboard.press(' '); P.keyboard.press('3')
+    assert app.js("Object.values(S.srs).length===5&&Object.values(S.srs).every(c=>c.reps===2)")
 
 
 @scenario
@@ -532,7 +615,7 @@ def seria_tlumaczen(new):
     for _ in range(3): app.click('#tnie'); assert P.locator('.fb-bad .model').count() == 1; app.click('[data-ok="0"]')
     assert cnt() == '4 z 8'; pl = app.text('.prompt'); app.go('start'); app.go('tlumacz/mix'); assert cnt() == '4 z 8' and app.text('.prompt') == pl
     P.reload(); P.wait_for_selector('.cnt'); assert cnt() == '4 z 8' and app.text('.prompt') == pl
-    app.js("window.ID=sentencePool().find(s=>s.pl===document.querySelector('.prompt').textContent).id; 0"); app.click('#twiem'); assert app.js("S.srs[ID].p") == 80
+    app.js("window.ID=sentencePool().find(s=>s.pl===document.querySelector('.prompt').textContent).id; 0"); app.click('#twiem'); assert app.js("S.srs[ID].h") == 'n30'
     for _ in range(4): app.click('#twiem')
     assert 'Zaliczone: 5 z 8' in app.text('#view') and P.locator('.missed li').count() == 3 and P.locator('#retry').count() == 1
     app.go('start'); app.go('tlumacz/mix'); assert cnt() == '1 z 8'

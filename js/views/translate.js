@@ -49,7 +49,7 @@ const vTlumacz=(set,dir)=>{
     const g=$('#glosno'); if(g) g.onclick=()=>{ S.glosno=!S.glosno; save(); draw(); };
     if(S.glosno&&g){ $('#inp .odp').remove(); $('#inp').insertAdjacentHTML('afterbegin','<div class="row exact"><button class="btn primary" id="pokazw">Pokaż wzorzec</button></div>'); $('#hint')?.closest('.row').remove();
       $('#pokazw').onclick=()=>{ $('#view .dwa')?.remove(); panelFb({into:'#inp', state:null, html:`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`, buttons:'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Umiałem</button>'});
-        $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr'); rate(s.id,ok?2:0,true); track(1); i++; draw(); }); }; }
+        $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr'); rate(s.id,ok?2:0,true,{forma:'zdanie'}); track(1); i++; draw(); }); }; }
   };
   const check=(s,val,poprawione)=>{
     $('#check').disabled=true; $('#glosno')?.remove(); $('#view .dwa')?.remove();
@@ -70,7 +70,7 @@ const vTlumacz=(set,dir)=>{
         ?'<button class="btn primary" data-ok="0">Muszę powtórzyć</button><button class="btn" data-ok="1">Miałem dobrze</button>'
         :'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr');
-      if(!s.back){ rate(s.id,ok?poprawione?1:2:0,true); if(ok) punktyZdania(best.m); } S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val,d:today()}].slice(-60);} if(!ok) S.mistakes.push(s.id); track(1); i++; draw(); });
+      if(!s.back){ rate(s.id,ok?poprawione?1:2:0,true,{forma:'zdanie'}); if(ok) punktyZdania(best.m); } S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val,d:today()}].slice(-60);} if(!ok) S.mistakes.push(s.id); track(1); i++; draw(); });
     $('#fb .btn.primary').focus();
   };
   const checkFree=(s,val)=>{

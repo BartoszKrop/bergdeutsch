@@ -34,7 +34,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/4-cwiczenia-listy.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
 | Fiszki (Nie wiem / Trudne / Wiem, pisanie) | `js/views/fiszki.js` `@@FLASHCARDS` |
-| Forma pytania na fiszce według paska (wybór z czterech, luka, fiszka, pisanie, całe zdanie) | `js/formy.js` `@@FORMA-PYTANIA`, ekrany `js/views/fiszki.js` `@@FORMA-EKRAN` |
+| Forma pytania na fiszce według tego, co już się udało (wybór z czterech, luka, fiszka, pisanie, całe zdanie) | `js/formy.js` `@@FORMA-PYTANIA`, ekrany `js/views/fiszki.js` `@@FORMA-EKRAN` |
 | Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/fiszki.js` `@@FLASHCARDS-AUDIO` |
 | Rundy po 10 fiszek, pytanie o powtórkę nieumianych | `js/views/fiszki.js` `@@FLASH-ROUNDS` |
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |
@@ -129,7 +129,11 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Mikrofon: rozpoznawanie mowy, nagrywanie (`MIK.nagraj`, `zakoncz`, `porzuc`), komunikaty błędów | `js/mikrofon.js` `@@MIKROFON`, `@@SLUCHANIE` (słucha do „Gotowe”, pasek `#mikpas`), `@@NAGRYWANIE`; w Dodaj przycisk `#dmic` |
 | Animacje: ekrany, fiszki, reakcje | `js/ruch.js` `@@RUCH`, `@@CSS-RUCH` |
 | Fiszki linkiem (udostępnij folder, podgląd i dodanie, wklejenie linku) | `js/udostepnij.js` `@@UDOSTEPNIJ`, przyciski w `js/views/words.js` |
-| Pasek słówka 0–100: punkty za zadania, strata za błąd, odstępy, losowanie do ćwiczeń | `js/pasek.js` `@@PASEK-SLOWKA`, `rate()` w `js/core.js`, `pick()` w `js/more.js` |
+| Model pamięci FSRS-6: trwałość, trudność, terminy, historia odpowiedzi | `js/pamiec.js` `@@PAMIEC`, `rate()` w `js/core.js` |
+| Dopasowanie odstępów do osoby, „Ile pamiętasz przy powtórce” | `js/pamiec.js` `@@DOPASOWANIE`, `js/wyniki.js` `@@ILE-PAMIETASZ` |
+| Podpowiedź na fiszce, w luce i przy pisaniu (litera, zdanie z luką) | `js/formy.js` `@@PODPOWIEDZ`, `js/views/fiszki.js` `@@PODPOWIEDZ-EKRAN`, `@@CSS-PODPOWIEDZ` |
+| Nowe słówka drugi raz w tej samej rundzie | `js/views/fiszki.js` `@@DRUGI-RAZ` |
+| Pasek słówka 0–100, wagi odpowiedzi, ćwiczenia obok fiszek, „Wiem”, losowanie do ćwiczeń | `js/pasek.js` `@@PASEK-SLOWKA`, `@@ZNAM-JUZ`, `pick()` w `js/more.js` |
 | Przełącznik Normal/Business w lewym górnym rogu | `index.html` `#msw`, `js/nav.js` `@@TRYB`, `css/8-dodatki.css` `@@CSS-TRYB` |
 | Nawigacja, zakładki (`TABS_BY`; „Dodaj” na środku w obu trybach, „Mów” w „Ucz się”) | `js/nav.js`, `@@NAV-DODAJ` w `css/7-gramatyka-listy.css`, `@@EGZAMIN` w `js/biznes-start.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |
