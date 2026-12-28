@@ -443,3 +443,21 @@ def razem_zestaw(new):
     assert b.page.locator('a[href="#/razem/nowy/pojedynek"]').count() == 1 and b.page.locator('a[href="#/razem/nowy/zestaw"]').count() == 0
     for x in (a, b): x.go('sghstart')
     a.page.wait_for_timeout(2700)
+
+
+@scenario
+def egzamin_testowy(new):
+    """egzamin samemu: bez bazy i zaproszeń, własna ocena; „Rozwiąż z kimś” przenosi zadania, odpowiedzi i szkice do pokoju"""
+    baza = Baza(); a, b = dwoje(new, baza, mode='sgh'); a.js("S.sghLv='lic';save()"); P = a.page
+    a.go('sghstart'); a.click('a[href="#/razem/egzamin"]'); a.click('#elos'); P.wait_for_selector('#rzkims'); assert not baza.pokoje and P.locator('.kodp').count() == 0 and P.locator('.rstan').count() == 3
+    a.go('razem/SAM/1'); P.fill('#draft', 'Sehr geehrte Damen und Herren, wir haben eine Frage.'); a.click('#roddaj'); P.wait_for_selector('[data-s]')
+    n = P.locator('[data-s]').count(); P.locator('[data-s]').first.check(); a.go('razem/SAM/2'); P.fill('#draft', 'Mein Szkic')
+    a.go('razem/egzamin'); assert 'oddane 1 z 3' in a.text('#view'); a.js('CHMURA.sync()'); P.wait_for_timeout(700); P.reload(); P.wait_for_timeout(300); a.go('razem/SAM'); assert f'{round(100/n)}%' in a.text('.rstan >> nth=1')
+    z = a.js('RAZEM.P.dane.z'); a.click('#rzkims'); P.wait_for_selector('.kodp'); kod = a.text('.kodp'); P.wait_for_timeout(500)
+    assert baza.pokoje[kod]['dane']['z'] == z and 'Sehr geehrte' in baza.pokoje[kod]['gracze']['a']['z1']['t'] and a.js("localStorage.getItem('bergdeutsch.egzamin.a')") is None
+    a.go(f'razem/{kod}/2'); assert P.input_value('#draft') == 'Mein Szkic'
+    b.go(f'razem/{kod}/1'); b.page.wait_for_selector('#draft'); assert 'Sehr geehrte' not in b.text('#view'); b.page.fill('#draft', 'Guten Tag, ich möchte etwas fragen.'); b.click('#roddaj'); b.page.wait_for_selector('[data-ocen]'); assert 'Sehr geehrte' in b.text('#view') and b.page.locator('[data-s]').count() == 0
+    # cały egzamin samemu do wyniku i następny
+    a.go('razem/nowy/zestaw'); a.click('[data-k=luki]'); a.click('#rsam'); P.wait_for_selector('.rstan'); assert P.locator('.rstan').count() == 1
+    a.go('razem/SAM/0'); P.fill('#draft', 'Meiner Meinung nach ist das wichtig.'); a.click('#roddaj'); P.wait_for_selector('[data-s]'); [c.check() for c in P.locator('[data-s]').all()]
+    a.go('razem/SAM'); assert '100%' in a.text('.board'); a.click('#rrew'); P.wait_for_timeout(200); assert 'jeszcze nie' in a.text('.rstan')

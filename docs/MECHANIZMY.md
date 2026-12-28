@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v132 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v133 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -125,6 +125,7 @@ Od najłatwiejszej: wybór, luka, fiszka, pisanie.
 - Folder fiszek można wysłać linkiem; cały zestaw siedzi w adresie.
 
 ## Razem przez internet
+- Egzamin testowy (Business): „Losuj egzamin” daje luki, pismo i temat ustny do zrobienia samemu. Jest zapisany tylko w telefonie, działa bez internetu i nikogo nie zaprasza; teksty ocenia się samemu z listy kontrolnej. „Rozwiąż z kimś” zamienia go w pokój z tymi samymi zadaniami i dotychczasowymi odpowiedziami.
 - Pokój z czteroliterowym kodem, do 8 osób, stan w Supabase (`docs/supabase.sql`).
 - Apka pyta o zmiany co 1 s (bomba i „kto pierwszy” co 0,6 s, zestaw i kategorie co 2,5 s), w tle wcale.
 - Gry: pojedynek i jego warianty, bomba, tabu, kategorie. Zestaw zadań: cudzą odpowiedź widać po oddaniu swojej, potem wzajemna ocena.
