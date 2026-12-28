@@ -15,7 +15,17 @@ const RAZEM=(()=>{
     const c=czeka()[w.id]; if(c) w.gracze[ja]={n:imie(),...w.gracze[ja],...c}; P=w; return true;
   }
   /* zapis własnego stanu: najpierw u siebie, potem w bazie; bez sieci czeka i idzie przy następnym odświeżeniu */
-  function stan(o){ if(!P) return Promise.resolve(); P.gracze[ja]={n:imie(),...P.gracze[ja],...o}; const c=czeka(); c[P.id]={...c[P.id],...o}; zapiszCz(c); return wyslij(P.id); }
+  /* @@SOLO: egzamin testowy robiony samemu to „pokój” tylko w telefonie (#/razem/SAM): bez bazy, sieci i zaproszeń. zKims() zakłada z niego prawdziwy pokój
+     z tymi samymi zadaniami, odpowiedziami i szkicami */
+  const SOLO='SAM', SL='bergdeutsch.egzamin.'+ja, solo=()=>readJSON(SL,null), zapiszSolo=x=>{ try{ x?localStorage.setItem(SL,JSON.stringify(x)):localStorage.removeItem(SL); }catch(e){} };
+  const szkice=id=>P.dane.z.map((z,i)=>`bergdeutsch.szkic.${ja}.${id}.${i}`);
+  function sam(dane){ zapiszSolo({id:SOLO,typ:'zestaw',autor:ja,dane,gracze:{[ja]:{n:imie()}},rev:1}); P=solo(); szkice(SOLO).forEach(k=>localStorage.removeItem(k)); P=null; go('razem/'+SOLO); }
+  async function zKims(b){
+    if(!CHMURA.kod) return bezChmury(); const x=P, id=await nowy('zestaw',x.dane,b); if(!id) return;
+    const c=czeka(); c[id]=x.gracze[ja]; zapiszCz(c); const na=szkice(id); szkice(SOLO).forEach((k,i)=>{ const v=localStorage.getItem(k); if(v!==null){ localStorage.setItem(na[i],v); localStorage.removeItem(k); } });
+    zapiszSolo(null); P=null; go('razem/'+id);
+  }
+  function stan(o){ if(!P) return Promise.resolve(); if(P.id===SOLO){ P.gracze[ja]={...P.gracze[ja],...o}; zapiszSolo(P); return Promise.resolve(); } P.gracze[ja]={n:imie(),...P.gracze[ja],...o}; const c=czeka(); c[P.id]={...c[P.id],...o}; zapiszCz(c); return wyslij(P.id); }
   function wyslij(id){
     if(wysyla) return wysyla.then(()=>czeka()[id]?wyslij(id):null);
     const co=czeka()[id]; if(!co) return Promise.resolve();
@@ -40,6 +50,7 @@ const RAZEM=(()=>{
   const bezChmury=()=>{ view.innerHTML=head('Razem','Wspólna gra i zadania przez internet.',wroc())+'<section class="card"><p>Najpierw połącz to urządzenie wspólnym kodem. Potem każdy gra na swoim telefonie.</p><a class="btn primary wide" href="#/wiecej">Ustawienia: Kilka urządzeń</a></section>'; };
   async function pokoj(id,rest){
     const my=++tok; id=id.toUpperCase(); rysuj=null;
+    if(id===SOLO){ P=solo(); if(!P) return location.replace('#/razem/egzamin'); rysuj=EKRAN.zestaw(rest)||null; return; }
     if(P?.id!==id){
       P=null; view.innerHTML=head('Razem','','razem')+'<p class="muted center">Łączę…</p>';
       try{ const w=await rpc('pokoj_czytaj',{pokoj:id,znana:0}); if(my!==tok||!tu(id)) return; if(w.brak) return nieMa(); przyjmij(w); }
@@ -74,22 +85,25 @@ const RAZEM=(()=>{
   /* bilans pojedynków z każdą osobą, tylko gry we dwoje */
   function bilans(l){ const b={}; l.filter(x=>x.typ==='pojedynek'&&wMoim(x)&&gotowy(x)&&Object.keys(x.gracze).length===2).forEach(x=>{ const [id,o]=Object.entries(x.gracze).find(([k])=>k!==ja), m=x.gracze[ja], r=b[id]||=[o.n,0,0]; if(m.pkt>o.pkt) r[1]++; else if(m.pkt<o.pkt) r[2]++; }); return Object.values(b); }
   const lista=async()=>await rpc('pokoje_lista',{profil:ja})||[];
-  /* @@RAZEM-LISTA: w trybie codziennym wszystko razem; w biznesowym „Egzamin we dwoje” (razem/egzamin: same zestawy) i osobno gry (z „Ucz się”) */
+  /* @@RAZEM-LISTA: w trybie codziennym wszystko razem; w biznesowym „Egzamin testowy” (razem/egzamin: sam albo z kimś) i osobno gry (z „Ucz się”) */
   const wroc=()=>S.mode==='sgh'?'ucz':'gry';
   function start(egz){
     P=null; const my=++tok, sgh=S.mode==='sgh', tu_=x=>egz?x.typ==='zestaw':!sgh||x.typ!=='zestaw';
-    const kodf=`<form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div>`;
-    view.innerHTML=egz?head('Egzamin we dwoje','Oboje dostajecie te same zadania. Każdy robi je u siebie, potem sprawdzacie się nawzajem.','sghstart')+`<a class="btn primary wide" href="#/razem/nowy/zestaw">Nowy wspólny egzamin</a>`+kodf
+    const moj_=egz&&solo(), ile=moj_?moj_.dane.z.filter((z,i)=>moj_.gracze[ja]['z'+i]).length:0, wToku=moj_&&ile<moj_.dane.z.length;
+    const kodf=!CHMURA.kod?'':`<form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div>`;
+    view.innerHTML=egz?head('Egzamin testowy','Rozwiązujesz sam albo z kimś, na tych samych zadaniach.','sghstart')+(moj_?`<div class="list"><a class="tile" href="#/razem/${SOLO}">${tileIcon('#/proba')}<div><h3>${wToku?'Wróć do egzaminu':'Ostatni egzamin'}</h3><p>${esc(moj_.dane.tytul)} · oddane ${ile} z ${moj_.dane.z.length}</p></div></a></div>`:'')+`<button type="button" class="btn ${wToku?'':'primary'} wide" id="elos">Losuj egzamin</button><p class="center"><a href="#/razem/nowy/zestaw">Wybiorę zadania</a></p>`+(kodf?'<h2 class="sec">Z kimś</h2>'+kodf:'')
       :head(sgh?'Gry wspólne':'Razem','Każdy na swoim telefonie, w tym samym czasie albo gdy ma chwilę.',wroc())+
       `<div class="list"><a class="tile" href="#/razem/nowy/pojedynek">${tileIcon('#/pojedynek')}<div><h3>Pojedynek na słówka</h3><p>Te same pytania, liczy się też szybkość</p></div></a>${sgh?'':`
       <a class="tile" href="#/razem/nowy/zestaw">${tileIcon('#/proba')}<div><h3>Zestaw zadań</h3><p>Robicie to samo, potem sprawdzacie się nawzajem</p></div></a>`}</div>
       ${kodf}<h2 class="sec">Więcej gier</h2><div class="list">${WIECEJ.map(([g,i,n,o])=>`<a class="tile" href="#/razem/nowy/${g}">${tileIcon('#/'+i)}<div><h3>${n}</h3><p>${o}</p></div></a>`).join('')}</div>`;
+    const el=$('#elos'); if(el) el.onclick=()=>{ if(wToku&&ile&&!confirm('Masz niedokończony egzamin. Zastąpić go nowym?')) return; EKRAN.losuj(); };
+    if(!CHMURA.kod) return;
     $('#rkod').onsubmit=e=>{ e.preventDefault(); const k=e.target.k.value.trim().toUpperCase(); /^[A-Z]{4}$/.test(k)?go('razem/'+k):toast('Kod ma cztery litery.'); };
     lista().then(w=>{ if(my!==tok||!$('#rlista')) return; const l=w.filter(tu_), cz=(t,x)=>x.length?`<h2 class="sec">${t}</h2><div class="list">${x.map(wiersz).join('')}</div>`:'', m=l.filter(wMoim), b=bilans(l);
       $('#rlista').innerHTML=cz('Zaproszenia',l.filter(x=>obcy(x)&&!gotowy(x)))+cz('W trakcie',m.filter(x=>!gotowy(x)))+(b.length?`<h2 class="sec">Bilans pojedynków</h2><table class="board">${b.map(([n,w,p])=>`<tr><td>${esc(n)}</td><td>Ty ${w} : ${p} ${esc(n)}</td></tr>`).join('')}</table>`:'')+cz('Zakończone',m.filter(gotowy).slice(0,12)); },
       e=>{ if(my===tok&&$('#rlista')) $('#rlista').innerHTML=`<p class="note">${esc(CHMURA.tekst(e))}</p>`; });
   }
-  ROUTES.razem=(id,...rest)=>!ME?null:!CHMURA.kod?bezChmury():!id||id==='egzamin'?start(!!id&&S.mode==='sgh'):id==='nowy'?(tok++,P=null,EKRAN['nowy-'+rest[0]]||start)():pokoj(id,rest);
+  ROUTES.razem=(id,...rest)=>!ME?null:!CHMURA.kod&&!(id===SOLO||S.mode==='sgh'&&(id==='egzamin'||id==='nowy'&&rest[0]==='zestaw'))?bezChmury():!id||id==='egzamin'?start(!!id&&S.mode==='sgh'):id==='nowy'?(tok++,P=null,EKRAN['nowy-'+rest[0]]||start)():pokoj(id,rest);
   on('route',n=>{ if(n!=='razem') tok++; });
   /* @@RAZEM-ZAPROSZENIA: świeże zaproszenie znajomego na górze startu; pytanie do bazy co pół minuty, tylko gdy start jest na ekranie */
   let spr=0, zapr=[];
@@ -100,5 +114,5 @@ const RAZEM=(()=>{
   const sprawdz=ile=>{ if(!naStarcie()||document.hidden) return; pokaz(); if(Date.now()-spr<ile) return; spr=Date.now();
     lista().then(l=>{ zapr=l.filter(x=>obcy(x)&&x.autor!==ja&&!gotowy(x)); pokaz(); },()=>{}); };
   on('routed',()=>sprawdz(1e4)); setInterval(()=>sprawdz(25e3),3e4); document.addEventListener('visibilitychange',()=>sprawdz(1e4));
-  return {EKRAN,rpc,nowy,stan,moj,inni,gracze,teraz,zapros,pasekSieci,ja,wejdzDo:id=>{ P=null; go('razem/'+id); },odswiez:()=>rysuj?.(),przyjmij,get P(){ return P; }};
+  return {EKRAN,SOLO,sam,zKims,rpc,nowy,stan,moj,inni,gracze,teraz,zapros,pasekSieci,ja,wejdzDo:id=>{ P=null; go('razem/'+id); },odswiez:()=>rysuj?.(),przyjmij,get P(){ return P; }};
 })();

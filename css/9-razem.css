@@ -24,3 +24,5 @@
 .rlog{list-style:none;padding:0;margin:12px 0;max-height:34vh;overflow:auto}.rlog li{padding:6px 0;border-top:1px solid var(--line)}.rlog .opis{font-weight:700}
 .rkat .mini{margin-left:6px}
 .rkoniec{pointer-events:none}
+
+.zkims{margin:18px 0}.zkims p{margin:8px 0 0}#rsam+#rnowy{margin-top:10px}
