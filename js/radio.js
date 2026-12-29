@@ -14,7 +14,7 @@
   const czas=ms=>{ const n=Math.round(ms/1e3); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' min'; };
   function czytaj(j){
     return (j?.results||[]).filter(x=>x.kind==='podcast-episode'&&x.trackTimeMillis>=OD*1e3&&x.trackTimeMillis<=DO*1e3).map(x=>{ const d=new Date(x.releaseDate);
-      return {src:https(x.episodeUrl),t:goly(x.trackName),o:goly(x.description||x.shortDescription),min:czas(x.trackTimeMillis),kiedy:+d||0,d:isNaN(d)?'':d.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}),id:x.episodeGuid||x.trackId||x.trackName}; })
+      return {src:https(x.episodeUrl),t:goly(x.trackName),o:goly(x.description||x.shortDescription),min:czas(x.trackTimeMillis),sek:x.trackTimeMillis/1e3,kiedy:+d||0,d:isNaN(d)?'':d.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}),id:x.episodeGuid||x.trackId||x.trackName}; })
       .filter(x=>x.src&&x.t);
   }
   /* API odpowiada skryptem (JSONP), więc uruchamiamy go w odizolowanej ramce bez dostępu do apki; wraca sam tekst JSON */
@@ -45,20 +45,20 @@
     leicht:['Was ist passiert?','Wer kommt in der Nachricht vor?','Nennen Sie zwei Einzelheiten, die Sie verstanden haben.','Welches Wort war neu für Sie, und was bedeutet es wohl?']};
   const zrodlo='<p class="muted">Źródło: Deutschlandfunk, © Deutschlandradio. Potrzebny internet.</p>', tyl=()=>S.mode==='sgh'?'slucha':'mow';
   const klucz=x=>String(x.id).slice(-80), znane=x=>(S.radio||[]).includes(klucz(x));
-  /* okres egzaminacyjny: miesiące, w których nadano nagrania z egzaminów (E.recFiles.data). Liczony po kole roku:
-     zaczyna się po najdłuższej przerwie, więc październik–kwiecień, a nie styczeń–październik */
-  const MIES=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
-  function okres(dzis=new Date()){
-    const m=[...new Set(window.EXAM.recFiles.map(f=>+f.data.slice(5,7)-1))].sort((a,b)=>a-b);
-    const przerwa=i=>(m[i]-m[(i+m.length-1)%m.length]+12)%12||12;
-    const i=m.reduce((best,_,j)=>przerwa(j)>przerwa(best)?j:best,0), od=m[i], koniec=m[(i+m.length-1)%m.length], ile=(koniec-od+12)%12+1;
-    const rok=dzis.getFullYear()-(dzis.getMonth()<od?1:0), start=new Date(rok,od,1), stop=new Date(rok,od+ile,1);
-    return {trwa:dzis<stop, start:+start, stop:+stop, nazwa:MIES[od]+'–'+MIES[koniec]};
+  /* potencjalne egzaminy: szansa 0–100. Najważniejsza data (styczeń i luty, najlepiej ich przełom), potem długość (najlepiej 3 min).
+     Styczeń i luty dostają 60–80 punktów za datę, inne miesiące mniej niż 40, długość dodaje do 20: więc zima zawsze wygrywa */
+  function szansa(a){
+    const d=new Date(a.kiedy), przelom=m=>Math.abs(d-new Date(d.getFullYear()+m,1,1))/864e5, ile=Math.min(przelom(0),przelom(1));
+    const data=d.getMonth()<2?60+20*Math.max(0,1-ile/31):40*Math.max(0,1-ile/183);
+    return data+20*Math.max(0,1-Math.abs(a.sek-180)/60);
   }
+  const stopien=a=>{ const m=new Date(a.kiedy).getMonth(); return m<2?'★ duża szansa':m===2||m===11?'średnia szansa':'mała szansa'; };
+  let wgDaty=false;
   async function radio(kid='wszystko',nr){
     const tu=location.hash; let l=[];
-    const sgh=S.mode==='sgh', egz=kid==='egzamin', o=okres();
-    const gora=()=>head(egz?'★ Potencjalne egzaminy':sgh?'Trening słuchanki':'Radio',egz?`Audycje nadane w okresie ${o.nazwa}, z którego są nagrania z egzaminów.`:sgh?'Potencjalne słuchanki: Deutschlandfunk, to samo radio co w nagraniach z egzaminów. Od 2 do 4 minut.':'Krótkie audycje Deutschlandfunk, od 2 do 4 minut.',tyl())+
+    const sgh=S.mode==='sgh', egz=kid==='egzamin';
+    const gora=()=>head(egz?'★ Potencjalne egzaminy':sgh?'Trening słuchanki':'Radio',egz?'Szansa zależy najpierw od daty (styczeń i luty, najlepiej przełom), potem od długości (najlepiej 3 min).':sgh?'Potencjalne słuchanki: Deutschlandfunk, to samo radio co w nagraniach z egzaminów. Od 2 do 4 minut.':'Krótkie audycje Deutschlandfunk, od 2 do 4 minut.',tyl())+
+      (l.length&&egz?`<div class="foldery">${[['Według szansy',false],['Od najnowszych',true]].map(([n,w],i)=>`<button type="button" class="mini ${w===wgDaty?'on':''}" data-sort="${i}">${n}</button>`).join('')}</div>`:'')+
       (l.length&&!egz?`<div class="foldery">${[{id:'wszystko',n:'Wszystko'},...KANALY.filter(k=>l.some(x=>x.k===k.id))].map(x=>`<a href="#/radio/${x.id}" class="mini ${x.id===kid?'on':''}">${x.n}</a>`).join('')}</div>`:'');
     if(!MEM) view.innerHTML=gora()+'<p class="muted">Pobieram listę audycji…</p>';
     try{ l=await pobierz(); }catch(e){ if(location.hash!==tu) return;
@@ -66,10 +66,11 @@
       $('#znow').onclick=()=>radio(kid,nr); return; }
     if(location.hash!==tu) return;
     if(!egz&&!l.some(x=>x.k===kid)) kid='wszystko';
-    /* potencjalne egzaminy: wszystko z bieżącego okresu, bez limitu POKAZ */
-    const m=egz?(o.trwa?l.filter(x=>x.kiedy>=o.start&&x.kiedy<o.stop):[]):l.filter(x=>kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
-    if(!m.length){ view.innerHTML=gora()+`<p class="note">${o.trwa?'Nie ma jeszcze audycji z tego okresu.':'Okres egzaminacyjny jeszcze się nie zaczął.'}</p>`+zrodlo; return; }
-    view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([znane(a)?'odsłuchane':'',kid==='wszystko'||egz?a.kn:'',a.d,a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
+    /* l jest już od najnowszych; potencjalne egzaminy bez limitu POKAZ */
+    const m=egz?(wgDaty?l:[...l].sort((a,b)=>szansa(b)-szansa(a))):l.filter(x=>kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
+    const dzien=a=>egz?new Date(a.kiedy).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):a.d;
+    view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([egz?stopien(a):'',znane(a)?'odsłuchane':'',kid==='wszystko'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
+    $$('[data-sort]').forEach(b=>b.onclick=()=>{ wgDaty=b.dataset.sort==='1'; radio(kid); });
   }
   function audycja(kid,x){
     view.innerHTML=head(esc(x.t),esc([x.d,x.min].filter(Boolean).join(' · ')),'radio/'+kid)+
@@ -84,5 +85,5 @@
     $('#pk').onclick=()=>copy(`Sprawdź moje odpowiedzi do audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij. Opis audycji: ${x.o}\n\n`+PYTANIA[x.k].map((q,i)=>`${i+1}. ${q}\n${$$('[data-q]')[i].value}`).join('\n\n'));
     $('#ok').onclick=()=>{ if(!znane(x)){ S.radio=[...(S.radio||[]),klucz(x)].slice(-200); save(); track(5); } go('radio/'+kid); };
   }
-  ROUTES.radio=radio; window.RADIO={czytaj,KANALY,okres};
+  ROUTES.radio=radio; window.RADIO={czytaj,KANALY,szansa};
 })();

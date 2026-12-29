@@ -69,7 +69,7 @@ async function recView(lv,id){
     view.innerHTML=head('Nagrania z egzaminów','Nazwy jak w plikach od lektorki. Możesz dodać własne mp3, zostaną tylko na tym urządzeniu.',b)+
       `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
       grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),'<em class="tag real">Z materiałów</em> '+esc(f.opis+' · nadane '+dzien(f.data)))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title))).join(''))+
-      `<p class="muted">Nagrania z egzaminów nadano w okresie ${RADIO.okres().nazwa}, najwięcej w lutym.</p>`+
+      `<p class="muted">Większość nagrań z egzaminów nadano w styczniu i lutym, pozostałe w marcu, kwietniu i październiku.</p>`+
       '<p class="muted">'+esc(E.recSource)+'</p>';
     $('#file').onchange=async e=>{ for(const f of e.target.files) await idbDo('readwrite',s=>s.add({name:f.name,blob:f,preset:presetFor(f.name)}));
       toast('Dodano: '+e.target.files.length); recView(lv); };

@@ -337,16 +337,14 @@ def klawiatura_i_radio(new):
     app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/prasa'); app.page.wait_for_selector('#znow')
 @scenario
 def potencjalne_egzaminy(new):
-    """okres z dat nagrań (po kole roku), kafelek z gwiazdką w Słuchaniu i lista tylko z bieżącego okresu"""
+    """szansa: styczeń i luty przed resztą, przełom i 3 min najwyżej; kafelek z gwiazdką i dwa sortowania"""
     app = new(); app.go('start'); app.js("S.mode='sgh'; save()")
-    o = app.js("(()=>{const f=d=>{const x=RADIO.okres(new Date(d)); return [x.nazwa,x.trwa,new Date(x.start).getFullYear()]}; return [f('2026-12-29T12:00'),f('2027-04-30T12:00'),f('2027-05-01T12:00'),f('2027-10-01T12:00')]})()")
-    assert o == [['październik–kwiecień',True,2026],['październik–kwiecień',True,2026],['październik–kwiecień',False,2026],['październik–kwiecień',True,2027]], o
-    app.page.clock.set_fixed_time('2026-12-29T12:00:00')
+    s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240],['2026-12-31',180],['2027-03-15',180],['2026-10-15',180]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek}))")
+    assert s[0] > s[1] > s[4] and s[0] > s[2] > s[3] > s[4] > s[5] > s[6], s
     app.go('slucha'); assert 'Trening słuchanki' in app.text('#view') and app.page.locator('#view a[href="#/radio/egzamin"]').count() == 1
-    app.go('radio/egzamin'); app.page.wait_for_selector('#view a.tile'); assert app.page.locator('#view a.tile[href="#/radio/egzamin/0"]').count() == 1
+    app.go('radio/egzamin'); app.page.wait_for_selector('#view a.tile'); assert 'średnia szansa' in app.text('#view a.tile') and '2026' in app.text('#view a.tile')
+    app.click('[data-sort="1"]'); app.page.wait_for_selector('[data-sort="1"].on')
     app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
-    app.page.clock.set_fixed_time('2027-06-15T12:00:00')
-    app.go('slucha'); assert app.page.locator('#view a[href="#/radio/egzamin"]').count() == 0
 
 @scenario
 def uwagi_z_telefonu(new):

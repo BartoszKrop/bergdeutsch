@@ -151,8 +151,9 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 
 ### Trening słuchanki i potencjalne egzaminy (`js/radio.js`)
 - W trybie biznesowym „Radio” nazywa się „Trening słuchanki”; w codziennym zostaje „Radio”.
-- Okres egzaminacyjny to miesiące, w których nadano nagrania z egzaminów (`data` w `E.recFiles`), liczone po kole roku: zaczyna się po najdłuższej przerwie. Teraz: październik–kwiecień.
-- W tym okresie w Słuchaniu jest na dole kafelek „★ Potencjalne egzaminy” (`#/radio/egzamin`): audycje z radia (2–4 min) nadane od początku bieżącego okresu. Poza okresem kafelka nie ma.
+- Na dole Słuchania jest kafelek „★ Potencjalne egzaminy” (`#/radio/egzamin`): wszystkie audycje z radia (2–4 min, bez limitu 60), sortowane „Według szansy” (domyślnie) albo „Od najnowszych”.
+- Szansa (`szansa`, 0–100): data w styczniu lub lutym 60–80 (najwięcej na przełomie), inne miesiące poniżej 40 (im bliżej przełomu, tym więcej), plus do 20 za długość bliską 3 min. Rok się nie liczy.
+- Podpis: styczeń i luty „duża szansa”, grudzień i marzec „średnia”, reszta „mała”.
 - Lista sięga tak daleko, jak katalog (200 ostatnich odcinków programu).
 
 ## Dodawanie słówek i słownik
