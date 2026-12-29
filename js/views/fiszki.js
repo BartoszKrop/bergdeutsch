@@ -39,10 +39,13 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
   const pytaj=()=>{
     const n=zle.length, dal=Math.min(RUNDA,reszta.length); stopSpeak();
     if(S.poRundzie==='od') return powtorz(); if(S.poRundzie==='dalej') return dalej();
-    view.innerHTML=head(powt?'Koniec powtórki':'Koniec rundy','','slowka')+`<section class="card center" id="runda"><p class="prompt">Do powtórki: ${n} z ${ileWRundzie}</p>
-      <p class="muted">Powtórzyć je teraz? Będą w losowej kolejności. I tak są już zapisane jako nieumiane.</p>
-      <button class="btn primary wide" id="rpow">Powtórz ${n===1?'to słówko':'te '+n}</button><button class="btn wide" id="rdal">${dal?`Pomiń, następne ${dal}`:'Pomiń i zakończ'}</button>
-      ${undo.length?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}</section>`;
+    /* @@KONIEC-RUNDY: kreski = karty rundy, pod nimi słówka do powtórki */
+    view.innerHTML=head(powt?'Koniec powtórki':'Koniec rundy','','slowka')+`<section class="card center" id="runda">
+      <div class="rkreski" aria-hidden="true">${Array.from({length:ileWRundzie},(_,k)=>`<i${k<ileWRundzie-n?'':' class="zle"'}></i>`).join('')}</div>
+      <p class="prompt">Do powtórki: ${n} z ${ileWRundzie}</p>
+      <ul class="rlista">${zle.map(w=>`<li><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b><span>${esc(w.pl)}</span></li>`).join('')}</ul>
+      <button class="btn primary wide" id="rpow">Powtórz ${n===1?'to słówko':'te '+n}</button>
+      <div class="dwa"><button type="button" class="linklike" id="rdal">${dal?`Pomiń, następne ${dal}`:'Pomiń i zakończ'}</button>${undo.length?'<button type="button" class="linklike" id="undo">Cofnij ocenę</button>':''}</div></section>`;
     $('#rpow').onclick=powtorz; $('#rdal').onclick=dalej; const u=$('#undo'); if(u) u.onclick=takeBack;
   };
   const undo=[]; /* oceny do cofnięcia w tej rundzie, ostatnia na końcu */
@@ -95,7 +98,7 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
     view.innerHTML=glowa()+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       ${shown?'':`<p class="muted pyt">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p>`}<div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>${shown?'':znasz(w)+pomocHTML(w,'fiszka')}
-      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}${drugieSlowo(w)}${skojHTML(w.id)}
+      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}${drugieSlowo(w)}${synonimyHTML(w)}${skojHTML(w.id)}
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:''}
     </div>
     ${shown?`<div class="grades"><button class="btn g0" data-g="0">Nie wiem<small class="kbd">1 lub ←</small></button><button class="btn trud" data-g="1">Trudne<small class="kbd">2</small></button><button class="btn g2" data-g="2">Wiem<small class="kbd">3 lub →</small></button></div>`:'<div class="exact"><button class="btn primary" id="pokaz">Pokaż odpowiedź<small class="kbd"> spacja</small></button></div>'}`;
@@ -118,7 +121,7 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
   /* odpowiedź na formach innych niż fiszka: ocena zapisuje się przy przejściu dalej */
   const nastepne=(w,g,forma)=>{ undo.length=0; mark(w,g,forma); pomoc=0; i++; shown=false; draw(); };
   const poOdpowiedzi=(w,{state,g,forma,html})=>{ $('#undo')?.remove(); emit('answer',!!g); return panelFb({state, html, onNext:()=>nastepne(w,g,forma)}); };
-  const slowkoHTML=w=>`<p><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b> ${say(w.de)}</p>${skojHTML(w.id)}`;
+  const slowkoHTML=w=>`<p><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b> ${say(w.de)}</p>${synonimyHTML(w)}${skojHTML(w.id)}`;
   /* „Wiem” bez odpowiadania (js/pasek.js znamJuz); w powtórce po rundzie to zwykła dobra odpowiedź */
   const pomin=w=>{ zapamietaj(w); powt?mark(w,2):znamJuz(w.id); pomoc=0; i++; shown=false; draw(); };
   const podpiecie=w=>{ $('#wiem').onclick=()=>pomin(w); $('#wiem').onmousedown=e=>e.preventDefault(); menuDziala(); cofaczDziala(); };

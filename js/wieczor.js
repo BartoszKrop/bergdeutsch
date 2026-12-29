@@ -28,7 +28,7 @@
     view.innerHTML=`<section class="wiecz"><h1 class="sr">Tryb wieczorny</h1>
       <div class="wg"><button type="button" class="wx" id="wyjdz" aria-label="Wyjdź z trybu wieczornego">${icon('M6 6l12 12M18 6L6 18')}</button><span class="wn">${freeMode()?'':`${n} z ${S.goal}`}</span>${cofaczHTML(W.cofki.length)}</div>
       <div class="wk" id="wk" tabindex="0"><div class="wp ${rev?'':gender(w.de)}" lang="${rev?'pl':'de'}">${esc(przod)}</div>
-        ${o?`<div class="wt ${rev?gender(w.de):''}" lang="${rev?'de':'pl'}">${esc(tyl)}</div>${say(w.de)}${w.ex?`<p class="wz" lang="de">${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}${skojHTML(w.id)}`:'<p class="wh">dotknij, żeby odsłonić</p>'}</div>
+        ${o?`<div class="wt ${rev?gender(w.de):''}" lang="${rev?'de':'pl'}">${esc(tyl)}</div>${say(w.de)}${synonimyHTML(w)}${w.ex?`<p class="wz" lang="de">${tap(w.ex.replace(/[\[\]]/g,''))}</p>`:''}${skojHTML(w.id)}`:'<p class="wh">dotknij, żeby odsłonić</p>'}</div>
       ${S.wieczWidzial?'':'<p class="wpom">W prawo wiem, w lewo nie wiem, dotknięcie odsłania odpowiedź.</p>'}
       <div class="wd"><button type="button" data-g="0">Nie wiem</button><button type="button" data-g="2">Wiem</button></div></section>`;
     $('#wyjdz').onclick=wyjdz; $('#undo').onclick=cofnij;

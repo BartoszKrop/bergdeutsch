@@ -724,3 +724,18 @@ def umlaut_w_zdaniu(new):
     assert P.locator('.fb-almost .morf b').inner_text() == 'wüsste' and P.locator('.you .bad').inner_text() == 'wusste' and P.locator('[data-ok="0"]').count() == 0
     app.page.screenshot(path=str(OUT / 'umlaut.png')); app.click('[data-ok="1"]'); assert app.js("S.srs[Z.id].lapses") == 0 and app.text('.cnt') == '2 z 8'
     assert app.js("[judgeZdanie('Er tut so, als wusste er alle',Z.de),judge('wurde',['würde'])]") == [False, False]
+
+
+@scenario
+def synonimy_na_fiszce(new):
+    """na odwróconej fiszce widać synonimy z listy, bez samego słówka"""
+    app = new()
+    assert app.js("synonimyDla({de:'sowieso'})") == ['ohnehin']
+    assert app.js("synonimyDla({de:'die Alm'})") == []
+    assert app.js("synonimyDla({de:'die Firma'})") == ['das Unternehmen', 'der Betrieb']
+    assert app.js("synonimyDla({de:'das Haus',syn:['Gebäude','Haus']})") == ['Gebäude']
+    assert app.js("SYNONIMY.trim().split('\\n').every(l=>l.split(';').length>1)")
+    app.js("vFiszki([WORDS.find(w=>w.de==='sowieso')])"); app.page.wait_for_timeout(100)
+    app.js("S.bezPiatek=true"); app.js("vFiszki([WORDS.find(w=>w.de==='sowieso')])"); app.page.wait_for_timeout(100)
+    if app.page.locator('#pokaz').count():
+        app.click('#pokaz'); assert 'ohnehin' in app.text('.syny')

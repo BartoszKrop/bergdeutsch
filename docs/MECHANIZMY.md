@@ -113,6 +113,8 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Wyjątek: w tłumaczeniu całego zdania sam umlaut nigdy nie jest błędem. Zdanie jest zaliczone, a miejsce zaznaczone na żółto.
 - W prostych zdaniach uznawany jest też inny poprawny szyk.
 - Synonim zamiast szukanego słowa nie jest błędem: żółty panel z właściwym słówkiem, pasek bez zmian, powtórka jutro. Synonimy rozpoznaje po wspólnym polskim znaczeniu w taliach i w słowniku apki.
+- Na odwróconej fiszce (także w trybie wieczornym i po odpowiedzi w innych formach) pod słówkiem stoi „inaczej” i do 3 synonimów. Biorą się z ręcznie sprawdzonej listy `data/synonimy.js` (grupy po `;`) i z synonimów zapisanych przy własnym słówku. Automatycznie po polskim tłumaczeniu ich nie dobieramy, bo to dawało błędy (np. „die Alm” i „die Halle”).
+- Koniec rundy: kreski (ile kart od razu dobrze) i lista słówek do powtórki.
 
 ## Ćwiczenia
 - Wspólna pętla `quizRun` (`js/more.js`): błędne zadanie nie wraca w tej samej rundzie. Na końcu można powtórzyć same błędy albo je pominąć, tak jak w fiszkach i tłumaczeniach; wracają później w zwykłych powtórkach.
