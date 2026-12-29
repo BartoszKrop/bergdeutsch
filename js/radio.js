@@ -56,28 +56,24 @@
     leicht:['Was ist passiert?','Wer kommt in der Nachricht vor?','Nennen Sie zwei Einzelheiten, die Sie verstanden haben.','Welches Wort war neu für Sie, und was bedeutet es wohl?']};
   const zrodlo='<p class="muted">Źródło: Deutschlandfunk, © Deutschlandradio. Potrzebny internet.</p>', tyl=()=>S.mode==='sgh'?'slucha':'mow';
   const klucz=x=>String(x.id).slice(-80), znane=x=>(S.radio||[]).includes(klucz(x));
-  /* potencjalne egzaminy: tylko audycje ze stycznia i lutego roku, w którym jest egzamin (od października liczy się już następny).
-     Szansa: najpierw typ nagrania, na wzór dawnych słuchanek (reportaż na jeden temat, głównie gospodarka i polityka),
-     potem bliskość przełomu stycznia i lutego (do 35) i długość bliska 3 min (do 20). Przeglądy, serie itp. zawsze na końcu */
+  /* potencjalne egzaminy: audycje ze stycznia i lutego roku, w którym jest egzamin (od października liczy się już następny),
+     na jeden temat gospodarczy albo polityczny (komentarz też). Wiadomości, przeglądy, sport, kultura i serie odpadają.
+     Szansa 0–100: bliskość przełomu stycznia i lutego (do 80) i długość bliska 3 min (do 20) */
   const rokEgz=(dzis=new Date())=>dzis.getFullYear()+(dzis.getMonth()>=9?1:0);
   const wSezonie=(a,rok=rokEgz())=>{ const d=new Date(a.kiedy); return d.getFullYear()===rok&&d.getMonth()<2; };
-  const OGOLNE=/nachricht|presseschau|sternzeit|kalenderblatt|das wichtigste|^der tag$|sport|kirche|religion|büch|corso|kultur heute|serie|sonntagsspaziergang/i;
+  const WIELE=/nachricht|presseschau|das wichtigste|^der tag$|sternzeit|kalenderblatt|sport|kirche|religion|büch|corso|kultur|serie|sonntagsspaziergang/i;
   const ODCINEK=/(folge|teil) ?\d|\(\d+ ?\/ ?\d+\)/i;
-  const REPORTAZ=/^deutschlandfunk aktuell|informationen am|europa heute|wirtschaft(?!spresse)|deutschland heute|umwelt und verbraucher|campus/i;
-  const GOSPODARKA=/wirtschaft|handel|zoll|zölle|export|konjunktur|unternehmen|konzern|industrie|inflation|markt|börse|steuer|haushalt|\bEU\b|europa/i;
-  const ogolne=a=>OGOLNE.test(a.prog||'')||ODCINEK.test(a.t||'');
-  const jakNaEgz=a=>!ogolne(a)&&REPORTAZ.test(a.prog||'')&&GOSPODARKA.test(a.t+' '+a.o);
+  const GOSPODARKA=/wirtschaft|handel|zoll|zölle|export|import|konjunktur|wachstum|unternehmen|konzern|industrie|inflation|preis|markt|märkte|börse|finanz|bank|steuer|haushalt|schulden|invest|arbeitslos|arbeitsmarkt|rente|krise|werb|\bEU\b|europa|polit|regierung|minister|wahl|parlament|gesetz|reform|präsident|kanzler|koalition|sanktion|gipfel/i;
+  const pasuje=a=>!WIELE.test(a.prog||'')&&!ODCINEK.test(a.t)&&GOSPODARKA.test(a.t+' '+a.o);
   function szansa(a){
     const d=new Date(a.kiedy), ile=Math.abs(d-new Date(d.getFullYear(),1,1))/864e5;
-    return (ogolne(a)?0:1000)+(REPORTAZ.test(a.prog||'')?30:0)+(GOSPODARKA.test(a.t+' '+a.o)?15:0)-(/kommentar/i.test(a.prog||'')?15:0)+
-      35*Math.max(0,1-ile/32)+20*Math.max(0,1-Math.abs(a.sek-180)/60);
+    return 80*Math.max(0,1-ile/32)+20*Math.max(0,1-Math.abs(a.sek-180)/60);
   }
-  const ocena=a=>ogolne(a)?'raczej nie na egzamin':jakNaEgz(a)?'★ jak na egzaminie':'';
   let wgDaty=false;
   async function radio(kid='wszystko',nr){
     const tu=location.hash; let l=[];
     const sgh=S.mode==='sgh', egz=kid==='egzamin';
-    const gora=()=>head(egz?'★ Potencjalne egzaminy':sgh?'Trening słuchanki':'Radio',egz?`Tylko styczeń i luty ${rokEgz()}. Najwyżej reportaże na jeden temat, jak w dawnych egzaminach.`:sgh?'Potencjalne słuchanki: Deutschlandfunk, to samo radio co w nagraniach z egzaminów. Od 2 do 4 minut.':'Krótkie audycje Deutschlandfunk, od 2 do 4 minut.',tyl())+
+    const gora=()=>head(egz?'★ Potencjalne egzaminy':sgh?'Trening słuchanki':'Radio',egz?`Tylko styczeń i luty ${rokEgz()}. Jeden temat, gospodarka albo polityka.`:sgh?'Potencjalne słuchanki: Deutschlandfunk, to samo radio co w nagraniach z egzaminów. Od 2 do 4 minut.':'Krótkie audycje Deutschlandfunk, od 2 do 4 minut.',tyl())+
       (l.length&&egz?`<div class="foldery">${[['Według szansy',false],['Od najnowszych',true]].map(([n,w],i)=>`<button type="button" class="mini ${w===wgDaty?'on':''}" data-sort="${i}">${n}</button>`).join('')}</div>`:'')+
       (l.length&&!egz?`<div class="foldery">${[{id:'wszystko',n:'Wszystko'},...[...KANALY,{id:'inne',n:'Inne programy'}].filter(k=>l.some(x=>x.k===k.id))].map(x=>`<a href="#/radio/${x.id}" class="mini ${x.id===kid?'on':''}">${x.n}</a>`).join('')}</div>`:'');
     if(!MEM) view.innerHTML=gora()+'<p class="muted">Pobieram listę audycji…</p>';
@@ -86,12 +82,12 @@
       $('#znow').onclick=()=>radio(kid,nr); return; }
     if(location.hash!==tu) return;
     /* bez audycji ze stycznia i lutego: sam tytuł i jedno zdanie */
-    if(egz&&!l.some(a=>wSezonie(a))){ view.innerHTML=head('★ Potencjalne egzaminy','',tyl())+'<p class="note">Jeszcze żadna potencjalna egzaminowa słuchanka nie została wykryta.</p>'; return; }
+    if(egz&&!l.some(a=>wSezonie(a)&&pasuje(a))){ view.innerHTML=head('★ Potencjalne egzaminy','',tyl())+'<p class="note">Jeszcze żadna potencjalna egzaminowa słuchanka nie została wykryta.</p>'; return; }
     if(!egz&&!l.some(x=>x.k===kid)) kid='wszystko';
     /* l jest już od najnowszych; potencjalne egzaminy bez limitu POKAZ */
-    const sezon=egz?l.filter(a=>wSezonie(a)):[], m=egz?(wgDaty?sezon:sezon.sort((a,b)=>szansa(b)-szansa(a))):l.filter(x=>kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
+    const sezon=egz?l.filter(a=>wSezonie(a)&&pasuje(a)):[], m=egz?(wgDaty?sezon:sezon.sort((a,b)=>szansa(b)-szansa(a))):l.filter(x=>kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
     const dzien=a=>egz?new Date(a.kiedy).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):a.d;
-    view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([egz?ocena(a):'',znane(a)?'odsłuchane':'',kid==='wszystko'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
+    view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([znane(a)?'odsłuchane':'',kid==='wszystko'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
     $$('[data-sort]').forEach(b=>b.onclick=()=>{ wgDaty=b.dataset.sort==='1'; radio(kid); });
   }
   function audycja(kid,x){
@@ -107,5 +103,5 @@
     $('#pk').onclick=()=>copy(`Sprawdź moje odpowiedzi do audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij. Opis audycji: ${x.o}\n\n`+PYTANIA[x.k].map((q,i)=>`${i+1}. ${q}\n${$$('[data-q]')[i].value}`).join('\n\n'));
     $('#ok').onclick=()=>{ if(!znane(x)){ S.radio=[...(S.radio||[]),klucz(x)].slice(-200); save(); track(5); } go('radio/'+kid); };
   }
-  ROUTES.radio=radio; window.RADIO={czytaj,KANALY,szansa,rokEgz,wSezonie};
+  ROUTES.radio=radio; window.RADIO={czytaj,KANALY,szansa,pasuje,rokEgz,wSezonie};
 })();

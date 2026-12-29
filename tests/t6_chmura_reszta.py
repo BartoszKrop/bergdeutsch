@@ -341,8 +341,11 @@ def potencjalne_egzaminy(new):
     app = new(); app.go('start'); app.js("S.mode='sgh'; save()")
     s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek,t:'',o:''}))")
     assert s[0] > s[1] > s[2] > s[3], s
-    t = app.js("[['Europa heute','EU-Handel mit China'],['Kommentar','EU-Handel mit China'],['Sternzeit','Der Mond'],['Dlf Doku','Die Wirtschaft (2/6)']].map(([prog,t])=>RADIO.szansa({kiedy:+new Date('2027-02-01T12:00'),sek:180,prog,t,o:''}))")
-    assert t[0] > t[1] > t[2] and t[0] > 1000 > max(t[2], t[3]), t
+    # tytuły dawnych słuchanek przechodzą; wiele tematów, sport, kultura, serie i inne tematy odpadają
+    dawne = app.js("EXAM.recFiles.map(f=>f.title+' '+f.opis).map(t=>RADIO.pasuje({prog:'Europa heute',t,o:''}))")
+    assert sum(dawne) >= 7, dawne
+    p = app.js("[['Kommentar','Streit um Zölle'],['Presseschau','EU'],['Die Nachrichten','EU'],['Sportgespräch','EU'],['Kultur aktuell','EU'],['Dlf Doku','EU (2/6)'],['Kommentar','Mein Garten']].map(([prog,t])=>RADIO.pasuje({prog,t,o:''}))")
+    assert p == [True,False,False,False,False,False,False], p
     w = app.js("['2027-01-01','2027-02-28','2027-03-01','2026-12-31','2026-02-01'].map(d=>RADIO.wSezonie({kiedy:+new Date(d+'T12:00')},2027))")
     assert w == [True, True, False, False, False], w
     assert app.js("['2026-09-30','2026-10-01','2027-06-01'].map(d=>RADIO.rokEgz(new Date(d+'T12:00')))") == [2026, 2027, 2027]
@@ -354,7 +357,7 @@ def potencjalne_egzaminy(new):
     # programy spoza KANALY: ze spisu stacji, z tym samym filtrem długości
     def katalog(r):
         u = r.request.url
-        ep = lambda n, ms: {'kind':'podcast-episode','trackName':n,'collectionName':'Europa heute','releaseDate':'2026-12-28T08:00:00Z','trackTimeMillis':ms,'episodeUrl':'https://example.org/%s.mp3'%n,'episodeGuid':n}
+        ep = lambda n, ms: {'kind':'podcast-episode','trackName':n,'collectionName':'Europa heute','description':'EU','releaseDate':'2026-12-28T08:00:00Z','trackTimeMillis':ms,'episodeUrl':'https://example.org/%s.mp3'%n,'episodeGuid':n}
         w = [{'kind':'podcast','collectionId':112300351}] if 'entity=podcast&' in u else [ep('krotkie',180000), ep('dlugie',1500000)] if 'id=112300351&' in u else []
         r.fulfill(status=200, body='cb(%s)' % json.dumps({'results':w}), content_type='text/javascript')
     app.page.route('https://itunes.apple.com/**', katalog)

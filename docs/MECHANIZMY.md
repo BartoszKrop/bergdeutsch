@@ -152,7 +152,8 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 ### Trening słuchanki i potencjalne egzaminy (`js/radio.js`)
 - W trybie biznesowym „Radio” nazywa się „Trening słuchanki”; w codziennym zostaje „Radio”.
 - Na dole Słuchania jest kafelek „★ Potencjalne egzaminy” (`#/radio/egzamin`): tylko audycje 2–4 min ze stycznia i lutego roku egzaminu (`rokEgz`: od października następny rok), bez limitu 60. Gdy takich nie ma, ekran pokazuje tylko, że żadna jeszcze nie została wykryta.
-- Sortowanie „Według szansy” (domyślnie) albo „Od najnowszych”. Szansa (`szansa`): najpierw typ, jak w dawnych słuchankach (programy reportażowe +30, temat gospodarczy lub europejski +15, komentarz −15), potem do 35 za bliskość przełomu stycznia i lutego i do 20 za długość bliską 3 min. Wiadomości, przeglądy prasy, Sternzeit, sport, kultura, religia i odcinki serii są zawsze na końcu z dopiskiem „raczej nie na egzamin”. Typ jest zgadywany z nazwy programu, tytułu i opisu; nagrania nikt nie analizuje.
+- Sortowanie „Według szansy” (domyślnie) albo „Od najnowszych”. Szansa (`szansa`): do 80 za bliskość przełomu stycznia i lutego, do 20 za długość bliską 3 min.
+- Na listę trafia tylko jeden temat gospodarczy albo polityczny (`pasuje`), komentarze też. Wiadomości, przeglądy prasy, Sternzeit, sport, kultura, religia i odcinki serii odpadają (zostają w Treningu słuchanki). Temat jest zgadywany z nazwy programu, tytułu i opisu; nagrania nikt nie analizuje, więc coś może się prześlizgnąć albo wypaść.
 - Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”.
 - Lista sięga tak daleko, jak katalog: 200 ostatnich odcinków programu z `KANALY`, 100 każdego z pozostałych.
 
