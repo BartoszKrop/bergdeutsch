@@ -8,7 +8,7 @@ const setRating=v=>{ S.rating=Math.max(100,Math.round(v)); S.hist[today()]=S.rat
 
 /* ---------- dźwięk i wibracja (dyskretnie) ---------- */
 let actx;
-function beep(f){ if(!S.sound) return; try{ actx ||= new (window.AudioContext||window.webkitAudioContext)(); actx.resume();
+function beep(f){ if(!S.sound||S.cicho) return; try{ actx ||= new (window.AudioContext||window.webkitAudioContext)(); actx.resume();
   const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime; o.frequency.value=f;
   g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.001,t+.09); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.1); }catch(e){} }
 const buzz=p=>navigator.userActivation?.hasBeenActive!==false && navigator.vibrate?.(p);

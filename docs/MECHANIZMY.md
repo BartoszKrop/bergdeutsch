@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v134 (28.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v135 (29.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -63,7 +63,25 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`) to ta sama trwałość na skal
 - Rundy po 10. Po rundzie można powtórzyć nieumiane; powtórka nie zmienia już zapisanej oceny, dobra tylko przesuwa na jutro.
 - Nowe słówka najpierw 5 do przeczytania, potem pytania o nie. Trafione w wyborze wracają na końcu tej samej rundy, już z głowy (luka albo fiszka).
 - Nowe: domyślnie 10; do 7 z 10 to własne, reszta przeplatana z talii według ważności.
-- Ocenę można cofnąć przez 3 sekundy. „Powtórz te” po sesji nie zmienia terminów.
+- Ocenę można cofnąć do końca rundy, także kilka po kolei; przycisk ↶ stoi zawsze w nagłówku (wygaszony, gdy nie ma czego cofać). „Powtórz te” po sesji nie zmienia terminów.
+- Po ukończeniu nowych jest „Jeszcze 5”. Dzień ukończenia (`S.noweDzien`) zdejmuje etap „Nowe słówka” z treningu.
+
+### Jak się uczyć (`js/jak-sie-uczyc.js`)
+Jeden arkusz: z menu „…” fiszki, ze Słówek i z Ustawień.
+- Zestawy: Pełna nauka (wszystkie formy), Bez pisania (tylko wybór z czterech), Same fiszki (żadna); każdą formę można też włączyć osobno (`S.formy`).
+- Bez dźwięku (`S.cicho`, tylko na tym urządzeniu): nic nie czyta samo, bez sygnałów i bez zadań ze słuchu i mówienia. Przycisk głośnika działa.
+- Pytaj: po polsku, po niemiecku albo na zmianę (losowane raz na słówko). Czytaj na głos: wszystko, tylko niemiecki, nic.
+- Po rundzie: zapytaj o powtórkę, powtórz od razu albo idź dalej. Nowe słówka naraz: 5, 10, 15, 20; pokaz po 5 można wyłączyć.
+
+### Tryb wieczorny (`js/wieczor.js`)
+- Zwykłe fiszki bez końca na ciemnym ekranie: bez piątek, form pytań, rund i timerów. W prawo „Wiem”, w lewo „Nie wiem”, dotknięcie odsłania i czyta.
+- Oceny, cel dnia, seria i punkty jak na zwykłych fiszkach. Pomylone wraca po 4–6 kartach, a ta powtórka nie zmienia pierwszej oceny.
+- Kolejność: zaległe, nowe (jeśli dziś ich nie było), najbliższe powtórki, potem od nowa.
+- Wychodzi się tylko krzyżykiem. Ekran nie gaśnie; po 5 minutach bez dotknięcia może, a sesja czeka.
+- Wejścia: Słówka zawsze, start od 20:00 do 5:00.
+
+### Skojarzenia (`js/skojarzenia.js`)
+- Po 3. pomyłce z rzędu na słówku apka raz proponuje dopisać własne skojarzenie (`S.skoj`). Widać je pod odpowiedzią, można poprawić albo usunąć. W trybie wieczornym nic nie wyskakuje, jest tylko przycisk.
 
 ### Forma pytania (`js/formy.js`)
 Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
@@ -84,19 +102,21 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Błędne odpowiedzi w wyborze: z tego samego stosu, najpierw ta sama talia i część mowy; nigdy o wspólnym znaczeniu.
 - W luce: rodzajnik lub „sich” dopisane do słówka nie szkodzi, a dobre słówko w złej formie liczy się jak „Trudne”.
 - W całym zdaniu: dobre szukane słowo przy błędach w reszcie liczy się jak „Trudne” (bez kary).
-- „Bez pisania, same fiszki” w menu „…” wyłącza wszystkie formy poza fiszką; „powtórz te” po sesji to zawsze fiszki.
+- Wyłączona forma zamienia się w zwykłą fiszkę, a wyłączone całe zdanie w pisanie (gdy włączone). „Powtórz te” po sesji to zawsze fiszki.
 
 ## Ocena wpisanej odpowiedzi
 - `judge()` (`js/exercise.js`) daje: dobrze, prawie (zaliczone) albo źle.
 - Prawie: brak umlautu lub jedna literówka w słowie od 5 liter, z niezmienioną końcówką.
 - Błąd w rodzajniku, zaimku, końcówce albo umlaut zmieniający znaczenie (wurde/würde) to źle.
+- Wyjątek: w tłumaczeniu całego zdania sam umlaut nigdy nie jest błędem. Zdanie jest zaliczone, a miejsce zaznaczone na żółto.
 - W prostych zdaniach uznawany jest też inny poprawny szyk.
 - Synonim zamiast szukanego słowa nie jest błędem: żółty panel z właściwym słówkiem, pasek bez zmian, powtórka jutro. Synonimy rozpoznaje po wspólnym polskim znaczeniu w taliach i w słowniku apki.
 
 ## Ćwiczenia
 - Wspólna pętla `quizRun` (`js/more.js`): błędne zadanie nie wraca w tej samej rundzie. Na końcu można powtórzyć same błędy albo je pominąć, tak jak w fiszkach i tłumaczeniach; wracają później w zwykłych powtórkach.
 - Niedokończona seria czeka do końca dnia: po wyjściu i powrocie jest to samo zadanie i ten sam wynik. Tłumaczenia pamiętają ją także po zamknięciu apki, ćwiczenia do jej zamknięcia. „Zacznij od nowa” jest w menu „…”.
-- W tłumaczeniach „Nie wiem” od razu pokazuje wzorzec, „Wiem” pomija zdanie jako znane.
+- W tłumaczeniach „Nie wiem” od razu pokazuje wzorzec, „Wiem” pomija zdanie jako znane. Pod polem jest jeden rząd: Podpowiedź, Nie wiem, Wiem; „Powiem na głos” i „Zgłoś błąd” są w menu „…”.
+- Po błędzie: poprawne zdanie z zaznaczoną poprawką, odpowiedź z zaznaczonym błędem i rodzaj błędu, każde raz.
 - Poziomy: Prościej (wybór, klocki), Trudniej (wpisywanie), Całe zdanie.
 - Typy w `#/cwicz` (`js/zadania.js`): luki, szyk, rodzajniki, pary, pisanie, czasowniki, odmiana, przypadki, budowanie zdania, kolokacje, wypełniacze.
 - Tłumaczenia: zdania mają własne karty (`s:…`) w tym samym systemie powtórek; mieszanka to własne, zaległe, potknięcia i nowe.
@@ -106,6 +126,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 
 ## Trening dnia
 - Etapy zależą od długości sesji: powtórki (gdy są), nowe słówka, ćwiczenie dnia; od 15 min tłumaczenia, od 20 dialog, od 40 symulacja i mówienie.
+- Nowe słówka zrobione dziś poza treningiem (kafelek na starcie, tryb wieczorny) nie wracają jako etap.
 - Przeżywa zamknięcie apki, ale tylko tego samego dnia. Etap można pominąć.
 - Gdy zaległych powtórek jest ponad 60, nowych słówek jest o połowę mniej.
 

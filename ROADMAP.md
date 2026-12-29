@@ -351,3 +351,13 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 - [ ] T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
 - [x] T4. Rozmówki: ikony tematów jak na innych listach. (2026-12-25: Rozmówki są częścią Sytuacji)
 - [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).
+
+## U. Słówka od nowa (2026-12-29, z uwagami właściciela)
+
+- [x] 2026-12-29 U1. `[sonnet high]` Kafelek „Nowe słówka” na starcie zamiast Gier.
+- [x] 2026-12-29 U2. `[sonnet high]` Formy pytań do włączania osobno.
+- [x] 2026-12-29 U3. `[sonnet high]` Arkusz „Jak się uczyć”, także „Bez dźwięku” (życzenie właściciela).
+- [x] 2026-12-29 U4. `[sonnet high]` Tryb wieczorny: zwykłe fiszki bez końca, oceny i cel dnia normalnie, bez timerów i odkładania na później.
+- [x] 2026-12-29 U5. `[sonnet medium]` Zamiast zmiany przesuwania (właściciel: nie): cofanie w stałym miejscu nagłówka.
+- [x] 2026-12-29 U6. `[sonnet medium]` „Jeszcze 5” i skojarzenia po 3. pomyłce z rzędu; bez liczby powtórek na jutro.
+- [x] 2026-12-29 U7. Tłumaczenia odchudzone (życzenie właściciela): jeden rząd przycisków pod polem, wynik bez powtórzeń, rzadkie opcje w menu „…”.

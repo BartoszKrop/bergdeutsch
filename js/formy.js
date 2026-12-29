@@ -26,11 +26,15 @@ function opcjeWyboru(w,naNiem){
   }
   return opcje.length===4?shuffle(opcje):null;
 }
-/* ten sam stan karty daje zawsze tę samą formę */
+/* formy wybrane w „Jak się uczyć” (S.formy); dawne „same fiszki” (S.bezPisania) to wszystkie wyłączone */
+const FORMY_DO_WYBORU=['wybor','luka','pisanie','zdanie'];
+const formyWlaczone=()=>S.formy||Object.fromEntries(FORMY_DO_WYBORU.map(k=>[k,!S.bezPisania]));
+/* ten sam stan karty daje zawsze tę samą formę; wyłączona forma to zwykła fiszka */
 function formaPytania(w){
-  const c=S.srs[w.id], poziom=poziomFormy(c);
-  if(poziom>3&&c.reps%2===0&&zdanieDoTlum(w)) return 'zdanie';
+  const c=S.srs[w.id], poziom=poziomFormy(c), tak=formyWlaczone();
+  if(poziom>3&&tak.zdanie&&c.reps%2===0&&zdanieDoTlum(w)) return 'zdanie';
   const f=FORMY[Math.min(3,poziom)];
+  if(f!=='fiszka'&&!tak[f]) return 'fiszka';
   if(f==='luka'&&!lukaZ(w)) return 'fiszka';
   if(f==='wybor'&&!opcjeWyboru(w,true)) return 'fiszka';
   return f;

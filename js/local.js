@@ -40,16 +40,20 @@ function speaking(tab='misje',arg){
 ROUTES.namiejscu=speaking;
 
 /* ---------- zgłaszanie błędów w zdaniach ---------- */
-on('routed',name=>{
-  if(!['tlumacz','dialogi','sytuacje','slowka','cwicz','historia'].includes(name)) return;
-  view.insertAdjacentHTML('beforeend','<p class="center report"><button class="linklike" id="report">Zgłoś błąd</button></p>');
+/* w zadaniu z nagłówkiem przycisk siedzi w menu „…”, gdzie indziej na dole ekranu */
+const zglosBlad=()=>{
+  if($('#report')||!['tlumacz','dialogi','sytuacje','slowka','cwicz','historia'].includes(location.hash.slice(2).split('/')[0])) return;
+  const ex=$('#view .ph.exh .exrow');
+  if(ex){ if(!$('.exmenu',ex)) ex.insertAdjacentHTML('beforeend',exMenu('')); $('.exmenu>div',ex).insertAdjacentHTML('beforeend','<button type="button" class="mini" id="report">Zgłoś błąd</button>'); }
+  else view.insertAdjacentHTML('beforeend','<p class="center report"><button class="linklike" id="report">Zgłoś błąd</button></p>');
   $('#report').onclick=()=>{
     const text=[...$$('#view .prompt, #view .model, #view .msg, #view h1')].map(e=>e.textContent.trim()).filter(Boolean).slice(0,8).join(' / ');
     const note=prompt('Co jest nie tak?'); if(note===null) return;
     (S.reports ||= []).push({d:today(),route:location.hash.slice(2),text,note:note.trim()}); save();
     copy(`Sprawdź, czy to jest poprawny niemiecki i dobre tłumaczenie.\nEkran: ${location.hash.slice(2)}\nTreść: ${text}\nUwaga: ${note}`);
   };
-});
+};
+on('routed',zglosBlad); new MutationObserver(()=>{ if($('#view .ph.exh')) zglosBlad(); }).observe(view,{childList:true});
 on('render:settings',()=>{
   const r=S.reports||[]; if(!r.length) return;
   view.insertAdjacentHTML('beforeend',`<section class="card"><h2>Zgłoszone błędy (${r.length})</h2>${r.slice(-10).reverse().map(x=>`<p class="errlog"><small class="muted">${plDate(x.d)}, ${esc(x.route)}</small><br>${esc(x.text)}${x.note?'<br><b>'+esc(x.note)+'</b>':''}</p>`).join('')}<div class="row"><button class="btn" id="rc">Skopiuj wszystkie</button><button class="btn" id="rx">Wyczyść</button></div></section>`);

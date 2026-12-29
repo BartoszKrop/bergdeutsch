@@ -33,6 +33,9 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Zwijane sekcje Ustawień (karty dokładane z różnych plików przez `render:settings`) | `js/views/settings.js` `@@SETTINGS-GROUPS`, `css/4-cwiczenia-listy.css` `@@CSS-SETTINGS` |
 | Rozmiar tekstu (normalny, większy, duży) | `js/plan.js` `applyTheme`, `css/4-cwiczenia-listy.css` `@@CSS-TEXT-SIZE` |
 | Skróty klawiszowe, strzałki | `js/app.js` `@@KEYS-HANDLER`, `@@KEYS-ARROWS` |
+| Arkusz „Jak się uczyć” (formy, dźwięk, kierunek) | `js/jak-sie-uczyc.js` `@@JAK-SIE-UCZYC`, `css/10-slowka.css` `@@CSS-JAK` |
+| Tryb wieczorny (`#/wieczor`) | `js/wieczor.js` `@@WIECZOR`, `@@CSS-WIECZOR` |
+| Własne skojarzenia do słówek | `js/skojarzenia.js` `@@SKOJARZENIA` |
 | Fiszki (Nie wiem / Trudne / Wiem, pisanie) | `js/views/fiszki.js` `@@FLASHCARDS` |
 | Forma pytania na fiszce według tego, co już się udało (wybór z czterech, luka, fiszka, pisanie, całe zdanie) | `js/formy.js` `@@FORMA-PYTANIA`, ekrany `js/views/fiszki.js` `@@FORMA-EKRAN` |
 | Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/fiszki.js` `@@FLASHCARDS-AUDIO` |

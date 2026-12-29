@@ -89,10 +89,11 @@ const vStart=()=>{
   </section>
   <${st.href?`a href="${st.href}"`:'p'} class="status ${st.cls||''}" id="status">${st.raw?st.text:esc(st.text)}</${st.href?'a':'p'}>
   <div class="dolne"><nav class="tiles3" aria-label="Skróty">
+    <a class="tile sec-ucz" id="tnowe" href="#/fiszki/new">${svgIc('cards')}<b>Nowe słówka</b><span>${!newWords().length?'wszystkie poznane':S.noweDzien===today()?'jeszcze '+Math.min(S.newN||10,newWords().length):Math.min(S.newN||10,newWords().length)+' na dziś'}</span></a>
     <a class="tile sec-ucz" href="#/test">${svgIc('timer')}<b>Test dnia</b><span>${test?`${test.a.filter(Boolean).length}/${TESTN} (${test.d>=0?'+':''}${test.d})`:'1 próba'}</span></a>
-    <a class="tile sec-gry" href="#/gry">${svgIc('trophy')}<b>Gry</b><span>solo i 1 na 1</span></a>
     <a class="tile sec-mow" href="#/sytuacje">${svgIc('chat')}<b>Sytuacje</b><span>co powiedzieć</span></a>
   </nav>
+  ${wieczorem()?wieczorWiersz():''}
   ${swoje.length?`<section class="ostatnie"><h2>Ostatnio dodane</h2>${swoje.map(w=>`<a href="#/slowka/my"><b lang="de" class="${gender(w.de)}">${esc(w.de)}</b><span>${esc(w.pl)}</span></a>`).join('')}</section>`:''}</div>
   ${storageOk?'':'<p class="note">Przeglądarka nie pozwala zapisać postępów.</p>'}`;
   document.body.dataset.pora=window.PORA||pora();

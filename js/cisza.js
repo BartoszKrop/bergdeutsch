@@ -7,7 +7,7 @@ const CISZA={
   dzis:k=>S.ciszaDo?.[k]===today(),
   rodzaj:trasa=>CISZA.trasy[String(trasa).split('/')[0]],
 };
-const wolno=k=>!k||S[k]!==false&&!CISZA.dzis(k);
+const wolno=k=>!k||!S.cicho&&S[k]!==false&&!CISZA.dzis(k); /* S.cicho: „Bez dźwięku” z „Jak się uczyć” */
 /* czytanie, o które nikt nie prosił (po odpowiedzi, na nowej karcie); przycisk głośnika działa zawsze */
 const samo=(...a)=>{ if(wolno('sluch')) speak(...a); };
 (()=>{
