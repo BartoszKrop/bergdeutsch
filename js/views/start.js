@@ -84,7 +84,7 @@ const vStart=()=>{
     <div class="arkusz">
       <div class="dzis"><h1>${gotowe?'Dziś zrobione':'Dziś'}</h1><span>${S.days[today()]||0} z ${S.goal}${streak()?`, seria ${ileCzego(streak(),['dzień','dni','dni'])}`:''}</span></div>
       <div class="rusz"><button class="btn primary big" id="start">${SES?'Kontynuuj':gotowe?'Jeszcze raz':'Zaczynamy'}</button>
-      <p class="muted center">${SES?`etap ${SES.i+1}/${SES.steps.length} · <button class="linklike" id="restart">zacznij od nowa</button>`:`ok. ${S.sesLen} min · <a href="#/wiecej" data-sopen="nauka">zmień</a>`}</p></div>
+      <p class="muted center">${SES?`etap ${SES.i+1}/${SES.steps.length} · <button class="linklike" id="sskip">pomiń etap</button><button class="linklike" id="squit">zakończ</button>`:`ok. ${S.sesLen} min · <a href="#/wiecej" data-sopen="nauka">zmień</a>`}</p></div>
     </div>
   </section>
   <${st.href?`a href="${st.href}"`:'p'} class="status ${st.cls||''}" id="status">${st.raw?st.text:esc(st.text)}</${st.href?'a':'p'}>
@@ -102,6 +102,7 @@ const vStart=()=>{
     if(gotowe) $$('.flaga').forEach(x=>RUCH.graj(x,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],600,{delay:900,fill:'backwards'})); }
   ostEtap={n:plan.length,krok};
   $('#start').onclick=()=>SES?resumeSession():startSession(S.sesLen);
-  if(SES) $('#restart').onclick=()=>startSession(S.sesLen);
+  if(SES){ $('#sskip').onclick=()=>{ pominEtap(); if(SES.i+1<SES.steps.length){ SES.i++; SES.k=0; wznow=0; delete SES.nowe; delete SES.fin; keepSession(); vStart(); } else sessionNext(); };
+    $('#squit').onclick=()=>{ endSession(); vStart(); }; }
   emit('render:start');
 };

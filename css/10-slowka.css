@@ -1,13 +1,20 @@
 /* arkusz „Jak się uczyć”, przycisk cofania, skojarzenia i tryb wieczorny */
-/* @@CSS-JAK: zestawy i wybory jako równe przyciski w jednym rzędzie */
-#ark.jak .arkb{max-height:88%}
-.jak h3{font-size:.95rem;margin:18px 0 8px;color:var(--mut)}
-.jak-seg{display:flex;gap:6px}.jak-seg button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;font:inherit;font-size:.9rem;line-height:1.2;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.jak-seg button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);font-weight:700}
-.jak-z{margin-bottom:12px}.jak-z button{min-height:56px}
-.jak .switch{flex-direction:row-reverse;justify-content:space-between;gap:14px;min-height:52px;margin:0;border-bottom:1px solid var(--line)}
-.jak .switch>span{flex:1;font-weight:600}.jak small{display:block;font-weight:400;color:var(--mut);font-size:.84rem}
-.jak p.muted{margin:8px 0 0;font-size:.84rem}
+/* @@CSS-JAK: zwarty arkusz: pola do zaznaczenia, paski wyboru i przełączniki; całość bez przewijania. Pole dotyku większe niż rysunek (::after) */
+.jak h3{font-size:.8rem;font-weight:600;margin:18px 0 4px;color:var(--mut)}
+.jak-seg{display:flex;padding:2px;background:color-mix(in srgb,var(--mut) 15%,transparent);border-radius:9px}
+.jak-seg button{position:relative;flex:1 1 auto;min-width:0;min-height:32px;padding:0 8px;font:inherit;font-size:.84rem;line-height:1.1;color:var(--mut);background:none;border:0;border-radius:7px;cursor:pointer;white-space:nowrap}
+.jak-seg button::after{content:"";position:absolute;inset:-6px 0}
+.jak-seg button[aria-pressed=true]{color:var(--ink);font-weight:700;background:var(--card);box-shadow:0 1px 3px #0003}
+[data-theme=dark] .jak-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 22%,var(--card))}
+.jak .jak-w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0;font-size:.95rem}
+.jak .jak-w .jak-seg{flex:0 0 236px}
+.jak .switch{flex-direction:row-reverse}
+.jak .switch input[type=checkbox]{width:40px;height:24px;flex:0 0 auto;margin:0}.jak .switch input[type=checkbox]::before{width:18px;height:18px}.jak .switch input[type=checkbox]:checked::before{transform:translateX(16px)}
+.jak-pola{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.jak .jak-p{display:flex;align-items:center;gap:9px;min-height:40px;margin:0;font-size:.95rem;cursor:pointer}.jak-p input{width:18px;height:18px;margin:0;flex:0 0 auto;accent-color:var(--acc)}
+[data-theme=dark] .jak-p input{color-scheme:dark}
+@media(max-width:359px){.jak .jak-w{font-size:.88rem;gap:8px}.jak .jak-w .jak-seg{flex-basis:192px}.jak .jak-w .jak-seg button{padding:0 5px;font-size:.78rem}.jak .jak-p{font-size:.86rem;gap:7px}}
+.kropki{font:inherit;font-weight:700;line-height:1;padding:0}
 .wejscia{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
 #view .wejscia .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:48px;padding:6px 8px;font-size:.92rem}.wejscia svg{width:20px;height:20px;flex:0 0 auto}
 .tiles3 b{font-size:.92rem;line-height:1.3}
@@ -36,6 +43,5 @@ body.wieczor main{margin:0;padding:0;max-width:none}
 .fb-inline :is(.you,.why){font-size:.95rem;line-height:1.45;margin:0 0 6px}
 .fb-inline .inne{margin-top:10px;font-size:.95rem;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:959px){body:has(#view .ph.exh) main .fb-row:has([data-ok]) .btn{flex:1 1 0;min-height:var(--btn-h);font-size:1rem}body:has(#view .ph.exh) main .fb-row:has([data-ok]) .btn.primary{flex-basis:0}}
-#ark.opcje .smenu{gap:0}
 /* zaliczone mimo umlautu: poprawka i błąd na żółto */
 .fb-almost .morf b,.fb-almost .you .bad{color:inherit;background:color-mix(in srgb,#d99a00 28%,transparent);text-decoration:none}

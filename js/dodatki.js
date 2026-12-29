@@ -1,5 +1,5 @@
 'use strict';
-/* dodatki z przeglądu 26.12.2026: końcówki rodzajników, „jeszcze minutka”, ostatnie w Ucz się, prognoza w Wynikach, pary słów */
+/* dodatki z przeglądu 26.12.2026: końcówki rodzajników, „jeszcze minutka”, prognoza w Wynikach, pary słów */
 /* @@KONCOWKI: pewne końcówki rodzajników; po odpowiedzi podświetla się końcówka z regułą */
 const KONCOWKI=[[/(ung|heit|keit|schaft|tät|ion)$/,'die'],[/(chen|lein)$/,'das'],[/(ismus|ling)$/,'der']];
 function koncowkaRodzaju(de){
@@ -15,14 +15,6 @@ on('done',(title,msg,back,real)=>{
   const p=rodz>=3?['cwicz/rodzaj','der, die, das',`${rodz} słówek czeka na rodzajnik`]:bledy>=3?['cwicz/pisz','Napisz kilka słówek','pisanie utrwala to, co dziś uciekło']:zal>5?['fiszki/due','Jeszcze kilka powtórek',`czeka ${zal}`]:null;
   if(!p) return; byla_minutka=true;
   $('#view .fin, #view .card')?.insertAdjacentHTML('afterend',`<a class="card minutka" href="#/${p[0]}"><small>Jeszcze minutka?</small><b>${p[1]}</b><span>${p[2]}</span></a>`);
-});
-/* @@OSTATNIE: trzy ostatnio używane ćwiczenia na górze „Ucz się” */
-const OSTATNIE_NAZWY={fiszki:'Fiszki',cwicz:'Ćwiczenia',tlumacz:'Tłumaczenia',dyktando:'Dyktando',liczby:'Liczby',mowienie:'Mówienie',sym:'Symulacja rozmowy',gramatyka:'Gramatyka',dialogi:'Dialog',sluchanie:'Słuchanie',slowka:'Słówka'};
-on('routed',(n,a=[])=>{
-  if(OSTATNIE_NAZWY[n]&&(a.length||/^(dyktando|liczby|mowienie|sym|sluchanie)$/.test(n))){
-    const h='#/'+[n,...a].join('/'), t=($('#view h1')?.textContent||'').trim(), x={h,n:OSTATNIE_NAZWY[n],t:t!==OSTATNIE_NAZWY[n]?t:''};
-    S.ost=[x,...(S.ost||[]).filter(o=>o.n!==x.n)].slice(0,3); save(); }
-  if(n==='ucz'&&S.ost?.length) $('#view .dzialy,#view .menu')?.insertAdjacentHTML('beforebegin',`<section class="ost"><h2 class="osth">Ostatnio</h2><div class="list">${S.ost.map(o=>`<a class="tile" href="${esc(o.h)}"><div><h3>${esc(o.n)}</h3>${o.t?`<p>${esc(o.t)}</p>`:''}</div></a>`).join('')}</div></section>`);
 });
 /* @@PROGNOZA: Wyniki: co ucieka, pasek wiedzy i powtórki na dwa tygodnie */
 function wynikiDodatki(){

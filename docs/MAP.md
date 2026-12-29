@@ -16,7 +16,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Co | Plik / znacznik |
 |---|---|
 | Wymiary i wzorce z przeglądu (pola, przyciski, arkusz, pasek) | `css/8-dodatki.css` `@@CSS-WYMIARY`, `@@CSS-MENU…`, `@@MENU-ARKUSZ` (`js/arkusz.js`) |
-| Końcówki rodzajników, „jeszcze minutka”, ostatnio otwierane, pary synonimów, prognoza i pasmo wiedzy | `js/dodatki.js` `@@KONCOWKI`, `@@MINUTKA`, `@@OSTATNIE`, `@@PARY-SLOW`, `@@PROGNOZA`, `@@PASMO` |
+| Końcówki rodzajników, „jeszcze minutka”, pary synonimów, prognoza i pasmo wiedzy | `js/dodatki.js` `@@KONCOWKI`, `@@MINUTKA`, `@@PARY-SLOW`, `@@PROGNOZA`, `@@PASMO` |
 | Tempa nauki, liczba graczy w grach, wzorce błędów, szukanie, skróty | `js/dodatki2.js` `@@ZESTAWY-TEMPA`, `@@GRY-ILU` |
 | Lista słówek w talii: zasłanianie kolumny, gęste wiersze, od najsłabszych | `js/dodatki3.js` `@@LISTA`, `css/8-dodatki.css` `@@CSS-LISTA` |
 | Nowe słówka piątkami; dyktando z dwiema lukami | `js/views/fiszki.js` `@@PIATKI`, `js/audio.js` `@@DYKTANDO-LUKI` |

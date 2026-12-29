@@ -59,21 +59,14 @@ function sessionNext(){
 }
 on('missed',list=>{ if(SES){ SES.miss=[...(SES.miss||[]),...list].filter((x,i,a)=>a.findIndex(y=>y.de===x.de)===i); keepSession(); } });
 on('done',()=>{
-  if(!SES) return; const w=wEtapie(), r=$('#view .card .row'); if(w){ SES.fin=1; keepSession(); }
-  if(r){ r.innerHTML=`<button class="btn primary" id="snext">${w?(SES.i+1<SES.steps.length?'Następny etap →':'Zakończ trening →'):'Wróć do treningu →'}</button>`; $('#snext').onclick=w?sessionNext:resumeSession; }
+  if(!wEtapie()) return; const r=$('#view .card .row'); SES.fin=1; keepSession();
+  if(r){ r.innerHTML=`<button class="btn primary" id="snext">${SES.i+1<SES.steps.length?'Następny etap →':'Zakończ trening →'}</button>`; $('#snext').onclick=sessionNext; }
 });
+/* pasek treningu tylko na bieżącym etapie bez nagłówka ćwiczenia (dialog, symulacja): tam „pomiń” to droga dalej.
+   W ćwiczeniach i fiszkach treningu nie widać; „pomiń etap” i „zakończ” są na starcie */
+const pominEtap=()=>{ if(!SES.fin) (SES.pom||=[]).push(SES.i); };
 function sessionBar(){
-  $('#sbar')?.remove(); $('#view .exstep')?.remove(); if(!SES || !$('#view .ph')) return;
-  const away=!wEtapie();
-  const ex=$('#view .ph.exh'), n=SES.steps.length;
-  if(ex){ /* w ćwiczeniu z serią nie ma drugiego paska: trening siedzi w menu „…” nagłówka */
-    if(!$('.exmenu',ex)) $('.exrow',ex).insertAdjacentHTML('beforeend',exMenu(''));
-    $('.exmenu>div',ex).insertAdjacentHTML('afterbegin',`<div id="sbar" class="smenu"><small>Trening ${SES.i+1}/${n}: ${SES.steps[SES.i][1]}</small>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="sskip">pomiń etap</button><button class="mini" id="squit">zakończ trening</button></div>`);
-  } else {
-    /* jedna linia także przy 320 px: nazwa etapu, „pomiń”, reszta pod „…” */
-  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span class="sname">${SES.i+1}/${SES.steps.length} ${SES.steps[SES.i][1]}</span><button class="mini" id="sskip">pomiń</button><details class="menu-more"><summary class="mini" aria-label="Więcej opcji treningu">…</summary><div>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="squit">zakończ trening</button></div></details></div>`);
-  }
-  if(away) $('#sback').onclick=resumeSession;
-  $('#sskip').onclick=()=>{ if(!SES.fin) (SES.pom||=[]).push(SES.i); sessionNext(); }; $('#squit').onclick=()=>{ endSession(); $('#sbar').remove(); $('#view .exstep')?.remove();
-    const m=$('#view .exmenu'); if(m&&!ARKUSZ&&!$('div',m).children.length) m.remove(); };
+  $('#sbar')?.remove(); if(!SES||!wEtapie()||!$('#view .ph')||$('#view .ph.exh')) return;
+  view.insertAdjacentHTML('afterbegin',`<div id="sbar" class="sbar"><span class="sname">${SES.i+1}/${SES.steps.length} ${SES.steps[SES.i][1]}</span><button class="mini" id="sskip">pomiń</button></div>`);
+  $('#sskip').onclick=()=>{ pominEtap(); sessionNext(); };
 }

@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v135 (29.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v136 (29.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -67,7 +67,7 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`) to ta sama trwałość na skal
 - Po ukończeniu nowych jest „Jeszcze 5”. Dzień ukończenia (`S.noweDzien`) zdejmuje etap „Nowe słówka” z treningu.
 
 ### Jak się uczyć (`js/jak-sie-uczyc.js`)
-Jeden arkusz: z menu „…” fiszki, ze Słówek i z Ustawień.
+Jeden arkusz: spod „…” na fiszce, ze Słówek i z Ustawień.
 - Zestawy: Pełna nauka (wszystkie formy), Bez pisania (tylko wybór z czterech), Same fiszki (żadna); każdą formę można też włączyć osobno (`S.formy`).
 - Bez dźwięku (`S.cicho`, tylko na tym urządzeniu): nic nie czyta samo, bez sygnałów i bez zadań ze słuchu i mówienia. Przycisk głośnika działa.
 - Pytaj: po polsku, po niemiecku albo na zmianę (losowane raz na słówko). Czytaj na głos: wszystko, tylko niemiecki, nic.
@@ -127,7 +127,8 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 ## Trening dnia
 - Etapy zależą od długości sesji: powtórki (gdy są), nowe słówka, ćwiczenie dnia; od 15 min tłumaczenia, od 20 dialog, od 40 symulacja i mówienie.
 - Nowe słówka zrobione dziś poza treningiem (kafelek na starcie, tryb wieczorny) nie wracają jako etap.
-- Przeżywa zamknięcie apki, ale tylko tego samego dnia. Etap można pominąć.
+- Przeżywa zamknięcie apki, ale tylko tego samego dnia.
+- „Pomiń etap” i „zakończ” są na starcie. W ćwiczeniach i fiszkach treningu nie widać; dialog i symulacja jako etap mają u góry „pomiń”.
 - Gdy zaległych powtórek jest ponad 60, nowych słówek jest o połowę mniej.
 
 ## Cel, seria, ranking
