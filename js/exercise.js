@@ -32,6 +32,9 @@ function judge(val, models){
   return false;
 }
 
+/* całe zdanie: gdy jedyny błąd to umlaut, zaliczone na żółto, także gdy zmienia znaczenie (wusste/wüsste); w pojedynczym słówku i luce zostaje błędem */
+const judgeZdanie=(val,models)=>judge(val,models)||(models.some(m=>bare_(val)===bare_(m))?'almost':false);
+
 /* @@SZYKI: inna poprawna kolejność prostego zdania oznajmującego z zaimkiem jako podmiotem:
    „Heute Abend koche ich für dich.” = „Ich koche heute Abend für dich.” = „Ich koche für dich heute Abend.”
    Zdania z przecinkiem, spójnikiem, pytania i rozkazy zostają bez zmian. */
@@ -75,9 +78,10 @@ function panelFb({state, html='', buttons, onNext, into}){
   return $('#fb');
 }
 
-/* ---------- wzorzec po błędzie: najpierw czysty model z głośnikiem, pod nim mniejszą czcionką odpowiedź ---------- */
-const modelHTML=(r,val,m)=>(r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${r.morf||r.good} ${say(m)}</p>${r.notes?`<p class="why">${r.notes}</p>`:''}`)+
-  `<p class="you"><small>Twoja odpowiedź</small>${val.trim()?r.you:'—'}</p>`;
+/* ---------- wzorzec po błędzie: poprawne zdanie z zaznaczoną poprawką, pod nim odpowiedź z zaznaczonym błędem i rodzaj błędu. Każda rzecz raz, bez powtarzania ---------- */
+const rodzajeBledow=notes=>notes.split('<br>').map(x=>x.split(':')[0].replace('Brakuje','brakuje słowa').toLowerCase()).join(', ');
+const modelHTML=(r,val,m)=>(r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${(r.morf||r.good).replace(/<s>.*?<\/s> /g,'')} ${say(m)}</p>`)+
+  (val.trim()?`<p class="you"><small>Twoja odpowiedź${!r.far&&r.notes?' · '+rodzajeBledow(r.notes):''}</small>${r.you}</p>`:'');
 
 /* @@WIELKA-LITERA: zaliczamy, ale mówimy, które rzeczowniki napisano małą (Haus, nie haus) */
 function maloLiterowe(val,models){

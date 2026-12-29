@@ -21,7 +21,7 @@ function planSteps(mins){
   const d=DLG[new Date().getDate()%DLG.length].id, typy=['szyk','rodzaj','luki','trenn',...(wolno('sluch')?['sluch','liczby']:[])], ex=typy[new Date().getDay()%typy.length];
   const steps=[];
   if(dueWords().length) steps.push(['fiszki/due','Powtórki']);
-  steps.push(['fiszki/new','Nowe słówka']);
+  if(S.noweDzien!==today()) steps.push(['fiszki/new','Nowe słówka']); /* zrobione z kafelka albo wieczorem */
   if(mins>=15) steps.push(['tlumacz/mix','Tłumaczenia']);
   steps.push([ex==='liczby'?'liczby':ex==='sluch'?'dyktando':'cwicz/'+ex,'Ćwiczenie']);
   if(mins>=20) steps.push(['dialogi/'+d,'Dialog']);
@@ -36,11 +36,17 @@ function keepSession(){ try{ SES?localStorage.setItem(SES_KEY,JSON.stringify(SES
 function startSession(mins){ SES={who:ME?.id,day:today(),steps:planSteps(mins),i:0,xp0:S.xp,miss:[],fewNew:dueWords().length>60}; wznow=0; keepSession(); go(SES.steps[0][0]); }
 function resumeSession(){ if(SES.fin) return sessionNext(); wznow=SES.k||0; go(SES.steps[SES.i][0]); }
 /* czy otwarty ekran to bieżący etap, a nie wycieczka w bok w trakcie treningu */
-const wEtapie=()=>{ const seg=h=>h.replace(/^#?\/?/,'').split('/')[0]; return !!SES&&seg(location.hash)===seg(SES.steps[SES.i][0]); };
+/* fiszki liczą się całym adresem: „nowe” z kafelka nie może zaliczyć etapu powtórek */
+const wEtapie=()=>{ const seg=h=>{ const x=h.replace(/^#?\/?/,'').split('/'); return x[0]==='fiszki'?x.join('/'):x[0]; }; return !!SES&&seg(location.hash)===seg(SES.steps[SES.i][0]); };
 /* ile odpowiedzi etapu już było przed odświeżeniem albo wyjściem; bierze się raz */
 const odKtorego=ile=>{ const n=wEtapie()?wznow:0; wznow=0; return n>0&&n<ile?n:0; };
 ['answer','pomin'].forEach(z=>on(z,()=>{ if(wEtapie()&&!SES.fin){ SES.k=(SES.k||0)+1; keepSession(); } }));
 on('rated',id=>{ if(wEtapie()&&!SES.fin){ SES.nowe=[...new Set([...(SES.nowe||[]),id])]; keepSession(); } });
+/* dzisiejsze nowe są przerobione: etap „Nowe słówka”, który dopiero czeka, odpada z trwającego treningu */
+function noweZrobione(){
+  S.noweDzien=today(); save(); if(!SES) return;
+  SES.steps=SES.steps.filter((s,i)=>i<=SES.i||s[0]!=='fiszki/new'); keepSession();
+}
 function endSession(){ SES=null; keepSession(); }
 function sessionNext(){
   if(!SES) return go('start');
@@ -62,7 +68,6 @@ function sessionBar(){
   const ex=$('#view .ph.exh'), n=SES.steps.length;
   if(ex){ /* w ćwiczeniu z serią nie ma drugiego paska: trening siedzi w menu „…” nagłówka */
     if(!$('.exmenu',ex)) $('.exrow',ex).insertAdjacentHTML('beforeend',exMenu(''));
-    $('.exmenu>summary',ex).insertAdjacentHTML('afterbegin',`<span class="exstep">${SES.i+1}/${n}</span>`);
     $('.exmenu>div',ex).insertAdjacentHTML('afterbegin',`<div id="sbar" class="smenu"><small>Trening ${SES.i+1}/${n}: ${SES.steps[SES.i][1]}</small>${away?'<button class="mini" id="sback">wróć do etapu</button>':''}<button class="mini" id="sskip">pomiń etap</button><button class="mini" id="squit">zakończ trening</button></div>`);
   } else {
     /* jedna linia także przy 320 px: nazwa etapu, „pomiń”, reszta pod „…” */

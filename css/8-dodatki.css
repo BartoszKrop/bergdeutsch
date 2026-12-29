@@ -210,7 +210,7 @@ body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
 @media(min-width:960px){.dzien .czas{display:none}}
 .luki{font-size:1.3rem;line-height:2.6}.luki input{width:auto;max-width:100%;display:inline-block;margin:0;padding:2px 8px;min-height:44px}
 .msg.slychac>p,.msg.slychac>details{visibility:hidden}.msg>p{transition:opacity .2s}
-.glosno{display:block;margin:6px auto 0;min-height:44px;color:var(--mut)}
+
 /* @@CSS-LISTA */
 .lbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lbar .seg{flex:1 1 220px}.lbar .mini{min-height:44px}.lbar .mini[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 #talia.gesta li:not(.poz,.edyt,:has(.zw)){align-items:center;cursor:pointer;min-height:48px;padding-top:4px;padding-bottom:4px}

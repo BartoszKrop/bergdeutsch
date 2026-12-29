@@ -191,6 +191,7 @@ def wzorzec_po_bledzie(new):
 def slowka_grupy(new):
     app = new()
     app.go('slowka'); assert app.page.locator('.teczki a[href="#/slowka/my"]').count() == 1 and app.page.locator('.deck').count() == 0
+    assert app.page.locator('a[href="#/wieczor"]').count() == 1 and app.page.locator('#jakw').count() == 1
     assert app.js('document.documentElement.scrollHeight') <= 844, 'Słówka mieszczą się na jednym ekranie'
     app.click('a[href="#/slowka/tematy"]')
     assert app.page.locator('.deckgroup').count() == 5 and app.page.locator('.deckgroup[open]').count() == 0 and 'W trakcie' not in app.text('#view')
@@ -303,7 +304,7 @@ def nawigacja(new):
         app.go('dodaj') if tab == 'dodaj' else app.click('#nav a[data-id=ucz]' if tab == 'mow' else f'#nav a[data-id={tab}]')  # „+” otwiera arkusz
         if tab == 'mow': app.click('#view a[href="#/mow"]')
         reach |= set(app.js("[...document.querySelectorAll('#view a[href^=\\\"#/\\\"]')].map(a=>a.getAttribute('href').slice(2).split('/')[0])")) | {tab}
-    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'fiszki-od', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura', 'dialogi', 'sym', 'rozmowki'}  # slang, swiss i rozmowki: przekierowania; dialogi i sym: o krok dalej, w Sytuacjach; biznes: tylko w trybie SGH, zgloszenia: tylko admin
+    missing = set(app.js('Object.keys(ROUTES)')) - reach - {'fiszki', 'szukaj', 'szansa', 'import', 'fiszki-od', 'sghstart', 'egzamin', 'ustna', 'pisemna', 'slucha', 'biznes', 'zgloszenia', 'slang', 'swiss', 'randka', 'klawiatura', 'dialogi', 'sym', 'rozmowki', 'wieczor'}  # wieczor: o krok dalej, w Słówkach; slang, swiss i rozmowki: przekierowania; dialogi i sym: o krok dalej, w Sytuacjach; biznes: tylko w trybie SGH, zgloszenia: tylko admin
     assert not missing, missing
     app.go('cwicz/szyk')
     assert app.js("[...document.querySelectorAll('#nav a.tab.on')].map(a=>a.dataset.id)") == ['ucz']
@@ -566,7 +567,7 @@ def forma_pytania(new):
     app.js("S.srs={}; go('start'); go('cwicz/pisz')"); P.wait_for_selector('#ti'); assert P.locator('.dwa button').count() == 2
     P.locator('.dwa button').last.click(); assert app.js("Object.values(S.srs)[0].f") == 3 and P.locator('.cnt').inner_text().startswith('2 ')
     # „same fiszki”
-    ekran(0); app.js("document.querySelector('#bezp').click()"); assert P.locator('#flash').count() == 1 and app.js('S.bezPisania')
+    ekran(0); app.click('.exmenu>summary'); app.click('#jak'); app.click('[data-z=fiszki]'); app.click('.arkx'); P.wait_for_timeout(80); assert P.locator('#flash').count() == 1 and app.js('S.bezPisania')
 
 
 @scenario
@@ -624,3 +625,105 @@ def seria_tlumaczen(new):
     app.js("localStorage.removeItem('bergdeutsch.seria.'+ME.id); startSession(20); SES.i=SES.steps.findIndex(s=>s[0]==='tlumacz/mix'); go('tlumacz/mix')"); P.wait_for_selector('#twiem')
     for _ in range(2): app.click('#tnie'); app.click('[data-ok="0"]')
     pl = app.text('.prompt'); app.go('start'); app.click('#start'); assert cnt() == '3 z 8' and app.text('.prompt') == pl
+
+
+@scenario
+def formy_do_wyboru(new):
+    """„Jak się uczyć”: każda wyłączona forma to fiszka (całe zdanie: pisanie), a dawne „same fiszki” wyłącza wszystkie"""
+    app = new()
+    app.js("window.X=allWords().find(w=>inPile(w)&&zdanieDoTlum(w)); window.F=(f,reps=2)=>{S.srs={[X.id]:{ivl:5,reps,lapses:0,f,due:1}}; return formaPytania(X)}; 0")
+    wszystkie = lambda: [app.js('F(0)'), app.js('F(1)'), app.js('F(3)'), app.js('F(4)')]
+    assert wszystkie() == ['wybor', 'luka', 'pisanie', 'zdanie']
+    for k, ma in [('wybor', ['fiszka', 'luka', 'pisanie', 'zdanie']), ('luka', ['wybor', 'fiszka', 'pisanie', 'zdanie']),
+                  ('pisanie', ['wybor', 'luka', 'fiszka', 'zdanie']), ('zdanie', ['wybor', 'luka', 'pisanie', 'pisanie'])]:
+        app.js(f"S.formy={{wybor:true,luka:true,pisanie:true,zdanie:true,{k}:false}}; 0")
+        assert wszystkie() == ma, (k, wszystkie())
+    app.js("S.formy={wybor:false,luka:false,pisanie:false,zdanie:false}; 0"); assert set(wszystkie()) == {'fiszka'}
+    app.js("S.formy=undefined; S.bezPisania=true; 0"); assert set(wszystkie()) == {'fiszka'}
+
+
+@scenario
+def jak_sie_uczyc(new):
+    """arkusz: zestawy, bez dźwięku (nic nie czyta, trening bez słuchania), kierunek na zmianę, po rundzie bez pytania"""
+    app = new(); P = app.page; app.go('slowka'); app.click('#jakw')
+    assert P.locator('[data-z=pelna][aria-pressed=true]').count() == 1
+    app.click('[data-z=bezpisania]'); assert app.js("[S.formy.wybor,S.formy.luka,S.formy.pisanie,S.formy.zdanie,S.bezPisania]") == [True, False, False, False, False]
+    app.click('#f-luka'); assert 'Własny zestaw' in app.text('#ark')
+    app.click('#jcicho'); assert app.js("[S.cicho,wolno('sluch'),wolno('mowa')]") == [True, False, False]
+    app.click('[data-co=kier][data-v=mix]'); app.click('[data-co=runda][data-v=dalej]'); app.click('.arkx')
+    app.js("window.CZYT=[]; tts=(t,s,e,l)=>CZYT.push(t); S.bezPisania=true; S.formy=undefined; S.bezPiatek=true; WORDS.slice(0,12).forEach(w=>S.srs[w.id]={ivl:1,reps:1,lapses:0,due:1}); S.dueN=0; save()")
+    app.go('fiszki/due')
+    for _ in range(10): P.keyboard.press(' '); P.keyboard.press('1')
+    assert P.locator('#runda').count() == 0 and P.locator('#flash').count() == 1 and app.js('CZYT.length') == 0
+
+
+@scenario
+def wieczor(new):
+    """tryb wieczorny: 60 kart samymi przesunięciami w prawo, żadnego innego ekranu; liczy się jak zwykłe fiszki; cofanie i wyjście"""
+    app = new(save={'newN': 5}, ruch=False); P = app.page; app.go('start'); app.go('wieczor')
+
+    def przesun(w_prawo=True):
+        r = P.locator('#wk').bounding_box(); m = P.mouse; y = r['y'] + 60
+        a, b = (100, 300) if w_prawo else (300, 100)
+        m.move(a, y); m.down(); m.move(b, y, steps=4); m.up()
+
+    for i in range(60):
+        przesun()
+        assert P.locator('#wk').count() == 1 and P.locator('#flash, #piatka, #wybbox, #writebox, #runda, #ark, .fin').count() == 0, i
+        assert P.locator('.wt').count() == 0, 'następna karta zaczyna zakryta'
+    assert app.js("S.days[today()]") == 60 and app.js("S.xp") >= 60 and app.js("Object.keys(S.srs).length") >= 40
+    przed = P.locator('.wp').inner_text(); ile = app.js("Object.keys(S.srs).length")
+    przesun(False); assert app.js("S.days[today()]") == 61 and P.locator('.wp').inner_text() != przed
+    app.click('#undo'); assert app.js("S.days[today()]") == 60 and P.locator('.wp').inner_text() == przed and app.js("Object.keys(S.srs).length") == ile and P.locator('.wt').count() == 1
+    P.go_back(); P.wait_for_timeout(150); assert app.js('location.hash') == '#/wieczor' and P.locator('#wk').count() == 1, '„wstecz” nie wyrzuca'
+    app.click('#wyjdz'); P.wait_for_timeout(200); assert app.js('location.hash') == '#/start' and app.js("!document.body.classList.contains('wieczor')")
+
+
+@scenario
+def nowe_z_kafelka(new):
+    """nowe z kafelka w trakcie etapu powtórek nie zaliczają powtórek, za to zdejmują etap nowych; potem „Jeszcze 5”"""
+    app = new(save={'newN': 3, 'bezPisania': True, 'bezPiatek': True}); P = app.page
+    app.js("WORDS.slice(0,4).forEach(w=>S.srs[w.id]={ivl:1,reps:1,lapses:0,due:1}); save(); startSession(20)"); P.wait_for_timeout(120)
+    assert app.js("SES.steps[0][0]") == 'fiszki/due'
+    app.go('start'); app.click('#tnowe'); P.wait_for_timeout(120)
+    for _ in range(3): P.keyboard.press(' '); P.keyboard.press('3')
+    assert app.js("[SES.i,!!SES.fin,SES.steps.some(s=>s[0]==='fiszki/new'),S.noweDzien===today()]") == [0, False, False, True]
+    app.js("endSession(); route()"); app.go('start'); app.go('fiszki/new')
+    for _ in range(3): P.keyboard.press(' '); P.keyboard.press('3')
+    app.click('#jeszcze5'); assert app.text('.cnt') == '1 z 5'
+    assert not app.js("planSteps(20).some(s=>s[0]==='fiszki/new')")
+
+
+@scenario
+def skojarzenie(new):
+    """po trzeciej pomyłce z rzędu apka raz proponuje skojarzenie; widać je pod odpowiedzią"""
+    app = new(save={'bezPisania': True}); P = app.page
+    app.js("window.X=WORDS[0]; S.srs={[X.id]:{ivl:0,reps:3,lapses:2,z:2,due:1}}; save()"); app.go('fiszki/due'); P.keyboard.press(' '); P.keyboard.press('1'); P.wait_for_timeout(150)
+    assert P.locator('#skform').count() == 1
+    P.fill('#sktxt', 'mój haczyk'); app.click('#skform .btn'); assert app.js('S.skoj[X.id]') == 'mój haczyk'
+    app.click('#rpow'); P.keyboard.press(' '); assert 'mój haczyk' in app.text('#flash')
+
+
+@scenario
+def spokojne_tlumaczenie(new):
+    """tłumaczenia: jeden rząd przycisków pod polem, reszta w menu; wynik bez powtórzeń, przyciski obok siebie"""
+    app = new(); P = app.page
+    app.js("window.Z=SENT.find(s=>s.hint&&s.de.some(d=>d.includes('wüsste er'))); mixQueue=()=>[Z,...SENT.slice(0,7)]; 0"); app.go('tlumacz/mix')
+    y = [b['y'] for b in (P.locator(x).bounding_box() for x in ('#hint', '#tnie', '#twiem'))]; assert max(y) - min(y) < 2 and P.locator('#view .card #glosno').count() == 0
+    P.fill('#ans', 'Er tut so Als er wusste alles'); app.click('#check'); app.click('#check')
+    assert app.text('#fb').count('wüsste') == 1 and app.text('#fb').count('wusste') == 1 and 'umlaut, zły szyk' in app.text('#fb')
+    a, b = (P.locator(f'[data-ok="{k}"]').bounding_box() for k in (0, 1)); assert abs(a['y'] - b['y']) < 2 and a['y'] + a['height'] > 800
+    app.click('.exmenu>summary'); assert P.locator('#ark #report').count() == 1; app.click('.arkx'); app.click('[data-ok="0"]')
+    app.click('.exmenu>summary'); assert P.locator('#ark #report').count() == 1, 'zgłoszenie także przy następnym zdaniu'
+    app.click('#glosno'); assert P.locator('#pokazw').count() == 1 and app.js('S.glosno')
+
+
+@scenario
+def umlaut_w_zdaniu(new):
+    """całe zdanie z samym błędem w umlaucie: zaliczone na żółto, z zaznaczonym miejscem; inny błąd obok nadal nie przechodzi"""
+    app = new(); P = app.page
+    app.js("window.Z=SENT.find(s=>s.de.some(d=>d.includes('wüsste er'))); mixQueue=()=>[Z,...SENT.slice(0,7)]; 0"); app.go('tlumacz/mix')
+    P.fill('#ans', 'Er tut so, als wusste er alles'); app.click('#check')
+    assert P.locator('.fb-almost .morf b').inner_text() == 'wüsste' and P.locator('.you .bad').inner_text() == 'wusste' and P.locator('[data-ok="0"]').count() == 0
+    app.page.screenshot(path=str(OUT / 'umlaut.png')); app.click('[data-ok="1"]'); assert app.js("S.srs[Z.id].lapses") == 0 and app.text('.cnt') == '2 z 8'
+    assert app.js("[judgeZdanie('Er tut so, als wusste er alle',Z.de),judge('wurde',['würde'])]") == [False, False]

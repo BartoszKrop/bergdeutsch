@@ -31,13 +31,13 @@ function diff(user, model){
   const L=Array.from({length:n+1},()=>Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
     L[i][j]= norm(a[i])===norm(b[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
-  const usedA=Array(n).fill(false), type=Array(m).fill('miss'), was=[]; let i=0,j=0;
+  const usedA=Array(n).fill(false), type=Array(m).fill('miss'), was=[], gdzie=[]; let i=0,j=0;
   while(i<n&&j<m){
-    if(norm(a[i])===norm(b[j])){ usedA[i]=true; type[j]=''; i++; j++; }
+    if(norm(a[i])===norm(b[j])){ usedA[i]=true; type[j]=''; gdzie[j]=i; i++; j++; }
     else if(L[i+1][j]>=L[i][j+1]) i++; else j++;
   }
   const free=(f)=>a.findIndex((w,k)=>!usedA[k]&&f(w));
-  const match=(t,f)=>b.forEach((w,j)=>{ if(type[j]!=='miss') return; const k=free(u=>f(u,w)); if(k>=0){ usedA[k]=true; type[j]=t; was[j]=a[k]; } });
+  const match=(t,f)=>b.forEach((w,j)=>{ if(type[j]!=='miss') return; const k=free(u=>f(u,w)); if(k>=0){ usedA[k]=true; type[j]=t; was[j]=a[k]; gdzie[j]=k; } });
   match('ord',(u,w)=>norm(u)===norm(w));
   match('uml',(u,w)=>bezUml(u)===bezUml(w));
   match('fix',otherEnding);
@@ -54,7 +54,9 @@ function diff(user, model){
     if(t==='uml') return `<span class="fix">${esc(part)}</span>`;
     return `<span class="${t}">${esc(part)}</span>`;
   }).join('');
-  const list=(t,f)=>b.map((w,j)=>type[j]===t?f(w,j):null).filter(Boolean).join(', ');
+  /* słowo ze złą formą może też stać w złym miejscu (als er wusste zamiast als wüsste er) */
+  const przestawione=j=>(type[j]==='uml'||type[j]==='fix')&&b.some((_,x)=>type[x]===''&&(x<j)!==(gdzie[x]<gdzie[j]));
+  const list=(t,f)=>b.map((w,j)=>type[j]===t||t==='ord'&&przestawione(j)?f(w,j):null).filter(Boolean).join(', ');
   const notes=far?'':[['miss','Brakuje',w=>esc(w)],['fix','Zła końcówka',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['uml','Umlaut',(w,j)=>`${esc(w)} (masz: ${esc(was[j])})`],['ord','Zły szyk',w=>esc(w)]]
     .map(([t,name,f])=>{ const l=list(t,f); return l&&`${name}: ${l}`; }).filter(Boolean).join('<br>');
   /* jedno zdanie: to, co było źle, na oczach przechodzi w dobre */

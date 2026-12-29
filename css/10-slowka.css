@@ -1,0 +1,41 @@
+/* arkusz „Jak się uczyć”, przycisk cofania, skojarzenia i tryb wieczorny */
+/* @@CSS-JAK: zestawy i wybory jako równe przyciski w jednym rzędzie */
+#ark.jak .arkb{max-height:88%}
+.jak h3{font-size:.95rem;margin:18px 0 8px;color:var(--mut)}
+.jak-seg{display:flex;gap:6px}.jak-seg button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;font:inherit;font-size:.9rem;line-height:1.2;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.jak-seg button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);font-weight:700}
+.jak-z{margin-bottom:12px}.jak-z button{min-height:56px}
+.jak .switch{flex-direction:row-reverse;justify-content:space-between;gap:14px;min-height:52px;margin:0;border-bottom:1px solid var(--line)}
+.jak .switch>span{flex:1;font-weight:600}.jak small{display:block;font-weight:400;color:var(--mut);font-size:.84rem}
+.jak p.muted{margin:8px 0 0;font-size:.84rem}
+.wejscia{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+#view .wejscia .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:48px;padding:6px 8px;font-size:.92rem}.wejscia svg{width:20px;height:20px;flex:0 0 auto}
+.tiles3 b{font-size:.92rem;line-height:1.3}
+.wwiersz{margin:0 0 14px}
+/* @@CSS-COFACZ */
+.cofacz{flex:0 0 auto;width:44px;height:44px;padding:11px;border:0;background:none;color:var(--ink);cursor:pointer}.cofacz svg{display:block;width:22px;height:22px}
+.cofacz:disabled{opacity:.25;cursor:default}
+.skoj{margin:12px 0 0;font-size:1rem;color:var(--mut);overflow-wrap:anywhere}.skoj .linklike{min-height:44px}
+/* @@CSS-WIECZOR: prawie czarny ekran niezależnie od motywu, przygaszony tekst */
+body.wieczor{background:#050505;overflow:hidden}body.wieczor #top,body.wieczor #nav{display:none!important}
+body.wieczor main{margin:0;padding:0;max-width:none}
+.wiecz{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;background:#050505;color:#8d8d8d;--mut:#7c7c7c;--ink:#a8a8a8;--acc:#7d9cbb;padding:max(8px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
+.wg{display:flex;align-items:center;justify-content:space-between}.wx{width:44px;height:44px;padding:11px;border:0;background:none;color:#7c7c7c;cursor:pointer}.wx svg{display:block;width:22px;height:22px}
+.wiecz .cofacz{color:#8d8d8d}.wn{font-size:.85rem;color:#5c5c5c}
+.wk{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;text-align:center;touch-action:pan-y;cursor:pointer;outline:0}
+.wp{font-size:clamp(1.8rem,9vw,2.6rem);font-weight:750;line-height:1.2;color:#b5b5b5;overflow-wrap:anywhere;max-width:100%}
+.wt{font-size:clamp(1.6rem,8vw,2.2rem);font-weight:700;line-height:1.2;color:#c9c9c9;overflow-wrap:anywhere;max-width:100%}
+.wiecz .g-m{color:#6f9ec9}.wiecz .g-f{color:#c9799c}.wiecz .g-n{color:#6fab8a}
+.wz,.wh,.wpom{margin:0;color:#7c7c7c}.wpom{text-align:center;font-size:.85rem;padding-bottom:10px}
+.wd{display:flex;gap:10px}.wd button{flex:1;min-height:64px;font:inherit;font-weight:600;color:#8d8d8d;background:#111;border:0;border-radius:10px;cursor:pointer}
+/* @@CSS-SPOKOJNE-ZADANIE: jeden rząd cichych przycisków pod polem, wynik bez powtórzeń, dwa przyciski obok siebie */
+.exmenu>summary{border:0;background:none}
+.odp textarea{margin:0}.odp textarea:focus{outline:2px solid var(--acc);outline-offset:-2px;border-color:transparent}.wpolu{bottom:7px}
+.podpolem{margin:10px 0 -8px;gap:0}.podpolem .niewiem{flex:1 1 0;padding:0 4px;font-size:.95rem;text-decoration:none;white-space:nowrap}.podpolem #hint{color:var(--acc)}
+.fb-inline .model{font-size:1.25rem;line-height:1.5;margin:10px 0 12px}
+.fb-inline :is(.you,.why){font-size:.95rem;line-height:1.45;margin:0 0 6px}
+.fb-inline .inne{margin-top:10px;font-size:.95rem;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:959px){body:has(#view .ph.exh) main .fb-row:has([data-ok]) .btn{flex:1 1 0;min-height:var(--btn-h);font-size:1rem}body:has(#view .ph.exh) main .fb-row:has([data-ok]) .btn.primary{flex-basis:0}}
+#ark.opcje .smenu{gap:0}
+/* zaliczone mimo umlautu: poprawka i błąd na żółto */
+.fb-almost .morf b,.fb-almost .you .bad{color:inherit;background:color-mix(in srgb,#d99a00 28%,transparent);text-decoration:none}

@@ -6,7 +6,7 @@ const CHMURA=(()=>{
   const URL_='https://njlchhakwujlnazihoxh.supabase.co', KLUCZ='sb_publishable_hpgqwudCuHB-EBddtS453g_2zuFAJIP';
   const MK='bergdeutsch.chmura', BK=id=>'bergdeutsch.baza.'+id;
   /* ustawienia zależne od urządzenia: zostają na nim */
-  const LOKALNE=['voice','theme','textSize','mode','folder','lastBackup','reminded','tour'];
+  const LOKALNE=['voice','theme','textSize','mode','folder','lastBackup','reminded','tour','cicho'];
   const CO=60e3; /* w trakcie nauki wysyłka najwyżej raz na minutę, poza tym przy wyjściu z apki */
   const RAW=PKEY?localStorage.getItem(PKEY):null; /* stan sprzed porządków przy starcie (zamrożenia, spadek rankingu) */
   let M=readJSON(MK,{}), stan='', wisi=null, trwa=null, timer=null, ruszone=false;

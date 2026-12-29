@@ -4,10 +4,10 @@
 /* ---------- fiszki ---------- */
 /* ile nowych w „Ucz się słówek” przy tylu zaległych: razem ok. 20, nowych od 5 do 15 */
 const naukaNowe=d=>Math.max(5,Math.min(15,20-d));
-const vFiszki=(src='due')=>{
-  const newN = SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
+const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
+  const newN = ile ? ile : SES?.fewNew ? Math.max(3,Math.round((S.newN||10)/2)) : S.newN||10; /* duża zaległość: w treningu mniej nowych */
   /* po odświeżeniu w treningu tylko reszta z porcji, nie kolejna cała */
-  const zrobione=src==='new'&&odKtorego(1e9)?(SES.nowe||[]).length:0;
+  const zrobione=src==='new'&&!ile&&odKtorego(1e9)?(SES.nowe||[]).length:0;
   const extra=Array.isArray(src), missed=[]; /* extra: „powtórz te” po sesji, bez zmiany terminów powtórek */
   /* do postępu liczy się pierwsza odpowiedź. Powtórka po rundzie jej nie poprawia: pomyłka zostaje zapisana,
      dobra powtórka tylko odkłada słówko na jutro, zła albo pominięta zostawia je w dzisiejszych powtórkach */
@@ -28,47 +28,50 @@ const vFiszki=(src='due')=>{
   const RUNDA=10, total=q.length; let reszta=q.slice(RUNDA), zle=[], powt=false; q=q.slice(0,RUNDA);
   /* @@DRUGI-RAZ: nowe słówko trafione w wyborze wraca pod koniec tej samej rundy, już do przypomnienia sobie z głowy (forma o jedną trudniejsza) */
   let drugie=[], ileWRundzie=q.length, pomoc=0; /* pomoc = ile podpowiedzi odsłonięto na tej karcie */
-  let i=0, shown=false, rev=S.rev??true; const przeczytane=new Set();
-  const ustaw=(karty,p)=>{ q=karty; powt=p; zle=[]; drugie=[]; ileWRundzie=karty.length; pomoc=0; i=0; shown=false; said=''; undo=null; draw(); };
+  let i=0, shown=false, rev=S.rev??true; const przeczytane=new Set(), kier=new Map();
+  /* „Na zmianę” (S.mix): kierunek losowany raz na słówko */
+  const kierunek=w=>{ if(!S.mix) return S.rev??true; if(!kier.has(w.id)) kier.set(w.id,Math.random()<.5); return kier.get(w.id); };
+  const ustaw=(karty,p)=>{ q=karty; powt=p; zle=[]; drugie=[]; ileWRundzie=karty.length; pomoc=0; i=0; shown=false; said=''; undo.length=0; draw(); };
   const powtorz=()=>{ const ost=q[q.length-1], k=shuffle(zle);
     if(k.length>1&&k[0]===ost){ const j=1+Math.floor(Math.random()*(k.length-1)); [k[0],k[j]]=[k[j],k[0]]; }
     ustaw(k,true); };
   const dalej=()=>reszta.length?ustaw(reszta.splice(0,RUNDA),false):koniec();
   const pytaj=()=>{
     const n=zle.length, dal=Math.min(RUNDA,reszta.length); stopSpeak();
+    if(S.poRundzie==='od') return powtorz(); if(S.poRundzie==='dalej') return dalej();
     view.innerHTML=head(powt?'Koniec powtórki':'Koniec rundy','','slowka')+`<section class="card center" id="runda"><p class="prompt">Do powtórki: ${n} z ${ileWRundzie}</p>
       <p class="muted">Powtórzyć je teraz? Będą w losowej kolejności. I tak są już zapisane jako nieumiane.</p>
       <button class="btn primary wide" id="rpow">Powtórz ${n===1?'to słówko':'te '+n}</button><button class="btn wide" id="rdal">${dal?`Pomiń, następne ${dal}`:'Pomiń i zakończ'}</button>
-      ${undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}</section>`;
+      ${undo.length?'<button class="mini" id="undo">↶ cofnij ocenę</button>':''}</section>`;
     $('#rpow').onclick=powtorz; $('#rdal').onclick=dalej; const u=$('#undo'); if(u) u.onclick=takeBack;
   };
-  let undo=null, undoT=null;
+  const undo=[]; /* oceny do cofnięcia w tej rundzie, ostatnia na końcu */
   /* @@FLASHCARDS-AUDIO: czytanie na głos przy nowej karcie (przód) i po odwróceniu (tył), żeby dało się uczyć bez patrzenia */
   let said='';
   const readSide=(w,force)=>{
     const key=i+':'+shown+':'+w.id; if(!force&&key===said) return; said=key;
     if(!(S.readCards??true)||!wolno('sluch')) return;
     const de=rev===shown; /* rev: przód po polsku, tył po niemiecku */
+    if(S.czytajDe&&!de) return stopSpeak();
     stopSpeak(); say1(de?w.de:w.pl.replace(/\([^)]*\)/g,' '),false,null,de?'de-DE':'pl-PL');
   };
   const koniec=()=>{
       if(!total){ done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
         const rz=view.querySelector('.row.center'), ile=Math.min(S.newN||10,newWords('all').length); if(src!=='due'||!rz||!ile||SES) return;
         rz.querySelector('.primary')?.classList.remove('primary'); rz.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="nowe">Weź ${ile} ${ile===1?'nowe':'nowych'}</button>`); $('#nowe').onclick=()=>vFiszki('new'); return; }
+      if(src==='new') noweZrobione();
       done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',{missed,retry:()=>vFiszki([...missed])});
       if(src==='nauka'){ const r=view.querySelector('.row.center'); if(r&&newWords().length){ r.querySelector('.primary')?.classList.remove('primary'); r.insertAdjacentHTML('afterbegin','<button class="btn primary" id="more">Ucz się dalej</button>'); $('#more').onclick=()=>vFiszki('nauka'); } return; }
+      if(src==='new'){ const r=view.querySelector('.row.center'); if(r&&!SES&&newWords().length){ r.querySelector('.primary')?.classList.remove('primary'); r.insertAdjacentHTML('afterbegin','<button class="btn primary" id="jeszcze5">Jeszcze 5</button>'); $('#jeszcze5').onclick=()=>vFiszki('new',5); } return; }
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
       const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
       $('#more').onclick=()=>vFiszki('due');
   };
   const odslon=()=>{ const k=RUCH.kopia($('#flash')); shown=true; draw(); RUCH.odwroc(k); };
-  /* menu „…”: „same fiszki” wyłącza pozostałe formy pytania (nauka na głos, np. w łóżku) */
-  const menu=()=>`<label class="switch"><input type="checkbox" id="rev" ${rev?'checked':''}> <span>Pytaj po polsku (trudniej)<small>Widzisz polskie słowo, mówisz niemieckie.</small></span></label><label class="switch"><input type="checkbox" id="readc" ${(S.readCards??true)?'checked':''}> <span>Czytaj na głos<small>Po polsku i po niemiecku, przy każdej stronie karty.</small></span></label><label class="switch"><input type="checkbox" id="bezp" ${S.bezPisania?'checked':''}> <span>Bez pisania, same fiszki<small>Bez wyboru, luk i pisania: każde słówko tylko odwracasz.</small></span></label>`;
-  const menuDziala=w=>{
-    $('#rev').onchange=e=>{rev=S.rev=e.target.checked;save();shown=false;said='';pomoc=0;draw();};
-    $('#readc').onchange=e=>{S.readCards=e.target.checked;save(); if(S.readCards) readSide(w,true); else stopSpeak();};
-    $('#bezp').onchange=e=>{S.bezPisania=e.target.checked;save();shown=false;said='';draw();}; };
+  /* menu „…”: jeden przycisk do arkusza „Jak się uczyć” (js/jak-sie-uczyc.js); zmiany działają od bieżącej karty */
+  const menu=()=>'<button type="button" class="mini" id="jak">Jak się uczyć</button>';
+  const menuDziala=()=>{ $('#jak').onclick=()=>jakSieUczyc(()=>{ shown=false; said=''; pomoc=0; stopSpeak(); draw(); }); };
   /* @@FISZKA-EKRAN: karta wypełnia ekran, nad nią sam pasek postępu, pod nią przyciski (.fi, @@CSS-FISZKA) */
   /* @@ZNASZ: pasek 0–100 pod słówkiem (js/pasek.js) */
   const znasz=w=>pasekHTML(w.id);
@@ -78,27 +81,26 @@ const vFiszki=(src='due')=>{
   const pomocHTML=(w,forma)=>`<div class="podp" aria-live="polite">${pomocSrodek(w,forma)}</div>`;
   const pomocDziala=(w,forma)=>{ const b=$('#podp'); if(!b) return; b.onmousedown=e=>e.preventDefault(); /* klawiatura zostaje */
     b.onclick=()=>{ pomoc++; $('.podp').innerHTML=pomocSrodek(w,forma); pomocDziala(w,forma); }; };
-  const cofnij=()=>undo?'<button class="mini" id="undo">↶ cofnij ocenę</button>':'';
-  const glowa=()=>exHead('Fiszki','slowka',i,q.length,menu()).replace('ph exh','ph exh fi');
+  const glowa=()=>exHead('Fiszki','slowka',i,q.length,menu()).replace('ph exh','ph exh fi').replace('<details',cofaczHTML(undo.length)+'<details');
+  const cofaczDziala=()=>{ const u=$('#undo'); if(u) u.onclick=takeBack; };
   const draw=()=>{
-    if(i>=q.length&&drugie.length){ const ost=q[q.length-1]; q=shuffle(drugie); if(q.length>1&&q[0]===ost) q.push(q.shift()); drugie=[]; i=0; undo=null; toast('Jeszcze raz, teraz z głowy'); }
+    if(i>=q.length&&drugie.length){ const ost=q[q.length-1]; q=shuffle(drugie); if(q.length>1&&q[0]===ost) q.push(q.shift()); drugie=[]; i=0; undo.length=0; toast('Jeszcze raz, teraz z głowy'); }
     if(i>=q.length) return zle.length?pytaj():dalej();
-    const w=q[i]; const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
+    const w=q[i]; rev=kierunek(w); const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
     /* @@PIATKI: nowe słówka najpierw pięć do przeczytania, potem pytania o te pięć */
     if((src==='new'||src==='nauka')&&!powt&&!S.bezPiatek&&!S.srs[w.id]&&!przeczytane.has(w.id)) return piatka();
     /* @@FORMA-EKRAN: forma pytania z paska (js/formy.js); „fiszka” to ekran niżej */
-    if(!extra&&!S.bezPisania){ const f=formaPytania(w);
+    if(!extra){ const f=formaPytania(w);
       if(f==='wybor'){ const o=opcjeWyboru(w,rev); if(o) return wybor(w,o); }
       else if(f!=='fiszka') return ({luka,zdanie,pisanie:write})[f](w); }
     view.innerHTML=glowa()+`
     <div class="flash ${shown?'open':'slide'}" id="flash" tabindex="0">
       ${shown?'':`<p class="muted pyt">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p>`}<div class="front ${!rev?gender(w.de):''}">${esc(front)}</div>${shown?'':znasz(w)+pomocHTML(w,'fiszka')}
-      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}${drugieSlowo(w)}
+      ${shown?`<hr><div class="back-side ${rev?gender(w.de):''}">${esc(back)} ${say(w.de)}</div>${znasz(w)}${w.plural?`<em>liczba mnoga: ${esc(w.plural)}</em>`:''}${drugieSlowo(w)}${skojHTML(w.id)}
         ${w.ex?`<p class="exq">${tap(w.ex.replace(/[\[\]]/g,''))} ${say(w.ex)}</p><p class="muted">${esc(w.expl)}</p>`:''}`:''}
     </div>
-    ${cofnij()}
     ${shown?`<div class="grades"><button class="btn g0" data-g="0">Nie wiem<small class="kbd">1 lub ←</small></button><button class="btn trud" data-g="1">Trudne<small class="kbd">2</small></button><button class="btn g2" data-g="2">Wiem<small class="kbd">3 lub →</small></button></div>`:'<div class="exact"><button class="btn primary" id="pokaz">Pokaż odpowiedź<small class="kbd"> spacja</small></button></div>'}`;
-    menuDziala(w);
+    menuDziala();
     readSide(w);
     const f=$('#flash');
     f.onclick=e=>{ if(!e.target.closest('button,.w') && !shown) odslon(); };
@@ -106,25 +108,26 @@ const vFiszki=(src='due')=>{
     swipe(f,()=>true,(right,dx)=>grade(right?2:0,dx),()=>shown&&grade(1));
     if(shown&&(S.gesty||0)<5) f.insertAdjacentHTML('beforeend','<span class="gest gl" aria-hidden="true">← Nie wiem</span><span class="gest gg" aria-hidden="true">↑ Trudne</span><span class="gest gp" aria-hidden="true">Wiem →</span>');
     $$('[data-g]').forEach(b=>press(b,()=>grade(+b.dataset.g)));
-    const u=$('#undo'); if(u) u.onclick=takeBack;
+    cofaczDziala();
   };
   const piatka=()=>{
     const p=q.slice(i,i+5).filter(w=>!S.srs[w.id]);
     view.innerHTML=glowa()+`<div class="card slide" id="piatka"><p class="muted">Przeczytaj ${p.length===1?'nowe słówko':`te ${p.length}`}, potem zapytam.</p><ul class="words">${p.map(w=>`<li><div>${say(w.de)}<span><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b><br>${esc(w.pl)}</span></div></li>`).join('')}</ul></div><div class="exact"><button class="btn primary" id="pdalej">Sprawdź mnie</button></div>`;
+    menuDziala(); cofaczDziala();
     $('#pdalej').onclick=()=>{ p.forEach(w=>przeczytane.add(w.id)); draw(); };
   };
   /* odpowiedź na formach innych niż fiszka: ocena zapisuje się przy przejściu dalej */
-  const nastepne=(w,g,forma)=>{ undo=null; mark(w,g,forma); pomoc=0; i++; shown=false; draw(); };
+  const nastepne=(w,g,forma)=>{ undo.length=0; mark(w,g,forma); pomoc=0; i++; shown=false; draw(); };
   const poOdpowiedzi=(w,{state,g,forma,html})=>{ $('#undo')?.remove(); emit('answer',!!g); return panelFb({state, html, onNext:()=>nastepne(w,g,forma)}); };
-  const slowkoHTML=w=>`<p><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b> ${say(w.de)}</p>`;
+  const slowkoHTML=w=>`<p><b class="${gender(w.de)}" lang="de">${esc(w.de)}</b> ${say(w.de)}</p>${skojHTML(w.id)}`;
   /* „Wiem” bez odpowiadania (js/pasek.js znamJuz); w powtórce po rundzie to zwykła dobra odpowiedź */
   const pomin=w=>{ zapamietaj(w); powt?mark(w,2):znamJuz(w.id); pomoc=0; i++; shown=false; draw(); };
-  const podpiecie=w=>{ $('#wiem').onclick=()=>pomin(w); $('#wiem').onmousedown=e=>e.preventDefault(); menuDziala(w); const u=$('#undo'); if(u) u.onclick=takeBack; };
+  const podpiecie=w=>{ $('#wiem').onclick=()=>pomin(w); $('#wiem').onmousedown=e=>e.preventDefault(); menuDziala(); cofaczDziala(); };
   const wybor=(w,opcje)=>{
     const dobra=rev?w.de:w.pl;
     view.innerHTML=glowa()+`
     <div class="card slide" id="wybbox"><p class="muted">${rev?'Jak jest po niemiecku?':'Co to znaczy?'}</p><p class="prompt ${rev?'':gender(w.de)}">${esc(rev?w.pl:w.de)}</p>${znasz(w)}
-    <div class="opts ${opcje.every(o=>o.length<=13)?'kr':''}">${opcje.map(o=>`<button class="btn" data-o="${esc(o)}"${rev?' lang="de"':''}>${esc(o)}</button>`).join('')}</div><div class="dwa"><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><button type="button" class="linklike niewiem" id="wiem">Wiem</button></div></div>${cofnij()}`;
+    <div class="opts ${opcje.every(o=>o.length<=13)?'kr':''}">${opcje.map(o=>`<button class="btn" data-o="${esc(o)}"${rev?' lang="de"':''}>${esc(o)}</button>`).join('')}</div><div class="dwa"><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><button type="button" class="linklike niewiem" id="wiem">Wiem</button></div></div>`;
     podpiecie(w); readSide(w);
     const check=b=>{
       if($('#dunno').disabled) return; $('#dunno').disabled=true; $('.dwa').hidden=true;
@@ -140,7 +143,7 @@ const vFiszki=(src='due')=>{
   const zPolem=(w,forma,tresc,pole,ocen)=>{
     view.innerHTML=glowa()+`
     <div class="card slide" id="writebox">${tresc}
-    ${forma==='zdanie'?'':pomocHTML(w,forma)}${pole}<div class="row exact"><button class="btn primary blady" id="go">Sprawdź</button></div><div class="dwa"><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><button type="button" class="linklike niewiem" id="wiem">Wiem</button></div></div>${cofnij()}`;
+    ${forma==='zdanie'?'':pomocHTML(w,forma)}${pole}<div class="row exact"><button class="btn primary blady" id="go">Sprawdź</button></div><div class="dwa"><button type="button" class="linklike niewiem" id="dunno">Nie wiem</button><button type="button" class="linklike niewiem" id="wiem">Wiem</button></div></div>`;
     podpiecie(w); if(forma!=='zdanie') pomocDziala(w,forma);
     const t=$('#ti'); t.focus(); PACZKA_GOTOWA(); /* słownik do synonimów */
     const blok=b=>$('#go').disabled=$('#dunno').disabled=$('#wiem').disabled=t.disabled=b;
@@ -177,20 +180,19 @@ const vFiszki=(src='due')=>{
     const z=zdanieDoTlum(w); stopSpeak();
     zPolem(w,'zdanie',`<p class="muted">Napisz całe zdanie po niemiecku</p><p class="prompt">${esc(z.pl)}</p>${znasz(w)}`,
       '<textarea id="ti" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Całe zdanie po niemiecku"></textarea>',val=>{
-      const mod=zSzykiem([z.de]), ok=judge(val,mod), r=closest(val,mod), m=ok?z.de:r.m;
+      const mod=zSzykiem([z.de]), ok=judgeZdanie(val,mod), r=closest(val,mod), m=ok?z.de:r.m;
       /* szukane słówko jest w odpowiedzi: słówko zna, za resztę zdania nie karzemy */
       const slowa=s=>' '+norm(tokens(s).join(' '))+' ', jest=!ok&&slowa(val).includes(slowa(z.slowo));
       return {state:jest?'almost':ok, g:ok?2:jest?1:0, forma:'zdanie', html:(jest?'<p class="note">Słówko dobrze, reszta zdania do poprawy.</p>':'')+
         (ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>${malaNota(val,mod)}`:modelHTML(r,val,m))+slowkoHTML(w)};
     });
   };
-  const zapamietaj=w=>{ undo={state:snapshot(w.id), i, pomoc, zle:[...zle], missed:[...missed]};
-    clearTimeout(undoT); undoT=setTimeout(()=>{ undo=null; $('#undo')?.remove(); },3000); };
+  const zapamietaj=w=>{ undo.push({state:snapshot(w.id), i, pomoc, zle:[...zle], missed:[...missed]}); };
   const grade=(g,dx)=>{
     const w=q[i], stara=RUCH.kopia($('#flash'));
     zapamietaj(w);
     S.gesty=(S.gesty||0)+1; emit('answer',g>0); mark(w,g); pomoc=0; i++; shown=false; draw(); RUCH.rzuc(stara,g>0,dx); };
-  const takeBack=()=>{ if(!undo) return; restore(undo.state); i=undo.i; pomoc=undo.pomoc; zle=undo.zle; missed.splice(0,missed.length,...undo.missed); undo=null; shown=true; updateChrome(); draw(); };
+  const takeBack=()=>{ const u=undo.pop(); if(!u) return; restore(u.state); i=u.i; pomoc=u.pomoc; zle=u.zle; missed.splice(0,missed.length,...u.missed); shown=true; updateChrome(); draw(); };
   keys(e=>{ if($('#runda')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); powtorz(); } return; } if($('#piatka')){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('#pdalej').click(); } return; } if($('#writebox')||!$('#flash')) return; if(e.key==='ArrowUp'){ e.preventDefault(); if(!shown) odslon(); else grade(2); return; } if(e.key==='ArrowDown'){ e.preventDefault(); if(shown){shown=false;draw();} else takeBack(); return; } if((e.key===' '||e.key==='Enter')&&!shown){e.preventDefault();odslon();} else if(shown&&['1','2','3','ArrowLeft','ArrowRight'].includes(e.key)){ e.preventDefault(); e.stopImmediatePropagation(); /* cyfra nie może od razu wybrać odpowiedzi na następnej karcie */ grade({1:0,2:1,ArrowLeft:0}[e.key]??2); } });
   draw();
 };
@@ -206,6 +208,8 @@ function swipe(el,ready,act,gora){
 }
 
 /* ---------- cofnięcie oceny: stan sprzed odpowiedzi ---------- */
+/* przycisk stoi zawsze w tym samym miejscu nagłówka; bez czego cofać jest wygaszony */
+const cofaczHTML=ma=>`<button type="button" class="cofacz" id="undo" aria-label="Cofnij ocenę" title="Cofnij ocenę" ${ma?'':'disabled'}>${icon('M9 7L4 12l5 5M4 12h10a6 6 0 016 6')}</button>`;
 function snapshot(id){
   const d=today();
   return {id, d, card:S.srs[id]?{...S.srs[id]}:null, pam:S.pam?.[d]?{...S.pam[d]}:null, n:S.days[d], met:S.met[d], xp:S.xp, xpd:S.xpd[d]};
