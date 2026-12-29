@@ -43,6 +43,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |
 | Słówka codzienne (owoce, pieczywo, kolory, drobiazgi) i z wiadomości | `data/vocab10.js` `@@SLOWKA-CODZIENNE` |
 | Radio: audycje Deutschlandfunk, lista z API Apple Podcasts (numery w `KANALY`) | `js/radio.js` `@@RADIO` |
+| Znak zapytania przy potencjalnych egzaminach (skąd ta lista) | `js/radio.js` `@@CZEMU`, `css/7-gramatyka-listy.css` `@@CSS-CZEMU` |
 | Gramatyka: płaski układ, ćwiczenia nad tekstem działu | `css/7-gramatyka-listy.css` `@@CSS-GRAM`, `js/kompendium.js` `@@GRAM-HEAD`, `@@GRAM-CWICZENIA` |
 | Kolejność działów gramatyki (od najtrudniejszych), dawne krótkie lekcje w działach („W skrócie”, sprawdzian) | `js/kompendium.js` `@@GRAM-KOLEJNOSC`, `@@GRAM-LEKCJE`, treść `data/grammar.js` |
 | Arkusz od dołu nad ekranem (`arkusz()`) | `js/arkusz.js` `@@ARKUSZ`, `css/7-gramatyka-listy.css` `@@CSS-ARKUSZ` |

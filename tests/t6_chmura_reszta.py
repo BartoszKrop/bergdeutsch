@@ -352,6 +352,8 @@ def potencjalne_egzaminy(new):
     app.page.clock.set_fixed_time('2026-12-29T12:00:00')
     app.go('slucha'); assert 'Trening słuchanki' in app.text('#view') and app.page.locator('#view a[href="#/radio/egzamin"]').count() == 1
     app.go('radio/egzamin'); app.page.wait_for_selector('#view p.note'); assert app.page.locator('#view a.tile, #view [data-sort]').count() == 0 and 'żadna potencjalna egzaminowa słuchanka nie została wykryta' in app.text('#view p.note')
+    assert not app.page.is_visible('#czemu'); app.page.click('.czemu')
+    assert app.page.is_visible('#czemu') and 'lutego 2027' in app.text('#czemu') and app.js('document.documentElement.scrollWidth<=innerWidth')
     app.page.clock.set_fixed_time('2026-01-10T12:00:00')
     app.go('radio'); app.page.wait_for_selector('#view a.tile'); app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
     # programy spoza KANALY: ze spisu stacji, z tym samym filtrem długości

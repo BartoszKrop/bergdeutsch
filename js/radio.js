@@ -70,11 +70,19 @@
     return 80*Math.max(0,1-ile/32)+20*Math.max(0,1-Math.abs(a.sek-180)/60);
   }
   let wgDaty=false;
+  /* @@CZEMU: znak zapytania przy potencjalnych egzaminach; po dotknięciu tłumaczy zasady z pasuje() i szansa() */
+  const czemu=()=>`<button type="button" class="czemu" aria-label="Skąd ta lista?" title="Skąd ta lista?" aria-expanded="false" aria-controls="czemu"><span aria-hidden="true">?</span></button><div class="card" id="czemu" hidden>
+    <h2>Skąd ta lista?</h2><p>To audycje podobne do nagrań, które bywały na egzaminach. Apka zgaduje, to nie jest informacja z uczelni.</p>
+    <h3>Trafia tu audycja, która</h3><ul><li>trwa od 2 do 4 minut,</li><li>jest ze stycznia albo lutego ${rokEgz()} (z 8 dawnych nagrań egzaminacyjnych w apce 5 pochodzi z tych miesięcy),</li><li>ma jeden temat, gospodarczy albo polityczny; komentarze też się liczą.</li></ul>
+    <h3>Odpadają</h3><p>Wiadomości, przeglądy prasy, sport, kultura, religia, odcinki serii i inne tematy. Większość z nich nadal jest w Treningu słuchanki.</p>
+    <h3>Jak to jest sprawdzane</h3><p>Apka patrzy tylko na nazwę programu, tytuł i opis, i szuka słów takich jak Wirtschaft, Zoll czy Regierung. Nagrania nie słucha, więc coś może się prześlizgnąć albo wypaść.</p>
+    <h3>Według szansy</h3><p>Do 80 punktów za datę bliską przełomu stycznia i lutego, do 20 za długość bliską 3 minutom. Służy tylko do ustawienia kolejności, to nie jest prawdopodobieństwo.</p></div>`;
+  const czemuKlik=()=>{ const b=$('.czemu'); if(b) b.onclick=()=>b.setAttribute('aria-expanded',!($('#czemu').hidden=!$('#czemu').hidden)); };
   async function radio(kid='wszystko',nr){
     const tu=location.hash; let l=[];
     const sgh=S.mode==='sgh', egz=kid==='egzamin';
     const gora=()=>head(egz?'★ Potencjalne egzaminy':sgh?'Trening słuchanki':'Radio',egz?`Tylko styczeń i luty ${rokEgz()}. Jeden temat, gospodarka albo polityka.`:sgh?'Potencjalne słuchanki: Deutschlandfunk, to samo radio co w nagraniach z egzaminów. Od 2 do 4 minut.':'Krótkie audycje Deutschlandfunk, od 2 do 4 minut.',tyl())+
-      (l.length&&egz?`<div class="foldery">${[['Według szansy',false],['Od najnowszych',true]].map(([n,w],i)=>`<button type="button" class="mini ${w===wgDaty?'on':''}" data-sort="${i}">${n}</button>`).join('')}</div>`:'')+
+      (l.length&&egz?`<div class="foldery zczemu">${[['Według szansy',false],['Od najnowszych',true]].map(([n,w],i)=>`<button type="button" class="mini ${w===wgDaty?'on':''}" data-sort="${i}">${n}</button>`).join('')}${czemu()}</div>`:'')+
       (l.length&&!egz?`<div class="foldery">${[{id:'wszystko',n:'Wszystko'},...[...KANALY,{id:'inne',n:'Inne programy'}].filter(k=>l.some(x=>x.k===k.id))].map(x=>`<a href="#/radio/${x.id}" class="mini ${x.id===kid?'on':''}">${x.n}</a>`).join('')}</div>`:'');
     if(!MEM) view.innerHTML=gora()+'<p class="muted">Pobieram listę audycji…</p>';
     try{ l=await pobierz(); }catch(e){ if(location.hash!==tu) return;
@@ -82,12 +90,13 @@
       $('#znow').onclick=()=>radio(kid,nr); return; }
     if(location.hash!==tu) return;
     /* bez audycji ze stycznia i lutego: sam tytuł i jedno zdanie */
-    if(egz&&!l.some(a=>wSezonie(a)&&pasuje(a))){ view.innerHTML=head('★ Potencjalne egzaminy','',tyl())+'<p class="note">Jeszcze żadna potencjalna egzaminowa słuchanka nie została wykryta.</p>'; return; }
+    if(egz&&!l.some(a=>wSezonie(a)&&pasuje(a))){ view.innerHTML=head('★ Potencjalne egzaminy','',tyl())+`<div class="foldery zczemu"><p class="note">Jeszcze żadna potencjalna egzaminowa słuchanka nie została wykryta.</p>${czemu()}</div>`; czemuKlik(); return; }
     if(!egz&&!l.some(x=>x.k===kid)) kid='wszystko';
     /* l jest już od najnowszych; potencjalne egzaminy bez limitu POKAZ */
     const sezon=egz?l.filter(a=>wSezonie(a)&&pasuje(a)):[], m=egz?(wgDaty?sezon:sezon.sort((a,b)=>szansa(b)-szansa(a))):l.filter(x=>kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
     const dzien=a=>egz?new Date(a.kiedy).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):a.d;
     view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([znane(a)?'odsłuchane':'',kid==='wszystko'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
+    czemuKlik();
     $$('[data-sort]').forEach(b=>b.onclick=()=>{ wgDaty=b.dataset.sort==='1'; radio(kid); });
   }
   function audycja(kid,x){
