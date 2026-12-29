@@ -5,7 +5,7 @@ const wordRow=w=>`<li><div>${say(w.de||w.pl)}<span><b class="${gender(w.de)}">${
  ${w.deck==='my'?`<span class="acts own"><button class="mini" data-edit="${esc(w.id)}" aria-label="Popraw ${esc(w.de||w.pl)}" title="Popraw">${svgIc('edit')}</button><button class="mini" data-del="${esc(w.id)}" aria-label="Usuń ${esc(w.de||w.pl)}" title="Usuń">×</button></span>`:`<span class="acts"><button class="mini star ${wMoich(w.de)?'on':''}" aria-pressed="${wMoich(w.de)}" data-star="${esc(w.id)}" title="${wMoich(w.de)?'Usuń z moich':'Dodaj do moich'}" aria-label="W moich słówkach: ${esc(w.de)}">${svgIc('star')}</button><button class="mini" data-rep="${esc(w.id)}" title="Zgłoś błąd w tym słówku" aria-label="Zgłoś błąd: ${esc(w.de)}">${svgIc('flag')}</button></span>`}</li>`;
 const gender=de=>/^der /.test(de)?'g-m':/^die /.test(de)?'g-f':/^das /.test(de)?'g-n':'';
 // @@DECK-LIST: ekran Słówka: Powtórki, Nowe, foldery, wejście do tematów, Szukaj; tematy (@@TEMATY): „W trakcie”, potem zwinięte grupy (pole talii `grupa`)
-const DECK_GROUPS=[['zycie','Życie codzienne'],['gory','Góry i podróże'],['studia','Studia'],['zwroty','Wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
+const DECK_GROUPS=[['podstawy','Podstawy według kategorii'],['zycie','Życie codzienne'],['gory','Góry i podróże'],['studia','Studia'],['zwroty','Wypełniacze i zwroty'],['sgh','SGH'],['','Inne']];
 const openGroups=new Set();
 const deckRow=(d,ws)=>{ const k=ws.filter(w=>S.srs[w.id]?.ivl>=7).length;
   return `<a class="deck" href="#/slowka/${d.id}">${tileIcon('#/slowka/'+d.id)}<span>${esc(d.name)}</span><small>${ws.length}</small><div class="bar"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></a>`; };

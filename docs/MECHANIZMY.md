@@ -23,6 +23,8 @@ Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Słówka: talie i stosy
 - Talie to teksty `de|pl|przykład|tłumaczenie` w `data/vocab*.js`. To samo słowo w dwóch taliach ma jedną kartę.
+- Grupa „Podstawy według kategorii” (ubrania, części ciała, potrawy, zawody itd.) celowo powtarza część słówek z innych talii, żeby dało się przerobić całą kategorię.
+- Nowe pliki talii ładują się po `biz-talia.js`, inaczej wspólne słówka zmieniłyby id i straciły postęp. Dopiski do starych talii (`data/vocab16.js`) nie mogą zawierać słówek, które już gdzieś są.
 - Dwa stosy: codzienny i biznesowy (talie z grupy „sgh” oraz słówka dodane w trybie Biznesowym). Widać tylko stos bieżącego trybu.
 - Słówko należące do obu stosów ma wspólny postęp.
 - „Moje” to słówka dodane samemu i oznaczone gwiazdką.

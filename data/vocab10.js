@@ -36,7 +36,7 @@ der Dill|koperek
 reif|dojrzały|Die Banane ist noch nicht [reif].|Banan jeszcze nie jest dojrzały.
 der Kern~Kerne|pestka
 die Schale~Schalen|skórka, łupina
-`,'zycie');
+`,'podstawy');
 addDeck('pieczywo','Pieczywo, mięso i nabiał','🥖',`
 das Brot~Brote|chleb|Ein [Brot] und vier Brötchen, bitte.|Poproszę chleb i cztery bułki.
 das Vollkornbrot|chleb pełnoziarnisty
@@ -80,7 +80,7 @@ der Senf|musztarda
 der Essig|ocet
 die Hefe|drożdże
 das Backpulver|proszek do pieczenia
-`,'zycie');
+`,'podstawy');
 addDeck('kolory','Kolory i kształty','🎨',`
 die Farbe~Farben|kolor, farba|Welche [Farbe] hat deine Jacke?|Jakiego koloru jest twoja kurtka?
 rot|czerwony
@@ -110,7 +110,7 @@ der Kreis~Kreise|koło
 das Viereck~Vierecke|czworokąt
 das Dreieck~Dreiecke|trójkąt
 der Streifen~Streifen|pasek (wzór)
-`,'zycie');
+`,'podstawy');
 addDeck('drobiazgi','Drobiazgi w domu i łazience','🧽',`
 der Schwamm~Schwämme|gąbka
 der Eimer~Eimer|wiadro

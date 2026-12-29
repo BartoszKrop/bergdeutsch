@@ -29,6 +29,8 @@ const IC={
 };
 const ICON_OF={
   /* talie */
+  materialy:'blocks',narzedzia:'pot',rosliny:'leaf',wyglad:'osoba',idiomy:'chat','biz-bank':'bank','biz-etyka':'globe',
+  ubrania:'shirt','czesci-ciala':'osoba',zwierzeta2:'leaf',potrawy:'fork',zawody:'work',kraje:'globe',technika:'phone',hobby:'star',swieta:'cal',przybory:'pen',przeciwienstwa:'swap',verben4:'arrow',zwrotne:'repeat',wakacje:'bag','biz-biuro':'work','biz-maile':'chat','biz-rachunki':'table','biz-logistyka':'car','biz-prawo':'flag','biz-cyfra':'phone','biz-klimat':'leaf','biz-wykresy':'slupki','biz-rozmowy':'people',
   owoce:'cup',pieczywo:'cup',kolory:'sun',drobiazgi:'home',wiadomosci:'chat',start:'chat',alltag:'home',essen:'cup',verkehr:'bus',berge:'mount',ski:'snow',uni:'cap',freizeit:'glass',gesund:'health',rede:'chat',fehler:'warn',verben:'arrow',adj:'sun',zeit:'clock',urzad:'bank',cialo:'shirt',rodzina:'people',uczucia:'heart',kuchnia:'pot',spozywcze:'apple',lokal:'fork',zakupy:'bag',mieszkanie:'key',dzien:'clock',transport2:'car',miasto:'pin',natura:'leaf',gory2:'mount',media:'camera',uni2:'cap',praca:'work',zdrowie2:'health',verben2:'arrow',verben3:'chat',adj2:'sun',lacz:'link',zwroty:'sos',liczby:'hash',rzeczy:'bag',spoleczne:'globe',sport:'sport',zwierzeta:'leaf',potoczne2:'bolt',szwaj2:'mount',rozmowa2:'chat',adj3:'star',czas2:'cal',pytania:'ask',kolok:'link',rekcje:'link',story:'flag',my:'star',
   /* zdania */
   mix:'repeat',due:'clock',talk:'chat',daily:'home',plans:'cal',snow:'mount',study:'cap',hard:'star',sos:'sos',flat:'key',food:'fork',past:'clock',opinion:'chat',car:'car',phone:'phone',b2opinie:'star',b2gdyby:'split',b2studia:'cap',b2relacje:'people',b2miejsce:'pin',words:'star',dlg:'swap',
