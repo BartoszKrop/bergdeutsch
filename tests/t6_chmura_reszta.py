@@ -337,14 +337,18 @@ def klawiatura_i_radio(new):
     app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/prasa'); app.page.wait_for_selector('#znow')
 @scenario
 def potencjalne_egzaminy(new):
-    """szansa: styczeń i luty przed resztą, przełom i 3 min najwyżej; kafelek z gwiazdką i dwa sortowania"""
+    """tylko styczeń i luty roku egzaminu; przełom i 3 min najwyżej; przed styczniem lista pusta"""
     app = new(); app.go('start'); app.js("S.mode='sgh'; save()")
-    s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240],['2026-12-31',180],['2027-03-15',180],['2026-10-15',180]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek}))")
-    assert s[0] > s[1] > s[4] and s[0] > s[2] > s[3] > s[4] > s[5] > s[6], s
+    s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek}))")
+    assert s[0] > s[1] > s[2] > s[3], s
+    w = app.js("['2027-01-01','2027-02-28','2027-03-01','2026-12-31','2026-02-01'].map(d=>RADIO.wSezonie({kiedy:+new Date(d+'T12:00')},2027))")
+    assert w == [True, True, False, False, False], w
+    assert app.js("['2026-09-30','2026-10-01','2027-06-01'].map(d=>RADIO.rokEgz(new Date(d+'T12:00')))") == [2026, 2027, 2027]
+    app.page.clock.set_fixed_time('2026-12-29T12:00:00')
     app.go('slucha'); assert 'Trening słuchanki' in app.text('#view') and app.page.locator('#view a[href="#/radio/egzamin"]').count() == 1
-    app.go('radio/egzamin'); app.page.wait_for_selector('#view a.tile'); assert 'średnia szansa' in app.text('#view a.tile') and '2026' in app.text('#view a.tile')
-    app.click('[data-sort="1"]'); app.page.wait_for_selector('[data-sort="1"].on')
-    app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
+    app.go('radio/egzamin'); app.page.wait_for_selector('#view p.note'); assert app.page.locator('#view a.tile').count() == 0 and '2027' in app.text('#view')
+    app.page.clock.set_fixed_time('2026-01-10T12:00:00')
+    app.go('radio'); app.page.wait_for_selector('#view a.tile'); app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
     # programy spoza KANALY: ze spisu stacji, z tym samym filtrem długości
     def katalog(r):
         u = r.request.url

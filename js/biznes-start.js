@@ -41,7 +41,7 @@ function sghCzesci(){
       [r('luki','Luki w tekście','10 luk, 15 słów do wyboru'),r('stresz','Streszczenie','Polski artykuł, niemiecki tekst'),r('pisma','Pisma',lv==='lic'?'Anfrage, Angebot i Mängelrüge':'Anfrage, Angebot, Mängelrüge, Lieferverzug i inne'),[`${b}/proba`,'Próbny egzamin','Całość na czas, jeśli masz ochotę']]],
     slucha:['Słuchanie','Wybierz rodzaj, potem konkretny przykład.',
       [r('sluch','Zadania ze słuchania','Nagranie i pytania'),[`${b}/nagr`,'Nagrania z egzaminów',E.recFiles.length+' nagrań z pytaniami i Twoje własne mp3'],['radio','Trening słuchanki','Potencjalne słuchanki z radia Deutschlandfunk, skąd są też nagrania z egzaminów'],
-        ['radio/egzamin','★ Potencjalne egzaminy','Audycje z radia ułożone według szansy na egzaminie']]]
+        ['radio/egzamin','★ Potencjalne egzaminy','Audycje ze stycznia i lutego, z których może być egzamin']]]
   };
 }
 const czescLista=T=>`<div class="list">${T[2].map(([h,t,d])=>ptile('#/'+h,t,d)).join('')}</div>`;
