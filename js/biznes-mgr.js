@@ -59,15 +59,17 @@ function mgrTexts(id){
 const idb=()=>new Promise((ok,no)=>{ const r=indexedDB.open('bergdeutsch-audio',1);
   r.onupgradeneeded=()=>r.result.createObjectStore('rec',{keyPath:'id',autoIncrement:true}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
 const idbDo=(mode,f)=>idb().then(db=>new Promise((ok,no)=>{ const t=db.transaction('rec',mode), q=f(t.objectStore('rec')); t.oncomplete=()=>ok(q&&q.result); t.onerror=()=>no(t.error); }));
+const dzien=d=>d.split('-').reverse().join('.');
 const presetFor=name=>(E.recQs.find(p=>p.match.test(name))||E.recQs[E.recQs.length-1]).id;
 async function recView(lv,id){
   const b=`biznes/${lv}`;
   let all; try{ all=await idbDo('readonly',s=>s.getAll()); }catch(e){ view.innerHTML=head('Nagrania z egzaminów','',b)+'<p class="note">Ta przeglądarka nie pozwala zapisać plików na urządzeniu.</p>'; return; }
-  const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,qs:bi.qs,zr:bi.zr,builtin:true}:all.find(r=>r.id===+id);
+  const bi=E.recFiles.find(f=>f.id===id), x=bi?{id:bi.id,name:bi.title,preset:bi.preset,src:bi.src,qs:bi.qs,zr:bi.zr||'Nadane '+dzien(bi.data)+'. '+E.recSource,builtin:true}:all.find(r=>r.id===+id);
   if(!x){
     view.innerHTML=head('Nagrania z egzaminów','Nazwy jak w plikach od lektorki. Możesz dodać własne mp3, zostaną tylko na tym urządzeniu.',b)+
       `<label class="btn primary wide">Dodaj nagrania<input type="file" id="file" accept="audio/*,.mp3" multiple hidden></label>`+
-      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),'<em class="tag real">Z materiałów</em> '+esc(f.opis))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title))).join(''))+
+      grid(E.recFiles.map(f=>tile(`#/${b}/nagr/${f.id}`,esc(f.title),'<em class="tag real">Z materiałów</em> '+esc(f.opis+' · nadane '+dzien(f.data)))).join('')+all.map(r=>tile(`#/${b}/nagr/${r.id}`,esc(r.name.replace(/\.[^.]+$/,'')),esc(E.recQs.find(p=>p.id===r.preset).title))).join(''))+
+      `<p class="muted">Nagrania z egzaminów nadano w okresie ${RADIO.okres().nazwa}, najwięcej w lutym.</p>`+
       '<p class="muted">'+esc(E.recSource)+'</p>';
     $('#file').onchange=async e=>{ for(const f of e.target.files) await idbDo('readwrite',s=>s.add({name:f.name,blob:f,preset:presetFor(f.name)}));
       toast('Dodano: '+e.target.files.length); recView(lv); };
@@ -76,7 +78,7 @@ async function recView(lv,id){
   const p=x.qs?{qs:x.qs}:E.recQs.find(q=>q.id===x.preset), url=x.builtin?x.src:URL.createObjectURL(x.blob), key='r:'+x.id;
   view.innerHTML=head(esc(x.name.replace(/\.[^.]+$/,'')),'Na egzaminie słuchasz dwa razy i odpowiadasz pełnymi zdaniami.',b+'/nagr')+
     `<div class="card"><audio controls src="${url}" id="rec"></audio><div class="row"><button class="btn" id="cof">10 s wstecz</button><button class="btn" id="wol" aria-pressed="false">Wolniej</button></div>
-      ${x.builtin?`<p class="muted">${esc(x.zr||E.recSource)}</p>`:''}<label class="muted" ${x.builtin?'hidden':''}>Pytania: <select id="preset">${E.recQs.map(q=>`<option value="${q.id}" ${q.id===x.preset?'selected':''}>${esc(q.title)}</option>`).join('')}</select></label></div>`+
+      ${x.builtin?`<p class="muted">${esc(x.zr)}</p>`:''}<label class="muted" ${x.builtin?'hidden':''}>Pytania: <select id="preset">${E.recQs.map(q=>`<option value="${q.id}" ${q.id===x.preset?'selected':''}>${esc(q.title)}</option>`).join('')}</select></label></div>`+
     p.qs.map(([q,a],i)=>`<div class="card qacard"><p><b>${i+1}. ${esc(q)}</b></p><div class="qaw"><textarea lang="de" rows="5" data-q="${i}" aria-label="Odpowiedź ${i+1}">${esc(B().d[key+':'+i]||'')}</textarea>
       ${a?`<div class="model" data-a hidden><small class="muted">Jak bym odpowiedział:</small><p>${esc(a)}</p></div>`:''}</div>${a?`<label class="check" data-a hidden><input type="checkbox" data-c><span>Moja odpowiedź ma to samo</span></label>`:''}</div>`).join('')+
     (p.qs.some(q=>q[1])?'<button class="btn primary" id="show">Pokaż wzorcowe odpowiedzi (jak bym odpowiedział)</button>'

@@ -149,6 +149,12 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - „Ucz się słówek” na starcie: do 15 zaległych i 5–15 nowych, razem ok. 20 (im mniej zaległych, tym więcej nowych). Model pamięci, formy pytań i odstępy są te same co w trybie codziennym, tylko na słówkach biznesowych.
 - Zadania egzaminu losowane bez powtórek, aż pula się wyczerpie.
 
+### Trening słuchanki i potencjalne egzaminy (`js/radio.js`)
+- W trybie biznesowym „Radio” nazywa się „Trening słuchanki”; w codziennym zostaje „Radio”.
+- Okres egzaminacyjny to miesiące, w których nadano nagrania z egzaminów (`data` w `E.recFiles`), liczone po kole roku: zaczyna się po najdłuższej przerwie. Teraz: październik–kwiecień.
+- W tym okresie w Słuchaniu jest na dole kafelek „★ Potencjalne egzaminy” (`#/radio/egzamin`): audycje z radia (2–4 min) nadane od początku bieżącego okresu. Poza okresem kafelka nie ma.
+- Lista sięga tak daleko, jak katalog (200 ostatnich odcinków programu).
+
 ## Dodawanie słówek i słownik
 - Kolejność szukania: paczka słownika w apce (bez sieci), Wikisłownik, tłumacz MyMemory (ma dzienny limit).
 - Samo zapisuje się tylko to, co jest w słowniku. Literówka, zwrot, złożenie i tłumaczenie maszynowe czekają na zatwierdzenie.

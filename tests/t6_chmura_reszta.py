@@ -336,6 +336,19 @@ def klawiatura_i_radio(new):
     app.page.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body='zle()', content_type='text/javascript'))
     app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/prasa'); app.page.wait_for_selector('#znow')
 @scenario
+def potencjalne_egzaminy(new):
+    """okres z dat nagrań (po kole roku), kafelek z gwiazdką w Słuchaniu i lista tylko z bieżącego okresu"""
+    app = new(); app.go('start'); app.js("S.mode='sgh'; save()")
+    o = app.js("(()=>{const f=d=>{const x=RADIO.okres(new Date(d)); return [x.nazwa,x.trwa,new Date(x.start).getFullYear()]}; return [f('2026-12-29T12:00'),f('2027-04-30T12:00'),f('2027-05-01T12:00'),f('2027-10-01T12:00')]})()")
+    assert o == [['październik–kwiecień',True,2026],['październik–kwiecień',True,2026],['październik–kwiecień',False,2026],['październik–kwiecień',True,2027]], o
+    app.page.clock.set_fixed_time('2026-12-29T12:00:00')
+    app.go('slucha'); assert 'Trening słuchanki' in app.text('#view') and app.page.locator('#view a[href="#/radio/egzamin"]').count() == 1
+    app.go('radio/egzamin'); app.page.wait_for_selector('#view a.tile'); assert app.page.locator('#view a.tile[href="#/radio/egzamin/0"]').count() == 1
+    app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
+    app.page.clock.set_fixed_time('2027-06-15T12:00:00')
+    app.go('slucha'); assert app.page.locator('#view a[href="#/radio/egzamin"]').count() == 0
+
+@scenario
 def uwagi_z_telefonu(new):
     """inny poprawny szyk, pisanie bez kursora w polu, przycisk pod polem, kolory liczby mnogiej, podpowiedzi zostają"""
     app = new(); P = app.page
