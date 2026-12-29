@@ -45,3 +45,17 @@ body.wieczor main{margin:0;padding:0;max-width:none}
 @media(max-width:959px){body:has(#view .ph.exh) main .fb-row:has([data-ok]) .btn{flex:1 1 0;min-height:var(--btn-h);font-size:1rem}body:has(#view .ph.exh) main .fb-row:has([data-ok]) .btn.primary{flex-basis:0}}
 /* zaliczone mimo umlautu: poprawka i błąd na żółto */
 .fb-almost .morf b,.fb-almost .you .bad{color:inherit;background:color-mix(in srgb,#d99a00 28%,transparent);text-decoration:none}
+/* @@CSS-SYNONIMY: „inaczej” i kafelki synonimów pod słówkiem */
+.syny{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:10px 0 2px}
+.syn-n{font-size:.8rem;color:var(--mut)}
+.syn{font-size:.95rem;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:999px}
+/* @@CSS-KONIEC-RUNDY */
+#runda .rkreski{display:flex;gap:4px;margin:2px 0 14px}
+#runda .rkreski i{flex:1;height:6px;border-radius:3px;background:var(--acc)}
+#runda .rkreski i.zle{background:var(--warm)}
+#runda .prompt{margin:0 0 10px}
+#runda .rlista{list-style:none;margin:0 0 16px;padding:0;text-align:left;border-top:1px solid var(--line)}
+#runda .rlista li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 2px;border-bottom:1px solid var(--line)}
+#runda .rlista span{color:var(--mut)}
+#runda .dwa{display:flex;justify-content:center;gap:28px;margin-top:6px}
+#runda .dwa .linklike{min-height:44px}
