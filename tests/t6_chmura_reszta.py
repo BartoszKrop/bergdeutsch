@@ -339,20 +339,25 @@ def klawiatura_i_radio(new):
 def potencjalne_egzaminy(new):
     """tylko styczeń i luty roku egzaminu; przełom i 3 min najwyżej; przed styczniem lista pusta"""
     app = new(); app.go('start'); app.js("S.mode='sgh'; save()")
-    s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek}))")
+    s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek,t:'',o:''}))")
     assert s[0] > s[1] > s[2] > s[3], s
+    # tytuły dawnych słuchanek przechodzą; wiele tematów, sport, kultura, serie i inne tematy odpadają
+    dawne = app.js("EXAM.recFiles.map(f=>f.title+' '+f.opis).map(t=>RADIO.pasuje({prog:'Europa heute',t,o:''}))")
+    assert sum(dawne) >= 7, dawne
+    p = app.js("[['Kommentar','Streit um Zölle'],['Presseschau','EU'],['Die Nachrichten','EU'],['Sportgespräch','EU'],['Kultur aktuell','EU'],['Dlf Doku','EU (2/6)'],['Kommentar','Mein Garten']].map(([prog,t])=>RADIO.pasuje({prog,t,o:''}))")
+    assert p == [True,False,False,False,False,False,False], p
     w = app.js("['2027-01-01','2027-02-28','2027-03-01','2026-12-31','2026-02-01'].map(d=>RADIO.wSezonie({kiedy:+new Date(d+'T12:00')},2027))")
     assert w == [True, True, False, False, False], w
     assert app.js("['2026-09-30','2026-10-01','2027-06-01'].map(d=>RADIO.rokEgz(new Date(d+'T12:00')))") == [2026, 2027, 2027]
     app.page.clock.set_fixed_time('2026-12-29T12:00:00')
     app.go('slucha'); assert 'Trening słuchanki' in app.text('#view') and app.page.locator('#view a[href="#/radio/egzamin"]').count() == 1
-    app.go('radio/egzamin'); app.page.wait_for_selector('#view p.note'); assert app.page.locator('#view a.tile').count() == 0 and '2027' in app.text('#view')
+    app.go('radio/egzamin'); app.page.wait_for_selector('#view p.note'); assert app.page.locator('#view a.tile, #view [data-sort]').count() == 0 and 'żadna potencjalna egzaminowa słuchanka nie została wykryta' in app.text('#view p.note')
     app.page.clock.set_fixed_time('2026-01-10T12:00:00')
     app.go('radio'); app.page.wait_for_selector('#view a.tile'); app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
     # programy spoza KANALY: ze spisu stacji, z tym samym filtrem długości
     def katalog(r):
         u = r.request.url
-        ep = lambda n, ms: {'kind':'podcast-episode','trackName':n,'collectionName':'Europa heute','releaseDate':'2026-12-28T08:00:00Z','trackTimeMillis':ms,'episodeUrl':'https://example.org/%s.mp3'%n,'episodeGuid':n}
+        ep = lambda n, ms: {'kind':'podcast-episode','trackName':n,'collectionName':'Europa heute','description':'EU','releaseDate':'2026-12-28T08:00:00Z','trackTimeMillis':ms,'episodeUrl':'https://example.org/%s.mp3'%n,'episodeGuid':n}
         w = [{'kind':'podcast','collectionId':112300351}] if 'entity=podcast&' in u else [ep('krotkie',180000), ep('dlugie',1500000)] if 'id=112300351&' in u else []
         r.fulfill(status=200, body='cb(%s)' % json.dumps({'results':w}), content_type='text/javascript')
     app.page.route('https://itunes.apple.com/**', katalog)
