@@ -164,8 +164,6 @@ body #umlbar button{flex:none;width:52px;font-size:1.3rem;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.morf s{display:inline-block;overflow:clip;overflow-clip-margin:0;white-space:nowrap;vertical-align:baseline;animation:morfs .9s .5s both}.morf b{display:inline-block;animation:morfb .45s 1.1s backwards}}
 @keyframes morfs{from{opacity:1;font-size:1em;max-width:12em}to{opacity:.55;font-size:.8em;max-width:8em}}@keyframes morfb{from{opacity:0;transform:translateY(8px)}}
 .minutka{display:block;color:var(--ink)}.minutka small{display:block;color:var(--warm);font-weight:700}.minutka b{display:block;font-size:1.15rem}.minutka span{color:var(--mut);font-size:.9rem}
-.osth{font-size:.84rem;color:var(--mut);margin:0 0 4px}
-.ost .tile{display:flex;align-items:center;min-height:var(--wiersz-h);padding:4px 8px}.ost h3{margin:0}.ost p{margin:0}
 .wiedza{display:flex;gap:2px;height:28px}.wiedza a{min-width:0;border-radius:4px}.w-swieze{background:var(--warm)}.w-stale{background:var(--ok)}.w-nowe{background:var(--line)}
 .legenda{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.86rem;color:var(--mut)}.legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .prognoza{display:flex;gap:3px;height:120px}.prognoza div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;font-size:.66rem;color:var(--mut)}.prognoza i{display:block;width:100%;min-height:2px;background:var(--acc);border-radius:3px 3px 0 0}

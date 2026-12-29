@@ -77,9 +77,9 @@ def trening_do_konca(new):
         app.go('start'); assert app.text('#start') == 'Kontynuuj' and app.text('.kroki').count('zrobione') == 2
         app.js("location.hash='#/cwicz/rodzaj'"); P.wait_for_timeout(100)
         if app.js("SES.steps.some(s=>s[0]==='cwicz/rodzaj')") is False:
-            while not P.locator('#snext').count(): assert odpowiedz(app)
-            assert 'Wróć do treningu' in app.text('#snext') and nr() == 2; app.click('#snext')
-        else: app.go('start'); app.click('#start')
+            while P.locator('.exh').count(): assert odpowiedz(app)
+            assert P.locator('#snext, #sbar').count() == 0 and nr() == 2, 'poza etapem treningu nie widać'
+        app.go('start'); app.click('#start')
         assert app.js('location.hash') == '#/tlumacz/mix' and '3 z 8' in app.text('.cnt'), app.text('.cnt')
         while not P.locator('#snext').count(): assert odpowiedz(app)
         app.click('#snext'); assert nr() == 3; P.wait_for_timeout(100)
@@ -265,17 +265,14 @@ def kontynuuj(new):
     app = new()
     app.go('start')
     app.click('#start')
-    if app.page.locator('.exmenu').count(): app.click('.exmenu>summary')
+    assert app.page.locator('#sbar, #sskip').count() == 0; app.go('start')
     app.click('#sskip')
     app.page.reload()
     app.page.wait_for_timeout(300)
     app.go('start')
     assert app.text('#start') == 'Kontynuuj' and '2/' in app.text('.today')
     app.click('#start')
-    app.click('.exmenu>summary' if app.page.locator('.exmenu').count() else '#sbar .menu-more>summary')
-    assert '2/' in app.text('#sbar')
-    app.click('#squit')
-    app.go('start')
+    app.go('start'); app.click('#squit')
     assert app.text('#start') == 'Zaczynamy'
 
 
@@ -567,7 +564,7 @@ def forma_pytania(new):
     app.js("S.srs={}; go('start'); go('cwicz/pisz')"); P.wait_for_selector('#ti'); assert P.locator('.dwa button').count() == 2
     P.locator('.dwa button').last.click(); assert app.js("Object.values(S.srs)[0].f") == 3 and P.locator('.cnt').inner_text().startswith('2 ')
     # „same fiszki”
-    ekran(0); app.click('.exmenu>summary'); app.click('#jak'); app.click('[data-z=fiszki]'); app.click('.arkx'); P.wait_for_timeout(80); assert P.locator('#flash').count() == 1 and app.js('S.bezPisania')
+    ekran(0); app.click('#jak'); app.click('[data-z=fiszki]'); app.click('.arkx'); P.wait_for_timeout(80); assert P.locator('#flash').count() == 1 and app.js('S.bezPisania')
 
 
 @scenario
@@ -648,7 +645,7 @@ def jak_sie_uczyc(new):
     app = new(); P = app.page; app.go('slowka'); app.click('#jakw')
     assert P.locator('[data-z=pelna][aria-pressed=true]').count() == 1
     app.click('[data-z=bezpisania]'); assert app.js("[S.formy.wybor,S.formy.luka,S.formy.pisanie,S.formy.zdanie,S.bezPisania]") == [True, False, False, False, False]
-    app.click('#f-luka'); assert 'Własny zestaw' in app.text('#ark')
+    app.click('#f-luka'); assert P.locator('[data-z][aria-pressed=true]').count() == 0 and app.js("(()=>{const x=document.querySelector('.arkb'); return x.scrollHeight<=x.clientHeight&&x.scrollWidth<=x.clientWidth})()"), 'własny zestaw; arkusz bez przewijania'
     app.click('#jcicho'); assert app.js("[S.cicho,wolno('sluch'),wolno('mowa')]") == [True, False, False]
     app.click('[data-co=kier][data-v=mix]'); app.click('[data-co=runda][data-v=dalej]'); app.click('.arkx')
     app.js("window.CZYT=[]; tts=(t,s,e,l)=>CZYT.push(t); S.bezPisania=true; S.formy=undefined; S.bezPiatek=true; WORDS.slice(0,12).forEach(w=>S.srs[w.id]={ivl:1,reps:1,lapses:0,due:1}); S.dueN=0; save()")

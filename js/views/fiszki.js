@@ -57,20 +57,19 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
   };
   const koniec=()=>{
       if(!total){ done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
-        const rz=view.querySelector('.row.center'), ile=Math.min(S.newN||10,newWords('all').length); if(src!=='due'||!rz||!ile||SES) return;
+        const rz=view.querySelector('.row.center'), ile=Math.min(S.newN||10,newWords('all').length); if(src!=='due'||!rz||!ile||wEtapie()) return;
         rz.querySelector('.primary')?.classList.remove('primary'); rz.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="nowe">Weź ${ile} ${ile===1?'nowe':'nowych'}</button>`); $('#nowe').onclick=()=>vFiszki('new'); return; }
       if(src==='new') noweZrobione();
       done('Sesja skończona',missed.length?`Od razu dobrze: ${total-missed.length} z ${total}.`:`Wszystkie słówka od razu dobrze (${total}).`,'slowka',{missed,retry:()=>vFiszki([...missed])});
       if(src==='nauka'){ const r=view.querySelector('.row.center'); if(r&&newWords().length){ r.querySelector('.primary')?.classList.remove('primary'); r.insertAdjacentHTML('afterbegin','<button class="btn primary" id="more">Ucz się dalej</button>'); $('#more').onclick=()=>vFiszki('nauka'); } return; }
-      if(src==='new'){ const r=view.querySelector('.row.center'); if(r&&!SES&&newWords().length){ r.querySelector('.primary')?.classList.remove('primary'); r.insertAdjacentHTML('afterbegin','<button class="btn primary" id="jeszcze5">Jeszcze 5</button>'); $('#jeszcze5').onclick=()=>vFiszki('new',5); } return; }
+      if(src==='new'){ const r=view.querySelector('.row.center'); if(r&&!wEtapie()&&newWords().length){ r.querySelector('.primary')?.classList.remove('primary'); r.insertAdjacentHTML('afterbegin','<button class="btn primary" id="jeszcze5">Jeszcze 5</button>'); $('#jeszcze5').onclick=()=>vFiszki('new',5); } return; }
       const left=src==='due'?duePortion().length&&dueWords().length:0; if(!left) return;
-      const row=view.querySelector('.row.center'); if(!row||SES) return; row.querySelector('.primary')?.classList.remove('primary');
+      const row=view.querySelector('.row.center'); if(!row||wEtapie()) return; row.querySelector('.primary')?.classList.remove('primary');
       row.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="more">Jeszcze ${Math.min(left,dueSize())} (zostało ${left})</button>`);
       $('#more').onclick=()=>vFiszki('due');
   };
   const odslon=()=>{ const k=RUCH.kopia($('#flash')); shown=true; draw(); RUCH.odwroc(k); };
-  /* menu „…”: jeden przycisk do arkusza „Jak się uczyć” (js/jak-sie-uczyc.js); zmiany działają od bieżącej karty */
-  const menu=()=>'<button type="button" class="mini" id="jak">Jak się uczyć</button>';
+  /* „…” od razu otwiera „Jak się uczyć” (js/jak-sie-uczyc.js); zmiany działają od bieżącej karty */
   const menuDziala=()=>{ $('#jak').onclick=()=>jakSieUczyc(()=>{ shown=false; said=''; pomoc=0; stopSpeak(); draw(); }); };
   /* @@FISZKA-EKRAN: karta wypełnia ekran, nad nią sam pasek postępu, pod nią przyciski (.fi, @@CSS-FISZKA) */
   /* @@ZNASZ: pasek 0–100 pod słówkiem (js/pasek.js) */
@@ -81,7 +80,7 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
   const pomocHTML=(w,forma)=>`<div class="podp" aria-live="polite">${pomocSrodek(w,forma)}</div>`;
   const pomocDziala=(w,forma)=>{ const b=$('#podp'); if(!b) return; b.onmousedown=e=>e.preventDefault(); /* klawiatura zostaje */
     b.onclick=()=>{ pomoc++; $('.podp').innerHTML=pomocSrodek(w,forma); pomocDziala(w,forma); }; };
-  const glowa=()=>exHead('Fiszki','slowka',i,q.length,menu()).replace('ph exh','ph exh fi').replace('<details',cofaczHTML(undo.length)+'<details');
+  const glowa=()=>exHead('Fiszki','slowka',i,q.length).replace('ph exh','ph exh fi').replace('</div></header>',cofaczHTML(undo.length)+'<button type="button" class="cofacz kropki" id="jak" aria-label="Jak się uczyć">…</button></div></header>');
   const cofaczDziala=()=>{ const u=$('#undo'); if(u) u.onclick=takeBack; };
   const draw=()=>{
     if(i>=q.length&&drugie.length){ const ost=q[q.length-1]; q=shuffle(drugie); if(q.length>1&&q[0]===ost) q.push(q.shift()); drugie=[]; i=0; undo.length=0; toast('Jeszcze raz, teraz z głowy'); }

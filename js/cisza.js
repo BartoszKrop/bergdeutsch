@@ -20,7 +20,7 @@ const samo=(...a)=>{ if(wolno('sluch')) speak(...a); };
   function przycisk(){
     const k=CISZA.rodzaj(location.hash.slice(2)); if(!k||$('#cisza')||CISZA.dzis(k)) return;
     const ex=$('#view .ph.exh .exrow'); if(ex&&!$('.exmenu',ex)) ex.insertAdjacentHTML('beforeend',exMenu(''));
-    const m=$('.exmenu>div',ex||view)||$('#sbar .menu-more>div'); if(!m) return;
+    const m=$('.exmenu>div',ex||view)||$('#sbar'); if(!m) return;
     m.insertAdjacentHTML('beforeend',`<button class="mini" id="cisza">Teraz nie mogę ${CISZA.nazwa[k]}</button>`); $('#cisza').onclick=()=>wylacz(k);
   }
   on('routed',przycisk); new MutationObserver(przycisk).observe(view,{childList:true});

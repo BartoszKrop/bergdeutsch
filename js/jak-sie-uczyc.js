@@ -7,20 +7,23 @@ function ustawFormy(t){ S.formy=t; S.bezPisania=FORMY_DO_WYBORU.every(k=>!t[k]);
 /* po(): wywołane po zamknięciu, tylko gdy coś się zmieniło */
 function jakSieUczyc(po){
   const stan=()=>JSON.stringify([S.formy,S.bezPisania,S.rev,S.mix,S.readCards,S.czytajDe,S.cicho,S.bezPiatek,S.poRundzie,S.newN]), przed=stan();
-  const wybor=(nazwa,co,opcje,jest)=>`<div class="jak-w" role="group" aria-label="${nazwa}"><h3>${nazwa}</h3><div class="jak-seg">${opcje.map(([v,n])=>`<button type="button" data-co="${co}" data-v="${v}" aria-pressed="${String(v)===String(jest)}">${n}</button>`).join('')}</div></div>`;
-  const prze=(id,nazwa,opis,on)=>`<label class="switch"><input type="checkbox" id="${id}" ${on?'checked':''}> <span>${nazwa}${opis?`<small>${opis}</small>`:''}</span></label>`;
-  const tresc=()=>{ const t=formyWlaczone(), z=zestawForm(); return `
-    <div class="jak-seg jak-z" role="group" aria-label="Gotowe zestawy">${Object.entries(ZESTAWY_FORM).map(([k,[n]])=>`<button type="button" data-z="${k}" aria-pressed="${k===z}">${n}</button>`).join('')}</div>
-    ${z?'':'<p class="muted">Własny zestaw.</p>'}
-    ${prze('jcicho','Bez dźwięku','Nic nie czyta samo, bez zadań ze słuchu i mówienia.',S.cicho)}
-    <h3>Formy pytań</h3>
-    ${prze('f-wybor','Wybór z czterech','',t.wybor)}${prze('f-luka','Luka w zdaniu','',t.luka)}${prze('f-pisanie','Pisanie słówka','',t.pisanie)}${prze('f-zdanie','Całe zdanie','',t.zdanie)}
-    <p class="muted">Zwykła fiszka jest zawsze.</p>
-    ${wybor('Pytaj','kier',[['pl','Po polsku'],['de','Po niemiecku'],['mix','Na zmianę']],S.mix?'mix':(S.rev??true)?'pl':'de')}
-    ${wybor('Czytaj na głos','glos',[['all','Wszystko'],['de','Niemiecki'],['nic','Nic']],!(S.readCards??true)?'nic':S.czytajDe?'de':'all')}
-    ${wybor('Po rundzie','runda',[['pytaj','Zapytaj'],['od','Powtórz'],['dalej','Idź dalej']],S.poRundzie||'pytaj')}
-    ${wybor('Nowe słówka naraz','ile',[5,10,15,20].map(n=>[n,n]),S.newN||10)}
-    ${prze('jpiatki','Nowe najpierw pokaż po 5','',!S.bezPiatek)}`; };
+  /* trzy rodzaje kontrolek i nic poza tym: pole do zaznaczenia (kilka naraz), pasek (jedno z kilku), przełącznik (tak albo nie) */
+  const pasek=(opcje,jest,co,nazwa)=>`<div class="jak-seg" role="group" aria-label="${nazwa}">${opcje.map(([v,n])=>`<button type="button" ${co?`data-co="${co}" data-v`:'data-z'}="${v}" aria-pressed="${String(v)===String(jest)}">${n}</button>`).join('')}</div>`;
+  const wiersz=(nazwa,co,opcje,jest)=>`<div class="jak-w"><span>${nazwa}</span>${pasek(opcje,jest,co,nazwa)}</div>`;
+  const pole=(k,nazwa,on)=>`<label class="jak-p"><input type="checkbox" id="f-${k}" ${on?'checked':''}><span>${nazwa}</span></label>`;
+  const prze=(id,nazwa,on)=>`<label class="switch jak-w"><input type="checkbox" id="${id}" ${on?'checked':''}><span>${nazwa}</span></label>`;
+  const tresc=()=>{ const t=formyWlaczone(); return `
+    ${pasek(Object.entries(ZESTAWY_FORM).map(([k,[n]])=>[k,n]),zestawForm()||'','','Gotowe zestawy')}
+    <h3>Oprócz fiszek pytaj też tak</h3>
+    <div class="jak-pola">${pole('wybor','Wybór z czterech',t.wybor)}${pole('luka','Luka w zdaniu',t.luka)}${pole('pisanie','Pisanie słówka',t.pisanie)}${pole('zdanie','Całe zdanie',t.zdanie)}</div>
+    <h3>Przebieg</h3>
+    ${wiersz('Pytanie','kier',[['pl','Polski'],['de','Niemiecki'],['mix','Na zmianę']],S.mix?'mix':(S.rev??true)?'pl':'de')}
+    ${wiersz('Po rundzie','runda',[['pytaj','Zapytaj'],['od','Powtórz'],['dalej','Dalej']],S.poRundzie||'pytaj')}
+    ${wiersz('Nowych naraz','ile',[5,10,15,20].map(n=>[n,n]),S.newN||10)}
+    ${prze('jpiatki','Najpierw pokaż 5 nowych',!S.bezPiatek)}
+    <h3>Dźwięk</h3>
+    ${prze('jcicho','Bez dźwięku i mówienia',S.cicho)}
+    ${S.cicho?'':wiersz('Czytaj','glos',[['all','Wszystko'],['de','Niemiecki'],['nic','Nic']],!(S.readCards??true)?'nic':S.czytajDe?'de':'all')}`; };
   const a=arkusz('Jak się uczyć',tresc(),{cls:'jak',po:trasa=>{ if(!trasa&&stan()!==przed) po?.(); }}), t=$('.arkt',a.el);
   /* po zmianie arkusz rysuje się od nowa w tym samym miejscu, z fokusem na tym samym przycisku */
   const odnow=sel=>{ save(); const y=$('.arkb',a.el).scrollTop; t.innerHTML=tresc(); $('.arkb',a.el).scrollTop=y; $(sel,t)?.focus({preventScroll:true}); };

@@ -50,7 +50,7 @@ on('render:settings',()=>{
   $('#newN').onchange=e=>{S.newN=Math.min(50,Math.max(3,+e.target.value||10));save();};
   $('#focus').onchange=e=>{S.focus=e.target.value;save();};
 });
-new MutationObserver(()=>{ if(SES&&!$('#sbar')&&$('#view .ph')) sessionBar(); }).observe(view,{childList:true});
+new MutationObserver(()=>{ if(SES&&!$('#sbar')) sessionBar(); }).observe(view,{childList:true});
 on('route',()=>{ stopPlay(); stopMedia(); $$('.big-show').forEach(x=>x.remove()); });
 on('routed',sessionBar);
 /* odświeżenie na ekranie skończonego etapu: od razu następny */
