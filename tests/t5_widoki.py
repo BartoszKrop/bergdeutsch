@@ -136,7 +136,7 @@ def tryb_nauki(new):
     assert app.js("S.mode")=='sgh' and 'sghstart' in app.js('location.hash')
     assert app.js("document.body.dataset.mode")=='sgh' and app.page.get_attribute('#msw [data-tryb=sgh]','aria-pressed')=='true'
     assert app.js("[...document.querySelectorAll('#nav a.tab')].filter(a=>a.offsetParent).map(a=>a.dataset.id)")==['sghstart','slowka','dodaj','gramatyka','ucz']
-    app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+1 and app.js("document.querySelector('#nav a.on').dataset.id")=='sghstart'
+    app.go('egzamin'); assert app.page.locator('#view a.ptile').count()==app.js("document.querySelectorAll('#view .list').length")*3+2 and app.js("document.querySelector('#nav a.on').dataset.id")=='sghstart'
     # nauka słówek na wierzchu: tylko biznesowe, zaległe najpierw, przy mniejszej zaległości więcej nowych
     app.js("S.srs={}; newWords().slice(0,8).forEach(w=>S.srs[w.id]={ivl:2,pi:2,p:30,reps:1,lapses:0,due:1}); save()"); app.go('ucz'); app.go('sghstart')
     assert '8 powtórek i 12 nowych' in app.text('.nauka') and app.js("[0,8,15].map(naukaNowe)") == [15, 12, 5]
