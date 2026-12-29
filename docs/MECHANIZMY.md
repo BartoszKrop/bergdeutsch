@@ -154,7 +154,8 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Na dole Słuchania jest kafelek „★ Potencjalne egzaminy” (`#/radio/egzamin`): wszystkie audycje z radia (2–4 min, bez limitu 60), sortowane „Według szansy” (domyślnie) albo „Od najnowszych”.
 - Szansa (`szansa`, 0–100): data w styczniu lub lutym 60–80 (najwięcej na przełomie), inne miesiące poniżej 40 (im bliżej przełomu, tym więcej), plus do 20 za długość bliską 3 min. Rok się nie liczy.
 - Podpis: styczeń i luty „duża szansa”, grudzień i marzec „średnia”, reszta „mała”.
-- Lista sięga tak daleko, jak katalog (200 ostatnich odcinków programu).
+- Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”.
+- Lista sięga tak daleko, jak katalog: 200 ostatnich odcinków programu z `KANALY`, 100 każdego z pozostałych.
 
 ## Dodawanie słówek i słownik
 - Kolejność szukania: paczka słownika w apce (bez sieci), Wikisłownik, tłumacz MyMemory (ma dzienny limit).

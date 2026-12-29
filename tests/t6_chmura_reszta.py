@@ -345,6 +345,15 @@ def potencjalne_egzaminy(new):
     app.go('radio/egzamin'); app.page.wait_for_selector('#view a.tile'); assert 'średnia szansa' in app.text('#view a.tile') and '2026' in app.text('#view a.tile')
     app.click('[data-sort="1"]'); app.page.wait_for_selector('[data-sort="1"].on')
     app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
+    # programy spoza KANALY: ze spisu stacji, z tym samym filtrem długości
+    def katalog(r):
+        u = r.request.url
+        ep = lambda n, ms: {'kind':'podcast-episode','trackName':n,'collectionName':'Europa heute','releaseDate':'2026-12-28T08:00:00Z','trackTimeMillis':ms,'episodeUrl':'https://example.org/%s.mp3'%n,'episodeGuid':n}
+        w = [{'kind':'podcast','collectionId':112300351}] if 'entity=podcast&' in u else [ep('krotkie',180000), ep('dlugie',1500000)] if 'id=112300351&' in u else []
+        r.fulfill(status=200, body='cb(%s)' % json.dumps({'results':w}), content_type='text/javascript')
+    app.page.route('https://itunes.apple.com/**', katalog)
+    app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/inne'); app.page.wait_for_selector('#view a.tile')
+    assert app.page.locator('#view a.tile').count() == 1 and 'krotkie' in app.text('#view a.tile')
 
 @scenario
 def uwagi_z_telefonu(new):

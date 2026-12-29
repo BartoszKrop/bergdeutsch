@@ -1,35 +1,45 @@
 'use strict';
 /* @@RADIO: najnowsze audycje Deutschlandfunk. Listę odcinków daje publiczne API katalogu Apple Podcasts (kanał RSS stacji
    nie wpuszcza innych stron), a dźwięk leci prosto z serwera stacji; niczego nie kopiujemy do repozytorium.
-   Tylko odcinki od OD do DO sekund, z kilku programów na jednej liście. Gdy lista się nie wczyta, zostaje link do strony stacji. */
+   Tylko odcinki od OD do DO sekund, ze wszystkich programów stacji w katalogu. Gdy lista się nie wczyta, zostaje link do strony stacji. */
 (()=>{
   const DLF='https://www.deutschlandfunk.de/';
   /* ap: numer programu w Apple Podcasts */
   const KANALY=[
     {id:'komentarze',n:'Komentarze',ap:207431234},{id:'gospodarka',n:'Gospodarka',ap:414180136},{id:'prasa',n:'Przegląd prasy',ap:298764679},
     {id:'nauka',n:'Nauka',ap:79538418},{id:'aktualne',n:'Aktualne',ap:474475469},{id:'leicht',n:'Prosty język',ap:1456279684}];
+  /* STACJA: numer Deutschlandfunk w katalogu. Pozostałe programy bierzemy z jego spisu, po PACZKA w jednym zapytaniu
+     (katalog pozwala na ok. 20 zapytań na minutę) */
+  const STACJA=909679435, PACZKA=8, ILE_INNE=100;
   const OD=120, DO=240;
   const ILE=200, POKAZ=60; let MEM=null; const https=u=>{ try{ const x=new URL(u); if(x.protocol==='http:') x.protocol='https:'; return x.protocol==='https:'?x.href:''; }catch(e){ return ''; } };
   const goly=h=>(new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim();
   const czas=ms=>{ const n=Math.round(ms/1e3); return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' min'; };
   function czytaj(j){
     return (j?.results||[]).filter(x=>x.kind==='podcast-episode'&&x.trackTimeMillis>=OD*1e3&&x.trackTimeMillis<=DO*1e3).map(x=>{ const d=new Date(x.releaseDate);
-      return {src:https(x.episodeUrl),t:goly(x.trackName),o:goly(x.description||x.shortDescription),min:czas(x.trackTimeMillis),sek:x.trackTimeMillis/1e3,kiedy:+d||0,d:isNaN(d)?'':d.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}),id:x.episodeGuid||x.trackId||x.trackName}; })
+      return {prog:goly(x.collectionName),src:https(x.episodeUrl),t:goly(x.trackName),o:goly(x.description||x.shortDescription),min:czas(x.trackTimeMillis),sek:x.trackTimeMillis/1e3,kiedy:+d||0,d:isNaN(d)?'':d.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}),id:x.episodeGuid||x.trackId||x.trackName}; })
       .filter(x=>x.src&&x.t);
   }
   /* API odpowiada skryptem (JSONP), więc uruchamiamy go w odizolowanej ramce bez dostępu do apki; wraca sam tekst JSON */
-  const katalog=ap=>new Promise((ok,nie)=>{
+  const katalog=(id,co='podcastEpisode',ile=ILE)=>new Promise((ok,nie)=>{
     const f=document.createElement('iframe'); f.hidden=true; f.setAttribute('sandbox','allow-scripts');
     const koniec=(g,v)=>{ clearTimeout(t); removeEventListener('message',sluchaj); f.remove(); g(v); };
     const sluchaj=e=>{ if(e.source!==f.contentWindow) return; try{ koniec(ok,JSON.parse(e.data)); }catch(x){ koniec(nie,x); } };
-    const t=setTimeout(()=>koniec(nie,new Error('czas')),15000); addEventListener('message',sluchaj);
-    f.srcdoc=`<script>function cb(x){parent.postMessage(JSON.stringify(x),'*')}function zle(){parent.postMessage('blad','*')}<\/script><script src="https://itunes.apple.com/lookup?id=${ap}&country=DE&media=podcast&entity=podcastEpisode&limit=${ILE}&callback=cb" onerror="zle()"><\/script>`;
+    const t=setTimeout(()=>koniec(nie,new Error('czas')),25000); addEventListener('message',sluchaj);
+    f.srcdoc=`<script>function cb(x){parent.postMessage(JSON.stringify(x),'*')}function zle(){parent.postMessage('blad','*')}<\/script><script src="https://itunes.apple.com/lookup?id=${id}&country=DE&media=podcast&entity=${co}&limit=${ile}&callback=cb" onerror="zle()"><\/script>`;
     document.body.append(f);
   });
-  /* wszystkie programy naraz; ten sam odcinek bywa w dwóch, zostaje raz. Pojedynczy program może się nie wczytać */
+  /* spis programów stacji bez tych z KANALY, potem ich odcinki paczkami */
+  async function inne(){
+    const znane=new Set(KANALY.map(k=>k.ap)), ids=((await katalog(STACJA,'podcast',200)).results||[]).map(x=>x.kind==='podcast'&&x.collectionId).filter(id=>id&&!znane.has(id));
+    const paczki=Array.from({length:Math.ceil(ids.length/PACZKA)},(_,i)=>ids.slice(i*PACZKA,(i+1)*PACZKA));
+    const w=await Promise.allSettled(paczki.map(async p=>czytaj(await katalog(p.join(),'podcastEpisode',ILE_INNE))));
+    return w.flatMap(x=>x.value||[]).map(x=>({...x,k:'inne',kn:x.prog}));
+  }
+  /* wszystkie programy naraz; ten sam odcinek bywa w dwóch, zostaje raz. Pojedyncze zapytanie może się nie udać */
   async function pobierz(){
     if(MEM&&Date.now()-MEM.kiedy<6e5) return MEM.l;
-    const w=await Promise.allSettled(KANALY.map(async k=>czytaj(await katalog(k.ap)).map(x=>({...x,k:k.id,kn:k.n})))), seen=new Set();
+    const w=await Promise.allSettled([...KANALY.map(async k=>czytaj(await katalog(k.ap)).map(x=>({...x,k:k.id,kn:k.n}))),inne()]), seen=new Set();
     if(w.every(x=>x.status==='rejected')) throw new Error('katalog');
     const l=w.flatMap(x=>x.value||[]).filter(x=>!seen.has(x.src)&&seen.add(x.src)).sort((a,b)=>b.kiedy-a.kiedy);
     if(!l.length) throw new Error('pusto');
@@ -42,6 +52,7 @@
     prasa:['Welches Thema oder welche Themen kommentieren die Zeitungen?','Welche Zeitungen werden zitiert?','Welche Zeitung ist dafür, welche dagegen, und warum?','Welches Argument überzeugt Sie am meisten?'],
     nauka:['Was wurde untersucht oder entdeckt?','Wer hat daran gearbeitet?','Was ist das wichtigste Ergebnis?','Warum ist das für den Alltag wichtig?'],
     aktualne:['Was ist passiert?','Wo und wann ist es passiert, und wer ist beteiligt?','Welche Reaktionen werden erwähnt?','Wie könnte es weitergehen?'],
+    inne:['Worum geht es?','Wer kommt vor oder wer spricht?','Welche Einzelheiten oder Zahlen werden genannt?','Welche Meinungen oder Folgen werden erwähnt?'],
     leicht:['Was ist passiert?','Wer kommt in der Nachricht vor?','Nennen Sie zwei Einzelheiten, die Sie verstanden haben.','Welches Wort war neu für Sie, und was bedeutet es wohl?']};
   const zrodlo='<p class="muted">Źródło: Deutschlandfunk, © Deutschlandradio. Potrzebny internet.</p>', tyl=()=>S.mode==='sgh'?'slucha':'mow';
   const klucz=x=>String(x.id).slice(-80), znane=x=>(S.radio||[]).includes(klucz(x));
@@ -59,7 +70,7 @@
     const sgh=S.mode==='sgh', egz=kid==='egzamin';
     const gora=()=>head(egz?'★ Potencjalne egzaminy':sgh?'Trening słuchanki':'Radio',egz?'Szansa zależy najpierw od daty (styczeń i luty, najlepiej przełom), potem od długości (najlepiej 3 min).':sgh?'Potencjalne słuchanki: Deutschlandfunk, to samo radio co w nagraniach z egzaminów. Od 2 do 4 minut.':'Krótkie audycje Deutschlandfunk, od 2 do 4 minut.',tyl())+
       (l.length&&egz?`<div class="foldery">${[['Według szansy',false],['Od najnowszych',true]].map(([n,w],i)=>`<button type="button" class="mini ${w===wgDaty?'on':''}" data-sort="${i}">${n}</button>`).join('')}</div>`:'')+
-      (l.length&&!egz?`<div class="foldery">${[{id:'wszystko',n:'Wszystko'},...KANALY.filter(k=>l.some(x=>x.k===k.id))].map(x=>`<a href="#/radio/${x.id}" class="mini ${x.id===kid?'on':''}">${x.n}</a>`).join('')}</div>`:'');
+      (l.length&&!egz?`<div class="foldery">${[{id:'wszystko',n:'Wszystko'},...[...KANALY,{id:'inne',n:'Inne programy'}].filter(k=>l.some(x=>x.k===k.id))].map(x=>`<a href="#/radio/${x.id}" class="mini ${x.id===kid?'on':''}">${x.n}</a>`).join('')}</div>`:'');
     if(!MEM) view.innerHTML=gora()+'<p class="muted">Pobieram listę audycji…</p>';
     try{ l=await pobierz(); }catch(e){ if(location.hash!==tu) return;
       view.innerHTML=gora()+`<div class="card"><p>${navigator.onLine===false?'Brak internetu.':'Lista audycji teraz się nie wczytała.'}</p><div class="row"><button class="btn primary" id="znow">Spróbuj ponownie</button><a class="btn" href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></div></div>`+zrodlo;
