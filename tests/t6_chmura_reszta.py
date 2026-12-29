@@ -339,14 +339,16 @@ def klawiatura_i_radio(new):
 def potencjalne_egzaminy(new):
     """tylko styczeń i luty roku egzaminu; przełom i 3 min najwyżej; przed styczniem lista pusta"""
     app = new(); app.go('start'); app.js("S.mode='sgh'; save()")
-    s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek}))")
+    s = app.js("[['2027-02-01',180],['2027-02-01',125],['2027-01-05',180],['2027-02-28',240]].map(([d,sek])=>RADIO.szansa({kiedy:+new Date(d+'T12:00'),sek,t:'',o:''}))")
     assert s[0] > s[1] > s[2] > s[3], s
+    t = app.js("[['Europa heute','EU-Handel mit China'],['Kommentar','EU-Handel mit China'],['Sternzeit','Der Mond'],['Dlf Doku','Die Wirtschaft (2/6)']].map(([prog,t])=>RADIO.szansa({kiedy:+new Date('2027-02-01T12:00'),sek:180,prog,t,o:''}))")
+    assert t[0] > t[1] > t[2] and t[0] > 1000 > max(t[2], t[3]), t
     w = app.js("['2027-01-01','2027-02-28','2027-03-01','2026-12-31','2026-02-01'].map(d=>RADIO.wSezonie({kiedy:+new Date(d+'T12:00')},2027))")
     assert w == [True, True, False, False, False], w
     assert app.js("['2026-09-30','2026-10-01','2027-06-01'].map(d=>RADIO.rokEgz(new Date(d+'T12:00')))") == [2026, 2027, 2027]
     app.page.clock.set_fixed_time('2026-12-29T12:00:00')
     app.go('slucha'); assert 'Trening słuchanki' in app.text('#view') and app.page.locator('#view a[href="#/radio/egzamin"]').count() == 1
-    app.go('radio/egzamin'); app.page.wait_for_selector('#view p.note'); assert app.page.locator('#view a.tile').count() == 0 and '2027' in app.text('#view')
+    app.go('radio/egzamin'); app.page.wait_for_selector('#view p.note'); assert app.page.locator('#view a.tile, #view [data-sort]').count() == 0 and 'żadna potencjalna egzaminowa słuchanka nie została wykryta' in app.text('#view p.note')
     app.page.clock.set_fixed_time('2026-01-10T12:00:00')
     app.go('radio'); app.page.wait_for_selector('#view a.tile'); app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
     # programy spoza KANALY: ze spisu stacji, z tym samym filtrem długości
