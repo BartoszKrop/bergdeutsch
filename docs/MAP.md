@@ -142,7 +142,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |
 | Odcinki (historia) | `js/story.js` |
 | Na miejscu, misje | `js/local.js` |
-| Talie słówek (dodawanie: `addDeck(id,nazwa,ikona,tekst)` w `data/vocab*.js`, nowy plik dopisz do `index.html` i `sw.js`) | `data/vocab1-9.js` (np. `vocab9.js` = Rekcja czasowników) |
+| Talie słówek (dodawanie: `addDeck(id,nazwa,ikona,tekst)` w `data/vocab*.js`, nowy plik dopisz do `index.html` i `sw.js`) | `data/vocab1-10.js` (np. `vocab9.js` = Rekcja czasowników), kategorie i biznes `vocab11-17.js`, dopiski do talii biznesowych `vocab16.js` `@@SLOWKA-BIZNES-WIECEJ` |
 | Nagrania neuronowe zdań | `audio/v/*.mp3`, spis `data/voices.js`, generator `tools/gen_voices.py` |
 
 ## CSS (`css/1-…` do `css/8-…`)

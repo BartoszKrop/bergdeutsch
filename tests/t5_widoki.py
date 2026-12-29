@@ -197,9 +197,9 @@ def stosy_slowek(new):
     app.js("(()=>{S.srs={};const c={ivl:1,ease:2.4,reps:1,lapses:0,due:1};deckWords('essen').slice(0,3).forEach(w=>S.srs[w.id]={...c});deckWords('biz-tematy').slice(0,2).forEach(w=>S.srs[w.id]={...c});save()})()")
     assert app.js('dueWords().length') == 3
     app.go('slowka'); assert app.page.locator('[data-pile]').count() == 0 and 'Do powtórki: 3' in app.text('.lead')
-    app.js("S.mode='sgh'"); app.go('slowka'); assert 'Do powtórki: 2' in app.text('.lead'); app.go('slowka/tematy'); assert app.page.locator('.deck').count() == 15
+    app.js("S.mode='sgh'"); app.go('slowka'); assert 'Do powtórki: 2' in app.text('.lead'); app.go('slowka/tematy'); assert app.page.locator('.deck').count() == 26
     # talie do tematów ustnych: komplet pól, luka w przykładzie, idą jako pierwsze w nowych; inne znaczenie na co dzień = osobna karta
-    assert app.js("['firma','rynek','marketing','finanse','koniunktura','handel','praca','polityka'].every(d=>deckWords('biz-'+d).length===30&&deckWords('biz-'+d).every(w=>w.pl&&w.expl&&/\\[.+\\]/.test(w.ex)))")
+    assert app.js("['firma','rynek','marketing','finanse','koniunktura','handel','praca','polityka'].every(d=>deckWords('biz-'+d).length>=30&&deckWords('biz-'+d).every(w=>w.pl&&w.expl&&/\\[.+\\]/.test(w.ex)))")
     assert app.js("newQueue(10).every(w=>/^biz-/.test(w.deck))&&WORDS.filter(w=>w.de==='aufnehmen').map(w=>w.id).length===new Set(WORDS.filter(w=>w.de==='aufnehmen').map(w=>w.id)).size")
     app.js("S.mode='ogolny'")
     app.js("addCustom('die Zeile','wiersz'); S.mode='sgh'; addCustom('die Bilanzsumme','suma bilansowa')")
