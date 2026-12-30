@@ -83,7 +83,7 @@
     const sgh=S.mode==='sgh', egz=kid==='egzamin';
     const gora=()=>head(egz?'★ Potencjalne egzaminy':sgh?'Trening słuchanki':'Radio',egz?`Tylko styczeń i luty ${rokEgz()}. Jeden temat, gospodarka albo polityka.`:sgh?'Potencjalne słuchanki: Deutschlandfunk, to samo radio co w nagraniach z egzaminów. Od 2 do 4 minut.':'Krótkie audycje Deutschlandfunk, od 2 do 4 minut.',tyl())+
       (l.length&&egz?`<div class="foldery zczemu">${[['Według szansy',false],['Od najnowszych',true]].map(([n,w],i)=>`<button type="button" class="mini ${w===wgDaty?'on':''}" data-sort="${i}">${n}</button>`).join('')}${czemu()}</div>`:'')+
-      (l.length&&!egz?`<div class="foldery">${[{id:'wszystko',n:'Wszystko'},...[...KANALY,{id:'inne',n:'Inne programy'}].filter(k=>l.some(x=>x.k===k.id))].map(x=>`<a href="#/radio/${x.id}" class="mini ${x.id===kid?'on':''}">${x.n}</a>`).join('')}</div>`:'');
+      (l.length&&!egz?`<div class="foldery">${[{id:'temat',n:'Temat egzaminowy'},{id:'wszystko',n:'Wszystko'},...[...KANALY,{id:'inne',n:'Inne programy'}].filter(k=>l.some(x=>x.k===k.id))].map(x=>`<a href="#/radio/${x.id}" class="mini ${x.id===kid?'on':''}">${x.n}</a>`).join('')}</div>`:'');
     if(!MEM) view.innerHTML=gora()+'<p class="muted">Pobieram listę audycji…</p>';
     try{ l=await pobierz(); }catch(e){ if(location.hash!==tu) return;
       view.innerHTML=gora()+`<div class="card"><p>${navigator.onLine===false?'Brak internetu.':'Lista audycji teraz się nie wczytała.'}</p><div class="row"><button class="btn primary" id="znow">Spróbuj ponownie</button><a class="btn" href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></div></div>`+zrodlo;
@@ -91,11 +91,11 @@
     if(location.hash!==tu) return;
     /* bez audycji ze stycznia i lutego: sam tytuł i jedno zdanie */
     if(egz&&!l.some(a=>wSezonie(a)&&pasuje(a))){ view.innerHTML=head('★ Potencjalne egzaminy','',tyl())+`<div class="foldery zczemu"><p class="note">Jeszcze żadna potencjalna egzaminowa słuchanka nie została wykryta.</p>${czemu()}</div>`; czemuKlik(); return; }
-    if(!egz&&!l.some(x=>x.k===kid)) kid='wszystko';
+    if(!egz&&kid!=='temat'&&!l.some(x=>x.k===kid)) kid='wszystko';
     /* l jest już od najnowszych; potencjalne egzaminy bez limitu POKAZ */
-    const sezon=egz?l.filter(a=>wSezonie(a)&&pasuje(a)):[], m=egz?(wgDaty?sezon:sezon.sort((a,b)=>szansa(b)-szansa(a))):l.filter(x=>kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
+    const sezon=egz?l.filter(a=>wSezonie(a)&&pasuje(a)):[], m=egz?(wgDaty?sezon:sezon.sort((a,b)=>szansa(b)-szansa(a))):l.filter(x=>kid==='temat'?pasuje(x):kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
     const dzien=a=>egz?new Date(a.kiedy).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):a.d;
-    view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([znane(a)?'odsłuchane':'',kid==='wszystko'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
+    view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([znane(a)?'odsłuchane':'',kid==='wszystko'||kid==='temat'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
     czemuKlik();
     $$('[data-sort]').forEach(b=>b.onclick=()=>{ wgDaty=b.dataset.sort==='1'; radio(kid); });
   }

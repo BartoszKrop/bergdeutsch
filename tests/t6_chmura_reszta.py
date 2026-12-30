@@ -365,6 +365,10 @@ def potencjalne_egzaminy(new):
     app.page.route('https://itunes.apple.com/**', katalog)
     app.page.reload(); app.page.wait_for_timeout(300); app.go('radio/inne'); app.page.wait_for_selector('#view a.tile')
     assert app.page.locator('#view a.tile').count() == 1 and 'krotkie' in app.text('#view a.tile')
+    # zakładka „Temat egzaminowy”: pierwsza, filtr tematu bez ograniczenia dat
+    assert app.page.locator('#view .foldery a').first.text_content() == 'Temat egzaminowy'
+    app.go('radio/temat'); app.page.wait_for_selector('#view a.tile')
+    assert app.page.locator('#view .foldery a.on').text_content() == 'Temat egzaminowy' and 'krotkie' in app.text('#view .list')
 
 @scenario
 def uwagi_z_telefonu(new):
