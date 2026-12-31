@@ -57,7 +57,7 @@ function podmien(m){
 }
 
 /* ---------- migracje zapisu: każda zmiana struktury S idzie tędy ---------- */
-const SAVE_V=12;
+const SAVE_V=13;
 function migrate(S){
   if((S.v||0)<1){
     /* seria liczy tylko dni, w których zrobiony był cel dzienny (S.met) */
@@ -73,12 +73,12 @@ function migrate(S){
   if((S.v||0)<5){ S.pron ??= {}; S.voice ??= ''; S.autoRate ??= true; }
   if((S.v||0)<6 && S.theme==='auto') S.theme='light';
   if((S.v||0)<7) S.mode ??= '';   // '' = jeszcze nie wybrano, 'ogolny' albo 'sgh'
-  /* wcześniej każdy profil miał odliczanie do Liechtensteinu; zostaje tam, gdzie już było, nowe profile zaczynają bez */
-  if((S.v||0)<8&&S.v) S.trip ??= {n:'do Liechtensteinu',m:'w Liechtensteinie',f:'2026-12-04',d:'2027-02-01',e:'2027-06-30'};
   if((S.v||0)<9) zabierzWspolne(S);
   if((S.v||0)<10){ S.sluch ??= true; S.mowa ??= true; przeniesPowtorzone(S); }
   if((S.v||0)<11) przeniesAlias(S);
   if((S.v||0)<12) zerujBiznes(S);
+  /* v13: znika odliczanie do Liechtensteinu, które apka kiedyś dodała sama; ustawione ręcznie zostaje */
+  if((S.v||0)<13&&S.trip?.n==='do Liechtensteinu'&&S.trip.f==='2026-12-04') S.trip=null;
   S.folders ||= [];
   S.v=SAVE_V;
   return S;

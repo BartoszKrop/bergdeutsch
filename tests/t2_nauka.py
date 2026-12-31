@@ -111,7 +111,10 @@ def start(new):
 
 @scenario
 def szlak(new):
-    app = new(save={'v': 7, 'days': {}, 'met': {}, 'tests': {}, 'hist': {}, 'xpd': {}, 'st': {}, 'stars': {}, 'frozen': {}, 'freeze': 1, 'xp': 0, 'rating': 800, 'decayed': '2026-12-23', 'sesLen': 20})
+    LI = {'n': 'do Liechtensteinu', 'm': 'w Liechtensteinie', 'f': '2026-12-04', 'd': '2027-02-01', 'e': '2027-06-30'}
+    app = new(save={'v': 7, 'days': {}, 'met': {}, 'tests': {}, 'hist': {}, 'xpd': {}, 'st': {}, 'stars': {}, 'frozen': {}, 'freeze': 1, 'xp': 0, 'rating': 800, 'decayed': '2026-12-23', 'sesLen': 20, 'trip': LI})
+    assert app.js("S.trip") is None and 'Liechtenst' not in app.text('.odl'), 'dawne odliczanie znika samo'
+    app.js(f"S.trip={json.dumps(LI)}")
     assert app.js("trip('2027-01-31').text") == '1 dzień do Liechtensteinu' and '40 dni' in app.js("trip('2026-12-23').text")
     assert app.js("trip('2027-02-01').text") == 'Tydzień 1 z 22 w Liechtensteinie' and app.js("trip('2027-06-30').p") == 1
     assert 'utrwalonych' in app.js("trip('2027-07-01').text") and app.js("trip('2027-07-01').p") == 0

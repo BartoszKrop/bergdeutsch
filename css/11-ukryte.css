@@ -40,3 +40,23 @@
 #res li:not(.naj,.skok,.poz)>div{align-items:center}#res li:not(.naj,.skok,.poz) br:first-of-type{display:none}#res li:not(.naj,.skok,.poz) b{margin-right:8px}
 #res li:not(.naj,.skok,.poz) em:not(.tag){margin-right:8px}
 @media(min-width:960px){#view details.card .words,#view .tw .words{gap:0 36px;background:none}#view :is(details.card,.tw) .words li{box-shadow:none;border-bottom:1px solid var(--line)}}
+
+/* @@CSS-PRZEGLAD: uchwyt arkusza, kreski rundy, drobne wyrównania */
+.doldol header{touch-action:none;cursor:grab;position:relative;padding-top:8px}.doldol header::before{content:"";position:absolute;top:0;left:50%;width:36px;height:4px;margin-left:-22px;border-radius:9px;background:var(--line)}
+@media(min-width:960px){.doldol header::before{display:none}}
+@media(prefers-reduced-motion:no-preference){#runda .rkreski i{animation:kreska .28s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:left}
+  #runda .rkreski i:nth-child(2){animation-delay:45ms}
+  #runda .rkreski i:nth-child(3){animation-delay:90ms}
+  #runda .rkreski i:nth-child(4){animation-delay:135ms}
+  #runda .rkreski i:nth-child(5){animation-delay:180ms}
+  #runda .rkreski i:nth-child(6){animation-delay:225ms}
+  #runda .rkreski i:nth-child(7){animation-delay:270ms}
+  #runda .rkreski i:nth-child(8){animation-delay:315ms}
+  #runda .rkreski i:nth-child(9){animation-delay:360ms}
+  #runda .rkreski i:nth-child(10){animation-delay:405ms}
+}
+@keyframes kreska{from{transform:scaleX(0)}}
+.fb .syny{justify-content:flex-start;margin:6px 0}
+.card .zwroty{padding:0}
+#ucieka .facts li{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:959px){#view>.ph:not(.exh)>.back~h1{display:block}}

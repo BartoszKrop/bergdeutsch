@@ -12,7 +12,7 @@ Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 ## Stan i zapis
 - Jeden obiekt `S` na profil: `srs` (karty), `custom` (własne słówka), `folders`, `days` (odpowiedzi dziennie), `met` (dni z celem), `xp`, `rating`, `mode` i ustawienia.
 - `save()` zapisuje do localStorage; gdy w międzyczasie zapisała inna karta przeglądarki, stany są łączone.
-- Zmiana struktury `S` idzie przez `migrate()` i `SAVE_V` (teraz 12) w `js/core.js`.
+- Zmiana struktury `S` idzie przez `migrate()` i `SAVE_V` (teraz 13) w `js/core.js`.
 
 ## Profile i chmura
 - Profile (`js/profile.js`) rozdzielają postępy; PIN i „admin” (profil Bartek) to umowa, nie zabezpieczenie.
@@ -156,7 +156,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Na listę trafia tylko jeden temat gospodarczy albo polityczny (`pasuje`), komentarze też. Wiadomości, przeglądy prasy, Sternzeit, sport, kultura, religia i odcinki serii odpadają (zostają w Treningu słuchanki). Temat jest zgadywany z nazwy programu, tytułu i opisu; nagrania nikt nie analizuje, więc coś może się prześlizgnąć albo wypaść.
 - Znak zapytania na ekranie potencjalnych egzaminów (`@@CZEMU`) tłumaczy te zasady uczącemu się; zmiana zasad wymaga poprawki także w tym tekście.
 - Pierwsza zakładka radia, „Temat egzaminowy” (`#/radio/temat`), to ten sam filtr tematu (`pasuje`) bez ograniczenia do stycznia i lutego, od najnowszych.
-- Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”.
+- Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”. Pod nagraniem są tylko pytania i „Odsłuchane”; osobnego streszczenia nie ma.
 - Lista sięga tak daleko, jak katalog: 200 ostatnich odcinków programu z `KANALY`, 100 każdego z pozostałych.
 
 ## Dodawanie słówek i słownik
