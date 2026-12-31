@@ -13,7 +13,7 @@ function topicWords(lv,id){
   view.innerHTML=head('Słówka z tematów','Wszystkie słówka z tematów ustnych. Stuknij głośnik, żeby usłyszeć.',S.mode==='sgh'?'sghstart':b)+
     '<input id="q" class="search" placeholder="Szukaj…" aria-label="Szukaj słówka">'+
     E.topics.filter(t=>t.words&&t.words.length).map(t=>`<section class="card tw" data-t="${esc(fold(t.title+' '+t.words.map(w=>w.join(' ')).join(' ')))}"><h2>${esc(t.title)}</h2>
-      <ul class="words">${t.words.map(([de,pl])=>`<li><div><b>${esc(de)}</b><small>${esc(pl)}</small></div><button class="icon say" data-s="${esc(de.replace(/^(der|die|das) /,''))}" aria-label="Posłuchaj">${icon('M5 9v6h4l5 4V5L9 9zM17 8a5 5 0 010 8')}</button></li>`).join('')}</ul></section>`).join('');
+      <ul class="words">${t.words.map(([de,pl])=>`<li><div><b lang="de">${esc(de)}</b><small>${esc(pl)}</small></div><button class="icon say" data-s="${esc(de.replace(/^(der|die|das) /,''))}" aria-label="Posłuchaj">${icon('M5 9v6h4l5 4V5L9 9zM17 8a5 5 0 010 8')}</button></li>`).join('')}</ul></section>`).join('');
   $$('.say').forEach(x=>x.onclick=()=>speakAll(x.dataset.s));
   $('#q').oninput=e=>{ const q=fold(e.target.value); $$('.tw').forEach(c=>c.hidden=!!q&&!c.dataset.t.includes(q)); };
 }

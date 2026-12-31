@@ -36,6 +36,9 @@ Tło strony to `--card` (w biznesowym `--bg`), a `--bg` jest dla pól, kafelków
 ## Liczby
 Wyniki to duże liczby z małym podpisem (`.nums`), bez tabel z ramkami. Wykres tylko wtedy, gdy ma co pokazać, inaczej jedno zdanie.
 
+## Treść po rozwinięciu i w okienkach (`@@CSS-UKRYTE`, `@@CSS-OKIENKA`)
+Jest mniejsza niż główne listy (te mają 1,125rem): nagłówek 1rem pogrubiony, treść 0,94rem, tłumaczenia i dopiski 0,88rem. Klikany wiersz ma co najmniej 44 px. Krótkie słówka stoją w dwóch kolumnach (`.words.pary`), całe zdania mają polski pod niemieckim. Pola do pisania nie schodzą poniżej 16 px, bo iPhone przybliża wtedy ekran. Artykuły, fiszki i tabele odmian zostają bez zmian.
+
 ## Komputer (`@@CSS-DESKTOP`, od 960 px)
 Reguły są w jednym bloku na końcu `css/` i nie dotykają telefonu. Menu po lewej: działy; strony działu rozwijają się pod nim dopiero na jednej z nich (na stronie działu są już na liście, nie dublować). Nagłówek na całą szerokość, treść w kolumnie `--w` (1000 px, zadania i artykuły 760 px), listy i działy to zwykłe wiersze w dwóch kolumnach, bez ramek i kafelków (życzenie właściciela). Nagłówek podstrony ma najwyżej ok. 120 px, „wróć” stoi w nim po prawej. Start: pejzaż u góry, plan w poziomie, pod nim skróty i ostatnio dodane słówka. Dział gramatyki ma spis przyklejony z prawej (`@@CSS-SPIS`, od 1200 px). W zadaniu przyciski stoją pod odpowiedzią; cyfry 1–9 wybierają odpowiedź, Enter przechodzi dalej.
 - Góry są tylko na starcie i w zakładkach. Podstrona (ma „wróć”) dostaje sam tytuł na białym tle (`@@CSS-CICHY-NAGLOWEK`).

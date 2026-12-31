@@ -466,3 +466,15 @@ def przelacznik_trybu(new):
     app.go('start'); app.click('#msw [data-tryb=sgh]'); assert app.js('S.mode') == 'sgh' and app.js('location.hash') == '#/sghstart'
     app.click('#msw [data-tryb=ogolny]'); assert app.js('S.mode') == 'ogolny' and app.js('location.hash') == '#/start'
     assert app.js("(()=>{const a=document.querySelector('#msw').getBoundingClientRect(),b=document.querySelector('#top .hud').getBoundingClientRect();return a.right<=b.left+1&&b.right<=innerWidth+1})()")
+
+
+@scenario
+def ukryte_mniejsze(new):
+    """treść po rozwinięciu jest mniejsza niż główna lista słówek, a klikane wiersze mają 44 px"""
+    a = new(save={}, mode='sgh')
+    a.go('biznes/lic/pisma/anfrage')
+    a.js("document.querySelectorAll('#view details').forEach(d=>d.open=true)")
+    px = a.js("[...document.querySelectorAll('#view .words.pary b,#view details details>summary,#view details details>p')].map(e=>parseFloat(getComputedStyle(e).fontSize))")
+    assert len(px) > 30 and max(px) < 15.5, max(px)
+    assert a.js("[...document.querySelectorAll('#view details>summary')].every(e=>e.getBoundingClientRect().height>=44)")
+    assert a.js("(()=>{const l=document.querySelector('#view .words.pary li'),b=l.querySelector('b').getBoundingClientRect(),s=l.querySelector('small').getBoundingClientRect();return s.left>b.left+50&&Math.abs(s.top-b.top)<8})()"), 'słówka nie są w dwóch kolumnach'

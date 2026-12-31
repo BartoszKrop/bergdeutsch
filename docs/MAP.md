@@ -15,6 +15,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 ## Gdzie czego szukać
 | Co | Plik / znacznik |
 |---|---|
+| Rozmiary po rozwinięciu i w okienkach | `css/11-ukryte.css` `@@CSS-UKRYTE`, `@@CSS-OKIENKA` |
 | Wymiary i wzorce z przeglądu (pola, przyciski, arkusz, pasek) | `css/8-dodatki.css` `@@CSS-WYMIARY`, `@@CSS-MENU…`, `@@MENU-ARKUSZ` (`js/arkusz.js`) |
 | Końcówki rodzajników, „jeszcze minutka”, pary synonimów, prognoza i pasmo wiedzy | `js/dodatki.js` `@@KONCOWKI`, `@@MINUTKA`, `@@PARY-SLOW`, `@@PROGNOZA`, `@@PASMO` |
 | Tempa nauki, liczba graczy w grach, wzorce błędów, szukanie, skróty | `js/dodatki2.js` `@@ZESTAWY-TEMPA`, `@@GRY-ILU` |
