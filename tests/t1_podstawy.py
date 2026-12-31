@@ -323,6 +323,27 @@ def gra_pojedynek(new):
 
 
 @scenario
+def gry_zakres_slowek(new):
+    """Całość / Codzienne / Biznesowe: domyślnie stos z trybu, wybór zapamiętany i działa na pulę słówek"""
+    app = new()
+    app.go('sprint')
+    assert app.page.locator('[data-zakres]').all_text_contents() == ['Całość', 'Codzienne', 'Biznesowe']
+    assert app.page.locator('[data-zakres].on').text_content() == 'Codzienne'
+    ile = "[gWords().filter(w=>BIZ_DECKS.has(w.deck)).length, gWords().filter(w=>!BIZ_DECKS.has(w.deck)).length]"
+    for k, sprawdz in (('biz', lambda b, o: b > 50 and o == 0), ('og', lambda b, o: b == 0 and o > 50), ('all', lambda b, o: b > 50 and o > 50)):
+        app.click(f'[data-zakres="{k}"]')
+        assert sprawdz(*app.js(ile)) and app.js('S.graZakres') == k, (k, app.js(ile))
+    assert app.js("(S.graZakres='biz', NOUNS().length)") > 30
+    app.click('#go')
+    app.page.wait_for_selector('[data-o]')
+    for name in ('laczenie', 'pojedynek', 'bomba', 'przetrwanie', 'pary1v1', 'czolo', 'wisielec'):
+        app.go(name)
+        assert app.page.locator('[data-zakres].on').text_content() == 'Biznesowe', name
+    app.go('tabu')
+    assert app.page.locator('[data-zakres]').count() == 0
+
+
+@scenario
 def gry_na_czas(new):
     app = new()
     app.go('bomba')

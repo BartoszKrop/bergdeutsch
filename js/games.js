@@ -6,7 +6,13 @@ const every=(f,ms)=>{ const t=setInterval(f,ms); gameTimers.push(t); return t; }
 function stopGames(){ gameTimers.forEach(t=>{clearTimeout(t);clearInterval(t);}); gameTimers=[]; $('#duel')?.remove(); }
 on('route',stopGames);
 
-const gWords=()=>WORDS.filter(w=>!BIZ_DECKS.has(w.deck)&&w.de&&w.pl&&w.de.length<24&&w.pl.length<28);
+/* zakres słówek w grach: wybór gracza, a zanim coś wybierze, stos z trybu */
+const ZAKRESY=[['all','Całość'],['og','Codzienne'],['biz','Biznesowe']];
+const gZakres=()=>S.graZakres||pile(), wZakresie=w=>gZakres()==='all'||inPile(w,gZakres());
+const zakresHTML=()=>`<div class="foldery" role="group" aria-label="Które słówka">${ZAKRESY.map(([k,n])=>`<button type="button" class="mini ${k===gZakres()?'on':''}" aria-pressed="${k===gZakres()}" data-zakres="${k}">${n}</button>`).join('')}</div>`;
+const zakresKlik=po=>$$('[data-zakres]').forEach(b=>b.onclick=()=>{ S.graZakres=b.dataset.zakres; save();
+  $$('[data-zakres]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); }); po?.(); });
+const gWords=()=>WORDS.filter(w=>wZakresie(w)&&w.de&&w.pl&&w.de.length<24&&w.pl.length<28);
 const NOUNS=()=>gWords().filter(w=>/^(der|die|das) /.test(w.de));
 const artOf=w=>w.de.slice(0,3), bare=w=>w.de.slice(4);
 /* n słówek bez powtarzających się tłumaczeń */
@@ -14,9 +20,10 @@ function distinct(n){ const out=[]; for(const w of shuffle(gWords())){ if(!out.s
 const gHead=(t,sub)=>head(t,sub,'gry');
 const names=()=>S.players?.length?S.players:[...new Set([ME?.name,...PROFILES.map(p=>p.name)].filter(Boolean))];
 
-function setup(title,sub,min,max,start){
+function setup(title,sub,min,max,start,slowa){
   const init=names().slice(0,max); while(init.length<min) init.push('Gracz '+(init.length+1));
-  view.innerHTML=gHead(title,sub)+`<form class="card" id="pl"><label>Gracze, po jednym w linii (${min===max?min:min+'–'+max})<textarea name="p" rows="${Math.min(6,max)}">${esc(init.join('\n'))}</textarea></label><button class="btn primary wide">Start</button></form>`;
+  view.innerHTML=gHead(title,sub)+(slowa?zakresHTML():'')+`<form class="card" id="pl"><label>Gracze, po jednym w linii (${min===max?min:min+'–'+max})<textarea name="p" rows="${Math.min(6,max)}">${esc(init.join('\n'))}</textarea></label><button class="btn primary wide">Start</button></form>`;
+  if(slowa) zakresKlik();
   $('#pl').onsubmit=e=>{ e.preventDefault(); const p=e.target.p.value.split('\n').map(x=>x.trim().slice(0,16)).filter(Boolean).slice(0,max);
     if(p.length<min) return toast('Potrzeba co najmniej '+min+' graczy.'); S.players=p; save(); start(p); };
 }
@@ -62,7 +69,7 @@ ROUTES.laczenie=()=>{
       $('#again').onclick=ROUTES.laczenie;
     };
     players.length===1?play():ready();
-  });
+  },true);
 };
 
 /* ---------- pojedynek na jednym ekranie ---------- */
@@ -87,7 +94,7 @@ ROUTES.pojedynek=()=>{
     const win=p=>{ emit('match',{game:'pojedynek',players,winner:players[p]}); box.innerHTML=`<div class="side center"><p class="rating">${esc(players[p])}</p><p>wygrywa ${score[p]}:${score[1-p]}</p><div class="row center"><button class="btn primary" id="again">Rewanż</button><button class="btn" id="dx">Wyjdź</button></div></div>`;
       $('#dx').onclick=close; $('#again').onclick=()=>{ score[0]=score[1]=0; round(); }; };
     round();
-  });
+  },true);
 };
 
 /* ---------- bomba ---------- */
@@ -114,13 +121,14 @@ ROUTES.bomba=()=>{
       $('#go').onclick=over?ROUTES.bomba:()=>{ if(!lives[turn]) nextPlayer(); arm(); };
     };
     arm();
-  });
+  },true);
 };
 
 /* ---------- przetrwanie ---------- */
 ROUTES.przetrwanie=()=>{
   stopGames();
-  view.innerHTML=gHead('Przetrwanie','der, die czy das. Trzy życia, czas na odpowiedź maleje z 5 do 1,5 sekundy.')+`<div class="card center"><p>Rekord: <b>${S.bestSurvive||0}</b></p><button class="btn primary" id="go">Start</button></div>`;
+  view.innerHTML=gHead('Przetrwanie','der, die czy das. Trzy życia, czas na odpowiedź maleje z 5 do 1,5 sekundy.')+`<div class="card center"><p>Rekord: <b>${S.bestSurvive||0}</b></p>${zakresHTML()}<button class="btn primary" id="go">Start</button></div>`;
+  zakresKlik();
   $('#go').onclick=()=>{
     const deck=shuffle(NOUNS()); let i=0, score=0, lives=3;
     const next=()=>{

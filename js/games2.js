@@ -84,7 +84,7 @@ ROUTES.pary1v1=()=>{
           if(!--left[p]){ over=true; const score=[6-left[0],6-left[1]]; later(()=>finish('pary1v1',players,score,ROUTES.pary1v1),600); } }
         else { locked=true; [a,b].forEach(x=>x.classList.add('wrong')); later(()=>{ locked=false; [a,b].forEach(x=>x.classList.remove('wrong')); },1000); }
       }); });
-  });
+  },true);
 };
 
 /* ---------- tabu ---------- */
@@ -135,7 +135,7 @@ ROUTES.czolo=()=>{
         if(turn<players.length) ready(); else finish('czolo',players,score,ROUTES.czolo); });
     };
     ready();
-  });
+  },true);
 };
 
 /* ---------- kategorie ---------- */
@@ -169,7 +169,8 @@ ROUTES.wisielec=()=>{
   const round=()=>{
     const w=nouns[Math.floor(Math.random()*nouns.length)], word=bare(w), got=new Set(); let lives=6;
     const masked=()=>[...word].map(c=>got.has(c.toLowerCase())?c:'_').join(' ');
-    view.innerHTML=gHead('Wisielec',`Seria: ${streakH}`)+`<div class="card center"><p class="muted">${esc(w.pl)}</p><p class="prompt" id="mask">${masked()}</p><p class="muted" id="lives">Pomyłki: 0 z 6</p><div id="abc" class="abc">${[...'abcdefghijklmnopqrstuvwxyzäöüß'].map(c=>`<button class="btn" data-c="${c}">${c}</button>`).join('')}</div></div>`;
+    view.innerHTML=gHead('Wisielec',`Seria: ${streakH}`)+`<div class="card center"><p class="muted">${esc(w.pl)}</p><p class="prompt" id="mask">${masked()}</p><p class="muted" id="lives">Pomyłki: 0 z 6</p><div id="abc" class="abc">${[...'abcdefghijklmnopqrstuvwxyzäöüß'].map(c=>`<button class="btn" data-c="${c}">${c}</button>`).join('')}</div></div>`+zakresHTML();
+    zakresKlik(ROUTES.wisielec);
     const after=(ok,msg)=>{ const box=$('#view .card');
       box.insertAdjacentHTML('beforeend',`<p class="${ok?'ok':'bad'}">${msg}</p><p><b class="${gender(w.de)}">${esc(w.de)}</b>${w.plural?` · Plural: die ${esc(w.plural)}`:''} ${say(w.de)}</p><button class="btn primary" id="next">Następne</button>`);
       $('#next').onclick=round; };
