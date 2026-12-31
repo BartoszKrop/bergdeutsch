@@ -185,3 +185,4 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 ## Zakres słówek w grach (`js/games.js`)
 - Sprint, Przetrwanie, Łączenie par, Pojedynek, Bomba, Pary 1 na 1, Słowo na czole i Wisielec mają wybór „Całość / Codzienne / Biznesowe” (`S.graZakres`, jeden dla wszystkich tych gier).
 - Zanim ktoś wybierze, obowiązuje stos z trybu. Rekordy są wspólne dla wszystkich zakresów. Gry przez internet i gry bez słówek z talii (np. Tabu, Wyścig zdań) nie mają wyboru.
+- W trybie biznesowym „Gry” leżą w „Ucz się” (nie są zakładką); ekran `#/gry` jest ten sam co w codziennym, z „Razem przez internet” na początku.

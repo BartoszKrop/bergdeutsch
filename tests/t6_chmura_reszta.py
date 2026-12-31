@@ -477,7 +477,7 @@ def razem_zestaw(new):
     # tryb biznesowy: przy egzaminie same zestawy, gry wspólne z „Ucz się”
     b.go('sghstart'); b.click('a[href="#/razem/egzamin"]'); b.page.wait_for_selector('#rlista .tile')
     assert b.page.locator('a[href="#/razem/nowy/pojedynek"]').count() == 0 and b.page.locator('a[href="#/razem/nowy/zestaw"]').count() == 1
-    b.go('ucz'); b.click('a[href="#/razem"]'); b.page.wait_for_selector('#rkod')
+    b.go('ucz'); b.click('a[href="#/gry"]'); b.click('#view a[href="#/razem"]'); b.page.wait_for_selector('#rkod')
     assert b.page.locator('a[href="#/razem/nowy/pojedynek"]').count() == 1 and b.page.locator('a[href="#/razem/nowy/zestaw"]').count() == 0
     for x in (a, b): x.go('sghstart')
     a.page.wait_for_timeout(2700)

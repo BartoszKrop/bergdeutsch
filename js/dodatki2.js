@@ -17,7 +17,7 @@ on('routed',name=>{
   l.insertAdjacentHTML('beforebegin',`<div class="seg ilu" role="group" aria-label="Ilu was jest">${[['','Wszystkie'],['1','Sam'],['2','We dwoje'],['3','Grupa']].map(([k,t])=>`<button type="button" data-ilu="${k}" class="${ilu===k?'on':''}" aria-pressed="${ilu===k}">${t}</button>`).join('')}</div>`);
   const pokaz=()=>$$(':scope>a',l).forEach(a=>{ const g=a.getAttribute('href').split('/')[1]; a.hidden=!!ilu&&!(GRY_ILU[g]||'123').includes(ilu); });
   $$('[data-ilu]').forEach(b=>b.onclick=()=>{ ilu=b.dataset.ilu; $$('[data-ilu]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); }); pokaz(); });
-  [['sprint',S.blitz,'sprint'],['przetrwanie',S.bestSurvive,'survive']].forEach(([g,rek,k])=>{ const a=$(`a[href="#/${g}"]`,l), o=S.ostGra?.[k]??S.ostGra?.[g]; if(a&&rek&&o!==undefined) a.insertAdjacentHTML('beforeend',`<div class="bar rek" title="Ostatnio ${o}, rekord ${rek}"><i style="width:${Math.min(100,o/rek*100)}%"></i></div>`); });
+  [['sprint',S.blitz,'sprint'],['przetrwanie',S.bestSurvive,'survive']].forEach(([g,rek,k])=>{ const a=$(`a[href="#/${g}"]>div`,l), o=S.ostGra?.[k]??S.ostGra?.[g]; if(a&&rek&&o!==undefined) a.insertAdjacentHTML('beforeend',`<div class="bar rek" title="Ostatnio ${o}, rekord ${rek}"><i style="width:${Math.min(100,o/rek*100)}%"></i></div>`); });
   pokaz();
 });
 /* @@PASMO: po treningu niebo przechodzi w wieczorne, a pod spodem pasmo z ostatnich siedmiu dni: dzień z celem to szczyt, bez to dolina */

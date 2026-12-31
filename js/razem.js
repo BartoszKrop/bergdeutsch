@@ -87,13 +87,13 @@ const RAZEM=(()=>{
   function bilans(l){ const b={}; l.filter(x=>x.typ==='pojedynek'&&wMoim(x)&&gotowy(x)&&Object.keys(x.gracze).length===2).forEach(x=>{ const [id,o]=Object.entries(x.gracze).find(([k])=>k!==ja), m=x.gracze[ja], r=b[id]||=[o.n,0,0]; if(m.pkt>o.pkt) r[1]++; else if(m.pkt<o.pkt) r[2]++; }); return Object.values(b); }
   const lista=async()=>await rpc('pokoje_lista',{profil:ja})||[];
   /* @@RAZEM-LISTA: w trybie codziennym wszystko razem; w biznesowym „Egzamin testowy” (razem/egzamin: sam albo z kimś) i osobno gry (z „Ucz się”) */
-  const wroc=()=>S.mode==='sgh'?'ucz':'gry';
+  const wroc=()=>'gry';
   function start(egz){
     P=null; const my=++tok, sgh=S.mode==='sgh', tu_=x=>egz?x.typ==='zestaw'&&!RAZEM.SLUCH.jest(x):!sgh||x.typ!=='zestaw';
     const moj_=egz&&solo(), ile=moj_?moj_.dane.z.filter((z,i)=>moj_.gracze[ja]['z'+i]).length:0, wToku=moj_&&ile<moj_.dane.z.length;
     const kodf=!CHMURA.kod?'':`<form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div>`;
     view.innerHTML=egz?head('Egzamin testowy','Rozwiązujesz sam albo z kimś, na tych samych zadaniach.','sghstart')+(moj_?`<div class="list"><a class="tile" href="#/razem/${SOLO}">${tileIcon('#/proba')}<div><h3>${wToku?'Wróć do egzaminu':'Ostatni egzamin'}</h3><p>${esc(moj_.dane.tytul)} · oddane ${ile} z ${moj_.dane.z.length}</p></div></a></div>`:'')+`<button type="button" class="btn ${wToku?'':'primary'} wide" id="elos">Losuj egzamin</button><p class="center"><a href="#/razem/nowy/zestaw">Wybiorę zadania</a></p>`+(kodf?'<h2 class="sec">Z kimś</h2>'+kodf:'')
-      :head(sgh?'Gry wspólne':'Razem','Każdy na swoim telefonie, w tym samym czasie albo gdy ma chwilę.',wroc())+
+      :head('Razem','Każdy na swoim telefonie, w tym samym czasie albo gdy ma chwilę.',wroc())+
       `<div class="list"><a class="tile" href="#/razem/nowy/pojedynek">${tileIcon('#/pojedynek')}<div><h3>Pojedynek na słówka</h3><p>Te same pytania, liczy się też szybkość</p></div></a>${sgh?'':`
       <a class="tile" href="#/razem/nowy/zestaw">${tileIcon('#/proba')}<div><h3>Zestaw zadań</h3><p>Robicie to samo, potem sprawdzacie się nawzajem</p></div></a>`}</div>
       ${kodf}<h2 class="sec">Więcej gier</h2><div class="list">${WIECEJ.map(([g,i,n,o])=>`<a class="tile" href="#/razem/nowy/${g}">${tileIcon('#/'+i)}<div><h3>${n}</h3><p>${o}</p></div></a>`).join('')}</div>`;
