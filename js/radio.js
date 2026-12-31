@@ -100,10 +100,11 @@
     $$('[data-sort]').forEach(b=>b.onclick=()=>{ wgDaty=b.dataset.sort==='1'; radio(kid); });
   }
   /* odtwarzacz ze sterowaniem; tego samego używa słuchanka z kimś (js/razem-sluch.js), a tam adres nagrania przychodzi z pokoju, stąd https() */
-  const gracz=x=>`<div class="card"><audio controls preload="none" src="${esc(https(x.src))}" id="ra"></audio><div class="row"><button class="btn" id="cof">10 s wstecz</button><button class="btn" id="wol" aria-pressed="false">Wolniej</button></div><p class="note" id="rerr" hidden>Nagranie się nie wczytało. <a href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></p></div>`;
+  const gracz=x=>`<div class="card"><audio controls preload="none" src="${esc(https(x.src))}" id="ra"></audio><div class="row"><button class="btn" id="cof">10 s wstecz</button><button class="btn" id="wol" aria-pressed="false">Wolniej</button>${x.o?'<button type="button" class="btn" id="opb" aria-expanded="false" aria-controls="opis">Opis</button>':''}</div>${x.o?`<p lang="de" id="opis" hidden>${tap(x.o)}</p>`:''}<p class="note" id="rerr" hidden>Nagranie się nie wczytało. <a href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></p></div>`;
   function podepnij(){
     const a=$('#ra'), w=$('#wol'); if(!a) return; const napis=()=>{ const z=a.playbackRate<1; w.textContent=z?'Normalne tempo':'Wolniej'; w.setAttribute('aria-pressed',z); }; napis();
     a.onerror=()=>$('#rerr')&&($('#rerr').hidden=false); a.onplay=()=>stopSpeak();
+    const o=$('#opb'); if(o) o.onclick=()=>o.setAttribute('aria-expanded',!($('#opis').hidden=!$('#opis').hidden));
     $('#cof').onclick=()=>a.currentTime=Math.max(0,a.currentTime-10);
     w.onclick=()=>{ a.playbackRate=a.defaultPlaybackRate=a.playbackRate<1?1:.8; napis(); };
   }
@@ -112,8 +113,7 @@
   function audycja(kid,x){
     const Q=pytania(x.k), odp=()=>$$('[data-q]').map(t=>t.value.trim());
     view.innerHTML=head(esc(x.t),esc([x.d,x.min].filter(Boolean).join(' · ')),'radio/'+kid)+gracz(x)+
-      `${x.o?`<details class="card"><summary>Opis audycji po niemiecku</summary><p lang="de">${tap(x.o)}</p></details>`:''}
-      <div class="seg" id="jak"><button type="button" class="on" aria-pressed="true" data-jak="sam">Sam</button><button type="button" aria-pressed="false" data-jak="ktos">Z kimś</button></div>
+      `<div class="seg" id="jak"><button type="button" class="on" aria-pressed="true" data-jak="sam">Sam</button><button type="button" aria-pressed="false" data-jak="ktos">Z kimś</button></div>
       <div class="card" id="jsam"><h2>Pytania</h2><p class="muted">Odpowiedz po niemiecku, możesz słuchać kilka razy.</p>${Q.map((q,i)=>`<p lang="de">${i+1}. ${q}</p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}"></textarea>`).join('')}<div class="row"><button class="btn" id="pk">Skopiuj odpowiedzi do sprawdzenia</button><button class="btn primary" id="ok">${znane(x)?'Wróć do listy':'Odsłuchane'}</button></div></div>
       <div class="card" id="jktos" hidden><h2>Ta sama słuchanka we dwoje</h2><ol class="jkroki"><li>Każdy słucha u siebie i odpowiada na te same pytania.</li><li>Cudze odpowiedzi zobaczysz, gdy oddasz swoje.</li><li>Na końcu sprawdzacie się nawzajem.</li></ol><button class="btn primary wide" id="zapr">Zaproś kogoś</button></div>`+zrodlo;
     podepnij();

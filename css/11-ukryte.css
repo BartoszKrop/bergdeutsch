@@ -70,3 +70,4 @@
 @media(prefers-reduced-motion:no-preference){.pisze i{animation:pisze .9s ease-in-out infinite}.pisze i:nth-child(2){animation-delay:.15s}.pisze i:nth-child(3){animation-delay:.3s}}
 @keyframes pisze{40%{opacity:1;transform:translateY(-3px)}}
 #odp{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}#czat .msg p{margin:0}#odp .opts .btn{text-align:left;font-size:1rem;min-height:50px}#odp h2{font-size:1.15rem}#odp .btn.wide+.btn.wide{margin-top:8px}
+#opb[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}#opis{font-size:.94rem;line-height:1.5;margin-top:10px}

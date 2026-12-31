@@ -159,7 +159,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Na listę trafia tylko jeden temat gospodarczy albo polityczny (`pasuje`), komentarze też. Wiadomości, przeglądy prasy, Sternzeit, sport, kultura, religia i odcinki serii odpadają (zostają w Treningu słuchanki). Temat jest zgadywany z nazwy programu, tytułu i opisu; nagrania nikt nie analizuje, więc coś może się prześlizgnąć albo wypaść.
 - Znak zapytania na ekranie potencjalnych egzaminów (`@@CZEMU`) tłumaczy te zasady uczącemu się; zmiana zasad wymaga poprawki także w tym tekście.
 - Pierwsza zakładka radia, „Temat egzaminowy” (`#/radio/temat`), to ten sam filtr tematu (`pasuje`) bez ograniczenia do stycznia i lutego, od najnowszych.
-- Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”. Pod nagraniem wybiera się „Sam” (pytania i „Odsłuchane”) albo „Z kimś”; osobnego streszczenia nie ma.
+- Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”. Opis audycji otwiera przycisk „Opis” przy nagraniu. Pod nagraniem wybiera się „Sam” (pytania i „Odsłuchane”) albo „Z kimś”; osobnego streszczenia nie ma.
 - Lista sięga tak daleko, jak katalog: 200 ostatnich odcinków programu z `KANALY`, 100 każdego z pozostałych.
 
 ## Dodawanie słówek i słownik

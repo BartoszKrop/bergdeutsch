@@ -357,6 +357,7 @@ def potencjalne_egzaminy(new):
     app.page.clock.set_fixed_time('2026-01-10T12:00:00')
     app.go('radio'); app.page.wait_for_selector('#view a.tile'); app.page.locator('#view a.tile').click(); app.page.wait_for_selector('#ra')
     assert app.page.locator('textarea[data-q]').count() > 0 and app.page.locator('#rt').count() == 0  # same pytania, bez streszczenia
+    assert not app.page.is_visible('#opis'); app.click('#opb'); assert app.page.is_visible('#opis') and app.js("(()=>{const y=s=>document.querySelector(s).getBoundingClientRect().top;return Math.abs(y('#opb')-y('#wol'))<2})()")
     app.click('#ok'); assert app.js('S.radio.length') == 1
     # programy spoza KANALY: ze spisu stacji, z tym samym filtrem długości
     def katalog(r):
