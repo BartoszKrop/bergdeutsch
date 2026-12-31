@@ -451,7 +451,7 @@ def reset_biznesu(new):
     app = new(save={'v': 11, 'srs': {'biz-tematy:der Umsatz': c, 'my:raubeinig': c, 'start:woher': c}, 'custom': [w('raubeinig', 1), w('die Zeile', 0), w('der Preis', 2)],
                     'biz': {'d': {'s:x': 'tekst'}, 'ok': {}, 'intro': {}}, 'zestaw': {'lv': 'lic', 'r': []}, 'days': {}, 'met': {}, 'st': {}, 'xpd': {}, 'frozen': {}, 'tests': {}, 'hist': {}, 'xp': 0, 'rating': 800, 'decayed': '2999-01-01'})
     s = app.js('({srs:Object.keys(S.srs),my:S.custom.map(w=>w.de),biz:S.biz,z:S.zestaw||null,old:S.przedResetem,v:S.v})')
-    assert s['v'] == 12 and s['srs'] == ['start:woher'] and s['my'] == ['die Zeile', 'der Preis']
+    assert s['v'] == 13 and s['srs'] == ['start:woher'] and s['my'] == ['die Zeile', 'der Preis']
     assert s['biz'] == {'d': {}, 'ok': {}, 'intro': {}} and s['z'] is None
     assert [x['de'] for x in s['old']['slowka']] == ['raubeinig']
     # słówko z obu stron ma jeden postęp
@@ -478,3 +478,15 @@ def ukryte_mniejsze(new):
     assert len(px) > 30 and max(px) < 15.5, max(px)
     assert a.js("[...document.querySelectorAll('#view details>summary')].every(e=>e.getBoundingClientRect().height>=44)")
     assert a.js("(()=>{const l=document.querySelector('#view .words.pary li'),b=l.querySelector('b').getBoundingClientRect(),s=l.querySelector('small').getBoundingClientRect();return s.left>b.left+50&&Math.abs(s.top-b.top)<8})()"), 'słówka nie są w dwóch kolumnach'
+
+
+@scenario
+def arkusz_przeciagany(new):
+    """arkusz na dole: krótki ruch za nagłówek go zostawia, dłuższy zamyka; długi tytuł podstrony kończy się wielokropkiem"""
+    app = new(); P = app.page; app.go('start')
+    def ruch(o):
+        app.click('#avatar'); b = P.locator('#ark header h2').bounding_box(); x, y = b['x'] + 20, b['y'] + 10
+        P.mouse.move(x, y); P.mouse.down(); P.mouse.move(x, y + o / 2); P.wait_for_timeout(250); P.mouse.move(x, y + o); P.mouse.up(); P.wait_for_timeout(300)
+        return P.locator('#ark').count()
+    assert ruch(25) == 1; app.click('.arkx'); assert ruch(140) == 0
+    app.go('dialogi/wg'); assert app.js("getComputedStyle(document.querySelector('#view .ph h1')).display") == 'block'

@@ -103,12 +103,10 @@
     view.innerHTML=head(esc(x.t),esc([x.d,x.min].filter(Boolean).join(' · ')),'radio/'+kid)+
       `<div class="card"><audio controls preload="none" src="${esc(x.src)}" id="ra"></audio><div class="row"><button class="btn" id="cof">10 s wstecz</button><button class="btn" id="wol" aria-pressed="false">Wolniej</button></div><p class="note" id="rerr" hidden>Nagranie się nie wczytało. <a href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></p></div>
       ${x.o?`<details class="card"><summary>Opis audycji po niemiecku</summary><p lang="de">${tap(x.o)}</p></details>`:''}
-      <div class="card"><h2>Pytania</h2><p class="muted">Odpowiedz po niemiecku, możesz słuchać kilka razy.</p>${PYTANIA[x.k].map((q,i)=>`<p lang="de">${i+1}. ${q}</p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}"></textarea>`).join('')}<div class="row"><button class="btn" id="pk">Skopiuj odpowiedzi do sprawdzenia</button></div></div>
-      <div class="card"><h2>Po odsłuchaniu</h2><p class="muted">Napisz po niemiecku w 2–3 zdaniach: worum geht es, wer kommt vor, was ist neu?</p><textarea id="rt" lang="de" rows="5" aria-label="Streszczenie po niemiecku"></textarea><div class="row"><button class="btn" id="rk">Skopiuj do sprawdzenia</button><button class="btn primary" id="ok">${znane(x)?'Wróć do listy':'Odsłuchane'}</button></div></div>`+zrodlo;
+      <div class="card"><h2>Pytania</h2><p class="muted">Odpowiedz po niemiecku, możesz słuchać kilka razy.</p>${PYTANIA[x.k].map((q,i)=>`<p lang="de">${i+1}. ${q}</p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}"></textarea>`).join('')}<div class="row"><button class="btn" id="pk">Skopiuj odpowiedzi do sprawdzenia</button><button class="btn primary" id="ok">${znane(x)?'Wróć do listy':'Odsłuchane'}</button></div></div>`+zrodlo;
     const a=$('#ra'); a.onerror=()=>$('#rerr').hidden=false; a.onplay=()=>stopSpeak();
     $('#cof').onclick=()=>a.currentTime=Math.max(0,a.currentTime-10);
     $('#wol').onclick=e=>{ const w=a.playbackRate===1; a.playbackRate=a.defaultPlaybackRate=w?.8:1; e.target.textContent=w?'Normalne tempo':'Wolniej'; e.target.setAttribute('aria-pressed',w); };
-    $('#rk').onclick=()=>copy(`Sprawdź moje streszczenie audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij.\n\n${$('#rt').value}`);
     $('#pk').onclick=()=>copy(`Sprawdź moje odpowiedzi do audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij. Opis audycji: ${x.o}\n\n`+PYTANIA[x.k].map((q,i)=>`${i+1}. ${q}\n${$$('[data-q]')[i].value}`).join('\n\n'));
     $('#ok').onclick=()=>{ if(!znane(x)){ S.radio=[...(S.radio||[]),klucz(x)].slice(-200); save(); track(5); } go('radio/'+kid); };
   }

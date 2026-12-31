@@ -351,6 +351,7 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 - [ ] T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
 - [x] T4. Rozmówki: ikony tematów jak na innych listach. (2026-12-25: Rozmówki są częścią Sytuacji)
 - [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).
+- [ ] T6. Test `razem_pojedynek` czasem (ok. 1 na 4) próbuje przy zamykaniu karty połączyć się z prawdziwym Supabase; zapora to blokuje, ale scenariusz wtedy nie przechodzi.
 
 ## U. Słówka od nowa (2026-12-29, z uwagami właściciela)
 
