@@ -95,20 +95,32 @@
     /* l jest już od najnowszych; potencjalne egzaminy bez limitu POKAZ */
     const sezon=egz?l.filter(a=>wSezonie(a)&&pasuje(a)):[], m=egz?(wgDaty?sezon:sezon.sort((a,b)=>szansa(b)-szansa(a))):l.filter(x=>kid==='temat'?pasuje(x):kid==='wszystko'||x.k===kid).slice(0,POKAZ), x=nr!==undefined&&m[+nr]; if(x) return audycja(kid,x);
     const dzien=a=>egz?new Date(a.kiedy).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):a.d;
-    view.innerHTML=gora()+`<div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([znane(a)?'odsłuchane':'',kid==='wszystko'||kid==='temat'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
-    czemuKlik();
+    view.innerHTML=gora()+`<div id="rzkim"></div><div class="list">${m.map((a,i)=>`<a class="tile" href="#/radio/${kid}/${i}"><div><h3 lang="de">${esc(a.t)}</h3><p>${esc([znane(a)?'odsłuchane':'',kid==='wszystko'||kid==='temat'||egz?a.kn:'',dzien(a),a.min].filter(Boolean).join(' · '))}</p></div></a>`).join('')}</div>`+zrodlo;
+    czemuKlik(); RAZEM.SLUCH.lista($('#rzkim'));
     $$('[data-sort]').forEach(b=>b.onclick=()=>{ wgDaty=b.dataset.sort==='1'; radio(kid); });
   }
-  function audycja(kid,x){
-    view.innerHTML=head(esc(x.t),esc([x.d,x.min].filter(Boolean).join(' · ')),'radio/'+kid)+
-      `<div class="card"><audio controls preload="none" src="${esc(x.src)}" id="ra"></audio><div class="row"><button class="btn" id="cof">10 s wstecz</button><button class="btn" id="wol" aria-pressed="false">Wolniej</button></div><p class="note" id="rerr" hidden>Nagranie się nie wczytało. <a href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></p></div>
-      ${x.o?`<details class="card"><summary>Opis audycji po niemiecku</summary><p lang="de">${tap(x.o)}</p></details>`:''}
-      <div class="card"><h2>Pytania</h2><p class="muted">Odpowiedz po niemiecku, możesz słuchać kilka razy.</p>${PYTANIA[x.k].map((q,i)=>`<p lang="de">${i+1}. ${q}</p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}"></textarea>`).join('')}<div class="row"><button class="btn" id="pk">Skopiuj odpowiedzi do sprawdzenia</button><button class="btn primary" id="ok">${znane(x)?'Wróć do listy':'Odsłuchane'}</button></div></div>`+zrodlo;
-    const a=$('#ra'); a.onerror=()=>$('#rerr').hidden=false; a.onplay=()=>stopSpeak();
+  /* odtwarzacz ze sterowaniem; tego samego używa słuchanka z kimś (js/razem-sluch.js), a tam adres nagrania przychodzi z pokoju, stąd https() */
+  const gracz=x=>`<div class="card"><audio controls preload="none" src="${esc(https(x.src))}" id="ra"></audio><div class="row"><button class="btn" id="cof">10 s wstecz</button><button class="btn" id="wol" aria-pressed="false">Wolniej</button></div><p class="note" id="rerr" hidden>Nagranie się nie wczytało. <a href="${DLF}" target="_blank" rel="noopener">Otwórz stronę radia</a></p></div>`;
+  function podepnij(){
+    const a=$('#ra'), w=$('#wol'); if(!a) return; const napis=()=>{ const z=a.playbackRate<1; w.textContent=z?'Normalne tempo':'Wolniej'; w.setAttribute('aria-pressed',z); }; napis();
+    a.onerror=()=>$('#rerr')&&($('#rerr').hidden=false); a.onplay=()=>stopSpeak();
     $('#cof').onclick=()=>a.currentTime=Math.max(0,a.currentTime-10);
-    $('#wol').onclick=e=>{ const w=a.playbackRate===1; a.playbackRate=a.defaultPlaybackRate=w?.8:1; e.target.textContent=w?'Normalne tempo':'Wolniej'; e.target.setAttribute('aria-pressed',w); };
-    $('#pk').onclick=()=>copy(`Sprawdź moje odpowiedzi do audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij. Opis audycji: ${x.o}\n\n`+PYTANIA[x.k].map((q,i)=>`${i+1}. ${q}\n${$$('[data-q]')[i].value}`).join('\n\n'));
-    $('#ok').onclick=()=>{ if(!znane(x)){ S.radio=[...(S.radio||[]),klucz(x)].slice(-200); save(); track(5); } go('radio/'+kid); };
+    w.onclick=()=>{ a.playbackRate=a.defaultPlaybackRate=a.playbackRate<1?1:.8; napis(); };
   }
-  ROUTES.radio=radio; window.RADIO={czytaj,KANALY,szansa,pasuje,rokEgz,wSezonie};
+  const pytania=k=>PYTANIA[k]||PYTANIA.inne, odsluchane=x=>{ if(!znane(x)){ S.radio=[...(S.radio||[]),klucz(x)].slice(-200); save(); } };
+  /* ekran audycji: nagranie, potem wybór: sam (pytania od razu) albo z kimś (@@RAZEM-SLUCH) */
+  function audycja(kid,x){
+    const Q=pytania(x.k), odp=()=>$$('[data-q]').map(t=>t.value.trim());
+    view.innerHTML=head(esc(x.t),esc([x.d,x.min].filter(Boolean).join(' · ')),'radio/'+kid)+gracz(x)+
+      `${x.o?`<details class="card"><summary>Opis audycji po niemiecku</summary><p lang="de">${tap(x.o)}</p></details>`:''}
+      <div class="seg" id="jak"><button type="button" class="on" aria-pressed="true" data-jak="sam">Sam</button><button type="button" aria-pressed="false" data-jak="ktos">Z kimś</button></div>
+      <div class="card" id="jsam"><h2>Pytania</h2><p class="muted">Odpowiedz po niemiecku, możesz słuchać kilka razy.</p>${Q.map((q,i)=>`<p lang="de">${i+1}. ${q}</p><textarea lang="de" rows="3" data-q="${i}" aria-label="Odpowiedź ${i+1}"></textarea>`).join('')}<div class="row"><button class="btn" id="pk">Skopiuj odpowiedzi do sprawdzenia</button><button class="btn primary" id="ok">${znane(x)?'Wróć do listy':'Odsłuchane'}</button></div></div>
+      <div class="card" id="jktos" hidden><h2>Ta sama słuchanka we dwoje</h2><ol class="jkroki"><li>Każdy słucha u siebie i odpowiada na te same pytania.</li><li>Cudze odpowiedzi zobaczysz, gdy oddasz swoje.</li><li>Na końcu sprawdzacie się nawzajem.</li></ol><button class="btn primary wide" id="zapr">Zaproś kogoś</button></div>`+zrodlo;
+    podepnij();
+    $$('[data-jak]').forEach(b=>b.onclick=()=>{ const k=b.dataset.jak==='ktos'; $('#jsam').hidden=k; $('#jktos').hidden=!k; $$('[data-jak]').forEach(y=>{ y.classList.toggle('on',y===b); y.setAttribute('aria-pressed',y===b); }); });
+    $('#zapr').onclick=e=>RAZEM.SLUCH.zaloz(x,odp(),e.target);
+    $('#pk').onclick=()=>copy(`Sprawdź moje odpowiedzi do audycji „${x.t}” (Deutschlandfunk). Popraw błędy i krótko je wyjaśnij. Opis audycji: ${x.o}\n\n`+Q.map((q,i)=>`${i+1}. ${q}\n${odp()[i]}`).join('\n\n'));
+    $('#ok').onclick=()=>{ if(!znane(x)){ odsluchane(x); track(5); } go('radio/'+kid); };
+  }
+  ROUTES.radio=radio; window.RADIO={gracz,podepnij,pytania,odsluchane,czytaj,KANALY,szansa,pasuje,rokEgz,wSezonie};
 })();

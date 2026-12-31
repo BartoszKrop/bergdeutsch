@@ -35,7 +35,12 @@ function done(title,msg,back,opts){
   emit('done',title,msg,back,true);
   if(missed.length) emit('missed',missed);
 }
-const finish=(title,body,row)=>`<header class="ph"></header><section class="card today fin">${S.mode==='sgh'?'':`<div class="hero">${scene()}</div>`}<div class="arkusz"><h1>${title}</h1>${body}${row}</div></section>`;
+/* na ekranie końca kropka dochodzi szlakiem do swojego miejsca (szlak = utrwalone słówka) */
+const dojscie=()=>requestAnimationFrame(()=>{ const t=$('.fin .hills .tu'), w=$('.fin .hills .walked'); if(!t||!w||!window.RUCH&&typeof RUCH==='undefined') return;
+  const p=w.getAttribute('points').trim().split(' ').map(x=>x.split(',').map(Number)), [a,b]=p.at(-1); if(p.length<2) return; const ms=Math.min(1600,500+p.length*30);
+  RUCH.graj(t,p.map(([x,y])=>({transform:`translate(${x-a}px,${y-b}px)`})),ms,{delay:250,fill:'backwards',easing:'ease-in-out'});
+  const d=w.getTotalLength(); RUCH.graj(w,[{strokeDasharray:d+' '+d,strokeDashoffset:d},{strokeDasharray:d+' '+d,strokeDashoffset:0}],ms,{delay:250,fill:'backwards',easing:'ease-in-out'}); });
+const finish=(title,body,row)=>(dojscie(),`<header class="ph"></header><section class="card today fin">${S.mode==='sgh'?'':`<div class="hero">${scene()}</div>`}<div class="arkusz"><h1>${title}</h1>${body}${row}</div></section>`);
 /* pełna pamięć przeglądarki: pasek na każdym ekranie, dopóki zapis się nie uda */
 function pasekPamieci(){
   let p=$('#pamiec'); if(storageOk) return void p?.remove(); if(p) return;

@@ -490,3 +490,19 @@ def arkusz_przeciagany(new):
         return P.locator('#ark').count()
     assert ruch(25) == 1; app.click('.arkx'); assert ruch(140) == 0
     app.go('dialogi/wg'); assert app.js("getComputedStyle(document.querySelector('#view .ph h1')).display") == 'block'
+
+
+@scenario
+def rozmowy(new):
+    """rozwidlenia: każda ścieżka dochodzi do zakończenia, każde zakończenie da się znaleźć, błąd tylko wyjaśnia, wynik zostaje"""
+    app = new(); P = app.page
+    zle = app.js("""ROZMOWY.flatMap(r=>{ const z=[], byly=new Set(), idz=k=>{ if(byly.has(k)) return; byly.add(k); if(r.k[k]) return; if(!r.w[k]) return z.push(r.id+' brak '+k); const o=r.w[k][1];
+        if(o.length!==3||o.filter(x=>x[1]).length!==2||o[0][1]===o[1][1]||!o[2][2]) z.push(r.id+' zła '+k); o.forEach(x=>x[1]&&idz(x[1])); }; idz('a');
+        const wszystkie=[...Object.keys(r.w),...Object.keys(r.k)]; wszystkie.filter(k=>!byly.has(k)).forEach(k=>z.push(r.id+' nieosiągalne '+k)); if(!SYTUACJE.lista.some(s=>s.id===r.syt)) z.push(r.id+' bez sytuacji'); return z; })""")
+    assert zle == [], zle
+    app.go('sytuacje/mieszkanie'); app.click('a[href="#/rozmowa/heizung"]'); P.wait_for_selector('#odp [data-i]')
+    app.click('#odp [data-i="2"]'); assert P.is_visible('#rwyj') and P.locator('.msg').count() == 1
+    for i, n in ((0, 3), (0, 5), (1, 7)):
+        app.click(f'#odp [data-i="{i}"]'); P.wait_for_function(f"document.querySelectorAll('.msg').length==={n}")
+    assert 'Działa od razu' in app.text('#odp') and 'Masz 1 z 5' in app.text('#odp') and app.js("S.rozm.heizung") == ['K1']
+    app.go('sytuacje/mieszkanie'); assert 'zakończenia: 1 z 5' in app.text('#view')

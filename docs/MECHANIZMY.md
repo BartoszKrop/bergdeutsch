@@ -128,6 +128,9 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Mikrofon: słucha do dotknięcia „Gotowe” (pasek na dole) albo drugiego dotknięcia przycisku; pauzy nie przerywają. Sam kończy po 30 s ciszy albo w tłumaczeniu i wymowie, gdy powiedziane jest już całe poprawne zdanie.
 - Nagrania głosu są tylko w pamięci, do wyjścia z ekranu; nigdzie się nie zapisują.
 
+### Rozmowy z rozwidleniami (`js/rozmowa.js`, `data/rozmowy.js`)
+- W Sytuacjach. Dwie z trzech odpowiedzi są poprawne i prowadzą rozmowę w różne strony, trzecia ma błąd językowy: apka go wyjaśnia i można wybrać inną. Znalezione zakończenia zapisują się w `S.rozm`; ukończenie daje 5 odpowiedzi do celu.
+
 ## Trening dnia
 - Etapy zależą od długości sesji: powtórki (gdy są), nowe słówka, ćwiczenie dnia; od 15 min tłumaczenia, od 20 dialog, od 40 symulacja i mówienie.
 - Nowe słówka zrobione dziś poza treningiem (kafelek na starcie, tryb wieczorny) nie wracają jako etap.
@@ -156,7 +159,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Na listę trafia tylko jeden temat gospodarczy albo polityczny (`pasuje`), komentarze też. Wiadomości, przeglądy prasy, Sternzeit, sport, kultura, religia i odcinki serii odpadają (zostają w Treningu słuchanki). Temat jest zgadywany z nazwy programu, tytułu i opisu; nagrania nikt nie analizuje, więc coś może się prześlizgnąć albo wypaść.
 - Znak zapytania na ekranie potencjalnych egzaminów (`@@CZEMU`) tłumaczy te zasady uczącemu się; zmiana zasad wymaga poprawki także w tym tekście.
 - Pierwsza zakładka radia, „Temat egzaminowy” (`#/radio/temat`), to ten sam filtr tematu (`pasuje`) bez ograniczenia do stycznia i lutego, od najnowszych.
-- Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”. Pod nagraniem są tylko pytania i „Odsłuchane”; osobnego streszczenia nie ma.
+- Radio bierze wszystkie programy Deutschlandfunk z katalogu Apple Podcasts; jedyny filtr to długość 2–4 min. Sześć programów z `KANALY` ma własne zakładki i pytania, reszta jest w „Inne programy”. Pod nagraniem wybiera się „Sam” (pytania i „Odsłuchane”) albo „Z kimś”; osobnego streszczenia nie ma.
 - Lista sięga tak daleko, jak katalog: 200 ostatnich odcinków programu z `KANALY`, 100 każdego z pozostałych.
 
 ## Dodawanie słówek i słownik
@@ -172,6 +175,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Pokój z czteroliterowym kodem, do 8 osób, stan w Supabase (`docs/supabase.sql`).
 - Apka pyta o zmiany co 1 s (bomba i „kto pierwszy” co 0,6 s, zestaw i kategorie co 2,5 s), w tle wcale.
 - Gry: pojedynek i jego warianty, bomba, tabu, kategorie. Zestaw zadań: cudzą odpowiedź widać po oddaniu swojej, potem wzajemna ocena.
+- Słuchanka z kimś (`js/razem-sluch.js`): z audycji w radiu, zakładka „Z kimś”. To pokój „zestaw” z jednym zadaniem i tą samą audycją; zaczęte odpowiedzi przechodzą do pokoju. Po oddaniu widać cudze odpowiedzi, przy każdym pytaniu zaznacza się „Zgadza się” i dopisuje uwagę. Pokoje są na górze listy audycji, nie w „Egzaminie testowym”.
 - Stare pokoje baza usuwa po 60 dniach bez zmian.
 
 ## Aktualizacje i offline

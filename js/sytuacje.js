@@ -29,7 +29,7 @@
     const dzis=DLG[new Date().getDate()%DLG.length];
     view.innerHTML=head('Sytuacje','Zwroty, dialogi i ćwiczenia na każdą okazję.')+`<input class="search" id="q" type="search" placeholder="Szukaj zwrotu lub dialogu…" aria-label="Szukaj zwrotu lub dialogu"><div id="syt"></div>`;
     const rysuj=()=>{ const q=fold($('#q').value.trim());
-      if(q.length<2){ $('#syt').innerHTML=`<div class="list">${pelne().map(s=>kafel('#/sytuacje/'+s.id,s.ik,s.n,[[ileZw(s),['zwrot','zwroty','zwrotów']],[dialogi(s).length,['dialog','dialogi','dialogów']],[symul(s).length,['ćwiczenie','ćwiczenia','ćwiczeń']]].filter(([n])=>n).map(([n,f])=>ileCzego(n,f)).join(' · '))).join('')}</div>`+
+      if(q.length<2){ $('#syt').innerHTML=`<div class="list">${pelne().map(s=>kafel('#/sytuacje/'+s.id,s.ik,s.n,[[ileZw(s),['zwrot','zwroty','zwrotów']],[dialogi(s).length,['dialog','dialogi','dialogów']],[symul(s).length+ROZMOWA.dla(s).length,['ćwiczenie','ćwiczenia','ćwiczeń']]].filter(([n])=>n).map(([n,f])=>ileCzego(n,f)).join(' · '))).join('')}</div>`+
         `<h2 class="sec">Dialog na dziś</h2><div class="list">${kDlg(dzis)}</div>`; return; }
       const zw=[], byly=new Set(); pelne().forEach(s=>zwroty(s).forEach(([,l])=>l.forEach(z=>{ if(fold(z[0]+' '+z[1]).includes(q)&&!byly.has(z[0])){ byly.add(z[0]); zw.push(z); } })));
       const d=DLG.filter(x=>fold(x.title+' '+x.where).includes(q));
@@ -43,7 +43,7 @@
     view.innerHTML=head(esc(s.n),s.id==='ratunek'||s.id==='zdrowie'?'Alarmowe: 112, pogotowie 144.':'','sytuacje')+
       (n?`<h2 class="sec pierw">Zwroty</h2><p class="muted">„Pokaż” wyświetla zdanie dużymi literami, żeby dać telefon rozmówcy.</p><div id="zw">${blok(skrot)}</div>${n>START?`<button class="btn wide" id="zwall">Pokaż wszystkie (${n})</button>`:''}`:'')+
       (d.length?`<h2 class="sec">Dialogi</h2><div class="list">${d.map(kDlg).join('')}</div>`:'')+
-      (sy.length||s.randka?`<h2 class="sec">Co odpowiesz?</h2><div class="list">${sy.map(x=>tile('#/sym/'+x.id,esc(x.title),ileCzego(x.turns.length,['wymiana','wymiany','wymian']),S.checks['sim:'+x.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}${s.randka?kafel('#/randka/odpowiedzi','heart','Odpowiedzi na randce','osiem pytań na raz'):''}</div>`:'');
+      (ROZMOWA.dla(s).length?`<h2 class="sec">Twoje odpowiedzi zmieniają rozmowę</h2><div class="list">${ROZMOWA.dla(s).map(x=>tile('#/rozmowa/'+x.id,esc(x.title),ROZMOWA.stan(x))).join('')}</div>`:'')+(sy.length||s.randka?`<h2 class="sec">Co odpowiesz?</h2><div class="list">${sy.map(x=>tile('#/sym/'+x.id,esc(x.title),ileCzego(x.turns.length,['wymiana','wymiany','wymian']),S.checks['sim:'+x.id]?'<span class="badge">✓ bezbłędnie</span>':'')).join('')}${s.randka?kafel('#/randka/odpowiedzi','heart','Odpowiedzi na randce','osiem pytań na raz'):''}</div>`:'');
     bindBig(); if($('#zwall')) $('#zwall').onclick=e=>{ e.target.remove(); $('#zw').innerHTML=blok(zw); bindBig(); };
   }
   const poId=id=>SYT.find(s=>s.id===id);
