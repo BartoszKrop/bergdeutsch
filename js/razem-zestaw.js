@@ -3,7 +3,7 @@
    swojej. Luki i zdania liczą się same, teksty ocenia druga osoba: lista kontrolna i uwaga. Szkice zostają w telefonie do oddania. */
 (()=>{
 const R=RAZEM, {E,dla,pull,parseGap,gapText,letters,drawLetters,SPR}=BIZ;
-const RODZ={luki:['Luki w tekście','ok. 5 min','luki'],zdania:['Zdania do przetłumaczenia','5 zdań','tlum'],stresz:['Streszczenie','tekst po polsku, piszesz po niemiecku','stresz'],pisma:['Pismo','Anfrage, Angebot, Mängelrüge','pisma'],tematy:['Temat ustny','odpowiedź na pytanie','tematy'],tlum:['Tłumaczenie','z polskiego na niemiecki','tlum']};
+const RODZ={luki:['Luki w tekście','ok. 5 min','luki'],zdania:['Zdania do przetłumaczenia','5 zdań','tlum'],stresz:['Streszczenie','tekst po polsku, piszesz po niemiecku','stresz'],pisma:['Pismo','Anfrage, Angebot, Mängelrüge','pisma'],tematy:['Temat ustny','odpowiedź na pytanie','tematy'],tlum:['Tłumaczenie','z polskiego na niemiecki','tlum'],sluch:['Słuchanka','słuchacie i odpowiadacie','sluch']};
 const POZ={lic:['Licencjat',['luki','stresz','pisma','tematy'],['luki','tematy']],mgr:['Magisterka',['luki','stresz','pisma','tematy','tlum'],['luki','tematy']],og:['Codzienny',['zdania','luki','stresz','tlum'],['zdania','luki']]};
 const wspolne=l=>l.filter(x=>!x.own), ZR={luki:'gaps',stresz:'summaries',tlum:'translations'};
 /* losowanie tą samą „torbą” co zwykłe zadania, więc zestawy się nie powtarzają; bez własnych tekstów z importu, bo druga osoba ich nie ma */
@@ -17,6 +17,7 @@ function zadanie(k,lv){
 /* treść zadania z danych apki: polecenie, materiał, wzór i lista kontrolna */
 function tresc(z,lv){
   if(z.k==='zdania') return {t:'Zdania',l:z.l};
+  if(z.k==='sluch') return R.SLUCH.tresc(z.x);
   if(z.k==='pisma'){ const l=letters(lv).find(x=>x.id===z.id); return l&&{t:l.title,pol:l.tasks[z.n],pom:[['Budowa pisma',`<ol>${l.structure.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`],['Zwroty',`<ul class="words">${l.phrases.filter(x=>x[1]).map(([de,pl])=>`<li><div><span><b lang="de">${esc(de)}</b><br>${esc(pl)}</span></div></li>`).join('')}</ul>`]],wzor:l.model,spr:SPR.pisma}; }
   if(z.k==='tematy'){ const t=E.topics.find(x=>x.id===z.id); return t&&{t:t.title,pol:t.q[z.n],de:1,pom:[['Słówka do tematu',`<ul class="words">${t.words.map(([de,pl])=>`<li><div><span><b lang="de">${esc(de)}</b><br>${esc(pl)}</span></div></li>`).join('')}</ul>`]],wzor:t.model,spr:SPR.tematy}; }
   const x=E[ZR[z.k]].find(x=>x.id===z.id); if(!x) return null;
@@ -26,7 +27,7 @@ function tresc(z,lv){
 const uklad=u=>({tytul:(u.lv==='og'?'Zestaw: ':'Egzamin: ')+POZ[u.lv][0].toLowerCase(),u,z:u.k.map(k=>zadanie(k,u.lv))});
 /* „Losuj egzamin”: luki, pismo i temat ustny na poziomie z ustawień, od razu do robienia samemu */
 R.EKRAN.losuj=()=>R.sam(uklad({lv:S.sghLv==='mgr'?'mgr':'lic',k:['luki','pisma','tematy']}));
-const dom=()=>S.mode==='sgh'?'razem/egzamin':'razem';
+const sluch=()=>R.P?.dane.u.k[0]==='sluch', dom=()=>sluch()?'radio':S.mode==='sgh'?'razem/egzamin':'razem';
 R.EKRAN['nowy-zestaw']=()=>{
   const u={lv:S.mode==='sgh'?(S.sghLv==='mgr'?'mgr':'lic'):'og'}; u.k=[...POZ[u.lv][2]];
   const rys=()=>{
@@ -61,8 +62,9 @@ function spis(){
     view.innerHTML=head(esc(P.dane.tytul),sam&&!(solo&&gotowi)?'':gotowi?doOceny.length?'Wszystko oddane. Zostało sprawdzić się nawzajem.':'Wszystko oddane.':'Cudzą odpowiedź widać, gdy oddasz swoją.',dom())+(solo?'':sam?R.zapros():'')+
       (gotowi?`<section class="card"><table class="board">${pr.map(([id,g,p])=>`<tr class="${id===R.ja?'on':''}"><td>${esc(g.n)}</td><td>${p===null?solo?'oceń swoje teksty':'czeka na ocenę':p+'%'}</td></tr>`).join('')}</table></section>`:'')+
       (doOceny.length?`<a class="btn primary wide" href="#/razem/${P.id}/${doOceny[0][0]}">Sprawdź: ${esc(doOceny[0][1])}, ${RODZ[zad()[doOceny[0][0]].k][0].toLowerCase()}</a>`:'')+
+      (sluch()&&!oddane(m,0)?`<a class="btn primary wide" href="#/razem/${P.id}/0">Słuchaj i odpowiadaj</a>`:'')+
       `<div class="list">${zad().map((z,i)=>{ const t=tresc(z,lv()); return `<a class="tile" href="#/razem/${P.id}/${i}">${tileIcon('#/x/'+RODZ[z.k][2])}<div><h3>${RODZ[z.k][0]}</h3><p>${esc(t?.t||'')}</p><p class="rstan">${G.map(([id,g])=>`<span class="${oddane(g,i)?'jest':''}">${esc(id===R.ja?'Ty':g.n)}: ${stanZ(id,g,i)}</span>`).join('')}</p></div></a>`; }).join('')}</div>`+
-      (solo?'<section class="zkims"><button class="btn wide" id="rzkims">Rozwiąż z kimś</button><p class="muted center">Dostanie te same zadania. Twoje odpowiedzi zobaczy, gdy odda swoje.</p></section>':'')+(gotowi?`<button class="btn wide" id="rrew">${solo?'Następny egzamin':rew?'Dołącz do następnego zestawu':'Następny zestaw'}</button>`:'')+(sam&&!solo&&P.autor===R.ja&&!zad().some((z,i)=>oddane(m,i))?'<button class="btn wide" id="rusun">Usuń pokój</button>':'')+R.pasekSieci;
+      (solo?'<section class="zkims"><button class="btn wide" id="rzkims">Rozwiąż z kimś</button><p class="muted center">Dostanie te same zadania. Twoje odpowiedzi zobaczy, gdy odda swoje.</p></section>':'')+(gotowi&&sluch()?'<a class="btn wide" href="#/radio">Następna słuchanka</a>':gotowi?`<button class="btn wide" id="rrew">${solo?'Następny egzamin':rew?'Dołącz do następnego zestawu':'Następny zestaw'}</button>`:'')+(sam&&!solo&&P.autor===R.ja&&!zad().some((z,i)=>oddane(m,i))?'<button class="btn wide" id="rusun">Usuń pokój</button>':'')+R.pasekSieci;
     const r=$('#rrew'); if(r) r.onclick=async()=>{ if(solo) return R.sam(uklad(P.dane.u)); if(rew) return R.wejdzDo(rew); const id=await R.nowy('zestaw',uklad(P.dane.u),r); if(id){ await R.stan({rewanz:id}); R.wejdzDo(id); } };
     const zk=$('#rzkims'); if(zk) zk.onclick=()=>R.zKims(zk);
     const u=$('#rusun'); if(u) u.onclick=async()=>{ try{ await R.rpc('pokoj_usun',{pokoj:P.id,profil:R.ja}); go(dom()); }catch(x){ toast(CHMURA.tekst(x)); } }; };
@@ -74,7 +76,8 @@ function robie(i,z,t){
   const szkic=readJSON(SK(i),null), zapiszSz=v=>{ try{ localStorage.setItem(SK(i),JSON.stringify(v)); }catch(e){} };
   let cz=null; const postep=n=>{ clearTimeout(cz); cz=setTimeout(()=>{ if(R.P?.id===P.id&&!oddane(R.moj(),i)) R.stan({['p'+i]:n}); },3000); };
   const inni='<p class="muted" id="rinni"></p>', rysInni=()=>{ const el=$('#rinni'); if(el) el.textContent=R.inni().map(([,g])=>`${g.n}: ${oddane(g,i)?'oddane':g['p'+i]?'pisze, słów: '+g['p'+i]:'jeszcze nie'}`).join(' · '); };
-  if(z.k==='luki'){
+  if(z.k==='sluch') R.SLUCH.robie({t,wroc,inni,szkic,zapisz:zapiszSz,postep,oddaj:o=>{ clearTimeout(cz); oddaj(o); }});
+  else if(z.k==='luki'){
     view.innerHTML=head(esc(t.t),'Dotknij słowa, żeby wpisać je w zaznaczoną lukę.',wroc)+inni+'<div class="card" id="gbox"></div>'+R.pasekSieci;
     /* oddanie jest jedno: puste luki pytają o potwierdzenie */
     $('#gbox').addEventListener('click',e=>{ if(!e.target.closest('#chk')) return; const p=$$('#gbox .gapbtn').filter(b=>/^\d+$/.test(b.textContent)).length; if(p&&!confirm(`Puste luki: ${p}. Oddać mimo to?`)){ e.stopPropagation(); e.preventDefault(); } },true);
@@ -108,11 +111,13 @@ function porownanie(i,z,t){
       if(luki) h+=`<details class="card" data-d="tekst"><summary>Cały tekst</summary><p style="white-space:pre-line">${tap(t.g.text.replace(/\{([^}|]+)[^}]*\}/g,'$1'))}</p></details>`;
     } else {
       const karta=([id,g])=>{ const moje=ty(id), o=oceny(id,i), u=R.moj()[`u:${id}:${i}`];
+        if(z.k==='sluch') return R.SLUCH.karta({id,g,moje,odp:g['z'+i].q||[],t,moja:u,oceny:o});
         return `<section class="card rtekst"><h2>${moje?'Twój tekst':esc(g.n)}</h2><p lang="de" style="white-space:pre-line">${moje?esc(g['z'+i].t):tap(g['z'+i].t)}</p>${moje?o.length?o.map(([n,x])=>`<div class="ruwaga"><p>${esc(n)}: ${x.c.length} z ${x.n}</p>${x.n>x.c.length?`<p class="muted">Brakuje: ${esc(t.spr.filter((s,k)=>!x.c.includes(k)).join('; '))}</p>`:''}${x.u?`<p>${esc(x.u)}</p>`:''}</div>`).join(''):G.length>1?'<p class="muted">Czeka na sprawdzenie przez drugą osobę.</p>':`<h3>Porównaj z przykładem i sprawdź się</h3>${t.spr.map((s,k)=>`<label class="check"><input type="checkbox" data-s="${k}" ${g['s'+i]?.c.includes(k)?'checked':''}><span>${esc(s)}</span></label>`).join('')}`
           :`<h3>Sprawdź, co tu jest</h3>${t.spr.map((s,k)=>`<label class="check"><input type="checkbox" data-id="${esc(id)}" data-c="${k}" ${u?.c.includes(k)?'checked':''}><span>${esc(s)}</span></label>`).join('')}<label>Uwaga: co dobre, co poprawić<textarea rows="3" data-u="${esc(id)}">${esc(u?.u||'')}</textarea></label><button class="btn ${u?'':'primary'} wide" data-ocen="${esc(id)}">${u?'Zapisz zmiany':'Wyślij ocenę'}</button>`}</section>`; };
-      h+=maja.map(karta).join('')+`<details class="card" data-d="wzor"><summary>Przykładowa odpowiedź</summary><p lang="de" style="white-space:pre-line">${esc(t.wzor)}</p></details><button class="btn wide" id="rkop">Skopiuj ${maja.length>1?'oba teksty':'tekst'} do sprawdzenia</button>`;
+      if(z.k==='sluch') h+=RADIO.gracz(t.x)+(maja.length>1?'<p class="muted">Nie zgadzacie się? Posłuchajcie tego miejsca jeszcze raz.</p>':'');
+      h+=[...maja].sort(([a],[b])=>z.k==='sluch'?ty(a)-ty(b):0).map(karta).join('')+`<details class="card" data-d="wzor" ${t.wzor?'':'hidden'}><summary>${z.k==='sluch'?'Opis audycji po niemiecku':'Przykładowa odpowiedź'}</summary><p lang="de" style="white-space:pre-line">${esc(t.wzor)}</p></details><button class="btn wide" id="rkop">Skopiuj ${maja.length>1?'oba teksty':'tekst'} do sprawdzenia</button>`;
     }
-    const y=scrollY; view.innerHTML=h+(i+1<zad().length&&!oddane(R.moj(),i+1)?`<a class="btn primary wide" href="#/${wroc}/${i+1}">Następne zadanie</a>`:`<a class="btn wide" href="#/${wroc}">${lv()==='og'?'Cały zestaw':'Cały egzamin'}</a>`)+R.pasekSieci; $$('#view details').forEach(d=>d.open=otw.has(d.dataset.d)); scrollTo(0,y);
+    const y=scrollY, wstaw=()=>view.innerHTML=h+(i+1<zad().length&&!oddane(R.moj(),i+1)?`<a class="btn primary wide" href="#/${wroc}/${i+1}">Następne zadanie</a>`:`<a class="btn wide" href="#/${wroc}">${sluch()?'Wynik i zaproszenie':lv()==='og'?'Cały zestaw':'Cały egzamin'}</a>`)+R.pasekSieci; z.k==='sluch'?R.SLUCH.zDzwiekiem(wstaw):wstaw(); $$('#view details').forEach(d=>d.open=otw.has(d.dataset.d)); scrollTo(0,y);
     $$('[data-s]').forEach(c=>c.onchange=()=>{ R.stan({['s'+i]:{c:$$('[data-s]').filter(x=>x.checked).map(x=>+x.dataset.s),n:t.spr.length}}); podlicz(); });
     $$('[data-ocen]').forEach(b=>b.onclick=()=>{ const id=b.dataset.ocen, k='u:'+id+':'+i; const o={c:$$('[data-c]').filter(c=>c.dataset.id===id&&c.checked).map(c=>+c.dataset.c),n:t.spr.length,u:$$('[data-u]').find(x=>x.dataset.u===id).value.trim().slice(0,1500)};
       R.stan({[k]:o}); toast('Ocena wysłana.'); rys(); });

@@ -347,7 +347,7 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 ## T. Po przeglądzie 24.12.2026 (wieczór)
 
 - [ ] T1. Szyk zdania: przyjmować inne poprawne kolejności (okolicznik na początku, przestawione okoliczniki), dziś zalicza tylko zapisane warianty.
-- [ ] T2. Symulacje: rozwidlenia, czyli odpowiedź zmienia dalszą rozmowę; więcej wymian.
+- [x] 2026-12-31 T2. Symulacje: rozwidlenia, czyli odpowiedź zmienia dalszą rozmowę; więcej wymian.
 - [ ] T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
 - [x] T4. Rozmówki: ikony tematów jak na innych listach. (2026-12-25: Rozmówki są częścią Sytuacji)
 - [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).

@@ -15,6 +15,8 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 ## Gdzie czego szukać
 | Co | Plik / znacznik |
 |---|---|
+| Słuchanka z kimś | `js/razem-sluch.js` `@@RAZEM-SLUCH`, wybór „Sam / Z kimś” w `js/radio.js` |
+| Rozmowy z rozwidleniami | `js/rozmowa.js` `@@ROZMOWA`, `data/rozmowy.js` |
 | Rozmiary po rozwinięciu i w okienkach | `css/11-ukryte.css` `@@CSS-UKRYTE`, `@@CSS-OKIENKA` |
 | Wymiary i wzorce z przeglądu (pola, przyciski, arkusz, pasek) | `css/8-dodatki.css` `@@CSS-WYMIARY`, `@@CSS-MENU…`, `@@MENU-ARKUSZ` (`js/arkusz.js`) |
 | Końcówki rodzajników, „jeszcze minutka”, pary synonimów, prognoza i pasmo wiedzy | `js/dodatki.js` `@@KONCOWKI`, `@@MINUTKA`, `@@PARY-SLOW`, `@@PROGNOZA`, `@@PASMO` |

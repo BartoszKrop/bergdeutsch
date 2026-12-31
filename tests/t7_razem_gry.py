@@ -154,3 +154,25 @@ def fiszki_linkiem(new):
     assert b.js("S.custom.filter(w=>w.f===S.folders[0].id).length") == 2 and b.js("S.custom.find(w=>w.de==='der Koffer').pl") == 'kufer'
     b.go(trasa); b.page.wait_for_selector('#udodaj'); b.click('#udodaj'); assert b.js('S.folders.length') == 1 and b.js('S.custom.length') == 2
     b.go('fiszki-od/zzzz'); b.page.wait_for_function("document.querySelector('#view h1').textContent.includes('Nie da się')")
+
+
+@scenario
+def razem_sluchanka(new):
+    """ta sama audycja we dwoje: szkic przechodzi do pokoju, cudze odpowiedzi po oddaniu swoich, ocena każdego pytania"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    a.go('radio'); a.page.wait_for_selector('#view a.tile'); a.click('#view .list a.tile'); a.page.wait_for_selector('#ra')
+    a.page.fill('[data-q="0"]', 'Es geht um Politik.'); a.click('[data-jak=ktos]'); a.click('#zapr'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
+    b.go('radio'); b.page.wait_for_selector('#rzkim a.tile'); assert 'zaprasza: Ala' in b.text('#rzkim'); b.click('#rzkim a.tile'); b.page.wait_for_selector('.rstan')
+    a.go(f'razem/{kod}/0'); a.page.wait_for_selector('#sodp'); assert a.page.input_value('[data-q="0"]') == 'Es geht um Politik.' and a.page.locator('#ra').count() == 1
+    n = a.page.locator('#sodp [data-q]').count()
+    for i in range(1, n): a.page.fill(f'[data-q="{i}"]', f'Antwort {i}')
+    a.click('#sodp .primary'); a.page.wait_for_selector('.rsluch'); assert a.page.locator('.rsluch').count() == 1
+    b.go(f'razem/{kod}/0'); b.page.wait_for_selector('#sodp'); assert 'Politik' not in b.text('#view')
+    for i in range(n): b.page.fill(f'[data-q="{i}"]', f'Bo {i}')
+    b.click('#sodp .primary'); b.page.wait_for_function("document.querySelectorAll('.rsluch').length===2"); assert 'Es geht um Politik.' in b.text('#view')
+    for i in range(n - 1): b.click(f'[data-c="{i}"]')
+    b.page.fill('[data-u]', 'Gut!'); b.click('[data-ocen]')
+    a.page.wait_for_function("document.querySelector('#view').textContent.includes('Gut!')", timeout=9000)
+    t = a.text('#view'); assert t.count('✓ zgadza się') == n - 1 and t.count('✗ do poprawy') == 1 and '<b>Bo</b>' in t
+    a.go('razem/' + kod); a.page.wait_for_selector('.board'); assert 'Następna słuchanka' in a.text('#view') and f'{round((n-1)/n*100)}%' in a.text('.board')
+    a.go('razem'); a.page.wait_for_timeout(300)

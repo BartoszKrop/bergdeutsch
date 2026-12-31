@@ -68,7 +68,7 @@ const RAZEM=(()=>{
   const adres=id=>location.href.split('#')[0]+'#/razem/'+id;
   /* zaproszenie: kod i link; każdy, kto ma profil w apce, widzi je też na swoim starcie */
   const zapros=()=>`<section class="card center zapros"><p class="muted">Kod pokoju</p><p class="kodp" aria-label="Kod ${P.id.split('').join(' ')}">${esc(P.id)}</p><button class="btn wide" id="rlink">Wyślij zaproszenie</button><p class="muted">Znajomi z apki zobaczą je też u siebie na starcie.</p></section>`;
-  document.addEventListener('click',async e=>{ if(!e.target.closest?.('#rlink')||!P) return; const u=adres(P.id), t=P.typ==='zestaw'?'Zróbmy razem zestaw zadań z niemieckiego':`Zagrajmy po niemiecku. ${P.dane.tytul}`;
+  document.addEventListener('click',async e=>{ if(!e.target.closest?.('#rlink')||!P) return; const u=adres(P.id), t=RAZEM.SLUCH.jest(P.dane)?`Posłuchajmy tego samego po niemiecku i sprawdźmy się. ${P.dane.tytul}`:P.typ==='zestaw'?'Zróbmy razem zestaw zadań z niemieckiego':`Zagrajmy po niemiecku. ${P.dane.tytul}`;
     try{ if(navigator.share) await navigator.share({title:'Bergdeutsch',text:`${t}. Kod: ${P.id}`,url:u}); else { await navigator.clipboard.writeText(u); toast('Link skopiowany.'); } }catch(x){ if(x.name!=='AbortError') prompt('Link do pokoju:',u); } });
   const pasekSieci='<p class="note" id="rsiec" role="status" hidden>Brak połączenia. Odpowiedzi są zapisane i wyślą się same.</p>';
 
@@ -79,16 +79,17 @@ const RAZEM=(()=>{
     ['rodzaj','przetrwanie','Rodzajniki','der, die czy das na czas'],['liczby','liczby1v1','Liczby ze słuchu','Ceny i godziny'],['wisielec','wisielec','Wisielec','To samo słowo dla wszystkich'],['skad','skad','Gdzie to padło?','Zdanie z dialogu, zgadnijcie sytuację']], reszta=x=>Object.entries(x.gracze||{}).filter(([id])=>id!==ja).map(([,g])=>g.n);
   const wMoim=x=>!!x.gracze?.[ja], obcy=x=>!wMoim(x), gotowy=x=>Object.keys(x.gracze||{}).length>1&&Object.values(x.gracze).every(g=>g.koniec);
   const opis=x=>{ const g=Object.entries(x.gracze||{}), z=reszta(x);
+    if(gotowy(x)&&RAZEM.SLUCH.jest(x)) return 'oddane, sprawdźcie się nawzajem · z: '+esc(z.join(', '));
     if(gotowy(x)) return g.sort(([,a],[,b])=>(b.pkt||0)-(a.pkt||0)).map(([,a])=>`${esc(a.n)} ${a.pkt||0}${x.typ==='zestaw'?'%':''}`).join(' · ');
     return !z.length?'czeka na drugą osobę':x.gracze[ja]?.koniec?'czekasz: '+esc(g.filter(([,a])=>!a.koniec).map(([,a])=>a.n).join(', ')):'z: '+esc(z.join(', ')); };
-  const wiersz=x=>`<a class="tile" href="#/razem/${esc(x.id)}">${tileIcon(IKONA[x.typ]||'#/pojedynek')}<div><h3>${esc(x.tytul||TYP[x.typ]||'')}</h3><p>${obcy(x)?'zaprasza: '+esc(x.gracze?.[x.autor]?.n||''):opis(x)}</p></div></a>`;
+  const wiersz=x=>`<a class="tile" href="#/razem/${esc(x.id)}">${tileIcon(RAZEM.SLUCH.jest(x)?'#/radio':IKONA[x.typ]||'#/pojedynek')}<div><h3>${esc(x.tytul||TYP[x.typ]||'')}</h3><p>${obcy(x)?'zaprasza: '+esc(x.gracze?.[x.autor]?.n||''):opis(x)}</p></div></a>`;
   /* bilans pojedynków z każdą osobą, tylko gry we dwoje */
   function bilans(l){ const b={}; l.filter(x=>x.typ==='pojedynek'&&wMoim(x)&&gotowy(x)&&Object.keys(x.gracze).length===2).forEach(x=>{ const [id,o]=Object.entries(x.gracze).find(([k])=>k!==ja), m=x.gracze[ja], r=b[id]||=[o.n,0,0]; if(m.pkt>o.pkt) r[1]++; else if(m.pkt<o.pkt) r[2]++; }); return Object.values(b); }
   const lista=async()=>await rpc('pokoje_lista',{profil:ja})||[];
   /* @@RAZEM-LISTA: w trybie codziennym wszystko razem; w biznesowym „Egzamin testowy” (razem/egzamin: sam albo z kimś) i osobno gry (z „Ucz się”) */
   const wroc=()=>S.mode==='sgh'?'ucz':'gry';
   function start(egz){
-    P=null; const my=++tok, sgh=S.mode==='sgh', tu_=x=>egz?x.typ==='zestaw':!sgh||x.typ!=='zestaw';
+    P=null; const my=++tok, sgh=S.mode==='sgh', tu_=x=>egz?x.typ==='zestaw'&&!RAZEM.SLUCH.jest(x):!sgh||x.typ!=='zestaw';
     const moj_=egz&&solo(), ile=moj_?moj_.dane.z.filter((z,i)=>moj_.gracze[ja]['z'+i]).length:0, wToku=moj_&&ile<moj_.dane.z.length;
     const kodf=!CHMURA.kod?'':`<form class="row kodf" id="rkod"><input name="k" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod pokoju" aria-label="Kod pokoju"><button class="btn">Dołącz</button></form><div id="rlista"><p class="muted">Szukam pokoi…</p></div>`;
     view.innerHTML=egz?head('Egzamin testowy','Rozwiązujesz sam albo z kimś, na tych samych zadaniach.','sghstart')+(moj_?`<div class="list"><a class="tile" href="#/razem/${SOLO}">${tileIcon('#/proba')}<div><h3>${wToku?'Wróć do egzaminu':'Ostatni egzamin'}</h3><p>${esc(moj_.dane.tytul)} · oddane ${ile} z ${moj_.dane.z.length}</p></div></a></div>`:'')+`<button type="button" class="btn ${wToku?'':'primary'} wide" id="elos">Losuj egzamin</button><p class="center"><a href="#/razem/nowy/zestaw">Wybiorę zadania</a></p>`+(kodf?'<h2 class="sec">Z kimś</h2>'+kodf:'')
@@ -114,5 +115,5 @@ const RAZEM=(()=>{
   const sprawdz=ile=>{ if(!naStarcie()||document.hidden) return; pokaz(); if(Date.now()-spr<ile) return; spr=Date.now();
     lista().then(l=>{ zapr=l.filter(x=>obcy(x)&&x.autor!==ja&&!gotowy(x)); pokaz(); },()=>{}); };
   on('routed',()=>sprawdz(1e4)); setInterval(()=>sprawdz(25e3),3e4); document.addEventListener('visibilitychange',()=>sprawdz(1e4));
-  return {EKRAN,SOLO,sam,zKims,rpc,nowy,stan,moj,inni,gracze,teraz,zapros,pasekSieci,ja,wejdzDo:id=>{ P=null; go('razem/'+id); },odswiez:()=>rysuj?.(),przyjmij,get P(){ return P; }};
+  return {lista,wiersz,EKRAN,SOLO,sam,zKims,rpc,nowy,stan,moj,inni,gracze,teraz,zapros,pasekSieci,ja,wejdzDo:id=>{ P=null; go('razem/'+id); },odswiez:()=>rysuj?.(),przyjmij,get P(){ return P; }};
 })();

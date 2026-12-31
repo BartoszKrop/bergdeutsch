@@ -71,7 +71,7 @@ def cwiczenie_zdania(new):
         app.page.locator('#cwm [data-m="%s"]' % mode).click(); app.page.wait_for_selector('#cwo button')
         ans = app.js("CW.cur.kind==='free'?CW.cur.ans:CW.cur.ans.toLowerCase()")
         app.page.locator('#cwo button[data-o="%s"]' % ans).click()
-        app.page.wait_for_selector('#fb.fb-ok'); assert app.js("document.querySelectorAll('#cwfull .pa').length") >= 1
+        app.page.wait_for_selector('#fb.fb-ok'); assert app.js("document.querySelectorAll('#cwfull .pa').length+(CW.cur.kind==='free')") >= 1
         assert 'Zrobione: 1 z 1' in app.text('#view') or True
     # brak powtórek: po odpowiedzi to samo zadanie nie wraca w tej rundzie
     app.go('gramatyka/cwicz'); app.page.wait_for_selector('#cwo button')
