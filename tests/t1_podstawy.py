@@ -344,6 +344,28 @@ def gry_zakres_slowek(new):
 
 
 @scenario
+def gry_w_biznesowym(new):
+    """tryb biznesowy: „Gry” w „Ucz się” z tym samym ekranem co w codziennym; pasek rekordu nie ściska kafelków"""
+    app = new()
+    app.page.set_viewport_size({'width': 390, 'height': 780})
+    app.js("(S.bestSurvive=10, S.blitz=10, S.ostGra={przetrwanie:5, sprint:5}, save())")
+    lista = "[...document.querySelectorAll('#view .list>a')].map(a=>a.getAttribute('href'))"
+    def bez_scisku():
+        assert app.page.locator('.tile .bar.rek').count() == 2
+        for g in ('przetrwanie', 'sprint'):
+            w = app.page.locator(f'a.tile[href="#/{g}"] h3').bounding_box()
+            assert w['width'] > 90 and w['height'] < 40, (g, w)
+    app.go('gry'); bez_scisku(); codzienny = app.js(lista)
+    assert codzienny[0] == '#/razem'
+    app.js("(S.mode='sgh', save())")
+    app.go('ucz'); app.click('#view a[href="#/gry"]'); app.page.wait_for_selector('[data-ilu]')
+    bez_scisku()
+    assert app.js(lista) == codzienny and app.page.locator('#nav a.tab.on').get_attribute('data-id') == 'ucz'
+    app.go('sprint')
+    assert app.page.locator('[data-zakres].on').text_content() == 'Biznesowe'
+
+
+@scenario
 def gry_na_czas(new):
     app = new()
     app.go('bomba')

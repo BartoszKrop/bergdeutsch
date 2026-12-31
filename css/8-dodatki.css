@@ -175,7 +175,7 @@ body #umlbar button{flex:none;width:52px;font-size:1.3rem;font-weight:600}
   body #view>.grades{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
 }
 
-.list>a[hidden]{display:none!important}.tile .bar.rek{width:100%;flex-basis:100%}
+.list>a[hidden]{display:none!important}.tile .bar.rek{width:100%;margin-top:6px}
 .pasmo svg{display:block;width:100%;height:auto}.pasmo path{fill:var(--peak)}
 .today.fin.zachod .hero{background:linear-gradient(#3d3a6b,#f2a071);--peak:#5b5486;--ridge:#8b6f9c}
 @media(prefers-reduced-motion:no-preference){.today.fin.zachod .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--sky1),var(--sky2));animation:zachod 2.6s .9s forwards}.today.fin.zachod .hero>svg{position:absolute;z-index:1}}

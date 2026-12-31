@@ -81,7 +81,7 @@ ROUTES.wyniki=()=>{
 let blitzTimer=null;
 ROUTES.sprint=()=>{
   clearInterval(blitzTimer);
-  view.innerHTML=head('Sprint','60 sekund. Błąd kosztuje 3 sekundy.','start')+`<div class="card center"><p>Rekord: <b>${S.blitz||0}</b></p>${zakresHTML()}<button class="btn primary" id="go">Start</button></div>`;
+  view.innerHTML=head('Sprint','60 sekund. Błąd kosztuje 3 sekundy.',S.mode==='sgh'?'gry':'start')+`<div class="card center"><p>Rekord: <b>${S.blitz||0}</b></p>${zakresHTML()}<button class="btn primary" id="go">Start</button></div>`;
   zakresKlik();
   $('#go').onclick=()=>{
     const wszystkie=raz(allWords().filter(w=>wZakresie(w)&&w.de&&w.pl)), seen=wszystkie.filter(w=>S.srs[w.id]);

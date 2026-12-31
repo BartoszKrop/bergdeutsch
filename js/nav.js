@@ -72,8 +72,8 @@
     view.innerHTML=head(x.name,g==='profil'&&S.mode==='sgh'?'Tryb nauki i ustawienia.':x.sub)+(parts
       ? `<div class="dzialy">${parts.map(([name,ids])=>`<section><h2 class="menuh">${name}</h2>${menu(ids.map(id=>all.find(a=>a[0]===id)).filter(Boolean))}</section>`).join('')}</div>`
       : menu(all));
-    /* gry wspólne w trybie biznesowym: z „Ucz się”, żeby przy egzaminie był sam egzamin */
-    if(g==='ucz'&&S.mode==='sgh') view.querySelector('.dzialy').insertAdjacentHTML('beforeend',`<section><h2 class="menuh">We dwoje i w grupie</h2><div class="menu"><a class="card tile" href="#/razem">${tileIcon('#/razem')}<div><h3>Gry wspólne</h3><p>Pojedynek, bomba, tabu i inne, każdy na swoim telefonie</p></div></a></div></section>`);
+    /* gry w trybie biznesowym: z „Ucz się” (nie są zakładką), ten sam ekran co w codziennym */
+    if(g==='ucz'&&S.mode==='sgh') view.querySelector('.dzialy').insertAdjacentHTML('beforeend',`<section><h2 class="menuh">Gry</h2><div class="menu"><a class="card tile" href="#/gry">${tileIcon('#/gry')}<div><h3>Gry</h3><p>Solo, na jednym telefonie albo przez internet</p></div></a></div></section>`);
   };
 
   // profil: kółko z pierwszą literą imienia w prawym górnym rogu
@@ -90,7 +90,9 @@
     const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry').replace(/^(randka|dialogi|sym|rozmowki|rozmowa)$/,'sytuacje');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
     const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
-    const id=gameIds.includes(name)?'gry':name==='razem'?(S.mode!=='sgh'?'gry':/razem\/(egzamin|nowy\/zestaw)/.test(location.hash)?'sghstart':'ucz'):name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
+    let id=gameIds.includes(name)?'gry':name==='razem'?(S.mode!=='sgh'?'gry':/razem\/(egzamin|nowy\/zestaw)/.test(location.hash)?'sghstart':'ucz'):name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
+    const dzialGry=S.mode==='sgh'&&(id==='gry'||GAME_PAGES.includes(id)&&id!=='razem') /* egzamin testowy zostaje przy Starcie */; /* w biznesowym gry leżą w „Ucz się” */
+    if(dzialGry) id='ucz';
     document.body.dataset.sec=S.mode==='sgh'?'sgh':wMow(id)?'mow':groupOf(id); /* kolor ikon działu, @@CSS-ICONS */
     $('#avatar')?.classList.toggle('on',id==='profil'||!!GROUPS.profil.items[id]);
     const dz=id==='profil'||GROUPS.profil.items[id]?'profil':groupOf(id);
@@ -112,6 +114,7 @@
     const g=Object.keys(GROUPS).find(g=>name in GROUPS[g].items);
     if(g) return g;
     if(GAME_PAGES.includes(name)) return 'gry';
+    if(name==='gry'&&S.mode==='sgh') return 'ucz';
     if(name==='fiszki') return 'slowka';
     if(['randka','dialogi','sym','rozmowa'].includes(name)) return 'sytuacje';
     return home();
