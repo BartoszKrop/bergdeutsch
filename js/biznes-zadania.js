@@ -113,7 +113,7 @@ function lettersView(lv,id,n){
     (l.info?`<details class="card"><summary>Informacje</summary><ul style="padding-left:20px">${l.info.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:'')+
     `<details class="card"><summary>Budowa pisma</summary><ol style="padding-left:20px">${l.structure.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
     <details class="card"><summary>Zwroty (${l.phrases.filter(x=>x[1]).length})</summary><ul class="words">${l.phrases.map(([de,pl])=>pl?`<li><div><div><b>${esc(de)}</b><small>${esc(pl)}</small></div></div></li>`:`<li class="phgroup"><h2>${esc(de)}</h2></li>`).join('')}</ul></details>
-    ${l.words?`<details class="card"><summary>Słówka (${l.words.length})</summary><ul class="words">${l.words.map(([de,pl])=>`<li><div><div><b>${esc(de)}</b><small>${esc(pl)}</small></div></div></li>`).join('')}</ul></details>`:''}
+    ${l.words?`<details class="card"><summary>Słówka (${l.words.length})</summary><ul class="words pary">${l.words.map(([de,pl])=>`<li><div><div><b>${esc(de).replace(/, -/g,', \u2011')}</b><small>${esc(pl)}</small></div></div></li>`).join('')}</ul></details>`:''}
     ${l.examples?`<details class="card"><summary>Przykłady (${l.examples.length})</summary>${l.examples.map(([t,x])=>`<details><summary>${esc(t)}</summary><p lang="de" style="white-space:pre-line">${esc(x)}</p></details>`).join('')}</details>`:''}
     ${l.drill?`<details class="card"><summary>Przetłumacz (${l.drill.length})</summary>${l.drill.map(([pl,de])=>`<details><summary>${esc(pl)}</summary><p lang="de">${esc(de)}</p></details>`).join('')}</details>`:''}
     <div class="seg">${l.tasks.map((t,i)=>`<button data-t="${i}" class="${i===k?'on':''}">Zadanie ${i+1}</button>`).join('')}</div>

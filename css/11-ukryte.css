@@ -1,0 +1,42 @@
+/* rozmiary treści ukrytej pod kliknięciem (rozwijane karty, listy w nich); główne listy, fiszki i artykuły zostają większe */
+/* @@CSS-UKRYTE: nagłówek 1rem pogrubiony, treść .94rem, tłumaczenie i dopiski .88rem; klikany wiersz min. 44 px. `.words.pary` (słówka w pismach) = dwie kolumny, bez tej klasy polski pod niemieckim */
+#view details.card:not(.deckgroup,.sgroup,.dgr){font-size:.94rem;line-height:1.45}
+#view details.card>summary:not(.gtile){font-size:1rem;font-weight:650;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;align-content:center;gap:0 6px}
+#view details.phase>summary{display:block!important}
+#view details.card h2{font-size:1rem;margin:10px 0 6px}
+#view details.card>summary h2{margin:0}
+#view details.card:not(.deckgroup,.sgroup,.dgr) p{font-size:inherit}#view details.card:not(.deckgroup,.sgroup,.dgr) p.muted{font-size:.88rem}#view details.card>summary .muted{font-weight:400;font-size:.88rem}
+#view details.card li{line-height:1.45}#view details.card :is(ul,ol):not(.words)>li+li{margin-top:3px}
+#view details.card details{border-top:1px solid var(--line)}#view details.card summary+details{border-top:0}
+#view details.card details>summary{font-size:.94rem;color:var(--ink);padding:8px 30px 8px 0;min-height:44px;line-height:1.35;display:flex;align-items:center}
+#view details.card details>p{margin:0 0 12px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:.94rem;line-height:1.45}
+/* słówka: dwie kolumny jak na zwykłej liście */
+#view details.card .words li{min-height:38px;padding:7px 0;align-items:center}
+#view details.card .words.pary li>div>div{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 12px;align-items:baseline;width:100%}
+#view details.card .words:not(:has(.phgroup)){margin-top:6px}#view details.phase .muted+.check{margin-top:6px}
+#view .tw .words li>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 12px;align-items:baseline;width:100%}
+#view .tw .words li>div{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#view .tw .words b{hyphens:auto}#view .tw .words li{min-height:44px;padding:4px 0;align-items:center}#view .tw .words b{font-size:.94rem;font-weight:600;line-height:1.35}#view .tw .words small{font-size:.88rem;line-height:1.35}#view .tw h2{font-size:1rem;margin-bottom:4px}
+#view details.card .words b{font-size:.94rem;font-weight:600;line-height:1.35}
+#view details.card .words small{font-size:.88rem;line-height:1.35}
+#view details.card .words li.phgroup{min-height:0;padding:14px 0 5px}#view details.card .words li.phgroup h2{font-size:.88rem;color:var(--mut);margin:0}
+#view details.card:not(.prose) td{padding-top:5px;padding-bottom:5px}
+/* checklisty */
+#view .card .check{font-size:.94rem;line-height:1.35;min-height:44px;margin:0;padding:4px 0;align-items:center}
+/* odsłaniany tekst nagrania, tłumaczenie */
+#view .card:not(details)>details>summary{font-size:.94rem;min-height:44px;display:flex;align-items:center}
+#view .card:not(details)>details>p{font-size:.94rem;line-height:1.55}
+#view details.card>summary b{font-weight:inherit}
+
+/* @@CSS-OKIENKA: okienka od dołu, menu „…” i wyniki szukania w tej samej skali */
+#ark .arkt>p,#ark form>p,.dzienk p:not(.muted){font-size:1rem;line-height:1.4}
+.wybory button{font-size:1rem;min-height:46px}
+.zm li{padding:0 2px}.zm .zw{font-size:.94rem;line-height:1.3;min-height:44px;gap:10px}
+.zm .zw>span{flex:1;min-width:0}.zm .zw b{margin-right:6px}.zm br+small{font-size:.84rem}
+#dpod{font-size:.94rem}#dpod b{font-size:1rem}#dpod li{min-height:48px;padding-top:5px;padding-bottom:5px}
+#ark.opcje :is(.btn,.mini){font-size:.94rem}
+.menu-more:not(.exmenu)>div>.btn{font-size:.94rem;white-space:nowrap;min-height:44px}
+#view #udost{font-size:.84rem;min-height:44px;padding:6px 14px}
+#res li:not(.naj,.skok,.poz){font-size:.94rem;line-height:1.35;min-height:48px;padding-top:6px;padding-bottom:6px;align-items:center}
+#res li:not(.naj,.skok,.poz)>div{align-items:center}#res li:not(.naj,.skok,.poz) br:first-of-type{display:none}#res li:not(.naj,.skok,.poz) b{margin-right:8px}
+#res li:not(.naj,.skok,.poz) em:not(.tag){margin-right:8px}
+@media(min-width:960px){#view details.card .words,#view .tw .words{gap:0 36px;background:none}#view :is(details.card,.tw) .words li{box-shadow:none;border-bottom:1px solid var(--line)}}
