@@ -37,6 +37,6 @@ RAZEM.SLUCH=(()=>{
       :`<label>Uwaga: co dobre, co poprawić<textarea rows="3" data-u="${esc(id)}">${esc(moja?.u||'')}</textarea></label><button class="btn ${moja?'':'primary'} wide" data-ocen="${esc(id)}">${moja?'Zapisz zmiany':'Wyślij ocenę'}</button>`}</section>`;
   }
   /* przerysowanie ekranu nie przerywa słuchania */
-  function zDzwiekiem(rysuj){ const a=$('#ra'), gra=a&&!a.paused; rysuj(); const n=$('#ra'); if(a&&n&&a!==n){ n.replaceWith(a); if(gra) a.play().catch(()=>{}); } RADIO.podepnij(); }
+  function zDzwiekiem(rysuj){ const a=$('#ra'), gra=a&&!a.paused, op=$('#opis')&&!$('#opis').hidden; rysuj(); const n=$('#ra'); if(a&&n&&a!==n){ n.replaceWith(a); if(gra) a.play().catch(()=>{}); } RADIO.podepnij(); if(op) $('#opb')?.click(); }
   return {jest,tresc,zaloz,lista,robie,karta,zDzwiekiem};
 })();
