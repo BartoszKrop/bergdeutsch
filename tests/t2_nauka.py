@@ -67,9 +67,9 @@ def trening_do_konca(new):
         nr = lambda: app.js('SES?SES.i:-1')
         while not P.locator('#snext').count(): assert odpowiedz(app)
         P.reload(); P.wait_for_timeout(300); assert nr() == 1 and app.js('location.hash') == '#/fiszki/new', 'skończony etap nie zaczyna się od nowa'
-        # odświeżenie w środku nowych słówek: zostaje reszta porcji
+        # odświeżenie w środku nowych słówek: ta sama porcja, ta sama karta
         for _ in range(9): odpowiedz(app)
-        n = app.js('SES.nowe.length'); assert n == 4, n; P.reload(); P.wait_for_timeout(300); assert '1 z 6' in app.text('.cnt') and nr() == 1, app.text('.cnt')
+        n = app.js('SES.nowe.length'); assert n == 4, n; P.reload(); P.wait_for_timeout(300); assert '5 z 10' in app.text('.cnt') and nr() == 1, app.text('.cnt')
         while not P.locator('#snext').count(): assert odpowiedz(app)
         app.click('#snext'); assert app.js('location.hash') == '#/tlumacz/mix'
         for _ in range(4): odpowiedz(app)
@@ -261,6 +261,24 @@ def porcje_powtorek(new):
     assert app.js("SES.fewNew") is True
     app.go('fiszki/new')
     assert '1 z 5' in app.text('#view')
+
+
+@scenario
+def fiszki_wracaja(new):
+    """przerwane powtórki (wyjście i „Kontynuuj”, także po odświeżeniu) wracają na tej samej karcie"""
+    app = new(); P = app.page
+    app.js("WORDS.slice(0,30).forEach(w=>S.srs[w.id]={ivl:1,ease:2.4,reps:1,lapses:0,due:1}); S.bezPiatek=true; save()")
+    app.go('start'); app.click('#start'); P.wait_for_timeout(100)
+    stan = "[document.querySelector('.exh .cnt').textContent, (document.querySelector('#view .front, #view .prompt')||{}).textContent]"
+    for _ in range(12):
+        if app.js(stan)[0].startswith('4 z'): break
+        assert odpowiedz(app); P.wait_for_timeout(150)
+    przed = app.js(stan); assert przed[0].startswith('4 z 10'), przed
+    app.go('start'); app.click('#start'); P.wait_for_timeout(100); assert app.js(stan) == przed, (przed, app.js(stan))
+    P.reload(); P.wait_for_timeout(300); app.go('start'); app.click('#start'); P.wait_for_timeout(100)
+    assert app.js(stan) == przed, (przed, app.js(stan))
+    # słówko ocenione w międzyczasie gdzie indziej wypada z kolejki
+    app.go('start'); app.js("rate(fiszkiWczytaj('due').q[3].id,2)"); app.go('fiszki/due'); assert app.text('.exh .cnt') == '4 z 9'
 
 
 @scenario
@@ -526,7 +544,7 @@ def forma_pytania(new):
       const syn=o.filter(x=>x!==w[k]).some(x=>allWords().filter(y=>inPile(y)&&y[k]===x).every(y=>znaczenia(y.pl).some(m=>z.has(m))));
       return syn?w.de:null; })).filter(Boolean)""")
     assert zle == [], zle
-    ekran = lambda p, reps=3: app.js(f"S.srs={{[X.id]:{{ivl:5,pi:5,p:{p},reps:{reps},lapses:0,due:1}}}}; save(); go('start'); go('fiszki/due')") or P.wait_for_timeout(120)
+    ekran = lambda p, reps=3: app.js(f"localStorage.removeItem('bergdeutsch.fiszki'); S.srs={{[X.id]:{{ivl:5,pi:5,p:{p},reps:{reps},lapses:0,due:1}}}}; save(); go('start'); go('fiszki/due')") or P.wait_for_timeout(120)
     karta = lambda: app.js("S.srs[X.id]")
     # wybór: cyfra, „Nie wiem” to błąd; dobra odpowiedź przenosi o formę wyżej
     ekran(0); assert P.locator('#wybbox [data-o]').count() == 4 and P.locator('#wybbox .znasz').count() == 1

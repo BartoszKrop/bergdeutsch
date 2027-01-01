@@ -25,12 +25,17 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
         : shuffle(deckWords(src)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,20);
   q=q.filter(w=>w.de&&w.pl);
   /* @@FLASH-ROUNDS: rundy po RUNDA kart; po rundzie pytanie, czy powtórzyć nieumiane (losowo, ostatnia karta nie wychodzi pierwsza) */
-  const RUNDA=10, total=q.length; let reszta=q.slice(RUNDA), zle=[], powt=false; q=q.slice(0,RUNDA);
+  const RUNDA=10; let total=q.length, reszta=q.slice(RUNDA), zle=[], powt=false; q=q.slice(0,RUNDA);
   /* @@DRUGI-RAZ: nowe słówko trafione w wyborze wraca pod koniec tej samej rundy, już do przypomnienia sobie z głowy (forma o jedną trudniejsza) */
   let drugie=[], ileWRundzie=q.length, pomoc=0; /* pomoc = ile podpowiedzi odsłonięto na tej karcie */
   let i=0, shown=false, rev=S.rev??true; const przeczytane=new Set(), kier=new Map();
   /* „Na zmianę” (S.mix): kierunek losowany raz na słówko */
   const kierunek=w=>{ if(!S.mix) return S.rev??true; if(!kier.has(w.id)) kier.set(w.id,Math.random()<.5); return kier.get(w.id); };
+  /* przerwana runda (wyjście, zamknięcie apki) wraca na tej samej karcie (js/fiszki-stan.js) */
+  const trwala=!extra&&!ile, stan=trwala?fiszkiWczytaj(src):null;
+  if(stan){ ({q,reszta,zle,powt,drugie,i,total,ileWRundzie}=stan); missed.push(...stan.missed);
+    stan.przeczytane.forEach(x=>przeczytane.add(x)); stan.kier.forEach(([k,v])=>kier.set(k,v)); }
+  const zapiszStan=()=>{ if(trwala) fiszkiZapisz(src,i||powt||q.length+reszta.length<total?{q,reszta,zle,missed,drugie,powt,i,total,ileWRundzie,przeczytane:[...przeczytane],kier:[...kier]}:null); };
   const ustaw=(karty,p)=>{ q=karty; powt=p; zle=[]; drugie=[]; ileWRundzie=karty.length; pomoc=0; i=0; shown=false; said=''; undo.length=0; draw(); };
   const powtorz=()=>{ const ost=q[q.length-1], k=shuffle(zle);
     if(k.length>1&&k[0]===ost){ const j=1+Math.floor(Math.random()*(k.length-1)); [k[0],k[j]]=[k[j],k[0]]; }
@@ -59,6 +64,7 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
     stopSpeak(); say1(de?w.de:w.pl.replace(/\([^)]*\)/g,' '),false,null,de?'de-DE':'pl-PL');
   };
   const koniec=()=>{
+      if(trwala) fiszkiZapisz(src,null);
       if(!total){ done('Na teraz nic',src==='due'?'Nie ma nic do powtórki. Możesz wziąć nowe słówka.':'Nie ma tu słówek do ćwiczenia.','slowka');
         const rz=view.querySelector('.row.center'), ile=Math.min(S.newN||10,newWords('all').length); if(src!=='due'||!rz||!ile||wEtapie()) return;
         rz.querySelector('.primary')?.classList.remove('primary'); rz.insertAdjacentHTML('afterbegin',`<button class="btn primary" id="nowe">Weź ${ile} ${ile===1?'nowe':'nowych'}</button>`); $('#nowe').onclick=()=>vFiszki('new'); return; }
@@ -86,6 +92,7 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
   const glowa=()=>exHead('Fiszki','slowka',i,q.length).replace('ph exh','ph exh fi').replace('</div></header>',cofaczHTML(undo.length)+'<button type="button" class="cofacz kropki" id="jak" aria-label="Jak się uczyć">…</button></div></header>');
   const cofaczDziala=()=>{ const u=$('#undo'); if(u) u.onclick=takeBack; };
   const draw=()=>{
+    zapiszStan();
     if(i>=q.length&&drugie.length){ const ost=q[q.length-1]; q=shuffle(drugie); if(q.length>1&&q[0]===ost) q.push(q.shift()); drugie=[]; i=0; undo.length=0; toast('Jeszcze raz, teraz z głowy'); }
     if(i>=q.length) return zle.length?pytaj():dalej();
     const w=q[i]; rev=kierunek(w); const front= rev?w.pl:w.de, back=rev?w.de:w.pl;
