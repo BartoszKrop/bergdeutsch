@@ -11401,6 +11401,7 @@ cytosins|Cytosin
 cäsiums|Cäsium
 d-durs|D-Dur
 d-molls|d-Moll
+d.h|d. h
 dabeigehabt|dabeihaben
 dabeizuhaben|dabeihaben
 dachbodens|Dachboden
@@ -48209,6 +48210,7 @@ u-boote|U-Boot
 u-booten|U-Boot
 u-bootes|U-Boot
 u-boots|U-Boot
+u.a|u. a
 uboote|Uboot
 ubooten|Uboot
 ubootes|Uboot
@@ -54257,6 +54259,7 @@ yuccas|Yucca
 yuppies|Yuppie
 z-bosonen|Z-Boson
 z-bosons|Z-Boson
+z.b|z. B
 zabagliones|Zabaglione
 zabaiones|Zabaione
 zacke|zacken

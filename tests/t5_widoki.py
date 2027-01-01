@@ -345,7 +345,7 @@ def szybkie_dodawanie(new):
     app = new(); slowniki(app); app.js('PACZKA_PELNA()'); P = app.page; d = 'dialogi/' + app.js('DLG[0].id'); app.go(d); przed = app.js("view.innerHTML")
     app.click('#nav a[data-id=dodaj]'); assert app.js('document.activeElement.id') == 'dde' and app.js('location.hash') == '#/' + d
     P.fill('#dde', 'naprawde'); P.wait_for_selector('#dpod li'); bez = app.js("[...document.querySelectorAll('#dpod b')].map(b=>b.textContent)")
-    P.fill('#dde', 'naprawdę'); P.wait_for_timeout(150); assert bez[0] == app.text('#dpod li b') and 'tatsächlich' in bez, bez
+    P.fill('#dde', 'naprawdę'); P.wait_for_timeout(150); assert bez[0] == app.text('#dpod li b') and 'echt' in bez, bez
     # podpowiedzi mieszczą się w arkuszu także przy pustej liście dodanych
     assert app.js("document.querySelector('#dpod').getBoundingClientRect().bottom<=document.querySelector('#ark .arkb').getBoundingClientRect().bottom+1")
     P.fill('#dde', 'ksiazke'); P.wait_for_function("document.querySelector('#dpod b')?.textContent==='das Buch'"); P.locator('#dpod li').first.click()

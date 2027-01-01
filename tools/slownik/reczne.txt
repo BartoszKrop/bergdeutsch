@@ -1629,3 +1629,6 @@ pl|kupowanie|kaufen,Einkauf
 pl|konstrukcyjny|konstruktiv
 pl|zbliżony|ähnlich,annähernd
 pl|dobowy|täglich
+forma|z.b|z. B
+forma|d.h|d. h
+forma|u.a|u. a

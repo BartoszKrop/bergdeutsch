@@ -165,6 +165,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 
 ## Dodawanie słówek i słownik
 - Kolejność szukania: paczka słownika w apce (bez sieci), Wikisłownik, tłumacz MyMemory (ma dzienny limit).
+- Podpowiedzi w trakcie pisania: pojedyncze słowa przed zwrotami („zamek” przed „zamiast tego”).
 - Samo zapisuje się tylko to, co jest w słowniku. Literówka, zwrot, złożenie i tłumaczenie maszynowe czekają na zatwierdzenie.
 - Bez internetu słowo zapisuje się i sprawdza później.
 - Uzupełnienia i braki słownika są wspólne przez Supabase (`js/wspolne.js`).

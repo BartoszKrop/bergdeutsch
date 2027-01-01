@@ -164,8 +164,8 @@ const PACZKA=(()=>{
     q=String(q||'').trimStart(); const k=low(q).replace(/^(der|die|das|sich)\s+/,''); if(!H||k.trim().length<2) return [];
     dokoncz(); const pelne=szukaj(q,true).slice(0,3), duze=/^[A-ZÄÖÜ]/.test(q);
     const de=OGON.test(q)?[]:zakres(POSORT,k).map(h=>[()=>wynik(h),h.f+(TDE.has(low(h.goly))?1.2:0)+(duze&&h.pos==='n'?1.5:0)]);
-    /* po polsku bez różnicy między ogonkami; wpisane ogonki i całe słowo tylko podnoszą wynik */
-    const kb=bezOg(k).trimEnd(), og=OGON.test(q), pl=duze&&de.length?[]:zakres(PLSORT,kb).map(x=>[()=>{ const y=polskie(x.p)[0]; return y&&{...y,wpis:x.p}; },x.f+(TPL.has(low(x.p))?1.2:0)+(og&&low(x.p).startsWith(k)?2:0)+(bezOg(x.p)===kb?2.5:0)]);
+    /* po polsku bez różnicy między ogonkami; wpisane ogonki i całe słowo tylko podnoszą wynik; zwrot („zamiast tego”) stoi za pojedynczymi słowami */
+    const kb=bezOg(k).trimEnd(), og=OGON.test(q), pl=duze&&de.length?[]:zakres(PLSORT,kb).map(x=>[()=>{ const y=polskie(x.p)[0]; return y&&{...y,wpis:x.p}; },x.f+(TPL.has(low(x.p))?1.2:0)+(og&&low(x.p).startsWith(k)?2:0)+(bezOg(x.p)===kb?2.5:0)-(x.p.includes(' ')&&!kb.includes(' ')?1.5:0)]);
     /* pierwsze polskie słowo z kilkoma znaczeniami (zamek) pokazuje do trzech odpowiedników, reszta po jednym */
     if(pl.length&&!pelne.length){ const x=pl.reduce((a,b)=>b[1]>a[1]?b:a), z=x[0](), l=z?bez(polskie(z.wpis),3):[]; if(new Set(l.map(y=>y.opis).filter(Boolean)).size>1) pl.push(...l.slice(1).map((y,i)=>[()=>({...y,wpis:z.wpis}),x[1]-.01*(i+1)])); }
     if(k.length>2) WDE.forEach(l=>l.forEach(x=>{ if(zna(x.goly)) return; if(low(x.goly).startsWith(k)) de.push([()=>({...x.r}),3]); else { const p=x.pl.find(p=>p.startsWith(k)); if(p) pl.push([()=>({...x.r,lang:'pl',wpis:p}),3]); } }));
