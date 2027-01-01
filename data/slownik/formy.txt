@@ -323,6 +323,7 @@ abfallkörbe|Abfallkorb
 abfallkörben|Abfallkorb
 abfalls|Abfall
 abfasste|abfassen
+abfeiert|abfeiern
 abfertigt|abfertigen
 abfertigte|abfertigen
 abfiel|abfallen
@@ -397,6 +398,7 @@ abgebrochen|abbrechen
 abgebt|abgeben
 abgebucht|abbuchen
 abgebüßt|abbüßen
+abgecheckt|abchecken
 abgedeckt|abdecken
 abgefackelt|abfackeln
 abgefahrenste|abgefahren
@@ -436,6 +438,7 @@ abgeklemmt|abklemmen
 abgeklopft|abklopfen
 abgeklungen|abklingen
 abgekommen|abkommen
+abgekonnt|abkönnen
 abgekoppelt|abkoppeln
 abgekratzt|abkratzen
 abgekühlt|abkühlen
@@ -457,6 +460,7 @@ abgelesen|ablesen
 abgelichtet|ablichten
 abgeluchst|abluchsen
 abgelöst|ablösen
+abgemeldet|abmelden
 abgemessen|abmessen
 abgemäht|abmähen
 abgemüht|abmühen
@@ -643,6 +647,8 @@ abjudikationen|Abjudikation
 abjurationen|Abjuration
 abkam|abkommen
 abkamen|abkommen
+abkann|abkönnen
+abkannst|abkönnen
 abkaufe|abkaufen
 abkaufst|abkaufen
 abkauft|abkaufen
@@ -660,6 +666,8 @@ abklopft|abklopfen
 abkomme|abkommen
 abkommens|Abkommen
 abkommt|abkommen
+abkonnte|abkönnen
+abkonnten|abkönnen
 abkoppelt|abkoppeln
 abkratzt|abkratzen
 abkömmlinge|Abkömmling
@@ -749,6 +757,8 @@ ablüften|Abluft
 abmachungen|Abmachung
 abmassen|abmessen
 abmaß|abmessen
+abmeldet|abmelden
+abmeldete|abmelden
 abmisst|abmessen
 abmüht|abmühen
 abmühte|abmühen
@@ -1150,6 +1160,7 @@ abzubremsen|abbremsen
 abzubringen|abbringen
 abzubuchen|abbuchen
 abzubüßen|abbüßen
+abzuchecken|abchecken
 abzudanken|abdanken
 abzudecken|abdecken
 abzudichten|abdichten
@@ -1160,6 +1171,7 @@ abzufahren|abfahren
 abzufallen|abfallen
 abzufangen|abfangen
 abzufassen|abfassen
+abzufeiern|abfeiern
 abzufertigen|abfertigen
 abzufliegen|abfliegen
 abzufordern|abfordern
@@ -1206,6 +1218,7 @@ abzulesen|ablesen
 abzulichten|ablichten
 abzuluchsen|abluchsen
 abzulösen|ablösen
+abzumelden|abmelden
 abzumessen|abmessen
 abzumühen|abmühen
 abzunabeln|abnabeln
@@ -1243,6 +1256,7 @@ abzuschreiben|abschreiben
 abzuschweifen|abschweifen
 abzuschätzen|abschätzen
 abzusehen|absehen
+abzuservieren|abservieren
 abzusetzen|absetzen
 abzusinken|absinken
 abzusondern|absondern
@@ -2766,6 +2780,7 @@ angehängt|anhängen
 angehängte|anhängen
 angehäuft|anhäufen
 angehöre|angehören
+angehörigen|Angehörige,angehören
 angehörst|angehören
 angehört|anhören
 angehörte|angehören
@@ -2816,6 +2831,7 @@ angemesseneren|angemessen
 angemesseneres|angemessen
 angemessenheiten|Angemessenheit
 angemessenste|angemessen
+angemotzt|anmotzen
 angenehmere|angenehm
 angenehmeren|angenehm
 angenehmerer|angenehm
@@ -2842,6 +2858,7 @@ angeschlagenen|anschlagen
 angeschlossene|anschließen
 angeschmiegt|anschmiegen
 angeschnallt|anschnallen
+angeschnauzt|anschnauzen
 angeschraubt|anschrauben
 angeschwollen|anschwellen
 angeschwärzt|anschwärzen
@@ -3239,6 +3256,7 @@ anschnallgurten|Anschnallgurt
 anschnallgurtes|Anschnallgurt
 anschnallgurts|Anschnallgurt
 anschnallt|anschnallen
+anschnauzt|anschnauzen
 anschriften|Anschrift
 anschuldigungen|Anschuldigung
 anschwillt|anschwellen
@@ -3680,6 +3698,7 @@ anzuschlagen|anschlagen
 anzuschliessen|anschließen
 anzuschließen|anschließen
 anzuschnallen|anschnallen
+anzuschnauzen|anschnauzen
 anzuschwellen|anschwellen
 anzuschwärzen|anschwärzen
 anzusehen|ansehen
@@ -3915,6 +3934,7 @@ aprilscherze|Aprilscherz
 aprilscherzen|Aprilscherz
 aprilscherzes|Aprilscherz
 apsiden|Apsis
+apéros|Apéro
 aquakulturen|Aquakultur
 aquamarine|Aquamarin
 aquamarinen|Aquamarin
@@ -4671,6 +4691,7 @@ aufgelöst|auflösen
 aufgelötet|auflöten
 aufgemacht|aufmachen
 aufgemuckt|aufmucken
+aufgemuntert|aufmuntern
 aufgenommen|aufnehmen
 aufgenommene|aufnehmen
 aufgenäht|aufnähen
@@ -4822,6 +4843,8 @@ aufmachte|aufmachen
 aufmachten|aufmachen
 aufmerksamkeiten|Aufmerksamkeit
 aufmerksamste|aufmerksam
+aufmuntert|aufmuntern
+aufmunterte|aufmuntern
 aufmunterungen|Aufmunterung
 aufnahm|aufnehmen
 aufnahmefähigkeiten|Aufnahmefähigkeit
@@ -5136,6 +5159,7 @@ aufzulockern|auflockern
 aufzulösen|auflösen
 aufzumachen|aufmachen
 aufzumucken|aufmucken
+aufzumuntern|aufmuntern
 aufzunehmen|aufnehmen
 aufzuopfern|aufopfern
 aufzupassen|aufpassen
@@ -5494,6 +5518,7 @@ ausgepolstert|auspolstern
 ausgepreist|auspreisen
 ausgepumpt|auspumpen
 ausgequetscht|ausquetschen
+ausgerastet|ausrasten
 ausgereicht|ausreichen
 ausgereift|ausreifen
 ausgerenkt|ausrenken
@@ -5724,6 +5749,9 @@ auspuffe|Auspuff
 auspuffen|Auspuff
 auspuffes|Auspuff
 auspuffs|Auspuff
+ausraste|ausrasten
+ausrastet|ausrasten
+ausrastete|ausrasten
 ausrechnet|ausrechnen
 ausrechnete|ausrechnen
 ausreden|Ausrede
@@ -6099,6 +6127,7 @@ auszuplündern|ausplündern
 auszuprobieren|ausprobieren
 auszupumpen|auspumpen
 auszuquetschen|ausquetschen
+auszurasten|ausrasten
 auszurechnen|ausrechnen
 auszureichen|ausreichen
 auszureißen|ausreißen
@@ -6173,6 +6202,7 @@ autoatlasse|Autoatlas
 autoatlassen|Autoatlas
 autoatlasses|Autoatlas
 autobahnen|Autobahn
+autobahnraststätten|Autobahnraststätte
 autobatterien|Autobatterie
 autobiografen|Autobiograf
 autobiografien|Autobiografie
@@ -7185,6 +7215,7 @@ beachvolleybälle|Beachvolleyball
 beachvolleybällen|Beachvolleyball
 beamern|Beamer
 beamers|Beamer
+beamten|Beamte
 beamtinnen|Beamtin
 beanspruche|beanspruchen
 beanspruchst|beanspruchen
@@ -7569,6 +7600,7 @@ begestochen|bestechen
 begestohlen|bestehlen
 begestritten|bestreiten
 begesungen|besingen
+begetragen|betragen
 begetreten|betreten
 begetrieben|betreiben
 begetroffen|betreffen
@@ -8247,6 +8279,7 @@ bergamaskers|Bergamasker
 bergamotten|Bergamotte
 bergarbeitern|Bergarbeiter
 bergarbeiters|Bergarbeiter
+bergbahnen|Bergbahn
 bergbaues|Bergbau
 bergbaus|Bergbau
 berge|Berg,bergen
@@ -8282,10 +8315,15 @@ bergwerke|Bergwerk
 bergwerken|Bergwerk
 bergwerkes|Bergwerk
 bergwerks|Bergwerk
-berichte|Bericht
+bericht|berichten
+berichte|Bericht,berichten
 berichten|Bericht
 berichterstattungen|Berichterstattung
 berichtes|Bericht
+berichtest|berichten
+berichtet|berichten
+berichtete|berichten
+berichteten|berichten
 berichtige|berichtigen
 berichtigte|berichtigen
 berichtigten|berichtigen
@@ -8563,6 +8601,9 @@ besitzern|Besitzer
 besitzers|Besitzer
 besitzes|Besitz
 besitzt|besitzen
+besondere|besonderer
+besonderem|besonderer
+besonderen|besonderer
 besonderes|besonderer
 besonderheiten|Besonderheit
 besonnen|besinnen
@@ -8630,6 +8671,8 @@ besteckes|Besteck
 bestecks|Besteck
 besteh|bestehen
 bestehe|bestehen
+bestehende|bestehend
+bestehenden|bestehend
 bestehet|bestehen
 bestehst|bestehen
 besteht|bestehen
@@ -8740,15 +8783,20 @@ betest|beten
 betet|beten
 betete|beten
 beteten|beten
+beton|betonen
 betonbauern|Betonbauer
 betonbauers|Betonbauer
-betone|Beton
+betone|Beton,betonen
 betonen|Beton
 betonierte|betonieren
 betonierten|betonieren
 betonmischern|Betonmischer
 betonmischers|Betonmischer
 betons|Beton
+betonst|betonen
+betont|betonen
+betonte|betonen
+betonten|betonen
 betonungen|Betonung
 betracht|betrachten
 betrachte|betrachten
@@ -8762,10 +8810,12 @@ betrachtungen|Betrachtung
 betraf|betreffen
 betrafen|betreffen
 betraft|betreffen
-betrage|Betrag
+betrag|betragen
+betrage|Betrag,betragen
 betragens|Betragen
 betrages|Betrag
 betrags|Betrag
+betragt|betragen
 betrank|betrinken
 betranken|betrinken
 betrat|betreten
@@ -8798,11 +8848,6 @@ betreuungen|Betreuung
 betrieb|betreiben
 betriebe|Betrieb,betreiben
 betrieben|Betrieb,betreiben
-betriebene|betrieben
-betriebenem|betrieben
-betriebenen|betrieben
-betriebener|betrieben
-betriebenes|betrieben
 betriebes|Betrieb
 betriebs|Betrieb
 betriebsanleitungen|Betriebsanleitung
@@ -8822,12 +8867,17 @@ betrinkt|betrinken
 betritt|betreten
 betrittst|betreten
 betroffen|betreffen
+betroffene|Betroffene,betroffen
+betroffenen|Betroffene,betroffen
 betroffenheiten|Betroffenheit
 betrog|betrügen
 betrogen|betrügen
+betrug|betragen,Betrug
 betruge|Betrug
+betrugen|betragen
 betruges|Betrug
 betrugs|Betrug
+betrugt|betragen
 betrunkenen|Betrunkene
 betrunkener|Betrunkene
 beträchtliche|beträchtlich
@@ -8839,6 +8889,8 @@ beträfe|betreffen
 beträfen|betreffen
 beträge|Betrag
 beträgen|Betrag
+beträgst|betragen
+beträgt|betragen
 betrüge|Betrug,betrügen
 betrügen|Betrug
 betrügerinnen|Betrügerin
@@ -9223,6 +9275,7 @@ bilds|Bild
 bildschirme|Bildschirm
 bildschirmen|Bildschirm
 bildschirmes|Bildschirm
+bildschirmfotos|Bildschirmfoto
 bildschirms|Bildschirm
 bildt|bilden
 bildungen|Bildung
@@ -9423,6 +9476,8 @@ bißchen|bisschen
 blackboxes|Blackbox
 blak|blaken
 blake|blaken
+blamable|blamabel
+blamablen|blamabel
 blamagen|Blamage
 blamier|blamieren
 blamiere|blamieren
@@ -10272,6 +10327,7 @@ brotkastens|Brotkasten
 brotkästen|Brotkasten
 brotrinden|Brotrinde
 brots|Brot
+brotzeiten|Brotzeit
 browsern|Browser
 browsers|Browser
 bruchbuden|Bruchbude
@@ -10947,6 +11003,7 @@ carboxygruppen|Carboxygruppe
 cardigans|Cardigan
 carpaccios|Carpaccio
 carrageens|Carrageen
+carve|carven
 cayennepfeffers|Cayennepfeffer
 cd-roms|CD-ROM
 cds|CD
@@ -11269,6 +11326,7 @@ cottbusern|Cottbuser
 cottbusers|Cottbuser
 couchen|Couch
 couches|Couch
+couchpotatos|Couchpotato
 couchs|Couch
 couchtische|Couchtisch
 couchtischen|Couchtisch
@@ -11514,6 +11572,7 @@ darwinisten|Darwinist
 darzulegen|darlegen
 darzustellen|darstellen
 daseins|Dasein
+dasjenige|derjenige
 dastand|dastehen
 dastanden|dastehen
 dastehe|dastehen
@@ -11768,6 +11827,7 @@ demilitarisierte|demilitarisieren
 demilitarisierten|demilitarisieren
 demiurgen|Demiurg
 demiurges|Demiurg
+demjenigen|derjenige
 demografen|Demograf
 demografien|Demografie
 demographien|Demographie
@@ -11813,6 +11873,7 @@ dendrometern|Dendrometer
 dendrometers|Dendrometer
 denen|der
 denguefiebers|Denguefieber
+denjenigen|derjenige
 denk|denken
 denke|denken
 denkend|denken
@@ -11878,6 +11939,7 @@ derivaten|Derivat
 derivates|Derivat
 derivationen|Derivation
 derivats|Derivat
+derjenigen|derjenige
 dermabrasionen|Dermabrasion
 dermatologen|Dermatologe
 derselben|derselbe
@@ -11908,6 +11970,7 @@ desinfizierte|desinfizieren
 desinfizierten|desinfizieren
 desinformationen|Desinformation
 desinteresses|Desinteresse
+desjenigen|derjenige
 desktops|Desktop
 desoxyribonukleinsäuren|Desoxyribonukleinsäure
 despoten|Despot
@@ -11948,6 +12011,7 @@ deutschbrasilianern|Deutschbrasilianer
 deutschbrasilianers|Deutschbrasilianer
 deutschen|Deutsche
 deutscher|Deutsche
+deutschlands|Deutschland
 deutschlehrerinnen|Deutschlehrerin
 deutschlehrern|Deutschlehrer
 deutschlehrers|Deutschlehrer
@@ -12063,6 +12127,7 @@ diebstahles|Diebstahl
 diebstahls|Diebstahl
 diebstähle|Diebstahl
 diebstählen|Diebstahl
+diejenige|derjenige
 dielektrika|Dielektrikum
 dielektrikums|Dielektrikum
 dielen|Diele
@@ -12325,6 +12390,7 @@ dodecanen|Dodecan
 dodecans|Dodecan
 dodos|Dodo
 dogen|Doge
+doggybags|Doggybag
 dogmas|Dogma
 dogmata|Dogma
 dogmen|Dogma
@@ -13397,6 +13463,7 @@ eheringes|Ehering
 eherings|Ehering
 ehescheidungen|Ehescheidung
 eheschließungen|Eheschließung
+ehesten|eh
 ehr|ehren
 ehre|ehren
 ehren|Ehre
@@ -14061,6 +14128,7 @@ einschreibebriefen|Einschreibebrief
 einschreibebriefes|Einschreibebrief
 einschreibebriefs|Einschreibebrief
 einschreibens|Einschreiben
+einschreibungen|Einschreibung
 einschritt|einschreiten
 einschritten|einschreiten
 einschränke|einschränken
@@ -14191,6 +14259,8 @@ einwirkte|einwirken
 einwirkten|einwirken
 einwirkungen|Einwirkung
 einwohnerinnen|Einwohnerin
+einwohnerkontrollen|Einwohnerkontrolle
+einwohnermeldeämter|Einwohnermeldeamt
 einwohnern|Einwohner
 einwohners|Einwohner
 einwurfe|Einwurf
@@ -16304,6 +16374,7 @@ europameisterschaften|Europameisterschaft
 europaparlamente|Europaparlament
 europaparlamentes|Europaparlament
 europaparlaments|Europaparlament
+europas|Europa
 europastraßen|Europastraße
 europiums|Europium
 europäerinnen|Europäerin
@@ -16490,6 +16561,7 @@ fachmänner|Fachmann
 fachmännern|Fachmann
 fachoberschulen|Fachoberschule
 fachs|Fach
+fachschaften|Fachschaft
 fachschulen|Fachschule
 fachsprachen|Fachsprache
 fachwerke|Fachwerk
@@ -16573,6 +16645,7 @@ fahrzeuge|Fahrzeug
 fahrzeugen|Fahrzeug
 fahrzeuges|Fahrzeug
 fahrzeugs|Fahrzeug
+fahrzeugscheine|Fahrzeugschein
 fairere|fair
 faireren|fair
 faireres|fair
@@ -16879,6 +16952,7 @@ fegte|fegen
 fegten|fegen
 fehle|fehlen
 fehlend|fehlen
+fehlende|fehlend
 fehlens|Fehlen
 fehlern|Fehler
 fehlers|Fehler
@@ -17053,8 +17127,6 @@ fernblieben|fernbleiben
 fernere|fern
 ferneren|fern
 fernerer|fern
-fernern|Ferner
-ferners|Ferner
 ferngeblieben|fernbleiben
 ferngesehen|fernsehen
 fernglase|Fernglas
@@ -17574,6 +17646,7 @@ flanschs|Flansch
 flaschen|Flasche
 flaschenöffnern|Flaschenöffner
 flaschenöffners|Flaschenöffner
+flatrates|Flatrate
 flatternd|flattern
 flattert|flattern
 flatterte|flattern
@@ -17795,6 +17868,7 @@ flunkyballs|Flunkyball
 fluoreszenzen|Fluoreszenz
 fluoresziert|fluoreszieren
 fluors|Fluor
+fluppen|Fluppe
 flure|Flur
 fluren|Flur
 flures|Flur
@@ -18460,6 +18534,7 @@ fuchsschwanze|Fuchsschwanz
 fuchsschwanzes|Fuchsschwanz
 fuchsschwänze|Fuchsschwanz
 fuchsschwänzen|Fuchsschwanz
+fuer|für
 fugenelemente|Fugenelement
 fugenelementen|Fugenelement
 fugenelementes|Fugenelement
@@ -18774,7 +18849,6 @@ führte|führen
 führten|führen
 führtest|führen
 führungen|Führung
-füllens|Füllen
 füllfederhaltern|Füllfederhalter
 füllfederhalters|Füllfederhalter
 füllhorne|Füllhorn
@@ -18834,6 +18908,7 @@ fürzen|Furz
 füsiliere|Füsilier
 füsilieren|Füsilier
 füsiliers|Füsilier
+füsse|Fuß
 füttere|füttern
 fütterst|füttern
 füttert|füttern
@@ -18935,6 +19010,7 @@ gangräne|Gangrän
 gangränen|Gangrän
 gangräns|Gangrän
 gangs|Gang
+gangschaltungen|Gangschaltung
 ganjas|Ganja
 ganoven|Ganove
 gansern|Ganser
@@ -19598,6 +19674,7 @@ gehsteiges|Gehsteig
 gehsteigs|Gehsteig
 gehstraßen|Gehstraße
 geht|gehen
+gehts|gehen
 gehumpelt|humpeln
 gehungert|hungern
 gehupt|hupen
@@ -19716,6 +19793,7 @@ geknipst|knipsen
 geknirscht|knirschen
 geknistert|knistern
 geknurrt|knurren
+geknutscht|knutschen
 geknöpft|knöpfen
 geknüpft|knüpfen
 gekommen|kommen
@@ -19764,9 +19842,11 @@ gelangt|gelingen
 gelangte|gelangen
 gelangten|gelangen
 gelastet|lasten
+gelatscht|latschen
 gelauert|lauern
 gelaufen|laufen
 gelauscht|lauschen
+gelautet|lauten
 gelbfiebers|Gelbfieber
 gelbs|Gelb
 geldausgabeautomaten|Geldausgabeautomat
@@ -19907,9 +19987,11 @@ gemahlinnen|Gemahlin
 gemahnt|mahnen
 gemailt|mailen
 gemalt|malen
+gemampft|mampfen
 gemangelt|mangeln
 gemarkungen|Gemarkung
 gemartert|martern
+gemault|maulen
 gemausert|mausern
 gemeckert|meckern
 gemeindeamte|Gemeindeamt
@@ -19993,6 +20075,8 @@ gemütlichsten|gemütlich
 gemüts|Gemüt
 genagelt|nageln
 genannt|nennen
+genannte|genannt
+genannten|genannt
 genannter|nennen
 genarrt|narren
 genas|genesen
@@ -20156,7 +20240,9 @@ gepards|Gepard
 geparkt|parken
 gepasst|passen
 gepaukt|pauken
+gepeilt|peilen
 gepeitscht|peitschen
+gepennt|pennen
 gepfeffert|pfeffern
 gepfiffen|pfeifen
 gepflanzt|pflanzen
@@ -20171,6 +20257,8 @@ gepinkelt|pinkeln
 gepisst|pissen
 geplagt|plagen
 geplant|planen
+geplante|geplant
+geplanten|geplant
 geplanter|planen
 geplappert|plappern
 geplatzt|platzen
@@ -20214,6 +20302,7 @@ gequietscht|quietschen
 gequält|quälen
 geraden|Gerade
 geradezubiegen|geradebiegen
+gerafft|raffen
 gerammt|rammen
 gerangelt|rangeln
 geranien|Geranie
@@ -20901,6 +20990,7 @@ getobt|toben
 getrabt|traben
 getrachtet|trachten
 getragen|tragen
+getrampt|trampen
 getratscht|tratschen
 getraue|getrauen
 getrauert|trauern
@@ -21200,6 +21290,7 @@ gib|geben
 gibbons|Gibbon
 gibst|geben
 gibt|geben
+gibts|geben
 gichten|Gicht
 giebeln|Giebel
 giebels|Giebel
@@ -21275,6 +21366,7 @@ gitarristen|Gitarrist
 gitarristinnen|Gitarristin
 gittern|Gitter
 gitters|Gitter
+glacen|Glace
 gladiatoren|Gladiator
 gladiators|Gladiator
 glanze|Glanz
@@ -22132,7 +22224,7 @@ gründ|gründen
 gründache|Gründach
 gründaches|Gründach
 gründachs|Gründach
-gründe|gründen
+gründe|gründen,Grund
 gründen|Grund
 gründende|gründen
 gründerinnen|Gründerin
@@ -22183,6 +22275,7 @@ grünsten|grün
 grünzeuge|Grünzeug
 grünzeuges|Grünzeug
 grünzeugs|Grünzeug
+grüsse|Gruß
 grützen|Grütze
 grüß|grüßen
 grüße|grüßen,Gruß
@@ -22395,12 +22488,14 @@ gönnst|gönnen
 gönnt|gönnen
 gönnte|gönnen
 gönnten|gönnen
+gönnungen|Gönnung
 göre|Gör,gären
 gören|Gör,gären
 göres|Gör
 görs|Gör
 gösseln|Gössel
 gössels|Gössel
+götter|Gott
 göttern|Gott
 göttingern|Göttinger
 göttingers|Göttinger
@@ -22424,6 +22519,7 @@ gürteltiere|Gürteltier
 gürteltieren|Gürteltier
 gürteltieres|Gürteltier
 gürteltiers|Gürteltier
+güter|Gut
 gütern|Gut
 gütigkeiten|Gütigkeit
 gütigste|gütig
@@ -22485,6 +22581,7 @@ habitate|Habitat
 habitaten|Habitat
 habitates|Habitat
 habitats|Habitat
+habs|haben
 habseligkeiten|Habseligkeit
 habsüchte|Habsucht
 habsüchten|Habsucht
@@ -23123,6 +23220,7 @@ haustieren|Haustier
 haustieres|Haustier
 haustiers|Haustier
 haustüren|Haustür
+hausärzte|Hausarzt
 haut|hauen
 hautarztes|Hautarzt
 hautausschlages|Hautausschlag
@@ -23314,6 +23412,7 @@ heiratsschwindlers|Heiratsschwindler
 heiratsvermittlern|Heiratsvermittler
 heiratsvermittlers|Heiratsvermittler
 heiratsvermittlungen|Heiratsvermittlung
+heisse|heiß
 heisst|heißen
 heiterkeiten|Heiterkeit
 heiterste|heiter
@@ -23799,6 +23898,7 @@ hieltet|halten
 hierarchien|Hierarchie
 hieroglyphen|Hieroglyphe
 hierophanten|Hierophant
+hiess|heißen
 hieß|heißen
 hieße|heißen
 hießen|heißen
@@ -24062,7 +24162,12 @@ hinzufügten|hinzufügen
 hinzugefügt|hinzufügen
 hinzugegeben|hinzugeben
 hinzugehen|hingehen
+hinzugekommen|hinzukommen
+hinzugekommenen|hinzukommen
 hinzuhören|hinhören
+hinzukam|hinzukommen
+hinzukamen|hinzukommen
+hinzukommend|hinzukommen
 hinzukriegen|hinkriegen
 hinzusehen|hinsehen
 hinzuweisen|hinweisen
@@ -24342,6 +24447,7 @@ holzstücke|Holzstück
 holzstücken|Holzstück
 holzstückes|Holzstück
 holzstücks|Holzstück
+homepages|Homepage
 homiliare|Homiliar
 homiliaren|Homiliar
 homiliars|Homiliar
@@ -24375,6 +24481,7 @@ honigweine|Honigwein
 honigweinen|Honigwein
 honigweines|Honigwein
 honigweins|Honigwein
+hoodies|Hoodie
 hopfens|Hopfen
 hopliten|Hoplit
 hoppelt|hoppeln
@@ -24409,10 +24516,6 @@ horrorfilme|Horrorfilm
 horrorfilmen|Horrorfilm
 horrorfilmes|Horrorfilm
 horrorfilms|Horrorfilm
-horste|Horst
-horsten|Horst
-horstes|Horst
-horsts|Horst
 hosen|Hose
 hosenbeine|Hosenbein
 hosenbeinen|Hosenbein
@@ -25617,8 +25720,6 @@ irrtümer|Irrtum
 irrtümern|Irrtum
 irtyschs|Irtysch
 isbns|ISBN
-ische|Isch
-isches|Isch
 ischämien|Ischämie
 islame|Islam
 islamen|Islam
@@ -25660,6 +25761,7 @@ israelis|Israeli
 israeliten|Israelit
 iss|essen
 isst|essen
+ist|sein
 isthmen|Isthmus
 italienerinnen|Italienerin
 italienern|Italiener
@@ -27048,6 +27150,7 @@ kimmen|Kimme
 kimonos|Kimono
 kindchens|Kindchen
 kinde|Kind
+kinder|Kind
 kinderarztes|Kinderarzt
 kinderchen|Kindchen
 kindergartenkinde|Kindergartenkind
@@ -27088,6 +27191,7 @@ kinderzimmern|Kinderzimmer
 kinderzimmers|Kinderzimmer
 kinderärzte|Kinderarzt
 kinderärzten|Kinderarzt
+kindes|Kind
 kinds|Kind
 kindstötungen|Kindstötung
 kinematographen|Kinematograph
@@ -27273,7 +27377,7 @@ klau|klauen
 klaue|klauen
 klauen|Klaue
 klauseln|Klausel
-klausen|Klaus,Klause
+klausen|Klause
 klaust|klauen
 klaustrophobien|Klaustrophobie
 klausuren|Klausur
@@ -27312,6 +27416,7 @@ kleibers|Kleiber
 kleid|kleiden
 kleidchens|Kleidchen
 kleide|Kleid,kleiden
+kleider|Kleid
 kleiderbügeln|Kleiderbügel
 kleiderbügels|Kleiderbügel
 kleiderhakens|Kleiderhaken
@@ -27360,6 +27465,7 @@ kleinhirnen|Kleinhirn
 kleinhirnes|Kleinhirn
 kleinhirns|Kleinhirn
 kleinigkeiten|Kleinigkeit
+kleinlichste|kleinlich
 kleinode|Kleinod
 kleinoden|Kleinod
 kleinodes|Kleinod
@@ -27724,10 +27830,15 @@ knuspert|knuspern
 knuste|Knust
 knusten|Knust
 knusts|Knust
+knutsch|knutschen
+knutschend|knutschen
 knutschflecke|Knutschfleck
 knutschflecken|Knutschfleck
 knutschfleckes|Knutschfleck
 knutschflecks|Knutschfleck
+knutscht|knutschen
+knutschte|knutschen
+knutschten|knutschen
 knäbleins|Knäblein
 knäste|Knast
 knästen|Knast
@@ -27982,7 +28093,9 @@ kommas|Komma
 kommata|Komma
 komme|kommen
 kommend|kommen
+kommende|kommend
 kommendem|kommen
+kommenden|kommend
 kommender|kommen
 kommentare|Kommentar
 kommentaren|Kommentar
@@ -27998,6 +28111,7 @@ kommentiert|kommentieren
 kommentierte|kommentieren
 kommentierten|kommentieren
 kommet|kommen
+kommilitoninnen|Kommilitonin
 kommissare|Kommissar
 kommissaren|Kommissar
 kommissars|Kommissar
@@ -28682,6 +28796,7 @@ krankgeschrieben|krankschreiben
 krankheiten|Krankheit
 krankheitserregern|Krankheitserreger
 krankheitserregers|Krankheitserreger
+krankmeldungen|Krankmeldung
 krankschreibungen|Krankschreibung
 krankt|kranken
 krankte|kranken
@@ -29378,6 +29493,7 @@ kühleren|kühl
 kühlerer|kühl
 kühleres|kühl
 kühlergrills|Kühlergrill
+kühlerhauben|Kühlerhaube
 kühlern|Kühler
 kühlers|Kühler
 kühles|kühl
@@ -29471,6 +29587,7 @@ la-ola-wellen|La-Ola-Welle
 laben|Lab
 laberst|labern
 labert|labern
+labertaschen|Labertasche
 laberte|labern
 labialisierungen|Labialisierung
 labmagens|Labmagen
@@ -29761,6 +29878,9 @@ latinisierte|latinisieren
 latinisierten|latinisieren
 latinisierungen|Latinisierung
 latinismen|Latinismus
+latsche|latschen
+latscht|latschen
+latschte|latschen
 latten|Latte
 latze|Latz
 latzen|Latz
@@ -29844,7 +29964,10 @@ lausitzen|Lausitz
 lausitzern|Lausitzer
 lausitzers|Lausitzer
 laust|lausen
+laute|lauten
 lauten|Laut,Laute
+lautend|lauten
+lautende|lauten
 lautere|laut
 lauterem|laut
 lauteren|laut
@@ -29853,6 +29976,9 @@ lauteres|laut
 lautes|Laut
 lauteste|laut
 lautesten|laut
+lautet|lauten
+lautete|lauten
+lauteten|lauten
 lautmalereien|Lautmalerei
 lauts|Laut
 lautschriften|Lautschrift
@@ -30194,6 +30320,7 @@ leistungsfähigerer|leistungsfähig
 leistungsfähigeres|leistungsfähig
 leistungsfähigste|leistungsfähig
 leistungsfähigsten|leistungsfähig
+leistungsnachweise|Leistungsnachweis
 leit|leiten
 leite|leiten
 leitend|leiten
@@ -30506,6 +30633,7 @@ lieg|liegen
 liege|liegen
 liegen|Liege
 liegend|liegen
+liegenden|liegend
 liegenschaften|Liegenschaft
 liegestuhle|Liegestuhl
 liegestuhles|Liegestuhl
@@ -30529,6 +30657,7 @@ lieschgräser|Lieschgras
 lieschgräsern|Lieschgras
 liess|lassen
 liesse|lassen
+liessen|lassen
 liessest|lassen
 liesset|lassen
 liesst|lassen
@@ -30804,7 +30933,12 @@ loschen|löschen
 lose|Los
 losen|Los
 loses|Los
+losfuhr|losfahren
+losfuhren|losfahren
+losfährst|losfahren
+losfährt|losfahren
 losgebrochen|losbrechen
+losgefahren|losfahren
 losgegangen|losgehen
 losgehe|losgehen
 losgehst|losgehen
@@ -30833,6 +30967,7 @@ loswurden|loswerden
 loszieht|losziehen
 loszog|losziehen
 loszogen|losziehen
+loszufahren|losfahren
 loszugehen|losgehen
 loszulassen|loslassen
 loszureißen|losreißen
@@ -31303,6 +31438,7 @@ maikäfers|Maikäfer
 mail|mailen
 mail-adressen|Mail-Adresse
 mailadressen|Mailadresse
+mailboxen|Mailbox
 maile|mailen
 mailinglisten|Mailingliste
 mails|Mail
@@ -31399,6 +31535,8 @@ mammutbäumen|Mammutbaum
 mammute|Mammut
 mammuten|Mammut
 mammuts|Mammut
+mampf|mampfen
+mampft|mampfen
 managements|Management
 managern|Manager
 managers|Manager
@@ -31515,6 +31653,7 @@ marinen|Marine
 marinierte|marinieren
 marinierten|marinieren
 marionetten|Marionette
+marken|Marke
 markern|Marker
 markers|Marker
 markes|Mark
@@ -31641,6 +31780,7 @@ massivs|Massiv
 massivste|massiv
 massivsten|massiv
 massivster|massiv
+massnahmen|Maßnahme
 mastabas|Mastaba
 mastaben|Mastaba
 mastdarme|Mastdarm
@@ -31704,13 +31844,14 @@ mauerseglers|Mauersegler
 mauert|mauern
 mauerte|mauern
 mauerten|mauern
+maul|maulen
 maulbeerbaume|Maulbeerbaum
 maulbeerbaumes|Maulbeerbaum
 maulbeerbaums|Maulbeerbaum
 maulbeerbäume|Maulbeerbaum
 maulbeerbäumen|Maulbeerbaum
 maulbeeren|Maulbeere
-maule|Maul
+maule|Maul,maulen
 maules|Maul
 mauleseln|Maulesel
 maulesels|Maulesel
@@ -31720,6 +31861,8 @@ maulkorbs|Maulkorb
 maulkörbe|Maulkorb
 maulkörben|Maulkorb
 mauls|Maul
+mault|maulen
+maulte|maulen
 maultiere|Maultier
 maultieren|Maultier
 maultieres|Maultier
@@ -32172,6 +32315,7 @@ mietvertrags|Mietvertrag
 mietverträge|Mietvertrag
 mietverträgen|Mietvertrag
 miezen|Mieze
+migranten|Migrant
 migrationen|Migration
 migrationshintergrunds|Migrationshintergrund
 migrationshintergründe|Migrationshintergrund
@@ -32517,6 +32661,8 @@ mitgefühles|Mitgefühl
 mitgefühls|Mitgefühl
 mitgehabt|mithaben
 mitgehalten|mithalten
+mitgekommen|mitkommen
+mitgekriegt|mitkriegen
 mitgemacht|mitmachen
 mitgenommen|mitnehmen
 mitgespielt|mitspielen
@@ -32541,6 +32687,11 @@ mithielt|mithalten
 mithielten|mithalten
 mithält|mithalten
 mithältst|mithalten
+mitkam|mitkommen
+mitkamen|mitkommen
+mitkriege|mitkriegen
+mitkriegst|mitkriegen
+mitkriegt|mitkriegen
 mitlaute|Mitlaut
 mitlauten|Mitlaut
 mitlautes|Mitlaut
@@ -32644,6 +32795,7 @@ mittelwörtern|Mittelwort
 mitten|Mitte
 mitternächte|Mitternacht
 mitternächten|Mitternacht
+mittleren|mittlere
 mittlerweise|mittlerweile
 mittwoche|Mittwoch
 mittwochen|Mittwoch
@@ -32660,6 +32812,8 @@ mitzubekommen|mitbekommen
 mitzufahren|mitfahren
 mitzufühlen|mitfühlen
 mitzuhalten|mithalten
+mitzukommen|mitkommen
+mitzukriegen|mitkriegen
 mitzumachen|mitmachen
 mitzunehmen|mitnehmen
 mitzureden|mitreden
@@ -32970,6 +33124,7 @@ motorbootes|Motorboot
 motorboots|Motorboot
 motore|Motor
 motoren|Motor
+motorhauben|Motorhaube
 motorrade|Motorrad
 motorrades|Motorrad
 motorrads|Motorrad
@@ -33209,7 +33364,6 @@ myriametern|Myriameter
 myriameters|Myriameter
 myrrhen|Myrrhe
 myrten|Myrte
-mys|My
 mysophobien|Mysophobie
 mysterien|Mysterium
 mysterienspiele|Mysterienspiel
@@ -33355,6 +33509,7 @@ möser|Moos
 mösern|Moos
 möwen|Möwe
 mücken|Mücke
+mückenstiche|Mückenstich
 mühen|Mühe
 mühlen|Mühle
 mühlsteine|Mühlstein
@@ -33805,6 +33960,7 @@ nastuches|Nastuch
 nastuchs|Nastuch
 nastücher|Nastuch
 nastüchern|Nastuch
+natels|Natel
 nationalbanken|Nationalbank
 nationalepen|Nationalepos
 nationalfeiertage|Nationalfeiertag
@@ -33914,6 +34070,7 @@ nebenflusses|Nebenfluss
 nebenflüsse|Nebenfluss
 nebenflüssen|Nebenfluss
 nebenformen|Nebenform
+nebenjobs|Nebenjob
 nebennieren|Nebenniere
 nebensatze|Nebensatz
 nebensatzes|Nebensatz
@@ -34036,6 +34193,7 @@ nervenbündels|Nervenbündel
 nervensysteme|Nervensystem
 nervensystemen|Nervensystem
 nervensystems|Nervensystem
+nervensägen|Nervensäge
 nervenzellen|Nervenzelle
 nervigeres|nervig
 nervigste|nervig
@@ -34064,6 +34222,7 @@ netteren|nett
 netteres|nett
 netteste|nett
 nettesten|nett
+netze|Netz
 netzen|Netz
 netzes|Netz
 netzhäute|Netzhaut
@@ -34138,8 +34297,6 @@ neustem|neu
 neusten|neu
 neuster|neu
 neustes|neu
-neustädte|Neustadt
-neustädten|Neustadt
 neutra|Neutrum
 neutralere|neutral
 neutraleren|neutral
@@ -34648,6 +34805,7 @@ oberbegriffes|Oberbegriff
 oberbegriffs|Oberbegriff
 oberbürgermeistern|Oberbürgermeister
 oberbürgermeisters|Oberbürgermeister
+oberen|obere
 oberflächen|Oberfläche
 oberflächlichste|oberflächlich
 obergeschosse|Obergeschoss
@@ -35334,6 +35492,7 @@ pankreata|Pankreas
 pankreaten|Pankreas
 pannacotte|Pannacotta
 pannen|Panne
+pannendienste|Pannendienst
 panoptiken|Panoptikum
 panoptikums|Panoptikum
 panoramas|Panorama
@@ -35480,6 +35639,8 @@ parkplatzes|Parkplatz
 parkplätze|Parkplatz
 parkplätzen|Parkplatz
 parks|Park
+parkscheiben|Parkscheibe
+parkscheine|Parkschein
 parkst|parken
 parkt|parken
 parkte|parken
@@ -35700,6 +35861,11 @@ pedometers|Pedometer
 peelings|Peeling
 pegeln|Pegel
 pegels|Pegel
+peil|peilen
+peile|peilen
+peilst|peilen
+peilt|peilen
+peilte|peilen
 peitsch|peitschen
 peitsche|peitschen
 peitschen|Peitsche
@@ -35743,7 +35909,12 @@ penisvorhäuten|Penisvorhaut
 penizilline|Penizillin
 penizillinen|Penizillin
 penizillins|Penizillin
+penn|pennen
+penne|pennen
 pennen|Penne
+pennst|pennen
+pennt|pennen
+pennte|pennen
 pensionen|Pension
 pensionierte|pensionieren
 pensionierten|pensionieren
@@ -35906,6 +36077,7 @@ pfahle|Pfahl
 pfahles|Pfahl
 pfahls|Pfahl
 pfalzen|Pfalz
+pfandflaschen|Pfandflasche
 pfandleihern|Pfandleiher
 pfandleihers|Pfandleiher
 pfands|Pfand
@@ -36805,6 +36977,7 @@ pottwale|Pottwal
 pottwalen|Pottwal
 pottwales|Pottwal
 pottwals|Pottwal
+poulets|Poulet
 powidln|Powidl
 powidls|Powidl
 pps|PP
@@ -37138,6 +37311,9 @@ prospektionen|Prospektion
 prosperierte|prosperieren
 prostatae|Prostata
 prostatakrebses|Prostatakrebs
+prostet|prosten
+prostete|prosten
+prosteten|prosten
 prostituierten|Prostituierte
 prostituierter|Prostituierte
 prosyllogismen|Prosyllogismus
@@ -37646,6 +37822,7 @@ quasare|Quasar
 quasaren|Quasar
 quasars|Quasar
 quasiteilchens|Quasiteilchen
+quasselstrippen|Quasselstrippe
 quasselt|quasseln
 quasselte|quasseln
 quatsch|quatschen
@@ -37743,6 +37920,7 @@ rabbinen|Rabbi
 rabbinern|Rabbiner
 rabbiners|Rabbiner
 rabbis|Rabbi
+raben|Rabe
 rabenkrähen|Rabenkrähe
 rachenabstriche|Rachenabstrich
 rachenabstrichen|Rachenabstrich
@@ -37753,6 +37931,7 @@ rachitiden|Rachitis
 rachsüchtige|rachsüchtig
 rachsüchtigen|rachsüchtig
 rachsüchtiger|rachsüchtig
+raclettes|Raclette
 radare|Radar
 radaren|Radar
 radars|Radar
@@ -37807,10 +37986,16 @@ radwege|Radweg
 radwegen|Radweg
 radweges|Radweg
 radwegs|Radweg
+raff|raffen
+raffe|raffen
 raffeln|Raffel
 raffinerien|Raffinerie
 raffinierte|raffinieren
 raffinierten|raffinieren
+raffst|raffen
+rafft|raffen
+raffte|raffen
+rafften|raffen
 rahen|Rah
 rahmenbedingungen|Rahmenbedingung
 rahmens|Rahmen
@@ -37850,12 +38035,14 @@ randsteinen|Randstein
 randsteines|Randstein
 randsteins|Randstein
 rang|ringen
+rangegangen|rangehen
 rangen|ringen,Range
 ranges|Rang
 rangierbahnhofes|Rangierbahnhof
 rangierbahnhofs|Rangierbahnhof
 rangierbahnhöfe|Rangierbahnhof
 rangierbahnhöfen|Rangierbahnhof
+ranglisten|Rangliste
 rangs|Rang
 rank|ranken
 ranke|ranken
@@ -37866,6 +38053,7 @@ rannte|rennen
 rannten|rennen
 ransomwares|Ransomware
 ranzens|Ranzen
+ranzugehen|rangehen
 rapfens|Rapfen
 rapiere|Rapier
 rapieren|Rapier
@@ -37946,6 +38134,7 @@ rastest|rasten
 rastet|rasten
 rastete|rasten
 rasteten|rasten
+raststätten|Raststätte
 rat|raten
 ratafias|Ratafia
 rate|raten
@@ -37984,6 +38173,7 @@ ratternd|rattern
 rattert|rattern
 ratterte|rattern
 ratterten|rattern
+ratze|ratzen
 raub|rauben
 raube|Raub,rauben
 rauben|Raub
@@ -38070,6 +38260,7 @@ rausgeholt|rausholen
 rausgehst|rausgehen
 rausgeht|rausgehen
 rausgekommen|rauskommen
+rausgekriegt|rauskriegen
 rausgeworfen|rauswerfen
 rausging|rausgehen
 rausgingen|rausgehen
@@ -38083,6 +38274,7 @@ rauswirft|rauswerfen
 rauszugehen|rausgehen
 rauszuholen|rausholen
 rauszukommen|rauskommen
+rauszukriegen|rauskriegen
 rauszuwerfen|rauswerfen
 raut|rauen
 raute|rauen
@@ -38515,9 +38707,11 @@ reinfalls|Reinfall
 reinfälle|Reinfall
 reinfällen|Reinfall
 reingegangen|reingehen
+reingehauen|reinhauen
 reingehst|reingehen
 reingeht|reingehen
 reingekommen|reinkommen
+reingeschaut|reinschauen
 reinging|reingehen
 reingingen|reingehen
 reinig|reinigen
@@ -38538,7 +38732,9 @@ reinsten|rein
 reinster|rein
 reinstes|rein
 reinzugehen|reingehen
+reinzuhauen|reinhauen
 reinzukommen|reinkommen
+reinzuschauen|reinschauen
 reis|reisen
 reise|reisen
 reiseberichte|Reisebericht
@@ -39342,9 +39538,13 @@ rume|Rum
 rumen|Rum
 rumgehangen|rumhängen
 rumgelaufen|rumlaufen
+rumgelegen|rumliegen
+rumgesessen|rumsitzen
 rumhänge|rumhängen
 rumhängst|rumhängen
 rumhängt|rumhängen
+rumlag|rumliegen
+rumlagen|rumliegen
 rumliefen|rumlaufen
 rummelplatze|Rummelplatz
 rummelplatzes|Rummelplatz
@@ -39357,8 +39557,11 @@ rumpfes|Rumpf
 rumpfs|Rumpf
 rumpsteaks|Rumpsteak
 rums|Rum
+rumsaß|rumsitzen
+rumsaßen|rumsitzen
 rumzuhängen|rumhängen
 rumzulaufen|rumlaufen
+rumzusitzen|rumsitzen
 rumänen|Rumäne
 rumäninnen|Rumänin
 rundblicke|Rundblick
@@ -40367,6 +40570,7 @@ scheint|scheinen
 scheintode|Scheintod
 scheintoden|Scheintod
 scheintods|Scheintod
+scheiss|Scheiße
 scheite|Scheit
 scheiteln|Scheitel
 scheitels|Scheitel
@@ -40513,6 +40717,7 @@ schienbeins|Schienbein
 schiene|scheinen
 schienen|scheinen,Schiene
 schienst|scheinen
+schiesst|schießen
 schieß|schießen
 schieße|schießen
 schießend|schießen
@@ -42300,6 +42505,7 @@ schützlings|Schützling
 schützt|schützen
 schützte|schützen
 schützten|schützen
+screenshots|Screenshot
 seaborgiums|Seaborgium
 sechsecke|Sechseck
 sechsecken|Sechseck
@@ -43013,6 +43219,7 @@ silvestern|Silvester
 silvesterpartys|Silvesterparty
 silvesters|Silvester
 sim-karten|SIM-Karte
+simkarten|Simkarte
 simonien|Simonie
 simpelste|simpel
 simpelsten|simpel
@@ -43206,6 +43413,7 @@ skistockes|Skistock
 skistocks|Skistock
 skistöcke|Skistock
 skistöcken|Skistock
+skiverleihe|Skiverleih
 skizzen|Skizze
 skizziere|skizzieren
 skizzierte|skizzieren
@@ -43611,6 +43819,7 @@ spaziergänge|Spaziergang
 spaziergängen|Spaziergang
 spazierte|spazieren
 spazierten|spazieren
+spaßbremsen|Spaßbremse
 spaße|Spaß,spaßen
 spaßes|Spaß
 spaßt|spaßen
@@ -43677,6 +43886,9 @@ spekulums|Spekulum
 spelunken|Spelunke
 speläologen|Speläologe
 spend|spenden
+spendable|spendabel
+spendablen|spendabel
+spendabler|spendabel
 spende|spenden
 spenden|Spende
 spendend|spenden
@@ -43686,6 +43898,11 @@ spendest|spenden
 spendet|spenden
 spendete|spenden
 spendeten|spenden
+spendier|spendieren
+spendiere|spendieren
+spendiert|spendieren
+spendierte|spendieren
+spendierten|spendieren
 spenglern|Spengler
 spenglers|Spengler
 sperbereulen|Sperbereule
@@ -44531,6 +44748,7 @@ stegosauriern|Stegosaurus
 steh|stehen
 stehe|stehen
 stehend|stehen
+stehenden|stehend
 stehet|stehen
 stehl|stehlen
 stehle|stehlen
@@ -47199,10 +47417,14 @@ trakturen|Traktur
 trame|Tram
 tramen|Tram
 trames|Tram
+tramp|trampen
+trampe|trampen
 trampeltiere|Trampeltier
 trampeltieren|Trampeltier
 trampeltieres|Trampeltier
 trampeltiers|Trampeltier
+trampt|trampen
+trampte|trampen
 trams|Tram
 tranchiert|tranchieren
 trank|trinken
@@ -47848,9 +48070,11 @@ tuschelt|tuscheln
 tuschelte|tuscheln
 tuschelten|tuscheln
 tuschen|Tusche
+tussis|Tussi
 tust|tun
 tut|tun
 tutoren|Tutor
+tutorien|Tutorium
 tutors|Tutor
 tuxes|Tux
 tvs|TV
@@ -47902,6 +48126,7 @@ töchterleins|Töchterlein
 töchtern|Tochter
 tödlichste|tödlich
 tödlichsten|tödlich
+töffs|Töff
 tölpeln|Tölpel
 tölpels|Tölpel
 tön|tönen
@@ -48130,6 +48355,7 @@ umgeht|umgehen
 umgehungsstraßen|Umgehungsstraße
 umgehört|umhören
 umgekehrten|umkehren
+umgekippt|umkippen
 umgekommen|umkommen
 umgelegt|umlegen
 umgepflanzt|umpflanzen
@@ -48163,6 +48389,9 @@ umkehre|umkehren
 umkehrt|umkehren
 umkehrte|umkehren
 umkehrten|umkehren
+umkippe|umkippen
+umkippt|umkippen
+umkippte|umkippen
 umklammere|umklammern
 umklammerte|umklammern
 umklammerten|umklammern
@@ -48302,6 +48531,7 @@ umzuges|Umzug
 umzugs|Umzug
 umzuhören|umhören
 umzukehren|umkehren
+umzukippen|umkippen
 umzukommen|umkommen
 umzulegen|umlegen
 umzusehen|umsehen
@@ -48644,7 +48874,7 @@ unterklassen|Unterklasse
 unterkünfte|Unterkunft
 unterkünften|Unterkunft
 unterlag|unterliegen
-unterlagen|unterliegen
+unterlagen|unterliegen,Unterlagen
 unterlass|unterlassen
 unterlasse|unterlassen
 unterlassene|unterlassen
@@ -48668,7 +48898,6 @@ unterläge|unterliegen
 unterlägen|unterliegen
 unterlässt|unterlassen
 untermenüs|Untermenü
-untern|Unter
 unternahm|unternehmen
 unternahmen|unternehmen
 unternehm|unternehmen
@@ -48706,7 +48935,6 @@ unterrockes|Unterrock
 unterrocks|Unterrock
 unterröcke|Unterrock
 unterröcken|Unterrock
-unters|Unter
 untersage|untersagen
 untersagt|untersagen
 untersagte|untersagen
@@ -50071,6 +50299,8 @@ verlören|verlieren
 vermag|vermögen
 vermagst|vermögen
 vermarktungen|Vermarktung
+vermasselte|vermasseln
+vermasselten|vermasseln
 vermauert|vermauern
 vermauerte|vermauern
 vermauerten|vermauern
@@ -50091,6 +50321,7 @@ vermerks|Vermerk
 vermessungen|Vermessung
 vermied|vermeiden
 vermieden|vermeiden
+vermieste|vermiesen
 vermiet|vermieten
 vermiete|vermieten
 vermietern|Vermieter
@@ -50207,6 +50438,7 @@ verpasste|verpassen
 verpassten|verpassen
 verpatzte|verpatzen
 verpatzten|verpatzen
+verpennte|verpennen
 verpfeift|verpfeifen
 verpfiff|verpfeifen
 verpfiffen|verpfeifen
@@ -50561,6 +50793,7 @@ verständnisses|Verständnis
 verstärke|verstärken
 verstärkend|verstärken
 verstärkst|verstärken
+verstärkt|verstärken
 verstärkte|verstärken
 verstärkten|verstärken
 verstärktes|verstärken
@@ -51344,6 +51577,7 @@ vorgespielt|vorspielen
 vorgestellt|vorstellen
 vorgestellte|vorstellen
 vorgestellten|vorstellen
+vorgestreckt|vorstrecken
 vorgetragen|vortragen
 vorgetragenen|vortragen
 vorgetäuscht|vortäuschen
@@ -51614,6 +51848,9 @@ vorwerke|Vorwerk
 vorwerken|Vorwerk
 vorwerkes|Vorwerk
 vorwerks|Vorwerk
+vorwiegende|vorwiegend
+vorwiegenden|vorwiegend
+vorwiegender|vorwiegend
 vorwies|vorweisen
 vorwiesen|vorweisen
 vorwirfst|vorwerfen
@@ -51663,6 +51900,7 @@ vorzuschreiben|vorschreiben
 vorzusehen|vorsehen
 vorzuspielen|vorspielen
 vorzustellen|vorstellen
+vorzustrecken|vorstrecken
 vorzutragen|vortragen
 vorzutäuschen|vortäuschen
 vorzuweisen|vorweisen
@@ -51831,8 +52069,6 @@ wagenrädern|Wagenrad
 waggone|Waggon
 waggonen|Waggon
 waggons|Waggon
-wagnern|Wagner
-wagners|Wagner
 wagnisse|Wagnis
 wagnissen|Wagnis
 wagnisses|Wagnis
@@ -52680,6 +52916,7 @@ weiss|wissen
 weissagt|weissagen
 weissagte|weissagen
 weissagungen|Weissagung
+weisser|weiß
 weist|weisen
 weiszumachen|weismachen
 weiten|Weite
@@ -52929,6 +53166,7 @@ werkels|Werkel
 werkens|Werken
 werkes|Werk
 werks|Werk
+werkstudenten|Werkstudent
 werkstätten|Werkstatt
 werktage|Werktag
 werktagen|Werktag
@@ -53247,6 +53485,7 @@ wiesenknöpfen|Wiesenknopf
 wiesensalbeis|Wiesensalbei
 wiesenweihen|Wiesenweihe
 wiest|weisen
+wieviele|wieviel
 wigwams|Wigwam
 wikipedianerinnen|Wikipedianerin
 wikipedianern|Wikipedianer
@@ -53660,6 +53899,7 @@ wortbildungsnester|Wortbildungsnest
 wortbildungsnestern|Wortbildungsnest
 wortbildungsnestes|Wortbildungsnest
 wortbildungsnests|Wortbildungsnest
+worte|Wort
 worten|Wort
 wortes|Wort
 wortfamilien|Wortfamilie
@@ -53875,6 +54115,7 @@ wünschte|wünschen
 wünschten|wünschen
 wünschtest|wünschen
 würben|werben
+würd|werden
 würde|werden
 würden|werden,Würde
 würdenträgern|Würdenträger
@@ -55233,6 +55474,7 @@ zusammengepasst|zusammenpassen
 zusammengeprallt|zusammenprallen
 zusammengepresst|zusammenpressen
 zusammengerechnet|zusammenrechnen
+zusammengerissen|zusammenreißen
 zusammengerufen|zusammenrufen
 zusammengeschlagen|zusammenschlagen
 zusammengesetzt|zusammensetzen
@@ -55269,8 +55511,11 @@ zusammenpralles|Zusammenprall
 zusammenpralls|Zusammenprall
 zusammenpresst|zusammenpressen
 zusammenrechnet|zusammenrechnen
+zusammenreißt|zusammenreißen
 zusammenrief|zusammenrufen
 zusammenriefen|zusammenrufen
+zusammenriss|zusammenreißen
+zusammenrissen|zusammenreißen
 zusammenschlug|zusammenschlagen
 zusammenschlugen|zusammenschlagen
 zusammenschlusse|Zusammenschluss
@@ -55316,6 +55561,7 @@ zusammenzuleben|zusammenleben
 zusammenzupacken|zusammenpacken
 zusammenzupassen|zusammenpassen
 zusammenzurechnen|zusammenrechnen
+zusammenzureißen|zusammenreißen
 zusammenzurufen|zusammenrufen
 zusammenzuschlagen|zusammenschlagen
 zusammenzusetzen|zusammensetzen
@@ -55951,6 +56197,7 @@ zürnte|zürnen
 ödeme|Ödem
 ödemen|Ödem
 ödems|Ödem
+öden|öde
 öfen|Ofen
 öffentlichkeiten|Öffentlichkeit
 öffne|öffnen
@@ -56009,6 +56256,7 @@ zürnte|zürnen
 österreicherinnen|Österreicherin
 österreichern|Österreicher
 österreichers|Österreicher
+österreichs|Österreich
 östlicheren|östlich
 östlichste|östlich
 östlichsten|östlich

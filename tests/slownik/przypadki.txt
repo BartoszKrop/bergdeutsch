@@ -206,3 +206,37 @@ Tiefschnee|der Tiefschnee|
 Hausschuhe|der Hausschuh/die Hausschuhe|
 Mülltrennung|die Mülltrennung|
 Parkhaus|das Parkhaus|parking
+## nowe-2027
+ausrasten|ausrasten|wściec
+rumhängen|rumhängen|obijać
+vorglühen|vorglühen|imprez
+verpeilt|verpeilt|roztrzepany
+sich verquatschen|sich verquatschen|zagadać
+gar|gar|wcale
+selber|selber|sam
+usw|usw|i tak dalej
+berichtet|berichten|relacjonować
+besonderen|besonderer|szczególny
+Nervensäge|die Nervensäge|upierdliwiec
+Morgenmuffel|der Morgenmuffel|marudny
+Untermiete|die Untermiete|podnajem
+Glatteis|das Glatteis|gołoledź
+Strafzettel|der Strafzettel|mandat
+Kopfweh|das Kopfweh|ból głowy
+Einwohnermeldeamt|das Einwohnermeldeamt|meldunkowy
+Skiverleih|der Skiverleih|wypożyczalnia
+Kohldampf|der Kohldampf|głód
+verknallt|verknallt|zabujany
+abzocken|abzocken|naciągać
+wurscht|wurscht|obojętne
+Nebenjob|der Nebenjob|praca
+Halsweh|das Halsweh|gardła
+Abschluss|der Abschluss|zakończenie
+buchen|buchen|rezerwować
+rezerwować|buchen/reservieren|
+gołoledź|das Glatteis|
+podnajem|die Untermiete|
+wściec się|ausrasten|
+zagadać się|sich verquatschen/verquatschen|
+warszawie|Warschau|warszawa
+niemczech|Deutschland|niemcy

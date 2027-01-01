@@ -140,7 +140,7 @@ for l in open(TU / 'braki.txt', encoding='utf8'):
     for i, z in enumerate(zn):
         for j, t in enumerate(z): PARY[t][w] = max(PARY[t][w], 3 - .5 * i - .25 * j)
 print('braki.txt: już były', len(JUZ), ' '.join(JUZ))
-RECZNE_PL = {}; SICH = set()
+RECZNE_PL = {}; SICH = set(); USUN = set(); RF = collections.defaultdict(set); RFPL = {}
 for l in open(TU / 'reczne.txt', encoding='utf8') if (TU / 'reczne.txt').exists() else []:
     l = l.strip()
     if not l or l.startswith('#'): continue
@@ -154,6 +154,9 @@ for l in open(TU / 'reczne.txt', encoding='utf8') if (TU / 'reczne.txt').exists(
         for x in f[0].split(','):
             if x.strip() in H: H[x.strip()].update(g='', mn='')
     elif typ == 'sich': SICH |= {x.strip() for x in f[0].split(',')}                 # czasowniki zwrotne
+    elif typ == 'usun': USUN.add(f[0])
+    elif typ == 'forma': RF[f[0]] |= set(f[1].split(','))
+    elif typ == 'formapl': RFPL[f[0]] = f[1]
 
 # ---------- wyrażenia z rzeczownikiem: bez zmyślonej liczby mnogiej, rodzaj od głównego słowa ----------
 MOCNA = {'m': 'er', 'f': 'e', 'n': 'es', 'p': 'e'}
@@ -206,7 +209,7 @@ for w, h in H.items():
         z[0] = [t for t in z[0] if t not in byly]
         for t in z[0]: byly[t] = z
     h['zn'] = [z for z in h['zn'] if z[0]][:5]
-H = {w: h for w, h in H.items() if h['zn']}
+H = {w: h for w, h in H.items() if h['zn'] and w not in USUN}
 for p, l in RECZNE_PL.items():
     for w in [w for w in l if w not in H]: print('ręczne: brak hasła', w, '←', p)
 def ranking(p):
@@ -280,9 +283,13 @@ for l in open(TU / 'nieregularne.txt', encoding='utf8'):
             nier = p in ('be', 'ver', 'er', 'ent', 'zer', 'ge', 'miss', 'über', 'unter')
             for y in ({p + x} | ({p + x[2:]} if x.startswith('ge') and nier else set())):
                 if y not in H: F[y] = {w} | {z for z in F.get(y, ()) if z[:1].isupper()}
-zapisz('formy.txt', [f + '|' + ','.join(sorted(ws, key=lambda w: -czest.get(w, 0))) for f, ws in sorted(F.items()) if f not in MALE or len(ws) and any(w[:1].isupper() for w in ws)])
+for f, ws in RF.items(): F[f] |= {w for w in ws if w in H}
+F = {f: ws for f, ws in F.items() if ws}
+zapisz('formy.txt', [f + '|' + ','.join(sorted(ws, key=lambda w: -czest.get(w, 0))) for f, ws in sorted(F.items()) if f in RF or f not in MALE or len(ws) and any(w[:1].isupper() for w in ws)])
 PLH = {x.split('|')[0] for x in pl}
-zapisz('formy-pl.txt', [f + '|' + w for f, w in sorted((f, FPL[f]) for f in top_n_list('pl', 60000) if f in FPL and FPL[f] != f and FPL[f] in PLH and f not in PLH)])
+FP = {f: FPL[f] for f in top_n_list('pl', 60000) if f in FPL and FPL[f] != f and FPL[f] in PLH and f not in PLH}
+FP.update({f: w for f, w in RFPL.items() if w in PLH or w in {p.lower() for p in PLH}})
+zapisz('formy-pl.txt', [f + '|' + w for f, w in sorted(FP.items())])
 print('hasła', len(H), 'aspekty', len(ASP), 'rzeczowniki bez rodzaju', sum(h['pos'] == 'n' and not h['g'] for h in H.values()))
 if len(sys.argv) > 2:
     import random; random.seed(3); print(random.sample(sorted(ASP.items(), key=lambda x: -zf(x[0].replace(' się', ''), 'pl'))[:1500], 70))
