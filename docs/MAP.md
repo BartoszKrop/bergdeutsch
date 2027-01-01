@@ -43,6 +43,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Forma pytania na fiszce według tego, co już się udało (wybór z czterech, luka, fiszka, pisanie, całe zdanie) | `js/formy.js` `@@FORMA-PYTANIA`, ekrany `js/views/fiszki.js` `@@FORMA-EKRAN` |
 | Czytanie fiszek na głos (przód i tył, przełącznik „czytaj na głos”) | `js/views/fiszki.js` `@@FLASHCARDS-AUDIO` |
 | Rundy po 10 fiszek, pytanie o powtórkę nieumianych | `js/views/fiszki.js` `@@FLASH-ROUNDS` |
+| Przerwane fiszki wracają na tej samej karcie | `js/fiszki-stan.js` `@@FISZKI-STAN` |
 | Podpowiedź niemieckiej klawiatury na telefonie, ukrywanie paska z umlautami | `js/klawiatura.js` `@@KEYBOARD`, pasek w `js/exercise.js` |
 | Słówka codzienne (owoce, pieczywo, kolory, drobiazgi) i z wiadomości | `data/vocab10.js` `@@SLOWKA-CODZIENNE` |
 | Radio: audycje Deutschlandfunk, lista z API Apple Podcasts (numery w `KANALY`) | `js/radio.js` `@@RADIO` |

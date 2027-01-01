@@ -63,6 +63,7 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`) to ta sama trwałość na skal
 - „Znane” w statystykach: odstęp co najmniej 7 dni. „W głowie”: suma szans z modelu.
 
 ## Fiszki
+- Przerwane fiszki (krzyżyk, wyjście, zamknięcie apki) wracają tego samego dnia na tej samej karcie: ta sama kolejka, numer i lista do powtórki. Dotyczy powtórek, nowych, „Ucz się słówek” i tematów; nie dotyczy „Jeszcze 5” i „Powtórz te”. Słówka ocenione w międzyczasie gdzie indziej wypadają; zmiana porcji (albo skupienia przy nowych) zaczyna od nowa. Cofanie ocen sprzed wyjścia nie działa (`js/fiszki-stan.js`).
 - Rundy po 10. Po rundzie można powtórzyć nieumiane; powtórka nie zmienia już zapisanej oceny, dobra tylko przesuwa na jutro.
 - Nowe słówka najpierw 5 do przeczytania, potem pytania o nie. Trafione w wyborze wracają na końcu tej samej rundy, już z głowy (luka albo fiszka).
 - Nowe: domyślnie 10; do 7 z 10 to własne, reszta przeplatana z talii według ważności. Najważniejsze są talie do rozmowy (`data/vocab18.js`: dopełnienia, zapchajdziury, kiedy, da-, najczęstsze słowa).
