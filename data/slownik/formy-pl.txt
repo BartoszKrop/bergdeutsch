@@ -24,6 +24,7 @@ absurdalna|absurdalny
 absurdalne|absurdalny
 absurdu|absurd
 absurdy|absurd
+adama|adam
 adamowi|adamowy
 adaptacje|adaptacja
 adaptacji|adaptacja
@@ -68,12 +69,14 @@ afery|afera
 aferze|afera
 aferą|afera
 aferę|afera
+afryce|afryka
 afrykańska|afrykański
 afrykańskich|afrykański
 afrykańskie|afrykański
 afrykańskiego|afrykański
 afrykańskiej|afrykański
 afrykańskim|afrykański
+afryki|afryka
 ag|aga
 agaty|agat
 agenci|agent
@@ -279,7 +282,8 @@ ambitnych|ambitny
 ambitnym|ambitny
 ambony|ambona
 ameby|ameba
-amerykanie|Amerykanin
+ameryce|ameryka
+amerykanie|amerykanin
 amerykanki|amerykanka
 amerykanką|amerykanka
 amerykańscy|amerykański
@@ -339,6 +343,7 @@ angielskimi|angielski
 angielsko|angielski
 angielsku|angielski
 angielską|angielski
+anglii|anglia
 anglojęzyczne|anglojęzyczny
 anglojęzycznej|anglojęzyczny
 anglojęzycznych|anglojęzyczny
@@ -638,6 +643,7 @@ aukcje|aukcja
 aukcji|aukcja
 aukcję|aukcja
 auli|aula
+australii|australia
 australijscy|australijski
 australijska|australijski
 australijskich|australijski
@@ -742,6 +748,7 @@ azjatyckie|azjatycki
 azjatyckiego|azjatycki
 azjatyckiej|azjatycki
 azjatyckim|azjatycki
+azji|azja
 azotu|azot
 azoty|azot
 azylu|azyl
@@ -969,6 +976,7 @@ benzyny|benzyna
 benzyną|benzyna
 benzynę|benzyna
 berety|beret
+berlinie|berlin
 berlińskiego|berliński
 bernarda|bernard
 bestie|bestia
@@ -1065,6 +1073,7 @@ białe|biały
 białego|biały
 białej|biały
 białoruscy|białoruski
+białorusi|białoruś
 białoruskich|białoruski
 białoruskie|białoruski
 białoruskiego|białoruski
@@ -1217,6 +1226,8 @@ biurokracji|biurokracja
 biurokrację|biurokracja
 biurze|biuro
 biustu|biust
+biznesem|biznes
+biznesie|biznes
 biznesowa|biznesowy
 biznesowe|biznesowy
 biznesowego|biznesowy
@@ -1225,6 +1236,9 @@ biznesowi|biznesowy
 biznesowych|biznesowy
 biznesowym|biznesowy
 biznesową|biznesowy
+biznesu|biznes
+biznesy|biznes
+biznesów|biznes
 bił|bić
 biła|bić
 biło|bić
@@ -1254,7 +1268,6 @@ bliznę|blizna
 bliźniacy|bliźniak
 bliźniaka|bliźniak
 bliźniego|bliźni
-bliżej|blisko
 bliższa|bliski
 bliższe|bliski
 bliższej|bliski
@@ -1439,6 +1452,8 @@ brakiem|brak
 brakowało|brakować
 braku|brak
 brakuje|brakować
+brakujące|brakujący
+brakujących|brakujący
 brali|brać
 braliśmy|brać
 bramce|bramka
@@ -1473,6 +1488,7 @@ brata|brat
 bratem|brat
 bratu|brat
 brawa|brawo
+brazylii|brazylia
 brazylijscy|brazylijski
 brazylijska|brazylijski
 brazylijskich|brazylijski
@@ -1539,6 +1555,7 @@ brutalnym|brutalny
 brutalną|brutalny
 brwi|brew
 brydża|brydż
+brytanii|brytania
 brytyjscy|brytyjski
 brytyjska|brytyjski
 brytyjskich|brytyjski
@@ -1711,6 +1728,11 @@ byliśmy|być
 bystra|bystry
 bystre|bystry
 bystrym|bystry
+bywa|bywać
+bywają|bywać
+bywam|bywać
+bywał|bywać
+bywało|bywać
 był|być
 była|być
 byłaby|być
@@ -1734,6 +1756,8 @@ byłych|były
 byłym|były
 byłymi|były
 byłyśmy|być
+byś|by
+byśmy|by
 bzdur|bzdura
 bzdurami|bzdura
 bzdurą|bzdura
@@ -1986,6 +2010,8 @@ chemioterapii|chemioterapia
 chemioterapię|chemioterapia
 chemią|chemia
 chemię|chemia
+chin|chiny
+chinach|chiny
 chipsy|chips
 chipsów|chips
 chirurdzy|chirurg
@@ -2102,6 +2128,7 @@ chroniący|chronić
 chronił|chronić
 chroniła|chronić
 chroń|chronić
+chrystusa|chrystus
 chrzanów|chrzan
 chrzciciela|chrzciciel
 chrzcie|chrzest
@@ -2160,6 +2187,7 @@ chórem|chór
 chóru|chór
 chórze|chór
 chórów|chór
+chęci|chęć
 chęcią|chęć
 chętna|chętny
 chętne|chętny
@@ -2496,6 +2524,9 @@ cywilnym|cywilny
 cywilną|cywilny
 cywilów|cywil
 czadu|czad
+czai|czaić
+czaisz|czaić
+czaję|czaić
 czapce|czapka
 czapek|czapka
 czapki|czapka
@@ -2836,6 +2867,7 @@ damy|dama
 damą|dama
 damę|dama
 danego|dany
+danej|dany
 dani|dany
 dania|danie
 daniela|daniel
@@ -3283,7 +3315,6 @@ dokumentem|dokument
 dokumentowania|dokumentować
 dokumentu|dokument
 dokumentuje|dokumentować
-dokumenty|dokument
 dokumentów|dokument
 dokłada|dokładać
 dokładają|dokładać
@@ -3407,6 +3438,7 @@ doradców|doradca
 doradcą|doradca
 doradcę|doradca
 dorado|dorada
+doradza|doradzać
 doradzi|doradzić
 doradztwa|doradztwo
 dorasta|dorastać
@@ -3561,7 +3593,6 @@ dotknij|dotknąć
 dotknięcie|dotknąć
 dotknięta|dotknąć
 dotknięte|dotknąć
-dotknięty|dotknąć
 dotkniętych|dotknąć
 dotkną|dotknąć
 dotknął|dotknąć
@@ -3610,6 +3641,7 @@ dotyku|dotyk
 dowcipu|dowcip
 dowcipy|dowcip
 dowcipów|dowcip
+dowiedziałem|dowiedzieć się
 dowiódł|dowieść
 dowodach|dowód
 dowodami|dowód
@@ -3720,7 +3752,6 @@ drgań|drgać
 drinka|drink
 drinki|drink
 drinków|drink
-drobiazgi|drobiazg
 drobiu|drób
 drobna|drobny
 drobnego|drobny
@@ -3755,6 +3786,7 @@ drugiego|drugi
 drugiej|drugi
 drugim|drugi
 drugimi|drugi
+drugą|drugi
 drukarek|drukarka
 drukarki|drukarka
 drukarni|drukarnia
@@ -3992,6 +4024,11 @@ dziadku|dziadek
 dziadków|dziadkowie
 dziale|działo
 działa|działać
+działacza|działacz
+działaczami|działacz
+działacze|działacz
+działaczem|działacz
+działaczy|działacz
 działaj|działać
 działają|działać
 działając|działać
@@ -4031,6 +4068,13 @@ działów|dział
 dzieci|dziecko
 dzieciach|dziecko
 dzieciaczki|dzieciaczek
+dzieciaka|dzieciak
+dzieciakami|dzieciak
+dzieciaki|dzieciak
+dzieciakiem|dzieciak
+dzieciakom|dzieciak
+dzieciaku|dzieciak
+dzieciaków|dzieciak
 dziecinne|dziecinny
 dzieciom|dziecko
 dziecięca|dziecięcy
@@ -4336,6 +4380,11 @@ egzotyczne|egzotyczny
 egzotycznych|egzotyczny
 egzystencji|egzystencja
 einsteina|einstein
+ekip|ekipa
+ekipie|ekipa
+ekipy|ekipa
+ekipą|ekipa
+ekipę|ekipa
 ekolodzy|ekolog
 ekologiczna|ekologiczny
 ekologiczne|ekologiczny
@@ -4474,6 +4523,10 @@ emigrację|emigracja
 emiratach|emirat
 emiraty|emirat
 emiratów|emirat
+emisje|emisja
+emisji|emisja
+emisją|emisja
+emisję|emisja
 emitowane|emitować
 emitowany|emitować
 emitowanych|emitować
@@ -4606,6 +4659,7 @@ fabryką|fabryka
 fabrykę|fabryka
 fabularne|fabularny
 fabularnych|fabularny
+facebooku|facebook
 faceci|facet
 facecie|facet
 faceta|facet
@@ -4963,6 +5017,7 @@ frajerze|frajer
 frajerzy|frajer
 frajerów|frajer
 franciszkanów|franciszkanin
+francji|francja
 francuscy|francuski
 francuska|francuski
 francuskich|francuski
@@ -5128,6 +5183,8 @@ gdańskiego|gdański
 gdańskiej|gdański
 gdańskim|gdański
 gdańsku|gdański
+gdybym|gdyby
+gdybyś|gdyby
 geja|gej
 gejach|gej
 gejami|gej
@@ -5138,6 +5195,12 @@ genach|gen
 generacji|generacja
 generację|generacja
 generale|generał
+generalna|generalny
+generalne|generalny
+generalnego|generalny
+generalnej|generalny
+generalnym|generalny
+generalną|generalny
 generatora|generator
 generatory|generator
 generatorów|generator
@@ -5212,6 +5275,9 @@ gimnastyczna|gimnastyczny
 gimnastycznej|gimnastyczny
 gimnastyki|gimnastyka
 gimnastykę|gimnastyka
+gimnazja|gimnazjum
+gimnazjach|gimnazjum
+gimnazjów|gimnazjum
 ginekologa|ginekolog
 ginekologii|ginekologia
 ginie|ginąć
@@ -5370,6 +5436,7 @@ gołębia|gołębi
 gołębie|gołębi
 gołębiem|gołąb
 gości|gość
+gościa|gość
 goście|gość
 gościem|gość
 gościnnego|gościnny
@@ -5451,6 +5518,7 @@ grałem|grać
 grałeś|grać
 grało|grać
 grały|grać
+grecji|grecja
 grecka|grecki
 greckich|grecki
 greckie|grecki
@@ -5750,6 +5818,7 @@ głupca|głupiec
 głupcem|głupiec
 głupcy|głupiec
 głupców|głupiec
+głupia|głupi
 głupie|głupi
 głupiego|głupi
 głupka|głupek
@@ -5900,6 +5969,7 @@ historycznymi|historyczny
 historyczną|historyczny
 historykiem|historyk
 historyków|historyk
+hiszpanii|hiszpania
 hiszpańskich|hiszpański
 hiszpańskiego|hiszpański
 hiszpańskiej|hiszpański
@@ -5924,6 +5994,7 @@ hodowlę|hodowla
 hoduje|hodować
 hokeja|hokej
 hokeju|hokej
+holandii|holandia
 hole|hol
 holenderska|holenderski
 holenderskich|holenderski
@@ -6079,6 +6150,7 @@ ignoruje|ignorować
 ignorujesz|ignorować
 ignorują|ignorować
 ignorując|ignorować
+igrzysk|igrzyska
 igły|igła
 igłą|igła
 igłę|igła
@@ -6396,6 +6468,7 @@ inżynierowie|inżynier
 inżynierów|inżynier
 irackich|iracki
 irackiej|iracki
+iraku|irak
 irańscy|irański
 irańskich|irański
 irańskie|irański
@@ -6465,6 +6538,7 @@ izbą|izba
 izbę|izba
 izolacji|izolacja
 izolację|izolacja
+izraela|izrael
 izraelscy|izraelski
 izraelska|izraelski
 izraelskich|izraelski
@@ -6517,13 +6591,14 @@ jajkami|jajko
 jajkiem|jajko
 jajniki|jajnik
 jakakolwiek|jakikolwiek
+jakbym|jakby
+jakbyś|jakby
 jakich|jaki
 jakichkolwiek|jakikolwiek
 jakichś|jakiś
 jakie|jaki
 jakiego|jaki
 jakiegokolwiek|jakikolwiek
-jakiegoś|jakiś
 jakiej|jaki
 jakiejkolwiek|jakikolwiek
 jakiejś|jakiś
@@ -6534,7 +6609,6 @@ jakim|jaki
 jakimi|jaki
 jakimiś|jakiś
 jakimkolwiek|jakikolwiek
-jakimś|jakiś
 jakości|jakość
 jakościowo|jakościowy
 jakością|jakość
@@ -6547,6 +6621,7 @@ jamajki|jamajka
 jamie|jama
 jamy|jama
 jap|japa
+japonii|japonia
 japonki|japonka
 japońscy|japoński
 japońska|japoński
@@ -6664,6 +6739,7 @@ jedynkę|jedynka
 jedynych|jedyny
 jedynym|jedyny
 jedynymi|jedyny
+jedyną|jedyny
 jedz|jeść
 jedzcie|jeść
 jedzenia|jedzenie
@@ -6689,7 +6765,6 @@ jesienno|jesienny
 jesiennych|jesienny
 jesiennym|jesienny
 jesienną|jesienny
-jest|być
 jestem|być
 jesteś|być
 jesteście|być
@@ -6703,7 +6778,9 @@ jeziorach|jezioro
 jeziorami|jezioro
 jeziorem|jezioro
 jeziorze|jezioro
+jezu|jezus
 jezuitów|jezuita
+jezusa|jezus
 jeńców|jeniec
 jeździ|jeździć
 jeździe|jazda
@@ -6731,6 +6808,7 @@ jogę|joga
 jokera|joker
 jony|jon
 jonów|jon
+jorku|jork
 juana|juan
 jubileuszu|jubileusz
 judaizmu|judaizm
@@ -6791,6 +6869,7 @@ kaczora|kaczor
 kadencje|kadencja
 kadencji|kadencja
 kadencję|kadencja
+kadry|kadra
 kadrze|kadra
 kadrą|kadra
 kadrę|kadra
@@ -7013,6 +7092,7 @@ katolikami|katolik
 katolikiem|katolik
 katolikom|katolik
 katolików|katolik
+katowicach|katowice
 katowickiego|katowicki
 katowickiej|katowicki
 katy|kat
@@ -7050,7 +7130,6 @@ kazała|kazać
 kazałam|kazać
 kazań|kazać
 kałuży|kałuża
-każda|każdy
 każde|każdy
 każdego|każdy
 każdej|każdy
@@ -7310,8 +7389,6 @@ kodeksu|kodeks
 kodem|kod
 kodowania|kodować
 kodu|kod
-kody|koda
-kodzie|koda
 kodów|kod
 kofeiny|kofeina
 kogo|kto
@@ -7543,6 +7620,7 @@ kompresji|kompresja
 kompromisu|kompromis
 kompromisów|kompromis
 kompromitacji|kompromitacja
+kompromitujące|kompromitujący
 komputera|komputer
 komputerach|komputer
 komputerami|komputer
@@ -7886,6 +7964,7 @@ koreańskie|koreański
 koreańskiego|koreański
 koreańskiej|koreański
 koreańskim|koreański
+korei|korea
 korekty|korekta
 korektę|korekta
 korelacji|korelacja
@@ -7994,7 +8073,6 @@ kosztowne|kosztowny
 kosztu|koszt
 kosztuje|kosztować
 kosztują|kosztować
-koszty|koszt
 kosztów|koszt
 koszu|kosz
 koszul|koszula
@@ -8014,6 +8092,7 @@ koszykówce|koszykówka
 koszykówki|koszykówka
 koszykówkę|koszykówka
 kosę|kosa
+kota|kot
 kotem|kot
 kotku|kotek
 kotle|kocioł
@@ -8119,6 +8198,8 @@ krajowymi|krajowy
 krajową|krajowy
 kraju|kraj
 krajów|kraj
+krakowa|kraków
+krakowie|kraków
 krakowska|krakowski
 krakowskich|krakowski
 krakowskie|krakowski
@@ -8901,6 +8982,7 @@ lepsza|dobry
 lepsze|dobry
 lepszego|dobry
 lepszej|dobry
+lepszych|lepszy
 lepszym|dobry
 lepszą|dobry
 lesbijek|lesbijka
@@ -8942,7 +9024,10 @@ leży|leżeć
 leżysz|leżeć
 leżą|leżeć
 leżąc|leżeć
+leżące|leżący
+leżącego|leżący
 leżących|leżeć
+leżącym|leżący
 libańscy|libański
 libańskiej|libański
 liberalizacji|liberalizacja
@@ -9056,6 +9141,7 @@ liniowych|liniowy
 liniowym|liniowy
 linią|linia
 linię|linia
+linki|link
 linkiem|link
 linku|link
 linków|link
@@ -9177,6 +9263,8 @@ lokatę|lokata
 loki|lok
 lokomotyw|lokomotywa
 lokomotywy|lokomotywa
+londynie|londyn
+londynu|londyn
 londyńska|londyński
 londyńskich|londyński
 londyńskiego|londyński
@@ -9413,6 +9501,8 @@ malowaniu|malowanie
 malowany|malować
 malował|malować
 malowidła|malowidło
+malucha|maluch
+maluchy|maluch
 maluje|malować
 malujesz|malować
 malują|malować
@@ -9619,7 +9709,6 @@ materiałach|materiał
 materiałami|materiał
 materiałem|materiał
 materiału|materiał
-materiały|materiał
 materiałów|materiał
 materii|materia
 materią|materia
@@ -9712,7 +9801,9 @@ medale|medal
 medalem|medal
 medali|medal
 medalu|medal
+mediach|media
 mediacji|mediacja
+mediów|media
 medycy|medyk
 medycynie|medycyna
 medycyny|medycyna
@@ -9731,6 +9822,9 @@ medytacji|medytacja
 mego|mój
 mej|mój
 mekki|mekka
+meksyku|meksyk
+melduje|meldować
+melduję|meldować
 melodie|melodia
 melodii|melodia
 melodię|melodia
@@ -9783,6 +9877,7 @@ metodyki|metodyka
 metodzie|metoda
 metodą|metoda
 metodę|metoda
+metra|metr
 metrem|metro
 metropolii|metropolia
 metry|metr
@@ -9820,6 +9915,7 @@ miałaś|mieć
 miałby|mieć
 miałbym|mieć
 miałbyś|mieć
+miałem|mieć
 miałeś|mieć
 miało|mieć
 miałoby|mieć
@@ -9965,6 +10061,8 @@ migdały|migdał
 migracje|migracja
 migracji|migracja
 migrację|migracja
+migranci|migrant
+migrantów|migrant
 migreny|migrena
 mija|mijać
 mijają|mijać
@@ -9989,6 +10087,7 @@ milczeniem|milczenie
 milczeniu|milczenie
 milczy|milczeć
 milczą|milczeć
+milej|miło
 miliarda|miliard
 miliardera|miliarder
 miliardy|miliard
@@ -10109,6 +10208,7 @@ mięsnych|mięsny
 mięty|mięta
 mięśnia|mięsień
 mięśnie|mięsień
+miła|miły
 miłe|miły
 miłego|miły
 miłosierdzia|miłosierdzie
@@ -10330,6 +10430,7 @@ moskiewska|moskiewski
 moskiewskiego|moskiewski
 moskiewskiej|moskiewski
 moskiewskim|moskiewski
+moskwie|moskwa
 mostem|most
 mostka|mostek
 mostku|mostek
@@ -10527,7 +10628,10 @@ myśleliśmy|myśleć
 myślenia|myślenie
 myśleniem|myślenie
 myśleniu|myślenie
+myśli|myśl
+myślicie|myśleć
 myślicieli|myśliciel
+myślisz|myśleć
 myśliwca|myśliwiec
 myśliwce|myśliwiec
 myśliwców|myśliwiec
@@ -10738,7 +10842,6 @@ nadchodzą|nadchodzić
 nadchodzące|nadchodzić
 nadchodzącego|nadchodzić
 nadchodzącej|nadchodzić
-nadchodzący|nadchodzić
 nadchodzących|nadchodzić
 nadchodzącym|nadchodzić
 nadciśnienia|nadciśnienie
@@ -10789,6 +10892,8 @@ nadzwyczajnych|nadzwyczajny
 nadzwyczajnym|nadzwyczajny
 nadzwyczajną|nadzwyczajny
 nadzy|nagi
+nadąża|nadążać
+nadążam|nadążać
 nafty|nafta
 naga|nagi
 nagich|nagi
@@ -10822,6 +10927,16 @@ nagrody|nagroda
 nagrodzie|nagroda
 nagrodą|nagroda
 nagrodę|nagroda
+nagrywa|nagrywać
+nagrywają|nagrywać
+nagrywając|nagrywać
+nagrywam|nagrywać
+nagrywane|nagrywać
+nagrywania|nagrywać
+nagrywanie|nagrywać
+nagrywany|nagrywać
+nagrywasz|nagrywać
+nagrywał|nagrywać
 nagród|nagroda
 nagą|nagi
 nagła|nagły
@@ -10889,6 +11004,7 @@ najmłodsze|młody
 najmłodszy|młody
 najmłodszą|młody
 najniżej|nisko
+najpewniej|pewno
 najprościej|prosto
 najszerzej|szeroko
 najszybciej|szybko
@@ -10897,9 +11013,17 @@ najtaniej|tanio
 najtrudniej|trudno
 najważniejsze|ważny
 najważniejszych|ważny
-najwidoczniej|widocznie
+największa|największy
+największe|największy
+największych|największy
+największym|największy
+największą|największy
 najwyższe|wysoki
+najwyższego|najwyższy
+najwyższej|najwyższy
 najwyższych|wysoki
+najwyższym|najwyższy
+najwyższymi|najwyższy
 najwyższą|wysoki
 najzwyczajniej|zwyczajnie
 najłatwiej|łatwo
@@ -10916,7 +11040,6 @@ nakręca|nakręcać
 nakręcił|nakręcić
 nakręciła|nakręcić
 nakręcone|nakręcić
-nakręcony|nakręcić
 nakłada|nakładać
 nakładają|nakładać
 nakładania|nakładać
@@ -11131,6 +11254,7 @@ narzędziami|narzędzie
 narzędziem|narzędzie
 nasi|nasz
 nasienia|nasienie
+nasila|nasilać
 nasilenia|nasilenie
 nasion|nasiono
 nastawieni|nastawić
@@ -11451,7 +11575,10 @@ niektórych|niektóry
 niektórym|niektóry
 niektórymi|niektóry
 niektórzy|niektóry
+nielegalne|nielegalny
 nieletnich|nieletni
+niemczech|niemcy
+niemców|niemiec
 niemieccy|niemiecki
 niemiecka|niemiecki
 niemieckich|niemiecki
@@ -11514,6 +11641,7 @@ nieprzyjaciół|nieprzyjaciel
 nieprzyjemności|nieprzyjemność
 nieprzytomności|nieprzytomność
 nierówności|nierówność
+niesamowite|niesamowity
 niesie|nieść
 niesienia|nieść
 nieskończoności|nieskończoność
@@ -11536,9 +11664,11 @@ nieudaczników|nieudacznik
 nieufności|nieufność
 nieunikniona|nieunikniony
 nieuniknione|nieunikniony
+nieważne|nieważny
 niewidomych|niewidomy
 niewiedzy|niewiedza
 niewielka|niewielki
+niewielkie|niewielki
 niewielu|niewiele
 niewiernych|niewierny
 niewierzących|niewierzący
@@ -11770,7 +11900,7 @@ numery|numer
 numerze|numer
 numerów|numer
 nurcie|nurt
-nurkowanie|nurkować
+nurkowania|nurkowanie
 nurtem|nurt
 nurtu|nurt
 nutę|nuta
@@ -11840,9 +11970,12 @@ obecne|obecny
 obecnego|obecny
 obecnej|obecny
 obecni|obecny
+obecności|obecność
+obecnością|obecność
 obecnych|obecny
 obecnym|obecny
 obecnymi|obecny
+obecną|obecny
 obejdzie|obejść
 obejmował|obejmować
 obejmowała|obejmować
@@ -11958,7 +12091,6 @@ obniży|obniżyć
 obniżył|obniżyć
 obojga|oba
 obojętna|obojętny
-obojętne|obojętny
 obojętni|obojętny
 obojętności|obojętność
 obojętnym|obojętny
@@ -12028,7 +12160,6 @@ obrażał|obrażać
 obrażenia|obrażenie
 obrażeniami|obrażenie
 obrażeń|obrażenie
-obrażony|obrazić
 obrocie|obrót
 obroni|obronić
 obronie|obrona
@@ -12049,6 +12180,7 @@ obrońcę|obrońca
 obrzydliwa|obrzydliwy
 obrzydliwe|obrzydliwy
 obrzydliwych|obrzydliwy
+obrzydza|obrzydzać
 obrzydzeniem|obrzydzenie
 obrządku|obrządek
 obrzędy|obrzęd
@@ -12057,6 +12189,7 @@ obróbce|obróbka
 obróbki|obróbka
 obróbką|obróbka
 obrączki|obrączka
+obrębie|obręb
 obręczy|obręcz
 obserwacjach|obserwacja
 obserwacje|obserwacja
@@ -12103,12 +12236,16 @@ obszerne|obszerny
 obszernej|obszerny
 obszernych|obszerny
 obszerną|obszerny
+obsłudze|obsługa
+obsługi|obsługa
 obsługiwane|obsługiwać
 obsługiwany|obsługiwać
 obsługiwał|obsługiwać
 obsługuje|obsługiwać
 obsługują|obsługiwać
 obsługujący|obsługiwać
+obsługą|obsługa
+obsługę|obsługa
 obu|oba
 obudowie|obudowa
 obudowy|obudowa
@@ -12637,6 +12774,7 @@ odpowiedziach|odpowiedź
 odpowiedzialne|odpowiedzialny
 odpowiedzialnego|odpowiedzialny
 odpowiedzialni|odpowiedzialny
+odpowiedzialności|odpowiedzialność
 odpowiedzialnych|odpowiedzialny
 odpowiedzialnym|odpowiedzialny
 odpowiedzialnymi|odpowiedzialny
@@ -12655,6 +12793,7 @@ odpowiem|odpowiedzieć
 odpowiemy|odpowiedzieć
 odpowiesz|odpowiedzieć
 odprawiania|odprawiać
+odprowadza|odprowadzać
 odpuszcza|odpuszczać
 odpuszczam|odpuszczać
 odpuszczę|odpuścić
@@ -13347,6 +13486,22 @@ optymistyczne|optymistyczny
 optymistą|optymista
 optymizmem|optymizm
 optymizmu|optymizm
+opublikowali|opublikować
+opublikowana|opublikować
+opublikowane|opublikować
+opublikowanego|opublikować
+opublikowanej|opublikować
+opublikowania|opublikować
+opublikowanie|opublikować
+opublikowaniu|opublikować
+opublikowano|opublikować
+opublikowany|opublikować
+opublikowanych|opublikować
+opublikowanym|opublikować
+opublikował|opublikować
+opublikowała|opublikować
+opublikowało|opublikować
+opublikuje|opublikować
 opuszcza|opuszczać
 opuszczają|opuszczać
 opuszczając|opuszczać
@@ -13573,7 +13728,6 @@ osobnej|osobny
 osobnika|osobnik
 osobniki|osobnik
 osobników|osobnik
-osobno|osobny
 osobnych|osobny
 osobnym|osobny
 osobną|osobny
@@ -14086,6 +14240,7 @@ paru|parę
 pary|para
 paryskiego|paryski
 paryskiej|paryski
+paryżu|paryż
 parówki|parówka
 parą|para
 pasa|pasać
@@ -14286,6 +14441,7 @@ pewne|pewien
 pewnego|pewien
 pewnej|pewien
 pewni|pewny
+pewniej|pewno
 pewności|pewność
 pewnością|pewność
 pewnych|pewien
@@ -14665,7 +14821,6 @@ planowanej|planować
 planowania|planowanie
 planowaniu|planowanie
 planowano|planować
-planowany|planować
 planowanych|planować
 planowanym|planować
 planowaną|planować
@@ -14695,6 +14850,12 @@ plastycznej|plastyczny
 plastycznych|plastyczny
 plastycznym|plastyczny
 plastyczną|plastyczny
+platform|platforma
+platformach|platforma
+platformie|platforma
+platformy|platforma
+platformą|platforma
+platformę|platforma
 playboya|playboy
 plaż|plaża
 plażach|plaża
@@ -14737,7 +14898,6 @@ pobierają|pobierać
 pobieramy|pobierać
 pobierane|pobierać
 pobierania|pobierać
-pobieranie|pobierać
 pobierał|pobierać
 pobierz|pobrać
 pobije|pobić
@@ -14753,6 +14913,7 @@ pobliskiego|pobliski
 pobliskiej|pobliski
 pobliskim|pobliski
 pobliską|pobliski
+pobliżu|pobliże
 poboru|pobór
 pobożne|pobożny
 pobożności|pobożność
@@ -15102,6 +15263,8 @@ podnoszą|podnosić
 podnosząc|podnosić
 podnoszące|podnosić
 podnóża|podnóże
+podoba|podobać się
+podobało|podobać się
 podobieństw|podobieństwo
 podobieństwa|podobieństwo
 podobna|podobny
@@ -15170,6 +15333,7 @@ podróżują|podróżować
 podróżując|podróżować
 podróżujący|podróżować
 podróżuję|podróżować
+podróży|podróż
 podręcznika|podręcznik
 podręcznikach|podręcznik
 podręczniki|podręcznik
@@ -15291,6 +15455,7 @@ podłożu|podłoże
 podłym|podły
 podłóg|podłoga
 podłącz|podłączyć
+podłączenia|podłączenie
 podłączona|podłączyć
 podłączone|podłączyć
 podłączony|podłączyć
@@ -15314,6 +15479,7 @@ pogańskie|pogański
 poglądem|pogląd
 poglądu|pogląd
 poglądy|pogląd
+poglądów|pogląd
 pogodowe|pogodowy
 pogodowych|pogodowy
 pogody|pogoda
@@ -15523,6 +15689,8 @@ pokładzie|pokład
 pokładów|pokład
 pola|pole
 polach|pole
+polacy|polak
+polaków|polak
 polami|pole
 polanie|polano
 polany|polana
@@ -15619,6 +15787,7 @@ polowania|polowanie
 polowaniu|polowanie
 polował|polować
 polowań|polować
+polsce|polska
 polscy|polski
 polska|polski
 polskich|polski
@@ -15629,6 +15798,7 @@ polskim|polski
 polsko|polski
 polsku|polski
 polską|polski
+polskę|polska
 polszczyzny|polszczyzna
 polu|pole
 polubi|polubić
@@ -15912,6 +16082,9 @@ poprzedzającym|poprzedzać
 popsuł|popsuć
 popsuło|popsuć
 popu|pop
+populacje|populacja
+populacji|populacja
+populację|populacja
 popularna|popularny
 popularne|popularny
 popularnego|popularny
@@ -16013,7 +16186,6 @@ poruszany|poruszać
 poruszał|poruszać
 poruszała|poruszać
 poruszone|poruszyć
-poruszony|poruszyć
 poruszył|poruszyć
 poruszyła|poruszyć
 poruszyło|poruszyć
@@ -16053,7 +16225,6 @@ porządni|porządny
 porządnych|porządny
 porządnym|porządny
 porządną|porządny
-porównaj|porównać
 porównamy|porównać
 porównania|porównanie
 porównaniu|porównanie
@@ -16117,10 +16288,21 @@ postaciami|postać
 postacie|postać
 postaciom|postać
 postacią|postać
+postanowi|postanowić
 postanowienia|postanowienie
 postanowieniem|postanowienie
 postanowieniu|postanowienie
 postanowień|postanowienie
+postanowili|postanowić
+postanowiliśmy|postanowić
+postanowiono|postanowić
+postanowił|postanowić
+postanowiła|postanowić
+postanowiłam|postanowić
+postanowiłem|postanowić
+postanowiłeś|postanowić
+postanowiło|postanowić
+postanowiły|postanowić
 postara|postarać
 postaraj|postarać
 postaram|postarać
@@ -16161,6 +16343,7 @@ postrzeganiu|postrzeganie
 postrzegany|postrzegać
 postu|post
 postuluje|postulować
+posty|post
 postów|post
 postąpił|postąpić
 postępem|postęp
@@ -16176,11 +16359,19 @@ posyp|posypać
 posyła|posyłać
 poszanowania|poszanowanie
 poszanowaniem|poszanowanie
+poszczególnych|poszczególny
+poszczególnym|poszczególny
+poszczególnymi|poszczególny
 poszedł|pójść
 poszedłbym|pójść
 poszedłem|pójść
 poszedłeś|pójść
 poszerza|poszerzać
+poszkodowana|poszkodowany
+poszkodowane|poszkodowany
+poszkodowani|poszkodowany
+poszkodowanych|poszkodowany
+poszkodowanym|poszkodowany
 poszli|pójść
 poszliśmy|pójść
 poszukaj|poszukać
@@ -16517,7 +16708,9 @@ powstawał|powstawać
 powstawała|powstawać
 powstawały|powstawać
 powstał|powstać
+powstała|powstać
 powstało|powstać
+powstały|powstać
 powstań|powstać
 powstańca|powstaniec
 powstańcie|powstać
@@ -17515,9 +17708,12 @@ przeciwnym|przeciwny
 przeciwną|przeciwny
 przeciągu|przeciąg
 przecięcia|przecięcie
+przeciętne|przeciętna
 przeciętnego|przeciętny
+przeciętnej|przeciętna
 przeciętnych|przeciętny
 przeciętnym|przeciętny
+przeciętną|przeciętna
 przeczucia|przeczucie
 przeczyta|przeczytać
 przeczytacie|przeczytać
@@ -18167,7 +18363,9 @@ przewinęło|przewinąć
 przewlekłe|przewlekły
 przewodem|przewód
 przewodnictwem|przewodnictwo
+przewodniczącego|przewodniczący
 przewodniczącej|przewodnicząca
+przewodniczącym|przewodniczący
 przewodniczącą|przewodnicząca
 przewodnika|przewodnik
 przewodnikiem|przewodnik
@@ -18314,6 +18512,7 @@ przyczyniły|przyczynić
 przyczyny|przyczyna
 przyczyną|przyczyna
 przyczynę|przyczyna
+przyda|przydać się
 przydatna|przydatny
 przydatne|przydatny
 przydatności|przydatność
@@ -18714,7 +18913,6 @@ przyłącz|przyłączyć
 przyłącza|przyłączać
 przyłączcie|przyłączyć
 przyłączenia|przyłączyć
-przyłączenie|przyłączyć
 przyłączeniu|przyłączyć
 przyłączyli|przyłączyć
 przyłączył|przyłączyć
@@ -19230,6 +19428,7 @@ rakietą|rakieta
 rakietę|rakieta
 raku|rak
 raków|raki
+ramach|rama
 ramienia|ramię
 ramieniem|ramię
 ramieniu|ramię
@@ -19253,12 +19452,17 @@ rani|ranić
 ranisz|ranić
 ranią|ranić
 raniąc|ranić
+rankingach|ranking
+rankingi|ranking
+rankingu|ranking
+rankingów|ranking
 ranne|ranny
 rannego|ranny
 ranni|ranny
 rannych|ranny
 rannym|ranny
 rannymi|ranny
+rany|rana
 ranę|rana
 rapera|raper
 raperem|raper
@@ -19482,6 +19686,8 @@ relacjach|relacja
 relacjami|relacja
 relacje|relacja
 relacji|relacja
+relacjonował|relacjonować
+relacjonuje|relacjonować
 relacją|relacja
 relację|relacja
 religiach|religia
@@ -19664,6 +19870,7 @@ robotnika|robotnik
 robotnikami|robotnik
 robotnikiem|robotnik
 robotników|robotnik
+roboty|robota
 robotów|robot
 robotą|robota
 robotę|robota
@@ -19787,6 +19994,8 @@ ropą|ropa
 ropę|ropa
 ros|rosa
 rosie|rosa
+rosjanie|rosjanin
+rosji|rosja
 rosną|rosnąć
 rosołu|rosół
 rosy|rosa
@@ -20003,6 +20212,8 @@ rozrywkę|rozrywka
 rozróżnia|rozróżniać
 rozróżniają|rozróżniać
 rozróżnienie|rozróżnić
+rozstania|rozstanie
+rozstaniu|rozstanie
 rozstrzelali|rozstrzelać
 rozstrzelany|rozstrzelać
 rozstrzygnięcie|rozstrzygnąć
@@ -20337,6 +20548,7 @@ rzymskiej|rzymski
 rzymskim|rzymski
 rzymsko|rzymski
 rzymską|rzymski
+rzymu|rzym
 rządach|rząd
 rządami|rząd
 rządem|rząd
@@ -20394,6 +20606,7 @@ różna|różny
 różne|różny
 różnego|różny
 różnej|różny
+różni|różny
 różnic|różnica
 różnicach|różnica
 różnice|różnica
@@ -20627,6 +20840,10 @@ segmentów|segment
 sejmem|sejm
 sejmie|sejm
 sejmu|sejm
+sekcje|sekcja
+sekcji|sekcja
+sekcją|sekcja
+sekcję|sekcja
 sekretariatu|sekretariat
 sekretarki|sekretarka
 sekretarkę|sekretarka
@@ -20639,6 +20856,7 @@ seksizmu|seksizm
 seksowna|seksowny
 seksowne|seksowny
 seksowną|seksowny
+seksu|seks
 seksualna|seksualny
 seksualne|seksualny
 seksualnego|seksualny
@@ -21408,7 +21626,8 @@ spełniania|spełniać
 spełnianie|spełniać
 spełnianiu|spełniać
 spełniał|spełniać
-spełnienie|spełnić
+spełnienia|spełnienie
+spełnieniu|spełnienie
 spełniona|spełnić
 spełnione|spełnić
 spełniony|spełnić
@@ -22032,6 +22251,7 @@ startujemy|startować
 startują|startować
 starty|start
 startów|start
+staruszki|staruszka
 starych|stary
 starym|stary
 starymi|stary
@@ -22124,7 +22344,10 @@ stoją|stać
 stojąc|stać
 stojąca|stać
 stojące|stać
-stojący|stać
+stojącego|stojący
+stojąco|stojący
+stojących|stojący
+stojącym|stojący
 stoję|stać
 stokach|stok
 stoki|stok
@@ -22586,6 +22809,7 @@ sypialnię|sypialnia
 sypie|sypać
 syren|syrena
 syreny|syrena
+syrii|syria
 syropu|syrop
 syryjska|syryjski
 syryjskich|syryjski
@@ -22647,7 +22871,6 @@ szampana|szampan
 szamponem|szampon
 szamponu|szampon
 szanowali|szanować
-szanowany|szanować
 szanowanych|szanować
 szanował|szanować
 szanowna|szanowny
@@ -22952,6 +23175,7 @@ szwajcarskiego|szwajcarski
 szwajcarskiej|szwajcarski
 szwajcarskim|szwajcarski
 szwajcarzy|szwajcar
+szwecji|szwecja
 szwedzka|szwedzki
 szwedzkich|szwedzki
 szwedzkie|szwedzki
@@ -23002,7 +23226,6 @@ szła|iść
 szłam|iść
 szło|iść
 szły|iść
-są|być
 sądach|sąd
 sądami|sąd
 sądem|sąd
@@ -23462,6 +23685,7 @@ telefonicznej|telefoniczny
 telefonicznych|telefoniczny
 telefonicznym|telefoniczny
 telefoniczną|telefoniczny
+telefonie|telefon
 telefonu|telefon
 telefony|telefon
 telefonów|telefon
@@ -24026,6 +24250,7 @@ tup|tupać
 tupolewa|tupolew
 turbin|turbina
 turbiny|turbina
+turcji|turcja
 tureccy|turecki
 turecka|turecki
 tureckich|turecki
@@ -24040,6 +24265,7 @@ turnieje|turniej
 turniejem|turniej
 turnieju|turniej
 turniejów|turniej
+tury|tura
 turystami|turysta
 turystom|turysta
 turysty|turysta
@@ -24056,6 +24282,7 @@ turystyki|turystyka
 turystykę|turystyka
 turystów|turysta
 turyści|turysta
+turę|tura
 tuszu|tusz
 tutejsza|tutejszy
 tutejsze|tutejszy
@@ -24094,6 +24321,8 @@ twierdzy|twierdza
 twierdzą|twierdzić
 twierdząc|twierdzić
 twierdzę|twierdza
+twittera|twitter
+twitterze|twitter
 twoi|twój
 twoich|twój
 twoim|twój
@@ -24212,10 +24441,12 @@ tytułem|tytuł
 tytułu|tytuł
 tytuły|tytuł
 tytułów|tytuł
+tyłem|tył
 tyłka|tyłek
 tyłki|tyłek
 tyłkiem|tyłek
 tyłku|tyłek
+tyłu|tył
 tą|ten
 tę|ten
 tęczy|tęcza
@@ -24666,6 +24897,8 @@ ukradzione|ukraść
 ukradł|ukraść
 ukradła|ukraść
 ukradłam|ukraść
+ukrainie|ukraina
+ukrainy|ukraina
 ukraińscy|ukraiński
 ukraińska|ukraiński
 ukraińskich|ukraiński
@@ -24922,7 +25155,6 @@ uporządkowane|uporządkować
 uporządkowany|uporządkować
 upowszechniania|upowszechniać
 upowszechnianie|upowszechniać
-upośledzenia|upośledzenie
 upraw|uprawa
 uprawach|uprawa
 uprawia|uprawiać
@@ -24978,7 +25210,6 @@ urazu|uraz
 urazy|uraza
 urazów|uraz
 urażeni|urazić
-urażony|urazić
 urbanizacji|urbanizacja
 uregulowania|uregulowanie
 urlopie|urlop
@@ -25227,6 +25458,7 @@ utrudni|utrudnić
 utrudnia|utrudniać
 utrudniają|utrudniać
 utrudnianie|utrudniać
+utrudnienia|utrudnienie
 utrudnień|utrudnić
 utrudnione|utrudnić
 utrudniony|utrudnić
@@ -25284,6 +25516,8 @@ uwagami|uwaga
 uwagi|uwaga
 uwagą|uwaga
 uwagę|uwaga
+uwalnia|uwalniać
+uwalnianie|uwalniać
 uważa|uważać
 uważacie|uważać
 uważaj|uważać
@@ -25463,6 +25697,7 @@ użytkownikom|użytkownik
 użytkownikowi|użytkownik
 użytkowników|użytkownik
 użytkowych|użytkowy
+użytku|użytek
 użyto|użyć
 użyty|użyć
 używa|używać
@@ -25594,6 +25829,7 @@ warstwie|warstwa
 warstwy|warstwa
 warstwą|warstwa
 warstwę|warstwa
+warszawie|warszawa
 warszawscy|warszawski
 warszawska|warszawski
 warszawskich|warszawski
@@ -25602,6 +25838,7 @@ warszawskiego|warszawski
 warszawskiej|warszawski
 warszawskim|warszawski
 warszawską|warszawski
+warszawy|warszawa
 warsztacie|warsztat
 warsztatach|warsztaty
 warsztatu|warsztat
@@ -25628,6 +25865,8 @@ warunkach|warunki
 warunkami|warunki
 warunkiem|warunek
 warunkom|warunki
+warunkowe|warunkowy
+warunkowo|warunkowy
 warunku|warunek
 warunków|warunki
 warzyw|warzywo
@@ -26015,6 +26254,7 @@ wietnamskiej|wietnamski
 wietrze|wiatr
 wiewiórki|wiewiórka
 wieńca|wieniec
+wieści|wieść
 wieśniaków|wieśniak
 wież|wieża
 wieże|wieża
@@ -26141,9 +26381,9 @@ więksi|wielki
 większa|wielki
 większe|wielki
 większego|wielki
+większej|większy
 większości|większość
 większością|większość
-większy|wielki
 większych|wielki
 większym|wielki
 większymi|wielki
@@ -26175,6 +26415,8 @@ wkroczyli|wkroczyć
 wkroczył|wkroczyć
 wkroczyła|wkroczyć
 wkroczyły|wkroczyć
+wkurza|wkurzać
+wkurzają|wkurzać
 wkłada|wkładać
 wkładają|wkładać
 wkładam|wkładać
@@ -26451,6 +26693,9 @@ wrażliwości|wrażliwość
 wrażliwych|wrażliwy
 wrażliwym|wrażliwy
 wrażliwą|wrażliwy
+wredna|wredny
+wredne|wredny
+wrocławiu|wrocław
 wrodzona|wrodzony
 wrodzone|wrodzony
 wrodzonych|wrodzony
@@ -26805,6 +27050,13 @@ wyborami|wybory
 wyborcami|wyborca
 wyborcom|wyborca
 wyborcy|wyborca
+wyborcza|wyborczy
+wyborcze|wyborczy
+wyborczego|wyborczy
+wyborczej|wyborczy
+wyborczych|wyborczy
+wyborczym|wyborczy
+wyborczą|wyborczy
 wyborców|wyborca
 wyborem|wybór
 wyboru|wybór
@@ -26813,9 +27065,16 @@ wyborów|wybór
 wybrali|wybrać
 wybraliście|wybrać
 wybraliśmy|wybrać
+wybrana|wybrany
+wybrane|wybrany
 wybranego|wybrać
+wybrani|wybrany
 wybrania|wybrać
 wybranie|wybrać
+wybrano|wybrany
+wybranych|wybrany
+wybranym|wybrany
+wybranymi|wybrany
 wybrał|wybrać
 wybrała|wybrać
 wybrałam|wybrać
@@ -26826,6 +27085,7 @@ wybrałeś|wybrać
 wybrało|wybrać
 wybrały|wybrać
 wybryki|wybryk
+wybrzeża|wybrzeże
 wybrzeżach|wybrzeże
 wybrzeżem|wybrzeże
 wybrzeżu|wybrzeże
@@ -26932,7 +27192,9 @@ wycofa|wycofać
 wycofali|wycofać
 wycofana|wycofać
 wycofane|wycofać
-wycofanie|wycofać
+wycofania|wycofanie
+wycofaniem|wycofanie
+wycofaniu|wycofanie
 wycofano|wycofać
 wycofany|wycofać
 wycofał|wycofać
@@ -27022,6 +27284,11 @@ wydobywa|wydobywać
 wydobywania|wydobywać
 wydrukowane|wydrukować
 wydrukuj|wydrukować
+wydziale|wydział
+wydziałem|wydział
+wydziału|wydział
+wydziały|wydział
+wydziałów|wydział
 wydzielania|wydzielanie
 wyeliminowanie|wyeliminować
 wyeliminowany|wyeliminować
@@ -27391,7 +27658,6 @@ wymienili|wymienić
 wymieniona|wymienić
 wymienione|wymienić
 wymieniono|wymienić
-wymieniony|wymienić
 wymienionych|wymienić
 wymienionym|wymienić
 wymienionymi|wymienić
@@ -27575,7 +27841,7 @@ wypożyczenia|wypożyczyć
 wypożyczenie|wypożyczyć
 wypożyczony|wypożyczyć
 wypracowane|wypracować
-wypracowanie|wypracować
+wypracowania|wypracowanie
 wyprawia|wyprawiać
 wyprodukowana|wyprodukować
 wyprodukowane|wyprodukować
@@ -27869,6 +28135,21 @@ wyszukuje|wyszukiwać
 wyszła|wyjść
 wyszło|wyjść
 wyszły|wyjść
+wysłali|wysłać
+wysłaliśmy|wysłać
+wysłana|wysłać
+wysłane|wysłać
+wysłani|wysłać
+wysłanie|wysłać
+wysłano|wysłać
+wysłany|wysłać
+wysłanych|wysłać
+wysłał|wysłać
+wysłała|wysłać
+wysłałam|wysłać
+wysłałaś|wysłać
+wysłałem|wysłać
+wysłało|wysłać
 wysłucha|wysłuchać
 wysłuchanie|wysłuchać
 wysłuchał|wysłuchać
@@ -28005,6 +28286,13 @@ wyłączyłem|wyłączyć
 wyścigi|wyścig
 wyścigiem|wyścig
 wyścigu|wyścig
+wyśle|wysłać
+wyślemy|wysłać
+wyślesz|wysłać
+wyślij|wysłać
+wyślijcie|wysłać
+wyślą|wysłać
+wyślę|wysłać
 wyśmienite|wyśmienity
 wyśmiewa|wyśmiewać
 wyśmiewają|wyśmiewać
@@ -28227,6 +28515,7 @@ włoskim|włoski
 włosko|włoski
 włosku|włoski
 włoską|włoski
+włoszech|włochy
 włosów|włos
 włożył|włożyć
 włożyłam|włożyć
@@ -28749,7 +29038,6 @@ zajrzę|zajrzeć
 zająca|zając
 zajął|zająć
 zajęci|zajęty
-zajęcia|zajęcie
 zajęciach|zajęcie
 zajęciami|zajęcie
 zajęciem|zajęcie
@@ -28871,8 +29159,9 @@ zakłócają|zakłócać
 zakłócanie|zakłócać
 zakłócenia|zakłócenie
 zakłóceń|zakłócić
+zalana|zalany
+zalane|zalany
 zalanie|zalać
-zalany|zalać
 zalała|zalać
 zaleca|zalecać
 zalecam|zalecać
@@ -28895,6 +29184,7 @@ zależnych|zależny
 zależną|zależny
 zależy|zależeć
 zależą|zależeć
+zaliczenia|zaliczenie
 zaliczki|zaliczka
 zaliczkę|zaliczka
 zaliczona|zaliczyć
@@ -29377,11 +29667,14 @@ zarzutów|zarzut
 zarządcy|zarządca
 zarządców|zarządca
 zarządcą|zarządca
+zarządem|zarząd
+zarządu|zarząd
 zarządzania|zarządzanie
 zarządzaniem|zarządzanie
 zarządzaniu|zarządzanie
 zarządzenia|zarządzenie
 zarządzeniem|zarządzenie
+zarządzie|zarząd
 zasad|zasada
 zasadach|zasada
 zasadami|zasada
@@ -29847,6 +30140,13 @@ zbrodniarzy|zbrodniarz
 zbrodnią|zbrodnia
 zbrodnię|zbrodnia
 zbroje|zbroja
+zbrojna|zbrojny
+zbrojne|zbrojny
+zbrojnego|zbrojny
+zbrojnej|zbrojny
+zbrojnych|zbrojny
+zbrojnym|zbrojny
+zbrojną|zbrojny
 zbroję|zbroja
 zbudowali|zbudować
 zbudowaliśmy|zbudować
@@ -30070,7 +30370,8 @@ zebrali|zebrać
 zebraliśmy|zebrać
 zebrane|zebrać
 zebrani|zebrać
-zebranie|zebrać
+zebrania|zebranie
+zebraniu|zebranie
 zebrano|zebrać
 zebrany|zebrać
 zebranych|zebrać
@@ -30094,6 +30395,7 @@ zejdę|zejść
 zejdź|zejść
 zejścia|zejście
 zejściu|zejście
+zemdleję|zemdleć
 zemsty|zemsta
 zemstą|zemsta
 zemstę|zemsta
@@ -30392,6 +30694,7 @@ zmartwienia|zmartwienie
 zmartwieniem|zmartwienie
 zmartwychwstania|zmartwychwstanie
 zmartwychwstał|zmartwychwstać
+zmarł|umrzeć
 zmarłego|zmarły
 zmarłej|zmarła
 zmarłemu|zmarły
@@ -30554,6 +30857,7 @@ znajdował|znajdować
 znajdowała|znajdować
 znajdowało|znajdować
 znajdowały|znajdować
+znajduje|znajdować
 znajdują|znajdować
 znajdującego|znajdować
 znajdzie|znaleźć
@@ -30865,6 +31169,7 @@ zrzuca|zrzucać
 zrzucają|zrzucać
 zrzucenie|zrzucić
 zrzucił|zrzucić
+zrób|zrobić
 zróbcie|zrobić
 zróbmy|zrobić
 zrównoważonego|zrównoważony
@@ -31334,6 +31639,7 @@ zżera|zżerać
 łączności|łączność
 łączone|łączyć
 łączony|łączyć
+łączy|łączyć
 łączymy|łączyć
 łączył|łączyć
 łączyła|łączyć
@@ -31565,6 +31871,7 @@ zżera|zżerać
 środkowym|środkowy
 środkową|środkowa
 środku|środek
+środków|środek
 środowisk|środowisko
 środowiska|środowisko
 środowiskach|środowisko
@@ -31582,6 +31889,8 @@ zżera|zżerać
 śrubę|śruba
 śródmieścia|śródmieście
 śródmieściu|śródmieście
+świadczenia|świadczenie
+świadczeń|świadczenie
 świadczy|świadczyć
 świadczą|świadczyć
 świadczące|świadczyć
@@ -31714,7 +32023,6 @@ zżera|zżerać
 żadnej|żaden
 żadnemu|żaden
 żadni|żaden
-żadnych|żaden
 żadnym|żaden
 żadnymi|żaden
 żadną|żaden
@@ -31753,6 +32061,9 @@ zżera|zżerać
 żałuję|żałować
 żeber|żebro
 żebra|żebrać
+żebym|żeby
+żebyś|żeby
+żebyśmy|żeby
 żeglarstwa|żeglarstwo
 żeglarzy|żeglarz
 żeglugi|żegluga
@@ -31770,6 +32081,7 @@ zżera|zżerać
 żelazną|żelazny
 żelki|żelka
 żelu|żel
+żenujące|żenujący
 żeruje|żerować
 żerują|żerować
 żeńska|żeński
@@ -31802,14 +32114,6 @@ zżera|zżerać
 życia|życie
 życiem|życie
 życiorysu|życiorys
-życiowa|życiowy
-życiowe|życiowy
-życiowego|życiowy
-życiowej|życiowy
-życiowo|życiowy
-życiowych|życiowy
-życiowym|życiowy
-życiową|życiowy
 życiu|życie
 życzenia|życzenie
 życzeniami|życzenie
@@ -31837,6 +32141,7 @@ zżera|zżerać
 żydowskiej|żydowski
 żydowskim|żydowski
 żydowską|żydowski
+żydzi|żyd
 żydów|żyd
 żyj|żyć
 żyje|żyć
@@ -31889,7 +32194,8 @@ zżera|zżerać
 żądali|żądać
 żądam|żądać
 żądamy|żądać
-żądanie|żądać
+żądania|żądanie
+żądaniem|żądanie
 żądał|żądać
 żądań|żądać
 żłobka|żłobek

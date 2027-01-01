@@ -3,6 +3,10 @@
 #   pl|polskie|niemieckie od najlepszego (bez rodzajnika i „sich”)                 ustala kolejność
 #   bez|nazwy własne pokazywane bez rodzajnika
 #   sich|czasowniki, które w apce mają być pokazywane z „sich”
+#   usun|hasło                                                                     usuwa hasło (także z pl.txt i form)
+#   forma|forma małymi literami|hasło,hasło                                        dopisuje formę odmienioną niemiecką
+#   formapl|forma|lemat polski                                                     dopisuje formę odmienioną polską
+# Nanoszenie bez źródeł: python3 tools/slownik/nanies.py (liczy się ostatni wiersz de| dla hasła).
 # ---------- czasowniki zwrotne ----------
 sich|verabreden,verspäten,beeilen,ausruhen,erholen,bedanken,entschuldigen,beschweren,verlieben,verlaufen,verfahren,erkälten,befinden,bewerben,weigern,irren,kümmern,wundern,schämen,ereignen,auskennen,benehmen,einigen,entscheiden,entschließen,erkundigen,konzentrieren,langweilen,sehnen,umziehen,unterhalten,vertragen,verabschieden,vorstellen,fürchten,anstrengen,aufregen,beruhigen,duschen,rasieren,schminken,anstellen,zurechtfinden,herausstellen,vorbereiten
 # ---------- nazwy własne bez rodzajnika ----------
@@ -773,3 +777,855 @@ de|Flair|n|n||klimat,urok
 de|Junior|n|m|Junioren|junior
 de|zumeist|a|||przeważnie,najczęściej
 de|kosmisch|a|||kosmiczny
+
+# ---------- przegląd haseł o częstości >= 40 i częste słowa, 2027-01-01 ----------
+de|Abschied|n|m|Abschiede|pożegnanie;rozstanie
+de|Abschluss|n|m|Abschlüsse|zakończenie;ukończenie (szkoły),dyplom;zawarcie (umowy)
+de|Anschluss|n|m|Anschlüsse|połączenie,przesiadka;przyłączenie,podłączenie;aneksja
+de|Anwesenheit|n|f||obecność;frekwencja
+de|Abzug|n|m|Abzüge|odliczenie,potrącenie;odbitka;wycofanie;spust
+de|Ahnung|n|f|Ahnungen|pojęcie,orientacja;przeczucie
+de|Alte|n|f|Alten|staruszka,stara;starość
+de|Anliegen|n|n|Anliegen|sprawa,prośba
+de|Aufsatz|n|m|Aufsätze|wypracowanie,esej
+de|Dreck|n|m||brud,błoto;gówno;śmieć
+de|Dunkel|n|n||ciemność,mrok
+de|Durchschnitt|n|m|Durchschnitte|średnia,przeciętna
+de|Deutsch|n|n||język niemiecki,niemiecki
+de|Box|n|f|Boxen|pudełko,skrzynka;głośnik;boks
+de|Bank|n|f|Banken|bank;ławka
+de|Band|n|f|Bands|zespół,kapela,zespół muzyczny;taśma,wstążka;tom
+de|Bearbeitung|n|f|Bearbeitungen|opracowanie,obróbka;edycja
+de|Behinderung|n|f|Behinderungen|niepełnosprawność;utrudnienie
+de|Braut|n|f|Bräute|panna młoda;narzeczona
+de|Bar|n|f|Bars|bar
+de|Großmutter|n|f|Großmütter|babcia,babka
+de|Oma|n|f|Omas|babcia,babunia
+de|Haus|n|n|Häuser|dom;budynek
+de|Schule|n|f|Schulen|szkoła
+de|Einstieg|n|m|Einstiege|wejście,wsiadanie;początek,start
+de|Email|n|n|Emails|e-mail;emalia
+de|Entschuldigung|n|f|Entschuldigungen|przepraszam;przeprosiny;usprawiedliwienie,wymówka
+de|Erfüllung|n|f|Erfüllungen|spełnienie
+de|Erhaltung|n|f|Erhaltungen|utrzymanie,zachowanie;konserwacja
+de|Erhebung|n|f|Erhebungen|ankieta,badanie;pobieranie;wzniesienie
+de|Ernst|n|m||powaga
+de|Fach|n|n|Fächer|przedmiot;dziedzina;przegródka
+de|Fehlen|n|n||brak;nieobecność
+de|Flecken|n|m|Flecken|plama;miasteczko
+de|Forderung|n|f|Forderungen|żądanie,wymaganie;roszczenie
+de|Fresse|n|f|Fressen|gęba,japa
+de|Gehalt|n|n|Gehälter|pensja,wynagrodzenie;zawartość (der Gehalt)
+de|Halle|n|f|Hallen|hala
+de|Innenstadt|n|f|Innenstädte|centrum,śródmieście
+de|Jagd|n|f|Jagden|polowanie
+de|Jahr|n|n|Jahre|rok
+de|Kampf|n|m|Kämpfe|walka,bitwa;bójka
+de|Kanzler|n|m|Kanzler|kanclerz;premier
+de|Kern|n|m|Kerne|jądro,rdzeń;sedno;pestka
+de|Klage|n|f|Klagen|skarga,pozew;narzekanie
+de|Kleine|n|f||mały,mała;maluch
+de|Knast|n|m|Knäste|więzienie,paka
+de|Kohl|n|m||kapusta;bzdury
+de|Konstruktion|n|f|Konstruktionen|konstrukcja,budowa
+de|Kosten|n|p||koszty,koszt
+de|Krankenhaus|n|n|Krankenhäuser|szpital
+de|Lehre|n|f|Lehren|nauka,lekcja;nauczka;praktyka zawodowa;teoria
+de|Leiden|n|n|Leiden|cierpienie;dolegliwość
+de|Leiter|n|f|Leitern|drabina;kierownik,szef (der Leiter)
+de|Leistung|n|f|Leistungen|osiągnięcie,wynik;moc;świadczenie
+de|Leitung|n|f|Leitungen|kierownictwo;przewód,linia
+de|Liebe|n|f|Lieben|miłość
+de|Loch|n|n|Löcher|dziura,jama;nora
+de|Magazin|n|n|Magazine|czasopismo,magazyn
+de|Nase|n|f|Nasen|nos
+de|Orchester|n|n|Orchester|orkiestra
+de|Oder|n|f|Oders|Odra
+de|Ofen|n|m|Öfen|piec,piekarnik
+de|Pack|n|n||paczka,plik;hołota (das Pack)
+de|Packen|n|m|Packen|plik,pakunek
+de|Pass|n|m|Pässe|paszport;przełęcz;podanie (w sporcie)
+de|Plattform|n|f|Plattformen|platforma
+de|Schlange|n|f|Schlangen|wąż;kolejka
+de|Schwanz|n|m|Schwänze|ogon;kutas,penis
+de|Sitzung|n|f|Sitzungen|posiedzenie,zebranie;sesja
+de|Sorge|n|f|Sorgen|zmartwienie,troska;opieka
+de|Spaß|n|m|Späße|zabawa,frajda;żart
+de|Sparkasse|n|f|Sparkassen|kasa oszczędnościowa,bank
+de|Spruch|n|m|Sprüche|powiedzenie,tekst,sentencja;orzeczenie
+de|Tag|n|m|Tage|dzień,doba;tag
+de|Tauchen|n|||nurkowanie
+de|Teilnahme|n|f|Teilnahmen|udział,uczestnictwo;współczucie
+de|Ton|n|m|Töne|dźwięk,ton;odcień;glina
+de|Tour|n|f|Touren|wycieczka,trasa;tura
+de|Uhrzeit|n|f|Uhrzeiten|godzina,pora
+de|Unterhaltung|n|f|Unterhaltungen|rozrywka;rozmowa;utrzymanie
+de|Unterlagen|n|p||dokumenty,materiały
+de|Unterricht|n|m|Unterrichte|lekcje,zajęcia
+de|Urlaub|n|m|Urlaube|urlop,wakacje
+de|Versehen|n|n|Versehen|pomyłka,przeoczenie
+de|Vorstand|n|m|Vorstände|zarząd
+de|Wasser|n|n|Wasser|woda
+de|Wende|n|f|Wenden|przełom,zwrot
+de|West|n|m||zachód
+de|Youtube|n|n||YouTube
+de|Zeug|n|n||rzeczy,graty;bzdury
+de|Zusammenhang|n|m|Zusammenhänge|związek,powiązanie;kontekst
+de|Kohle|n|f|Kohlen|węgiel;kasa,forsa
+de|Typ|n|m|Typen|typ;facet,gość
+de|Hose|n|f|Hosen|spodnie
+de|abkommen|v|||zbaczać;odchodzić od tematu
+de|abnehmen|v|||chudnąć;zdejmować;odbierać (telefon);zmniejszać się
+de|abschließen|v|||ukończyć;zamykać na klucz;zawierać (umowę)
+de|abholen|v|||odbierać,odebrać
+de|anhören|v|||słuchać,wysłuchać;brzmieć
+de|anrufen|v|||dzwonić,zadzwonić;wołać
+de|anscheinend|o|||najwidoczniej,chyba;pozornie
+de|anziehen|v|||zakładać,ubierać;przyciągać
+de|anzeigen|v|||pokazywać,wskazywać;zgłaszać na policję
+de|aufgeben|v|||rezygnować,poddawać się;nadawać (bagaż);zadawać
+de|aufhalten|v|||zatrzymywać;przytrzymać (drzwi);przebywać
+de|aufnehmen|v|||nagrywać,nagrać;przyjmować;podejmować,podjąć
+de|aufstehen|v|||wstawać,wstać;być otwartym
+de|ausgehen|v|||wychodzić,wyjść;kończyć się;zakładać;gasnąć
+de|befreien|v|||uwalniać;zwalniać
+de|beraten|v|||doradzać,radzić;obradować
+de|beschweren|v|||skarżyć się,narzekać
+de|blasen|v|||dmuchać;dąć
+de|bringen|v|||przynosić,przynieść;zawozić,odprowadzać
+de|buchen|v|||rezerwować,zarezerwować;księgować
+de|bäumen|v|||stawać dęba
+de|dich|o|||ciebie,cię;się
+de|dringend|a|||pilny,pilnie
+de|drücken|v|||naciskać,pchać;ściskać
+de|daran|o|||o tym,na tym;przy tym
+de|einsteigen|v|||wsiadać,wsiąść;wchodzić w interes
+de|entschuldigen|v|||przepraszać;usprawiedliwiać
+de|engagieren|v|||angażować;zatrudniać
+de|erden|v|||uziemiać
+de|erledigen|v|||załatwiać,załatwić
+de|erstens|o|||po pierwsze,najpierw
+de|zweitens|o|||po drugie
+de|es gibt|v|||jest,są
+de|fix|o|||szybko;stały
+de|gründen|v|||zakładać,założyć
+de|günstig|a|||korzystny;tani
+de|gespannt|a|||ciekawy,niecierpliwy;napięty
+de|geschlossen|a|||zamknięty
+de|geschätzt|a|||ceniony,szanowany;szacowany
+de|heran|o|||bliżej,proszę bliżej
+de|holen|v|||przynosić,przynieść;pójść po,wziąć
+de|im Griff haben|v|||mieć pod kontrolą,panować nad
+de|jede|o|||każda
+de|knapp|a|||ledwo,niewiele;krótki;skąpy
+de|kündigen|v|||wypowiadać (umowę);zwalniać się
+de|leeren|v|||opróżniać,opróżnić
+de|lösen|v|||rozwiązywać;rozpuszczać;poluzowywać;kupować (bilet)
+de|nachkommen|v|||nadążać;dotrzymywać (obietnicy)
+de|melden|v|||zgłaszać,meldować;odzywać się
+de|am|o|||naj-;na,przy
+de|ihr|o|||wy;jej;ich
+de|gemein|a|||podły,wredny;wspólny
+de|Sau|n|f|Säue|locha,maciora;świnia
+de|Kippe|n|f|Kippen|fajka,pet;wywrotka
+de|blau|a|||niebieski,błękitny;pijany,wstawiony
+de|breit|a|||szeroki,szeroko;najarany,zalany
+de|dicht|o|||gęsty,szczelny;pijany
+de|geil|a|||super,zajebisty;napalony
+de|Beiz|n|f|Beizen|knajpa,restauracja
+de|posten|v|||wrzucić post,publikować;kupować (w Szwajcarii)
+de|schaffen|v|||dawać radę,zdążyć;tworzyć;pracować
+de|abstürzen|v|||spadać,runąć;zawiesić się (o komputerze);upić się
+de|abhängen|v|||zależeć;spędzać czas,bujać się
+de|raus|o|||na zewnątrz,wyjść
+de|abhauen|v|||zwiewać,uciekać;odrąbać
+de|checken|v|||kapować,czaić;sprawdzać
+de|blicken|v|||patrzeć,spoglądać;kapować
+de|schnallen|v|||zapinać;kapować,czaić
+de|pennen|v|||kimać,spać
+de|saufen|v|||chlać;pić (o zwierzętach)
+de|anmachen|v|||włączać;podrywać;zaczepiać
+de|abschleppen|v|||holować;wyrwać,poderwać
+de|versetzen|v|||wystawić do wiatru;przenosić
+de|hammer|o|||czad,odlot
+de|spitze|o|||super,świetnie
+de|passen|v|||pasować;odpowiadać
+de|Mensch|n|m|Menschen|człowiek;kurczę,no wiesz
+de|Anbau|n|m|Anbauten|dobudówka,przybudówka;uprawa
+de|ausrasten|v|||wściec się,stracić panowanie nad sobą
+de|rumliegen|v|||leżeć byle gdzie,walać się
+de|rumsitzen|v|||przesiadywać,siedzieć bezczynnie
+de|rumhängen|v|||obijać się,szwendać się
+de|abfeiern|v|||imprezować na całego;odbierać nadgodziny
+de|vorglühen|v|||rozgrzewać się przed imprezą,robić biforek
+de|verquatschen|v|||zagadać się
+de|abchecken|v|||sprawdzać,obczaić
+de|peilen|v|||kumać,ogarniać;namierzać
+de|raffen|v|||kumać,łapać;zgarniać
+de|ratzen|v|||kimać,spać
+de|mampfen|v|||wcinać,wsuwać
+de|reinhauen|v|||wcinać,zajadać;trzymaj się
+de|abzocken|v|||naciągać,zdzierać kasę
+de|maulen|v|||marudzić,narzekać
+de|anschnauzen|v|||ochrzanić,nakrzyczeć
+de|anmotzen|v|||warczeć na kogoś,ochrzaniać
+de|knutschen|v|||całować się,miziać się
+de|abservieren|v|||spławić,rzucić
+de|vermiesen|v|||psuć,obrzydzać
+de|abregen|v|||wyluzować,ochłonąć
+de|zusammenreißen|v|||wziąć się w garść
+de|aufmuntern|v|||pocieszać,rozweselać
+de|hängen lassen|v|||wystawić do wiatru,zostawić w potrzebie
+de|reinschauen|v|||zajrzeć,wpaść
+de|mitkommen|v|||iść razem,pójść z kimś;nadążać
+de|trampen|v|||jechać autostopem
+de|losfahren|v|||ruszać,wyjeżdżać
+de|verduften|v|||ulotnić się,zmyć się
+de|latschen|v|||człapać,łazić
+de|abmelden|v|||wymeldować;wypisać się
+de|carven|v|||jeździć na krawędziach
+de|stummschalten|v|||wyciszyć
+de|rangehen|v|||odbierać telefon;brać się do rzeczy
+de|umkippen|v|||przewrócić się;zemdleć
+de|verpennen|v|||zaspać;przespać
+de|vermasseln|v|||zawalić,spartaczyć
+de|mitkriegen|v|||zauważyć,załapać
+de|rauskriegen|v|||dowiedzieć się,rozgryźć
+de|abkönnen|v|||znosić,trawić
+de|leiden können|v|||lubić,znosić
+de|draufhaben|v|||mieć w małym palcu,umieć
+de|spendieren|v|||postawić,zafundować
+de|vorstrecken|v|||pożyczyć z góry,założyć (pieniądze)
+de|prosten|v|||wznosić toast
+de|krankfeiern|v|||symulować chorobę,być na lewym zwolnieniu
+de|berichten|v|||relacjonować,informować,donosić
+de|lauten|v|||brzmieć
+de|betragen|v|||wynosić
+de|hervorheben|v|||podkreślać,wyróżniać
+de|hinzufügen|v|||dodawać,dołączać
+de|hinzukommen|v|||dochodzić,dołączać
+de|verstärken|v|||wzmacniać,nasilać
+de|betonen|v|||podkreślać,akcentować
+de|Bock haben|v|||mieć ochotę
+de|auf den Keks gehen|v|||działać na nerwy,wkurzać
+de|Stress machen|v|||robić problemy,czepiać się
+de|Nummer ziehen|v|||pobrać numerek
+de|verpeilt|a|||roztrzepany,nieogarnięty
+de|beschwipst|a|||podchmielony,wstawiony
+de|angetrunken|a|||podpity
+de|verknallt|a|||zabujany,zadurzony
+de|verschossen|a|||zabujany;wyblakły
+de|mega|a|||mega,super
+de|nice|a|||fajny,super
+de|wurscht|a|||obojętne,wszystko jedno
+de|bescheuert|a|||głupi,walnięty
+de|behämmert|a|||stuknięty,głupi
+de|öde|a|||nudny,drętwy
+de|lahm|a|||ślamazarny,drętwy;kulawy
+de|platt|a|||płaski;padnięty,wykończony
+de|fix und fertig|a|||wykończony,padnięty
+de|schlapp|a|||bez sił,oklapnięty
+de|gammelig|a|||nieświeży,zapuszczony
+de|blamabel|a|||żenujący,kompromitujący
+de|cringe|a|||żenujący,krindżowy
+de|kleinlich|a|||małostkowy,drobiazgowy
+de|spendabel|a|||hojny
+de|eingeschnappt|a|||obrażony
+de|beleidigt|a|||obrażony,urażony
+de|angepisst|a|||wkurzony
+de|stinksauer|a|||wściekły
+de|gut drauf|a|||w dobrym humorze
+de|schlecht drauf|a|||w złym humorze
+de|durch den Wind|a|||rozkojarzony,rozbity
+de|verkatert|a|||skacowany,na kacu
+de|hibbelig|a|||niecierpliwy,nerwowy
+de|aufgedreht|a|||nakręcony,pobudzony
+de|halbwegs|a|||jako tako,w miarę
+de|ganz schön|a|||całkiem,nieźle
+de|geblitzt|a|||złapany przez fotoradar
+de|selbstverliebt|a|||zakochany w sobie
+de|genannt|a|||zwany,wymieniony
+de|betroffen|a|||dotknięty,poszkodowany;poruszony
+de|bestehend|a|||istniejący,obecny
+de|stehend|a|||stojący
+de|liegend|a|||leżący
+de|fehlend|a|||brakujący
+de|geplant|a|||planowany
+de|kommend|a|||nadchodzący,przyszły
+de|bedingt|a|||warunkowy,częściowo
+de|weitgehend|a|||w dużej mierze,daleko idący
+de|dementsprechend|a|||odpowiednio,w związku z tym
+de|gar|o|||wcale,zupełnie;aż,nawet
+de|selber|o|||sam,osobiście
+de|hinzu|o|||do tego,ponadto
+de|dahin|o|||tam,do tego miejsca
+de|hervor|o|||naprzód,na wierzch
+de|hierbei|o|||przy tym
+de|hierfür|o|||na to,do tego
+de|wonach|o|||po czym,według czego
+de|derart|o|||tak bardzo,w taki sposób
+de|auseinander|o|||osobno,od siebie
+de|aufeinander|o|||jeden na drugim,na siebie nawzajem
+de|unterhalb|o|||poniżej,pod
+de|zurecht|o|||słusznie
+de|drüber|o|||nad tym,o tym
+de|fürs|o|||dla,za,na
+de|durchs|o|||przez
+de|vorm|o|||przed
+de|übers|o|||przez,o,nad
+de|wieviel|o|||ile
+de|zuviel|o|||za dużo
+de|irgend|o|||jakkolwiek,jakoś
+de|selben|o|||tym samym,ten sam
+de|keinerlei|o|||żadnych,jakichkolwiek nie
+de|diejenigen|o|||ci,te (którzy)
+de|derjenige|o|||ten (który)
+de|voneinander|o|||od siebie
+de|oftmals|o|||często,nierzadko
+de|grösstenteils|o|||w większości
+de|größtenteils|o|||w większości
+de|nem|o|||jakimś,jednemu (potocznie: einem)
+de|nen|o|||jakiegoś,jeden (potocznie: einen)
+de|z. B|o|||na przykład,np
+de|d. h|o|||to znaczy,czyli
+de|u. a|o|||między innymi,m.in.
+de|ca|o|||około,circa
+de|vgl|o|||porównaj,por
+de|etc|o|||i tak dalej
+de|usw|o|||i tak dalej,itd
+de|bzw|o|||albo,względnie
+de|ggf|o|||ewentualnie
+de|evtl|o|||ewentualnie
+de|inkl|o|||włącznie
+de|zb|o|||na przykład
+de|wow|o|||wow,ale super
+de|sorry|o|||przepraszam,sorki
+de|naja|o|||no cóż
+de|na klar|o|||no jasne,pewnie
+de|achso|o|||aha
+de|jein|o|||i tak, i nie
+de|ne|o|||nie;co nie?
+de|gell|o|||prawda?,co nie?
+de|verflixt|o|||kurczę,do licha
+de|ups|o|||ups
+de|juhu|o|||hurra
+de|grüezi|o|||dzień dobry (w Szwajcarii)
+de|merci|o|||dzięki
+de|tschüssi|o|||pa,papa
+de|moin|o|||cześć,siema
+de|hi|o|||cześć,hej
+de|hey|o|||hej
+de|äh|o|||yyy,eee
+de|hm|o|||hmm
+de|Absacker|n|m|Absacker|strzemienny,drink na koniec wieczoru
+de|Fluppe|n|f|Fluppen|fajka,szlug
+de|Abzocke|n|f||zdzierstwo,naciąganie
+de|Schnickschnack|n|m||bajery,zbędne dodatki
+de|Krimskrams|n|m||szpargały,drobiazgi
+de|Fummel|n|m|Fummel|ciuch,łaszek
+de|Latschen|n|m|Latschen|kapeć,rozchodzony but
+de|Treter|n|m|Treter|but,trep
+de|Hoodie|n|m|Hoodies|bluza z kapturem
+de|Tussi|n|f|Tussis|laska,paniusia
+de|Digga|n|m||ziom,stary
+de|Dussel|n|m|Dussel|gamoń,gapa
+de|Nervensäge|n|f|Nervensägen|upierdliwiec,zawracacz głowy
+de|Spaßbremse|n|f|Spaßbremsen|smutas,sztywniak
+de|Angeber|n|m|Angeber|szpaner,przechwalacz
+de|Schleimer|n|m|Schleimer|lizus,wazeliniarz
+de|Labertasche|n|f|Labertaschen|gaduła
+de|Quasselstrippe|n|f|Quasselstrippen|gaduła,papla
+de|Morgenmuffel|n|m|Morgenmuffel|ktoś marudny z rana
+de|Stubenhocker|n|m|Stubenhocker|domator,piecuch
+de|Couchpotato|n|f|Couchpotatos|kanapowiec,leń kanapowy
+de|Draufgänger|n|m|Draufgänger|ryzykant,chojrak
+de|Untermiete|n|f||podnajem
+de|Untermieter|n|m|Untermieter|podnajemca,sublokator
+de|Putzlappen|n|m|Putzlappen|ścierka,szmata do sprzątania
+de|Mehrfachstecker|n|m|Mehrfachstecker|rozgałęźnik,listwa
+de|Altglas|n|n||szkło do recyklingu
+de|Pfandflasche|n|f|Pfandflaschen|butelka zwrotna
+de|Einwohnerkontrolle|n|f|Einwohnerkontrollen|biuro meldunkowe (w Szwajcarii)
+de|Einwohnermeldeamt|n|n|Einwohnermeldeämter|urząd meldunkowy
+de|Haftpflicht|n|f||ubezpieczenie OC
+de|Tutorium|n|n|Tutorien|zajęcia z tutorem,ćwiczenia
+de|Semesterferien|n|p||przerwa semestralna,ferie
+de|Kommilitonin|n|f|Kommilitoninnen|koleżanka ze studiów
+de|Einschreibung|n|f|Einschreibungen|zapis na studia,immatrykulacja
+de|Credits|n|p||punkty ECTS
+de|Leistungsnachweis|n|m|Leistungsnachweise|zaliczenie,potwierdzenie wyników
+de|Nebenjob|n|m|Nebenjobs|dorywcza praca
+de|Werkstudent|n|m|Werkstudenten|student pracujący
+de|Fachschaft|n|f|Fachschaften|samorząd studencki kierunku
+de|Learning Agreement|n|n|Learning Agreements|porozumienie o programie studiów
+de|Bergbahn|n|f|Bergbahnen|kolejka górska
+de|Firn|n|m||firn,stary śnieg
+de|Lawinengefahr|n|f||zagrożenie lawinowe
+de|Glatteis|n|n||gołoledź
+de|Schneeketten|n|p||łańcuchy śniegowe
+de|Après-Ski|n|n||zabawa po nartach,après-ski
+de|Skiverleih|n|m|Skiverleihe|wypożyczalnia nart
+de|Anfängerhügel|n|m|Anfängerhügel|ośla łączka
+de|Fahrzeugschein|n|m|Fahrzeugscheine|dowód rejestracyjny
+de|Motorhaube|n|f|Motorhauben|maska samochodu
+de|Kühlerhaube|n|f|Kühlerhauben|maska samochodu
+de|Sommerreifen|n|m|Sommerreifen|opona letnia
+de|Ölstand|n|m||poziom oleju
+de|Gangschaltung|n|f|Gangschaltungen|skrzynia biegów,przerzutka
+de|Seitenspiegel|n|m|Seitenspiegel|lusterko boczne
+de|Pannendienst|n|m|Pannendienste|pomoc drogowa
+de|Abschleppwagen|n|m|Abschleppwagen|laweta,holownik
+de|Parkschein|n|m|Parkscheine|bilet parkingowy
+de|Parkscheibe|n|f|Parkscheiben|tarcza parkingowa
+de|Strafzettel|n|m|Strafzettel|mandat
+de|Autobahnraststätte|n|f|Autobahnraststätten|miejsce obsługi podróżnych przy autostradzie
+de|Raststätte|n|f|Raststätten|zajazd przy autostradzie,MOP
+de|Prepaid|n|n||telefon na kartę
+de|Simkarte|n|f|Simkarten|karta SIM
+de|Flatrate|n|f|Flatrates|abonament bez limitu
+de|Flugmodus|n|m||tryb samolotowy
+de|Mailbox|n|f|Mailboxen|poczta głosowa
+de|Bildschirmfoto|n|n|Bildschirmfotos|zrzut ekranu
+de|Screenshot|n|m|Screenshots|zrzut ekranu
+de|Halsweh|n|n||ból gardła
+de|Kopfweh|n|n||ból głowy
+de|Bauchweh|n|n||ból brzucha
+de|Hausarzt|n|m|Hausärzte|lekarz rodzinny
+de|Krankmeldung|n|f|Krankmeldungen|zgłoszenie choroby,zwolnienie lekarskie
+de|Heuschnupfen|n|m||katar sienny
+de|Mückenstich|n|m|Mückenstiche|ukąszenie komara
+de|Brotzeit|n|f|Brotzeiten|przekąska,drugie śniadanie
+de|Zvieri|n|n|Zvieri|podwieczorek (w Szwajcarii)
+de|Zmittag|n|n|Zmittag|obiad (w Szwajcarii)
+de|Znacht|n|n|Znacht|kolacja (w Szwajcarii)
+de|Apéro|n|m|Apéros|aperitif,poczęstunek przed posiłkiem
+de|Rüebli|n|n|Rüebli|marchewka (w Szwajcarii)
+de|Poulet|n|n|Poulets|kurczak (w Szwajcarii)
+de|Glace|n|f|Glacen|lody (w Szwajcarii)
+de|Natel|n|n|Natels|komórka (w Szwajcarii)
+de|Töff|n|m|Töffs|motor (w Szwajcarii)
+de|Büez|n|f||robota,praca (w Szwajcarii)
+de|Raclette|n|n|Raclettes|raclette
+de|Weggli|n|n|Weggli|bułeczka (w Szwajcarii)
+de|Müesli|n|n|Müesli|musli
+de|Doggybag|n|f|Doggybags|pojemnik na resztki na wynos
+de|Sackerl|n|n|Sackerl|torebka,reklamówka (w Austrii)
+de|Gönnung|n|f|Gönnungen|przyjemność dla siebie,nagroda dla siebie
+de|Feierlaune|n|f||imprezowy nastrój
+de|Kohldampf|n|m||wilczy głód
+de|Heißhunger|n|m||wilczy apetyt,zachcianka
+de|Schiss|n|m||pietra,strach
+de|Muffensausen|n|n||pietra,cykor
+de|Betroffene|n|m|Betroffenen|poszkodowany,osoba dotknięta
+de|Angehörige|n|m|Angehörigen|członek rodziny,bliski;członek
+de|Beamte|n|m|Beamten|urzędnik
+de|Migrant|n|m|Migranten|imigrant,migrant
+de|Homepage|n|f|Homepages|strona główna,strona internetowa
+de|News|n|p||wiadomości,newsy
+de|Business|n|n||biznes
+de|Content|n|m||treść,zawartość
+de|Support|n|m||wsparcie,pomoc techniczna
+de|Team|n|n|Teams|drużyna,zespół
+sich|verquatschen,zusammenreißen
+# usunięte: śmieci, formy udające hasła, imiona i nazwy w miejscu zwykłych słów
+usun|AM
+usun|Abenteuer-
+usun|Abitur-
+usun|Alle
+usun|Anti-Drogen
+usun|De
+usun|Des
+usun|Drin-Golf
+usun|E-
+usun|EH
+usun|Einladen
+usun|Ferner
+usun|Frei
+usun|Füllen
+usun|Girl
+usun|Gründe
+usun|Götter
+usun|Güter
+usun|Hände hoch
+usun|Horst
+usun|Ice
+usun|Ich suche einen Menschen
+usun|Kaufen
+usun|Kinder
+usun|Kindes
+usun|Klaus
+usun|Kleider
+usun|Kriegen
+usun|Kranken
+usun|Landes
+usun|Lebens
+usun|Lege-
+usun|Lehren
+usun|Ketten
+usun|Lieben
+usun|Line
+usun|Male
+usun|Marken
+usun|Monat-Jubiläum
+usun|My
+usun|Neustadt
+usun|Or
+usun|Pur
+usun|Reich -s-
+usun|Roter
+usun|Schmidt
+usun|Schlecht-
+usun|Schulen
+usun|Spitzen
+usun|Stärken
+usun|Studenten
+usun|Studien
+usun|Strafen
+usun|TV -
+usun|Tragen
+usun|Unter
+usun|Verbinden
+usun|Wagner
+usun|Weinen
+usun|Wenden
+usun|Worte
+usun|Zentral
+usun|Zigaretten
+usun|bestimmt Artikel
+usun|betrieben
+usun|am wenig
+usun|an Haus liegen
+usun|auf der neu Stand bringen
+usun|auf in Rente
+usun|bemühen sein
+usun|de-
+usun|do
+usun|du sein
+usun|en
+usun|es gehen
+usun|etwas ansprechen
+usun|etwas zur Diskussion stellen
+usun|gern lieb haben
+usun|gern schwimmen wandern
+usun|ich haben dich
+usun|in prüfen
+usun|in die Arm nehmen
+usun|ist
+usun|kochen Wasser
+usun|mehr bringen
+usun|mi
+usun|mit arbeiten
+usun|werden sein
+usun|anbraten bis alles glasig sein
+usun|päpsticher als der Papst sein
+usun|Deep
+usun|Lasern
+usun|Netze
+usun|Raben
+usun|Putzig
+usun|Wu
+usun|Ui
+usun|Isch
+usun|Braune
+usun|Kauen
+usun|päpsticher als der Papst sein
+usun|student
+# formy odmienione, których brakowało
+forma|berichtet|berichten
+forma|berichtete|berichten
+forma|lautet|lauten
+forma|lautete|lauten
+forma|beträgt|betragen
+forma|betrug|Betrug,betragen
+forma|verstärkt|verstärken
+forma|betont|betonen
+forma|geklärt|klären
+forma|besondere|besonderer
+forma|besonderen|besonderer
+forma|besonderes|besonderer
+forma|besonderem|besonderer
+forma|genannte|genannt
+forma|genannten|genannt
+forma|betroffene|Betroffene,betroffen
+forma|betroffenen|Betroffene,betroffen
+forma|bestehende|bestehend
+forma|bestehenden|bestehend
+forma|kommenden|kommend
+forma|kommende|kommend
+forma|stehenden|stehend
+forma|liegenden|liegend
+forma|fehlende|fehlend
+forma|geplante|geplant
+forma|geplanten|geplant
+forma|oberen|obere
+forma|mittleren|mittlere
+forma|angehörigen|Angehörige,angehören
+forma|migranten|Migrant
+forma|beamten|Beamte
+forma|geleistet|leisten
+forma|hiess|heißen
+forma|heisse|heiß
+forma|gehts|gehen
+forma|gibts|geben
+forma|habs|haben
+forma|würd|werden
+forma|liessen|lassen
+forma|schiesst|schießen
+forma|massnahmen|Maßnahme
+forma|füsse|Fuß
+forma|fuer|für
+forma|weisser|weiß
+forma|grüsse|Gruß
+forma|scheiss|Scheiße
+forma|deutschlands|Deutschland
+forma|österreichs|Österreich
+forma|europas|Europa
+forma|gründe|Grund
+forma|götter|Gott
+forma|güter|Gut
+forma|kinder|Kind
+forma|kindes|Kind
+forma|kleider|Kleid
+forma|marken|Marke
+forma|worte|Wort
+forma|netze|Netz
+forma|raben|Rabe
+forma|unterlagen|Unterlagen
+de|mehrfach|a|||wielokrotny,wielokrotnie;kilkakrotnie
+de|vorwiegend|o|||przeważnie,głównie
+de|nee|o|||nie
+de|ums|o|||o,wokół
+de|eh|o|||i tak,tak czy siak
+de|sogenannt|a|||tak zwany
+de|Breslau|n|||Wrocław
+de|Katowice|n|||Katowice
+de|Weißrussland|n|||Białoruś
+de|Twitter|n|||Twitter
+de|meisten|o|||najwięcej;większość
+forma|geklärt|klären
+forma|geleistet|leisten
+pl|Jork|York
+pl|media|Medien
+pl|Twitter|Twitter
+pl|pobliże|Nähe
+pl|obręb|Bereich
+pl|największy|groß
+pl|najwyższy|hoch
+pl|większy|groß
+pl|miło|nett,angenehm
+pl|sprzed|vor
+pl|zamian|stattdessen
+pl|dzieciak|Kind,Gör
+pl|ekipa|Team,Clique,Truppe
+pl|oto|hier
+pl|tzw|sogenannt
+pl|itp|usw
+pl|względem|hinsichtlich,gegenüber
+pl|póki|solange,bis
+pl|powyżej|oben
+pl|najwięcej|meisten
+pl|szczególności|insbesondere
+pl|poszczególny|einzeln
+pl|czynienia|tun
+pl|gimnazjum|Gymnasium
+pl|najwyżej|höchstens
+pl|btw|übrigens
+pl|przewodniczący|Vorsitzende
+pl|kurde|Mist,verdammt
+pl|pełno|voll
+pl|przeciwnie|Gegenteil,umgekehrt
+pl|biało|weiß
+pl|czarno|schwarz
+pl|nowo|neu
+pl|żywo|lebhaft
+pl|pewno|bestimmt,sicher
+pl|ostro|scharf
+pl|indziej|anders,woanders
+pl|spośród|unter,aus
+# polskie formy odmienione
+formapl|podoba|podobać się
+formapl|podobało|podobać się
+formapl|znajduje|znajdować
+formapl|miałem|mieć
+formapl|miła|miły
+formapl|myśli|myśl
+formapl|myślisz|myśleć
+formapl|myślicie|myśleć
+formapl|ramach|rama
+formapl|drugą|drugi
+formapl|środków|środek
+formapl|roboty|robota
+formapl|podróży|podróż
+formapl|zmarł|umrzeć
+formapl|jedyną|jedyny
+formapl|łączy|łączyć
+formapl|odpowiedzialności|odpowiedzialność
+formapl|ukrainie|ukraina
+formapl|ukrainy|ukraina
+formapl|danej|dany
+formapl|zrób|zrobić
+formapl|warszawie|warszawa
+formapl|warszawy|warszawa
+formapl|krakowie|kraków
+formapl|krakowa|kraków
+formapl|londynie|londyn
+formapl|londynu|londyn
+formapl|berlinie|berlin
+formapl|wrocławiu|wrocław
+formapl|katowicach|katowice
+formapl|moskwie|moskwa
+formapl|paryżu|paryż
+formapl|jorku|jork
+formapl|rzymu|rzym
+formapl|niemczech|niemcy
+formapl|niemców|niemiec
+formapl|polsce|polska
+formapl|polskę|polska
+formapl|polaków|polak
+formapl|polacy|polak
+formapl|rosji|rosja
+formapl|rosjanie|rosjanin
+formapl|francji|francja
+formapl|hiszpanii|hiszpania
+formapl|japonii|japonia
+formapl|azji|azja
+formapl|afryki|afryka
+formapl|afryce|afryka
+formapl|ameryce|ameryka
+formapl|amerykanie|amerykanin
+formapl|brytanii|brytania
+formapl|anglii|anglia
+formapl|australii|australia
+formapl|syrii|syria
+formapl|grecji|grecja
+formapl|brazylii|brazylia
+formapl|szwecji|szwecja
+formapl|białorusi|białoruś
+formapl|chinach|chiny
+formapl|chin|chiny
+formapl|holandii|holandia
+formapl|włoszech|włochy
+formapl|turcji|turcja
+formapl|korei|korea
+formapl|izraela|izrael
+formapl|iraku|irak
+formapl|meksyku|meksyk
+formapl|żydzi|żyd
+formapl|dzieciaki|dzieciak
+formapl|poglądów|pogląd
+formapl|mediach|media
+formapl|mediów|media
+formapl|twitterze|twitter
+formapl|facebooku|facebook
+formapl|obecności|obecność
+formapl|obrębie|obręb
+formapl|pobliżu|pobliże
+formapl|powstała|powstać
+formapl|powstały|powstać
+formapl|dowiedziałem|dowiedzieć się
+formapl|przewodniczącego|przewodniczący
+formapl|większej|większy
+formapl|lepszych|lepszy
+formapl|największa|największy
+formapl|największe|największy
+formapl|największą|największy
+formapl|największych|największy
+formapl|największym|największy
+formapl|najwyższej|najwyższy
+formapl|najwyższego|najwyższy
+formapl|najwyższym|najwyższy
+formapl|przyda|przydać się
+formapl|różni|różny
+formapl|obecną|obecny
+formapl|niewielkie|niewielki
+formapl|niesamowite|niesamowity
+formapl|nielegalne|nielegalny
+formapl|nieważne|nieważny
+formapl|głupia|głupi
+formapl|kota|kot
+formapl|metra|metr
+formapl|gościa|gość
+formapl|chęci|chęć
+formapl|kadry|kadra
+formapl|wieści|wieść
+formapl|rany|rana
+formapl|seksu|seks
+formapl|telefonie|telefon
+formapl|posty|post
+formapl|linki|link
+formapl|ekipy|ekipa
+formapl|wybrzeża|wybrzeże
+formapl|jezu|jezus
+formapl|jezusa|jezus
+formapl|chrystusa|chrystus
+formapl|gdybym|gdyby
+formapl|gdybyś|gdyby
+formapl|żebym|żeby
+formapl|żebyś|żeby
+formapl|żebyśmy|żeby
+formapl|byśmy|by
+formapl|byś|by
+formapl|jakbym|jakby
+formapl|jakbyś|jakby
+formapl|twittera|twitter
+formapl|adama|adam
+pl|tył|Rückseite,Rücken
+pl|emisja|Sendung,Ausstrahlung
+pl|sekcja|Abteilung
+pl|obsługa|Service
+pl|igrzyska|Olympiade,Spiel
+pl|populacja|Bevölkerung
+pl|wydział|Fakultät,Abteilung
+pl|wyborczy|Wahl
+pl|użytek|Gebrauch,Nutzung
+pl|zbrojny|bewaffnet
+pl|działacz|Aktivist,Funktionär
+pl|opublikować|veröffentlichen
+pl|postanowić|beschließen,entscheiden
+pl|wysłać|schicken,senden
+pl|generalny|allgemein,generell
+pl|bywać|vorkommen
+pl|poszczególne|einzeln
+formapl|tyłu|tył
+formapl|emisji|emisja
+formapl|sekcji|sekcja
+formapl|obsługi|obsługa
+formapl|igrzysk|igrzyska
+formapl|populacji|populacja
+formapl|wydziału|wydział
+formapl|wyborcza|wyborczy
+formapl|wyborczej|wyborczy
+formapl|użytku|użytek
+formapl|zbrojnych|zbrojny
+formapl|działacze|działacz
+formapl|opublikował|opublikować
+formapl|postanowił|postanowić
+formapl|wysłał|wysłać
+formapl|generalnego|generalny
+formapl|bywa|bywać
+
+de|ausgewählt|a|||wybrany
+de|leid|a|||przykro
+de|Rangliste|n|f|Ranglisten|ranking
+pl|wybrany|ausgewählt
+pl|ranking|Rangliste
+pl|przykro|leid
+formapl|wybrane|wybrany
+formapl|rankingu|ranking
+forma|ist|sein
+forma|des|der
+forma|größte|groß
+forma|größten|groß
+forma|größer|groß
+forma|höchste|hoch
+forma|höchsten|hoch
+pl|poznawać|kennenlernen,erkennen
+pl|centralny|zentral
+pl|maturalny|Abitur
+pl|lodowy|eisig,Eis
+pl|nauczanie|Lehre,Unterricht
+pl|płacz|weinen
+pl|kupowanie|kaufen,Einkauf
+pl|konstrukcyjny|konstruktiv
+pl|zbliżony|ähnlich,annähernd
+pl|dobowy|täglich

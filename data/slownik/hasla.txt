@@ -9,7 +9,6 @@ ABS|n|n||47|ABS=Antiblockiersystem
 ACE-Hemmer|n|m|=|28|IKA,inhibitory konwertazy angiotensyny
 AG|n|f|=|48|SA
 AIDS|n|||39|AIDS
-AM|n|||65|opiekun klienta
 ASCII|n|m||27|ASCII
 ASP|n|||31|ASF,APŚ
 ASR|n|||26|ASR
@@ -171,7 +170,6 @@ Abendstern|n|m||24|Gwiazda Wieczorna,Wieczernica
 Abendzeit|n|f|Abendzeiten|20|wieczór,pora wieczorowa
 Abendzug|n|m|Abendzüge|13|pociąg wieczorny
 Abenteuer|n|n|=|44|przygoda;miłostka
-Abenteuer-|n|||44|awanturniczy
 Abenteuertum|n|n||0|awanturnictwo
 Abenteurer|n|m|=|33|awanturnik,poszukiwacz przygód
 Abenteurerin|n|f|Abenteurerinnen|22|poszukiwaczka przygód
@@ -243,7 +241,6 @@ Abiogenese|n|f||11|abiogeneza
 Abiogenesis|n|f||0|abiogeneza,samorództwo
 Abiologie|n|f||0|abiologia
 Abitur|n|n|Abiture|42|matura,egzamin dojrzałości;świadectwo dojrzałości
-Abitur-|n|||42|maturalny
 Abiturient|n|m|Abiturienten|27|maturzysta,abiturient
 Abiturientenball|n|m|Abiturientenbälle|0|studniówka
 Abiturientin|n|f|Abiturientinnen|22|maturzystka,abiturientka
@@ -312,6 +309,7 @@ Abrogation|n|f|Abrogationen|16|abrogacja
 Abruzzen|n|p||26|Abruzja
 Abruzzese|n|||0|Abruzyjczyk
 Abruzzesin|n|||0|Abruzyjka
+Absacker|n|m|=|24|strzemienny,drink na koniec wieczoru
 Absage|n|f|Absagen|38|odmowa=Ablehnung
 Absatz|n|m|Absätze|44|akapit;zbyt;obcas;podest
 Absatzwirtschaft|n|f|Absatzwirtschaften|22|marketing=Marketing
@@ -324,11 +322,12 @@ Abscheu|n|m||31|obrzydzenie,wstręt,odraza,awersja=Abneigung,Aversion
 Abscheulichkeit|n|f|Abscheulichkeiten|22|obrzydliwość
 Abschiebehaft|n|f||27|detencja
 Abschiebung|n|f|Abschiebungen|38|deportacja
-Abschied|n|m|Abschiede|43|pożegnanie,abszytowy=Verabschiedung
+Abschied|n|m|Abschiede|43|pożegnanie=Verabschiedung;rozstanie
 Abschieds-|n|||28|pożegnalny
 Abschleppdienst|n|m|Abschleppdienste|26|pomoc drogowa
 Abschleppseil|n|n|Abschleppseile|17|lina holownicza
-Abschluss|n|m|Abschlüsse|48|koda
+Abschleppwagen|n|m|=|26|laweta,holownik
+Abschluss|n|m|Abschlüsse|48|zakończenie;ukończenie (szkoły),dyplom;zawarcie (umowy)
 Abschmack|n|m||0|niesmak,absmak,abszmak
 Abschnitt|n|m|Abschnitte|45|odcinek,faza=Phase,Segment
 Abschreckung|n|f|Abschreckungen|33|zastraszanie,odstraszanie
@@ -408,7 +407,8 @@ Abyssalregion|n|f||0|abisal,abysal,strefa abisalna
 Abzeichen|n|n|=|35|odznaka
 Abzeichnung|n|f|Abzeichnungen|14|odznaka
 Abziehstein|n|m|Abziehsteine|0|osełka
-Abzug|n|m|Abzüge|40|spust
+Abzocke|n|f||33|zdzierstwo,naciąganie
+Abzug|n|m|Abzüge|40|odliczenie,potrącenie;odbitka;wycofanie;spust
 Abzweig|n|m|Abzweige|30|odgałęzienie
 Abzweigung|n|f|Abzweigungen|32|odgałęzienie,odnoga,rozwidlenie,rozgałęzienie=Verzweigung,Gabelung,Abbiegung
 Abänderung|n|f|Abänderungen|27|zmiana=Änderung,Veränderung;klimakterium
@@ -805,7 +805,7 @@ Ahmadiyya|n|f||29|ahmadijja
 Ahmednagar|n|n||0|Ahmadnagar
 Ahn|n|m|Ahnen|28|przodek,przodkowie;dziadek
 Ahnentafel|n|f|Ahnentafeln|22|rodowód
-Ahnung|n|f|Ahnungen|50|idea;przeczucie=Vorahnung,Vorgefühl
+Ahnung|n|f|Ahnungen|50|pojęcie,orientacja;przeczucie=Vorahnung,Vorgefühl
 Ahnungslosigkeit|n|f||29|nieświadomość=Unwissenheit,Unkenntnis
 Ahorn|n|m|Ahorne|32|klon
 Ahornsirup|n|m|Ahornsirupe|27|syrop klonowy
@@ -1077,7 +1077,6 @@ Alkoven|n|m|=|25|alkowa
 Allah|n|m||38|Allah,Allach
 Allasch|n|m|Allasche|0|alasz
 Allativ|n|m|Allative|12|allativus
-Alle|n|||62|Łyna
 Allee|n|f|Alleen|38|aleja
 Allegorese|n|f|Allegoresen|14|alegoreza
 Allegorie|n|f|Allegorien|29|alegoria
@@ -1173,7 +1172,7 @@ Altar|n|m|Altäre|39|ołtarz
 Altarraum|n|m|Altarräume|28|prezbiterium
 Altarretabel|n|n|=|12|nastawa ołtarzowa
 Altbischof|n|m|Altbischöfe|19|biskup senior
-Alte|n|f||52|stara;baba;wiek;stary,starość
+Alte|n|f|Alten|52|staruszka,stara;starość
 Altenglisch|n|n||19|Język staroangielski
 Altenheim|n|n|Altenheime|33|dom starców=Altersheim,Seniorenheim
 Altenstift|n|m|Altenstifte|0|dom starców
@@ -1192,6 +1191,7 @@ Altertum|n|n|Altertümer|31|starożytność,antyk
 Altertumskunde|n|m|Altertumskunden|28|archeologia=Archäologie
 Altfranzösisch|n|m||16|starofrancuski
 Altfranzösische|n|f|Altfranzösischen|19|starofrancuski
+Altglas|n|n||25|szkło do recyklingu
 Altgläubige|n|m|Altgläubigen|16|staroobrzędowiec
 Altgriechisch|n|m||26|starogrecki
 Althochdeutsch|n|n||24|język staro-wysoko-niemiecki,staro-wysoko-niemiecki
@@ -1447,7 +1447,7 @@ Anathema|n|n|Anathemen|22|anatema=Kirchenbann
 Anatol|n|||26|Anatol
 Anatom|n|m|Anatomen|26|anatom
 Anatomie|n|f|Anatomien|37|anatomia
-Anbau|n|m||40|dobudówka,aneks,przybudówka;uprawa;dobudowa
+Anbau|n|m|Anbauten|40|dobudówka,przybudówka;uprawa
 Anbeter|n|m|=|21|czciciel
 Anbetung|n|f|Anbetungen|32|adoracja,uwielbienie
 Anbieter|n|m|=|44|dostawca,oferent=Lieferant
@@ -1513,13 +1513,16 @@ Anforderung|n|f|Anforderungen|35|zapotrzebowanie=Bedarf;wymagania
 Anfrage|n|f|Anfragen|44|pytanie,interpelacja=Frage
 Anfälligkeit|n|f|Anfälligkeiten|29|wrażliwość,podatność
 Anfänger|n|m|=|40|początkujący
+Anfängerhügel|n|m|=|0|ośla łączka
 Anführer|n|m|=|40|przywódca,wódz=Führer,Häuptling;lider
 Anführungsstrich|n|m|Anführungsstriche|0|cudzysłów=Anführungszeichen
 Anführungszeichen|n|n|=|31|cudzysłów=Anführungsstrich
 Angabe|n|f|Angaben|42|podanie,kwalifikator;deklaracja
 Angara|n|f||21|Angara
 Angarsk|n|n||0|Angarsk
+Angeber|n|m|=|29|szpaner,przechwalacz
 Angebot|n|n|Angebote|49|oferta
+Angehörige|n|m|Angehörigen|41|członek rodziny,bliski;członek
 Angeklagte|n|m||38|oskarżony,podsądny
 Angel|n|f|Angeln|39|wędka=Angelrute
 Angela|n|||44|Aniela
@@ -1617,7 +1620,7 @@ Anlauf|n|m|Anläufe|37|rozbieg
 Anlaut|n|m|Anlaute|21|nagłos
 Anleihe|n|f|Anleihen|34|obligacja;zapożyczenie=Entlehnung
 Anleitung|n|f|Anleitungen|41|instrukcja=Anweisung;wskazówka
-Anliegen|n|n|=|42|interes
+Anliegen|n|n|=|42|sprawa,prośba
 Anmeldegebühr|n|f|Anmeldegebühren|20|wpis
 Anmeldung|n|f|Anmeldungen|42|rejestracja,meldunek=Registrierung,Eintragung
 Anmerkung|n|f|Anmerkungen|39|adnotacja
@@ -1672,7 +1675,7 @@ Anschauung|n|f|Anschauungen|32|pogląd=Meinung,Ansicht,Auffassung
 Anschein|n|m||37|pozór=Schein
 Anschero-Sudschensk|n|n||0|Anżero-Sudżeńsk
 Anschlag|n|m|Anschläge|42|zamach;ogłoszenie,obwieszczenie,afisz
-Anschluss|n|m|Anschlüsse|47|aneksja,Anschluss,inkorporacja
+Anschluss|n|m|Anschlüsse|47|połączenie,przesiadka;przyłączenie,podłączenie;aneksja
 Anschlussverfahren|n|n|=|0|postępowanie adhezyjne,proces adhezyjny
 Anschlämmen|n|||0|kolmatacja
 Anschnallgurt|n|m|Anschnallgurte|14|uprząż
@@ -1740,7 +1743,6 @@ Anthropozentrismus|n|m|Anthropozentrismen|16|antropocentryzm
 Anthropozän|n|n||21|antropocen
 Anti-Atomwaffen|n|||35|antynuklearny
 Anti-Doping|n|n||36|antydopingowy
-Anti-Drogen|n|m|=|42|antynarkotykowy
 Anti-Grippe|n|f|Anti-grippen|37|przeciwgrypowy
 Anti-Inflations-|n|||17|antyinflacyjny
 Anti-Krisen|n|f||37|antykryzysowy
@@ -1887,7 +1889,7 @@ Anweisung|n|f|Anweisungen|38|polecenie;instrukcja=Anleitung
 Anwenderprogramm|n|n|Anwenderprogramme|12|aplikacja
 Anwendung|n|f|Anwendungen|46|aplikacja,zastosowanie,użycie=Einsatz,Verwendung,Nutzung,Gebrauch,Applikation
 Anwesen|n|n|=|39|posiadłość,obejście
-Anwesenheit|n|f||41|frekwencja
+Anwesenheit|n|f||41|obecność;frekwencja
 Anwohner|n|m|=|38|mieszkaniec
 Anwältin|n|f|Anwältinnen|35|obrończyni,adwokatka
 Anxiolytikum|n|n|Anxiolytika|11|anksjolityk
@@ -2026,9 +2028,11 @@ Aprikosenmarmelade|n|f|Aprikosenmarmeladen|16|dżem morelowy
 April|n|m|Aprile|51|kwiecień
 Aprilscherz|n|m|Aprilscherze|29|prima aprilis,żart primaaprilisowy
 Apriorismus|n|m||12|aprioryzm
+Après-Ski|n|n||29|zabawa po nartach,après-ski
 Apside|n|||14|apsyda=Apsis
 Apsis|n|f|Apsiden|27|apsyda=Apside;absyda
 Apulien|n|||28|Apulia
+Apéro|n|m|Apéros|22|aperitif,poczęstunek przed posiłkiem
 Aquakultur|n|f|Aquakulturen|22|akwakultura
 Aquamarin|n|m|Aquamarine|23|akwamaryn,akwamaryna
 Aquaplaning|n|n||23|akwaplaning,aquaplaning
@@ -2550,7 +2554,7 @@ Aufrichtung|n|f|Aufrichtungen|26|ustawienie
 Aufruf|n|m|Aufrufe|41|wezwanie=Aufforderung,Appell
 Aufruhr|n|m|Aufruhre|36|zamieszki=Unruhe,Krawall;niepokój,wzburzenie=Aufregung
 Aufrührer|n|m|=|26|buntownik
-Aufsatz|n|m|Aufsätze|40|esej=Essay
+Aufsatz|n|m|Aufsätze|40|wypracowanie,esej=Essay
 Aufsaugen|n|n||28|absorpcja
 Aufschlag|n|m|Aufschläge|34|podanie=Abgabe;serwis
 Aufschluss|n|m|Aufschlüsse|35|wychodnia
@@ -2765,6 +2769,7 @@ Autoantonym|n|n|Autoantonyme|0|autoantonim
 Autoatlas|n|m|Autoatlasse|13|atlas samochodowy
 Autobahn|n|f|Autobahnen|44|autostrada,autobana
 Autobahn-|n|||44|autostradowy
+Autobahnraststätte|n|f|Autobahnraststätten|25|miejsce obsługi podróżnych przy autostradzie
 Autobatterie|n|f|Autobatterien|23|akumulator samochodowy
 Autobiograf|n|m|Autobiografen|0|autobiograf
 Autobiografie|n|f|Autobiografien|31|autobiografia=Autobiographie
@@ -3206,7 +3211,7 @@ Bananenrepublik|n|f|Bananenrepubliken|28|republika bananowa
 Banat|n|n|Banate|26|Banat
 Banater|n|||23|banacki
 Bancomat|n|m|Bancomaten|12|bankomat=Geldautomat,Bankomat,Bankautomat
-Band|n|f|Bänder|51|zespół,zespół muzyczny,band,ensemble;tom;taśma,wstążka;miarka;taśma produkcyjna
+Band|n|f|Bands|51|zespół,kapela,zespół muzyczny;taśma,wstążka;tom
 Bandage|n|f|Bandagen|25|bandaż=Verband
 Bandana|n|n|Bandanas|21|bandana
 Bandbreite|n|f|Bandbreiten|38|zakres;przepustowość
@@ -3235,7 +3240,7 @@ Bangladescherin|n|f|Bangladescherinnen|0|Banglijka
 Bangui|n|n||25|Bangi
 Banjo|n|n|Banjos|30|banjo,bandżo
 Banjul|n|n||18|Bandżul
-Bank|n|f|Bänke|49|bank;ławka=Sitzbank
+Bank|n|f|Banken|49|bank;ławka=Sitzbank
 Bankangestellte|n|m|Bankangestellten|24|bankowiec
 Bankautomat|n|m|Bankautomaten|18|bankomat=Geldautomat,Bankomat
 Banker|n|m|=|35|bankier=Bankier
@@ -3260,7 +3265,7 @@ Baptismus|n|m|Baptismen|15|baptyzm
 Baptist|n|m|Baptisten|30|baptysta
 Baptisten-|n|||27|baptystyczny
 Baptisterium|n|n|Baptisterien|21|baptysterium
-Bar|n|f|Bars|46|bar=Kneipe,Tresen;Bar
+Bar|n|f|Bars|46|bar=Kneipe,Tresen
 Bar-Mizwa|n|f|Bar-Mizwas|20|bar micwa
 Barabbas|n|||21|Barabasz
 Baracke|n|f|Baracken|30|barak
@@ -3416,6 +3421,7 @@ Bauchspeck|n|m|Bauchspecke|21|boczek
 Bauchspeicheldrüse|n|f|Bauchspeicheldrüsen|29|trzustka=Pankreas
 Bauchtanz|n|m|Bauchtänze|26|taniec brzucha
 Bauchtyphus|n|m||0|dur brzuszny=Typhus
+Bauchweh|n|n||29|ból brzucha
 Baude|n|f|Bauden|23|schronisko
 Baudenkmal|n|n|Baudenkmale|26|zabytek
 Bauer|n|m|Bauern|44|chłop,rolnik;wieśniak,włościanin;pionek,pion;walet=Bube
@@ -3483,7 +3489,7 @@ Beamte|n|m|Beamten|42|urzędnik
 Beamtin|n|f|Beamtinnen|30|urzędniczka,funkcjonariuszka
 Beanspruchung|n|f|Beanspruchungen|31|obciążenie
 Beanstandung|n|m||26|kwestionowanie
-Bearbeitung|n|f|Bearbeitungen|42|edytowanie
+Bearbeitung|n|f|Bearbeitungen|42|opracowanie,obróbka;edycja
 Beata|n|||26|Beata
 Beate|n|||38|Beata
 Beatmung|n|f|Beatmungen|30|sztuczne oddychanie
@@ -3576,7 +3582,7 @@ Behaviorismus|n|m||20|behawioryzm
 Behelf|n|m|Behelfe|16|prowizorka
 Beherrschung verlieren|o|||33|tracić panowanie nad sobą
 Behinderte|n|f||39|kaleka
-Behinderung|n|f|Behinderungen|41|upośledzenie
+Behinderung|n|f|Behinderungen|41|niepełnosprawność;utrudnienie
 Behutsamkeit|n|f||20|ostrożność=Vorsicht
 Behälter|n|m|=|37|pojemnik
 Behörde|n|f|Behörden|43|urząd=Amt
@@ -3611,7 +3617,7 @@ Beistrich|n|m|Beistriche|18|przecinek=Komma
 Beitel|n|m|=|17|dłuto
 Beitrag|n|m|Beiträge|49|wkład,składka;artykuł=Zeitungsartikel
 Beiwagen|n|m|=|25|przyczepka
-Beiz|n|f|Beizen|21|gospoda=Gasthaus,Wirtshaus
+Beiz|n|f|Beizen|21|knajpa,restauracja
 Beißzange|n|f|Beißzangen|15|obcęgi,bajscanga=Kneifzange
 Bejahung|n|f|Bejahungen|24|afirmacja=Zustimmung,Affirmation
 Beka|n|||21|Beka
@@ -3747,6 +3753,7 @@ Bergamasker|n|m|=|14|bergamski
 Bergamo|n|||29|Bergamo
 Bergamotte|n|f|Bergamotten|23|bergamota;bergamotka
 Bergarbeiter|n|m|=|30|górnik=Bergmann
+Bergbahn|n|f|Bergbahnen|26|kolejka górska
 Bergbau|n|m||37|górnictwo
 Bergbewohner|n|m|=|19|góral
 Berge versetzen können|o|||37|móc przenosić góry
@@ -3921,6 +3928,7 @@ Betriebsgeheimnis|n|n|Betriebsgeheimnisse|20|tajemnica handlowa
 Betriebshof|n|||28|parowozownia
 Betriebssystem|n|n|Betriebssysteme|38|system operacyjny
 Betriebsweise|n|f|Betriebsweisen|22|gospodarka pasieczna
+Betroffene|n|m|Betroffenen|42|poszkodowany,osoba dotknięta
 Betroffenheit|n|f|Betroffenheiten|32|konsternacja=Bestürzung
 Betrug|n|m|Betrüge|44|oszustwo=Täuschung
 Betrunkene|n|f||35|pijany
@@ -4081,6 +4089,7 @@ Bildhauer-|n|||36|rzeźbiarski
 Bildhauerei|n|||29|rzeźbiarstwo=Plastik
 Bildnis|n|n|Bildnisse|33|portret
 Bildschirm|n|m|Bildschirme|41|ekran,monitor=Monitor
+Bildschirmfoto|n|n|Bildschirmfotos|18|zrzut ekranu
 Bildung|n|f|Bildungen|49|edukacja,wykształcenie=Ausbildung
 Bildungswärme|n|f||0|ciepło tworzenia
 Bildunterschrift|n|f|Bildunterschriften|28|podpis
@@ -4381,6 +4390,7 @@ Boccia|n|n|Boccias|24|boccia,bocce
 Bochum|n|n||43|Bochum
 Bochumer|n|m|=|34|bochumski
 Bock|n|m|Böcke|45|ochota=Lust;kozioł=Ziegenbock
+Bock haben|v|||44|mieć ochotę
 Bockbier|n|n|Bockbiere|21|koźlak
 Bocksbart|n|m|Bocksbärte|11|Kozibród
 Bockshornklee|n|m||16|kozieradka
@@ -4540,7 +4550,7 @@ Bowle|n|f|Bowlen|25|poncz
 Bowler|n|||24|melonik
 Bowling|n|n||33|kręgle,bowling
 Bowlingbahn|n|f|Bowlingbahnen|24|kręgielnia
-Box|n|f|Boxen|43|boks
+Box|n|f|Boxen|43|pudełko,skrzynka;głośnik;boks
 Boxcalf|n|n|Boxcalfs|0|boks
 Boxen|n|n||41|boks,pięściarstwo=Faustkampf
 Boxer|n|m|=|37|bokser,pięściarz=Faustkämpfer
@@ -4601,7 +4611,6 @@ Brauerei|n|f|Brauereien|38|browar=Brauhaus,Bierbrauerei
 Brauhaus|n|n|Brauhäuser|31|browar=Brauerei,Bierbrauerei
 Braun|n|n|=|45|brąz
 Braunbär|n|m|Braunbären|24|niedźwiedź brunatny
-Braune|n|m|Braunen|40|Prudnik,gniadosz
 Braungebrannter|n|||11|murzyn
 Braunhemd|n|n|Braunhemden|15|brunatna koszula
 Braunkehlchen|n|n|=|18|pokląskwa
@@ -4611,7 +4620,7 @@ Braunschlange|n|f|Braunschlangen|0|nibykobra
 Braunschweig|n|n||44|Brunszwik
 Braunschweiger|n|m|=|34|brunszwicki,brunszwiczanin
 Braunschweigerin|n|f|Braunschweigerinnen|0|brunszwiczanka
-Braut|n|f|Bräute|41|laska;panna młoda,narzeczona
+Braut|n|f|Bräute|41|panna młoda;narzeczona
 Brautjungfer|n|f|Brautjungfern|22|druhna
 Brautwerbung|n|f|Brautwerbungen|20|zaloty
 Brazilianite|n|||0|brazylianit
@@ -4664,7 +4673,7 @@ Bresaola|n|||0|bresaola
 Bresche|n|f|Breschen|29|wyrwa,wyłom
 Breschnew-Doktrin|n|f|Breschnew-doktrinen|24|doktryna Breżniewa
 Brescia|n|||28|Brescia
-Breslau|n|n||38|Wrocław
+Breslau|n|||38|Wrocław
 Breslauer|n|f||32|wrocławianin
 Bresnitz|n|||0|Brzeźnica
 Brest|n|n||29|Brześć
@@ -4741,6 +4750,7 @@ Brotkasten|n|m|Brotkästen|18|chlebak,brotbiksa,brółtbiksa
 Brotrinde|n|f|Brotrinden|15|skorupka
 Brotschnitte|n|f|Brotschnitten|0|kromka
 Brotsuppe|n|f|Brotsuppen|16|wodzionka
+Brotzeit|n|f|Brotzeiten|28|przekąska,drugie śniadanie
 Browser|n|m|=|40|przeglądarka
 Bruch|n|m|Brüche|40|złamanie,ułamek,rozłam,wyrwa
 Bruchbude|n|f|Bruchbuden|25|rudera
@@ -4959,6 +4969,7 @@ Buschkänguru|n|n|Buschkängurus|0|kangurowiec
 Buschveld|n|n|Buschvelde|0|bushveld
 Bushalte|n|f||12|przystanek autobusowy
 Bushaltestelle|n|f|Bushaltestellen|36|przystanek autobusowy
+Business|n|n||44|biznes
 Bussard|n|m|Bussarde|25|myszołów
 Bussole|n|f|Bussolen|0|busola
 Bustrophedon|n|n||11|bustrofedon
@@ -5054,6 +5065,7 @@ Bücherwurm|n|m|Bücherwürmer|27|mól książkowy,pożeracz książek=Leseratte
 Büchlein|n|n|=|31|książeczka
 Büchse|n|f|Büchsen|32|fuzja,strzelba
 Büchse der Pandora|n|f||29|puszka Pandory
+Büez|n|f||0|robota,praca (w Szwajcarii)
 Büfett|n|n|Büfetts|26|bufet
 Büffel|n|m|=|31|bawół
 Bügel|n|m|=|32|wieszak
@@ -5502,6 +5514,7 @@ Constantina|n|||12|Konstantyna
 Constantine|n|||28|Konstantyna
 Constanze|n|||31|Konstancja
 Container|n|m|=|39|kontener
+Content|n|m||43|treść,zawartość
 Contrasignatur|n|f|Contrasignaturen|0|kontrasygnata
 Cookie|n|n|Cookies|34|ciasteczko;ciastko
 Cookinseln|n|p||16|Wyspy Cooka
@@ -5526,6 +5539,7 @@ Cottbuserin|n|f|Cottbuserinnen|0|chociebużanka
 Cottbusser|n|||18|chociebużanin
 Cottbusserin|n|n||0|chociebużanka
 Couch|n|f|Couchs|40|kanapa,tapczan,sofa=Liege,Sofa,Kanapee
+Couchpotato|n|f|Couchpotatos|12|kanapowiec,leń kanapowy
 Couchtisch|n|m|Couchtische|28|ława
 Coulomb|n|n|=|22|kolumb,amperosekunda
 Countertenor|n|m|Countertenöre|22|kontratenor
@@ -5553,6 +5567,7 @@ Cowboy|n|m|Cowboys|34|kowboj
 Cowgirl|n|n|Cowgirls|25|kowbojka
 Cranz|n|||22|Zielenogradsk
 Crashtest|n|m|Crashtests|24|crash test
+Credits|n|p||33|punkty ECTS
 Credo|n|n|Credos|33|credo
 Creme|n|f|Cremes|37|krem;śmietanka
 Creme der Gesellschaft|n|f||37|śmietanka
@@ -5756,7 +5771,6 @@ David|n|||48|Dawid
 Davidsstern|n|m|Davidssterne|14|gwiazda Dawida
 Davidstern|n|m|Davidsterne|27|gwiazda Dawida
 Dawydiw|n|||0|Dawidów
-De|n|||56|de
 Deaktivierung|n|f|Deaktivierungen|24|dezaktywacja
 Deal|n|m|Deals|44|układ,umowa
 Debakel|n|n|=|33|klęska=Fiasko
@@ -5775,7 +5789,6 @@ Deckmantel|n|m|Deckmäntel|32|przykrywka,płaszczyk
 Deckname|n|m|Decknamen|27|kryptonim=Tarnname,Kryptonym
 Deckung|n|f|Deckungen|40|pokrycie,krycie
 Deduktion|n|f|Deduktionen|23|dedukcja
-Deep|n|||38|Mrzeżyno
 Deern|n|f|Deerns|21|dziewczyna=Mädchen
 Deeskalation|n|f|Deeskalationen|29|deeskalacja
 Defekt|n|m|Defekte|39|defekt
@@ -5898,7 +5911,6 @@ Dermatologe|n|m|Dermatologen|22|dermatolog=Hautarzt
 Dermatologie|n|f||28|dermatologia
 Dermographismus|n|m|Dermographismen|0|dermografizm
 Derwisch|n|m|Derwische|25|derwisz
-Des|n|n|=|67|des
 Des-Dur|n|n||38|Des-dur
 Desaster|n|n|=|37|katastrofa=Katastrophe
 Deserteur|n|m|Deserteure|26|dezerter
@@ -5926,7 +5938,7 @@ Determinante|n|f|Determinanten|24|wyznacznik,determinant
 Determinismus|n|m||26|determinizm
 Detonation|n|f|Detonationen|30|wybuch,detonacja=Explosion
 Deuteronomium|n|n||22|Księga Powtórzonego Prawa
-Deutsch|n|n||52|niemiecki,jęzik niemiecki
+Deutsch|n|n||52|język niemiecki,niemiecki
 Deutschbrasilianer|n|m|=|0|brazylijczycy pochodzenia niemieckiego
 Deutsche|n|m|Deutschen|56|Niemiec;Niemka
 Deutschland|n|||58|Niemcy
@@ -6025,6 +6037,7 @@ Diffamierung|n|f|Diffamierungen|30|zniesławienie
 Differentialrechnung|n|f|Differentialrechnungen|21|Rachunek różniczkowy
 Differenz|n|f|Differenzen|38|różnica=Unterschied
 Diffusion|n|f|Diffusionen|29|dyfuzja
+Digga|n|m||33|ziom,stary
 Digitalisierung|n|f|Digitalisierungen|41|digitalizacja
 Digitalkamera|n|f|Digitalkameras|29|aparat cyfrowy,cyfrowy aparat fotograficzny
 Digraph|n|m|Digraphen|10|dwuznak,digraf
@@ -6157,6 +6170,7 @@ Dodekagon|n|m|Dodekagone|0|dwunastokąt
 Dodo|n|m|Dodos|28|dodo
 Dodoma|n|n||14|Dodoma
 Doge|n|m|Dogen|27|doża
+Doggybag|n|f|Doggybags|0|pojemnik na resztki na wynos
 Dogma|n|n|Dogmen|32|dogmat
 Doha|n|n||32|Doha,Ad-Dauha
 Dohle|n|f|Dohlen|25|kawka
@@ -6282,10 +6296,11 @@ Dramburg|n|f|Dramburgen|16|Drawsko Pomorskie
 Dramedy|n|||18|komediodramat
 Drang|n|m|Dränge|39|wielka chęć,impet,napór
 Drau|n|f||31|Drava
+Draufgänger|n|m|=|28|ryzykant,chojrak
 Dravit|n|m|Dravite|0|drawit
 Dreadlocks|n|p||26|dred
 Drechsler|n|||28|tokarz
-Dreck|n|m||43|gówno,brud,błoto,gnój=Schmutz,Siff;śmieć
+Dreck|n|m||43|brud,błoto=Schmutz,Siff;gówno=Schmutz,Siff;śmieć
 Dreck am Stecken haben|o|||41|przeskrobać
 Dreckspatz|n|m|Dreckspatzen|14|brudas,syfiarz=Schmutzfink
 Dreharbeiten|n|p||37|zdjęcia do filmu
@@ -6367,7 +6382,6 @@ Drill|n|m||30|dryl
 Drillbohrer|n|m|=|0|świder korbowy,furkadło
 Drillich|n|||13|drelich
 Drillichzeug|n|n|Drillichzeuge|0|drelich
-Drin-Golf|n|m|Drin-golfe|42|Zatoka Drińska
 Drink|n|m|Drinks|36|drink
 Drissa|n|||10|Dryssa
 Drittklässler|n|m|=|24|trzecioklasista
@@ -6447,7 +6461,7 @@ Dummheit|n|f|Dummheiten|40|głupota,idiotyzm
 Dummkopf|n|m|Dummköpfe|33|głupiec,młot,młotek=Depp,Narr
 Dunajiw|n|||0|Dunajów
 Dung|n|m||29|gnój,obornik,mierzwa=Mist,Dünger
-Dunkel|n|n||44|pomroka
+Dunkel|n|n||44|ciemność,mrok
 Dunkelbier|n|n|Dunkelbiere|13|dunkel
 Dunkelheit|n|f|Dunkelheiten|41|ciemność,mrok=Finsternis
 Dunkelkammer|n|f|Dunkelkammern|26|ciemnia
@@ -6474,7 +6488,7 @@ Durchmesser|n|m|=|42|średnica
 Durchreisender|n|m||15|przejezdny
 Durchsatz|n|m|Durchsätze|26|przepustowość
 Durchschlag|n|m|Durchschläge|25|durszlak
-Durchschnitt|n|m|Durchschnitte|43|średnia=Mittelwert;średni
+Durchschnitt|n|m|Durchschnitte|43|średnia,przeciętna=Mittelwert
 Durchschnittlichkeit|n|||17|przeciętność
 Durchschnittsmensch|n|m|Durchschnittsmenschen|20|średniak
 Durchsetzungsvermögen|n|n|=|27|asertywność
@@ -6492,6 +6506,7 @@ Dusche|n|f|Duschen|42|prysznic
 Duschgel|n|n|Duschgele|31|żel pod prysznic
 Duschvorhang|n|m|Duschvorhänge|24|zasłona prysznicowa
 Dusel|n|m||23|fart
+Dussel|n|m|=|23|gamoń,gapa
 Dutt|n|m|Dutts|31|kok=Haarknoten
 Duty-free-Shop|n|m|Duty-free-Shops|33|sklep bezcłowy,sklep wolnocłowy
 Dutzend|n|n|Dutzende|41|tuzin;dziesiątki
@@ -6561,7 +6576,6 @@ Dürlitze|n|f|Dürlitzen|0|dereń
 Dürre|n|f|Dürren|35|susza=Trockenheit
 Düse|n|f|Düsen|30|dysza
 Düsenflugzeug|n|n|Düsenflugzeuge|18|odrzutowiec=Jet,Strahlflugzeug
-E-|n|||55|e-
 E-Book|n|n|E-Books|41|e-book
 E-Book-Lesegerät|n|n|E-Book-Lesegeräte|26|czytnik książek elektronicznych
 E-Book-Reader|n|m|=|34|e-book
@@ -6579,7 +6593,6 @@ EFA|n|||25|NNKT
 EG|n|f||42|WE
 EGMR|n|||30|ETPC
 EGP|n|||20|EPZ
-EH|n|||49|PP
 EHB|n|||15|ENA
 EIB|n|||25|EBI
 EKF|n|||15|UTO
@@ -6786,7 +6799,6 @@ Einkaufszentrum|n|n|Einkaufszentren|38|centrum handlowe=Konsumtempel
 Einklang|n|m|Einklänge|39|harmonia=Harmonie;unison
 Einkommen|n|n|=|44|dochód
 Einkommensteuer|n|f|Einkommensteuern|35|podatek dochodowy od osób fizycznych,podatek dochodowy
-Einladen|n|m|Einläden|40|zaproszenie
 Einladung|n|f|Einladungen|44|zaproszenie
 Einladungskarte|n|f|Einladungskarten|22|zaproszenie
 Einlage|n|f|Einlagen|33|lokata,wpłata
@@ -6808,6 +6820,7 @@ Einschnitt|n|m|Einschnitte|33|nacięcie=Kerbe
 Einschreibebrief|n|m|Einschreibebriefe|12|list polecony
 Einschreibegebühr|n|f|Einschreibegebühren|12|wpis
 Einschreiben|n|n|=|32|list polecony,przesyłka polecona
+Einschreibung|n|f|Einschreibungen|26|zapis na studia,immatrykulacja
 Einschränkung|n|f|Einschränkungen|41|ograniczenie,ograniczanie,obostrzenie=Begrenzung,Beschränkung
 Einschätzung|n|f|Einschätzungen|42|ocena=Bewertung
 Einsicht|n|f|Einsichten|39|wgląd,zrozumienie=Einblick
@@ -6820,7 +6833,7 @@ Einsteinium|n|n||0|einstein
 Einstellung|n|f|Einstellungen|45|nastawienie=Gesinnung
 Einstellung zu|n|f||45|nastawienie
 Einstellungsgespräch|n|n|Einstellungsgespräche|21|rozmowa kwalifikacyjna=Vorstellungsgespräch,Bewerbungsgespräch
-Einstieg|n|m|Einstiege|41|awans
+Einstieg|n|m|Einstiege|41|wejście,wsiadanie;początek,start
 Einsturz|n|m|Einstürze|33|zawał
 Eintagsfliege|n|f|Eintagsfliegen|26|jętka,efemeryda
 Eintracht|n|f||42|zgoda=Zustimmung,Übereinstimmung
@@ -6855,6 +6868,8 @@ Einweisung|n|f|Einweisungen|32|skierowanie
 Einwirkung|n|f|Einwirkungen|33|wpływ
 Einwohner|n|m|=|45|mieszkaniec=Bewohner
 Einwohnerin|n|f|Einwohnerinnen|19|mieszkanka
+Einwohnerkontrolle|n|f|Einwohnerkontrollen|0|biuro meldunkowe (w Szwajcarii)
+Einwohnermeldeamt|n|n|Einwohnermeldeämter|26|urząd meldunkowy
 Einwurf|n|m|Einwürfe|32|uwaga;wrzucenie;rzut z autu;otwór wrzutowy
 Einzahl|n|f|Einzahlen|26|liczba pojedyncza=Singular
 Einzel-|n|||40|jednostkowy
@@ -7035,7 +7050,7 @@ Elternversammlung|n|f|Elternversammlungen|18|wywiadówka
 Elvira|n|||32|Elwira
 Elysion|n|||14|Elizjum=Elysium
 Elysium|n|n|Elysien|28|Elizjum,Pola Elizejskie=Elysion
-Email|n|n|Emails|40|emalia=Emaille
+Email|n|n|Emails|40|e-mail;emalia=Emaille
 Emailfarbe|n|f|Emailfarben|0|emalia
 Emaille|n|f|Emaillen|26|emalia=Email
 Emanzipation|n|f|Emanzipationen|34|emancypacja
@@ -7184,7 +7199,7 @@ Entsager|n|m|=|0|abnegat
 Entscheid|n|m|Entscheide|34|orzeczenie
 Entscheidung|n|f|Entscheidungen|50|decyzja=Beschluss,Entschluss
 Entschluss|n|m|Entschlüsse|38|decyzja=Entscheidung,Beschluss
-Entschuldigung|n|f|Entschuldigungen|43|przepraszam=Verzeihung
+Entschuldigung|n|f|Entschuldigungen|43|przepraszam=Verzeihung;przeprosiny;usprawiedliwienie,wymówka
 Entschädigung|n|f|Entschädigungen|39|odszkodowanie=Wiedergutmachung
 Entsetzen|n|n||35|przerażenie,trwoga
 Entspannung|n|f|Entspannungen|39|rozładowanie napięcia
@@ -7327,7 +7342,7 @@ Erfordernis|n|n|Erfordernisse|28|wymóg
 Erforschung|n|f|Erforschungen|39|badanie,zbadanie=Studie,Untersuchung
 Erfurt|n|n|Erfurten|43|Erfurt,Jarobrod
 Erfurter|n|m|=|35|erfurcki
-Erfüllung|n|f|Erfüllungen|42|dopełnienie
+Erfüllung|n|f|Erfüllungen|42|spełnienie
 Ergativ|n|m|Ergative|11|ergativus,ergatiwus,ergatyw
 Ergebnis|n|n|Ergebnisse|50|wynik,rezultat;efekt,skutek=Ausgang
 Ergonomie|n|f|Ergonomien|26|ergonomia
@@ -7338,8 +7353,8 @@ Ergreifen|n|m|=|39|ujęcie
 Ergreifung|n|f|Ergreifungen|29|ujęcie
 Ergänzung|n|f|Ergänzungen|41|dopełnienie,dodatek,uzupełnienie
 Erhabenheit|n|f|Erhabenheiten|26|wzniosłość
-Erhaltung|n|f|Erhaltungen|40|konserwacja=Wartung,Instandhaltung
-Erhebung|n|f|Erhebungen|42|wzniesienie
+Erhaltung|n|f|Erhaltungen|40|utrzymanie,zachowanie;konserwacja=Wartung,Instandhaltung
+Erhebung|n|f|Erhebungen|42|ankieta,badanie;pobieranie;wzniesienie
 Erholung|n|f||40|wypoczynek
 Erhängen|n|||29|powieszenie
 Erhöhung|n|f|Erhöhungen|42|podwyżka,podwyższenie
@@ -7386,7 +7401,7 @@ Erna|n|||33|Erna
 Ernennung|n|f|Ernennungen|37|nominacja=Berufung,Nominierung
 Erneuerung|n|f|Erneuerungen|39|odnowienie,odnowa
 Erniedrigung|n|f|Erniedrigungen|30|upokorzenie,poniżenie=Demütigung
-Ernst|n|m||52|Ernest
+Ernst|n|m||52|powaga
 Ernsthaftigkeit|n|f||32|poważność
 Ernte|n|f|Ernten|40|zbiór,żniwa,żniwo;plon,urodzaj
 Erntedank|n|m||28|dożynki
@@ -7697,10 +7712,11 @@ Fabrikanlage|n|f|Fabrikanlagen|18|fabryka
 Fabrikant|n|m|Fabrikanten|29|fabrykant
 Facebook|n|||50|Facebook
 Facebook-Nutzer|n|m|Facebook-nutzer|44|facebookowicz
-Fach|n|n|Fächer|44|przedmiot
+Fach|n|n|Fächer|44|przedmiot;dziedzina;przegródka
 Facharzt|n|m|Fachärzte|36|specjalista
 Fachmann|n|m|Fachmänner|37|specjalista,fachowiec=Spezialist
 Fachoberschule|n|f|Fachoberschulen|27|technikum
+Fachschaft|n|f|Fachschaften|29|samorząd studencki kierunku
 Fachschule|n|f|Fachschulen|31|zawodówka
 Fachsprache|n|f|Fachsprachen|30|słownictwo
 Fachtagung|n|f|Fachtagungen|30|sympozjum
@@ -7746,6 +7762,7 @@ Fahrstuhl|n|m|Fahrstühle|35|winda=Aufzug,Lift
 Fahrt|n|f|Fahrten|47|jazda;podróż
 Fahrtreppe|n|f|Fahrtreppen|10|schody ruchome=Rolltreppe
 Fahrzeug|n|n|Fahrzeuge|45|pojazd=Gefährt
+Fahrzeugschein|n|m|Fahrzeugscheine|24|dowód rejestracyjny
 Fairness|n|f||34|uczciwość;sportowe zachowanie,postępowanie fair play
 Fairplay|n|n||29|fair play
 Fake|n|m|Fakes|42|fejk
@@ -7902,7 +7919,7 @@ Fee|n|f|Feen|36|wróżka
 Feedback|n|n|Feedbacks|41|feedback,informacja zwrotna
 Feenkreis|n|m|Feenkreise|0|czarcie koło
 Fegefeuer|n|n||30|czyściec=Purgatorium
-Fehlen|n|n||48|absencyjny
+Fehlen|n|n||48|brak;nieobecność
 Fehler|n|m|=|51|błąd,feler=Irrtum
 Fehlfunktion|n|f|Fehlfunktionen|27|dysfunkcja
 Fehlgeburt|n|f|Fehlgeburten|29|poronienie
@@ -7911,6 +7928,7 @@ Fehlschlag|n|m|Fehlschläge|29|niepowodzenie=Misserfolg
 Fehlschuss|n|m|Fehlschüsse|24|pudło
 Feier|n|f|Feiern|44|uroczystość=Feierlichkeit
 Feierabend|n|m|Feierabende|39|fajrant,zamknięcie=Schluss
+Feierlaune|n|f||24|imprezowy nastrój
 Feierlichkeit|n|f|Feierlichkeiten|27|uroczystość,ceremonia,świętowanie=Feier;podniosłość
 Feiertag|n|m|Feiertage|39|święto;święta,uroczystość=Festtag
 Feige|n|f|Feigen|37|figa;figowiec,drzewo figowe
@@ -7985,7 +8003,6 @@ Fermion|n|n|Fermionen|0|fermion
 Fermium|n|n||0|ferm
 Fernauslöser|n|m|=|16|wężyk
 Fernbedienung|n|f|Fernbedienungen|36|pilot,pilot zdalnego sterowania
-Ferner|n|m|=|44|lodowiec=Gletscher
 Fernglas|n|n|Ferngläser|31|lornetka=Feldstecher
 Fernmeldewesen|n|n||24|telekomunikacja=Telekommunikation
 Fernrohr|n|n|Fernrohre|28|teleskop,luneta=Teleskop
@@ -8149,6 +8166,7 @@ Finsternis|n|f|Finsternisse|36|zaćmienie,eklipsa;cień,ciemność,mrok,ćma=Dun
 Finte|n|f|Finten|26|manewr
 Firma|n|f|Firmen|50|firma,przedsiębiorstwo=Betrieb
 Firmung|n|f|Firmungen|28|bierzmowanie
+Firn|n|m||21|firn,stary śnieg
 Firnanker|n|m|=|0|szabla śnieżna
 Firnis|n|m|Firnisse|25|lakier
 Fis|n|n|=|32|fis
@@ -8215,6 +8233,7 @@ Flansch|n|m|Flansche|22|kołnierz
 Flasche|n|f|Flaschen|44|butelka,flaszka
 Flaschengeist|n|m|Flaschengeister|23|dżin=Dschinn
 Flaschenöffner|n|m|=|26|otwieracz do butelek,otwieracz
+Flatrate|n|f|Flatrates|32|abonament bez limitu
 Flausch|n|||19|flausz
 Flaute|n|f|Flauten|29|flauta
 Flavio|n|||26|Flawiusz
@@ -8222,7 +8241,7 @@ Flavour|n|||24|zapach
 Flechse|n|f|Flechsen|0|ścięgno
 Flechte|n|f|Flechten|23|porost,liszaj
 Fleck|n|m|Flecke|39|plama;miejsce=Ort,Stelle,Lage,Position
-Flecken|n|m|=|40|miasteczko=Markt,Städtchen,Marktflecken
+Flecken|n|m|=|40|plama;miasteczko=Markt,Städtchen,Marktflecken
 Fleckerl|n|n|Fleckerln|15|łazanki
 Fleckfieber|n|n||22|tyfus
 Flecktyphus|n|m||16|tyfus plamisty
@@ -8312,6 +8331,7 @@ Flugfeld|n|n|Flugfelder|27|lotnisko=Flughafen,Flugplatz
 Fluggesellschaft|n|f|Fluggesellschaften|36|linia lotnicza
 Flughafen|n|m|Flughäfen|48|lotnisko,port lotniczy,aerodrom,aeroport=Flugplatz;port,lotniskowy
 Flugloch|n|n|Fluglöcher|18|wylotek
+Flugmodus|n|m||24|tryb samolotowy
 Flugplatz|n|m|Flugplätze|36|lotnisko=Flughafen
 Flugreise|n|f|Flugreisen|26|podróż samolotem
 Flugschreiber|n|m|=|24|czarna skrzynka,rejestrator danych,rekorder awaryjny=Blackbox
@@ -8330,6 +8350,7 @@ Fluoreszenz|n|f|Fluoreszenzen|27|fluorescencja
 Fluorid|n|||27|fluorek
 Fluorit|n|||20|fluoryt
 Fluorwasserstoffsäure|n|f|Fluorwasserstoffsäuren|16|kwas fluorowodorowy
+Fluppe|n|f|Fluppen|21|fajka,szlug
 Flur|n|m|Flure|40|korytarz,sień=Gang,Korridor,Diele
 Flurschaden|n|m|Flurschäden|16|szkody w polu
 Fluss|n|m|Flüsse|44|rzeka=Strom;przepływ=Durchfluss;potok
@@ -8392,7 +8413,7 @@ Fontange|n|||0|fontaź
 Fontäne|n|f|Fontänen|26|fontanna=Springbrunnen
 Football|n|m|Footballs|41|futbol amerykański
 Ford|n|||42|ford
-Forderung|n|f|Forderungen|44|roszczenie=Anspruch
+Forderung|n|f|Forderungen|44|żądanie,wymaganie;roszczenie=Anspruch
 Forelle|n|f|Forellen|30|pstrąg,troć
 Forke|n|f|Forken|18|widły=Gabel
 Forleule|n|f|Forleulen|0|strzygonia choinówka
@@ -8523,7 +8544,6 @@ Fregatte|n|f|Fregatten|30|fregata
 Fregattenkapitän|n|m|Fregattenkapitäne|21|komandor porucznik
 Fregattvogel|n|m|Fregattvögel|0|fregata
 Fregattvögel|n|||17|fregata
-Frei|n|||52|Wolnik
 Freibad|n|n|Freibäder|37|basen odkryty,pływalnia otwarta
 Freibeuter|n|m|=|27|korsarz=Korsar
 Freiburg|n|n|Freiburgen|46|Fryburg;Fryburg Bryzgowijski
@@ -8568,7 +8588,7 @@ Frequenzzähler|n|m|=|11|częstościomierz
 Freske|n|f|Fresken|15|fresk
 Fresko|n|n|Fresken|27|fresk=Freskomalerei
 Freskomalerei|n|f|Freskomalereien|16|fresk=Fresko
-Fresse|n|f|Fressen|42|papa
+Fresse|n|f|Fressen|42|gęba,japa
 Fressen|n|n||41|żarcie,pokarm
 Frettchen|n|n|=|28|fretka
 Freude|n|f|Freuden|49|radość,uciecha;przyjemność,frajda=Spaß,Lust,Vergnügen,Genuss
@@ -8687,6 +8707,7 @@ Fulda|n|f||38|Fulda
 Fuldaer|n|||28|fuldzki
 Fulfulde|n|||0|ful
 Fumarole|n|f|Fumarolen|12|fumarola
+Fummel|n|m|=|22|ciuch,łaszek
 Funchal|n|n||24|Funchal
 Fund|n|m|Funde|39|znalezisko;odkrycie=Entdeckung
 Fundament|n|n|Fundamente|38|fundament=Grundlage
@@ -8810,7 +8831,6 @@ Führerschein|n|m|Führerscheine|42|prawo jazdy
 Führung|n|f|Führungen|47|dowództwo,przewodnictwo=Leitung
 Führungs-|n|||29|przewodni
 Fülle|n|f|Füllen|39|obfitość=Überfluss
-Füllen|n|n|=|42|źrebię,źrebak,łoszę;Źrebię
 Füllfederhalter|n|m|=|23|wieczne pióro
 Füllhorn|n|n|Füllhörner|26|róg obfitości
 Füllung|n|f|Füllungen|35|wypełnienie,wypełnianie;wsad
@@ -8931,6 +8951,7 @@ Gamma|n|n|Gammas|33|gamma
 Ganeff|n|m|Ganeffe|0|opryszek
 Gang|n|m|Gänge|46|chód;korytarz,przejście=Flur,Durchgang,Korridor;droga;ruch;bieg,przebieg=Lauf,Ablauf
 Gangrän|n|n|Gangräne|18|zgorzel,gangrena
+Gangschaltung|n|f|Gangschaltungen|26|skrzynia biegów,przerzutka
 Ganja|n|n||22|ganja,gandzia,gandża,gańdźa
 Ganove|n|m|Ganoven|23|opryszek
 Gans|n|f|Gänse|35|gęś
@@ -9149,7 +9170,7 @@ Gegenzeichnung|n|f|Gegenzeichnungen|20|kontrasygnata
 Gegenzug|n|m|Gegenzüge|40|rewanż
 Gegenüberstellung|n|f|Gegenüberstellungen|32|konfrontacja,zestawienie=Konfrontation
 Gegner|n|m|=|47|przeciwnik,rywal=Konkurrent,Widersacher,Rivale
-Gehalt|n|m|Gehalte|44|zawartość=Inhalt;pensja,wynagrodzenie
+Gehalt|n|n|Gehälter|44|pensja,wynagrodzenie;zawartość (der Gehalt)
 Gehaltserhöhung|n|f|Gehaltserhöhungen|32|podwyżka pensji
 Gehege|n|n|=|33|ogrodzenie
 Geheim-|n|||39|hermetyczny
@@ -9629,7 +9650,6 @@ Gipfelkonferenz|n|f|Gipfelkonferenzen|17|szczyt
 Gipfeltreffen|n|n|=|31|szczyt=Gipfel;spotkanie na szczycie
 Gips|n|m|Gipse|35|gips;tynk
 Giraffe|n|f|Giraffen|32|żyrafa
-Girl|n|||42|laska=Mädel
 Girlande|n|f|Girlanden|22|girlanda
 Girlitz|n|m|Girlitze|15|kulczyk zwyczajny,kulczyk
 Girokonto|n|n|Girokonten|34|rachunek bieżący
@@ -9645,6 +9665,7 @@ Gitarrenspielerin|n|f|Gitarrenspielerinnen|0|gitarzystka
 Gitarrist|n|m|Gitarristen|35|gitarzysta=Gitarrenspieler
 Gitarristin|n|f|Gitarristinnen|24|gitarzystka
 Gitter|n|n|=|38|krata
+Glace|n|f|Glacen|23|lody (w Szwajcarii)
 Gladiator|n|m|Gladiatoren|29|gladiator
 Glagoliza|n|f||0|głagolica
 Glanz|n|m||40|blask,połysk
@@ -9665,6 +9686,7 @@ Glasstab|n|m|Glasstäbe|14|bagietka
 Glastür|n|f|Glastüren|28|szklane drzwi
 Glasware|n|f|Glaswaren|0|wyrób szklany
 Glattbutt|n|m|Glattbutte|0|nagład
+Glatteis|n|n||29|gołoledź
 Glatthafer|n|m|=|12|żyźnica
 Glattschnabelani|n|m|Glattschnabelanis|0|kleszczojad gładkodzioby
 Glatz|n|n||28|Kłodzko
@@ -10047,7 +10069,7 @@ Großinquisitor|n|m|Großinquisitoren|21|wielki inkwizytor
 Großmaräne|n|f|Großmaränen|0|sieja
 Großmast|n|m|Großmasten|16|grotmaszt
 Großmeister|n|m|=|33|arcymistrz
-Großmutter|n|f|Großmütter|40|babcia,babka,babciny=Oma,Omi
+Großmutter|n|f|Großmütter|40|babcia,babka=Oma,Omi
 Großmuttertag|n|m|Großmuttertage|0|Dzień Babci
 Großmöllen|n|||0|Mielno
 Großonkel|n|m|=|28|wielcy-wujowie
@@ -10112,7 +10134,6 @@ Grübchen|n|n|=|27|dołek,dołeczek
 Grün|n|n|Grüns|48|zielony,zieleń;zielone
 Grünberg in Schlesien|n|||30|Zielona Góra
 Gründach|n|n|Gründächer|13|zielony dach
-Gründe|n|||47|wzgląd
 Gründer|n|m|=|42|założyciel,fundator
 Gründerin|n|f|Gründerinnen|31|założycielka
 Gründlichkeit|n|f||28|dokładność,skrupulatność=Genauigkeit,Akkuratesse
@@ -10249,11 +10270,11 @@ Gärung|n|f|Gärungen|29|fermentacja
 Gässchen|n|n|=|25|uliczka=Gasse,Twiete
 Gästebucheintrag|n|m|Gästebucheinträge|0|wpis
 Gästezimmer|n|n|=|32|pokój gościnny
+Gönnung|n|f|Gönnungen|18|przyjemność dla siebie,nagroda dla siebie
 Gör|n|n|Gören|25|bachor
 Görlitz|n|n||36|Zgorzelec
 Görz|n|||26|Gorycja
 Gössel|n|n|=|18|gęsię
-Götter|n|||42|bóg
 Göttin|n|f|Göttinnen|38|bogini
 Göttingen|n|n||44|Getynga
 Göttinger|n|m|=|36|getyńczyk,getyński
@@ -10267,7 +10288,6 @@ Gürtel|n|m|=|39|pas
 Gürtelrose|n|f||22|półpasiec
 Gürteltier|n|n|Gürteltiere|22|pancernik
 Güte|n|f||42|dobroć=Gütigkeit;jakość=Qualität
-Güter|n|||41|dobra
 Gütergemeinschaft|n|f||23|wspólność majątkowa rozszerzona
 Gütertrennung|n|f||21|rozdzielność majątkowa
 Gütigkeit|n|f|Gütigkeiten|16|dobroć=Güte
@@ -10340,6 +10360,7 @@ Hafnium|n|n||15|hafn
 Haft|n|f||43|kara więzienia,areszt=Arrest
 Haftbefehl|n|m|Haftbefehle|38|nakaz aresztowania,list gończy
 Haftel|n|m|=|0|haftka
+Haftpflicht|n|f||32|ubezpieczenie OC
 Haftpflichtversicherung|n|f|Haftpflichtversicherungen|31|OC
 Haftung|n|f|Haftungen|38|odpowiedzialność;przyczepność
 Haftungsablehnung|n|f|Haftungsablehnungen|0|odrzucenie
@@ -10395,7 +10416,7 @@ Halbzug|n|||0|drużyna
 Halde|n|f|Halden|30|hałda
 Haldenwaldsänger|n|m|=|0|lasówka paskoglowa
 Halfter|n|n|=|26|kantar,uzda;olstro
-Halle|n|f|Hallen|48|Halle;hala
+Halle|n|f|Hallen|48|hala
 Halleluja|n|n|Hallelujas|33|alleluja
 Halloween|n|n|Halloweens|39|Halloween
 Hallstatt|n|||29|halsztacki
@@ -10420,6 +10441,7 @@ Halskrausenerdstern|n|m|Halskrausenerdsterne|0|gwiazdosz potrójny
 Halsschmerz|n|m|Halsschmerzen|11|ból gardła
 Halsschmerzen|n|p||29|ból gardła
 Halstuch|n|n|Halstücher|29|apaszka
+Halsweh|n|n||23|ból gardła
 Halt|n|m|Halte|54|zatrzymanie
 Haltestelle|n|f|Haltestellen|40|przystanek
 Halteverbot|n|n|Halteverbote|28|zakaz posiadania;strefa zakazu postoju;zakaz zatrzymywania się
@@ -10610,10 +10632,11 @@ Hauptstrang|n|m|Hauptstränge|17|magistrala
 Hauptverkehrslinie|n|f|Hauptverkehrslinien|0|magistrala
 Hauptwohnsitz|n|m|Hauptwohnsitze|29|stałe miejsce zameldowania
 Hauptwort|n|n|Hauptwörter|20|rzeczownik=Substantiv,Dingwort
-Haus|n|n|Häuser|54|dom=Heim;budynek,domowy
+Haus|n|n|Häuser|54|dom=Heim;budynek
 Hausa|n|m|=|22|Hausa;hausa
 Hausarbeit|n|f|Hausarbeiten|36|prace domowe;lekcje,praca domowa,zadanie domowe,lekcje do odrobienia=Hausaufgabe
 Hausarrest|n|m|Hausarreste|33|areszt domowy
+Hausarzt|n|m|Hausärzte|36|lekarz rodzinny
 Hausaufgabe|n|f|Hausaufgaben|30|praca domowa,zadanie domowe=Hausarbeit
 Hausbesetzer|n|m|=|27|dziki lokator
 Hausbesuch|n|m|Hausbesuche|28|wizyta domowa
@@ -10748,6 +10771,7 @@ Heizmaterial|n|n|Heizmaterialien|21|opał
 Heizspirale|n|f|Heizspiralen|14|spirala
 Heizstoff|n|m|Heizstoffe|10|opał
 Heizung|n|f|Heizungen|40|ogrzewanie
+Heißhunger|n|m||29|wilczy apetyt,zachcianka
 Hekate|n|f|Hekaten|23|Hekate
 Hekatombe|n|f|Hekatomben|0|hekatomba
 Hektar|n|n|Hektare|41|hektar
@@ -10927,6 +10951,7 @@ Heurechen|n|m|=|0|grabie
 Heuristik|n|f|Heuristiken|23|heurystyka
 Heurolle|n|f|Heurollen|0|bela cylindryczna
 Heuscheuergebirge|n|n|=|0|Góry Stołowe
+Heuschnupfen|n|m||29|katar sienny
 Heuschrecke|n|f|Heuschrecken|26|szarańcza,konik polny,pasikonik
 Heuschwader|n|m|=|0|zgrabiarka
 Heute|n|n||59|dzisiaj
@@ -11170,6 +11195,7 @@ Holzteer|n|m|Holzteere|14|dziegieć
 Holzunterstand|n|m|Holzunterstände|12|drwalnia
 Holzwerkstoff|n|m|Holzwerkstoffe|14|drewnopochodny
 Homel|n|n||0|Homel
+Homepage|n|f|Homepages|46|strona główna,strona internetowa
 Homer|n|||37|Homer
 Homiletik|n|f||22|homiletyka
 Homiliar|n|n|Homiliare|0|homiliarz
@@ -11202,6 +11228,7 @@ Honigwein|n|m|Honigweine|18|miód,miód pitny=Met
 Honigzarge|n|f|Honigzargen|0|korpus miodowy,miodnia
 Honorata|n|||11|Honorata
 Honshu|n|n||21|Honsiu
+Hoodie|n|m|Hoodies|30|bluza z kapturem
 Hoodoo|n|||16|hoodoo
 Hopfen|n|m|=|33|chmiel
 Hoplit|n|m|Hopliten|0|hoplita
@@ -11225,11 +11252,10 @@ Horoskop|n|n|Horoskope|30|horoskop
 Horrorfilm|n|m|Horrorfilme|33|film grozy
 Horrorpunk|n|m|Horrorpunks|0|horror punk
 Horrortrip|n|m|Horrortrips|22|bad trip
-Horst|n|m|Horste|44|Niechorze
 Hortensie|n|||21|hortensja
 Horus|n|||29|Horus
 Hoschtscha|n|||0|Hoszcza
-Hose|n|f|Hosen|44|spodnie=Beinkleid;trąba
+Hose|n|f|Hosen|44|spodnie=Beinkleid
 Hosea|n|m||23|Ozeasz
 Hosenbein|n|n|Hosenbeine|25|nogawka
 Hosenrock|n|m|Hosenröcke|14|spódnico-spodnie
@@ -11423,7 +11449,6 @@ Hämoglobinurie|n|||14|hemoglobinuria
 Hämolyse|n|f|Hämolysen|20|hemoliza
 Hämophilie|n|f|Hämophilien|24|hemofilia=Bluterkrankheit
 Hämorrhagie|n|f|Hämorrhagien|15|krwawienie=Blutung
-Hände hoch|n|||46|ręce do góry
 Händelwurz|n|f|Händelwurzen|0|gółka
 Händewaschen|n|n||27|mycie rąk
 Händler|n|m|=|43|handlarz
@@ -11510,9 +11535,7 @@ Iberer|n|m|=|23|Iberowie
 Iberoamerika|n|n|Iberoameriken|15|Iberoameryka
 Ibis|n|m|Ibisse|28|ibis
 Ibiza|n|n||36|Ibiza
-Ice|n|||42|lodowy
 Ich|n|n|=|71|ja
-Ich suche einen Menschen|n|n||50|szukam człowieka
 Ichsucht|n|f||14|samolubstwo
 Ichthyologie|n|f||14|ichtiologia=Fischkunde
 Id|n|||42|id
@@ -11729,7 +11752,7 @@ Innendrehmeißel|n|m|=|0|wytaczak
 Innenhof|n|m|Innenhöfe|36|dziedziniec=Hof,Atrium
 Innenminister|n|m|=|41|minister spraw wewnętrznych
 Innenohr|n|n|Innenohren|24|ucho wewnętrzne
-Innenstadt|n|f|Innenstädte|44|miasto,śródmieście=Stadtmitte
+Innenstadt|n|f|Innenstädte|44|centrum,śródmieście=Stadtmitte
 Innere|n|n|Inneren|44|środek
 Innerei|n|f|Innereien|0|podróbki,podroby;wnętrzności,trzewia,bebech,wątpia
 Innerkartlien|n|||0|Wewnętrzna Kartlia
@@ -11912,7 +11935,6 @@ Irschawa|n|||0|Irszawa
 Irtysch|n|m||17|Irtysz
 Isabel|n|||36|Izabela,Izabella
 Isar|n|f||34|Izara
-Isch|n|m||34|Iż
 Ischewsk|n|||15|Iżewsk
 Ischias|n|m||24|ischias
 Ischim|n|m||0|Iszym
@@ -11997,7 +12019,7 @@ Jacqueline|n|||33|Żaklina
 Jacuzzi|n|m|Jacuzzis|24|jacuzzi
 Jadeit|n|m|Jadeite|17|jadeit
 Jadekaiser|n|m|=|0|Nefrytowy Cesarz
-Jagd|n|f|Jagden|43|polowanie,myślistwo
+Jagd|n|f|Jagden|43|polowanie
 Jagd-|n|||43|łowiecki,łowczy
 Jagdaufseher|n|m|=|19|łowczy
 Jagdbomber|n|m|=|22|samolot myśliwsko-bombowy,myśliwiec bombardujący
@@ -12025,7 +12047,7 @@ Jaguar|n|m|Jaguare|35|jaguar
 Jaguarundi|n|m|Jaguarundis|0|jaguarundi
 Jahorlyzkyj-Bucht|n|f|Jahorlyzkyj-buchten|0|Zatoka Jahorłycka
 Jahotyn|n|||0|Jagodzin
-Jahr|n|n|Jahre|58|rok,lata
+Jahr|n|n|Jahre|58|rok
 Jahrbuch|n|n|Jahrbücher|39|rocznik
 Jahresabonnement|n|n|Jahresabonnements|22|roczny abonament,roczna prenumerata
 Jahresabschluss|n|m|Jahresabschlüsse|33|bilans roczny,roczne sprawozdanie finansowe,roczny raport finansowy
@@ -12522,7 +12544,7 @@ Kampala|n|n||24|Kampala
 Kampanien|n|||25|Kampania
 Kampanile|n|m|=|0|campanila,kampanila
 Kampanologie|n|||0|kampanologia
-Kampf|n|m|Kämpfe|50|walka,bitwa,boj=Schlacht,Gefecht;bojka
+Kampf|n|m|Kämpfe|50|walka,bitwa=Schlacht,Gefecht;bójka
 Kampfer|n|m||22|kamfora
 Kampferbaum|n|m|Kampferbäume|12|cynamonowiec kamforowy
 Kampffische|n|p||14|bojownik
@@ -12589,7 +12611,7 @@ Kanu|n|n|Kanus|35|kanu
 Kanzel|n|f|Kanzeln|33|ambona,kazalnica=Hochsitz
 Kanzerogenität|n|f||12|rakotwórczość
 Kanzlei|n|f|Kanzleien|39|kancelaria
-Kanzler|n|m|=|42|premier;kanclerz
+Kanzler|n|m|=|42|kanclerz;premier
 Kanzlerin|n|f|Kanzlerinnen|41|kanclerz
 Kaolin|n|n|Kaoline|23|kaolinit
 Kaon|n|n|Kaonen|0|kaon
@@ -12858,6 +12880,7 @@ Katholizismus|n|m||34|katolicyzm
 Kation|n|n|Kationen|22|kation
 Katjuscha|n|||22|katiusza
 Katode|n|f|Katoden|0|katoda
+Katowice|n|||23|Katowice
 Katrin|n|||38|Katarzyna
 Katscher|n|||15|Kietrz
 Kattersee|n|||0|Jeziorna
@@ -12881,9 +12904,7 @@ Katzensprung|n|m|Katzensprünge|27|żabi skok
 Katzenwedel|n|m|=|0|skrzyp polny
 Katzenwels|n|m|Katzenwelse|12|sum
 Kauderwelsch|n|n||28|chińszczyzna
-Kauen|n|||34|Kowno
 Kauf|n|m|Käufe|47|zakup,kupno=Anschaffung
-Kaufen|n|||51|kupowanie
 Kauffahrer|n|m|=|14|statek handlowy
 Kaufhaus|n|n|Kaufhäuser|35|dom handlowy,dom towarowy
 Kaufkraft|n|f||34|siła nabywcza
@@ -12972,7 +12993,7 @@ Kerker|n|m|=|33|ciężkie więzienie,loch=Loch
 Kerl|n|m|Kerle|44|facet,chłop=Mann,Macker
 Kerlchen|n|n|=|31|młody,chłopczyk=Bub,Bengel
 Kerman|n|||19|Kerman
-Kern|n|m|Kerne|45|postaw,sedno;rdzeń,jądro;pestka=Stein
+Kern|n|m|Kerne|45|jądro,rdzeń;sedno;pestka=Stein
 Kernbaustein|n|m|Kernbausteine|0|nukleon
 Kernbeißer|n|m|=|19|grubodziób
 Kernbestandteil|n|m|Kernbestandteile|20|nukleon
@@ -13004,7 +13025,6 @@ Ketchup|n|m|Ketchups|35|keczup
 Keton|n|n|Ketone|22|keton,cetona
 Ketose|n|f|Ketosen|17|ketoza
 Kette|n|f|Ketten|43|łańcuch,sieć
-Ketten|n|||40|więzy
 Ketten-|n|||40|łańcuchowy
 Kettenladen|n|m|Kettenläden|0|sieciówka
 Kettenpanzer|n|m|=|14|kolczuga
@@ -13077,7 +13097,6 @@ Kimpulung|n|||0|Kimpulung Mołdawski
 Kind|n|n|Kinder|53|dziecko,dziecię
 Kind mit dem Bade ausschütten|o|||28|wylać dziecko z kąpielą
 Kindchen|n|n|=|28|dzidziuś,dzieciaczek,dziecinka,dziecina
-Kinder|n|||56|dziecięcy
 Kinderarzt|n|m|Kinderärzte|32|pediatra
 Kindergarten|n|m|Kindergärten|43|przedszkole
 Kindergartenkind|n|n|Kindergartenkinder|20|przedszkolak
@@ -13098,7 +13117,6 @@ Kinderwagen|n|m|=|37|wózek dziecięcy,wózek,wózek dziecinny
 Kinderxylophon|n|n|Kinderxylophone|0|dzwonki
 Kinderzeit|n|f|Kinderzeiten|24|dzieciństwo=Kindheit
 Kinderzimmer|n|n|=|35|pokój dziecinny
-Kindes|n|||43|dziecięcy
 Kindesmord|n|m|Kindesmorde|15|dzieciobójstwo
 Kindesmörder|n|m|=|10|dzieciobójca
 Kindheit|n|f||44|dzieciństwo=Kinderzeit
@@ -13118,7 +13136,7 @@ Kinshasa|n|n||26|Kinszasa,Kinszaza
 Kinästhesie|n|f||0|kinestezja
 Kiosk|n|m|Kioske|37|kiosk
 Kippa|n|f|Kippot|26|kipa,jarmułka=Jarmulke
-Kippe|n|f|Kippen|35|pet,niedopałek,kiep=Zigarettenstummel;wysypisko=Müllkippe
+Kippe|n|f|Kippen|35|fajka,pet=Zigarettenstummel;wywrotka
 Kipper|n|m|=|27|wywrotka
 Kippregel|n|f|Kippregeln|0|alidada
 Kira|n|||34|Kira
@@ -13162,7 +13180,7 @@ Kitz|n|n|Kitze|26|koziołek,koźlę=Zicklein
 Kitzler|n|m|=|29|łechtaczka=Klitoris
 Kiwi|n|f|Kiwis|31|kiwi
 Klaffschnabel|n|m|Klaffschnäbel|0|kleszczak
-Klage|n|f|Klagen|43|pozew
+Klage|n|f|Klagen|43|skarga,pozew;narzekanie
 Klagemauer|n|f||24|Ściana Płaczu
 Klagenfurt|n|n|Klagenfurten|38|Celowiec,Klagenfurt
 Klagenfurt am Wörthersee|n|n||29|Celowiec
@@ -13203,7 +13221,6 @@ Klatsche|n|f|Klatschen|33|plotkarka
 Klatschmaul|n|n|Klatschmäuler|16|plotkarz
 Klatschrose|n|f|Klatschrosen|0|piwonia
 Klaue|n|f|Klauen|30|pazur
-Klaus|n|||47|klaus,klajzł,klojz
 Klause|n|f|Klausen|26|klauza
 Klausel|n|f|Klauseln|35|klauzula
 Klausenburg|n|f|Klausenburgen|24|Kluż-Napoka
@@ -13223,7 +13240,6 @@ Kleeulme|n|f|Kleeulmen|0|parczelina trójlistkowa
 Kleiber|n|m|=|26|kowalik,bargiel
 Kleid|n|n|Kleider|43|sukienka,suknia
 Kleidchen|n|n|=|28|sukieneczka
-Kleider|n|f||41|odzież=Kleidung
 Kleider machen Leute|o|||41|jaki pan,taki kram
 Kleiderbügel|n|m|=|26|ramiączko
 Kleiderhaken|n|m|=|21|wieszak
@@ -13240,7 +13256,7 @@ Kleinbloggersdorf|n|n|Kleinbloggersdörfer|0|blogosfera
 Kleinbuchstabe|n|m|Kleinbuchstaben|13|mała litera
 Kleinbus|n|m|Kleinbusse|29|mikrobus
 Kleinbürgertum|n|n||21|drobnomieszczaństwo
-Kleine|n|f||54|mały,mała,fąfel
+Kleine|n|f||54|mały,mała;maluch
 Kleingarten|n|m|Kleingärten|26|działka
 Kleingeld|n|n||34|drobne
 Kleinhirn|n|n|Kleinhirne|25|móżdżek
@@ -13351,7 +13367,7 @@ Knallfolie|n|f|Knallfolien|0|folia bąbelkowa
 Knalltüte|n|f|Knalltüten|18|głupek,dureń
 Knappe|n|m|Knappen|38|giermek
 Knappheit|n|f|Knappheiten|30|zwięzłość
-Knast|n|m||41|kara pozbawienia wolności,areszt;więzienie,ciupa,kić=Bau,Gefängnis,Justizvollzugsanstalt,Strafvollzugsanstalt;głód;pień drzewa,konar sękaty
+Knast|n|m|Knäste|41|więzienie,paka=Bau,Gefängnis,Justizvollzugsanstalt,Strafvollzugsanstalt
 Knauf|n|m|Knäufe|30|pokrętło
 Knauser|n|m|=|18|chytrus
 Knebel|n|m|=|31|knebel
@@ -13440,8 +13456,9 @@ Kofferdam|n|m||13|koferdam,ślinochron
 Kofferraum|n|m|Kofferräume|37|kufer,bagażnik
 Kognak|n|m|Kognaks|23|koniak=Cognac
 Kohelet|n|m||20|Księga Koheleta,Księga Eklezjastesa
-Kohl|n|m|Kohle|40|kapusta;nonsens
-Kohle|n|f|Kohlen|44|węgiel
+Kohl|n|m||40|kapusta;bzdury
+Kohldampf|n|m||20|wilczy głód
+Kohle|n|f|Kohlen|44|węgiel;kasa,forsa
 Kohlegrube|n|f|Kohlegruben|17|kopalnia
 Kohlekraftwerk|n|n|Kohlekraftwerke|28|elektrownia węglowa
 Kohlendioxid|n|n||33|dwutlenek węgla=Kohlenstoffdioxid
@@ -13559,6 +13576,7 @@ Kommentar|n|m|Kommentare|47|komentarz
 Kommentator|n|m|Kommentatoren|35|komentator
 Kommentatorin|n|f|Kommentatorinnen|22|komentatorka
 Kommerz|n|||31|handel=Handel
+Kommilitonin|n|f|Kommilitoninnen|26|koleżanka ze studiów
 Kommissar|n|m|Kommissare|40|komisarz
 Kommissbrot|n|n|Kommissbrote|15|komiśniak
 Kommission|n|f|Kommissionen|46|komisja=Ausschuss
@@ -13695,7 +13713,7 @@ Konstanze|n|f|Konstanzen|27|Konstancja
 Konstanzer|n|||32|konstancjański
 Konstellation|n|f|Konstellationen|36|uklad;gwiazdozbiór;konstelacja
 Konstitution|n|f|Konstitutionen|32|konstytucja=Verfassung,Grundgesetz
-Konstruktion|n|f|Konstruktionen|42|konstrukcja,konstrukcyjny,konstruowanie=Bau,Errichtung
+Konstruktion|n|f|Konstruktionen|42|konstrukcja,budowa=Bau,Errichtung
 Konstruktivismus|n|m||27|konstruktywizm
 Konsul|n|m|Konsuln|34|konsul
 Konsulat|n|n|Konsulate|34|konsulat
@@ -13776,6 +13794,7 @@ Kopfsprung|n|m|Kopfsprünge|21|nur,nurek
 Kopfsteinpflaster|n|n|=|29|kocie łby,bruk
 Kopfstütze|n|f|Kopfstützen|21|zagłówek
 Kopftuch|n|n|Kopftücher|38|chusta,chustka
+Kopfweh|n|n||32|ból głowy
 Kopie|n|f|Kopien|41|kopia,odbitka=Abschrift,Abklatsch
 Kopierer|n|m|=|29|ksero,kserokopiarka,kserograf=Fotokopierer
 Kopiergerät|n|n|Kopiergeräte|16|kopiarka
@@ -13867,7 +13886,7 @@ Kosovarin|n|f|Kosovarinnen|10|Kosowianka
 Kosovo|n|||38|Kosowo
 Kost|n|f||36|wikt=Verpflegung
 Kost und Logis|n|||28|wikt i opierunek
-Kosten|n|p||52|koszt
+Kosten|n|p||52|koszty,koszt
 Kostenpunkt|n|m|Kostenpunkte|28|cena,wysokość kosztów
 Kostjantyniwka|n|||11|Konstantynówka
 Kostüm|n|n|Kostüme|39|kostium
@@ -13919,8 +13938,7 @@ Kranich|n|m|Kraniche|29|żuraw;Żuraw
 Kranioplastik|n|f|Kranioplastiken|0|kranioplastyka
 Kranium|n|n|Kranien|10|czaszka
 Kranke|n|m||41|chory
-Kranken|n|||41|chorobowy
-Krankenhaus|n|n|Krankenhäuser|48|szpital,lazaret,szpitol
+Krankenhaus|n|n|Krankenhäuser|48|szpital
 Krankenkasse|n|f|Krankenkassen|39|kasa chorych,ubezpieczalnia
 Krankenkraftwagen|n|m|=|0|ambulans=Krankenwagen,Rettungswagen
 Krankenpflege|n|f||33|opieka nad chorym,pielęgnacja chorych
@@ -13936,6 +13954,7 @@ Krankhaftigkeit|n|||0|chorobliwość
 Krankheit|n|f|Krankheiten|46|choroba=Erkrankung
 Krankheitserreger|n|m|=|30|patogen,czynnik chorobotwórczy,zarazek=Erreger,Keim
 Krankheitslehre|n|f|Krankheitslehren|19|nozologia
+Krankmeldung|n|f|Krankmeldungen|24|zgłoszenie choroby,zwolnienie lekarskie
 Krankschreibung|n|f|Krankschreibungen|26|zwolnienie lekarskie=AU-Bescheinigung,Krankenschein
 Kranz|n|m|Kränze|35|wieniec,wianek;wieniec zębaty;chałka;antologia
 Kranzfrusur|n|||0|koszyczek
@@ -14032,7 +14051,6 @@ Kriebelmücke|n|f|Kriebelmücken|0|meszka,mustyk
 Kriecherei|n|f|Kriechereien|18|lizusostwo
 Kriechtier|n|n|Kriechtiere|13|gad=Reptil
 Krieg|n|m|Kriege|52|wojna
-Kriegen|n|n||46|berek
 Krieger|n|m|=|40|wojownik=Kämpfer
 Kriegsbeil ausgraben|o|||21|wykopać topór wojenny
 Kriegsbeil begraben|o|||22|zakopać topór wojenny
@@ -14051,6 +14069,7 @@ Kriminalistik|n|f||24|kryminalistyka
 Kriminalität|n|f||40|przestępczość
 Kriminelle|n|f||40|przestępca,kryminalista,kryminalistka
 Kriminologie|n|f||28|kryminologia
+Krimskrams|n|m||26|szpargały,drobiazgi
 Krimtatarisch|n|n||12|krymskotatarski
 Krippenspiel|n|n|Krippenspiele|25|jasełka
 Krippentod|n|m|Krippentode|0|śmierć łóżeczkowa
@@ -14358,6 +14377,7 @@ Küfer|n|m|=|21|bednarz=Böttcher
 Kühle|n|f||37|chłód
 Kühler|n|m|=|37|chłodnica
 Kühlergrill|n|m|Kühlergrills|28|grill
+Kühlerhaube|n|f|Kühlerhauben|19|maska samochodu
 Kühlhaus|n|n|Kühlhäuser|25|chłodnia
 Kühllastwagen|n|m|=|0|chłodnia
 Kühlluftgebläse|n|n|=|0|wentylator
@@ -14387,6 +14407,7 @@ Laab|n|n||14|Laab
 Laab im Walde|n|n||14|Laab im Walde
 Lab|n|n|Labe|35|podpuszczka
 Labe|n|f||22|orzeźwienie
+Labertasche|n|f|Labertaschen|16|gaduła
 Labes|n|||17|Łobez
 Labialisierung|n|f|Labialisierungen|0|labializacja
 Labiau|n|||17|Polessk
@@ -14465,7 +14486,6 @@ Landebahn|n|f|Landebahnen|33|pas lądowania
 Landei|n|n|Landeier|26|burak
 Landenge|n|f|Landengen|23|przesmyk=Isthmus
 Landepiste|n|f|Landepisten|17|pas startowy
-Landes|n|||49|Landy
 Landes-|n|||49|krajowy
 Landesgrenze|n|f|Landesgrenzen|30|granica kraju związkowego
 Landesregierung|n|f|Landesregierungen|41|rząd krajowy
@@ -14531,7 +14551,6 @@ Laryngoskop|n|n|Laryngoskope|13|laryngoskop
 Larynx|n|m|Laryngen|18|krtań=Kehlkopf
 Laser|n|m|=|39|laser
 Laserdrucker|n|m|=|26|drukarka laserowa
-Lasern|n|||28|Łazy
 Lasika|n|||0|Lazyka
 Lassafieber|n|n|=|0|gorączka Lassa
 Lassi|n|n|Lassis|19|lassi
@@ -14558,6 +14577,7 @@ Latinismus|n|m|Latinismen|0|latynizm
 Latinist|n|||10|latynista
 Latinität|n|f||15|łacińskość
 Latium|n|n||26|Lacjum
+Latschen|n|m|=|30|kapeć,rozchodzony but
 Latte|n|f|Latten|38|poprzeczka;łata
 Latte macchiato|n|f||28|latte macchiato
 Lattich|n|||18|sałata
@@ -14619,16 +14639,17 @@ Lavalampe|n|f|Lavalampen|17|lampa lava
 Lavaret|n|||0|sieja
 Lavendel|n|m|=|31|lawenda
 Lawine|n|f|Lawinen|32|lawina
+Lawinengefahr|n|f||23|zagrożenie lawinowe
 Lawra|n|||12|ławra
 Lawrencium|n|n||0|lorens
 Lazarett|n|n|Lazarette|32|szpital polowy
 Lazarus|n|||32|Łazarz
 Lead|n|||33|lead
 Leader|n|m|=|36|lider,liderka
+Learning Agreement|n|n|Learning Agreements|29|porozumienie o programie studiów
 Leba|n|||18|Łeba
 Lebasee|n|||0|Łebsko
 Leben|n|n|=|59|życie
-Lebens|n|||49|życiowy
 Lebensbedingung|n|f|Lebensbedingungen|12|warunek życia
 Lebensbeschreibung|n|f|Lebensbeschreibungen|25|biografia,życiorys=Lebenslauf,Vita,Biografie
 Lebensgefährte|n|m|Lebensgefährten|27|towarzysz życia
@@ -14684,7 +14705,6 @@ Legalisierung|n|f|Legalisierungen|33|legalizacja
 Legasthenie|n|f||27|dysleksja
 Legasthenikerin|n|f|Legasthenikerinnen|0|dyslektyczka
 Legat|n|m|Legaten|30|legat
-Lege-|n|||41|nośny
 Legende|n|f|Legenden|43|legenda
 Legendenspalte|n|f|Legendenspalten|0|boczek
 Legierung|n|f|Legierungen|31|stop,aliaż
@@ -14704,8 +14724,7 @@ Lehnstuhl|n|m|Lehnstühle|21|fotel
 Lehnwort|n|n|Lehnwörter|25|zapożyczenie
 Lehrbuch|n|n|Lehrbücher|38|podręcznik
 Lehrdeputat|n|n|Lehrdeputate|12|pensum
-Lehre|n|f|Lehren|45|miernik,nauczka
-Lehren|n|||41|nauczanie,uczenie=unterrichten
+Lehre|n|f|Lehren|45|nauka,lekcja;nauczka;praktyka zawodowa;teoria
 Lehrer|n|m|=|49|nauczyciel,nauczycielka
 Lehrerin|n|f|Lehrerinnen|42|nauczycielka,pani profesor
 Lehrerseminar|n|n|Lehrerseminare|22|seminarium nauczycielskie
@@ -14741,7 +14760,7 @@ Leichtmetall|n|n|Leichtmetalle|24|metale lekkie
 Leichtsinn|n|m||30|lekkomyślność,beztroska,niefrasobliwość,lekkoduchostwo
 Leichttraben|n|||0|anglezowanie
 Leid|n|n||48|ból=Schmerz;cierpienie;żal
-Leiden|n|n|=|47|cierpienie;Lejda
+Leiden|n|n|=|47|cierpienie;dolegliwość
 Leidener|n|||22|lejdejczyk,lejdejski
 Leidenerin|n|||0|lejdejka
 Leidenschaft|n|f|Leidenschaften|44|pasja
@@ -14763,20 +14782,21 @@ Leipziger|n|m|=|42|lipski,lipszczanin
 Leipzigerin|n|f|Leipzigerinnen|15|lipszczanka
 Leiste|n|f|Leisten|36|pachwina;listwa
 Leistengegend|n|f|Leistengegenden|22|okolica pachwinowa
-Leistung|n|f|Leistungen|49|moc,osiągnięcie=Kraft,Errungenschaft
+Leistung|n|f|Leistungen|49|osiągnięcie,wynik=Kraft,Errungenschaft;moc=Kraft,Errungenschaft;świadczenie
 Leistungsfähigkeit|n|f||38|potencjał=Potenzial;sprawność,wydajność
 Leistungsmesser|n|n|=|12|watomierz
 Leistungsmessgerät|n|n|Leistungsmessgeräte|0|watomierz
+Leistungsnachweis|n|m|Leistungsnachweise|22|zaliczenie,potwierdzenie wyników
 Leistungssport|n|m|Leistungssporte|31|sport wyczynowy
 Leit-|n|||31|przewodni
-Leiter|n|f|Leitern|47|drabina
+Leiter|n|f|Leitern|47|drabina;kierownik,szef (der Leiter)
 Leiterin|n|f|Leiterinnen|38|kierowniczka
 Leiterwagen|n|m|=|22|wóz drabiniasty
 Leitfähigkeit|n|f|Leitfähigkeiten|29|przewodność,konduktywność
 Leitha|n|f||26|Litawa
 Leithagebirge|n|n|=|16|Góry Litawskie
 Leitplanke|n|f|Leitplanken|30|bariera ochronna
-Leitung|n|f|Leitungen|47|przewodnictwo=Führung
+Leitung|n|f|Leitungen|47|kierownictwo;przewód,linia
 Leitungswasser|n|n||33|woda wodociągowa
 Leitzins|n|m|Leitzinsen|28|stopa procentowa
 Lek|n|m|=|23|lek;Lek
@@ -14923,14 +14943,13 @@ Lichtverschmutzung|n|f|Lichtverschmutzungen|25|zanieczyszczenie świetlne
 Lichtwellenleiter|n|m|=|20|światłowód=Lichtleitkabel
 Lid|n|n|Lider|25|powieka=Augenlid
 Lidschatten|n|m||28|cień do powiek
-Liebe|n|f|Lieben|55|miłość;Liwa
+Liebe|n|f|Lieben|55|miłość
 Liebe auf den ersten Blick|o|||49|miłość od pierwszego wejrzenia,miłość od pierwszego spojrzenia
 Liebe geht durch den Magen|o|||42|przez żołądek do serca
 Liebe ist blind|n|f||42|miłość jest ślepa
 Liebe machen|o|||54|kochać
 Liebe macht blind|o|||42|miłość jest ślepa
 Liebedienerei|n|f|Liebedienereien|0|schlebianie,lizusostwo
-Lieben|n|||49|kochanie
 Liebenau|n|||28|Lubrza
 Liebenwerde|n|f|Liebenwerden|0|Kęty
 Liebes-|n|||41|miłosny
@@ -14994,7 +15013,6 @@ Lina|n|||36|Lina
 Linde|n|f|Linden|36|lipa=Lindenbaum;lipina
 Lindenau|n|||28|Lipienica
 Lindenbaum|n|m|Lindenbäume|24|lipa
-Line|n|||41|Lina
 Lineal|n|n|Lineale|30|linijka
 Linguist|n|m|Linguisten|27|lingwista,językoznawca=Sprachwissenschaftler
 Linguistik|n|f||34|lingwistyka,językoznawstwo=Sprachwissenschaft
@@ -15069,7 +15087,7 @@ Lobby|n|f|Lobbys|38|lobby
 Lobbyismus|n|m||31|lobbing
 Lobbyist|n|m|Lobbyisten|30|lobbysta
 Lobnitz|n|||0|Wapienica
-Loch|n|m|Löcher|44|dziura,jama;nora;loch;norka,ciupa,pierdel,kić
+Loch|n|n|Löcher|44|dziura,jama;nora
 Locher|n|m|=|29|dziurkacz
 Lochien|n|p||0|odchody połogowe
 Lochstreifen|n|m|=|19|taśma perforowana
@@ -15364,7 +15382,7 @@ Madrid|n|n||43|Madryt
 Madriderin|n|f|Madriderinnen|0|madrytka
 Mafia|n|f|Mafias|40|mafia
 Mafioso|n|m|Mafiosi|26|mafioso
-Magazin|n|n|Magazine|44|ul wielokorpusowy
+Magazin|n|n|Magazine|44|czasopismo,magazyn
 Magazinbeute|n|f|Magazinbeuten|0|ul wielokorpusowy
 Magd|n|f|Mägde|32|służąca=Dienerin
 Magdala|n|||23|Magdala
@@ -15430,6 +15448,7 @@ Mail|n|f|Mails|47|mail
 Mail-Adresse|n|f|Mail-Adressen|43|adres mailowy
 Mailadresse|n|f|Mailadressen|30|adres mailowy
 Mailand|n|n|Mailänder|40|Mediolan
+Mailbox|n|f|Mailboxen|30|poczta głosowa
 Mailingliste|n|f|Mailinglisten|24|lista dyskusyjna
 Mailänder|n|m|=|33|mediolański;mediolańczyk
 Mailänderin|n|f|Mailänderinnen|12|mediolanka
@@ -15485,7 +15504,6 @@ Malaysia|n|n||38|Malezja
 Malaysier|n|m|=|20|Malezyjczyk
 Malaysierin|n|f|Malaysierinnen|0|Malezyjka
 Malbuch|n|n|Malbücher|24|kolorowanka
-Male|n|n||43|Male
 Maleachi|n|||19|Malachiasz
 Malediven|n|p||32|Malediwy
 Maledivisch|n|n||0|malediwski
@@ -15637,7 +15655,6 @@ Mariza|n|||18|Marica
 Mark|n|f|=|47|marka,rubież
 Markasit|n|||17|markasyt
 Marke|n|f|Marken|45|znak,marka
-Marken|n|p||42|Marche
 Marker|n|m|=|32|zakreślacz
 Marketender|n|m|=|14|markietan
 Marketing|n|n||45|marketing
@@ -15898,6 +15915,7 @@ Mehlschwitze|n|f||18|zasmażka
 Mehlsieb|n|n|Mehlsiebe|0|sito do mąki
 Mehrchörigkeit|n|f|Mehrchörigkeiten|12|polichóralność
 Mehrfacherkrankung|n|f|Mehrfacherkrankungen|0|wielochorobowość
+Mehrfachstecker|n|m|=|15|rozgałęźnik,listwa
 Mehrheit|n|f|Mehrheiten|47|większość=Mehrzahl,Majorität
 Mehrsprachigkeit|n|f||28|wielojęzyczność=Multilingualismus
 Mehrverbrauch|n|m|Mehrverbräuche|23|dodatkowe zużycie
@@ -15973,7 +15991,7 @@ Meningitis|n|f|Meningitiden|28|zapalenie opon mózgowo-rdzeniowych
 Meniskus|n|m|Menisken|26|łękotka;menisk
 Menorca|n|n|Menorcas|24|Minorka
 Mensa|n|f|Mensen|36|stołówka=Kantine
-Mensch|n|m|Menschen|52|człowiek
+Mensch|n|m|Menschen|52|człowiek;kurczę,no wiesz
 Mensch lebt nicht vom Brot allein|o|||42|nie samym chlebem człowiek żyje
 Mensch ärgere Dich nicht|n|m||33|chińczyk
 Menschenaffe|n|m|Menschenaffen|17|antropoid
@@ -16127,6 +16145,7 @@ Mieter|n|m|=|42|lokator,najemca
 Mietvertrag|n|m|Mietverträge|36|umowa najmu
 Mietwucherer|n|m|=|0|slumlord
 Mieze|n|f|Miezen|28|laska,kociak;kotek
+Migrant|n|m|Migranten|31|imigrant,migrant
 Migration|n|f|Migrationen|41|migracja
 Migrationshintergrund|n|m|Migrationshintergründe|39|pochodzenie migracyjne
 Migräne|n|f|Migränen|35|migrena
@@ -16461,7 +16480,6 @@ Monarchie|n|f|Monarchien|38|monarchia
 Monarchin|n|f|Monarchinnen|24|monarcha,monarchini
 Monarchist|n|||21|monarchista
 Monat|n|m|Monate|50|miesiąc
-Monat-Jubiläum|n|n|Monat-jubiläen|40|miesięcznica
 Monatsname|n|m|Monatsnamen|11|miesiac
 Monatsschrift|n|f|Monatsschriften|29|miesięcznik
 Mond|n|m|Monde|44|księżyc;Księżyc;miesiąc
@@ -16548,6 +16566,7 @@ Morgen|n|m|=|54|rano,poranek,ranek;jutro;Kumielsk
 Morgendämmerung|n|f|Morgendämmerungen|30|świt=Morgengrauen,Tagesanbruch
 Morgengrauen|n|n||32|świt,brzask=Morgendämmerung,Tagesanbruch
 Morgenmantel|n|m|Morgenmäntel|25|szlafrok=Bademantel
+Morgenmuffel|n|m|=|21|ktoś marudny z rana
 Morgenrot|n|n||26|zorza
 Morgenröte|n|f||30|świt
 Morgenstern|n|m|Morgensterne|34|Gwiazda Poranna
@@ -16596,6 +16615,7 @@ Motivation|n|f|Motivationen|43|motywacja
 Motocross|n|m|=|28|motocross
 Motor|n|m|Motoren|45|silnik,motor=Triebwerk
 Motorboot|n|n|Motorboote|29|motorówka
+Motorhaube|n|f|Motorhauben|34|maska samochodu
 Motorisierung|n|||28|motoryzacja
 Motorrad|n|n|Motorräder|42|motocykl,motor
 Motorroller|n|m|=|29|skuter
@@ -16616,6 +16636,7 @@ Muezzin|n|m|=|25|muezin
 Muff|n|m|Muffe|28|mufka
 Muffe|n|f|Muffen|23|tuleja,mufa
 Muffel|n|m|=|26|zrzęda=Miesepeter,Murrkopf
+Muffensausen|n|n||22|pietra,cykor
 Muffin|n|m|Muffins|30|muffin
 Mufflon|n|m|Mufflons|20|muflon
 Muggel|n|m|Muggels|22|mugol
@@ -16739,7 +16760,6 @@ Mutti|n|f|Muttis|40|mama=Mutter,Mama
 Mutualismus|n|m||12|mutualizm
 Mutwille|n|m||0|złośliwość
 Muße|n|f||31|wolne,laba
-My|n|n|Mys|46|mi
 Myanmar|n|n||32|Myanmar,Birma=Burma,Birma
 Myanmare|n|m|Myanmaren|0|Mjanmańczyk
 Myanmarin|n|f|Myanmarinnen|0|Mjanmanka
@@ -16839,7 +16859,9 @@ Mörtel|n|m|=|31|zaprawa
 Möse|n|f|Mösen|32|cipa
 Möwe|n|f|Möwen|30|mewa
 Mücke|n|f|Mücken|34|komar=Stechmücke
+Mückenstich|n|m|Mückenstiche|22|ukąszenie komara
 Müdigkeit|n|f||36|zmęczenie=Ermüdung
+Müesli|n|n|=|10|musli
 Mühe|n|f|Mühen|46|zachód,znój,wysiłek,trud=Aufwand,Anstrengung,Mühsal
 Mühle|n|f|Mühlen|39|młyn
 Mühlhaus|n|n|Mühlhäuser|16|młyn
@@ -17058,7 +17080,7 @@ Narzisst|n|m|Narzissten|25|narcyz=Narziss
 Nasal|n|m|Nasale|24|spółgłoska nosowa
 Nasalierung|n|f|Nasalierungen|12|nazalizacja
 Nasalvokal|n|m|Nasalvokale|0|samogłoska nosowa
-Nase|n|f|Nasen|46|nos;świnka,podusta
+Nase|n|f|Nasen|46|nos
 Nasenaffe|n|m|Nasenaffen|0|nosacz sundajski
 Nasenhöhle|n|f|Nasenhöhlen|20|zatoka
 Nasenloch|n|n|Nasenlöcher|25|nozdrze,dziurka w nosie=Nüster
@@ -17072,6 +17094,7 @@ Nastuch|n|n|Nastücher|0|chusteczka do nosa=Taschentuch
 Natalie|n|||37|Natalia
 Natangen|n|||12|Natangia
 Natascha|n|||33|Natasza
+Natel|n|n|Natels|19|komórka (w Szwajcarii)
 Nation|n|f|Nationen|43|naród,nacja=Volk;kraj,państwo=Land,Staat
 Nationalbank|n|f|Nationalbanken|32|bank narodowy
 Nationaleinkommen|n|n|=|18|dochód narodowy
@@ -17139,6 +17162,7 @@ Nebenbuhler|n|m|=|25|rywal=Konkurrent,Rivale
 Nebenfluss|n|m|Nebenflüsse|25|dopływ
 Nebenform|n|f|Nebenformen|19|odmiana;oboczna forma
 Nebenhoden|n|m|=|20|najądrze
+Nebenjob|n|m|Nebenjobs|34|dorywcza praca
 Nebenkosten|n|p||34|koszty dodatkowe
 Nebenniere|n|f|Nebennieren|20|nadnercze
 Nebensatz|n|m|Nebensätze|29|zdanie podrzędne
@@ -17221,6 +17245,7 @@ Nervenbündel|n|n|=|21|kłębek nerwów
 Nervengift|n|n|Nervengifte|26|neurotoksyna
 Nervenimpuls|n|m|Nervenimpulse|10|impuls
 Nervensystem|n|n|Nervensysteme|33|układ nerwowy
+Nervensäge|n|f|Nervensägen|26|upierdliwiec,zawracacz głowy
 Nervenzelle|n|f|Nervenzellen|22|neuron,komórka nerwowa=Neuron
 Nervus maxillaris|n|||17|nerw szczękowy człowieka
 Nervus ophthalmicus|n|||12|nerw oczny
@@ -17234,7 +17259,6 @@ Nestorianer|n|||16|nestorianin
 Nestorianerin|n|||0|nestorianka
 Nestorpapagei|n|m|Nestorpapageien|0|nestor
 Netz|n|n|Netze|48|sieć=Netzwerk
-Netze|n|||38|Noteć
 Netzhaut|n|f|Netzhäute|30|siatkówka
 Netzkultur|n|f|Netzkulturen|23|cyberkultura
 Netzstrumpf|n|m|Netzstrümpfe|0|kabaretki
@@ -17315,7 +17339,6 @@ Neuseeländerin|n|f|Neuseeländerinnen|18|Nowozelandka
 Neusilber|n|n||21|argentan
 Neusohl|n|||17|Bańska Bystrzyca
 Neusprech|n|m||27|nowomowa
-Neustadt|n|f|Neustädte|42|Wejherowo
 Neustadt an der Mettau|n|f||12|Nowe Miasto nad Metują
 Neustadt an der Rheda|n|f||29|Wejherowo
 Neustadt in Oberschlesien|n|f||29|Prudnik
@@ -17340,6 +17363,7 @@ Nevada|n|n||33|Nevada
 Nevers|n|m|Neverse|24|Nevers
 Newabucht|n|f|Newabuchten|0|Zatoka Newska
 Newel|n|||17|Newel
+News|n|p||46|wiadomości,newsy
 Newsdesk|n|||16|newsroom
 Newsletter|n|m|Newsletters|39|newsletter
 Newsroom|n|||30|newsroom
@@ -17583,6 +17607,7 @@ Numidien|n|n||19|Numidia
 Numismatik|n|f||24|numyzmatyka
 Numismatiker|n|m|=|19|numizmatyk
 Nummer|n|f|Nummern|49|numer;liczba=Zahl;numerek
+Nummer ziehen|v|||47|pobrać numerek
 Nummulit|n|m|Nummulite|0|numulit
 Nunatak|n|m|Nunataks|11|nunatak
 Nuntiatur|n|f|Nuntiaturen|22|nuncjatura
@@ -17724,7 +17749,7 @@ Octan|n|n|Octane|14|oktan
 Odaliske|n|f|Odalisken|14|odaliska
 Oddyssee|n|||0|odyseja
 Ode|n|f|Oden|34|oda
-Oder|n|f|Oders|65|Odra;lub
+Oder|n|f|Oders|65|Odra
 Oderberg|n|m|Oderberge|22|Bogumin
 Odessa|n|n||33|Odessa
 Odo|n|||29|Odon
@@ -17732,7 +17757,7 @@ Odontologie|n|f||11|odontologia
 Odorich|n|||0|Odoryk
 Odyssee|n|f|Odysseen|34|Odyseja;odyseja
 Odysseus|n|m||32|Odyseusz,Ulisses
-Ofen|n|m|Öfen|41|piec,piekarnik=Kamin,Backofen;Buda,Peszt
+Ofen|n|m|Öfen|41|piec,piekarnik=Kamin,Backofen
 Ofensetzer|n|m|=|15|zdun
 Offenbarung|n|f|Offenbarungen|36|Apokalipsa Świętego Jana
 Offenheit|n|f||38|otwartość
@@ -17814,7 +17839,7 @@ Olympia|n|n||43|Olimpia
 Olympiade|n|f|Olympiaden|33|igrzyska olimpijskie,olimpiada
 Olympiadorf|n|n|Olympiadörfer|16|wioska olimpijska
 Olympiasieger|n|m|=|36|mistrz olimpijski,złoty medalista olimpijski
-Oma|n|f|Omas|45|babcia,babka,babunia,babciny=Großmutter,Omi
+Oma|n|f|Omas|45|babcia,babunia=Großmutter,Omi
 Oman|n|||31|Oman
 Omatag|n|||0|Dzień Babci
 Ombudsfrau|n|f|Ombudsfrauen|19|ombudsmanka
@@ -17892,7 +17917,6 @@ Optimist|n|m|Optimisten|30|optymista
 Option|n|f|Optionen|44|opcja
 Optometrist|n|m|Optometriste|11|optometrysta
 Opus|n|n|Opera|34|opus
-Or|n|||44|Or
 Oralverkehr|n|m||26|seks oralny
 Orang-Utan|n|m|Orang-Utans|26|orangutan
 Orange|n|f|Orangen|42|pomarańcza,pomarańcz;pomarańcza gorzka,pomarańcza kwaśna
@@ -17907,7 +17931,7 @@ Oranienburg|n|n|Oranienburgen|32|Oranienburg,Boczów
 Orbit|n|m|Orbits|33|orbita=Umlaufbahn
 Orbita|n|||21|oczodół=Augenhöhle
 Orca|n|m|Orcas|27|orka=Schwertwal,Killerwal
-Orchester|n|n|=|42|orkiestra;kanał
+Orchester|n|n|=|42|orkiestra
 Orchestergraben|n|m|Orchestergräben|22|kanał
 Orchestra|n|f|Orchestren|33|orchestra
 Orchestrion|n|n|Orchestrions|16|orchestrion
@@ -18118,9 +18142,9 @@ Paarungszeit|n|f|Paarungszeiten|25|okres godowy
 Pachamama|n|f||16|Pachamama
 Pachomios|n|||0|Pachomiusz
 Pacht|n|f|Pachten|32|dzierżawa
-Pack|n|n||41|stado
+Pack|n|n||41|paczka,plik;hołota (das Pack)
 Packeis|n|n||24|pak lodowy
-Packen|n|m|=|42|pakiet
+Packen|n|m|=|42|plik,pakunek
 Packer|n|m|=|27|pakowacz
 Packkammer|n|f|Packkammern|0|pakamera
 Packraum|n|m|Packräume|11|pakamera
@@ -18229,6 +18253,7 @@ Pankreas|n|n|Pankreata|25|trzustka=Bauchspeicheldrüse
 Panleukopenie|n|||0|panleukopenia
 Pannacotta|n|f|Pannacotte|12|panna cotta
 Panne|n|f|Pannen|36|awaria,uszkodzenie
+Pannendienst|n|m|Pannendienste|20|pomoc drogowa
 Pannonien|n|n||25|Panonia
 Panoptikum|n|n|Panoptiken|25|gabinet figur woskowych
 Panorama|n|n|Panoramen|40|panorama=Rundblick
@@ -18342,6 +18367,8 @@ Parkett|n|n|Parkette|35|parkiet
 Parkettbrett|n|n|Parkettbretter|0|klepka
 Parkinson-Krankheit|n|f|Parkinson-krankheiten|32|choroba Parkinsona
 Parkplatz|n|m|Parkplätze|43|parking
+Parkscheibe|n|f|Parkscheiben|24|tarcza parkingowa
+Parkschein|n|m|Parkscheine|24|bilet parkingowy
 Parkuhr|n|f|Parkuhren|22|parkometr
 Parlament|n|n|Parlamente|46|parlament
 Parlamentarier|n|m|=|35|parlamentarzysta
@@ -18399,7 +18426,7 @@ Pascal|n|n||38|Paschalis,paskal
 Pascha|n|m|Paschas|34|pasza,basza
 Paschtunwali|n|n||0|pasztunwali
 Pashto|n|||12|paszto
-Pass|n|m|Pässe|46|podanie;paszport=Reisepass;przełęcz
+Pass|n|m|Pässe|46|paszport=Reisepass;przełęcz;podanie (w sporcie)
 Passa|n|n||20|Pascha
 Passage|n|f|Passagen|38|fragment;pasaż
 Passagier|n|m|Passagiere|35|pasażer=Fahrgast,Insasse
@@ -18678,6 +18705,7 @@ Pfahl|n|m|Pfähle|31|pal
 Pfalz|n|f|Pfalzen|43|palatynat
 Pfalzgrafschaft|n|f|Pfalzgrafschaften|17|Palatynat Reński
 Pfand|n|n|Pfänder|35|zastaw,fant;kaucja=Einsatz,Kaution
+Pfandflasche|n|f|Pfandflaschen|19|butelka zwrotna
 Pfandleihe|n|f||22|lombard
 Pfandleiher|n|m|=|22|lombardzista
 Pfanne|n|f|Pfannen|38|patelnia;basen
@@ -19025,7 +19053,7 @@ Plattenbau|n|m|Plattenbauten|27|wielka płyta
 Plattensee|n|m||22|Jezioro Błotne,Balaton
 Plattenspieler|n|m|=|30|gramofon,adapter
 Plattfisch|n|m|Plattfische|15|płastuga
-Plattform|n|f|Plattformen|44|tarcza
+Plattform|n|f|Plattformen|44|platforma
 Plattfuß|n|m|Plattfüße|24|płaskostopie
 Platz|n|m|Plätze|55|miejsce=Ort,Sitz,Sitzplatz;plac
 Platz in die Warteschlange|n|m||30|kolejka
@@ -19296,6 +19324,7 @@ Potsdamer|n|m|=|37|poczdamczyk
 Potsdamerin|n|f|Potsdamerinnen|11|poczdamka
 Pottasche|n|f|Pottaschen|22|potaż
 Pottwal|n|m|Pottwale|20|kaszalot,potwal,kaszalot spermacetowy
+Poulet|n|n|Poulets|22|kurczak (w Szwajcarii)
 Powidl|n|m|=|18|powidła=Pflaumenmus
 Powolschje|n|||0|Powołże
 Pracht|n|f||36|przepych=Prunk
@@ -19333,6 +19362,7 @@ Prellung|n|f|Prellungen|26|siniak
 Premier|n|m|Premiers|40|premier=Ministerpräsident,Premierminister
 Premiere|n|f|Premieren|43|premiera=Erstaufführung
 Premierminister|n|m|=|39|premier=Ministerpräsident,Premier
+Prepaid|n|n||33|telefon na kartę
 Prepper|n|m|=|23|preppers
 Prerau|n|||16|Przerów
 Presbyopie|n|||15|starczowzroczność=Alterssichtigkeit
@@ -19672,7 +19702,6 @@ Puppenspiel|n|n|Puppenspiele|26|teatr kukiełkowy
 Puppenspieler|n|m|=|30|lalkarz
 Puppentheater|n|n|=|28|teatr lalek,teatr kukiełkowy
 Pups|n|m|Pupse|26|bąk
-Pur|n|||40|Pur
 Purgatorium|n|n|Purgatorien|18|czyściec=Fegefeuer
 Purgier-Kreuzdorn|n|m|Purgier-Kreuzdornen|0|szakłak pospolity
 Purifikatorium|n|||0|puryfikaterz
@@ -19695,7 +19724,7 @@ Putinisierung|n|||0|putinizacja
 Putsch|n|m|Putsche|37|zamach stanu,pucz,przewrót
 Putz|n|m|Putze|36|tynk=Verputz
 Putzfrau|n|f|Putzfrauen|34|sprzątaczka
-Putzig|n|||30|Puck
+Putzlappen|n|m|=|24|ścierka,szmata do sprzątania
 Putzmann|n|m|Putzmänner|20|sprzątacz
 Putzschwamm|n|m|Putzschwämme|0|zmywak
 Puzzle|n|n|Puzzles|35|puzzle
@@ -19791,6 +19820,7 @@ Quartär|n|n||22|czwartorzęd
 Quarz|n|m|Quarze|32|kwarc
 Quasar|n|m|Quasare|23|kwazar,nibygwiazda
 Quasiteilchen|n|n|=|15|kwazicząstka
+Quasselstrippe|n|f|Quasselstrippen|17|gaduła,papla
 Quatsch|n|m||43|bzdura=Blödsinn,Schwachsinn
 Quechua|n|||22|keczua
 Quecke|n|f|Quecken|18|perz
@@ -19843,7 +19873,6 @@ Rabatt|n|m|Rabatte|41|rabat,zniżka=Nachlass
 Rabbi|n|m|Rabbinen|33|rabbi;Rabbi
 Rabbiner|n|m|=|32|rabin
 Rabe|n|m|Raben|34|kruk
-Raben|n|||33|Rawenna=Ravenna
 Rabenkrähe|n|f|Rabenkrähen|17|wrona czarna,czarnowron
 Rabstein|n|m|Rabsteine|0|Hawrań
 Rache|n|f||41|zemsta
@@ -19851,6 +19880,7 @@ Rachel|n|||36|Rachela
 Rachen|n|m|=|34|gardło
 Rachenabstrich|n|m|Rachenabstriche|0|wymaz z gardła
 Rachitis|n|f|Rachitiden|22|krzywica
+Raclette|n|n|Raclettes|28|raclette
 Rad|n|n|Räder|44|koło;rower;rad
 Rad fahren|v|||44|jechać na rower,jeździć na rower,pedałować
 Rad schlagen|v|||42|robić gwiazdę;rozkładać ogon,rozkładać pióra
@@ -19925,6 +19955,7 @@ Ranft|n|||24|piętka=Kanten,Knust
 Rang|n|m|Ränge|46|balkon
 Range|n|m|Rangen|37|łobuz=Lümmel,Lausbub
 Rangierbahnhof|n|m|Rangierbahnhöfe|22|stacja rozrządowa
+Rangliste|n|f|Ranglisten|35|ranking
 Rangun|n|n||22|Rangun
 Ransomware|n|f|Ransomwares|27|oprogramowanie wymuszające okup,oprogramowanie szantażujące
 Ranzen|n|m|=|28|tornister=Schulranzen,Tornister
@@ -19964,6 +19995,7 @@ Rassist|n|m|Rassisten|35|rasista
 Rassistin|n|f|Rassistinnen|24|rasistka
 Rast|n|f|Rasten|37|wytchnienie
 Rastertunnelmikroskop|n|n|Rastertunnelmikroskope|11|skaningowy mikroskop tunelowy
+Raststätte|n|f|Raststätten|31|zajazd przy autostradzie,MOP
 Raszien|n|||0|Raszka
 Rat|n|m|Räte|47|rada=Ratschlag
 Rat der Europäischen Union|o|||44|Rada Unii Europejskiej
@@ -20184,7 +20216,6 @@ Reibebrett|n|n|Reibebretter|0|paca
 Reibereien|n|||26|tarcie
 Reibung|n|f|Reibungen|32|tarcie
 Reich|n|n|Reiche|49|rzesza,imperium,cesarstwo
-Reich -s-|n|n||49|rzeszowy
 Reich der Mitte|n|n||47|Państwo Środka;Chiny=China
 Reich von Kusch|n|n||28|Kusz
 Reichsapfel|n|m|Reichsäpfel|22|jabłko
@@ -20619,7 +20650,6 @@ Rotbugara|n|||0|ara kasztanowoczelna
 Rotdrossel|n|f|Rotdrosseln|10|droździk
 Rote-Bete-Meerrettich|n|m|Rote-Bete-meerrettiche|26|ćwikła
 Roteiche|n|f|Roteichen|18|dąb czerwony
-Roter|n|||40|czerwony=Kommunist
 Rotfeder|n|f|Rotfedern|19|wzdręga,krasnopiórka
 Rotgerber|n|m|=|12|czerwonoskórnik
 Rotgießer|n|||0|ludwisarz
@@ -20809,6 +20839,7 @@ Rückzieher|n|m|=|31|odwołanie
 Rückzug|n|m|Rückzüge|41|odwrót
 Rückzugsort|n|m|Rückzugsorte|28|matecznik
 Rüde|n|m|Rüden|32|pies,basior
+Rüebli|n|n|=|12|marchewka (w Szwajcarii)
 Rüffel|n|m|=|23|nagana=Rüge,Tadel
 Rüge|n|f|Rügen|31|zarzut;nagana=Tadel,Rüffel
 Rügen|n|n||38|Rugia
@@ -20869,6 +20900,7 @@ Sachverhalt|n|m|Sachverhalte|38|stan=Zustand
 Sachverstand|n|m||32|wiedza specjalistyczna
 Sachverständige|n|m|Sachverständigen|34|rzeczoznawca;biegły sądowy
 Sack|n|m|Säcke|43|worek=Beutel
+Sackerl|n|n|=|24|torebka,reklamówka (w Austrii)
 Sackgasse|n|f|Sackgassen|34|ulica;zaułek
 Sackhüpfen|n|n||20|wyścig w workach
 Sacktuch|n|n|Sacktücher|0|chusteczka higieniczna
@@ -21101,7 +21133,7 @@ Satzglied|n|n|Satzglieder|16|część zdania
 Satzlehre|n|f|Satzlehren|17|składnia=Syntax,Satzbau
 Satzung|n|f|Satzungen|38|statut
 Satzzeichen|n|n|=|30|znak przestankowy
-Sau|n|f|Säue|41|locha
+Sau|n|f|Säue|41|locha,maciora;świnia
 Sauberkeit|n|f|Sauberkeiten|34|czystość,schludność
 Saubermachen|n|||27|porządek
 Saubohne|n|f|Saubohnen|11|bób
@@ -21419,6 +21451,7 @@ Schiras|n|||19|Sziraz
 Schirm|n|m|Schirme|38|parasol=Regenschirm
 Schirmpilz|n|m|Schirmpilze|0|kania
 Schisma|n|n|Schismen|26|schizma=Kirchenspaltung
+Schiss|n|m||34|pietra,strach
 Schivelbein|n|n|Schivelbeine|13|Świdwin
 Schiwa|n|f||16|Siwa,Śiwa,Sziwa;sziwa
 Schizophrenie|n|f|Schizophrenien|33|schizofrenia;absurd
@@ -21474,7 +21507,7 @@ Schlamassel|n|m|=|29|pasztet
 Schlamm|n|m|Schlämme|37|błoto=Matsch;szlam,muł
 Schlampe|n|f|Schlampen|42|flądra,flejtuch,klępa;zdzira,ladacznica,dziwa,wywłoka
 Schlampigkeit|n|||20|niedbałość=Nachlässigkeit
-Schlange|n|f|Schlangen|41|wąż;bazyliszek;kolejka=Warteschlange
+Schlange|n|f|Schlangen|41|wąż;kolejka=Warteschlange
 Schlange stehen|v|||41|stać w kolejce
 Schlangenadler|n|m|=|12|gadożer
 Schlangenmaul|n|n|Schlangenmäuler|0|kiksja
@@ -21490,7 +21523,6 @@ Schlaukopf|n|m|Schlauköpfe|20|cwaniak
 Schlaumeier|n|m|=|27|cwaniak,chytra sztuka,spryciarz;mądrala,mędrek
 Schlawe|n|||18|Sławno
 Schlawiner|n|m|=|25|cwaniak,chytrus=Schlitzohr
-Schlecht-|n|||51|nieprzyjazny
 Schlechtwetter|n|n||24|niepogoda
 Schlehdorn|n|m|Schlehdornen|15|tarnina=Schwarzdorn
 Schlehe|n|f|Schlehen|20|tarnina
@@ -21506,6 +21538,7 @@ Schleifmittel|n|n|=|21|ścierniwo
 Schleifpapier|n|n|Schleifpapiere|22|papier ścierny=Sandpapier
 Schleifstein|n|m|Schleifsteine|23|kamień szlifierski
 Schleim|n|m|Schleime|33|śluz,wydzielina
+Schleimer|n|m|=|24|lizus,wazeliniarz
 Schleimhaut|n|f|Schleimhäute|29|błona śluzowa,śluzówka
 Schleimpilz|n|m|Schleimpilze|14|śluzowiec,śluzorośla
 Schleppe|n|f|Schleppen|29|tren
@@ -21605,7 +21638,6 @@ Schmetterlingskunde|n|f||10|lepidopterologia
 Schmetterlingsporling|n|m|Schmetterlingsporlinge|0|wrośniak różnobarwny
 Schmetterlingsschwimmen|n|n||0|motylek
 Schmid|n|||39|Kowalski
-Schmidt|n|||46|Kowalski,Kowalczyk,Kowal,Kowalike
 Schmied|n|m|Schmiede|35|kowal
 Schmiede|n|f|Schmieden|35|kuźnia
 Schmiedekoppe|n|||0|Kowadło
@@ -21662,6 +21694,7 @@ Schneeglöckchen|n|n|=|26|przebiśnieg,śnieżyczka
 Schneehase|n|m|Schneehasen|18|zając bielak,bielak
 Schneehuhn|n|n|Schneehühner|16|pardwa
 Schneekanone|n|f|Schneekanonen|14|armatka śnieżna,armatka śniegowa
+Schneeketten|n|p||22|łańcuchy śniegowe
 Schneekoppe|n|f||22|Śnieżka
 Schneemann|n|m|Schneemänner|31|bałwan,bałwan śniegowy
 Schneematsch|n|m||22|roztopy
@@ -21688,6 +21721,7 @@ Schnelligkeit|n|f|Schnelligkeiten|36|bystrość
 Schnellstraße|n|f|Schnellstraßen|29|droga ekspresowa
 Schnellverkehrsstraße|n|f|Schnellverkehrsstraßen|0|droga ekspresowa
 Schnepfe|n|f|Schnepfen|20|słonka;bekas;lafirynda
+Schnickschnack|n|m||31|bajery,zbędne dodatki
 Schnitt|n|m|Schnitte|45|cięcie
 Schnitt-|n|||45|cięty
 Schnitte|n|f|Schnitten|36|kromka=Scheibe,Stulle
@@ -21822,8 +21856,7 @@ Schuldgefühl|n|n|Schuldgefühle|25|poczucie winy
 Schuldnerin|n|f|Schuldnerinnen|21|dłużniczka
 Schuldschein|n|m|Schuldscheine|24|oblig
 Schuldverhältnis|n|n|Schuldverhältnisse|21|zobowiązanie
-Schule|n|f|Schulen|53|szkoła;szkolny
-Schulen|n|||48|szkolenie
+Schule|n|f|Schulen|53|szkoła
 Schuljahr|n|n|Schuljahre|40|rok szkolny
 Schulleiter|n|m|=|35|dyrektor
 Schulleiterin|n|f|Schulleiterinnen|30|dyrektorka
@@ -21894,7 +21927,7 @@ Schwangerschaftsphobie|n|f|Schwangerschaftsphobien|0|tokofobia
 Schwangerschaftstest|n|m|Schwangerschaftstests|26|test ciążowy
 Schwankung|n|f|Schwankungen|27|huśtawka,wahanie
 Schwannom|n|n|Schwannome|10|schwannoma
-Schwanz|n|m|Schwänze|45|chuj,laska,koń,kutas;ogon
+Schwanz|n|m|Schwänze|45|ogon;kutas,penis
 Schwanz-|n|||45|ogonowy
 Schwanzflosse|n|f|Schwanzflossen|25|płetwa ogonowa
 Schwanzlutscher|n|m|=|26|lachociąg
@@ -22064,6 +22097,7 @@ Scientology|n|||32|scjentologia
 Scipio|n|||27|Scypion
 Scordatura|n|f||0|scordatura
 Scrapbooking|n|m|Scrapbookings|14|scrapbooking
+Screenshot|n|m|Screenshots|37|zrzut ekranu
 Seaborgium|n|n||0|seaborg
 Seattle|n|||36|Seattle
 Sebastian|n|||44|Sebastian
@@ -22216,6 +22250,7 @@ Seitenberg|n|m|Seitenberge|0|Stronie Wieś,Stronie Śląskie
 Seitengewehr|n|n|Seitengewehre|17|bagnet=Bajonett
 Seitenhalbierende|n|f||0|środkowa
 Seitenrand|n|m|Seitenränder|24|margines
+Seitenspiegel|n|m|=|24|lusterko boczne
 Seitenstechen|n|n||21|kolka
 Seitenstiche|n|||13|kolka
 Seitling|n|m|Seitlinge|0|boczniak
@@ -22286,6 +22321,7 @@ Sem|n|n|Seme|32|Sem
 Semantik|n|f|Semantiken|32|semantyka
 Semasiologie|n|f||11|semazjologia
 Semester|n|n|=|40|semestr=Halbjahr
+Semesterferien|n|p||31|przerwa semestralna,ferie
 Semgallen|n|||15|Semigalia
 Semifinale|n|n|=|25|półfinał=Halbfinale
 Semikolon|n|n|Semikolons|24|średnik=Strichpunkt
@@ -22544,6 +22580,7 @@ Silvesterparty|n|f|Silvesterpartys|24|sylwester
 Silvia|n|||36|Sylwia
 Simbabwe|n|n||30|Zimbabwe
 Simferopol|n|n||24|Symferopol
+Simkarte|n|f|Simkarten|23|karta SIM
 Simon|n|||46|Szymon
 Simonie|n|f|Simonien|19|symonia
 Simplicius|n|||21|Symplicjusz
@@ -22605,7 +22642,7 @@ Sitz-|n|||46|siedzący
 Sitzbank|n|f|Sitzbänke|30|ławka=Bank
 Sitzplatz|n|m|Sitzplätze|34|miejsce=Platz,Sitz
 Sitzpuff|n|m|Sitzpuffe|0|puf
-Sitzung|n|f|Sitzungen|44|rada,posiedzenie
+Sitzung|n|f|Sitzungen|44|posiedzenie,zebranie;sesja
 Sixpack|n|n|Sixpacks|29|kaloryfer=Waschbrettbauch
 Sixtus|n|||30|Sykstus
 Sizilianer|n|m|=|25|Sycylijczyk
@@ -22657,6 +22694,7 @@ Skipass|n|m|Skipässe|24|skipass
 Skispringen|n|n|=|32|skoki narciarskie
 Skisprungschanze|n|f|Skisprungschanzen|18|skocznia narciarska
 Skistock|n|m|Skistöcke|15|kijek narciarski
+Skiverleih|n|m|Skiverleihe|16|wypożyczalnia nart
 Skizze|n|f|Skizzen|35|szkic=Entwurf
 Sklave|n|m|Sklaven|37|niewolnik
 Sklaventreiber|n|m|=|21|poganiacz niewolników
@@ -22781,6 +22819,7 @@ Sommergoldhähnchen|n|n|=|11|zniczek
 Sommerhauptstadt|n|f|Sommerhauptstädte|0|letnia stolica
 Sommerjasmin|n|m|Sommerjasmine|0|jaśmin,jaśminowiec wonny
 Sommerloch|n|n|Sommerlöcher|29|sezon ogórkowy
+Sommerreifen|n|m|=|29|opona letnia
 Sommersonnenwende|n|f|Sommersonnenwenden|24|przesilenie letnie
 Sommersprosse|n|f|Sommersprossen|11|pieg
 Sommerzeit|n|f|Sommerzeiten|35|czas letni
@@ -22842,7 +22881,7 @@ Sorbe|n|m|Sorben|18|Serb łużycki
 Sorbisch|n|n||24|łużycki,Łużycko-serbski
 Sorbit|n|m||19|sorbitol;sorbit
 Sorbonne|n|||28|Sorbona
-Sorge|n|f|Sorgen|46|opieka,troska
+Sorge|n|f|Sorgen|46|zmartwienie,troska;opieka
 Sorgfalt|n|f||37|staranność
 Sorghum|n|n|Sorghums|21|sorgo
 Sorrent|n|||22|Sorrento
@@ -22908,7 +22947,7 @@ Spardose|n|f|Spardosen|24|skarbonka=Sparbüchse
 Spargel|n|m|=|36|szparag,asparagus
 Spargelbohne|n|f|Spargelbohnen|0|fasolka szparagowa
 Spargelsuppe|n|f|Spargelsuppen|12|szparagowa
-Sparkasse|n|f|Sparkassen|41|szparkasa
+Sparkasse|n|f|Sparkassen|41|kasa oszczędnościowa,bank
 Sparpaket|n|n|Sparpakete|25|pakiet oszczędnościowy
 Sparpolitik|n|f||28|polityka oszczędnościowa,restrykcyjna polityka budżetowa,polityka rygoru finansowego
 Sparsamkeit|n|f|Sparsamkeiten|30|oszczędność
@@ -22920,7 +22959,8 @@ Spatel|n|m|=|23|szpatułka
 Spaten|n|m|=|32|szpadel
 Spatz|n|m|Spatzen|32|wróbel=Sperling;zacierki
 Spaziergang|n|m|Spaziergänge|40|spacer,przechadzka=Bummel
-Spaß|n|m|Späße|52|frajda,uciecha=Freude,Belustigung
+Spaß|n|m|Späße|52|zabawa,frajda=Freude,Belustigung;żart
+Spaßbremse|n|f|Spaßbremsen|25|smutas,sztywniak
 Spaßvogel|n|m|Spaßvögel|26|żartowniś,dowcipniś
 Specht|n|m|Spechte|32|dzięcioł
 Speck|n|m|Specke|37|słonina,boczek,bekon=Schmer
@@ -23049,7 +23089,6 @@ Spital|n|n|Spitäler|36|szpital
 Spitzbart|n|m|Spitzbärte|22|szpicbródka
 Spitze|n|f|Spitzen|47|wierzchołek=Gipfel;czubek,szpica
 Spitzel|n|m|=|32|wtyczka,szpicel
-Spitzen|n|||40|ostrzenie
 Spitzen-|n|||40|koronkowy,ażurowy
 Spitzenprädator|n|m|Spitzenprädatoren|11|drapieżnik szczytowy
 Spitzenverkehr|n|m|Spitzenverkehre|0|szczyt
@@ -23141,7 +23180,7 @@ Sprossachse|n|f|Sprossachsen|16|łodyga
 Sprosse|n|f|Sprossen|26|szczebelek
 Sprossenwand|n|f|Sprossenwände|16|drabinka
 Sprotte|n|f|Sprotten|22|szprot,szprotka
-Spruch|n|m|Sprüche|42|orzeczenie
+Spruch|n|m|Sprüche|42|powiedzenie,tekst,sentencja;orzeczenie
 Sprung|n|m|Sprünge|42|skok;pęknięcie,rysa=Riss,Spalt
 Sprung-|n|||42|skoczny
 Sprungball|n|m|Sprungbälle|15|rzut sędziowski
@@ -23553,7 +23592,6 @@ Strabismus|n|m|Strabismen|19|zez=Schielen
 Stradick|n|||0|Stradyk
 Strafbataillon|n|n|Strafbataillone|15|sztrafbatalion
 Strafe|n|f|Strafen|45|kara,sankcja=Bestrafung
-Strafen|n|||40|karanie=bestrafen
 Strafgesetzbuch|n|n|Strafgesetzbücher|32|kodeks karny=StGB
 Straflosigkeit|n|f||24|bezkarność
 Strafpredigt|n|f|Strafpredigten|16|kazanie,reprymenda=Tadel,Standpauke
@@ -23563,6 +23601,7 @@ Strafstoß|n|m|Strafstöße|29|rzut karny=Elfmeter
 Straftat|n|f|Straftaten|38|przewina=Delikt
 Strafverteidiger|n|m|=|29|obrońca
 Strafvollzugsanstalt|n|f|Strafvollzugsanstalten|18|więzienie,zakład karny=Gefängnis,Knast,Justizvollzugsanstalt
+Strafzettel|n|m|=|32|mandat
 Strahl|n|m|Strahlen|35|promień
 Strahlenkrankheit|n|f|Strahlenkrankheiten|20|choroba popromienna
 Strahlflugzeug|n|n|Strahlflugzeuge|0|odrzutowiec=Jet,Düsenflugzeug
@@ -23624,6 +23663,7 @@ Streitlust|n|f||17|wojowniczość
 Streitmacht|n|f|Streitmächte|30|wojsko=Armee,Militär,Streitkräfte
 Streitwagen|n|m|=|25|rydwan
 Stress|n|m|Stresse|45|stres
+Stress machen|v|||45|robić problemy,czepiać się
 Stretch|n|m|Stretches|28|stretch
 Streu|n|f|Streuen|30|ściółka
 Streunerkatze|n|f|Streunerkatzen|0|dachowiec
@@ -23679,16 +23719,15 @@ Strömung|n|f|Strömungen|37|prąd,nurt,przepływ=Strom
 Strömungsmesser|n|n|=|0|przepływomierz
 Stube|n|f|Stuben|34|pokój,izba,pokoik=Zimmer,Kammer
 Stubenfliege|n|f|Stubenfliegen|20|mucha domowa
+Stubenhocker|n|m|=|23|domator,piecuch
 Stuckateur|n|m|Stuckateure|23|sztukator
 Student|n|m|Studenten|41|student,akademik
-Studenten|n|||46|akademicki
 Studentenausweis|n|m|Studentenausweise|23|legitymacja studencka
 Studentenblume|n|f|Studentenblumen|0|aksamitka
 Studentenheim|n|n|Studentenheime|24|akademik=Studentenwohnheim
 Studentenwohnheim|n|n|Studentenwohnheime|29|dom akademicki,akademik,dom studencki=Studentenheim
 Studentin|n|f|Studentinnen|38|studentka
 Studie|n|f|Studien|48|badanie,studium=Untersuchung,Erforschung
-Studien|n|||47|studia
 Studienbuch|n|n|Studienbücher|22|indeks
 Studierende|n|m|Studierenden|39|student,studiujący
 Studium|n|n|Studien|48|studia
@@ -23728,7 +23767,6 @@ Städtlein|n|n|=|15|miasteczko
 Ständer|n|m|=|35|erekcja=Erektion
 Stängel|n|m|=|28|łodyga
 Stärke|n|f|Stärken|44|siła=Kraft;liczność;skrobia,amidon;mocna strona;moc,natężenie=Macht
-Stärken|n|||44|krochmalenie
 Stärkung|n|f|Stärkungen|39|wzmocnienie=Verstärkung
 Stätte|n|f|Stätten|34|przybytek
 Stöckelschuh|n|m|Stöckelschuhe|16|szpilka,but na szpilkach
@@ -23836,6 +23874,7 @@ Supervollmond|n|m|Supervollmonde|0|superksiężyc
 Supination|n|f|Supinationen|17|supinacja
 Suppe|n|f|Suppen|40|zupa
 Suppenkelle|n|f|Suppenkellen|17|łyżka wazowa=Schöpfer
+Support|n|m||42|wsparcie,pomoc techniczna
 Suppositorium|n|||0|czopek=Zäpfchen
 Suq|n|||14|suk
 Sure|n|f|Suren|35|sura
@@ -24018,7 +24057,6 @@ Süßwassersee|n|m|Süßwasserseen|17|jezioro
 T-Shirt|n|n|T-Shirts|43|T-shirt,koszulka
 TT-Schläger|n|m|TT-schläger|34|paletka
 TV|n|n|TVs|50|TV
-TV -|n|n||50|TV
 Tabak|n|m|Tabake|38|tytoń;tabaka
 Tabakindustrie|n|f||26|tytoniówka
 Tabakladen|n|m|Tabakläden|20|sklep tytoniowy
@@ -24058,7 +24096,7 @@ Tafelente|n|f|Tafelenten|13|głowienka
 Tafelgeschirr|n|n|Tafelgeschirre|19|zastawa
 Tafelkreide|n|f|Tafelkreiden|12|kreda
 Taft|n|m|Tafte|29|tafta
-Tag|n|m|Tage|57|dzień,doba;sejm;tag,dobowy
+Tag|n|m|Tage|57|dzień,doba;tag
 Tag der Deutschen Einheit|o|||45|Dzień Jedności Niemiec
 Tagalog|n|n||19|tagalog
 Taganrog|n|||17|Taganrog
@@ -24213,7 +24251,7 @@ Taubenschwänzchen|n|n|=|13|fruczak gołąbek
 Taubenzucht|n|f|Taubenzuchten|15|gołębiarstwo
 Taubheit|n|f||27|głuchota=Gehörlosigkeit
 Tauchboot|n|n|Tauchboote|19|okręt podwodny=U-Boot,Unterseeboot
-Tauchen|n|||40|nur
+Tauchen|n|||40|nurkowanie
 Taucher|n|m|=|34|nurek
 Tauchsieder|n|m|=|17|grzałka
 Taufbecken|n|n|=|24|chrzcielnica=Taufstein
@@ -24285,7 +24323,7 @@ Teilhabe|n|f||37|udział=Teilnahme,Beteiligung
 Teilhaber|n|m|=|31|udziałowiec=Anteilseigner
 Teilmenge|n|f|Teilmengen|29|podzbiór=Untermenge
 Teilmobilmachung|n|f|Teilmobilmachungen|14|mobilizacja częściowa
-Teilnahme|n|f|Teilnahmen|45|uczestnictwo,udział=Beteiligung,Teilhabe,Partizipation;współczucie;zainterewowanie
+Teilnahme|n|f|Teilnahmen|45|udział,uczestnictwo=Beteiligung,Teilhabe,Partizipation;współczucie
 Teilnehmer|n|m|=|48|uczestnik
 Teilnehmer-|n|||48|abonencki
 Teilnehmerin|n|f|Teilnehmerinnen|31|uczestniczka
@@ -24675,7 +24713,7 @@ Tombak|n|m||15|tombak
 Tombola|n|f|Tombolas|29|tombola
 Tompo|n|||0|Tompo
 Tomsk|n|||20|Tomsk
-Ton|n|m|Tone|46|glina,ił;ton,dźwięk=Klang,Schall;odcień=Farbton;akcent,akcent wyrazowy,akcent prozodyczny
+Ton|n|m|Töne|46|dźwięk,ton=Klang,Schall;odcień=Farbton;glina
 Tonabnehmer|n|m|=|23|adapter
 Tonart|n|f|Tonarten|30|tonacja
 Tonaufnahme|n|f|Tonaufnahmen|24|fonografia
@@ -24755,7 +24793,7 @@ Totenwache|n|f|Totenwachen|21|stypa
 Totzkist|n|||0|trockista
 Touchpad|n|||27|gładzik
 Toupet|n|n|Toupets|24|tupet,tupecik
-Tour|n|f|Touren|47|objazd
+Tour|n|f|Touren|47|wycieczka,trasa;tura
 Tourismus|n|m||43|turystyka
 Tourist|n|m|Touristen|36|turysta
 Touristenvisum|n|n|Touristenvisa|21|wiza turystyczna
@@ -24779,7 +24817,6 @@ Traditor|n|||0|tradytor
 Trafik|n|f|Trafiken|24|trafika
 Trafo|n|||27|transformator=Transformator
 Trage|n|f|Tragen|42|nosze
-Tragen|n|||50|noszenie
 Tragfläche|n|f|Tragflächen|25|skrzydło=Flügel
 Tragflächenboot|n|n|Tragflächenboote|12|wodolot=Tragflügelboot
 Tragflügelboot|n|n|Tragflügelboote|12|wodolot=Tragflächenboot
@@ -24905,6 +24942,7 @@ Trespe|n|f|Trespen|15|stokłosa
 Tresse|n|f|Tressen|18|galon
 Trester|n|m|=|20|wytłoki
 Tretboot|n|n|Tretboote|23|rower wodny
+Treter|n|m|=|26|but,trep
 Tretroller|n|m|=|25|hulajnoga
 Treue|n|f||41|wierność
 Treulosigkeit|n|f|Treulosigkeiten|19|zdrada=Untreue
@@ -25183,8 +25221,10 @@ Turteltaube|n|f|Turteltauben|21|turkawka
 Turuchan|n|m|Turuchans|0|Turuchan
 Tusche|n|f|Tuschen|29|tusz
 Tuschetien|n|||0|Tuszetia
+Tussi|n|f|Tussis|31|laska,paniusia
 Tutontschana|n|||0|Tutonczana
 Tutor|n|m|Tutoren|29|tutor
+Tutorium|n|n|Tutorien|22|zajęcia z tutorem,ćwiczenia
 Tuttist|n|||0|tutysta
 Tuvalu|n|n||22|Tuvalu,Tuwalu
 Tuwinisch|n|m||0|tuwiński
@@ -25193,11 +25233,12 @@ Twer|n|||19|Twer
 Twerza|n|||0|Twerca
 Twiete|n|f|Twieten|11|zaułek,uliczka=Gasse,Gässchen
 Twist|n|||34|twist
+Twitter|n|||47|Twitter
 Tym|n|||16|Tym
 Tympanon|n|n|Tympana|21|tympanon=Tympanum
 Tympanosklerose|n|f|Tympanosklerosen|0|tympanoskleroza
 Tympanum|n|||14|tympanon=Tympanon
-Typ|n|m|Typen|50|typ=Individuum
+Typ|n|m|Typen|50|typ=Individuum;facet,gość
 Type|n|f|Typen|37|czcionka
 Typenschild|n|m|Typenschilde|19|tabliczka znamionowa
 Typhon|n|n|Typhone|20|Tyfon
@@ -25224,6 +25265,7 @@ Täufer|n|m|=|31|chrzciciel
 Täuschung|n|f|Täuschungen|36|oszustwo,mistyfikacja=Betrug
 Töchterchen|n|n|=|30|córcia
 Töchterlein|n|n|=|23|córcia
+Töff|n|m|Töffs|22|motor (w Szwajcarii)
 Töffel|n|||0|niezdara
 Tölpel|n|m|=|25|ofiara losu,gamoń,fajtłapa,niezdara=Tollpatsch,Trampel
 Töpfchen|n|n|=|28|nocnik
@@ -25299,9 +25341,8 @@ Uhr|n|f|Uhren|57|zegarek,zegar;godzina
 Uhrmacher|n|m|=|30|zegarmistrz
 Uhrmacherin|n|f|Uhrmacherinnen|11|zegarmistrzyni
 Uhrzeiger|n|m|=|19|wskazówka
-Uhrzeit|n|f|Uhrzeiten|40|czas=Zeit
+Uhrzeit|n|f|Uhrzeiten|40|godzina,pora
 Uhu|n|m|Uhus|30|puchacz
-Ui|n|||36|Uj
 Uigurisch|n|n||11|ujgurski,język ujgurski
 Uigurische|n|f|Uigurischen|21|ujgurski
 Ukas|n|m|Ukase|20|ukaz
@@ -25472,7 +25513,6 @@ Unsinn|n|m||43|brednia
 Unsterblichkeit|n|f||33|nieśmiertelność
 Unstimmigkeit|n|f|Unstimmigkeiten|24|niezgodność
 Unstrut|n|f||30|Unstruta
-Unter|n|m|=|61|niżnik
 Unterarm|n|m|Unterarme|32|przedramię
 Unterbau|n|m|Unterbauten|33|podtorze
 Unterbegriff|n|m|Unterbegriffe|14|hiponim=Hyponym
@@ -25488,7 +25528,7 @@ Untergebene|n|f||25|podwładny
 Untergrund|n|m|Untergründe|40|podłoże;podziemie
 Untergrundbahn|n|f|Untergrundbahnen|22|metro=U-Bahn,Metro
 Unterhalt|n|m||38|utrzymanie
-Unterhaltung|n|f|Unterhaltungen|44|rozrywka,utrzymywanie,gawęda
+Unterhaltung|n|f|Unterhaltungen|44|rozrywka;rozmowa;utrzymanie
 Unterhaus|n|n|Unterhäuser|32|izba niższa
 Unterhemd|n|n|Unterhemden|28|podkoszulek
 Unterholz|n|n|Unterhölzer|30|podszyt
@@ -25497,16 +25537,18 @@ Unterkiefer|n|m|=|32|żuchwa
 Unterklasse|n|f|Unterklassen|24|podklasa
 Unterkrain|n|f||13|Dolna Kraina
 Unterkunft|n|f|Unterkünfte|40|nocleg
-Unterlagen|n|||43|dokument
+Unterlagen|n|p||43|dokumenty,materiały
 Untermenge|n|f|Untermengen|20|podzbiór=Teilmenge
 Untermenü|n|n|Untermenüs|18|podmenu
+Untermiete|n|f||24|podnajem
+Untermieter|n|m|=|29|podnajemca,sublokator
 Unternehmen|n|n|=|54|przedsiębiorstwo,firma,zakład
 Unternehmer|n|m|=|45|przedsiębiorca
 Unternehmerin|n|f|Unternehmerinnen|31|przedsiębiorczyni
 Unternehmertum|n|n||28|przedsiębiorczość
 Unternehmung|n|f|Unternehmungen|33|przedsięwzięcie
 Unterordnung|n|f|Unterordnungen|31|podrząd
-Unterricht|n|m|Unterrichte|46|lekcje
+Unterricht|n|m|Unterrichte|46|lekcje,zajęcia
 Unterrichten|n|||39|uczenie=lehren
 Unterrichtsfach|n|n|Unterrichtsfächer|26|przedmiot=Fach
 Unterrichtsstunde|n|f|Unterrichtsstunden|28|godzina lekcyjna
@@ -25598,7 +25640,7 @@ Urin|n|m|Urine|37|mocz=Harn
 Urinbecken|n|n|=|0|pisuar
 Urinflasche|n|f|Urinflaschen|12|kaczka
 Urkunde|n|f|Urkunden|41|dokument,akt=Dokument,Beleg
-Urlaub|n|m|Urlaube|48|urlop=Ferien;wakacje,urlopowicz
+Urlaub|n|m|Urlaube|48|urlop,wakacje=Ferien
 Urlauber|n|m|=|37|urlopowicz
 Urmia|n|||16|Urmia
 Urmutter|n|f|Urmütter|19|pramatka
@@ -25765,7 +25807,6 @@ Verbannung|n|f|Verbannungen|32|banicja=Bann
 Verbene|n|f|Verbenen|12|werbena
 Verbesserung|n|f|Verbesserungen|44|polepszenie
 Verbeugung|n|f|Verbeugungen|30|pokłon
-Verbinden|n|||43|opatrunek
 Verbindung|n|f|Verbindungen|50|związek,połączenie,powiązanie=Beziehung,Verband,Anbindung
 Verbitterung|n|f|Verbitterungen|28|rozgoryczenie
 Verbleib|n|m||37|pozostanie
@@ -25970,7 +26011,7 @@ Verschwinden|n|n||45|zniknięcie
 Verschwörer|n|m|=|30|spiskowiec
 Verschwörung|n|f|Verschwörungen|39|spisek,konspiracja=Komplott
 Verschwörungstheorie|n|f|Verschwörungstheorien|32|teoria spiskowa
-Versehen|n|n|=|45|wyposażenie,omyłka
+Versehen|n|n|=|45|pomyłka,przeoczenie
 Verseschmied|n|m|Verseschmiede|10|wierszokleta
 Versetzung|n|f|Versetzungen|34|przeniesienie;transfer
 Verseuchung|n|||25|skażenie
@@ -26373,7 +26414,7 @@ Vorspann|n|m|Vorspanne|30|lead
 Vorspeise|n|f|Vorspeisen|31|przystawka
 Vorsprung|n|m|Vorsprünge|41|występ;przewaga;gzyms
 Vorstadt|n|f|Vorstädte|34|przedmieście=Vorort
-Vorstand|n|m|Vorstände|45|władza
+Vorstand|n|m|Vorstände|45|zarząd
 Vorsteher|n|m|=|33|naczelnik
 Vorsteherdrüse|n|f|Vorsteherdrüsen|18|prostata=Prostata
 Vorstellung|n|f|Vorstellungen|46|przedstawienie;wyobrażenie
@@ -26476,7 +26517,6 @@ Wagenkasten|n|m|Wagenkästen|19|pudło
 Wagenrad|n|n|Wagenräder|22|koło,wozu
 Wagenverdeck|n|n|Wagenverdecke|0|buda
 Waggon|n|m|Waggons|32|wagon
-Wagner|n|m|=|44|kołodziej,stelmach;furman,woźnica
 Wagnis|n|n|Wagnisse|30|ryzykowne przedsięwzięcie
 Wagrien|n|||17|Wagria
 Wahhabit|n|m|Wahhabiten|0|wahabita,wahhabita
@@ -26642,7 +26682,7 @@ Waschschüssel|n|f|Waschschüsseln|17|umywalka
 Waschwanne|n|f|Waschwannen|0|balia
 Waschzwang|n|m|Waschzwänge|15|ablutomania
 Washington|n|n||45|Waszyngton
-Wasser|n|n|=|53|woda;wódka
+Wasser|n|n|=|53|woda
 Wasser lassen|o|||52|oddać mocz
 Wasser-|n|||53|nadrzeczny
 Wasseramsel|n|f|Wasseramseln|18|pluszcz zwyczajny,pluszcz
@@ -26748,6 +26788,7 @@ Wegeknie|n|n|=|0|zakole
 Wegerich|n|m|Wegeriche|20|babka
 Wegfahrt|n|f|Wegfahrten|15|wyjazd
 Weggabelung|n|f|Weggabelungen|22|rozgałęzienie
+Weggli|n|n|=|13|bułeczka (w Szwajcarii)
 Wegnahme|n|f|Wegnahmen|25|ujęcie
 Wegnehmen|n|||38|ujęcie
 Wegwarte|n|f|Wegwarten|17|cykoria=Zichorie
@@ -26818,7 +26859,6 @@ Weinberg|n|m|Weinberge|35|winnica=Weingarten
 Weinblatt-Ahorn|n|m|Weinblatt-ahorne|14|klon okrągłolistny
 Weinbrand|n|m|Weinbrände|25|winiak
 Weindrossel|n|f|Weindrosseln|0|drozdzik
-Weinen|n|||43|płacz,płakanie
 Weinernte|n|f|Weinernten|20|winobranie
 Weinessig|n|m||20|ocet winny
 Weinfass|n|n|Weinfässer|21|beczka na wino
@@ -26868,7 +26908,7 @@ Weißmeer|n|n|Weißmeere|0|Morze Białe
 Weißrusse|n|m|Weißrussen|18|Białorusin
 Weißrussin|n|f|Weißrussinnen|20|Białorusinka
 Weißrussisch|n|n||21|białoruski,język białoruski=belarussisch
-Weißrussland|n|n|Weißrussländer|36|Białoruś=Belarus
+Weißrussland|n|||36|Białoruś=Belarus
 Weißrückenspecht|n|m|Weißrückenspechte|0|dzięcioł białogrzbiety
 Weißstorch|n|m|Weißstörche|21|bocian biały=Klapperstorch
 Weißwein|n|m|Weißweine|33|białe wino
@@ -26921,13 +26961,12 @@ Weltuntergang|n|m|Weltuntergänge|33|koniec świata=Ende der Welt,Weltende
 Weltwassertag|n|m|Weltwassertage|14|Światowy Dzień Wody
 Welwitschie|n|f|Welwitschien|0|welwiczja
 Wemfall|n|m|Wemfälle|0|celownik=Dativ
-Wende|n|f|Wenden|42|przełom;Słowianin
+Wende|n|f|Wenden|42|przełom,zwrot
 Wendehals|n|m|Wendehälse|24|krętogłów
 Wendekreis|n|m|Wendekreise|25|zwrotnik
 Wendekreis des Krebses|n|m||20|zwrotnik Raka
 Wendekreis des Steinbocks|n|m||17|zwrotnik Koziorożca
 Wendeltreppe|n|f|Wendeltreppen|27|schody kręcone,schody kręte
-Wenden|n|||44|Kieś
 Wenfall|n|m|Wenfälle|0|biernik,accusativus,akuzatiwus,akuzatyw=Akkusativ
 Wengen|n|||26|Wengen
 Wenzel|n|||36|Wacław
@@ -26945,6 +26984,7 @@ Werkel|n|n|=|20|katarynka
 Werken|n|n||43|warsztaty,ZPT=Werkunterricht
 Werkojote|n|m|Werkojoten|0|kojotołak
 Werkstatt|n|f|Werkstätten|42|warsztat
+Werkstudent|n|m|Werkstudenten|29|student pracujący
 Werktag|n|m|Werktage|30|dzień roboczy
 Werkunterricht|n|m|Werkunterrichte|21|warsztaty,ZPT=Werken
 Werkzeug|n|n|Werkzeuge|41|narzędzie,instrument
@@ -26971,7 +27011,7 @@ Wesir|n|m|Wesire|24|wezyr
 Wespe|n|f|Wespen|30|osa
 Wespenbussard|n|m|Wespenbussarde|16|trzmielojad,pszczołojad
 Wessi|n|m|Wessis|25|zachodniak
-West|n|m|Weste|46|zachód
+West|n|m||46|zachód
 Westalpen|n|p||21|Alpy Zachodnie
 Westbengalen|n|n|=|18|Bengal Zachodni
 Westberlin|n|||30|Berlin Zachodni
@@ -27311,7 +27351,6 @@ Wort|n|n|Wörter|52|słowo,wyraz
 Wortart|n|f|Wortarten|24|część mowy
 Wortbildung|n|f|Wortbildungen|24|słowotwórstwo
 Wortbildungsnest|n|n|Wortbildungsnester|0|gniazdo słowotwórcze
-Worte|n|||49|słowa
 Wortfamilie|n|f|Wortfamilien|13|rodzina wyrazów
 Wortführer|n|m|=|29|rzecznik
 Worthalten|n|||0|słowność
@@ -27330,7 +27369,6 @@ Wrestling|n|n||34|wrestling
 Wringmaschine|n|f|Wringmaschinen|0|wyżymaczka
 Wronke|n|||0|Wronki
 Wronken|n|||0|Wronki
-Wu|n|n||36|Język wu
 Wucher|n|m||30|lichwa
 Wucherer|n|m|=|26|lichwiarz=Kredithai
 Wuchs|n|m|Wüchse|41|wzrost
@@ -27497,7 +27535,7 @@ Yongin|n|n||0|Jongin
 York|n|||49|York
 Yorkshireterrier|n|m|=|0|yorkshire terrier
 YouTuber|n|m|=|37|youtuber,youtuberka
-Youtube|n|f|Youtuben|48|YouTube
+Youtube|n|n||48|YouTube
 Ypern|n|n||25|Ieper
 Ypsilon|n|n|Ypsilons|22|ipsylon,igrek
 Ysop|n|m|Ysope|17|hyzop lekarski
@@ -27676,7 +27714,6 @@ Zensus|n|m|=|30|spis ludności;cenzus wyborczy
 Zentaur|n|m|Zentauren|20|centaur=Kentaur
 Zentiliter|n|m|=|14|centylitr
 Zentimeter|n|m|=|42|centymetr
-Zentral|n|||41|centralny,środkowy
 Zentralalpen|n|p||20|Alpy Centralne
 Zentralamerika|n|n|Zentralameriken|26|Ameryka Centralna
 Zentrale|n|f|Zentralen|46|centrala
@@ -27713,7 +27750,7 @@ Zerstücklung|n|||0|rąbanie
 Zession|n|f|Zessionen|18|przelew,cesja
 Zeta|n|n|Zetas|26|dzeta
 Zettel|n|m|=|41|kartka papieru
-Zeug|n|n|Zeuge|46|narzędzie;ciuchy=Klamotten;bzdury
+Zeug|n|n||46|rzeczy,graty;bzdury
 Zeuge|n|m|Zeugen|42|świadek
 Zeugenberg|n|m|Zeugenberge|0|ostaniec
 Zeughaus|n|n|Zeughäuser|27|cekhauz
@@ -27764,7 +27801,6 @@ Zieselmaus|n|f|Zieselmäuse|0|suseł
 Ziffer|n|f|Ziffern|36|cyfra=Zahl,Zahlzeichen;punkt
 Zifferblatt|n|n|Zifferblätter|26|cyferblat
 Zigarette|n|f|Zigaretten|39|papieros
-Zigaretten|n|n||41|papierosowy
 Zigarettenautomat|n|m|Zigarettenautomaten|20|automat do sprzedaży papierosów,automat z papierosami
 Zigarettenetui|n|n|Zigarettenetuis|17|papierośnica
 Zigarettenpackung|n|f|Zigarettenpackungen|17|paczka papierosów=Zigarettenschachtel
@@ -27856,6 +27892,8 @@ Ziviltrauung|n|f|Ziviltrauungen|12|ślub cywilny
 Ziwotitz|n|||0|Żywocice
 Zlin|n|||16|Zlin
 Zloty|n|m|Zlotys|27|złoty
+Zmittag|n|n|=|16|obiad (w Szwajcarii)
+Znacht|n|n|=|15|kolacja (w Szwajcarii)
 Znaim|n|n||25|Znojmo
 Znüni|n|||17|drugie śniadanie=zweites Frühstück,Gabelfrühstück
 Zobel|n|m|=|29|soból
@@ -27957,7 +27995,7 @@ Zusammenarbeit|n|f||48|współpraca=Mitarbeit
 Zusammenballung|n|||17|aglomeracyjny=Anhäufung
 Zusammenbruch|n|m|Zusammenbrüche|38|upadek,załamanie=Untergang,Einbruch,Niedergang
 Zusammenfassung|n|f|Zusammenfassungen|41|streszczenie;podsumowanie,ujęcie=Fazit
-Zusammenhang|n|m|Zusammenhänge|49|kontekst=Kontext
+Zusammenhang|n|m|Zusammenhänge|49|związek,powiązanie;kontekst=Kontext
 Zusammenkunft|n|f|Zusammenkünfte|33|spotkanie=Begegnung,Besprechung;zjazd
 Zusammenlaufen|n|n||27|zbieżność
 Zusammenprall|n|m|Zusammenpralle|26|zderzenie=Zusammenstoß,Anprall
@@ -27989,6 +28027,7 @@ Zuwachs|n|m|Zuwächse|38|wzrost=Wachstum,Anstieg,Zunahme
 Zuwanderer|n|m|=|36|imigrant=Einwanderer,Immigrant
 Zuwanderung|n|f|Zuwanderungen|38|imigracja=Einwanderung,Immigration
 Zuwenig|n|n||32|brak,niedobór
+Zvieri|n|n|=|11|podwieczorek (w Szwajcarii)
 Zwang|n|m|Zwänge|41|przymus,mus=Nötigung
 Zwangsarbeit|n|f|Zwangsarbeiten|34|katorga
 Zwangsarbeiter|n|m|=|30|katorżnik
@@ -28225,6 +28264,7 @@ abbuchen|v|||23|odpisać z konta
 abbürsten|v|||17|usuwać,szczotka;szczotkować,szczyścić;besztać,ochrzaniać
 abbüßen|v|||17|odbywać,odsiadywać;odpokutowywać
 abchasisch|a|||0|abchaski
+abchecken|v|||26|sprawdzać,obczaić
 abdanken|v|||26|abdykować=zurücktreten,abtreten
 abdecken|v|||35|przysłaniać
 abderitisch|a|||0|abderycki
@@ -28264,6 +28304,7 @@ abfallen|v|||30|odpadać=bröckeln,abbröckeln
 abfallfrei|a|||0|bezodpadowy
 abfangen|v|||32|przechwycić
 abfassen|v|||22|formułować=formulieren
+abfeiern|v|||29|imprezować na całego;odbierać nadgodziny
 abfeilen|v|||14|opiłować
 abfertigen|v|||24|odprawiać
 abfliegen|v|||23|lecieć,odlatywać
@@ -28313,19 +28354,19 @@ abhaken|v|||31|zdejmować z haka;odhaczyć,odfajkować
 abhalten|v|||39|powstrzymywać;odbywać,przeprowadzać;wysadzać
 abhanden kommen|v|||34|przepadać
 abhandenkommen|v|||19|zaginąć,zapodziewać się,zawieruszać się
-abhauen|v|||33|uciekać=fliehen,entkommen,flüchten,weglaufen;odrąbać
+abhauen|v|||33|zwiewać,uciekać=fliehen,entkommen,flüchten,weglaufen;odrąbać
 abheben|v|||37|podejmować;podnosić;odbierać;odróżniać się,odcinać się
 abheften|v|||22|odkładać do akt,wpinać do segregatora
 abheilen|v|||20|goić
 abhetzen|v|||12|zgonić się
 abhobeln|v|||10|heblować,zheblować
 abhold|a|||17|nieprzychylny,nieskłonny=abgeneigt
-abholen|v|||41|odbierać;zabierać,aresztować=mitnehmen
+abholen|v|||41|odbierać,odebrać
 abholzen|v|||26|wycinać,karczować;wykarczować
 abhorchen|v|||14|osłuchiwać
 abhorreszieren|v|||0|brzydzić
 abhusten|v|||18|odkrztuszać
-abhängen|v|||38|zależeć
+abhängen|v|||38|zależeć;spędzać czas,bujać się
 abhängig|a|||45|uzależniony,zależny=süchtig
 abhärten|v|||17|hartować,uodporniać
 abhäuten|v|||12|ściągać skórę,zdejmować skórę
@@ -28344,9 +28385,10 @@ abklemmen|v|||23|zaciskać,odłączać
 abklingen|v|||28|uśmierzać=zurückgehen
 abklopfen|v|||24|obmacywać
 abklären|v|||30|wyjaśnić,wyjaśniać
-abkommen|v|||43|odbiegać,odchodzić;pochodzić;wychodzić z mody;chudnąć
+abkommen|v|||43|zbaczać;odchodzić od tematu
 abkoppeln|v|||24|puszczać wolno,spuszczać;odczepić
 abkratzen|v|||25|przekręcać
+abkönnen|v|||16|znosić,trawić
 abkühlen|v|||34|stygnąć,ostygać
 abladen|v|||30|rozładowywać,wyładowywać
 ablagern|v|||23|odłożyć,odkładać
@@ -28364,12 +28406,13 @@ ableugnen|v|||12|wyprzeć się,wypierać się
 ablichten|v|||28|skopiować,kopiować;pstrykać,pstryknąć
 abluchsen|v|||19|przejrzeć;wyłudzić,wyłudzać
 ablösen|v|||34|odrywać=abbrechen,abreißen,losbrechen
+abmelden|v|||30|wymeldować;wypisać się
 abmessen|v|||24|odmierzyć
 abmähen|v|||16|kosić,wykaszać=sensen
 abmühen|v|||23|borykać się
 abnabeln|v|||16|odcinać pępowinę;uniezależniać się
 abnagen|v|||14|obgryzać,obgryźć
-abnehmen|v|||42|wierzyć,ufać;zdjąć=herunternehmen;zmniejszyć;podnieść;schudnąć
+abnehmen|v|||42|chudnąć;zdejmować;odbierać (telefon);zmniejszać się
 abnorm|a|||22|nienormalny=abartig,unnormal,aberrant
 abnutzen|v|||22|niszczyć,zużywać
 abnötigen|v|||13|wymuszać
@@ -28387,6 +28430,7 @@ abrasieren|v|||23|golić,ogolić;zrównywać z ziemią
 abrasiv|a|||13|ścierny,abrazyjny
 abraten|v|||30|odradzać,odradzić
 abrechnen|v|||31|wyliczać
+abregen|v|||19|wyluzować,ochłonąć
 abreiben|v|||24|wycierać=abwischen;ścierać
 abreisen|v|||30|wyjeżdżać,odjeżdżać=abfahren,davonfahren
 abreißen|v|||35|zrywać,odrywać,wyrywać=abbrechen,losbrechen;burzyć;urywać;odsługiwać
@@ -28410,8 +28454,8 @@ abschicken|v|||31|odprawiać
 abschieben|v|||36|wynieść się,odchodzić;wygnać z kraju,wydalać;zrzucać winę
 abschlachten|v|||29|zarzynać
 abschlagen|v|||29|ścinać=abhacken
-abschleppen|v|||31|poderwać;holować
-abschließen|v|||40|ukończyć=beenden,absolvieren;zamykać;zawierać
+abschleppen|v|||31|holować;wyrwać,poderwać
+abschließen|v|||40|ukończyć=beenden,absolvieren;zamykać na klucz;zawierać (umowę)
 abschmieren|v|||20|odpisać
 abschminken|v|||27|zmywać szminkę
 abschneiden|v|||39|obcinać,odcinać
@@ -28433,6 +28477,7 @@ abseihen|v|||20|odsączać,odcedzać
 abseits|o|||42|nieopodal
 abseits von|o|||42|niezbyt daleko
 absentieren|v|||0|absentować
+abservieren|v|||18|spławić,rzucić
 absetzen|v|||39|odrywać=ablösen
 absichtlich|a|||40|zamierzony,celowy,umyślny=gezielt,vorsätzlich,mutwillig
 absinken|v|||30|osiadać
@@ -28472,7 +28517,7 @@ abstrakt|a|||35|abstrakcyjny
 abstraktionistisch|a|||0|abstrakcjonistyczny
 abstrus|a|||27|niejasny,zawiły,zagmatwany
 abstumpfen|v|||22|znieczulać=betäuben
-abstürzen|v|||32|runąć
+abstürzen|v|||32|spadać,runąć;zawiesić się (o komputerze);upić się
 abstützen|v|||27|wspierać,podeprzeć,podpierać=unterstützen,stützen;pomagać;wspierać się,podpierać się
 absuchen|v|||27|przeszukiwać,obmacywać
 absurd|a|||40|absurdalny,bezsensowny,niedorzeczny=abwegig,widersinnig,aberwitzig
@@ -28520,6 +28565,7 @@ abzeichnen|v|||27|odrysowywać;zaznaczać,parafować,podsygnować,postawić para
 abziehen|v|||38|ociągać,odejmować=subtrahieren
 abzielen|v|||30|zmierzać
 abzirkeln|v|||0|okrążyć
+abzocken|v|||27|naciągać,zdzierać kasę
 abzweigen|v|||26|skubnąć;rozgałęziać,rozwidlać
 abzählen|v|||28|wyliczać
 abzäunen|v|||10|odgradzać
@@ -28536,6 +28582,7 @@ achaiisch|a|||0|achajski
 achaten|a|||12|agatowy
 achromatisch|a|||0|achromatyczny
 achsensymmetrisch|a|||10|symetryczny w stosunku do osi,symetryczny względem osi
+achso|o|||38|aha
 acht|o|||50|osiem
 achtbändig|a|||0|ośmiotomowy
 achte|a|||40|ósmy
@@ -28805,13 +28852,12 @@ altsächsisch|a|||14|starosaksoński
 alttürkisch|a|||0|staroturecki,staroturkijski
 altägyptisch|a|||16|staroegipski
 alveolar|a|||14|dziąsłowy,alweolarny,przedniojęzykowo-dziąsłowy
-am|o|||65|naj-
+am|o|||65|naj-;na,przy
 am Abend|o|||53|wieczorem=abends
 am Hungertuch nagen|o|||22|gryźć parapet,przymierać głodem
 am Sankt-Nimmerleins-Tag|o|||15|na Święty Nigdy
 am Tag|o|||56|dziennie
 am Telefon hängen|v|||44|wisieć na telefonie
-am wenig|o|||54|co najmniej
 amalgamieren|v|||0|mieszać,stapiać,zlepiać;amalgamować
 amarantrot|a|||0|amarantowy
 amateurhaft|a|||22|amatorski
@@ -28843,7 +28889,6 @@ amöboid|a|||0|ameboidalny
 amüsant|a|||36|zabawny=lustig,ulkig
 amüsieren|v|||33|bawić,rozbawiać=erheitern,belustigen,bespaßen
 an|o|||67|w;po,nad;na;o
-an Haus liegen|a|||50|przydomowy
 an Stelle|o|||52|na miejscu
 an Stelle von|o|||52|na miejscu
 an den Tag legen|v|||48|dać wyraz
@@ -28877,7 +28922,6 @@ anbinden|v|||28|przywiązywać
 anblicken|v|||19|spojrzeć,spoglądać
 anbohren|v|||19|wiercić,wywiercić,borować,wyborować;dowiercić się
 anbraten|v|||31|przypiekać,podypiekać
-anbraten bis alles glasig sein|v|||25|zeszklić
 anbrechen|v|||24|nastawać
 anbrennen|v|||30|palić;zapalać się;przypalać się
 anbrennen lassen|v|||30|przypalić
@@ -28940,12 +28984,14 @@ angelsächsisch|a|||21|anglosaski
 angemessen|a|||41|na miejscu,odpowiedni,adekwatny=entsprechend,passend,adäquat
 angenehm|a|||43|miły,przyjemny=wohltuend;przyjemnie
 angenähert|a|||29|przybliżony
+angepisst|a|||34|wkurzony
 angeschlagen werden|v|||35|obijać
 angeschlossen|a|||41|uzbrojony
 angesehen|a|||45|ceniony,poważany,renomowany
 angesichts|o|||45|w obliczu,wobec,w świetle
 angesichts gegenüber|o|||45|wobec
 angestoßen werden|v|||33|obijać
+angetrunken|a|||30|podpity
 angewandt|a|||38|stosowany
 angewiesen|a|||43|zależny
 angezogen|a|||40|ubrany=gekleidet
@@ -28968,7 +29014,7 @@ anheizen|v|||29|rozpalać
 anhusten|v|||15|kaszleć;ganić
 anhängen|v|||34|przyczepiać
 anhäufen|v|||26|zgromadzić
-anhören|v|||41|słychać,poznawać;brzmieć;wysłuchiwać
+anhören|v|||41|słuchać,wysłuchać;brzmieć
 anikonisch|a|||0|aikoniczny
 animalisch|a|||21|zwierzęcy,animalny=tierisch
 animieren|v|||32|animować
@@ -28996,12 +29042,13 @@ anliegen|v|||42|przylegać
 anlächeln|v|||22|uśmiechać się
 anlässlich|o|||43|z okazji
 anlügen|v|||27|okłamywać
-anmachen|v|||34|zapalić,zaczepiać=ansprechen,belästigen
+anmachen|v|||34|włączać;podrywać;zaczepiać=ansprechen,belästigen
 anmahnen|v|||19|upominać
 anmaßend|a|||30|lekceważąco,lekceważący,chełpliwy=respektlos
 anmelden|v|||42|zgłaszać;zgłaszać się;ogłaszać,zapowiadać;zalogować się
 anmerken|v|||35|zauważyć,dodać=merken,beachten,bemerken
 anmischen|v|||20|mieszać
+anmotzen|v|||14|warczeć na kogoś,ochrzaniać
 anmustern|v|||0|zaciągać
 annehmbar|a|||28|do przyjęcia=akzeptabel
 annehmen|v|||44|przyjmować,przybierać,zakładać,uznawać=erkennen,akzeptieren,entgegennehmen
@@ -29025,7 +29072,7 @@ anquasseln|v|||0|zagadywać,zagadnąć
 anregen|v|||35|zachęcać,pobudzać=ermutigen
 anreisen|v|||32|przyjechać,przyjeżdżać,nadjechać,nadjeżdżać
 anrichten|v|||36|urządzać,wyrządzać,nabroić;przyrządzać
-anrufen|v|||43|dzwonić=anklingeln;wezwać;wołać
+anrufen|v|||43|dzwonić,zadzwonić=anklingeln;wołać
 ans|o|||48|do,na
 ans Tageslicht kommen|o|||37|ujrzeć światło dzienne
 ansatzweise|a|||36|częściowo,w zarysie
@@ -29033,12 +29080,13 @@ ansaugen|v|||23|wessać,wsysać
 anschalten|v|||30|włączyć
 anschauen|v|||44|oglądać=Ansehen,beobachten,gucken,betrachten,angucken
 anschaulich|a|||36|obrazowy,obrazowo=plastisch,bildhaft;zrozumiały,poglądowy,poglądowo
-anscheinend|o|||46|pozornie=scheinbar
+anscheinend|o|||46|najwidoczniej,chyba;pozornie=scheinbar
 anschlagen|v|||28|obijać
 anschließen|v|||41|przyłączać
 anschließend|o|||48|potem,następnie=darauf,später,danach,daraufhin,hinterher
 anschmiegen|v|||21|przytulać
 anschnallen|v|||28|przypinać;zapinać
+anschnauzen|v|||17|ochrzanić,nakrzyczeć
 anschrauben|v|||21|przykręcić śrubami,przykręcać,przytwierdzać śrubami,przyśrubować
 anschwellen|v|||28|puchnąć,przybierać=zunehmen
 anschwärzen|v|||23|oczerniać=verleumden
@@ -29158,7 +29206,7 @@ anwenden|v|||40|stosować;użyć,zastosować
 anwerben|v|||29|werbować=rekrutieren
 anwesend|a|||41|obecny
 anzahlen|v|||23|wpłacić,wpłacać
-anzeigen|v|||43|zgłaszać,doniesienie
+anzeigen|v|||43|pokazywać,wskazywać;zgłaszać na policję
 anziehen|v|||42|zakładać,ubierać=bekleiden,ankleiden;przyciągać
 anziehend|a|||32|pociągający,atrakcyjny=attraktiv
 anzweifeln|v|||29|powątpiewać
@@ -29328,6 +29376,7 @@ auf dem hohen Ross sitzen|v|||39|zadzierać nosa
 auf den Arm nehmen|v|||47|robić sobie jaja
 auf den Beinen sein|v|||42|być na nogach
 auf den Hund kommen|o|||48|pójść na psy,zejść na psy
+auf den Keks gehen|v|||36|działać na nerwy,wkurzać
 auf den Sankt-Nimmerleins-Tag|o|||15|ad Kalendas Graecas
 auf den Wecker gehen|v|||37|zawracać głowę
 auf der Basis von|o|||48|na podstawie
@@ -29339,7 +29388,6 @@ auf der Stelle|o|||52|z miejsca
 auf der Weide halten|v|||36|wypasać
 auf der Zunge liegen|v|||42|mieć na końcu języka
 auf der faulen Haut liegen|o|||34|leżec do góry brzuchem
-auf der neu Stand bringen|v|||49|uaktualniać
 auf des Messers Schneide stehen|o|||29|stać na ostrzu noża
 auf die Barrikaden gehen|o|||32|iść na barykady
 auf die Nerven fallen|v|||44|grać na nerwach
@@ -29351,7 +29399,6 @@ auf eigene Faust|o|||42|na własną rękę=eigenverantwortlich
 auf eigene Gefahr|o|||48|na własne ryzyko
 auf einzelne Aufträge|a|||39|na zamówienie
 auf großem Fuß leben|o|||42|żyć na wysokiej stopie
-auf in Rente|a|||44|emerytowany
 auf jeden Fall|o|||52|na pewno,koniecznie=sicher,bestimmt,unbedingt,sicherlich,allemal;w każdym razie
 auf jemand stehen|v|||52|lecieć
 auf keine Kuhhaut gehen|o|||22|w pale się nie mieści
@@ -29377,6 +29424,7 @@ aufdecken|v|||33|wykrywać=ermitteln
 aufdrehen|v|||30|nakręcać
 aufdringlich|a|||33|nachalny,natrętny
 aufdrängen|v|||30|przykleić,narzucać,przyklejać
+aufeinander|o|||42|jeden na drugim,na siebie nawzajem
 auferstehen|v|||30|zmartwychwstawać
 auferwecken|v|||18|przywrócić
 aufessen|v|||29|zjadać
@@ -29390,9 +29438,10 @@ auffädeln|v|||14|nawlec,nawlekać
 auffällig|a|||41|niezwykły,jaskrawy,krzykliwy,ekstrawagancki
 aufführen|v|||34|wystawiać;wyliczać
 auffüllen|v|||32|dopełniać
-aufgeben|v|||43|zadawać;rezygnować,porzucać
+aufgeben|v|||43|rezygnować,poddawać się;nadawać (bagaż);zadawać
 aufgeblasen|a|||30|napuszony=eingebildet,überheblich
 aufgebracht|a|||38|wzburzony
+aufgedreht|a|||31|nakręcony,pobudzony
 aufgefüllt werden|v|||33|odbudowywać
 aufgehen|v|||35|wschodzić
 aufgeklärter Absolutismus|n|||24|absolutyzm oświecony
@@ -29405,7 +29454,7 @@ aufglühen|v|||10|rozżarzać się,rozżarzyć się
 aufgraben|v|||18|rozkopać,rozkopywać
 aufgrund|o|||52|z powodu
 aufhalsen|v|||20|narzucać=aufzwingen,oktroyieren
-aufhalten|v|||41|zatrzymać=anhalten;przebywać=verweilen;zatrzymywać
+aufhalten|v|||41|zatrzymywać;przytrzymać (drzwi);przebywać=verweilen
 aufhebeln|v|||18|wyważać
 aufheben|v|||38|znosić,anulować,unieważniać=annullieren;podnosić=heben;przechowywać=aufbewahren
 aufheitern|v|||24|rozweselić=erfreuen,belustigen
@@ -29431,8 +29480,9 @@ auflöten|v|||0|przylutować
 aufmachen|v|||39|otworzyć,otwierać=öffnen
 aufmerksam|a|||45|uważny=achtsam
 aufmucken|v|||20|podskakiwać
+aufmuntern|v|||29|pocieszać,rozweselać
 aufmüpfig|a|||23|krnąbrny,niezdyscyplinowany
-aufnehmen|v|||45|podjąć,przyjąć;nagrać
+aufnehmen|v|||45|nagrywać,nagrać;przyjmować;podejmować,podjąć
 aufnähen|v|||14|przyszyć,naszyć,przyszywać,naszywać
 aufopfern|v|||24|poświęcać=opfern
 aufpassen|v|||42|uważać
@@ -29476,7 +29526,7 @@ aufsperren|v|||23|rozdziawić
 aufspielen|v|||31|popisywać
 aufsprühen|v|||16|spryskać,spryskiwać
 aufspüren|v|||32|wykrywać
-aufstehen|v|||42|powstawać,wstawać;być otwartym
+aufstehen|v|||42|wstawać,wstać;być otwartym
 aufsteigen|v|||37|wspinać;wsiadać;awansować=aufrücken,avancieren;unosić,wznosić=aufragen;ogarniać,nachodzić
 aufstellen|v|||41|zastawiać
 aufstrahlen|v|||12|rozanielać
@@ -29549,6 +29599,7 @@ ausdrucken|v|||38|drukować
 ausdruckslos|a|||21|bez wyrazu
 ausdrücken|v|||41|wyrażać=artikulieren;wyrazić=ausquetschen;wyciskać;zgasić
 ausdrücklich|a|||44|wyraźny,jednoznaczny,stanowczy=deutlich,eindeutig
+auseinander|o|||44|osobno,od siebie
 auseinander gehen|v|||44|rozpraszać
 auseinander klaffen|v|||27|pogłębiać
 auseinanderbrechen|v|||26|rozwalić się,rozwalać się;rozłamać,rozłamywać
@@ -29577,7 +29628,7 @@ ausgedehnt weit|a|||34|obszerny
 ausgefallen|a|||39|wyszukany
 ausgefeilt werden|v|||23|pogłębiać
 ausgeglichen|a|||38|skompensowany
-ausgehen|v|||44|wyjść=rausgehen;zakładać=annehmen;wyczerpać;gasnąć=erlöschen
+ausgehen|v|||44|wychodzić,wyjść=rausgehen;kończyć się;zakładać=annehmen;gasnąć=erlöschen
 ausgekocht|a|||24|cwany=abgefeimt
 ausgerechnet|o|||43|właśnie,akurat
 ausgeschlossen|a|||45|niemożliwy,wykluczony=unmöglich
@@ -29585,6 +29636,7 @@ ausgesprochen|a|||44|oczywisty,wyraźny=deutlich
 ausgestalten|v|||24|urządzić,urządzać;rozbudować,rozbudowywać
 ausgestirnt|a|||0|rozgwieżdżony
 ausgesucht|a|||40|wyszukany=auserlesen
+ausgewählt|a|||42|wybrany
 ausgezeichnet|a|||45|świetnie;doskonale,wyborny
 ausgiebig|a|||37|do woli,obszernie
 ausgießen|v|||23|wylewać
@@ -29637,6 +29689,7 @@ auspreisen|v|||0|metkować
 ausprobieren|v|||42|wypróbować
 auspumpen|v|||23|pompować
 ausquetschen|v|||20|wyrazić,wyrażać=ausdrücken;wycisnąć,wyciskać;przemaglować kogoś
+ausrasten|v|||32|wściec się,stracić panowanie nad sobą
 ausrechnen|v|||32|obliczyć,wyliczyć=berechnen
 ausreichen|v|||38|wystarczać=reichen
 ausreichend|o|||45|wystarczająco,wystarczający=genügend,hinreichend,hinlänglich
@@ -29890,6 +29943,7 @@ bedeutend|a|||38|znaczący,znaczny=erheblich,maßgeblich,beträchtlich
 bedeutsam|a|||34|doniosły=gewichtig
 bedienen|v|||42|posługiwać,obsługiwać,częstować,usługiwać
 bedingen|v|||30|warunkować
+bedingt|a|||43|warunkowy,częściowo
 bedingungslos|a|||33|bezwarunkowy
 bedrohen|v|||36|grozić,zagrozić=androhen
 bedrohlich|a|||35|groźny,złowrogi=erschreckend
@@ -29921,7 +29975,7 @@ beflissen|a|||19|oddany,gorliwy
 befolgen|v|||36|przestrzegać
 befotzt|a|||0|popierdolone,popierdolony,popierdolona
 befragen|v|||37|wypytywać,przepytywać,ankietować,ankietyzować=ausfragen
-befreien|v|||42|zwalniać
+befreien|v|||42|uwalniać;zwalniać
 befrieden|v|||26|uspokajać
 befriedigen|v|||36|zaspokajać=stillen
 befriedigend|o|||34|zadowalający,zadowalająco=zufriedenstellend
@@ -29986,6 +30040,7 @@ behorchen|v|||0|podsłuchiwać;osłuchiwać
 behufs|o|||17|w celu
 behuft|a|||0|kopytny
 behutsam|a|||34|ostrożny=vorsichtig
+behämmert|a|||24|stuknięty,głupi
 behördlich|a|||28|urzędowy
 bei|o|||67|przy,u,mimo
 bei Adam und Eva anfangen|o|||40|od Adama i Ewy
@@ -30054,6 +30109,7 @@ belehren|v|||34|pouczać,pouczyć
 belehrend|a|||23|pouczający=lehrreich
 beleidigen|v|||39|obrażać;razić
 beleidigend|o|||34|obraźliwie,uwłaczający=ehrenrührig
+beleidigt|a|||42|obrażony,urażony
 belesen|a|||26|oczytany
 beleuchten|v|||35|oświetlać=erhellen,erleuchten,illuminieren,anleuchten
 belgisch|a|||26|belgijski
@@ -30076,7 +30132,6 @@ bemerkenswert|a|||40|znaczący,imponujący,zasługujący na uwagę=beeindruckend
 bemessen|v|||34|wymierzać
 bemängeln|v|||32|mieć pretensje,zarzucić,skrytykować
 bemühen|v|||41|starać
-bemühen sein|v|||41|starać się
 benachbart sein|v|||26|sąsiadować
 benachrichtigen|v|||33|donosić
 benachteiligen|v|||28|dyskryminować,krzywdzić=diskriminieren
@@ -30096,7 +30151,7 @@ beobachten|v|||45|obserwować=überwachen;oglądać,badać=Ansehen,gucken,anscha
 bepacken|v|||11|obładowywać
 bequem|a|||42|wygodny,komfortowy=komfortabel;wygodnicki
 bequemen|v|||33|raczyć
-beraten|v|||43|radzić=beratschlagen
+beraten|v|||43|doradzać,radzić=beratschlagen;obradować
 beratschlagen|v|||22|radzić,omówić,przedyskutować=beraten
 berauschen|v|||24|oszołomić,upoić
 berauschend|a|||30|upojny
@@ -30116,6 +30171,7 @@ bergamaskisch|a|||0|bergamski
 bergbaulich|o|||12|górniczy,górniczo
 bergen|v|||43|zawierać=enthalten,beinhalten;wydobywać
 bergig|a|||21|górzysty=gebirgig
+berichten|v|||46|relacjonować,informować,donosić
 berichtigen|v|||30|poprawiać,korygować,prostować=korrigieren
 berlinisch|a|||15|berliński
 bernisch|a|||11|berneński
@@ -30139,6 +30195,7 @@ beschatten|v|||25|zacieniać
 bescheiden|a|||38|skromny
 bescheinigen|v|||29|poświadczać,potwierdzać=bestätigen
 beschenken|v|||30|obdarzać=schenken
+bescheuert|a|||39|głupi,walnięty
 beschimpfen|v|||34|zwymyślać
 beschissen|a|||38|gówniany
 beschlagen|a|||28|wytrawny
@@ -30155,10 +30212,11 @@ beschränken|v|||39|ograniczać=begrenzen
 beschränkt|a|||43|ograniczony=begrenzt
 beschuldigen|v|||32|inkryminować=inkriminieren
 beschwatzen|v|||16|namówić
-sich beschweren|v|||40|obciążać,dociążać;skarżyć;narzekać
+sich beschweren|v|||40|skarżyć się,narzekać
 beschwerlich|a|||28|uciążliwy=mühsam
 beschwichtigen|v|||28|uciszać=beruhigen
 beschwipsen|v|||0|wstawiać
+beschwipst|a|||24|podchmielony,wstawiony
 beschwören|v|||32|wzywać,przywoływać,przyzywać
 beschädigt|a|||42|uszkodzony=Defekt,lädiert
 beschäftigen|v|||44|zajmować
@@ -30196,6 +30254,7 @@ bestechen|v|||33|przekupić
 bestechlich|a|||24|przekupny,skorumpowany=korrupt,käuflich
 bestehen|v|||48|istnieć;przetrwać;składać się;nalegać
 bestehenbleiben|v|||14|utrzymać się
+bestehend|a|||40|istniejący,obecny
 bestehlen|v|||26|okradać
 besteigen|v|||33|wspinać się=steigen
 bestellen|v|||44|zamówić
@@ -30204,7 +30263,6 @@ besteuern|v|||29|opodatkować,opodatkowywać
 bestialisch|a|||25|bestialski
 bestimmen|v|||44|określić,ustalić=ausmachen,herausfinden
 bestimmt|o|||52|na pewno=sicher,auf jeden Fall,sicherlich,allemal
-bestimmt Artikel|n|||49|rodzajnik określony
 bestrafen|v|||38|karać
 bestreiten|v|||39|negować,zaprzeczać
 beständig|a|||36|odporny
@@ -30218,18 +30276,20 @@ beteiligen|v|||40|brać udział=teilnehmen,mitmachen
 beten|v|||40|modlić się,modlić
 bethlehemisch|a|||0|betlejemski
 bethlehemitisch|a|||0|betlejemski
+betonen|v|||40|podkreślać,akcentować
 betonieren|v|||22|betonować
 betrachten|v|||44|oglądać=Ansehen,beobachten,gucken,anschauen,angucken;obserwować,uznawać;uważać
+betragen|v|||40|wynosić
 betrauen|v|||25|powierzać
 betreffen|v|||40|dotyczyć=angehen,zutreffen;dotykać
 betreffend|a|||38|dotyczący=bezüglich,hinsichtlich
 betreiben|v|||44|prowadzić;zajmować,uprawiać
 betreten|v|||42|wchodzić=eintreten,reingehen,hineingehen
 betreuen|v|||37|prowadzić;opiekować
-betrieben|v|||45|trudnić się
 betrieblich|a|||27|firmowy,zakładowy
 betriebsfremd|a|||0|pozazakładowy
 betrinken|v|||32|upijać
+betroffen|a|||45|dotknięty,poszkodowany;poruszony
 betrunken|a|||41|pijany=besoffen
 betrunken machen|v|||41|poić
 beträchtlich|o|||34|znacznie,znaczny=erheblich,bedeutend,ansehnlich
@@ -30378,15 +30438,16 @@ bizarr|a|||33|dziwny=merkwürdig,sonderbar
 blad|a|||19|gruby
 bladen|v|||15|jeździć na rolkach
 blaken|v|||0|dymić,kopcić,migotać,zamigotać
+blamabel|a|||21|żenujący,kompromitujący
 blamieren|v|||31|ośmieszać,kompromitować=bloßstellen,kompromittieren;ośmieszyć
 blanchieren|v|||19|blanszować,obgotowywać
-blasen|v|||41|dmuchać=pusten;laska;robić loda;dąć
+blasen|v|||41|dmuchać=pusten;dąć
 blasiert|a|||20|zblazowany
 blass|a|||36|blady
 blass werden|v|||36|jaśnieć
 blassrosa|a|||20|bladoróżowy
 blattlos|a|||14|bezlistny
-blau|a|||46|niebieski,błękitny,modry
+blau|a|||46|niebieski,błękitny;pijany,wstawiony
 blaue Montag|o|||42|szewski poniedziałek
 blaue Polizei|n|f||43|granatowa policja
 blauen Dunst vormachen|v|||28|mydlić oczy
@@ -30405,7 +30466,7 @@ bleifrei|a|||21|bezołowiowy
 bleihaltig|a|||12|zawierający ołów
 blenden|v|||34|oślepiać
 blessieren|v|||0|kaleczyć
-blicken|v|||42|spojrzeć;spoglądać=schauen
+blicken|v|||42|patrzeć,spoglądać=schauen;kapować
 blind|a|||43|ślepy,niewidomy
 blind machen|v|||42|oślepiać
 blinder Eifer|n|||32|słomiany zapał
@@ -30468,7 +30529,7 @@ brav|a|||40|grzeczny,posłuszny=Gehorsam,artig,folgsam
 bravo|o|||40|brawo
 bravourös|a|||23|brawurowy
 brechen|v|||43|łamać;zrywać;wymiotować
-breit|a|||46|szeroki;szeroko,rozwlekły
+breit|a|||46|szeroki,szeroko;najarany,zalany
 breit machen|v|||45|gnieździć się
 breitbandig|a|||13|szerokopasmowy
 breitschulterig|a|||0|barczysty
@@ -30480,7 +30541,7 @@ brennbar|a|||24|zapalny
 brennen|v|||41|palić,płonąć;piec;wypalać
 brenzlig|a|||28|niepokojący,kłopotliwy,drażliwy=bedenklich,beunruhigend,besorgniserregend,verfänglich
 bretonisch|a|||18|bretoński
-bringen|v|||53|przynieść
+bringen|v|||53|przynosić,przynieść;zawozić,odprowadzać
 brisant|a|||31|kontrowersyjny;kruszący
 britisch|a|||33|brytyjski
 bronchial|a|||15|oskrzelowy
@@ -30503,7 +30564,7 @@ brüllen schreien|v|||35|ryczeć
 brünstig|a|||16|będący w okresie rui;podniecony
 brüsk|a|||22|nagle,nagły,raptownie,raptowny;szorstki,szorstko,opryskliwy,opryskliwie=grob,rau,Barsch,schroff
 brüten|v|||31|wysiadywać
-buchen|a|||41|bukowy
+buchen|v|||41|rezerwować,zarezerwować;księgować
 buchstabieren|v|||28|literować
 buchstäblich|o|||38|dosłownie,dosłowny
 buchwissenschaftlich|a|||0|bibliologiczny
@@ -30523,12 +30584,13 @@ burgundisch|a|||15|burgundzki
 burjatisch|a|||0|buriacki
 burundisch|a|||0|burundyjski
 byzantinisch|a|||21|bizantyjski,bizantyński
+bzw|o|||54|albo,względnie
 bäderkundlich|a|||0|balneologiczny
 bäh|o|||31|be
 bändigen|v|||31|poskramiać=zügeln
 bärtig|a|||21|brodaty
 bäuerlich|a|||25|chłopski,wiejski=ländlich
-bäumen|v|||41|podnosić,stanąć dęba;burzyć,bunotwać
+bäumen|v|||41|stawać dęba
 böhmisch|a|||28|czeski
 böhmische Dörfer|o|||31|chińszczyzna
 böhmische Dörfer sein|v|||31|siedzieć jak na tureckim kazaniu
@@ -30544,8 +30606,10 @@ bürgerlich|a|||35|mieszczański;cywilne,obywatelski
 bürokratisch|a|||27|biurokratyczny
 büßen|v|||32|pokutować
 c-Moll|n|n||37|c-moll
+ca|o|||52|około,circa
 campen|v|||32|campingować,kempingować
 carrarisch|a|||0|kararyjski
+carven|v|||16|jeździć na krawędziach
 ceteris paribus|o|||19|przy pozostałych warunkach równych
 ceylonesisch|a|||0|cejloński
 chancenlos|a|||32|bez szans
@@ -30557,7 +30621,7 @@ charismatisch|a|||27|charyzmatyczny
 chasarisch|a|||0|chazarski
 chatten|v|||34|na,czatować,rozmawiać,czacie
 chauvinistisch|a|||20|szowinistyczny
-checken|v|||38|sprawdzić,sprawdzać=kontrollieren;kapować=kapieren,schnallen
+checken|v|||38|kapować,czaić=kapieren,schnallen;sprawdzać=kontrollieren
 chemisch|a|||35|chemiczny
 chemische Addition|n|f||32|addycja
 chemische Reaktion|n|f||39|reakcja chemiczna
@@ -30594,9 +30658,11 @@ creme|a|||37|kremowy=cremefarben,cremefarbig
 cremefarben|a|||23|kremowy=Creme,cremefarbig
 cremefarbig|a|||0|kremowy=Creme,cremefarben
 cremig|a|||27|kremowy
+cringe|a|||31|żenujący,krindżowy
 ctg|o|||21|ctg
 cyber-|o|||36|cyber-
 d-Moll|n|n||37|d-moll
+d. h|o|||52|to znaczy,czyli
 da|o|||64|tam=dort;ponieważ,bo,gdyż,albowiem=denn;wtedy,wówczas,wtenczas;kiedy,gdy;tu,tutaj
 da haben Sie es|o|||60|proszę
 da ist was faul im Staate Dänemark|o|||30|źle się dzieje w państwie duńskim
@@ -30614,6 +30680,7 @@ dagegen|o|||51|przeciwko temu
 daheim|o|||43|w domu=zuhause
 daher|o|||54|stąd;dlatego=deshalb,darum,deswegen;stamtąd
 daherkommen|v|||28|nadejść,nadchodzić
+dahin|o|||48|tam,do tego miejsca
 dahinter|o|||44|z tyłu=hinten
 dahinterstehen|v|||20|popierać;kryć się
 dahinvegetieren|v|||20|wegetować
@@ -30637,7 +30704,7 @@ danken|v|||42|dziękować
 dann|o|||64|potem=darauf,später,danach,anschließend,daraufhin
 dantesk|a|||0|dantejski
 danteske Szenen|o|||0|dantejskie sceny
-daran|o|||54|po tym
+daran|o|||54|o tym,na tym;przy tym
 darauf|o|||55|potem,po czym=später,danach,anschließend,daraufhin,hinterher
 daraufhin|o|||45|po czym,potem=darauf,später,danach,anschließend,hinterher
 daraus|o|||49|z tego
@@ -30685,7 +30752,6 @@ dazwischen|o|||42|pomiędzy,w międzyczasie
 daß|o|||67|że
 de facto|o|||37|de facto
 de jure|o|||30|de iure
-de-|o|||56|de-
 deadjektivisch|a|||0|odprzymiotnikowy
 deaktivieren|v|||36|wyłączyć,dezaktywować=ausschalten
 debil|a|||24|debil
@@ -30725,6 +30791,7 @@ dekuvrieren|v|||0|demaskować
 delegieren|v|||28|delegować
 delektieren|v|||12|delektować się
 demagogisch|a|||17|demagogiczny
+dementsprechend|a|||42|odpowiednio,w związku z tym
 demilitarisieren|v|||0|demilitaryzować,zdemilitaryzować
 demineralisieren|v|||0|demineralizować
 demnach|o|||46|więc,zatem=also
@@ -30784,10 +30851,12 @@ der Weg ist das Ziel|o|||50|droga jest celem samym w sobie
 der Zug ist abgefahren|o|||36|już po ptakach
 der Zweck heiligt die Mittel|o|||28|cel uświęca środki
 der frühe Vogel fängt den Wurm|o|||35|temu Pan Bóg daje,kto rano wstaje
+derart|o|||43|tak bardzo,w taki sposób
 derb|a|||30|plugawy,rubaszny=unflätig
 derblecken|v|||13|wyśmiewać się,szydzić,naigrywać się
 dergleichen|a|||38|podobny,coś podobnego
 derivieren|v|||0|derywować
+derjenige|o|||42|ten (który)
 dermal|a|||16|skórny
 dermato-|o|||13|dermo-,dermato-
 dermatologisch|a|||13|dermatologiczny
@@ -30842,10 +30911,10 @@ diametral|a|||29|diametralnie
 diaphasisch|a|||0|diafazyczny
 diastratisch|a|||0|diastratyczny
 diatopisch|a|||0|diatopiczny
-dich|o|||59|siebie;się;ciebie,cię
+dich|o|||59|ciebie,cię;się
 dichotom|a|||17|dychotomiczny
 dichotomisch|a|||0|dychotomiczny=dichotom
-dicht|o|||44|gęsty,gęsto,szczelny
+dicht|o|||44|gęsty,szczelny;pijany
 dichtbesiedelt|a|||0|gęsto zaludniony,bardzo ludny
 dichthalten|v|||16|nie pisnąć ani słowa
 dick|a|||44|gruby=Fett,wohlgenährt;gęsty
@@ -30875,6 +30944,7 @@ die Wände haben Ohren|o|||40|ściany mają uszy
 die Würfel sind gefallen|o|||37|kości zostały rzucone
 die erste Geige spielen|o|||36|grać pierwsze skrzypce
 die Ärmel hochkrempeln|o|||22|zakasać rękawy
+diejenigen|o|||45|ci,te (którzy)
 dielektrisch|a|||0|dielektryczny
 dienen|v|||46|służyć=guttun
 dienstlich|o|||30|służbowy,służbowo
@@ -30927,7 +30997,6 @@ divers|a|||31|różny,rozmaity=unterschiedlich,vielfältig
 dividieren|v|||24|dzielić
 diätetisch|a|||12|dietetyczny
 diözisch|a|||0|dwupienny
-do|n|||46|do
 doch|o|||62|przecież;tak,jednakże=Ja
 dogmatisch|a|||28|dogmatyczny=rechthaberisch;bezkrytyczny
 doktrinär|a|||12|doktrynerski
@@ -30960,6 +31029,7 @@ drastisch|a|||38|drastyczny
 drauf|o|||50|na to,na tym
 drauf und dran|o|||47|o mały włos
 draufgängerisch|a|||18|zawadiacki
+draufhaben|v|||24|mieć w małym palcu,umieć
 drauftreten|v|||18|następować
 draußen|o|||48|na zewnątrz,na dworze;zewnątrz=außerhalb
 dreckig|a|||37|brudny,nieczysty,zanieczyszczony,poplamiony;nieuczciwy
@@ -31008,7 +31078,7 @@ dribbeln|v|||23|dryblować
 driften|v|||28|skłaniać się;dryfować
 drin|o|||49|w środku
 dringen|v|||35|przenikać;nalegać
-dringend|a|||46|pilnie
+dringend|a|||46|pilny,pilnie
 drinnen|a|||41|w środku,wewnątrz
 dritte|a|||49|trzeci
 drittens|a|||36|po trzecie
@@ -31021,11 +31091,11 @@ drucken|v|||40|drukować
 drängen|v|||40|pchać,popychać,popędzać,tłoczyć=drücken,schieben
 dröge|a|||27|suchy=trocken;nudny=langweilig
 dröhnen|v|||29|grzmieć=donnern
-drücken|v|||44|pchać=schieben,drängen,quetschen
+drüber|o|||44|nad tym,o tym
+drücken|v|||44|naciskać,pchać=schieben,drängen,quetschen;ściskać
 drückend heiß|o|||26|upalny,upalnie
 dschibutisch|a|||0|dżibucki
 du|o|||65|ty,się
-du sein|o|||61|berek
 duellieren|v|||26|pojedynkować
 duften|v|||29|pachnieć
 dulden|v|||36|tolerować,znosić=hinnehmen,tolerieren,erdulden
@@ -31049,6 +31119,7 @@ duratives Verb|n|||0|czasownik duratywny
 durch|o|||63|przez,poprzez
 durch Abwesenheit glänzen|o|||34|świecić nieobecnością
 durch Schaden wird man klug|o|||40|mądry Polak po szkodzie
+durch den Wind|a|||47|rozkojarzony,rozbity
 durch die rosarote Brille sehen|o|||27|widzieć coś przez różowe okulary
 durcharbeiten|v|||29|przerabiać
 durchatmen|v|||34|wziąć głęboki oddech,odetchnąć
@@ -31080,6 +31151,7 @@ durchpeitschen|v|||16|przepchnąć;wychłostać
 durchplanen|v|||16|zaplanować
 durchqueren|v|||32|przejść,przekroczyć=überqueren
 durchreisen|v|||19|podróżować,przejechać;objechać,przemierzać,przemierzyć,objeżdżać
+durchs|o|||43|przez
 durchschauen|v|||34|poznać=erkennen
 durchschlafen|v|||25|przespać
 durchschlagen|v|||31|bić
@@ -31150,6 +31222,7 @@ egalitär|a|||19|egalitarny
 eggen|v|||23|bronować
 egoistisch|a|||35|egoistyczny
 egozentrisch|a|||26|egocentryczny
+eh|o|||49|i tak,tak czy siak
 ehe|o|||49|zanim=bevor
 ehebrechen|v|||18|cudzołożyć=fremdgehen
 ehebrecherisch|a|||0|cudzołożny
@@ -31281,6 +31354,7 @@ eingehen|v|||43|wpływać,napływać,marnieć,zbiegać=einlaufen,verkümmern
 eingehend|a|||33|gruntowny=gründlich
 eingehüllt werden|v|||27|powlekać
 eingeschlossen|o|||39|w tym=inklusive,einschließlich
+eingeschnappt|a|||26|obrażony
 eingeschossig|a|||17|jednokondygnacyjny
 eingestehen|v|||34|przyznawać=gestehen,einräumen,zugestehen
 eingewölbt|a|||14|wklęsły
@@ -31372,7 +31446,7 @@ einsprachig|a|||16|jednojęzyczny
 einspritzen|v|||20|wstrzyknąć,wstrzykiwać=injizieren
 einst|o|||45|kiedyś=einmal;dawniej
 einstecken|v|||36|wziąć ze sobą,schować
-einsteigen|v|||40|załadowywać
+einsteigen|v|||40|wsiadać,wsiąść;wchodzić w interes
 einstellbar|a|||26|nastawny
 einstellen|v|||43|przygotować,nastawić;zatrudniać=anstellen;pojawić=Auftreten;nastawiać;wstrzymać,zawiesić
 einstimmig|a|||38|jednogłośny,jednomyślny,przez aklamację=einhellig,einmütig;jednogłosowy
@@ -31485,7 +31559,6 @@ emporhalten|v|||0|unieść,unosić
 empören|v|||29|oburzać=entrüsten
 empört|a|||38|oburzony=entrüstet
 emsig|a|||27|gorliwie=eifrig
-en|o|||49|anie,enie
 en bloc|o|||26|ogółem,en bloc=zusammen
 en masse|o|||44|wielkiej ilości,w masie,en masse
 encouragieren|v|||0|zachęcać
@@ -31503,7 +31576,7 @@ energetisch|a|||31|energetyczny
 energiereich|a|||15|wysokoenergetyczny
 energisch|a|||34|energiczny,sprężysty=tatkräftig,forsch
 eng|a|||46|wąski,ciasny,wąsko,obcisły
-engagieren|v|||40|angażować;reflexiv
+engagieren|v|||40|angażować;zatrudniać
 engagiert|a|||42|zaangażowany
 engelhaft|a|||13|anielski
 englisch|a|||49|angielski,angielska;brytyjski;anieslki
@@ -31566,7 +31639,7 @@ entscheidend|a|||43|decydujący,przemożny=ausschlaggebend
 entschieden|a|||48|zdecydowanie;zdecydowany=dezidiert
 entschlacken|v|||24|oczyścić,oczyszczać
 sich entschließen|v|||31|zdecydować
-sich entschuldigen|v|||42|tłumaczyć,usprawiedliwiać
+sich entschuldigen|v|||42|przepraszać;usprawiedliwiać
 entschuldigen Sie|o|||42|przepraszam
 entschweben|v|||16|oddalić się lekkim krokiem
 entsenden|v|||32|wysyłać=schicken,senden,aussenden
@@ -31635,7 +31708,7 @@ erbosen|v|||0|gniewać
 erbrechen|v|||35|wymiotować
 erbringen|v|||37|dokonywać,wyświadczyć;przynosić,przynosić zyski;przedstawiać,dowodzić;uregulować,wpłacać
 erbärmlich|o|||37|nieszczęśliwie=unglücklich
-erden|o|||40|by
+erden|v|||40|uziemiać
 erdenken|v|||20|wymyślić
 erdulden|v|||30|znosić=hinnehmen,dulden
 ereifern|v|||20|zapalić
@@ -31698,7 +31771,7 @@ erlassen|v|||39|darować,odpuścić,zwolnić,umorzyć;wydać,ogłosić
 erlauben|v|||44|pozwalać,pozwolić=zulassen,gestatten
 erlaubt|a|||47|dozwolony
 erleben|v|||46|przeżyć,ponieść,spędzać,doświadczyć=durchleben,verleben
-erledigen|v|||42|dopełniać=erfüllen
+erledigen|v|||42|załatwiać,załatwić
 erledigt|a|||44|przegrany,wykończony
 erlegen|v|||33|bić,ubijać
 erleichtern|v|||40|ułatwiać,odciążyć,uspokajać,buchnąć=vereinfachen
@@ -31776,7 +31849,7 @@ erste Geige spielen|v|||36|grać pierwsze skrzypce
 erste Kommunion|n|f||32|pierwsza komunia
 erstehen|v|||31|nabywać
 erstellen|v|||43|tworzyć,utworzyć=schaffen,errichten
-erstens|o|||42|najpierw,po pierwszym
+erstens|o|||42|po pierwsze,najpierw
 erster|a|||50|pierwszy
 erstgeboren|a|||0|pierworodny
 ersticken|v|||36|dusić się,udusić się
@@ -31827,10 +31900,9 @@ erzählerisch|a|||24|narracyjny=narrativ
 eröffnen|v|||41|zakładać,inaugurować
 es|o|||69|to,ono;się
 es ausreichen aus|v|||38|wystarczyć
-es gehen|v|||56|mieć
 es gehen um|o|||56|chodzi o
 es gehören sich|v|||50|należy
-es gibt|v|||60|być
+es gibt|v|||60|jest,są
 es gibt kein|v|||56|nie ma
 es gibt kein Zurück mehr|o|||53|klamka zapadła
 es handeln sich um|o|||47|chodzi o
@@ -31846,6 +31918,7 @@ essen|v|||53|jeść,jadać
 essenziell|a|||29|istotny,esencjonalnie=wichtig;podstawowy
 estnisch|a|||25|estoński
 etablieren|v|||39|otworzyć,otwierać,zaprowadzić;zapuszczać
+etc|o|||49|i tak dalej
 etherisch|a|||0|eteryczny
 ethisch|a|||34|etyczny
 ethnisch|a|||33|etniczny
@@ -31858,7 +31931,6 @@ etruskisch|a|||20|etruski
 etwa|o|||56|około,w przybliżeniu=circa,näherungsweise;gdzieś,jakoś;przykładowo=beispielsweise
 etwaig|a|||19|ewentualny=eventuell
 etwas|o|||59|coś=irgendwas;trochę,nieco=ein wenig
-etwas ansprechen|v|||40|być na tapecie
 etwas aufs Spiel setzen|o|||46|ryzykować
 etwas aufs Tapet bringen|v|||21|być na tapecie
 etwas durch die rosarote Brille sehen|o|||27|widzieć coś przez różowe okulary
@@ -31872,7 +31944,6 @@ etwas rückgängig machen|o|||37|odwoływać,anulować
 etwas unter Dach und Fach bringen|o|||41|zakończyć coś szczęśliwie
 etwas zu den Akten legen|o|||41|odłożyć coś do akt
 etwas zu eng|o|||46|przyciasny,przyciasno
-etwas zur Diskussion stellen|v|||46|być na tapecie
 etwas über den Haufen werfen|o|||42|zniweczyć
 etymologisch|a|||26|etymologiczny,etymologicznie
 etymologisches Wörterbuch|n|||23|słownik etymologiczny=Herkunftswörterbuch
@@ -31892,6 +31963,7 @@ evangelische Messe|n|f||39|msza
 eventuell|a|||45|ewentualny
 evident|a|||28|ewidentny
 evolutionär|a|||27|ewolucyjny
+evtl|o|||42|ewentualnie
 ewig|a|||45|wieczny,na wieki
 ewiges Schach|n|||32|wieczny szach
 ex aequo|o|||22|ex aequo
@@ -31990,6 +32062,7 @@ federlos|a|||0|bezpióry
 fegen|v|||31|zamiatać=kehren
 fehlbar|a|||20|winny;omylny;wątły,chorowity,słabowity
 fehlen|v|||48|brakować
+fehlend|a|||21|brakujący
 fehlerfrei|a|||34|bezbłędny
 fehlerhaft|a|||35|felerny,kaleki
 fehlgeschlagen|a|||30|nieudany
@@ -32075,7 +32148,8 @@ fis-Moll|n|n||31|fis-moll
 fischlos|a|||0|bezrybny
 fiskalisch|a|||18|fiskalny
 fit|a|||43|wysportowany=sportlich
-fix|o|||40|natychmiast=sofort,dalli
+fix|o|||40|szybko;stały
+fix und fertig|a|||40|wykończony,padnięty
 fixieren|v|||33|utrwalać=festigen
 flach|a|||41|płytki=oberflächlich,seicht;płaski,równy=eben;niski=niedrig
 flaches Roastbeef|n|||23|rostbef
@@ -32327,6 +32401,7 @@ fürchten sich|v|||42|bać się
 fürchten wie der Teufel das Weihwasser|v|||29|bać się jak diabeł święconej wody
 fürchterlich|a|||35|przerażający,straszliwy=entsetzlich
 füreinander|o|||34|dla siebie,jeden dla drugiego,dla siebie nawzajem
+fürs|o|||48|dla,za,na
 fürsorglich|a|||29|opiekuńczy
 fürstlich|a|||31|książęcy
 fürwahr|o|||28|dalibóg=wahrhaftig
@@ -32342,17 +32417,20 @@ gallisch|a|||19|galijski
 galoppieren|v|||24|galopować
 galvanisch|a|||22|galwaniczny
 gambisch|a|||0|gambijski
+gammelig|a|||16|nieświeży,zapuszczony
 gang und gäbe|o|||42|przyjęty
 ganz|a|||60|cały;całkiem;całkowicie
 ganz Ohr sein|v|||43|zamieniać się w słuch
 ganz SB-Markt|n|||36|sam
 ganz egal|o|||52|ganc pomada
+ganz schön|a|||54|całkiem,nieźle
 ganze Zahl|n|f||49|liczba całkowita
 ganzer Ton|n|||39|cały ton
 ganzheitlich|a|||29|kompleksowy
 ganzjährig|a|||34|całoroczny
 ganznächtlich|a|||0|całonocny
 ganztägig|a|||29|całodniowy,całodzienny
+gar|o|||56|wcale,zupełnie;aż,nawet
 gar nicht|o|||56|bynajmniej=durchaus nicht,keineswegs
 garantieren|v|||39|gwarantować
 garnieren|v|||25|przybierać,garnirować=verzieren
@@ -32374,6 +32452,7 @@ gebieterisch|a|||18|władczy=herrisch
 gebildet|o|||44|uczenie,wykształcony=gelehrt
 gebirgig|a|||20|górzysty=bergig
 gebirgsbildend|a|||0|orogeniczny
+geblitzt|a|||32|złapany przez fotoradar
 geblümt|a|||18|kwiecisty
 geboren|a|||48|z domu
 geborgen|a|||36|bezpieczny=sicher,ungefährdet
@@ -32464,6 +32543,7 @@ gelehrt|o|||38|uczenie=gebildet
 gelernt|a|||47|wykwalifikowany
 geliebt|a|||41|kochany,ukochany=lieb
 gelingen|v|||41|udać się,udawać się=klappen
+gell|o|||34|prawda?,co nie?
 gellend|a|||19|przeraźliwy=durchdringend,markerschütternd
 geloben|v|||25|ślubować
 gelobt sei Jesus Christus|o|||36|niech będzie pochwalony Jezus Chrystus
@@ -32472,7 +32552,7 @@ gelten als|v|||48|uchodzić
 geltend|a|||40|obowiązujący
 geläufig|a|||33|płynny
 gemauert|a|||26|murowany
-gemein|a|||42|podły=niederträchtig,schuftig;wspólny=gemeinsam;wulgarny
+gemein|a|||42|podły,wredny=niederträchtig,schuftig;wspólny=gemeinsam
 gemeine Bernsteinschnecke|n|f||0|bursztynka pospolita
 gemeine Kugelmuschel|n|f||0|gałeczka rogowa
 gemeine Wespe|n|f||29|osa pospolita
@@ -32488,6 +32568,7 @@ gemästet|a|||24|opasły
 gemäß|a|||46|według,zgodnie,stosowny
 gemütlich|a|||41|przytulny=behaglich,wohnlich
 gen|o|||42|ku
+genannt|a|||49|zwany,wymieniony
 genau|a|||56|dokładny,dokładnie,wierny,celny=exakt,sorgfältig,gründlich,präzise,akkurat
 genauso|o|||50|tak samo
 genderqueer|a|||13|genderqueer
@@ -32521,6 +32602,7 @@ geopolitisch|a|||21|geopolityczny
 georgisch|a|||23|gruziński
 geozentrisch|a|||0|geocentryczny
 gepflegt|a|||40|dbały
+geplant|a|||47|planowany
 geprägt|a|||44|wybity
 gepunktet|a|||28|kropkowany
 gerade|a|||58|właśnie;prosty;dopiero co,prosto;parzysty;prostolinijny
@@ -32552,8 +32634,6 @@ germanisch|a|||27|germański
 germanisieren|v|||12|germanizować
 gern|o|||52|chętnie=gerne
 gern geschehen|o|||46|nie ma za co=keine Ursache,nichts zu danken
-gern lieb haben|v|||44|lubić
-gern schwimmen wandern|v|||40|lubić
 gerne|o|||55|chętnie=gern
 gerngesehen|a|||0|mile widziany
 geruchlich|a|||14|węchowy
@@ -32573,7 +32653,7 @@ geschichtlich|a|||31|historyczny=historisch
 geschickt|a|||46|zręcznie,zgrabny,zręczny
 geschieden|a|||37|rozwiedziony,rozwódka
 geschlechtslos|a|||17|bezpłciowy=ungeschlechtlich
-geschlossen|a|||47|prywatny,hermetyczny
+geschlossen|a|||47|zamknięty
 geschmackvoll|a|||29|gustowny,gustownie
 geschraubt|a|||32|napuszony=schwülstig
 geschwind|a|||29|szybki=zügig,flott
@@ -32581,7 +32661,7 @@ geschwächt|a|||36|wycieńczony
 geschwätzig|a|||22|gadatliwy,rozgadany=gesprächig,schwatzhaft
 geschäftlich|a|||32|biznesowy
 geschäftstüchtig|a|||20|przedsiębiorczy
-geschätzt|a|||41|zbliżony,przypuszczalny
+geschätzt|a|||41|ceniony,szanowany;szacowany
 gesegnet|a|||35|święcony
 gesellen|v|||35|przyłączać
 gesellig|a|||29|towarzyski=kontaktfreudig
@@ -32592,7 +32672,7 @@ gesetzlich|a|||41|prawny=rechtmäßig
 gesetzmäßig|o|||21|legalnie
 gesetzwidrig|a|||23|bezprawny=rechtswidrig,unrechtmäßig,widerrechtlich,ungesetzlich
 gesetzwidrig illegal|a|||23|nielegalny
-gespannt|a|||45|podniecony
+gespannt|a|||45|ciekawy,niecierpliwy;napięty
 gesperrt|a|||44|zablokowany
 gespielt|a|||49|udawany
 gesprenkelt|a|||22|w kropki,cętkowany
@@ -32645,6 +32725,7 @@ gewöhnlich|a|||41|zwyczajny=durchschnittlich
 gewöhnlicher Schweinswal|n|||16|morświn zwyczajny
 gewöhnlicher Spindelstrauch|n|||0|trzmielina zwyczajna
 gezielt|a|||42|celowy,ukierunkowany=absichtlich,vorsätzlich
+ggf|o|||43|ewentualnie
 ghanaisch|a|||0|ghański
 gibraltarisch|a|||0|gibraltarski
 gieren|v|||23|schodzić z kursu;chciwie czegoś pożądać
@@ -32817,9 +32898,12 @@ grässlich|a|||29|okropny,wstrętny=schrecklich,abscheulich,abominabel
 grätig|a|||0|ościsty
 gräulich|a|||22|szarawy
 grönländisch|a|||12|grenlandzki
+grösstenteils|o|||42|w większości
+größtenteils|o|||42|w większości
 grübeln|v|||33|rozmyślać,dumać=nachdenken,nachgrübeln
+grüezi|o|||25|dzień dobry (w Szwajcarii)
 grün|a|||48|zielony
-gründen|v|||49|zawiązywać
+gründen|v|||49|zakładać,założyć
 gründlich|a|||40|dokładny=genau,sorgfältig;gruntowny,skrupulatny=eingehend
 grüne Energie|n|f||45|zielona energia
 grüne Witwe|n|f||39|słomiana wdowa=Strohwitwe
@@ -32843,6 +32927,7 @@ gusseisern|a|||10|żeliwny
 gustatorisch|a|||0|smakowy
 gut|a|||61|dobrze;dobry;lepiej,pomyślny
 gut bei Leibe|o|||33|przy kości
+gut drauf|a|||50|w dobrym humorze
 gut schmecken|v|||42|smakować
 gutartig|a|||24|dobry,dobrotliwy;łagodny
 gutaussehend|a|||29|przystojny
@@ -32880,7 +32965,7 @@ gönnerhaft|o|||23|lekceważąco,lekceważący=respektlos,verächtlich,herablass
 göttingisch|a|||0|getyński
 göttlich|a|||34|boży,boski
 gültig|a|||40|ważny
-günstig|a|||44|tani
+günstig|a|||44|korzystny;tani
 gütig|a|||30|dobrotliwy
 gütlich tun|v|||26|raczyć
 h-Moll|n|n||37|h-moll
@@ -32904,6 +32989,7 @@ halbnackt|a|||27|półnagi
 halbrund|a|||25|półkolisty
 halbstündig|a|||14|półgodzinny
 halbtrocken|a|||21|półwytrawny
+halbwegs|a|||39|jako tako,w miarę
 halbwüchsig|a|||11|niedorosły
 halleluja|o|||33|alleluja
 hallo|o|||51|cześć,witaj,witajcie,czołem;halo,słucham
@@ -32913,6 +32999,7 @@ haltbar|a|||36|trwały;zdatny
 haltbar machen|v|||36|konserwować=Konservieren
 halten|v|||53|trzymać;sądzić;trzymać się
 hamburgisch|a|||16|hamburski
+hammer|o|||44|czad,odlot
 hamstern|v|||24|gromadzić,chomikować
 hanakisch|a|||0|hanacki
 handeln|v|||47|działać,postępować=wirken,agieren;traktować;chodzić;handlować;pertraktować
@@ -33022,7 +33109,7 @@ herabsetzen|v|||26|obniżyć,umniejszać,pomniejszać
 herabwürdigen|v|||20|poniżać,umniejszać,profanować=herabsetzen,abwerten
 herabziehen|v|||13|ściągnąć na dół,ściągać na dół
 heraldisch|a|||20|heraldyczny
-heran|o|||41|do lewej strony,proszę bliżej,na lewo
+heran|o|||41|bliżej,proszę bliżej
 herangehen|v|||29|podchodzić,zasiadać
 herankommen|v|||30|podchodzić
 heranrollen|v|||0|przytaczać
@@ -33101,6 +33188,7 @@ herunterschrauben|v|||17|obniżyć=senken,erniedrigen,herabsetzen
 herunterschütteln|v|||0|wstrząsnąć
 herunterstellen|v|||0|zestawiać
 heruntertragen|v|||0|znosić
+hervor|o|||46|naprzód,na wierzch
 hervorbrechen|v|||18|wybuchać=losbrechen;dobywać
 hervorbringen|v|||32|generować
 hervorheben|v|||33|podkreślać,wyróżniać
@@ -33135,12 +33223,17 @@ heutigentags|o|||11|dziś,dzisiaj
 heutzutage|o|||44|w dzisiejszych czasach
 hexadezimal|a|||16|szesnastkowy
 hexen|v|||37|czarować=zaubern
+hey|o|||49|hej
+hi|o|||46|cześć,hej
+hibbelig|a|||23|niecierpliwy,nerwowy
 hier|o|||63|tu,tutaj=da
 hier entlang|o|||46|tędy
 hier und dort|o|||56|tu i tam
 hieran|o|||31|to,tego,tu;tym
 hierarchisch|a|||29|hierarchiczny,hierarchicznie
 hieratisch|a|||12|hieratyczny
+hierbei|o|||46|przy tym
+hierfür|o|||44|na to,do tego
 hiermit|o|||43|niniejszym
 hierzu|o|||45|do tego
 hiesig|a|||13|tutejszy
@@ -33234,8 +33327,10 @@ hinunterschlucken|v|||15|przełykać
 hinuntertragen|v|||11|znosić
 hinwegsehen|v|||28|ignorować
 hinweisen|v|||42|wskazywać
-hinzufügen|v|||39|dodać
+hinzu|o|||47|do tego,ponadto
+hinzufügen|v|||39|dodawać,dołączać
 hinzugeben|v|||31|dodawać=zugeben,addieren
+hinzukommen|v|||33|dochodzić,dołączać
 hinüber|o|||36|nad
 hinüberschwimmen|v|||0|przepływać
 hip|a|||40|na topie
@@ -33243,6 +33338,7 @@ hirnlos|a|||23|bezmózgie,bezmózgi,bezmózga,bezmózgowa
 histologisch|a|||21|histologiczny
 historisch|a|||43|historyczny=geschichtlich
 hitlerisch|a|||0|hitlerowski
+hm|o|||45|hmm
 hobbymäßig|a|||22|hobbystycznie
 hoch|a|||53|wysoki;do góry,wysoko
 hoch kompliziert|a|||42|arcytrudny
@@ -33265,7 +33361,7 @@ hoffen|v|||47|mieć nadzieję
 hoffnungslos|a|||36|beznadziejny=aussichtslos,ausweglos
 hoher Segelflosser|n|||0|żaglowiec wysoki
 hold|a|||36|sprzyjający
-holen|v|||48|nabawić,zaczerpywać
+holen|v|||48|przynosić,przynieść;pójść po,wziąć
 holistisch|a|||16|holistyczny
 holländisch|a|||30|holenderski=niederländisch
 holpern|v|||18|podskakiwać
@@ -33347,6 +33443,7 @@ hysterisch|a|||33|histeryczny
 häkeln|v|||30|szydełkować
 hängen|v|||46|powiesić,wieszać;wisieć
 hängen bleiben|v|||45|zawadzać
+hängen lassen|v|||46|wystawić do wiatru,zostawić w potrzebie
 hängenbleiben|v|||24|utykać
 häretisch|a|||19|heretycki=ketzerisch
 hässlich|a|||40|brzydki
@@ -33377,7 +33474,6 @@ hüten|v|||35|strzec,chronić,pilnować,bacować=bewachen
 iatrogen|a|||13|jatrogenny
 iberisch|a|||12|iberyjski
 ich|o|||71|ja,się
-ich haben dich|o|||58|berek
 ich liebe dich|o|||53|kocham cię,ja kocham Ciebie,kocham Ciebie
 ideal|o|||42|idealny,idealnie
 idealerweise|a|||35|najlepiej,w idealnym przypadku
@@ -33400,7 +33496,7 @@ ignatianisch|a|||0|ignacjański
 ignorieren|v|||42|ignorować
 ihm|o|||58|mu,jemu
 ihn|o|||58|jego,go
-ihr|o|||62|jej,swój;ich;wy
+ihr|o|||62|wy;jej;ich
 ihre|o|||61|jej
 ikarische Spiele|n|||0|ikarowy lot
 illegal|a|||41|nielegalny
@@ -33418,7 +33514,7 @@ im Ausland|o|||47|za granicą
 im Begriff sein|o|||49|zamierzać coś zrobić
 im Dienst sein|v|||48|urzędować
 im Frühling|o|||42|na wiosnę
-im Griff haben|v|||45|przyczepiać
+im Griff haben|v|||45|mieć pod kontrolą,panować nad
 im Kopf herumgehen|v|||24|roić
 im Kreuzsitz|o|||0|po turecku
 im Moment|o|||51|na razie=im Augenblick
@@ -33506,7 +33602,6 @@ in der Nähe|o|||50|niedaleko
 in der Regel|o|||50|z reguły
 in der Ruhe liegt die Kraft|o|||46|wszystko można,co nagle,to po diable,byle z ostrożna
 in der Tat|o|||50|rzeczywiście
-in die Arm nehmen|n|||47|objęcie
 in die Enge treiben|v|||41|stawiać pod ścianą
 in die Geschichte eingehen|v|||42|przejść do historii
 in die Knie gehen|v|||43|uklęknąć
@@ -33516,7 +33611,6 @@ in einem Boot sitzen|v|||44|jechać na jednym wózku
 in flagranti|o|||25|in flagranti
 in guter Hoffnung|a|||46|przy nadziei
 in kurz Zeit|o|||53|wkrótce
-in prüfen|v|||45|egzaminować
 in sein|v|||63|być na czasie
 in situ|o|||29|in situ
 in verlieben|v|||37|zakochiwać się
@@ -33567,6 +33661,7 @@ inhaltslos|a|||23|pusty,błahy,beztreściowy,beztreściwy
 inhärent|a|||25|nieodłączny,przynależny,inherentny
 initialisieren|v|||19|inicjalizować
 injizieren|v|||26|wstrzyknąć=einspritzen
+inkl|o|||44|włącznie
 inklusive|o|||44|w tym,włącznie=einschließlich,eingeschlossen
 inkognito|o|||30|incognito
 inkohärent|a|||18|niekoherentny
@@ -33657,6 +33752,7 @@ irakisch|a|||21|iracki
 iranisch|a|||23|irański
 irden|a|||13|gliniany
 irdisch|a|||22|ziemski
+irgend|o|||43|jakkolwiek,jakoś
 irgendein|o|||42|jakiś,niejaki
 irgendetwas|n|n|=|42|byle co=irgendwas
 irgendjemand|o|||41|czyjś
@@ -33699,7 +33795,6 @@ isometrisch|a|||15|izometryczny
 isotonische Kochsalzlösung|n|f||18|sól fizjologiczna
 israelisch|a|||28|izraelski
 israelitisch|a|||15|izraelicki
-ist|o|||71|ista,ysta
 ist auch ein Weg|o|||56|dla chcącego nic trudnego
 ist mir Wurst|o|||41|ganc pomada
 istrisch|a|||0|istryjski
@@ -33721,7 +33816,7 @@ jawohl|o|||37|tak jest
 jazzen|v|||0|dżezować,jazzować
 je|o|||54|kiedykolwiek,kiedyś=jemals;po,co,za=für;im,czym
 je desto|o|||45|im
-jede|o|||53|co
+jede|o|||53|każda
 jedem Tierchen sein Pläsierchen|o|||15|jak kto lubi,co kto woli
 jeden Pfennig dreimal umdrehen müssen|o|||32|musieć się liczyć z każdym groszem
 jeden Pfennig zweimal umdrehen|o|||32|liczyć się z każdym groszem
@@ -33739,6 +33834,7 @@ jedes Wort auf die Goldwaage legen|o|||24|ważyć słowa
 jedoch|o|||56|jednak=Aber,allerdings,dennoch,nichtsdestotrotz;jednakże=doch,allerdings
 jeglich|o|||17|wszelki
 jeglicher|o|||39|jakikolwiek
+jein|o|||29|i tak,i nie
 jemals|o|||46|kiedykolwiek=je
 jemand|o|||55|ktoś=wer
 jemandem Avancen machen|o|||27|czynić komuś awanse,robić komuś awanse
@@ -33789,6 +33885,7 @@ judenchristlich|a|||0|judeochrześcijański
 judiziell|a|||0|sądowy
 jugendlich|a|||34|młodzieńczy;młody,młodociany
 jugoslawisch|a|||17|jugosłowiański
+juhu|o|||34|hurra
 julianisch|a|||0|juliański
 jung|a|||47|młody
 jung Bewohnerin von Konstantinopel|n|||27|konstantynopolitańczykowianeczka
@@ -33917,6 +34014,7 @@ keinen Pfifferling wert|o|||24|funta kłaków niewarte,niewart złamanego grosza
 keinen blassen Schimmer haben|o|||30|nie mieć bladego pojęcia;nie mieć zielonego pojęcia
 keinen roten Heller wert|o|||39|funta kłaków niewarte,niewart złamanego grosza,niewart złamanego szeląga
 keiner|o|||52|nikt=niemand,kein Aas
+keinerlei|o|||45|żadnych,jakichkolwiek nie
 keinesfalls|o|||40|w żadnym razie,w żadnym wypadku
 keineswegs|o|||42|w ogóle,bynajmniej=gar nicht,durchaus nicht,mitnichten
 keit|o|||25|ość
@@ -33993,6 +34091,7 @@ kleiner König|n|||47|królik
 kleiner Tisch|n|||46|stolik
 kleines Kriegsschiff|n|||30|awizo
 kleinkarpatisch|a|||0|małokarpacki
+kleinlich|a|||31|małostkowy,drobiazgowy
 kleinmütig|a|||16|małoduszny
 klerikal|a|||18|klerykalny
 klettern|v|||39|wspinać się;wchodzić
@@ -34018,7 +34117,7 @@ knallen|v|||35|trzasnąć
 knallgelb|a|||14|jaskrawożółty
 knallrot|a|||25|czerwony jak burak
 knallweiß|a|||0|jaskrawobiały
-knapp|a|||49|ledwo,niewiele=kaum;skąpy
+knapp|a|||49|ledwo,niewiele=kaum;krótki;skąpy
 knarren|v|||28|trzasnąć
 knattern|v|||26|trzaskać,szeleścić,trzeszczeć,furkotać=klappern
 knauserig|a|||21|skąpy=geizig
@@ -34037,11 +34136,11 @@ knorrig|a|||18|sękaty
 knurren|v|||29|warczeć;burczeć
 knuspern|v|||15|chruścić
 knusprig|a|||32|chrupiący
+knutschen|v|||30|całować się,miziać się
 knöpfen|v|||31|zapinać
 knüpfen|v|||36|nawiązywać;wiązać
 koblenzisch|a|||0|koblencki
 kochen|v|||45|gotować,warzyć,pichcić,pitrasić;wrzeć;burzyć,pienić się,kipieć
-kochen Wasser|n|||45|wrzątek
 kodieren|v|||24|kodować
 koedukativ|a|||12|koedukacyjny
 koexistieren|v|||24|koegzystować
@@ -34068,6 +34167,7 @@ komedogen|a|||0|komedogenny
 komfortabel|a|||33|komfortowy=bequem
 komisch|a|||46|śmieszny,śmiesznie,komiczny=lustig,lächerlich,ulkig
 kommen|v|||57|przychodzić,przyjść;chodzić;przyjechać,nastawać;dochodzić;pochodzić
+kommend|a|||37|nadchodzący,przyszły
 kommentieren|v|||39|komentować
 kommerziell|a|||33|komercyjny=gewerblich
 kommunal|a|||31|gminny,komunalny
@@ -34189,6 +34289,7 @@ krank|a|||47|chory
 krank in der Einbildung|o|||33|chory z urojenia
 krank werden|v|||47|zachorować
 kranken|v|||41|chorować
+krankfeiern|v|||15|symulować chorobę,być na lewym zwolnieniu
 krankhaft|a|||30|patologiczny,chorobowy,chorobliwy=pathologisch
 krankschreiben|v|||23|wypisać zwolnienie lekarskie
 krass|a|||43|niesamowity,mocny=stark;jaskrawy,rażący
@@ -34291,7 +34392,7 @@ kühlen|v|||38|ochładzać
 kühn|a|||37|śmiały,odważny
 kümmerlich|a|||25|anemiczny,rachityczny
 sich kümmern|v|||45|zajmować się,troszczyć się
-kündigen|v|||40|wypowiadać
+kündigen|v|||40|wypowiadać (umowę);zwalniać się
 künftig|a|||44|przyszły=zukünftig
 künstlerisch|a|||37|artystyczny
 künstlich|a|||39|sztuczny=unnatürlich
@@ -34315,6 +34416,7 @@ laden|v|||48|ładować
 ladinisch|a|||15|ladyński
 laff|a|||16|mdły
 lagern|v|||40|zalegać
+lahm|a|||39|ślamazarny,drętwy;kulawy
 lahm legen|v|||39|tamować
 lahmen|v|||28|utykać=humpeln
 lahmlegen|v|||27|paraliżować=lähmen
@@ -34368,6 +34470,7 @@ lateral|a|||25|lateralny
 lateranisch|a|||0|laterański
 latinisch|a|||0|latyński
 latinisieren|v|||0|latynizować
+latschen|v|||30|człapać,łazić
 lauern|v|||33|czatować
 lauernd|a|||20|przyczajony
 laufen|v|||50|biegać,biec;działać
@@ -34378,6 +34481,7 @@ launenhaft|a|||21|zmienny,kapryśny,grymaśny=wankelmütig,kapriziös
 lauschen|v|||35|podsłuchiwać=abhören,horchen;słuchać
 lausen|v|||22|iskać
 laut|a|||52|głośny
+lauten|v|||40|brzmieć
 lauthals|o|||31|na całe gardło
 lautlos|a|||34|bezszelestny,bezszmerowy,bezszumny,bezszumowy=geräuschlos
 lautmalerisch|a|||20|dźwiękonaśladowczy
@@ -34398,7 +34502,7 @@ lecker|a|||43|pyszny,smaczny=köstlich,wohlschmeckend
 ledig|a|||32|wolny=unverheiratet
 lediglich|o|||50|jedynie,tylko=nur,bloß,ausschließlich;wyłącznie
 leer|a|||46|pusty,próżny
-leeren|v|||42|wypróżnić
+leeren|v|||42|opróżniać,opróżnić
 leermachen|v|||12|opróżnić,opróżniać
 legal|a|||40|legalny=rechtmäßig
 legal Schattenwirtschaft|n|||23|szara strefa
@@ -34419,7 +34523,9 @@ leicht entzündlich|a|||23|łatwopalny
 leichten Herzens|o|||37|z lekkim sercem
 leichtgläubig|a|||26|łatwowierny=blauäugig
 leichtsinnig|a|||30|lekkomyślny,beztroski,nierozważny,niefrasobliwy
+leid|a|||48|przykro
 leiden|v|||47|cierpieć
+leiden können|v|||47|lubić,znosić
 leidenschaftlich|a|||37|namiętny
 leidenschaftslos|a|||22|beznamiętny
 leider|o|||54|niestety=bedauerlicherweise
@@ -34480,6 +34586,7 @@ liechtensteinischer|a|||13|liechtensteiński
 liederlich|a|||19|nieporządny
 liefern|v|||45|dostarczać
 liegen|v|||52|leżeć,znajdować się
+liegend|a|||36|leżący
 ligurisch|a|||10|liguryjski
 liieren|v|||0|blisko się łączyć,wiązać się,ściśle się łączyć;współpracować blisko
 liken|v|||30|lajkować
@@ -34522,6 +34629,7 @@ lombardisch|a|||19|lombardzki
 los|a|||53|dalej;naprzód;dziać się;pozbywać się,uwalniać się
 los sein|v|||52|dziać
 losbrechen|v|||20|odrywać,odłamywać=abbrechen,abreißen;rozpętać się,wybuchać=hervorbrechen
+losfahren|v|||32|ruszać,wyjeżdżać
 losgehen|v|||38|ruszać,zaczynać się
 loshaken|v|||0|rozpiąć,rozpinać
 loslassen|v|||36|wypuszczać
@@ -34568,7 +34676,7 @@ läuten|v|||34|dzwonić=klingeln
 lävogyr|a|||0|lewoskrętny
 löffeln|v|||29|wiosłować
 löschen|v|||44|usuwać,mazać=entfernen,eliminieren;gasić
-lösen|v|||46|kupować;rozwiązywać;oddzielać;rozpuszczać;poluzowywać
+lösen|v|||46|rozwiązywać;rozpuszczać;poluzowywać;kupować (bilet)
 löslich|a|||28|rozpuszczalny
 löten|v|||28|lutować
 löwenartig|a|||0|lwi
@@ -34614,6 +34722,7 @@ mallorquinisch|a|||11|majorkański
 malochen|v|||25|tyrać,harować,orać,zapieprzać=schuften,ackern
 maltesisch|a|||19|maltański
 malträtieren|v|||20|maltretować=misshandeln
+mampfen|v|||23|wcinać,wsuwać
 man|o|||65|się
 man brauchen|o|||51|potrzeba
 man dürfen|v|||52|można
@@ -34675,6 +34784,7 @@ matt werden|v|||42|nużyć
 mattgrün|a|||13|seledynowy
 mattieren|v|||11|matować
 mauern|v|||41|murować
+maulen|v|||24|marudzić,narzekać
 maunzen|v|||16|miauczeć=miauen
 mauretanisch|a|||0|mauretański
 maurisch|a|||16|mauretański
@@ -34702,13 +34812,14 @@ medizinische Beratungsstelle|n|f||33|poradnia
 medizinischer Blutegel|n|||28|pijawka lekarska
 medizinisches Instrument|n|||34|instrument
 mediäval|a|||0|średniowieczny
+mega|a|||43|mega,super
 mehligkochend|a|||0|mączny
 mehr|o|||63|więcej,bardziej
 mehr Glück als Verstand haben|o|||44|mieć więcej szczęścia niż rozumu
-mehr bringen|v|||53|donosić
 mehr oder weniger|o|||53|mniej więcej
 mehrdeutig|a|||26|niejednoznaczny,wieloznaczny=missverständlich
 mehrere|o|||52|kilka=einige,etliche
+mehrfach|a|||46|wielokrotny,wielokrotnie;kilkakrotnie
 mehrheitlich|a|||39|w większości
 mehrlagig|a|||13|wielowarstwowy
 mehrmals|o|||44|wielokrotnie,nieraz=x-mal,wiederholt
@@ -34730,10 +34841,11 @@ meiner Meinung nach|o|||50|moim zdaniem=meines Erachtens
 meines Erachtens|o|||36|moim zdaniem
 meinetwegen|o|||37|dla mnie;z mojego powodu,przeze mnie
 meist|o|||52|zwykle,przeważnie=hauptsächlich,meistens,zumeist
+meisten|o|||52|najwięcej;większość
 meistens|o|||46|przeważnie=meist,hauptsächlich,zumeist
 meisterhaft|a|||30|doskonały,artystyczny,mistrzowski,artystycznie=Perfekt,tadellos
 melancholisch|a|||31|melancholijny
-melden|v|||47|odzywać się
+melden|v|||47|zgłaszać,meldować;odzywać się
 melk|a|||30|dojny
 melken|v|||32|doić,wydoić=ausnutzen
 melkitisch|a|||0|melchicki
@@ -34750,6 +34862,7 @@ menstrual|a|||11|miesiączkowy
 menstruieren|v|||17|miesiączkować
 mental|a|||37|psychiczny,mentalny=psychisch,seelisch
 mephistophelisch|a|||0|mefistofeliczny
+merci|o|||34|dzięki
 merken|v|||44|zauważyć=beachten,mitbekommen,bemerken;zapamiętać
 merken sich|v|||44|zapamiętywać
 merklich|a|||35|wyraźny,zauważalny=deutlich,erkennbar,bemerkbar
@@ -34770,7 +34883,6 @@ methodologisch|a|||18|metodologiczny
 metonymisch|a|||13|metonimiczny
 metrologisch|a|||0|metrologiczny
 metrosexuell|a|||15|metroseksualny
-mi|n|||42|mi
 miau|o|||29|miau
 miauen|v|||24|miauczeć=maunzen
 mich|o|||63|się,mnie;siebie
@@ -34820,7 +34932,6 @@ mit Verlaub|o|||32|z całym szacunkiem,za pozwoleniem,z przeproszeniem,za przepr
 mit Vornamen heißen|v|||38|mieć na imię
 mit Windmühlen kämpfen|v|||31|walczyć z wiatrakami
 mit anderen Worten|o|||46|innymi słowy
-mit arbeiten|v|||54|operować
 mit dem Feuer spielen|o|||47|igrać z ogniem
 mit dem Kopf durch die Wand wollen|o|||45|głową muru nie przebijesz
 mit dem Schleppnetz fischen|v|||18|trałować
@@ -34849,6 +34960,8 @@ mitfühlen|v|||26|współczuć
 mithaben|v|||14|mieć przy sobie
 mithalten|v|||38|dotrzymać kroku,dotrzymywać kroku
 mithilfe|o|||42|przy pomocy
+mitkommen|v|||33|iść razem,pójść z kimś;nadążać
+mitkriegen|v|||28|zauważyć,załapać
 mitleidig|a|||25|litościwy=barmherzig
 mitmachen|v|||43|brać udział,przyłączyć się=mitspielen
 mitnehmen|v|||43|zabrać ze sobą,zabierać=abholen
@@ -34886,6 +34999,7 @@ modernisieren|v|||32|modernizować
 modernisiert werden|v|||34|modernizować
 modifizieren|v|||30|modyfikować=verändern
 modisch|a|||30|modny
+moin|o|||39|cześć,siema
 moldauisch|a|||13|mołdawski
 moldawisch|a|||0|mołdawski
 molekular|a|||24|molekularny,cząsteczkowy
@@ -34995,6 +35109,7 @@ mütterlich|a|||23|matczyny,macierzyński
 müßig|a|||30|niepotrzebny,zbędny,zbyteczny=unnötig,überflüssig,entbehrlich,verzichtbar;bezczynny,próżniaczy=untätig,tatenlos
 na|o|||52|oj
 na ja|o|||51|no cóż
+na klar|o|||50|no jasne,pewnie
 na und|o|||52|no to co
 nach|o|||66|do,po,ku
 nach Canossa gehen|v|||23|pójść do Canossy
@@ -35020,7 +35135,7 @@ nachhaltige Entwicklung|n|f||39|zrównoważony rozwój
 nachhause|o|||32|do domu
 nachher|o|||44|potem,następnie=darauf,später,danach,anschließend,daraufhin
 nachholen|v|||36|nadrobić,nadrabiać
-nachkommen|v|||40|wrodzić
+nachkommen|v|||40|nadążać;dotrzymywać (obietnicy)
 nachlassen|v|||32|słabnąć
 nachlesen|v|||38|sprawdzić w tekście,doczytać
 nachlässig|a|||30|niedbały,niestaranny,niechlujny=schlampig,unordentlich
@@ -35056,6 +35171,7 @@ nahezu|o|||46|prawie,mniej więcej=fast,beinahe
 nahrhaft|a|||24|pożywny
 nahtlos|a|||34|bezszwowy
 naiv|a|||39|głupi,naiwny,frajerski=töricht,blauäugig
+naja|o|||48|no cóż
 namenlos|a|||27|bezimienny,anonimowy=anonym,ungenannt
 namens|o|||46|imieniem,nazwiskiem,o nazwisku
 namentlich|a|||40|imienny
@@ -35087,6 +35203,7 @@ naut|o|||15|nauta
 nautisch|a|||18|nautyczny,żeglarski
 navarresisch|a|||0|nawarski
 naß|a|||41|mokry
+ne|o|||54|nie;co nie?
 neapolitanisch|a|||14|neapolitański
 neben|o|||55|obok,przy=bei,daneben;w porównaniu;poza,oprócz
 nebenbei|o|||43|mimochodem
@@ -35095,6 +35212,7 @@ nebensächlich|a|||31|drugoplanowy
 neblig|a|||27|mglisty=diesig,dunstig
 nebst|o|||39|z=mit
 necken|v|||27|drażnić,przekomarzać
+nee|o|||44|nie
 negativ|a|||44|negatywny;niekorzystny=ungünstig,nachteilig;ujemny
 negative Rückkopplung|n|f||27|sprzężenie zwrotne ujemne=Gegenkopplung
 negieren|v|||27|negować=verneinen
@@ -35107,6 +35225,8 @@ nein|o|||55|nie=nö
 nekrophag|a|||0|padlinożerny
 nekrotisch|a|||14|martwiczy
 nekrotisierende Fasziitis|n|||12|martwicze zapalenie powięzi
+nem|o|||46|jakimś,jednemu (potocznie: einem)
+nen|o|||50|jakiegoś,jeden (potocznie: einen)
 nennen|v|||49|nazywać=heißen;wołać
 neogotische|a|||14|neogotycki
 neonazistisch|a|||16|neonazistowski
@@ -35166,6 +35286,7 @@ neutral|a|||39|neutralny=unparteiisch;obojętny;nijaki
 neutralisieren|v|||30|neutralizować
 neuzeitlich|a|||21|nowożytny;nowoczesny=modern
 nicaraguanisch|a|||0|nikaraguański
+nice|a|||41|fajny,super
 nicht|o|||70|nie;nie-
 nicht alle Tassen im Schrank haben|o|||35|mieć nie po kolei w głowie,mieć nierówno pod sufitem
 nicht allzu sehr|o|||44|niezbyt
@@ -35372,6 +35493,7 @@ offerieren|v|||25|oferować=bieten,anbieten
 offiziell|a|||47|oficjalny,urzędowy=amtlich
 offline|a|||38|offline
 oft|o|||55|często=häufig
+oftmals|o|||43|często,nierzadko
 oh|o|||52|oj,jej,ojej,jejku;ach
 ohmsch|a|||0|omowy
 ohne|o|||60|bez,beze=Frei
@@ -35519,7 +35641,7 @@ partizipativ|a|||17|partycypacyjny
 partizipial|a|||0|imiesłowowy
 partizipieren|v|||28|brać udział,partycypować=teilnehmen,teilhaben
 partout|o|||31|absolutnie,za żadną cenę
-passen|v|||46|pasować;podać
+passen|v|||46|pasować;odpowiadać
 passen wie die Faust aufs Auge|o|||39|pasować jak pięść do oka
 passend|a|||43|odpowiedni,pasujący=entsprechend,angemessen
 passierbar|a|||25|przejezdny
@@ -35548,10 +35670,12 @@ pazifisch|a|||12|pacyficzny
 pazifistisch|a|||21|pacyfistyczny
 pechschwarz|a|||22|czarny jak smoła
 pedantisch|a|||26|pedantyczny
+peilen|v|||26|kumać,ogarniać;namierzać
 peitschen|v|||30|smagać
 pejorativ|a|||18|pejoratywny
 pelzen|a|||24|futrzany
 penibel|a|||30|skrupulatny
+pennen|v|||32|kimać,spać
 pennsylvanisch|a|||0|pensylwański
 pensionieren|v|||19|przejść na emeryturę,przechodzić na emeryturę
 pensioniert|a|||29|emerytowany
@@ -35643,6 +35767,7 @@ plappern|v|||27|chlapać jęzorem=labern,faseln,schwatzen,quasseln,schwafeln
 plastisch|a|||31|plastyczny;obrazowy=anschaulich,bildhaft
 platonisch|a|||26|platoniczny
 platsch|o|||24|chlup
+platt|a|||39|płaski;padnięty,wykończony
 platz|o|||55|miejsce=Ort,Sitz,Sitzplatz;(do psa) waruj
 platzen|v|||38|pryskać,rozdzierać
 platzieren|v|||37|umieszczać,posyłać,sadzać=stellen
@@ -35713,7 +35838,7 @@ positiv|a|||48|pozytywny
 positive Rückkopplung|n|f||27|sprzężenie zwrotne dodatnie=Mitkopplung
 post-apocalyptisch|a|||0|postapokaliptyczny
 postalisch|a|||25|pocztowy;drogą pocztową
-posten|v|||46|wrzucić post,publikować
+posten|v|||46|wrzucić post,publikować;kupować (w Szwajcarii)
 postkolonial|a|||13|postkolonialny
 postkommunistisch|a|||0|postkomunistyczny
 postnatal|a|||15|poporodowy=postpartal
@@ -35774,6 +35899,7 @@ prosaisch|a|||20|prozaiczny
 prosit|o|||28|na zdrowie
 prosperieren|v|||17|prosperować
 prost|o|||38|na zdrowie
+prosten|v|||16|wznosić toast
 protegieren|v|||18|protegować
 protektionistisch|a|||15|protekcjonistyczny
 protektoratisch|a|||0|protektoratowy
@@ -35852,7 +35978,6 @@ pyroklastisch|a|||0|piroklastyczny
 pyrrhisch|a|||0|pyrrusowy
 pythagoreisch|a|||10|pitagorejski
 pädagogisch|a|||34|pedagogiczny
-päpsticher als der Papst sein|o|||0|być bardziej papieskim niż papież
 päpstlich|a|||18|papieski
 päpstlich Almosenier|n|||11|jałmużnik papieski
 päpstlicher als der Papst sein|o|||27|być świętszym od papieża
@@ -35898,6 +36023,7 @@ radikal|a|||39|radykalny=grundlegend
 radioaktiv|a|||29|radioaktywny,promieniotwórczy
 radizieren|v|||0|pierwiastkować
 radon|n|||27|radon
+raffen|v|||29|kumać,łapać;zgarniać
 raffgierig|a|||15|chciwy=gierig,habgierig,habsüchtig
 raffinieren|v|||17|rafinować
 rahmig|a|||10|śmietanowy
@@ -35905,6 +36031,7 @@ rammen|v|||31|wbić,wbijać;uderzyć,uderzać=stoßen;staranować,taranować
 ramponieren|v|||15|sfatygować
 randalieren|v|||29|awanturować,rozrabiać
 randlos|a|||18|bez oprawek
+rangehen|v|||30|odbierać telefon;brać się do rzeczy
 rangeln|v|||19|mocować,szamotać=balgen
 ranken|v|||33|piąćsię w górę
 rappen|v|||33|rapować
@@ -35924,6 +36051,7 @@ rationieren|v|||17|racjonować
 ratlos|a|||35|bezradny,zagubiony
 ratsam|a|||34|wskazany
 rattern|v|||26|warczeć
+ratzen|v|||16|kimać,spać
 rau|a|||36|szorstki
 raubeinig|a|||0|łobuzerski
 rauben|v|||35|rabować,uprowadzać
@@ -35938,6 +36066,7 @@ rauschend|a|||17|upojny
 rausgehen|v|||35|wyjść,wychodzić=ausgehen,hinausgehen
 rausholen|v|||35|wyciągnąć,wyjąć
 rauskommen|v|||36|wyjść,wychodzić;wyjść na jaw
+rauskriegen|v|||24|dowiedzieć się,rozgryźć
 rauswerfen|v|||32|wyrzucić,wyrzucać
 reagieren|v|||44|reagować,zareagować
 reaktionär|a|||29|reakcyjny
@@ -36019,8 +36148,10 @@ reimlos|a|||0|bezrymowy
 reimportieren|v|||0|reimportować
 rein|o|||52|do środka;czysty
 reingehen|v|||30|wejść,wchodzić=betreten,eintreten,hineingehen
+reinhauen|v|||29|wcinać,zajadać;trzymaj się
 reinigen|v|||38|czyścić=putzen,säubern
 reinkommen|v|||33|wejść,wchodzić=hereinkommen
+reinschauen|v|||33|zajrzeć,wpaść
 reisen|v|||47|podróżować
 reiten|v|||41|jeździć
 reißen|v|||41|zrywać,wybijać
@@ -36131,8 +36262,10 @@ ruhelos|a|||25|niespokojny=unruhig,beunruhigt
 ruhen|v|||39|spoczywać,utykać
 ruhig|a|||48|spokojny=gelassen,gemächlich;cichy=leise,still
 ruinieren|v|||35|rujnować
-rumhängen|v|||30|siedzieć bezczynnie,obijać się
+rumhängen|v|||30|obijać się,szwendać się
 rumlaufen|v|||36|chodzić,biegać dookoła
+rumliegen|v|||33|leżeć byle gdzie,walać się
+rumsitzen|v|||30|przesiadywać,siedzieć bezczynnie
 rumänisch|a|||30|rumuński
 rund|a|||53|okrągły=kreisförmig
 runden|v|||44|zaokrąglać
@@ -36246,7 +36379,7 @@ saudi-arabisch|a|||36|saudyjskoarabski
 sauer|a|||43|zły,wkurzony;kwaśny
 sauer werden|v|||43|zakwaszać
 sauerstofffrei|a|||11|beztlenowy
-saufen|v|||38|pić;chlać
+saufen|v|||38|chlać;pić (o zwierzętach)
 saugen|v|||37|ssać
 saukalt|a|||21|potwornie zimno
 saunieren|v|||21|zażywać kąpieli w saunie,zażyć kąpieli w saunie
@@ -36261,7 +36394,7 @@ schade|a|||48|szkoda
 schaden|v|||48|szkodzić
 schadenfrei|a|||11|bezszkodowy
 schadlos|a|||28|bezszkodowy
-schaffen|v|||51|tworzyć=erstellen,errichten;dawać radę,stwarzać
+schaffen|v|||51|dawać radę,zdążyć;tworzyć=erstellen,errichten;pracować
 schaffhauserisch|a|||0|szafuski
 schaffhausisch|a|||0|szafuski
 schalkhaft|a|||15|psotny
@@ -36329,9 +36462,11 @@ schlagen|v|||46|bić;wygrać
 schlagfertig Antwort|n|||30|riposta
 schlampig|a|||31|niechlujny=nachlässig,unordentlich
 schlank|a|||38|szczupły,wiotki
+schlapp|a|||33|bez sił,oklapnięty
 schlau|a|||42|sprytny;chytry=abgefeimt
 schlauchlos|a|||0|bezdętkowy
 schlecht|a|||51|zły;źle,kiepsko
+schlecht drauf|a|||48|w złym humorze
 schlecht gelaunt sein|v|||36|być nie w sosie
 schlecht machen|v|||51|obmawiać
 schlecht reden|v|||48|obrabiać
@@ -36398,7 +36533,7 @@ schmälern|v|||30|umniejszać=herabsetzen
 schmücken|v|||35|ozdabiać=zieren
 schmückend|a|||13|ozdobny
 schnacken|v|||26|gawędzić,pogadywać
-schnallen|v|||32|zapinać,przypinać;kapować=checken,kapieren
+schnallen|v|||32|zapinać;kapować,czaić=checken,kapieren
 schnappen|v|||34|łykać
 schnarchen|v|||34|chrapać=sägen
 schnattern|v|||22|gęgać
@@ -36605,6 +36740,8 @@ sekkieren|v|||12|molestować;dręczyć;naprzykrzać się
 sektoral|a|||16|sektorowy
 sekundär|a|||32|wtórny
 selbdritt|a|||19|samotrzeci
+selben|o|||47|tym samym,ten sam
+selber|o|||51|sam,osobiście
 selbst|o|||59|sam;samodzielnie;nawet,osobiście=sogar
 selbst ernannt|a|||40|samozwańczy
 selbstfahrend|a|||16|samobieżny
@@ -36617,6 +36754,7 @@ selbstredend|o|||32|oczywiście=natürlich,selbstverständlich,freilich,gewiss
 selbstsicher|a|||29|pewny siebie,śmiały
 selbstständig|a|||40|samodzielny;samodzielnie,niezależny
 selbsttätig|a|||26|automatyczny=automatisch
+selbstverliebt|a|||25|zakochany w sobie
 selbstverständlich|o|||47|oczywiście,zrozumiały sam przez się
 selbstzerstörerisch|a|||20|autodestrukcyjny
 selbständig|a|||38|niezależny,autonomiczny=unabhängig,selbstständig,autonom
@@ -36809,6 +36947,7 @@ sorgenlos|a|||20|beztroski=unbekümmert
 sorgenvoll|a|||25|zaniepokojony
 sorgfältig|a|||40|dokładny,staranny=genau,gründlich,akkurat,achtsam
 sorgsam|o|||33|troskliwie
+sorry|o|||47|przepraszam,sorki
 sortieren|v|||36|sortować
 sosehr|o|||22|chociaż,aczkolwiek
 souverän|a|||39|suwerenny
@@ -36843,7 +36982,9 @@ spazieren|v|||40|spacerować,przechadzać się=schlendern
 spaßen|v|||28|żartować=scherzen
 speichern|v|||39|magazynować
 spektakuläre|a|||35|spektakularny
+spendabel|a|||23|hojny
 spenden|v|||44|przekazać,ofiarować
+spendieren|v|||30|postawić,zafundować
 sperren|v|||40|rozstrzelić;blokować=blockieren;wykluczać
 speyerisch|a|||0|spirski
 spezialisieren|v|||30|specjalizować się,wyspecjalizować się
@@ -36858,6 +36999,7 @@ spinös|a|||0|trudny,drażliwy,osobliwy=schwierig,prekär,brenzlig
 spiralförmig|a|||24|spiralny
 spiritualistisch|a|||0|spirytualistyczny
 spitz|a|||36|ostry,cięty=scharf,bissig,scharfzüngig
+spitze|o|||47|super,świetnie
 spitzen|v|||40|ostrzyć
 spitzenlos|a|||0|bezkłowy
 spitzer Winkel|n|||32|kąt ostry
@@ -36928,6 +37070,7 @@ stecken|v|||46|wetknąć,wtykać
 stecken bleiben|v|||45|utykać
 stehen|v|||55|stać;być do twarzy,mieć
 stehen bleiben|v|||51|stawać,przystawać
+stehend|a|||37|stojący
 stehlen|v|||38|kraść=klauen,entwenden
 steiermärkisch|a|||0|styryjski=steirisch
 steif|a|||36|sztywny=starr;zdrętwiały,drętwy,bezwładny;oficjalny=förmlich;silny
@@ -36975,6 +37118,7 @@ stimmlos|a|||20|bezdźwięczny
 stimmungsvoll|a|||27|nastrojowy
 stimulieren|v|||29|stymulować
 stinken|v|||34|śmierdzieć
+stinksauer|a|||29|wściekły
 stipulieren|v|||0|stypulować
 stochastisch|a|||20|stochastyczny
 stockbesoffen|a|||21|zalany w sztok
@@ -37023,10 +37167,10 @@ strukturell|a|||34|strukturalny
 sträflich|a|||26|naganny
 strängen|v|||23|zaprzęgać,zaprzęgnąć
 strömen|v|||36|napływać=fluten
-student|n|||41|student
 studieren|v|||42|studiować,uczyć się
 stufig|a|||18|schodkowy
 stumm|a|||37|niemy=sprachlos
+stummschalten|v|||19|wyciszyć
 stumpf|a|||37|tępy
 stumpfer Winkel|n|||27|kąt rozwarty
 stupsen|v|||17|szturchać,szturnąć=schubsen
@@ -37288,6 +37432,7 @@ tragend|a|||27|nośny
 tragfähig|a|||27|nośny
 tragisch|a|||37|tragiczny
 trainieren|v|||42|trenować
+trampen|v|||26|jechać autostopem
 tranchieren|v|||18|pokroić,kroić
 transatlantisch|a|||15|transatlantycki
 transgender|a|||33|transpłciowy,transgenderowy
@@ -37366,6 +37511,7 @@ tschuwaschisch|a|||0|czuwaski
 tschüs|o|||23|na razie,cześć,pa=servus
 tschüss|o|||40|do widzenia=auf Wiedersehen,tschau
 tschüss tschüs|o|||22|cześć
+tschüssi|o|||25|pa,papa
 tumorartig|a|||0|nowotworowy
 tun|v|||56|czynić;robić,dopełniać
 tun ich Leid|o|||48|przepraszam
@@ -37397,6 +37543,7 @@ tückisch|a|||26|zdradziecki=perfide,heimtückisch
 tünchen|v|||13|wybielić
 türkis|a|||34|turkusowy
 türkisch|a|||39|turecki
+u. a|o|||53|między innymi,m.in.
 udmurtisch|a|||0|udmurcki
 uferlos|a|||21|bezbrzeżny=grenzenlos,maßlos,unermesslich
 ugandisch|a|||0|ugandyjski
@@ -37444,6 +37591,7 @@ umgerechnet|a|||36|w przeliczeniu na
 umhören|v|||23|rozpytywać się
 umkehrbar|a|||24|odwracalny=reversibel
 umkehren|v|||33|powrócić
+umkippen|v|||29|przewrócić się;zemdleć
 umklammern|v|||22|ściskać,ścisnąć
 umkommen|v|||27|zginąć,ginąć
 umkreisen|v|||28|okrążać=umzingeln,einkreisen
@@ -37452,6 +37600,7 @@ umliegend|a|||11|okoliczny
 umpflanzen|v|||17|przesadzać
 umreißen|v|||25|szkicować=entwerfen,skizzieren
 umringen|v|||22|oblegać
+ums|o|||45|o,wokół
 umschwärmen|v|||17|adorować=verehren
 sich umsehen|v|||33|rozglądać się,rozejrzeć się
 umsetzen|v|||41|realizować,wdrożyć=realisieren,verwirklichen,abwickeln;przesadzić;przerabiać
@@ -37716,6 +37865,7 @@ unterentwickelt|a|||26|niedorozwinięty
 unterer|a|||32|dolny
 untergeben|a|||18|podwładny
 untergehen|v|||36|zachodzić,utonąć,zatonąć;wyginąć,wymrzeć
+unterhalb|o|||42|poniżej,pod
 sich unterhalten|v|||44|rozmawiać;utrzymywać;zabawiać=bespaßen
 unterhaltsam|a|||38|zabawny,rozrywkowy
 unterirdisch|a|||35|podziemny
@@ -37823,6 +37973,7 @@ unästhetisch|a|||20|nieestetyczny
 unüberlegt|a|||28|nieprzemyślany,nierozważny,nieuważny
 unüblich|a|||32|niezwykły=ungewöhnlich
 uploaden|v|||23|wgrać
+ups|o|||40|ups
 ur-|o|||40|pra-
 urban|a|||40|miejski
 urgermanisch|a|||12|pragermański
@@ -37839,6 +37990,7 @@ uruguayisch|a|||0|urugwajski
 urzeitlich|a|||13|przedwieczny
 usbekisch|a|||19|uzbecki
 usbekische Sprache|n|f||23|uzbecki
+usw|o|||48|i tak dalej,itd
 utopisch|a|||32|utopijny
 va banque spielen|o|||26|grać va banque
 vage|a|||36|niejasny,niejasno,mglisty=undeutlich;rozmyty
@@ -37926,6 +38078,7 @@ verdreschen|v|||22|tłuc,stłuc
 verdrießen|v|||18|złościć,zgniewać
 verdrängen|v|||36|wypierać
 verdrücken|v|||27|wsuwać
+verduften|v|||20|ulotnić się,zmyć się
 verdunkeln|v|||27|zaciemniać
 verdutzen|v|||10|detonować
 verdächtig|a|||38|podejrzany=zwielichtig
@@ -37964,6 +38117,7 @@ verfitzen|v|||0|naplątać
 verflacht|a|||22|spłaszczony
 verflechten|v|||20|spleść,przeplatać,splatać,przepleść
 verfließen|v|||15|płynąć
+verflixt|o|||27|kurczę,do licha
 verfluchen|v|||27|przeklinać=Fluchen
 verflucht|a|||34|przeklęty=verdammt
 verfolgen|v|||45|podążać;realizować;śledzić;prześladować
@@ -38036,6 +38190,7 @@ verirren|v|||30|zabłądzić
 verjagen|v|||29|przepędzić,spłoszyć=verscheuchen
 verjähren|v|||25|przedawniać
 verkamisolen|v|||0|bić,pobić
+verkatert|a|||27|skacowany,na kacu
 verkaufen|v|||48|sprzedawać,sprzedać=vertreiben,veräußern,verramschen
 verkehren|v|||35|przestawać
 verkehrt|a|||40|niewłaściwy
@@ -38043,6 +38198,7 @@ verklagen|v|||36|pozywać
 verkleiden|v|||33|przebierać
 verkleinern|v|||32|pomniejszać=verringern,vermindern,herabsetzen
 verklären|v|||24|rozpromienić
+verknallt|a|||30|zabujany,zadurzony
 verknappen|v|||19|zmniejszać,redukować
 verkneifen|v|||32|powstrzymywać
 verknittern|v|||0|pognieść,zmiąć
@@ -38083,10 +38239,12 @@ verloren gehen|v|||50|przepadać
 verlustieren|v|||13|rozkoszować się,zabawiać się
 verlängert|a|||43|wydłużony
 verlässlich|a|||34|słowny=zuverlässig
+vermasseln|v|||25|zawalić,spartaczyć
 vermauern|v|||14|zamurować,zamurowywać
 vermehren|v|||36|pomnażać
 vermeiden|v|||46|unikać,uniknąć=meiden
 vermeintlich|a|||39|rzekomo,rzekomy,przypuszczalny
+vermiesen|v|||30|psuć,obrzydzać
 vermieten|v|||37|wynajmować
 vermindern|v|||32|pomniejszać=verringern,verkleinern
 verminderte Dreiklang|n|||26|trójdźwięk zmniejszony
@@ -38119,6 +38277,8 @@ verpacken|v|||33|pakować
 verpassen|v|||42|przegapić,przespać=übersehen,versäumen
 verpasst werden|v|||45|przepadać
 verpatzen|v|||16|knocić
+verpeilt|a|||28|roztrzepany,nieogarnięty
+verpennen|v|||19|zaspać;przespać
 verpetzen|v|||23|kablować
 verpfeifen|v|||22|sypać
 verpflanzen|v|||23|przesadzać
@@ -38129,6 +38289,7 @@ verpfänden|v|||26|zastawiać
 verpissen|v|||32|spierdalać
 verprügeln|v|||35|pobić
 verpuppen|v|||21|przepoczwarzać się,przepoczwarzyć się
+sich verquatschen|v|||10|zagadać się
 verquicken|v|||15|łączyć,mieszać
 verramschen|v|||18|za,sprzedawać,bezcen=vertreiben,veräußern
 verraten|v|||43|zdradzić
@@ -38170,6 +38331,7 @@ verschmutzen|v|||27|brudzić,zanieczyszczać
 verschollen|a|||34|zaginiony
 verschollen sein|v|||34|przepadać
 verschonen|v|||29|oszczędzać
+verschossen|a|||30|zabujany;wyblakły
 verschrauben|v|||18|połączyć,łączyć
 verschreiben|v|||32|przepisywać,ordynować
 verschrumpeln|v|||0|marszczyć się,pomarszczyć się,zmarszczyć się
@@ -38187,7 +38349,7 @@ versehentlich|a|||38|przez pomyłkę,niechcący=unabsichtlich
 versehren|v|||0|zranić,ranić=verletzen,verwunden
 versemmeln|v|||18|nie wykorzystać,spieprzyć,zchrzanić
 versenden|v|||35|wysyłać=verschicken;rozsyłać,rozesłać
-versetzen|v|||38|wprawiać,wywoływać;przenosić;przesuwać=Rücken
+versetzen|v|||38|wystawić do wiatru;przenosić
 versichern|v|||39|zapewnić,zapewniać;ubezpieczać
 versiert|a|||28|wytrawny
 versilbern|v|||21|posrebrzać
@@ -38217,7 +38379,7 @@ verstummen|v|||30|niemieć,oniemieć,zaniemówić;ucichnąć
 verständigen|v|||36|zawiadomić
 verständlich|a|||43|zrozumiały=nachvollziehbar
 verständnisvoll|a|||31|wyrozumiały,porozumiewawczy=nachsichtig,duldsam
-verstärken|v|||39|wzmagać,podwyższać=stärker werden,zunehmen
+verstärken|v|||39|wzmacniać,nasilać
 verstören|v|||24|peszyć
 verstört|a|||34|wstrząśnięty,roztrzęsiony
 verstümmeln|v|||26|kaleczyć
@@ -38312,6 +38474,7 @@ veröffentlichen|v|||42|wydawać=verlegen,herausgeben;publikować
 verüben|v|||31|popełnić
 vestibular|a|||10|przedsionkowy
 vestibulär|a|||11|przedsionkowy
+vgl|o|||43|porównaj,por
 vibrieren|v|||29|wibrować
 viel|a|||60|wiele,dużo;bardzo,liczny;o wiele
 viel Geschrei und wenig Wolle|o|||36|z dużej chmury mały deszcz
@@ -38415,6 +38578,7 @@ von klein auf|o|||49|od małego
 von mehreren Tonnen|a|||42|wielotonowy
 von nun an|o|||58|odtąd=ab hier,ab jetzt
 von sich überzeugt|a|||47|pewny siebie
+voneinander|o|||42|od siebie
 vonseiten|o|||30|ze strony
 vor|o|||63|przed;z;temu,pod
 vor Ort|o|||53|na miejscu
@@ -38451,6 +38615,7 @@ vorgeben|v|||34|utrzymywać;wyznaczać;fory
 vorgehen|v|||44|postępować;iść naprzód
 vorgeschichtlich|a|||11|prehistoryczny
 vorgestern|o|||36|przedwczoraj
+vorglühen|v|||24|rozgrzewać się przed imprezą,robić biforek
 vorgreifen|v|||25|przesądzać
 vorhaben|v|||42|zamierzać=beabsichtigen
 vorhanden|a|||48|dostępny,obecny,istniejący
@@ -38470,6 +38635,7 @@ vorlesen|v|||37|odczytywać
 vorletzte|a|||33|przedostatni
 vorliegend|a|||28|dany,niniejszy
 vorläufig|a|||39|tymczasowy=vorübergehend,einstweilig
+vorm|o|||42|przed
 vormachen|v|||32|czarować
 vormalig|a|||12|były,dawny=ehemalig
 vorn|o|||44|z przodu
@@ -38490,6 +38656,7 @@ vorsorglich|a|||34|zapobiegawczy,zapobiegliwy
 vorspielen|v|||29|pokazać,zademonstrować;zagrać;udawać=vortäuschen;przewinąć
 vorstellbar|a|||36|wyobrażalny
 sich vorstellen|v|||49|przedstawić,przedstawiać=präsentieren,abbilden;wyobrażać sobie
+vorstrecken|v|||23|pożyczyć z góry,założyć (pieniądze)
 vorsätzlich|a|||35|celowy,zamierzony,umyślny=gezielt,absichtlich,mutwillig
 vorteilhaft|a|||35|korzystny
 vortragen|v|||34|deklamować,recytować;wykonywać;przedstawiać;referować
@@ -38498,6 +38665,7 @@ vorvorgestern|o|||17|przedprzedwczoraj
 vorweihnachtlich|a|||14|przedświąteczny,przedgwiazdkowy
 vorweisen|v|||36|okazać,wykazać się
 vorwerfen|v|||36|zarzucić,zarzucać
+vorwiegend|o|||42|przeważnie,głównie
 vorwärts|o|||41|naprzód=voran
 vorwärtskommen|v|||22|iść do przodu
 vorwärtsschieben|v|||0|wysunąć,wysuwać
@@ -38637,6 +38805,7 @@ weiterhin|o|||50|nadal,w dalszym ciągu=immer noch,nach wie vor
 weiterleiten|v|||34|przekazać,przekazywać
 weitermachen|v|||40|robić dalej,kontynuować=fortsetzen
 weitersagen|v|||27|rozpowiadać=weitererzählen
+weitgehend|a|||44|w dużej mierze,daleko idący
 weitläufig|a|||29|rozwlekły=weitschweifig
 weitreichend|a|||27|nośny
 weitschweifig|a|||17|rozwlekły=weitläufig
@@ -38687,7 +38856,6 @@ wer auch immer|o|||57|ktokolwiek
 wer nicht wagt|o|||38|śmiałym szczęście sprzyja
 werben|v|||40|reklamować;zabiegać
 werden|v|||65|być,zostawać;będę;zostać,stać się,stawać się
-werden sein|v|||61|być
 werfen|v|||46|rzucać,rzucić=schleudern
 wert|a|||52|wart=würdig
 wertlos|a|||36|bezwartościowy
@@ -38779,6 +38947,7 @@ wienerisch|a|||25|wiedeński
 wiesbadensch|a|||0|wiesbadeński
 wiesbadisch|a|||0|wiesbadeński
 wieso|o|||52|dlaczego=warum,weshalb,weswegen;po co
+wieviel|o|||43|ile
 wild|a|||45|dziki
 wilddieben|v|||12|kłusować
 wildern|v|||24|kłusować
@@ -38856,6 +39025,7 @@ wollen|v|||57|chcieć,pragnąć=wünschen,mögen,Begehren
 wollen heißt können|o|||52|dla chcącego nic trudnego
 womit|o|||45|czym,z czym
 womöglich|a|||42|być może=vielleicht,möglicherweise
+wonach|o|||43|po czym,według czego
 woran|o|||43|po czym,o czym=wovon,worüber
 worauf|o|||45|na co,na czym
 wormsisch|a|||0|wormacki
@@ -38866,6 +39036,7 @@ wortwörtlich|a|||33|dosłownie,literalnie=buchstäblich
 worüber|o|||40|o czym=wovon,woran
 wotisch|a|||0|wotycki
 wovon|o|||43|o czym,z czego=woran,worüber
+wow|o|||47|wow,ale super
 wozu|o|||44|po co,do czego
 wrumm|o|||12|brum
 wucherisch|a|||0|lichwiarski
@@ -38877,6 +39048,7 @@ sich wundern|v|||41|dziwić,zadziwiać=überraschen,staunen,erstaunen,verwundern
 wunderschön|a|||43|przepiękny,przecudny,przecudowny,arcypiękny=bildschön
 wundervoll|a|||37|cudowny,wspaniały,cudny=wunderbar,herrlich,prächtig;cudownie
 wurmstichig|a|||12|robaczywy
+wurscht|a|||34|obojętne,wszystko jedno
 wurzeln|v|||43|korzenić się
 wählbar|a|||35|wybieralny
 wählen|v|||50|wybierać=aussuchen,auswählen,küren;głosować,obierać=stimmen,votieren
@@ -38909,6 +39081,7 @@ xerographisch|a|||0|kserograficzny
 xeromorph|a|||0|kseromorficzny
 xerophil|a|||0|kserofilny
 y-Achse|n|f|y-Achsen|39|oś zmiennej Y,oś rzędnych,rzędna
+z. B|o|||50|na przykład,np
 zack|o|||39|raz-dwa,rach-ciach
 zacken|v|||30|ząbkować
 zackern|v|||0|orać
@@ -38933,6 +39106,7 @@ zart besaitet|a|||18|wrażliwy
 zartgrün|a|||0|seledynowy
 zaubern|v|||37|czarować=hexen
 zaudern|v|||25|wahać
+zb|o|||42|na przykład
 zedieren|v|||0|cedować
 zehn|o|||51|dziesięć;dziesiąta
 zehn Jahrestag|n|||38|dziesięciolecie
@@ -39142,6 +39316,7 @@ zur Wüste werden|v|||41|pustynnieć
 zur Zeit|o|||58|obecnie
 zur gleichen Zeit|o|||50|równocześnie
 zuraten|v|||14|poradzić,radzić
+zurecht|o|||42|słusznie
 sich zurechtfinden|v|||29|orientować
 zurechtkommen|v|||31|dawać radę;radzić
 zurechtmachen|v|||18|poprawiać
@@ -39199,6 +39374,7 @@ zusammenprallen|v|||14|zderzać=zusammenstoßen
 zusammenpressen|v|||20|zbijać
 zusammenrechen|v|||0|zgrabiać
 zusammenrechnen|v|||21|dodawać,zsumowywać=addieren,zusammenzählen
+sich zusammenreißen|v|||31|wziąć się w garść
 zusammenrufen|v|||19|zwoływać
 zusammenschlagen|v|||27|zbijać
 zusammenschrecken|v|||0|drgnąć się
@@ -39236,6 +39412,7 @@ zutreten|v|||19|kopać;podejść
 zuunterst|o|||20|na samym dole,na samym spodzie
 zuverlässig|a|||39|niezawodny,wiarygodny;pewny,słowny=sicher,verlässlich
 zuversichtlich|a|||36|pełen wiary,optymistyczny=optimistisch
+zuviel|o|||42|za dużo
 zuvor|o|||50|wcześniej,przedtem=eher,vorher,davor
 zuvorkommen|v|||26|uprzedzać
 zuwandern|v|||18|przywędrować
@@ -39296,7 +39473,7 @@ zweistündig|a|||17|dwugodzinny
 zweitausend|o|||29|dwa tysiące
 zweite|a|||51|drugi
 zweiteilig|a|||24|dwuczęściowy,dwudzielny
-zweitens|o|||42|po drugim
+zweitens|o|||42|po drugie
 zweiter|a|||46|drugi
 zweites Frühstück|n|||41|drugie śniadanie=Znüni
 zweitletzte|a|||17|przedostatni
@@ -39448,6 +39625,7 @@ zürnen|v|||21|gniewać się
 Öllampe|n|f|Öllampen|23|kaganek,lampka oliwna
 Ölpest|n|f|Ölpesten|22|wyciek ropy naftowej
 Ölpipeline|n|f|Ölpipelines|18|rurociąg naftowy
+Ölstand|n|m||20|poziom oleju
 Önanthsäure|n|f|Önanthsäuren|0|kwas enantowy
 Önologie|n|f||15|enologia
 Öre|n|f|=|20|oere
@@ -39536,6 +39714,7 @@ zürnen|v|||21|gniewać się
 äffen|v|||12|wprowadzić w błąd,mylić;przedrzeźniacz
 ägyptisch|a|||26|egipski
 ägyptische Finsternis|o|||33|egipskie ciemności
+äh|o|||43|yyy,eee
 ähneln|v|||36|przypominać
 ähnlich|a|||49|podobny
 älter|a|||44|starszy
@@ -39564,6 +39743,7 @@ zürnen|v|||21|gniewać się
 äußern|v|||43|objawiać,wypowiadać
 äußerst|o|||46|niezwykle,niezmiernie,wysoce,skrajny=extrem,höchst
 äußerst ergiebig fruchtbar|a|||27|wysokoplenny
+öde|a|||35|nudny,drętwy
 öffentlich|a|||47|publiczny;publicznie,ogólnodostępny
 öffentliche Meinung|n|f||46|opinia publiczna=Meinung
 öffentliches Gebäude|n|||38|budynek użyteczności publicznej
@@ -39668,6 +39848,7 @@ zürnen|v|||21|gniewać się
 überregional|a|||35|ponadregionalny
 überreichen|v|||34|wręczać
 überrunden|v|||20|dublować;prześcigać=übertrumpfen
+übers|o|||43|przez,o,nad
 übers Ohr hauen|o|||37|oszukiwać
 überschläggig|a|||0|przybliżony
 überschreiten|v|||38|przekraczać
