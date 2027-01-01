@@ -742,3 +742,16 @@ def synonimy_na_fiszce(new):
     app.js("S.bezPiatek=true"); app.js("vFiszki([WORDS.find(w=>w.de==='sowieso')])"); app.page.wait_for_timeout(100)
     if app.page.locator('#pokaz').count():
         app.click('#pokaz'); assert 'ohnehin' in app.text('.syny')
+
+
+@scenario
+def slowka_do_rozmowy(new):
+    app = new(save={})
+    talie = ['dopelnienia', 'zapchaj', 'kiedy', 'da', 'rozmowa3']
+    # częste słowa do rozmowy są w pierwszych nowych słówkach, w trybie biznesowym ich nie ma
+    assert app.js(f"{json.dumps(talie)}.every(t=>newQueue(10).some(w=>w.deck===t))")
+    assert app.js("WORDS.filter(w=>w.deck==='zapchaj').every(w=>w.ex.includes('[')&&w.expl)")
+    app.js("S.mode='sgh'"); assert app.js(f"newQueue(20).every(w=>!{json.dumps(talie)}.includes(w.deck))"); app.js("S.mode='ogolny'")
+    # każdy dział gramatyki ma co najmniej 30 zdań z trzema złymi odpowiedziami
+    zle = app.js("CHAPTERS.filter(c=>chapterDrill.TYPES.wybor.from(c.id).length<30).map(c=>c.id)"); assert zle == [], zle
+    app.go('slowka/zapchaj'); app.page.screenshot(path=str(OUT / 'zapchaj.png'))

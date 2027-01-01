@@ -55,8 +55,6 @@ class Baza:
             w['pin'] = a['pin_']
         elif f.startswith('pokoj'):
             out = self.pokoj(f, a)
-        elif f == 'usun':
-            self.p.pop(a['profil'], None)
         route.fulfill(status=200, content_type='application/json', body=json.dumps(out))
 
 
@@ -117,8 +115,8 @@ def chmura_dwa_urzadzenia(new):
     a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('CHMURA.sync()'); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
     c.click('#login [data-u="t"]'); c.click('#forgot'); c.page.wait_for_selector('#login', state='detached')
     assert b.p['t']['pin'] == ''
-    # usunięcie profilu w chmurze nie kasuje go na drugim urządzeniu
-    c.page.wait_for_timeout(300); c.js("CHMURA.usun(ME)"); a.js('CHMURA.sync()')
+    # usunięcie profilu w panelu bazy nie kasuje go na drugim urządzeniu
+    c.page.wait_for_timeout(300); b.p.pop('t'); a.js('CHMURA.sync()')
     assert a.js('ME.lokalny') is True and a.js("S.custom.filter(w=>w.de[0]==='X').length") == 4
     a.go('wiecej'); assert 'usunięto z chmury' in a.page.locator('#chstan').text_content()
     a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); a.click('#chnow'); a.page.wait_for_timeout(300); assert 't' in b.p
@@ -164,18 +162,17 @@ def usuwanie_tylko_admin(new):
     o.page.wait_for_function("window.route&&CHMURA.kod"); o.page.wait_for_timeout(500)
     o.go('wiecej'); o.page.evaluate(otworz)
     assert o.page.locator('#reset,#delme,#osobyadm').count() == 0 and 'poproś Bartka' in o.text() and o.page.locator('#out').count() == 1
-    # admin: zeruje i usuwa cudzy profil, zawsze z kopią
+    # admin: zeruje cudzy profil, zawsze z kopią; usunąć nie może nikt
     a = new(profiles=[{'id': 'b', 'name': 'Bartek', 'key': 'bergdeutsch.b'}], save={}); b.podlacz(a); a.ctx.add_init_script(auto); a.page.reload()
     a.page.wait_for_function("window.route&&CHMURA.kod"); a.page.wait_for_timeout(500)
     a.js("S.mode='ogolny'; save(); CHMURA.sync()"); a.page.reload(); a.page.wait_for_timeout(500); a.go('wiecej'); a.page.evaluate(otworz); a.page.wait_for_timeout(300)
-    assert a.page.locator('#reset').count() == 1 and a.page.locator('#delme').count() == 1 and a.page.locator('[data-skasuj]').count() == 1
+    assert a.page.locator('#reset').count() == 1 and a.page.locator('#delme,[data-skasuj]').count() == 0 and a.js("!('usun' in CHMURA||'usunObcy' in CHMURA)")
     with a.page.expect_download() as d: a.click('[data-zeruj="t"]')
     assert '2026-01-02' in pathlib.Path(d.value.path()).read_text(); a.page.wait_for_timeout(400)
     assert '2026-01-02' not in b.p['t']['data']
     o.js('CHMURA.sync()'); assert o.js("S.days['2026-01-02']||0") == 0 and o.js('S.xp||0') == 0
     o.js("track(1)"); o.go('start'); o.go('slowka'); o.page.wait_for_timeout(200); o.js('CHMURA.sync()'); o.page.reload(); o.page.wait_for_timeout(500); assert o.js('S.days[today()]') == 1
-    with a.page.expect_download(): a.click('[data-skasuj="t"]')
-    a.page.wait_for_timeout(400); assert 't' not in b.p and 'b' in b.p; a.page.screenshot(path=str(OUT / 'admin.png'), full_page=True); o.go('wiecej'); o.page.evaluate(otworz); o.page.screenshot(path=str(OUT / 'osoba.png'), full_page=True)
+    assert 't' in b.p and 'b' in b.p; a.page.screenshot(path=str(OUT / 'admin.png'), full_page=True); o.go('wiecej'); o.page.evaluate(otworz); o.page.screenshot(path=str(OUT / 'osoba.png'), full_page=True)
 
 
 @scenario

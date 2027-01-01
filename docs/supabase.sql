@@ -67,18 +67,14 @@ begin
   update public.bergdeutsch_profile p set pin = coalesce(pin_, '') where p.id = profil;
 end $$;
 
-create or replace function public.bergdeutsch_usun(kod text, profil text) returns void
-language plpgsql security definer set search_path = '' as $$
-begin
-  perform public.bergdeutsch_sprawdz(kod);
-  delete from public.bergdeutsch_profile p where p.id = profil;
-end $$;
+-- Profilu nie da się usunąć z apki: dawna funkcja znika. W razie potrzeby usuwa się wiersz w panelu Supabase (Table Editor).
+drop function if exists public.bergdeutsch_usun(text, text);
 
 revoke execute on function public.bergdeutsch_sprawdz(text) from public, anon, authenticated;
 revoke execute on function public.bergdeutsch_lista(text), public.bergdeutsch_wczytaj(text, text, bigint), public.bergdeutsch_zapisz(text, text, text, text, jsonb, bigint),
-  public.bergdeutsch_pin(text, text, text), public.bergdeutsch_usun(text, text) from public;
+  public.bergdeutsch_pin(text, text, text) from public;
 grant execute on function public.bergdeutsch_lista(text), public.bergdeutsch_wczytaj(text, text, bigint), public.bergdeutsch_zapisz(text, text, text, text, jsonb, bigint),
-  public.bergdeutsch_pin(text, text, text), public.bergdeutsch_usun(text, text) to anon, authenticated;
+  public.bergdeutsch_pin(text, text, text) to anon, authenticated;
 
 -- Wspólne uzupełnienia słownika (js/wspolne.js): słowa, których nie ma w paczce data/slownik; apka pobiera tylko różnicę.
 create table if not exists public.bergdeutsch_hasla (
