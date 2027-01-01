@@ -157,10 +157,8 @@ const CHMURA=(()=>{
     zapiszLokal(p,row.data); wspolny(p.id,row.rev,bez(row.data)); PROFILES.push(p); saveProfiles();
   }
   const pin=p=>M.kod&&!p.lokalny?rpc('pin',{profil:p.id,pin_:p.pin||''}).catch(()=>{}):Promise.resolve();
-  const usun=async p=>{ if(M.kod&&M.rev[p.id]&&!p.lokalny) await rpc('usun',{profil:p.id}); delete M.rev[p.id]; zapiszM(); localStorage.removeItem(BK(p.id)); };
   /* admin (@@ADMIN): cudzy profil w chmurze; zwraca dotychczasowe dane, żeby najpierw zapisać kopię */
   const daneObcego=async id=>(await rpc('wczytaj',{profil:id,znana:0})||[])[0];
-  const usunObcy=async id=>{ await rpc('usun',{profil:id}); await lista(); };
   async function wyzerujObcy(c,rev){
     const ok=await rpc('zapisz',{profil:c.id,nazwa:c.name,pin_:c.pin||'',dane:bez(migrate(structuredClone(DEFAULT))),znana:rev});
     if(!ok) throw blad('zmiana'); await lista();
@@ -200,5 +198,5 @@ const CHMURA=(()=>{
     addEventListener('online',()=>sync());
     if(await sync(true)) lista().catch(()=>{});
   }
-  return {start,sync,slownik:(f,a)=>rpc(f,a),pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,usun,daneObcego,usunObcy,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
+  return {start,sync,slownik:(f,a)=>rpc(f,a),pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,daneObcego,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
 })();

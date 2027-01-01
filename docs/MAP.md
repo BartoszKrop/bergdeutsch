@@ -90,14 +90,14 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Losowanie przykładów w trybie Biznesowym | `js/biznes.js` `@@BIZ-RANDOM` (adres `biznes/lic/losuj`, `biznes/lic/luki/losuj`) |
 | Tryb Biznesowy bez celu, serii i punktów | `js/core.js` `@@FREE-MODE` |
 | Kod ustawiany sam każdemu na opublikowanej stronie (tymczasowo) | `js/chmura.js` `@@AUTO-KOD` |
-| Zerowanie i usuwanie profili tylko przez admina | `js/profile.js` `@@ADMIN`, lista osób w `js/zgloszenia.js` |
+| Zerowanie profili tylko przez admina; usuwania nie ma | `js/profile.js` `@@ADMIN`, lista osób w `js/zgloszenia.js` |
 | Foldery fiszek i słówka innych profili (talie `f:` i `p:`) | `js/foldery.js` `@@FOLDERS`; chipsy w `js/dodaj.js`, listy w `js/views/words.js` |
 | Dawne wspólne słówka (dopisane do talii, migracja v9 w `js/core.js`) | `data/dodatkowe.js` |
 | Małe kafelki zadań i strzałki do sąsiednich działów | `css/8-dodatki.css` `@@CSS-MALE-KAFELKI`, `@@CSS-GNAST`, `js/kompendium.js` `chapter` |
 | Ulubione działy gramatyki (gwiazdka) | `js/kompendium.js` `@@GRAM-FAV` |
 | Trening odmiany przymiotników (generator) | `js/przymiotniki.js` `@@ADJ-DRILL` |
 | trzeci poziom „Całe zdanie” w ćwiczeniach z luką (dsw, zdanieZLuki, caleZdanie) | `js/more.js` @@CALE; własne renderery w `js/cwicz.js`, `js/zestaw.js`, `js/przymiotniki.js` |
-| Powtórka z działu gramatyki (4 typy zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js`, `zdania-gram3.js` (`GRAMSENT`, `GRAMTRANS`) |
+| Powtórka z działu gramatyki (4 typy zadań) | `js/dzial.js` `@@CHAPTER-DRILL`, dane `data/zdania-gram.js`, `data/zdania-gram2.js`, `zdania-gram3.js`, `zdania-gram4.js` (`GRAMSENT`, `GRAMTRANS`) |
 | Stosy słówek: codzienne, biznesowe, razem | `js/core.js` `@@PILES`, `data/biznes-talia.js` |
 | Gramatyka: kompendium, kolory, zestawy | `js/kompendium.js`, `js/kolory.js`, `js/zestaw.js` |
 | Slang, austriacki, szwajcarski | `js/regio.js`, `data/regio-*.js` |
@@ -143,6 +143,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Pasek słówka 0–100, wagi odpowiedzi, ćwiczenia obok fiszek, „Wiem”, losowanie do ćwiczeń | `js/pasek.js` `@@PASEK-SLOWKA`, `@@ZNAM-JUZ`, `pick()` w `js/more.js` |
 | Przełącznik Normal/Business w lewym górnym rogu | `index.html` `#msw`, `js/nav.js` `@@TRYB`, `css/8-dodatki.css` `@@CSS-TRYB` |
 | Nawigacja, zakładki (`TABS_BY`; „Dodaj” na środku w obu trybach, „Mów” w „Ucz się”) | `js/nav.js`, `@@NAV-DODAJ` w `css/7-gramatyka-listy.css`, `@@EGZAMIN` w `js/biznes-start.js` |
+| Częste słowa do rozmowy, zapchajdziury (pierwsze w nowych słówkach) | `data/vocab18.js` `@@SLOWKA-ROZMOWA`, kolejność `PRIORITY` w `js/sesja.js`; ćwiczenie „Wypełniacze”: `data/fill.js` |
 | Zgłaszanie błędów, admin | `js/zgloszenia.js` |
 | Odcinki (historia) | `js/story.js` |
 | Na miejscu, misje | `js/local.js` |

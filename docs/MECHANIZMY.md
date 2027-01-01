@@ -16,6 +16,7 @@ Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Profile i chmura
 - Profile (`js/profile.js`) rozdzielają postępy; PIN i „admin” (profil Bartek) to umowa, nie zabezpieczenie.
+- Profilu nie może usunąć nikt, także admin: w apce nie ma takiego przycisku, a baza nie udostępnia takiej funkcji. Zostaje panel Supabase. Admin może profil wyzerować (najpierw pobiera się kopia).
 - Chmura (`js/chmura.js`) wymaga wspólnego kodu; na stronie github.io ustawia się sam.
 - Wysyłka: w trakcie nauki najwyżej raz na minutę, poza tym przy powrocie do apki, odzyskaniu sieci i wyjściu.
 - Łączenie dwóch urządzeń: z dwóch wersji karty wygrywa później ćwiczona, liczniki sumują przyrosty.
@@ -64,7 +65,7 @@ Pasek 0–100 na każdym słówku (`js/pasek.js`) to ta sama trwałość na skal
 ## Fiszki
 - Rundy po 10. Po rundzie można powtórzyć nieumiane; powtórka nie zmienia już zapisanej oceny, dobra tylko przesuwa na jutro.
 - Nowe słówka najpierw 5 do przeczytania, potem pytania o nie. Trafione w wyborze wracają na końcu tej samej rundy, już z głowy (luka albo fiszka).
-- Nowe: domyślnie 10; do 7 z 10 to własne, reszta przeplatana z talii według ważności.
+- Nowe: domyślnie 10; do 7 z 10 to własne, reszta przeplatana z talii według ważności. Najważniejsze są talie do rozmowy (`data/vocab18.js`: dopełnienia, zapchajdziury, kiedy, da-, najczęstsze słowa).
 - Ocenę można cofnąć do końca rundy, także kilka po kolei; przycisk ↶ stoi zawsze w nagłówku (wygaszony, gdy nie ma czego cofać). „Powtórz te” po sesji nie zmienia terminów.
 - Po ukończeniu nowych jest „Jeszcze 5”. Dzień ukończenia (`S.noweDzien`) zdejmuje etap „Nowe słówka” z treningu.
 
@@ -164,6 +165,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 
 ## Dodawanie słówek i słownik
 - Kolejność szukania: paczka słownika w apce (bez sieci), Wikisłownik, tłumacz MyMemory (ma dzienny limit).
+- Podpowiedzi w trakcie pisania: pojedyncze słowa przed zwrotami („zamek” przed „zamiast tego”).
 - Samo zapisuje się tylko to, co jest w słowniku. Literówka, zwrot, złożenie i tłumaczenie maszynowe czekają na zatwierdzenie.
 - Bez internetu słowo zapisuje się i sprawdza później.
 - Uzupełnienia i braki słownika są wspólne przez Supabase (`js/wspolne.js`).

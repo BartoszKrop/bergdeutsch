@@ -12,10 +12,10 @@ Słownik ma być w apce, nie w sieci. Supabase zostaje do tego, czego gotowy sł
 
 | Co | Wynik |
 |---|---|
-| Hasła niemieckie z polskim znaczeniem (oba kierunki razem) | ok. 37,5 tys. |
-| Rozmiar całej paczki po kompresji | ok. 0,74 MB + 0,16 MB form rzeczowników (dziś cały kod i treść apki to ok. 0,5 MB, nagrania 61 MB) |
-| 1000 najczęstszych słów niemieckich / 1001–3000 / 3001–5000 (z taliami apki) | 87% / 81% / 71% |
-| 1000 najczęstszych słów polskich / 1001–3000 / 3001–5000 | 90% / 77% / 66% |
+| Hasła niemieckie z polskim znaczeniem (oba kierunki razem), 2027-01-01 | ok. 39,9 tys. (polskich ok. 39,4 tys.) |
+| Rozmiar całej paczki po kompresji (gzip -9), 2027-01-01 | ok. 1,6 MB, w tym formy odmienione (nagrania to 61 MB) |
+| 1000 najczęstszych słów niemieckich / 1001–3000 / 3001–5000 (z taliami apki), 2027-01-01: jakakolwiek odpowiedź (pewna) | 98% / 98% / 97% (98% / 96% / 92%) |
+| 1000 najczęstszych słów polskich / 1001–3000 / 3001–5000, jak wyżej | 99% / 99% / 98% (99% / 98% / 96%) |
 | Słowa „z życia” na Erasmusie: 55 niemieckich, 50 polskich (lista ręczna) | 53 i 41 |
 | Trafne pierwsze tłumaczenie pl→de, 60 słów (ocena ręczna) | 41 w kolejności słownika, 58 po rankingu |
 | 50 celowo trudnych słów w pl.wiktionary na żywo | 42 (de.wiktionary dokłada 1) |
@@ -24,7 +24,7 @@ Słownik ma być w apce, nie w sieci. Supabase zostaje do tego, czego gotowy sł
 | Zapytania obecnej wersji do Wikisłownika na jedno nowe słowo | 3–8, jedno po drugim |
 | Pary zdań de-pl już w apce / częste słowa, które mają w nich zdanie | 2581 / 37% |
 
-Procenty dla list częstości są zaniżone: w próbce braków mniej więcej połowa to nazwy własne, skróty i źle sprowadzone formy.
+Procenty dla list częstości liczą także literówki i domysły jako odpowiedź (w nawiasie bez nich). Są zaniżone: w próbce braków mniej więcej połowa to nazwy własne, skróty i źle sprowadzone formy.
 
 ## Co jest słabe w wersji z PR #68
 
@@ -86,7 +86,9 @@ FreeDict/WikDict i Wikisłowniki: CC BY-SA (podać źródło, plik danych zostaj
 
 - `tools/slownik/braki.txt`: częste niemieckie słowa, których nie ma w źródłach (`słowo|znaczenia`); rodzaj i liczbę mnogą dokłada `build.py`.
 - `tools/slownik/reczne.txt`: poprawki, które wygrywają ze źródłami (`de|`, `pl|`, `sich|`, `bez|`).
+- Typy wierszy w `reczne.txt` są opisane w jego nagłówku; `usun|`, `forma|` i `formapl|` usuwają hasło i dopisują formy odmienione.
 - Potem `python3 tools/slownik/build.py <katalog z danymi>`, `node tests/slownik/test.js`, nowa `WERSJA_PACZKI` w `js/paczka.js` i nowe `V` w `sw.js`.
+- Bez źródeł (albo gdy budowa z nich wyraźnie różni się od paczki w repo): `python3 tools/slownik/nanies.py` nanosi `braki.txt` i `reczne.txt` wprost na `data/slownik/*.txt`; wymaga tylko `wordfreq` i `simplemma`, drugie uruchomienie nic nie zmienia. Rodzaj i liczbę mnogą nowego rzeczownika trzeba wpisać w wierszu `de|`. Na 2027-01-01 budowa z pakietów Ubuntu 24.04 dawała o ok. 2,3 tys. haseł mniej niż paczka w repo, więc paczkę zaktualizowano przez `nanies.py`.
 - Kolejność przy tej samej pisowni (`nadzieja` i imię `Nadzieja`) ustala `kolejnosc()` w `js/paczka.js`: słowo pospolite przed nazwą własną, chyba że nazwa jest po niemiecku wyraźnie częstsza.
 - Znaczenie z dopiskiem w talii („rak (na but)”) nie wygrywa z głównym znaczeniem.
 - „ss” zamiast „ß” (Strasse, heissen) jest rozpoznawane.

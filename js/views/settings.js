@@ -93,7 +93,7 @@ function groupSettings(){
   put('kopia',$v('#chmura'),card('#imp'),card('#ghtk'));
   put('profil',card('#out'));
   const foot=document.createElement('div'); foot.className='row center sfoot';
-  ['#out','#delme'].forEach(s=>{ const b=$v(s); if(b){ b.classList.remove('primary'); foot.append(b); } });
+  ['#out'].forEach(s=>{ const b=$v(s); if(b){ b.classList.remove('primary'); foot.append(b); } });
   const rest=[...view.querySelectorAll(':scope>section,:scope>#ver')].filter(x=>x!==main&&!where.has(x));
   put('apka',...rest);
   const groups=SGROUPS.map(([k,name])=>{ const d=document.createElement('details'); d.className='card sgroup'; d.dataset.s=k; d.open=openSettings.has(k);
