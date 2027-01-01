@@ -25794,7 +25794,7 @@ porowatość|21||Porosität
 porowaty|18||porös
 porozmawiać|44|rozmawiać|sich unterhalten;reden;sprechen;chatten
 porozrzucać|0||zerstreuen
-porozumienie|42||Einigung;Abmachung;Abrede;abkommen
+porozumienie|42||Einigung;Abmachung;Abrede
 porozumienie o programie studiów|40||Learning Agreement
 porozumiewawczy|12||verständnisvoll
 porozumieć|35|rozumieć|verstehen;begreifen;auskommen

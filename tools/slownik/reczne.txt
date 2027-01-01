@@ -874,7 +874,7 @@ de|Zusammenhang|n|m|Zusammenhänge|związek,powiązanie;kontekst
 de|Kohle|n|f|Kohlen|węgiel;kasa,forsa
 de|Typ|n|m|Typen|typ;facet,gość
 de|Hose|n|f|Hosen|spodnie
-de|abkommen|v|||zbaczać;odchodzić od tematu;porozumienie
+de|abkommen|v|||zbaczać;odchodzić od tematu
 de|abnehmen|v|||chudnąć;zdejmować;odbierać (telefon);zmniejszać się
 de|abschließen|v|||ukończyć;zamykać na klucz;zawierać (umowę)
 de|abholen|v|||odbierać,odebrać

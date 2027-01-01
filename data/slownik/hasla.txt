@@ -28385,7 +28385,7 @@ abklemmen|v|||23|zaciskać,odłączać
 abklingen|v|||28|uśmierzać=zurückgehen
 abklopfen|v|||24|obmacywać
 abklären|v|||30|wyjaśnić,wyjaśniać
-abkommen|v|||43|zbaczać;odchodzić od tematu;porozumienie
+abkommen|v|||43|zbaczać;odchodzić od tematu
 abkoppeln|v|||24|puszczać wolno,spuszczać;odczepić
 abkratzen|v|||25|przekręcać
 abkönnen|v|||16|znosić,trawić
