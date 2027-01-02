@@ -89,9 +89,12 @@ const EX={
       box.innerHTML=`<p class="prompt">${ws.map(w=>esc(w.de)).join(' · ')}</p><p class="muted">${ws.map(w=>esc(w.pl)).join(' · ')}</p>
         <textarea id="ti" rows="3" lang="de" placeholder="Jedno zdanie z tymi słowami…"></textarea><div class="row exact"><button class="btn" id="inne">Inne słowa</button><button class="btn primary" id="go">Sprawdź</button></div>`;
       $('#inne').onclick=()=>EX.zbuduj.run();
-      $('#go').onclick=()=>{ const v=$('#ti').value.trim(); if(!v) return toast('Napisz zdanie.');
-        const missing=ws.filter(w=>!fold(v).includes(stem(w))); $('#go').disabled=true;
-        end(missing.length?false:true,`<p>${missing.length?'Nie widzę: <b>'+missing.map(w=>esc(w.de)).join(', ')+'</b> (mogą być mocno odmienione).':'Wszystkie trzy słowa są. Gramatykę sprawdź z Claude’em.'}</p><button class="btn" id="copyS">Kopiuj do Claude’a do oceny</button>`);
+      PACZKA_GOTOWA(); /* słownik daje rodzaje rzeczowników */
+      $('#go').onclick=async()=>{ const v=$('#ti').value.trim(); if(!v) return toast('Napisz zdanie.');
+        $('#go').disabled=true; await PACZKA_CZEKAJ(); if(!$('#go')?.disabled) return;
+        const missing=ws.filter(w=>!fold(v).includes(stem(w)));
+        const bledy=bledyZdania(v,ws.filter(w=>rodz(w)==='v').map(w=>w.de.replace(/^sich /,'')));
+        end(missing.length||bledy.length?false:'wyglada',`${missing.length?'<p>Nie widzę: <b>'+missing.map(w=>esc(w.de)).join(', ')+'</b> (mogą być mocno odmienione).</p>':''}${bledy.map(b=>`<p>${esc(b)}</p>`).join('')}<p class="muted">${bledy.length?'Apka łapie tylko część błędów.':'Apka sprawdza tylko część gramatyki (miejsce czasownika, rodzajniki, końcówki).'}</p><button class="btn" id="copyS">Kopiuj do Claude’a do oceny</button>`);
         $('#copyS').onclick=()=>copy(`Oceń moje zdanie po niemiecku (słowa do użycia: ${ws.map(w=>w.de).join(', ')}). Popraw błędy i krótko wyjaśnij, bez pogrubień.\n${v}`); };
     }});
   }},

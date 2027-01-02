@@ -131,6 +131,13 @@ const PACZKA=(()=>{
       const f=FORMY.get(x); if(f?!f.split(',').includes(goly):!x.startsWith(r0)&&bezUml(x).slice(0,3)!==bezUml(r0)) return false; if(!f&&rzecz) return false;
       const b=niemieckie(rzecz?s:x)[0]; return !!b&&low(b.title)===k&&(b.pos==='n')===!!rzecz; }; }
   const rdzen3=s=>s.slice(0,3);
+  /* rodzaje rzeczownika w tej właśnie formie (m, f, n, p = mnoga); null = to forma odmieniona, której nie umiemy ocenić */
+  function rzecz(t){ const k=low(t), s=new Set();
+    for(const h of DE.get(k)||[]) if(h.pos==='n'&&h.goly===t){ if(h.g) s.add(h.g); if(h.mn===t) s.add('p'); }
+    for(const x of (FORMY.get(k)||'').split(',').filter(x=>x&&x!==t)) for(const h of DE.get(low(x))||[]) if(h.pos==='n'&&h.goly===x){ if(h.mn===t||h.mn+'n'===t){ s.add('p'); if(h.g==='m'&&(t===x+'n'||t===x+'en')) s.add('m'); /* dem Kunden */ } else if(!s.size) return null; }
+    return [...s]; }
+  /* czy to (odmieniony) przymiotnik */
+  const przym=t=>{ const k=low(t); return [k,k.replace(/(en|em|er|es|e)$/,'')].some((x,i)=>(!i||x!==k)&&(DE.get(x)||[]).some(h=>h.pos==='a')); };
   const OGON=/[ąćęłńóśźż]/i;
   /* @@BEZ-OGONKOW: „naprawde” to to samo co „naprawdę”, „ksiazke” to „książkę”; pewne trafienie, nie literówka */
   function bezOgonkow(q){ if(OGON.test(q)) return []; const k=low(q), l=PLFOLD.get(k)||[], f=l.length?null:FPLFOLD.get(k);
@@ -172,7 +179,7 @@ const PACZKA=(()=>{
     const reszta=[...de,...pl].sort((a,b)=>b[1]-a[1]).slice(0,n*2).map(([f])=>f()).filter(Boolean);
     return bez([...pelne,...reszta],n);
   }
-  return {wczytaj,wczytajPorcjami,wczytajReszte,taliePorcjami,oddech,porcjami,get pelna(){ return !!H&&!leniwe; },talie,wspolne,zna,formy,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
+  return {wczytaj,wczytajPorcjami,wczytajReszte,taliePorcjami,oddech,porcjami,rzecz,przym,get pelna(){ return !!H&&!leniwe; },talie,wspolne,zna,formy,szukaj,podpowiedz,krotko,get gotowa(){ return !!H; }};
 })();
 /* @@PACZKA-SIEC: pobranie danych. Jedna wspólna obietnica; po błędzie następne wywołanie próbuje znowu.
    PACZKA_PELNA(): jest też to, czego trzeba do literówek i podpowiedzi. PACZKA_CZEKAJ() jak PACZKA_GOTOWA, ale najwyżej 4 s od początku pobierania: wolna sieć nie może zatrzymać dodawania.
