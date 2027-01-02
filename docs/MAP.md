@@ -112,7 +112,10 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Projekt słownika w apce, pomiary, czego nie robić | `docs/SLOWNIK.md`, plan `docs/PLAN-SLOWNIK.md`, zadania S1–S7 w `ROADMAP.md` |
 | Polskie słowo → niemieckie odpowiedniki (paczka z taliami apki, potem pl.wiktionary) | `js/slownik.js` `@@PO-POLSKU` (`zPolskiego`), karta wyboru w `js/dodaj.js` |
 | Para lub zestaw w polu dodawania, rozpoznawanie kierunku | `js/dodaj-silnik.js` `@@PARA` (`para`, `wpisz`, `zestaw`) |
-| Słownik w apce: silnik i pobieranie danych | `js/paczka.js` `@@PACZKA` (`szukaj`, `podpowiedz`, `formy`, `wspolne`), `@@PACZKA-SIEC` (`PACZKA_GOTOWA`, `PACZKA_CZEKAJ`, `WERSJA_PACZKI`), dane `data/slownik/`, budowa `tools/slownik/build.py`, jakość `node tests/slownik/test.js` |
+| Słownik w apce: silnik i pobieranie danych | `js/paczka.js` `@@PACZKA` (`szukaj`, `podpowiedz`, `formy`, `wspolne`), `js/paczka-siec.js` `@@PACZKA-SIEC` (`PACZKA_GOTOWA`, `PACZKA_CZEKAJ`, `WERSJA_PACZKI`), dane `data/slownik/`, budowa `tools/slownik/build.py`, jakość `node tests/slownik/test.js` |
+| Podgląd wklejonego zestawu, „Wklej z Quizleta” i instrukcja eksportu | `js/dodaj-zestaw.js` `@@PODGLAD`, czytanie linii `js/dodaj-silnik.js` (`rozloz`, `dodajPary`), `css/10-slowka.css` `@@CSS-PODGLAD` |
+| Przeniesienie postępów tekstem, miejsce w pamięci przeglądarki | `js/kopia.js` `@@KOPIA-TEKST`, `@@MIEJSCE` |
+| Ekran folderu: przyciski, menu „…”, niepełne słówka | `js/views/words.js` `@@FOLDER-AKCJE`, `css/10-slowka.css` `@@CSS-FOLDER`, pasek nad listą `js/dodatki3.js` `@@LISTA` |
 | Wspólne uzupełnienia i lista braków (Supabase + kopia na urządzeniu) | `js/wspolne.js` `@@WSPOLNE` (`pobierz`, `dodaj`, `brak`), funkcje `bergdeutsch_hasla_*` i `bergdeutsch_braki_dodaj` w `docs/supabase.sql` |
 | Wczytywanie słownika bez zacięć (kroki, `porcjami`, `dokoncz`, `PACZKA_PELNA`) | `js/paczka.js`, spis zdań `js/zdania.js` `buduj` |
 | Wyłącznik zadań ze słuchu i mówieniem (`wolno`, `samo`, `S.sluch`, `S.mowa`, `S.ciszaDo`) | `js/cisza.js` `@@CISZA` |
@@ -166,7 +169,7 @@ Skrypty dzielą globalne nazwy (bez modułów), więc liczy się kolejność w `
 - Przyciski `.btn.primary` muszą mieć tło także bez `color-mix`.
 
 ## Testy i wdrożenie
-- Testy nie łączą się z siecią: adres bez podstawionej odpowiedzi albo wyciek przez `Zapora` to błąd scenariusza. Przed `reload()` w teście z `Baza` wywołaj `CHMURA.sync()`.
+- Testy nie łączą się z siecią (Supabase ma w nich adres lokalny przez `window.TEST_SUPABASE`, bo Chromium potrafił sam otworzyć połączenie z prawdziwym): adres bez podstawionej odpowiedzi albo wyciek przez `Zapora` to błąd scenariusza. Przed `reload()` w teście z `Baza` wywołaj `CHMURA.sync()`.
 - `python3 tools/audyt.py`: przegląd wszystkich ekranów (cele dotyku, kontrast, nagłówki).
 - Testy: `python3 tests/run.py` (Playwright + Chromium). Cały zestaw ma przechodzić bez błędów.
 - Przepływ: gałąź → commit → push → PR przez `gh api repos/BartoszKrop/bergdeutsch/pulls` (GraphQL jest zablokowane, `gh pr create` nie zadziała) → merge.

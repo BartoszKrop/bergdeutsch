@@ -87,7 +87,7 @@ FreeDict/WikDict i Wikisłowniki: CC BY-SA (podać źródło, plik danych zostaj
 - `tools/slownik/braki.txt`: częste niemieckie słowa, których nie ma w źródłach (`słowo|znaczenia`); rodzaj i liczbę mnogą dokłada `build.py`.
 - `tools/slownik/reczne.txt`: poprawki, które wygrywają ze źródłami (`de|`, `pl|`, `sich|`, `bez|`).
 - Typy wierszy w `reczne.txt` są opisane w jego nagłówku; `usun|`, `forma|` i `formapl|` usuwają hasło i dopisują formy odmienione.
-- Potem `python3 tools/slownik/build.py <katalog z danymi>`, `node tests/slownik/test.js`, nowa `WERSJA_PACZKI` w `js/paczka.js` i nowe `V` w `sw.js`.
+- Potem `python3 tools/slownik/build.py <katalog z danymi>`, `node tests/slownik/test.js`, nowa `WERSJA_PACZKI` w `js/paczka-siec.js` i nowe `V` w `sw.js`.
 - Bez źródeł (albo gdy budowa z nich wyraźnie różni się od paczki w repo): `python3 tools/slownik/nanies.py` nanosi `braki.txt` i `reczne.txt` wprost na `data/slownik/*.txt`; wymaga tylko `wordfreq` i `simplemma`, drugie uruchomienie nic nie zmienia. Rodzaj i liczbę mnogą nowego rzeczownika trzeba wpisać w wierszu `de|`. Na 2027-01-01 budowa z pakietów Ubuntu 24.04 dawała o ok. 2,3 tys. haseł mniej niż paczka w repo, więc paczkę zaktualizowano przez `nanies.py`.
 - Kolejność przy tej samej pisowni (`nadzieja` i imię `Nadzieja`) ustala `kolejnosc()` w `js/paczka.js`: słowo pospolite przed nazwą własną, chyba że nazwa jest po niemiecku wyraźnie częstsza.
 - Znaczenie z dopiskiem w talii („rak (na but)”) nie wygrywa z głównym znaczeniem.

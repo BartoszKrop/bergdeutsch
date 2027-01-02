@@ -146,11 +146,11 @@ def fiszki_linkiem(new):
     """folder fiszek w linku: odbiorca widzi listę, dodaje, drugi raz dostaje tylko nowe; cudzy tekst nie staje się kodem"""
     a = new(); a.js("S.folders=[{id:'f1',n:'Urlaub <b>x</b>'}];addCustom('der Koffer','walizka');addCustom('<img src=x onerror=alert(1)>','zło');S.custom.forEach(w=>w.f='f1');save()")
     a.js("window.__l=[];navigator.share=d=>{__l.push(d.url);return Promise.resolve()};0")
-    a.go('slowka/f:f1'); a.click('#udost'); a.click('#uwyslij'); a.page.wait_for_function('__l.length'); url = a.js('__l[0]'); trasa = url.split('#/')[1]
+    a.go('slowka/f:f1'); a.click('.menu-more>summary'); a.click('#udost'); a.click('#uwyslij'); a.page.wait_for_function('__l.length'); url = a.js('__l[0]'); trasa = url.split('#/')[1]
     b = new(); b.js("addCustom('der Koffer','kufer');save()")
     b.go('slowka'); b.click('#zlinku'); b.page.fill('#ark textarea', 'Zobacz: ' + url); b.click('#ark .btn.primary')
     b.page.wait_for_selector('#udodaj'); assert 'nowych dla Ciebie: 1' in b.text('#view') and b.page.locator('#view img').count() == 0 and b.page.locator('#view h1 b').count() == 0
-    b.click('#udodaj'); b.page.wait_for_selector('#udost')
+    b.click('#udodaj'); b.page.wait_for_selector('#udost', state='attached')
     assert b.js("S.custom.filter(w=>w.f===S.folders[0].id).length") == 2 and b.js("S.custom.find(w=>w.de==='der Koffer').pl") == 'kufer'
     b.go(trasa); b.page.wait_for_selector('#udodaj'); b.click('#udodaj'); assert b.js('S.folders.length') == 1 and b.js('S.custom.length') == 2
     b.go('fiszki-od/zzzz'); b.page.wait_for_function("document.querySelector('#view h1').textContent.includes('Nie da się')")

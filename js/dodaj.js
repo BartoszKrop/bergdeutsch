@@ -1,7 +1,7 @@
 'use strict';
 /* Dodawanie słówek, ekran: #/dodaj i arkusz „+”, pole z podpowiedziami, karty do zatwierdzenia, lista. Silnik (szukanie, zapis) jest w js/dodaj-silnik.js. */
 (()=>{
-  const D=window.DODAJ, {info,queue,brak,tkniete,poId,wlasne,wstaw,zApki,dopisz,dodajWynik,naPotem,podpowiedzMT,zListy,pump,para,zestaw,wpisz,enqueue,naGore,folder,edycjaHTML,zapiszEdycje}=D; let ile=30, edyt='';
+  const D=window.DODAJ, {info,queue,brak,tkniete,poId,wlasne,wstaw,zApki,dopisz,dodajWynik,naPotem,podpowiedzMT,zListy,pump,para,wpisz,enqueue,naGore,folder,edycjaHTML,zapiszEdycje}=D; let ile=30, edyt='';
   const wiersz=w=>{ const i=info.get(w.id)||{}, id=esc(w.id);
     if(edyt===w.id) return `<li class="dw">${edycjaHTML(w)}</li>`;
     return `<li class="dw"><button class="dtxt" data-edytuj="${id}" aria-label="Popraw: ${esc(w.de)}"><b lang="de" class="${gender(w.de)}">${esc(w.de)}</b>${w.plural?` <em>mn. ${esc(w.plural)}</em>`:''}<span>${w.pl?esc(w.pl):'bez tłumaczenia'}</span>${w.syn?.length?`<small lang="de">podobne: ${esc(w.syn.slice(0,3).join(', '))}</small>`:''}${i.note||w.u?`<small>${esc(i.note||'tłumaczenie maszynowe')}</small>`:''}</button><button class="dx" data-usun="${id}" aria-label="Usuń ${esc(w.de)}">×</button>
@@ -59,21 +59,27 @@
     return zamknij;
   }
   const formularz=()=>`<form class="dform" id="dform" autocomplete="off"><input id="dde" lang="de" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dpod" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="np. Hund, pies" aria-label="Słówko po niemiecku lub po polsku">${SR&&wolno('mowa')?'<button type="button" class="btn mikon" id="dmic" aria-label="Powiedz słówko po niemiecku"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':''}<button class="btn primary">Dodaj</button><ul id="dpod" role="listbox" aria-label="Podpowiedzi" hidden></ul></form>`;
+  /* @@Z-QUIZLETA: wklejZestaw() = ten sam ekran od razu z otwartym polem zestawu; strzałka wraca wtedy do folderu */
+  let doZestawu=false;
+  window.wklejZestaw=()=>{ doZestawu=true; go('dodaj'); };
   function page(start=''){
-    edyt=''; ile=30; D.przed=null;
-    view.innerHTML=head('Dodaj słówka',S.mode==='sgh'?'W dowolnej formie. Trafi do biznesowych.':'Po niemiecku albo po polsku, w dowolnej formie.',S.mode==='sgh'?'sghstart':'start')+
+    edyt=''; ile=30; D.przed=null; const zq=doZestawu, wstecz=zq?'slowka/'+(folder()?'f:'+S.folder:'my'):''; doZestawu=false;
+    view.innerHTML=head('Dodaj słówka',S.mode==='sgh'?'W dowolnej formie. Trafi do biznesowych.':'Po niemiecku albo po polsku, w dowolnej formie.',wstecz||(S.mode==='sgh'?'sghstart':'start'))+
       `<div class="foldery" id="dfold" role="group" aria-label="Folder"></div>${formularz()}
       <div id="dbrak"></div><h2 class="deckh"><span id="dnazwa">Twoje słówka</span> <small class="muted" id="dile"></small></h2><p class="muted dpod" id="dgdzie"></p>
       <ul class="words" id="dlist"></ul><button class="btn wide" id="dwiecej" hidden>Pokaż więcej</button>
-      <details class="card"><summary>Wklej cały zestaw (np. z Quizleta)</summary><p class="muted">Jedna para albo jedno słówko w linii. Rozdzielenie (tabulator, średnik, = lub myślnik) i języki apka rozpozna sama.</p>
+      <details class="card" id="dzestaw"><summary>Wklej cały zestaw (np. z Quizleta)</summary><p class="muted">Jedna para albo jedno słówko w linii. Rozdzielenie (tabulator, średnik, = lub myślnik) i języki apka rozpozna sama.</p>
+        <p class="muted">Z Quizleta: swój zestaw na quizlet.com → ⋯ → Eksportuj → Kopiuj tekst. <button type="button" class="linklike" id="dquiz">Dokładniej</button></p>
         <label>Która strona jest niemiecka<select id="dord"><option value="">rozpoznaj sam</option><option value="de">pierwsza</option><option value="pl">druga</option></select></label>
-        <textarea id="dbulk" rows="6" placeholder="jedna para w linii"></textarea><button class="btn primary" id="dgo" type="button">Dodaj zestaw</button></details><div id="dluz"></div>`;
+        <textarea id="dbulk" rows="6" placeholder="jedna para w linii"></textarea><button class="btn primary" id="dgo" type="button">Pokaż podgląd</button><div id="dpodgl"></div></details><div id="dluz"></div>`;
     zepnij(start);
+    /* po tym, jak ekran dostanie swoje dodatki (js/dodatki4.js) */
+    if(zq){ $('#dzestaw').open=true; $('#dbulk').focus({preventScroll:true}); setTimeout(()=>$('#dzestaw')?.scrollIntoView()); }
   }
   /* @@SZYBKO: „+” nad bieżącym ekranem (js/arkusz.js); ten sam formularz i te same karty co na #/dodaj */
   function szybko(){
     edyt=''; ile=30; D.przed=new Set(S.custom.map(w=>w.id)); tkniete.clear();
-    const a=arkusz('Dodaj słówko',`${formularz()}<div class="arkl"><div id="dbrak"></div><ul class="words" id="dlist"></ul></div>`,
+    const a=arkusz('Dodaj słówko',`${formularz()}<div class="arkl"><div id="dpodgl"></div><div id="dbrak"></div><ul class="words" id="dlist"></ul></div>`,
       {cls:'szybko',link:'<a class="mini" href="#/dodaj">Wszystkie</a>',po:trasa=>{ const n=tkniete.size||S.custom.some(w=>!D.przed?.has(w.id)); D.przed=null; if(n&&!trasa&&/^#\/slowka/.test(location.hash)&&!$('#zbar')){ const y=scrollY; route(); scrollTo(0,y); } }});
     zepnij(''); return a;
   }
@@ -87,10 +93,12 @@
     const mik=$('#dmic'); if(mik) mik.onclick=()=>listen(t=>{ inp.value=t.replace(/[.!?]+$/,''); inp.oninput(); inp.focus({preventScroll:true}); });
     if(start){ inp.value=start; inp.oninput(); }
     /* wklejone kilka linii w zwykłe pole: od razu cały zestaw */
-    inp.onpaste=e=>{ const t=e.clipboardData?.getData('text')||''; if(!/\n/.test(t.trim())) return; e.preventDefault(); const [n,z]=zestaw(t); toast(`Dodano ${n} z ${z}`); draw(); };
+    const poZestawie=()=>{ if($('#dbulk')) $('#dbulk').value=''; draw(); if(!queue.length) window.syncPush&&syncPush(); };
+    const podglad=(t,kier)=>{ if(!D.podglad($('#dpodgl'),t,kier,poZestawie)) return toast('Najpierw wklej zestaw'); $('#dpodgl').scrollIntoView({block:'nearest'}); };
+    inp.onpaste=e=>{ const t=e.clipboardData?.getData('text')||''; if(!/\n/.test(t.trim())) return; e.preventDefault(); if($('#dzestaw')){ $('#dzestaw').open=true; $('#dbulk').value=t; } inp.blur(); podglad(t); };
     $('#dform').onsubmit=e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v) return; zamknij(); wpisz(v); inp.value=''; inp.focus({preventScroll:true}); draw(); };
-    if(!D.przed) $('#dgo').onclick=()=>{ const [n,t]=zestaw($('#dbulk').value,$('#dord').value); if(!t) return toast('Najpierw wklej zestaw');
-      $('#dbulk').value=''; toast(`Dodano ${n} z ${t}`); draw(); if(!queue.length) window.syncPush&&syncPush(); };
+    if(!D.przed){ $('#dquiz').onclick=()=>quizletPomoc();
+      $('#dgo').onclick=()=>{ const t=$('#dbulk').value.trim(); if(/^\S*quizlet\.com\S*$/i.test(t)) return quizletPomoc(); podglad(t,$('#dord').value); }; }
     if(!D.przed) $('#dwiecej').onclick=()=>{ ile+=50; draw(); };
     if(!D.przed) $('#dfold').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if('nowy' in b.dataset) return nowyFolder(id=>{ S.folder=id; save(); ile=30; draw(); inp.focus(); }); if(!('f' in b.dataset)) return; S.folder=b.dataset.f; save(); ile=30; draw(); inp.focus(); };
     const pole=(x,n)=>{ const f=$$('.dnowe',$('#dbrak')).find(f=>brak[+f.dataset.i]===x); return f?.[n]; };
