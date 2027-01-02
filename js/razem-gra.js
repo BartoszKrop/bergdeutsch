@@ -8,8 +8,10 @@ const zbiory={
   og:['Codzienne',()=>zApki('og')], biz:['Biznesowe',()=>zApki('biz')],
   ws:['Wspólne',()=>{ const og=new Set(WORDS.filter(w=>!isBiz(w)).map(w=>w.id)); return [...WORDS.filter(w=>isBiz(w)&&og.has(w.id)),...S.custom.filter(w=>w.b===2)]; }],
   moje:['Moje',()=>S.custom.filter(w=>w.deck==='my'&&!w.u)]};
+/* „t:<talia>” = folder albo talia zakładającego (js/sprawdz.js i lista folderów niżej) */
+const zbior=k=>k.startsWith('t:')?[DECKS().find(d=>d.id===k.slice(2))?.name||'Folder',()=>deckWords(k.slice(2))]:zbiory[k];
 const zApki=p=>allWords().filter(w=>inPile(w,p)&&!w.u&&!NIE_SAME.has(w.deck));
-const dobre=k=>{ const de=new Set(); return zbiory[k][1]().filter(w=>w.de&&w.pl&&w.de.length<34&&w.pl.length<44&&w.deck!=='mgr-gr'&&!de.has(w.de.toLowerCase())&&de.add(w.de.toLowerCase())); };
+const dobre=k=>{ const de=new Set(); return zbior(k)[1]().filter(w=>w.de&&w.pl&&w.de.length<34&&w.pl.length<44&&w.deck!=='mgr-gr'&&!de.has(w.de.toLowerCase())&&de.add(w.de.toLowerCase())); };
 const rodzaj=w=>/^(der|die|das) /.test(w.de)?'n':/en$/.test(w.de)?'v':'x';
 function pytania(k,n,kier){
   const pula=dobre(k), zapas=pula.length<40?[...pula,...dobre(k==='biz'?'biz':'og')]:pula, znane=wazone(pula.filter(w=>S.srs[w.id])), nowe=shuffle(pula.filter(w=>!S.srs[w.id]));
@@ -19,13 +21,13 @@ function pytania(k,n,kier){
     for(const x of [...shuffle(zapas.filter(x=>rodzaj(x)===rodzaj(w))),...shuffle(zapas)]){ if(o.length>3) break; if(o.some(y=>y.de===x.de||y.pl===x.pl)||znaczenia(x.pl).some(p=>z.has(p))) continue; o.push(x); }
     const op=shuffle(o); return {id:w.id,de:w.de,pl:w.pl,k:naDe?1:0,o:op.map(x=>x[pole]),a:op.indexOf(w)}; });
 }
-const uklad=u=>{ const g=R.RODZAJE?.[u.g], d=g?{tytul:g.tytul,u,p:g.pytania()}:{tytul:`Pojedynek: ${zbiory[u.z][0].toLowerCase()}`,u,p:pytania(u.z,u.n,u.k)}; return u.t?{...d,tytul:d.tytul+', kto pierwszy',tryb:'kto'}:d; };
+const uklad=u=>{ const g=R.RODZAJE?.[u.g], d=g?{tytul:g.tytul,u,p:g.pytania()}:{tytul:`Pojedynek: ${(u.z.startsWith('t:')?zbior(u.z)[0]:zbior(u.z)[0].toLowerCase())}`,u,p:pytania(u.z,u.n,u.k)}; return u.t?{...d,tytul:d.tytul+', kto pierwszy',tryb:'kto'}:d; };
 const limit=q=>q.lim||LIMIT;
 R.EKRAN['nowy-pojedynek']=()=>{
-  const u={z:S.mode==='sgh'?'biz':'og',n:10,k:'mix',t:0,...(S.razemU||{})}; if(S.razemU?.m!==S.mode) u.z=S.mode==='sgh'?'biz':'og'; if(!zbiory[u.z]) u.z='og';
+  const u={z:S.mode==='sgh'?'biz':'og',n:10,k:'mix',t:0,...(S.razemU||{})}; if(S.razemU?.m!==S.mode) u.z=S.mode==='sgh'?'biz':'og'; if(!(u.z.startsWith('t:')?S.folders.some(f=>'t:f:'+f.id===u.z):zbiory[u.z])) u.z='og';
   const seg=(pole,l)=>`<div class="seg" data-p="${pole}">${l.map(([v,t])=>`<button type="button" data-v="${v}" class="${String(u[pole])===String(v)?'on':''}" aria-pressed="${String(u[pole])===String(v)}">${t}</button>`).join('')}</div>`;
   const rys=()=>{ const ile=dobre(u.z).length;
-    view.innerHTML=head('Nowy pojedynek','','razem')+`<section class="card"><h2>Słówka</h2>${seg('z',Object.entries(zbiory).map(([k,x])=>[k,x[0]]))}<p class="muted">${ile<8?'Za mało słówek na grę: potrzeba co najmniej 8.':ileCzego(ile,['słówko','słówka','słówek'])+(u.z==='ws'?', które są w obu trybach':u.z==='moje'?', które masz dodane; druga osoba pozna je w grze':'')}</p>
+    view.innerHTML=head('Nowy pojedynek','','razem')+`<section class="card"><h2>Słówka</h2>${seg('z',Object.entries(zbiory).map(([k,x])=>[k,x[0]]))}${S.folders.length?`<p class="muted">Albo z folderu</p>${seg('z',S.folders.map(f=>['t:f:'+f.id,esc(f.n)]))}`:''}<p class="muted">${ile<8?'Za mało słówek na grę: potrzeba co najmniej 8.':ileCzego(ile,['słówko','słówka','słówek'])+(u.z==='ws'?', które są w obu trybach':u.z==='moje'?', które masz dodane; druga osoba pozna je w grze':'')}</p>
       <h2>Pytań</h2>${seg('n',[[10,'10'],[15,'15'],[20,'20']])}<h2>Kierunek</h2>${seg('k',[['mix','Mieszany'],['pl','Na polski'],['de','Na niemiecki']])}<h2>Tryb</h2>${seg('t',TRYBY)}</section><button class="btn primary wide" id="rnowy" ${ile<8?'disabled':''}>Załóż pokój</button>`;
     $$('.seg [data-v]').forEach(b=>b.onclick=()=>{ const p=b.parentNode.dataset.p; u[p]=p==='n'||p==='t'?+b.dataset.v:b.dataset.v; rys(); });
     $('#rnowy').onclick=async e=>{ S.razemU={...u,m:S.mode}; save(); const id=await R.nowy('pojedynek',uklad({z:u.z,n:u.n,k:u.k,t:u.t}),e.target); if(id) R.wejdzDo(id); }; };
@@ -91,7 +93,8 @@ R.EKRAN.pojedynek=()=>{
       (doDod.length?`<button class="btn wide" id="rpowt" ${ja.dod?'disabled':''}>${ja.dod?'Pomyłki są w powtórkach':`Dodaj ${ileCzego(doDod.length,['pomyłkę','pomyłki','pomyłek'])} do powtórek`}</button>`:'')+
       cz('Tego uczysz się od innych',ucze.map(i=>slowo(i,'umie: '+esc(odKogo(i).join(', ')))))+cz('To możesz wytłumaczyć',tlumacze.map(i=>slowo(i,'nie wie: '+esc(kon.filter(([,g])=>!wie(g,i)).map(([,g])=>g.n).join(', ')))))+
       cz(kon.length?'Do wspólnej powtórki':'Do powtórki',razem.map(i=>slowo(i)))+R.pasekSieci;
-    const r=$('#rrew'); if(r) r.onclick=async()=>{ if(rew) return R.wejdzDo(rew); const id=await R.nowy('pojedynek',uklad(P.dane.u),r); if(id){ await R.stan({rewanz:id}); R.wejdzDo(id); } };
+    const r=$('#rrew'); if(r) r.onclick=async()=>{ if(rew) return R.wejdzDo(rew); /* rewanż z cudzego folderu: nie mam tych słówek, więc te same pytania w nowej kolejności */
+      const u=P.dane.u, obcy=u.z?.startsWith('t:')&&P.autor!==R.ja, id=await R.nowy('pojedynek',obcy?{...P.dane,p:shuffle(P.dane.p)}:uklad(u),r); if(id){ await R.stan({rewanz:id}); R.wejdzDo(id); } };
     const d=$('#rpowt'); if(d) d.onclick=()=>{ doDod.forEach(i=>doPowtorek(q[i])); save(); R.stan({dod:1}); d.disabled=true; d.textContent='Pomyłki są w powtórkach'; toast('Dodane do powtórek.'); }; }
   rys(); return rys; };
 /* słówko z apki idzie prosto do powtórek, cudze własne najpierw do „Moich” */

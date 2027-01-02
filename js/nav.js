@@ -87,7 +87,7 @@
   $('#top .hud').insertAdjacentHTML('beforeend',`<a href="#/szukaj" id="find" aria-label="Szukaj" title="Szukaj">${ITEMS.szukaj.svg}</a>`);
 
   const mark=()=>{
-    const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprint','gry').replace(/^(randka|dialogi|sym|rozmowki|rozmowa)$/,'sytuacje');
+    const name=(location.hash.slice(2).split('/')[0]||'start').replace('fiszki','slowka').replace('sprawdz','slowka').replace('sprint','gry').replace(/^(randka|dialogi|sym|rozmowki|rozmowa)$/,'sytuacje');
     const gameIds=['laczenie','pojedynek','bomba','przetrwanie'];
     const PART_OF={auto:'ustna',prasa:'ustna',tematy:'ustna',tlum:'ustna',sluch:'slucha',nagr:'slucha',slownik:'sghstart',slowka:'sghstart',zdania:'sghstart',czasowniki:'sghstart',tabele:'sghstart',teksty:'sghstart'};
     let id=gameIds.includes(name)?'gry':name==='razem'?(S.mode!=='sgh'?'gry':/razem\/(egzamin|nowy\/zestaw)/.test(location.hash)?'sghstart':'ucz'):name==='test'?'start':name==='biznes'&&S.mode==='sgh'?(PART_OF[location.hash.split('/')[3]]||'pisemna'):name==='start'&&S.mode==='sgh'?'sghstart':name==='radio'&&S.mode==='sgh'?'slucha':name;
@@ -115,7 +115,7 @@
     if(g) return g;
     if(GAME_PAGES.includes(name)) return 'gry';
     if(name==='gry'&&S.mode==='sgh') return 'ucz';
-    if(name==='fiszki') return 'slowka';
+    if(name==='fiszki'||name==='sprawdz') return 'slowka';
     if(['randka','dialogi','sym','rozmowa'].includes(name)) return 'sytuacje';
     return home();
   }

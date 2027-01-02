@@ -26,3 +26,6 @@
 .rkoniec{pointer-events:none}
 
 .zkims{margin:18px 0}.zkims p{margin:8px 0 0}#rsam+#rnowy{margin-top:10px}
+/* „Sprawdź w grze” (js/sprawdz.js): kafle są przyciskami; [data-wyzwij] = „Rzuć wyzwanie” */
+.list>button.tile{font:inherit;text-align:left;width:100%;border:0;background:none;cursor:pointer}.list>button.tile:disabled{opacity:.5;cursor:default}.list>button.tile h3{margin:0}.list>button.tile p{margin:0}
+[data-wyzwij]{margin-top:10px}

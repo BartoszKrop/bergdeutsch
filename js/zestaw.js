@@ -87,21 +87,21 @@
   let RUN=null;
   function tasks(n){
     if(needSet()) return;
-    RUN={items:draw(n),i:0,ok:0};
+    RUN={items:draw(n),i:0,ok:0,ms:0};
     if(!RUN.items.length){ view.innerHTML=head('Zadania','','gramatyka/zestaw')+'<p class="note">Do tych zagadnień nie mam jeszcze zdań. Zaznacz inne działy.</p>'; return; }
     ask();
   }
   function ask(){
-    const q=RUN.items[RUN.i], n=RUN.items.length;
+    const q=RUN.items[RUN.i], n=RUN.items.length; RUN.t0=performance.now();
     view.innerHTML=exHead('Zadania z zestawu','gramatyka/zestaw',RUN.i,n)+
       `<div class="card"><p class="prompt" lang="de" style="font-size:1.2em;line-height:1.6">${esc(q.text).replace('___','<b class="gapx">&nbsp;___&nbsp;</b>')}</p>${q.pl?`<p class="muted">${esc(q.pl)}</p>`:''}</div>
       ${S.hard?`<div class="row"><input id="zin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" aria-label="Wpisz brakujące słowo"></div><div class="row exact"><button class="btn primary" id="zgo">Sprawdź</button></div>`:`<div class="opts">${q.opts.map(o=>`<button class="btn block" data-o="${esc(o)}" lang="de">${esc(o)}</button>`).join('')}</div>`}`;
     const card=view.querySelector('.card'), z=zdanieZLuki(`<p class="prompt">${esc(q.text)}</p>`,q.ans); card.toggleAttribute('data-cale',!!z);
     if(z&&S.full){ $$('#view .card ~ *').forEach(x=>x.remove());
-      return caleZdanie(card,z,q.pl,(ok,fb)=>{ if($('#fb')) return; if(ok) RUN.ok++; else q.bad=true; track(1); emit('answer',ok);
+      return caleZdanie(card,z,q.pl,(ok,fb)=>{ if($('#fb')) return; if(ok) RUN.ok++; else q.bad=true; zapisz(q,ok); track(1); emit('answer',ok);
         panelFb({state:ok,html:fb,onNext:()=>{ RUN.i++; RUN.i<n?ask():done(); }}); },null,ask); }
     dsw(card,ask,'beforebegin');
-    const fin=(ok,b)=>{ if($('#fb')) return; if(ok) RUN.ok++; else q.bad=true;
+    const fin=(ok,b)=>{ if($('#fb')) return; if(ok) RUN.ok++; else q.bad=true; zapisz(q,ok);
       $$('[data-o]').forEach(x=>{ x.disabled=true; if(x.dataset.o===q.ans) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
       track(1); emit('answer',ok);
       panelFb({state:ok,html:ok?'':`Poprawnie: <b lang="de">${esc(q.ans)}</b>`,onNext:()=>{ RUN.i++; RUN.i<n?ask():done(); }}); };
@@ -109,11 +109,16 @@
       $('#zgo').onclick=go; $('#zin').onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();go();} }; $('#zin').focus(); }
     else $$('[data-o]').forEach(b=>press(b,()=>fin(b.dataset.o===q.ans,b)));
   }
+  /* do wyzwania: wynik i czas każdego zadania; powtórka błędów się nie liczy */
+  const zapisz=(q,ok)=>{ if(q.w===undefined){ q.w=ok?1:0; RUN.ms+=performance.now()-RUN.t0; } };
+  const naWyzwanie=items=>{ const hard=S.hard; return [{w:'test',nazwa:'zestaw z gramatyki',i:items.map(q=>({w:[q.text.replace('___',q.ans),q.pl||''],...(hard?{r:[q.ans],h:q.text+(q.pl?' ('+q.pl+')':'')}:{de:1,h:q.text,s:q.pl,o:q.opts,a:q.opts.indexOf(q.ans)})}))},
+    {pkt:items.filter(q=>q.w).length,z:items.length,ms:Math.round(RUN.ms),odp:items.map(q=>q.w).join('')}]; };
   function done(){
     const n=RUN.items.length, bad=RUN.items.filter(q=>q.bad);
     view.innerHTML=finish('Koniec zestawu',`<p>Wynik: ${RUN.ok} z ${n}</p>`,`<div class="row center"><a class="btn primary" href="#/gramatyka/zestaw/zadania/15" id="again">Nowe losowanie</a><a class="btn" href="#/gramatyka/zestaw">Zmień zestaw</a></div>`)+
       missedList(bad.map(q=>({de:q.text.replace('___',q.ans),pl:q.pl})),true)+`<p class="center"><a href="#/gramatyka/zestaw/powtorka">Powtórka teorii</a></p>`;
-    const r=$('#retry'); if(r) r.onclick=()=>{ bad.forEach(q=>delete q.bad); RUN={items:bad,i:0,ok:0}; ask(); };
+    if(!RUN.powt){ const all=RUN.items; WYZWANIE.przycisk(view.querySelector('.arkusz')||view,()=>naWyzwanie(all)); }
+    const r=$('#retry'); if(r) r.onclick=()=>{ bad.forEach(q=>delete q.bad); RUN={items:bad,i:0,ok:0,ms:0,powt:true}; ask(); };
     $('#again').onclick=e=>{ e.preventDefault(); tasks(15); };
   }
 

@@ -185,6 +185,15 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - `sw.js` trzyma pliki w pamięci pod numerem `V`. Nowa wersja pobiera się w tle i włącza przy następnym otwarciu, na Starcie.
 - Po zmianie plików trzeba podbić `V`, a nowy plik dopisać do `FILES` i `index.html`.
 
+## Sprawdź w grze i wyzwania (`js/sprawdz.js`, `js/wyzwanie.js`, `js/wyzwanie-gry.js`)
+- „Sprawdź w grze” jest przy każdym folderze i talii: przetrwanie, test (do 20 pytań), pisanie (do 15 słówek), pary (do 3 rund), rodzajniki i pojedynek na żywo (od 8 słówek). Fałszywe odpowiedzi są z tej samej talii, a przy mniej niż 4 słówkach także z reszty apki.
+- „Na żywo” i „Nowy pojedynek” biorą też słówka z folderu; przy rewanżu druga osoba gra na tych samych pytaniach.
+- „Rzuć wyzwanie” pojawia się po grach ze „Sprawdź w grze”, po Przetrwaniu z Gier, po powtórce działu gramatyki i po zadaniach z „Mojego zestawu”. Inne ćwiczenia go nie mają.
+- Wyzwanie to pokój „pojedynek” z `dane.wyz` (zadania w pokoju, więc druga osoba nie potrzebuje folderu; słówka z niego zobaczy). Nie trzeba grać naraz.
+- Wygrywa więcej dobrych odpowiedzi, przy remisie krótszy czas (liczony tylko czas odpowiadania). Przerwaną grę można zacząć od nowa; wynik ma wtedy dopisek „2. podejście”. Ukończonej nie da się poprawić.
+- W przetrwaniu limit maleje z każdą dobrą odpowiedzią: rodzajniki 5 → 1,5 s, tłumaczenia 8 → 3 s; trzy życia.
+- Zadania, które nie mieszczą się w pokoju (30 000 znaków), są obcinane od końca. Wyzwanie widać w „Razem”, przez dobę także jako zaproszenie na starcie u innych; znika po 60 dniach bez zmian.
+
 ## Zakres słówek w grach (`js/games.js`)
 - Sprint, Przetrwanie, Łączenie par, Pojedynek, Bomba, Pary 1 na 1, Słowo na czole i Wisielec mają wybór „Całość / Codzienne / Biznesowe” (`S.graZakres`, jeden dla wszystkich tych gier).
 - Zanim ktoś wybierze, obowiązuje stos z trybu. Rekordy są wspólne dla wszystkich zakresów. Gry przez internet i gry bez słówek z talii (np. Tabu, Wyścig zdań) nie mają wyboru.

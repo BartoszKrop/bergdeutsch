@@ -49,7 +49,7 @@
   const total=id=>Object.values(TYPES).reduce((n,t)=>n+t.from(id).length,0);
   function drill(id,type){
     const ch=CH.find(c=>c.id===id), back='gramatyka/'+id;
-    quizRun({title:'Powtórka: '+ch.title,back,items:build(id,TYPES[type]?type:''),miss:missOf_,po:({x},ok)=>gramWynik(id,keyOf(x),ok),render:(box,{t,x},end)=>TYPES[t].q(box,x,end)});
+    quizRun({title:'Powtórka: '+ch.title,back,items:build(id,TYPES[type]?type:''),miss:missOf_,po:({x},ok)=>gramWynik(id,keyOf(x),ok),wyz:l=>({w:'gram',nazwa:ch.title,i:l}),render:(box,{t,x},end)=>TYPES[t].q(box,x,end)});
   }
   window.chapterDrill={total,build,TYPES};
   const prev=ROUTES.gramatyka;
