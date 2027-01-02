@@ -443,7 +443,8 @@ def razem_pojedynek(new):
     """zaproszenie na starcie, te same pytania, punkty rywala na żywo, wynik, nauka od siebie i rewanż"""
     baza = Baza(); a, b = dwoje(new, baza)
     a.go('gry'); a.click('a[href="#/razem"]'); a.click('a[href="#/razem/nowy/pojedynek"]')
-    for z in ('biz', 'ws', 'og'): a.click(f'[data-p=z] [data-v={z}]'); assert a.page.locator('#rnowy').is_enabled(), z
+    for z in ('biz-firma', 'all'): a.click('#mat'); a.js("document.querySelectorAll('#ark details').forEach(d=>d.open=true)"); a.click(f'#ark [data-mat="{z}"]'); assert a.page.locator('#rnowy').is_enabled(), z
+    assert a.js("RAZEM.pytania('t:biz-firma',10,'mix').every(q=>deckWords('biz-firma').some(w=>w.id===q.id))")
     assert a.js("(()=>{const og=new Set(WORDS.filter(w=>!isBiz(w)).map(w=>w.id));return RAZEM.pytania('ws',10,'mix').every(q=>og.has(q.id)&&q.o.length===4&&new Set(q.o).size===4)&&RAZEM.pytania('biz',10,'pl').every(q=>isBiz(BY_ID[q.id])||BIZ_DECKS.has(q.id.split(':')[0])||WORDS.some(w=>w.id===q.id&&isBiz(w)))})()")
     a.click('#rnowy'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp'); assert a.js("RAZEM.P.dane.p.length") == 10
     b.js("go('gry')"); b.page.wait_for_timeout(700); b.page.reload(); b.go('start'); b.page.wait_for_selector('#zaproszenie'); assert 'Ala zaprasza' in b.text('#zaproszenie')
@@ -525,7 +526,7 @@ def kopia_tekstem(new):
     """postępy przenoszone tekstem: bez kodu chmury i tokenów, potwierdzenie z liczbą słówek; ostrzeżenie o miejscu od 80%"""
     a = new(save={'goal': 55, 'theme': 'dark', 'custom': [{'id': 'my:Xtisch', 'deck': 'my', 'de': 'Xtisch', 'pl': 'stół', 'ex': ''}], 'srs': {'my:Xtisch': {'ivl': 3, 'ease': 2.5, 'reps': 1, 'lapses': 0, 'due': 1}}})
     a.js("localStorage.setItem('bergdeutsch.ghtoken','github_pat_TAJNY'); localStorage.setItem('bergdeutsch.mail','x@y.pl')")
-    otworz = lambda x: (x.go('wiecej'), x.js("document.querySelector('.sgroup[data-s=kopia]').open=true"))
+    otworz = lambda x: (x.go('wiecej'), x.page.wait_for_selector('.sgroup[data-s=kopia]'), x.js("document.querySelector('.sgroup[data-s=kopia]').open=true"))
     otworz(a); a.click('#ktekst'); a.page.wait_for_selector('#ark textarea'); t = a.page.input_value('#ark textarea'); assert t.startswith('BD1.')
     import base64, gzip
     d = gzip.decompress(base64.b64decode(t[4:])).decode(); assert 'Xtisch' in d and 'TAJNY' not in d and 'x@y.pl' not in d and '"theme"' not in d

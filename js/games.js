@@ -6,27 +6,16 @@ const every=(f,ms)=>{ const t=setInterval(f,ms); gameTimers.push(t); return t; }
 function stopGames(){ gameTimers.forEach(t=>{clearTimeout(t);clearInterval(t);}); gameTimers=[]; $('#duel')?.remove(); }
 on('route',stopGames);
 
-/* zakres słówek w grach: wybór gracza, a zanim coś wybierze, stos z trybu */
-const ZAKRESY=[['all','Całość'],['og','Codzienne'],['biz','Biznesowe']];
-const gZakres=()=>S.graZakres||pile(), wZakresie=w=>gZakres()==='all'||inPile(w,gZakres());
-const zakresHTML=()=>`<div class="foldery" role="group" aria-label="Które słówka">${ZAKRESY.map(([k,n])=>`<button type="button" class="mini ${k===gZakres()?'on':''}" aria-pressed="${k===gZakres()}" data-zakres="${k}">${n}</button>`).join('')}</div>`;
-const zakresKlik=po=>$$('[data-zakres]').forEach(b=>b.onclick=()=>{ S.graZakres=b.dataset.zakres; save();
-  $$('[data-zakres]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); }); po?.(); });
-const gWords=()=>WORDS.filter(w=>wZakresie(w)&&w.de&&w.pl&&w.de.length<24&&w.pl.length<28);
-const NOUNS=()=>gWords().filter(w=>/^(der|die|das) /.test(w.de));
+/* słówka do gier z wybranego folderu albo kategorii (js/material.js) */
+const GRA_SL={min:6}, GRA_RZ={min:6,rzecz:1};
+const gWords=()=>MAT.pula(GRA_SL);
+const NOUNS=()=>MAT.pula(GRA_RZ);
 const artOf=w=>w.de.slice(0,3), bare=w=>w.de.slice(4);
-/* n słówek bez powtarzających się tłumaczeń */
-function distinct(n){ const out=[]; for(const w of shuffle(gWords())){ if(!out.some(x=>x.pl===w.pl||x.de===w.de)) out.push(w); if(out.length===n) break; } return out; }
+const distinct=n=>shuffle(gWords()).slice(0,n);
 const gHead=(t,sub)=>head(t,sub,'gry');
 const names=()=>S.players?.length?S.players:[...new Set([ME?.name,...PROFILES.map(p=>p.name)].filter(Boolean))];
 
-function setup(title,sub,min,max,start,slowa){
-  const init=names().slice(0,max); while(init.length<min) init.push('Gracz '+(init.length+1));
-  view.innerHTML=gHead(title,sub)+(slowa?zakresHTML():'')+`<form class="card" id="pl"><label>Gracze, po jednym w linii (${min===max?min:min+'–'+max})<textarea name="p" rows="${Math.min(6,max)}">${esc(init.join('\n'))}</textarea></label><button class="btn primary wide">Start</button></form>`;
-  if(slowa) zakresKlik();
-  $('#pl').onsubmit=e=>{ e.preventDefault(); const p=e.target.p.value.split('\n').map(x=>x.trim().slice(0,16)).filter(Boolean).slice(0,max);
-    if(p.length<min) return toast('Potrzeba co najmniej '+min+' graczy.'); S.players=p; save(); start(p); };
-}
+const setup=(tytul,opis,min,max,graj,mat,kto)=>ekranGry({tytul,opis,mat,gracze:{min,max,kto},graj});
 
 ROUTES.gry=()=>{
   stopGames();
@@ -69,7 +58,7 @@ ROUTES.laczenie=()=>{
       $('#again').onclick=ROUTES.laczenie;
     };
     players.length===1?play():ready();
-  },true);
+  },GRA_SL);
 };
 
 /* ---------- pojedynek na jednym ekranie ---------- */
@@ -78,8 +67,9 @@ ROUTES.pojedynek=()=>{
   setup('Pojedynek','Połóżcie telefon między sobą. Kto pierwszy trafi, ma punkt. Błąd blokuje do końca rundy. Gra do 7.',2,2,players=>{
     const score=[0,0]; const box=document.createElement('div'); box.id='duel'; document.body.append(box);
     const close=()=>{ stopGames(); ROUTES.gry(); };
+    let ost=null;
     const round=()=>{
-      const ws=distinct(4), w=ws[0], opts=shuffle(ws.map(x=>x.pl)); let done_=false; const out=[false,false];
+      const ws=distinct(5).filter(x=>x!==ost).slice(0,4), w=ost=ws[0], opts=shuffle(ws.map(x=>x.pl)); let done_=false; const out=[false,false];
       const side=p=>`<div class="side s${p}"><small>${esc(players[p])} · ${score[p]}:${score[1-p]}</small><p class="prompt">${esc(w.de)}</p><div class="quad">${opts.map(o=>`<button class="btn" data-p="${p}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
       box.innerHTML=side(1)+'<button class="mini" id="dx">zakończ</button>'+side(0);
       $('#dx').onclick=close;
@@ -94,7 +84,7 @@ ROUTES.pojedynek=()=>{
     const win=p=>{ emit('match',{game:'pojedynek',players,winner:players[p]}); box.innerHTML=`<div class="side center"><p class="rating">${esc(players[p])}</p><p>wygrywa ${score[p]}:${score[1-p]}</p><div class="row center"><button class="btn primary" id="again">Rewanż</button><button class="btn" id="dx">Wyjdź</button></div></div>`;
       $('#dx').onclick=close; $('#again').onclick=()=>{ score[0]=score[1]=0; round(); }; };
     round();
-  },true);
+  },GRA_SL);
 };
 
 /* ---------- bomba ---------- */
@@ -121,15 +111,13 @@ ROUTES.bomba=()=>{
       $('#go').onclick=over?ROUTES.bomba:()=>{ if(!lives[turn]) nextPlayer(); arm(); };
     };
     arm();
-  },true);
+  },GRA_RZ);
 };
 
 /* ---------- przetrwanie ---------- */
 ROUTES.przetrwanie=()=>{
   stopGames();
-  view.innerHTML=gHead('Przetrwanie','der, die czy das. Trzy życia, czas na odpowiedź maleje z 5 do 1,5 sekundy.')+`<div class="card center"><p>Rekord: <b>${S.bestSurvive||0}</b></p>${zakresHTML()}<button class="btn primary" id="go">Start</button></div>`;
-  zakresKlik();
-  $('#go').onclick=()=>{
+  ekranGry({tytul:'Przetrwanie',opis:'der, die czy das. Trzy życia, czas na odpowiedź maleje z 5 do 1,5 sekundy.',mat:GRA_RZ,rekord:S.bestSurvive||0,graj:()=>{
     const deck=shuffle(NOUNS()); let i=0, score=0, lives=3, ms=0; const odp=[];
     const next=()=>{
       const w=deck[i++%deck.length], limit=Math.max(1500,5000-score*120), end=Date.now()+limit, t0=Date.now();
@@ -147,6 +135,6 @@ ROUTES.przetrwanie=()=>{
       $('#again').onclick=()=>{ ROUTES.przetrwanie(); $('#go').click(); };
       WYZWANIE.przycisk($('#akcje'),()=>[{w:'czas',nazwa:'rodzajniki',i:Array.from({length:Math.min(100,deck.length)},(_,k)=>{ const x=deck[k]; return {w:[x.de,x.pl],h:'___ '+bare(x),s:x.pl,o:['der','die','das'],a:['der','die','das'].indexOf(artOf(x))}; })},{pkt:score,z:odp.length,ms,odp:odp.join('')}]); emit('solo','przetrwanie',score); };
     next();
-  };
+  }});
 };
 

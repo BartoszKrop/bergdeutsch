@@ -81,10 +81,9 @@ ROUTES.wyniki=()=>{
 let blitzTimer=null;
 ROUTES.sprint=()=>{
   clearInterval(blitzTimer);
-  view.innerHTML=head('Sprint','60 sekund. Błąd kosztuje 3 sekundy.',S.mode==='sgh'?'gry':'start')+`<div class="card center"><p>Rekord: <b>${S.blitz||0}</b></p>${zakresHTML()}<button class="btn primary" id="go">Start</button></div>`;
-  zakresKlik();
-  $('#go').onclick=()=>{
-    const wszystkie=raz(allWords().filter(w=>wZakresie(w)&&w.de&&w.pl)), seen=wszystkie.filter(w=>S.srs[w.id]);
+  const mat={min:6,max:99};
+  ekranGry({tytul:'Sprint',opis:'60 sekund. Błąd kosztuje 3 sekundy.',back:S.mode==='sgh'?'gry':'start',mat,rekord:S.blitz||0,graj:()=>{
+    const wszystkie=MAT.pula(mat), seen=wszystkie.filter(w=>S.srs[w.id]);
     const pool=seen.length>=30?wazone(seen):shuffle(wszystkie);
     let i=0, score=0, end=Date.now()+60000;
     const finish=()=>{ clearInterval(blitzTimer); blitzTimer=null; keys(null); const old=S.blitz||0, rec=score>old; if(rec) S.blitz=score; save();
@@ -105,7 +104,7 @@ ROUTES.sprint=()=>{
     };
     const tick=()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/600)+'%'; if(left<=0&&blitzTimer) finish(); };
     blitzTimer=setInterval(tick,200); next();
-  };
+  }});
 };
 
 /* po rundzie: co zyskane i ile do celu */

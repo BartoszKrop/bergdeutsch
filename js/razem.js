@@ -57,8 +57,8 @@ const RAZEM=(()=>{
       catch(e){ if(my===tok) view.innerHTML=head('Razem','','razem')+`<p class="note">${esc(CHMURA.tekst(e))}</p><button class="btn primary wide" onclick="route()">Spróbuj jeszcze raz</button>`; return; }
       if(!P.gracze[ja]) await stan({}); if(my!==tok||!P) return;
     }
-    if(!EKRAN[P.typ]) return nieMa();
-    rysuj=EKRAN[P.typ](rest)||null; petla(id,my);
+    const ekran=EKRAN[P.dane.roz?'rozmowa':P.typ]; if(!ekran) return nieMa();
+    rysuj=ekran(rest)||null; petla(id,my);
   }
   async function nowy(typ,dane,b){
     if(b) b.disabled=true;
@@ -75,14 +75,14 @@ const RAZEM=(()=>{
   /* ---------- lista pokoi ---------- */
   const TYP={pojedynek:'Pojedynek',zestaw:'Zestaw',bomba:'Bomba',kategorie:'Kategorie',tabu:'Tabu'}, IKONA={pojedynek:'#/pojedynek',zestaw:'#/proba',bomba:'#/bomba',kategorie:'#/kategorie',tabu:'#/tabu'};
   /* gry do wyboru poza pojedynkiem i zestawem: [ekran zakładania, ikona, nazwa, opis] */
-  const WIECEJ=[['bomba','bomba','Bomba','Na żywo. Bomba leci z telefonu na telefon'],['tabu','tabu','Tabu','Na żywo. Jedno opisuje, reszta zgaduje'],['kategorie','kategorie','Kategorie','Państwa-miasta po niemiecku'],['zdania','wyscig','Wyścig zdań','Ułóżcie zdanie z klocków'],['pary','pary1v1','Łączenie par','3 rundy po 6 par'],
+  const WIECEJ=[['rozmowa','rozmowa','Rozmowa na dwa telefony','Na głos. Każde z was wie coś innego'],['bomba','bomba','Bomba','Na żywo. Bomba leci z telefonu na telefon'],['tabu','tabu','Tabu','Na żywo. Jedno opisuje, reszta zgaduje'],['kategorie','kategorie','Kategorie','Państwa-miasta po niemiecku'],['zdania','wyscig','Wyścig zdań','Ułóżcie zdanie z klocków'],['pary','pary1v1','Łączenie par','3 rundy po 6 par'],
     ['rodzaj','przetrwanie','Rodzajniki','der, die czy das na czas'],['liczby','liczby1v1','Liczby ze słuchu','Ceny i godziny'],['wisielec','wisielec','Wisielec','To samo słowo dla wszystkich'],['skad','skad','Gdzie to padło?','Zdanie z dialogu, zgadnijcie sytuację']], reszta=x=>Object.entries(x.gracze||{}).filter(([id])=>id!==ja).map(([,g])=>g.n);
   const wMoim=x=>!!x.gracze?.[ja], obcy=x=>!wMoim(x)&&(!x.dla||x.dla===ja), gotowy=x=>Object.keys(x.gracze||{}).length>1&&Object.values(x.gracze).every(g=>g.koniec);
   const opis=x=>{ const g=Object.entries(x.gracze||{}), z=reszta(x);
     if(gotowy(x)&&RAZEM.SLUCH.jest(x)) return 'oddane, sprawdźcie się nawzajem · z: '+esc(z.join(', '));
     if(gotowy(x)) return g.sort(([,a],[,b])=>(b.pkt||0)-(a.pkt||0)).map(([,a])=>`${esc(a.n)} ${a.pkt||0}${x.typ==='zestaw'?'%':''}`).join(' · ');
     return !z.length?'czeka na drugą osobę':x.gracze[ja]?.koniec?'czekasz: '+esc(g.filter(([,a])=>!a.koniec).map(([,a])=>a.n).join(', ')):'z: '+esc(z.join(', ')); };
-  const wiersz=x=>`<a class="tile" href="#/razem/${esc(x.id)}">${tileIcon(RAZEM.SLUCH.jest(x)?'#/radio':IKONA[x.typ]||'#/pojedynek')}<div><h3>${esc(x.tytul||TYP[x.typ]||'')}</h3><p>${obcy(x)?(x.dla===ja?'wyzwanie od: ':'zaprasza: ')+esc(x.gracze?.[x.autor]?.n||''):opis(x)}</p></div></a>`;
+  const wiersz=x=>`<a class="tile" href="#/razem/${esc(x.id)}">${tileIcon(RAZEM.SLUCH.jest(x)?'#/radio':RAZEM.rozmowa(x)?'#/rozmowa':IKONA[x.typ]||'#/pojedynek')}<div><h3>${esc(x.tytul||TYP[x.typ]||'')}</h3><p>${obcy(x)?(x.dla===ja?'wyzwanie od: ':'zaprasza: ')+esc(x.gracze?.[x.autor]?.n||''):opis(x)}</p></div></a>`;
   /* bilans pojedynków z każdą osobą, tylko gry we dwoje */
   function bilans(l){ const b={}; l.filter(x=>x.typ==='pojedynek'&&wMoim(x)&&gotowy(x)&&Object.keys(x.gracze).length===2).forEach(x=>{ const [id,o]=Object.entries(x.gracze).find(([k])=>k!==ja), m=x.gracze[ja], r=b[id]||=[o.n,0,0]; if(m.pkt>o.pkt) r[1]++; else if(m.pkt<o.pkt) r[2]++; }); return Object.values(b); }
   const lista=async()=>await rpc('pokoje_lista',{profil:ja})||[];

@@ -19,8 +19,8 @@ Gdzie co leży:
 | Mikrofon, nagrywanie, wymowa | `js/mikrofon.js`, `js/audio.js`, `js/mowienie.js` |
 | Trening dnia, mówienie, lupa | `js/sesja.js`, `js/mowienie.js`, `js/szukaj.js` |
 | Biznes i egzaminy, Artykuły | `js/biznes*.js` |
-| Gry, test dnia, Wyniki | `js/games.js`, `js/games2.js`, `js/game.js`, `js/wyniki.js` |
-| Razem przez internet (pokoje) | `js/razem.js`, `js/razem-gra.js`, `js/razem-zestaw.js`, `js/razem-sluch.js`, inne gry online `js/razem-{rodzaje,kto,bomba,kategorie,tabu}.js` |
+| Gry, test dnia, Wyniki | `js/material.js` (słówka do gier, ekran startowy), `js/games.js`, `js/games2.js`, `js/game.js`, `js/wyniki.js` |
+| Razem przez internet (pokoje) | `js/razem.js`, `js/razem-gra.js`, `js/razem-zestaw.js`, `js/razem-sluch.js`, inne gry online `js/razem-{rodzaje,kto,bomba,kategorie,tabu,rozmowa}.js` |
 | Profile, chmura | `js/profile.js`, `js/chmura.js`, baza `docs/supabase.sql` i `docs/supabase-v2.sql` |
 | Skrzynka słówek (Skrót), punkty znajomych, powiadomienia | `js/skrzynka.js`, `js/punkty.js`, `js/push.js`, `supabase/functions/` |
 | Wygląd | `css/1-…` do `css/11-…` (późniejszy nadpisuje), najpierw `--css` |
