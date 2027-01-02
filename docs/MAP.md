@@ -121,7 +121,8 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Postęp treningu po odświeżeniu (`SES.k`, `fin`, `pom`, `odKtorego`) | `js/sesja.js` `@@SESSION`, scenariusz `trening_do_konca` |
 | Postęp słówek usuniętych z drugiej talii (zapis v10) | `js/core.js` `POWTORZONE` |
 | Podpowiedzi w trakcie pisania słówka | `js/dodaj.js` `@@PODPOWIEDZI`, `css/5-swit.css` `@@CSS-PODPOWIEDZI` |
-| Zdanie do własnego słówka z treści apki | `js/zdania.js` `@@ZDANIA` (`zdanieDo`), z Wikisłownika `zdaniaWiki` w `js/slownik.js` |
+| Zdanie do własnego słówka z treści apki | `js/zdania.js` `@@ZDANIA` (`zdanieDo`) |
+| „Zbuduj zdanie”: sprawdzanie szyku i końcówek (`bledyZdania`) | `js/ocena-zdania.js` `@@OCENA-ZDANIA`, rodzaje `PACZKA.rzecz` w `js/paczka.js` |
 | Limit tłumacza MyMemory, e-mail | `js/dodaj-silnik.js` `@@LIMIT-TLUMACZA` (`tlumMasz`) |
 | Business: „Ucz się słówek” na starcie | `js/biznes-start.js` `naukaHTML`, kolejka `js/views/fiszki.js` `@@NAUKA` |
 | Synonim zamiast właściwego słówka | `js/learn.js` `@@SYNONIMY` |
