@@ -20,9 +20,26 @@ class Baza:
 
     def __init__(self):
         self.p = {}; self.pokoje = {}; self.h = {}; self.braki = {}; self.zegar = 0
+        self.v2 = True; self.klucze = {}; self.skrzynka = []; self.push = {}; self.proby = []  # v2 False = jeszcze niewdrożone docs/supabase-v2.sql i funkcja push
 
     def podlacz(self, app):
-        app.ctx.route('**/rest/v1/rpc/*', self.obsluz)
+        app.ctx.route('**/rest/v1/rpc/*', self.obsluz); app.ctx.route('**/functions/v1/bergdeutsch-push', self.funkcja)
+
+    def funkcja(self, route):
+        q = route.request
+        if not self.v2: return route.fulfill(status=404, body='{}')
+        if q.method == 'POST': self.proby.append(json.loads(q.post_data)); return route.fulfill(status=200, content_type='application/json', body='{"ok":true}')
+        route.fulfill(status=200, content_type='application/json', body=json.dumps({'klucz': 'BP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8'}))
+
+    def czesc2(self, f, a):
+        if f == 'skrzynka_klucz': self.klucze[a['profil']] = a['klucz']; return True
+        if f == 'skrzynka_pobierz': return [{'id': i, 'tekst': t} for i, p, t in self.skrzynka if p == a['profil']]
+        if f == 'skrzynka_odebrane': self.skrzynka = [x for x in self.skrzynka if not (x[1] == a['profil'] and x[0] in a['ids'])]
+        if f == 'punkty':
+            suma = lambda x: sum(v for k, v in json.loads(x['data']).get('xpd', {}).items() if k >= a['od'])
+            return [{'id': k, 'name': x['name'], 'pkt': suma(x)} for k, x in self.p.items() if k == a['profil'] or not x['pin']]
+        if f == 'push_zapisz': self.push[a['sub']['endpoint']] = a; return True
+        if f == 'push_usun': self.push.pop(a['endpoint'], None)
 
     def obsluz(self, route):
         f = route.request.url.rsplit('bergdeutsch_', 1)[1]
@@ -30,6 +47,9 @@ class Baza:
         if a['kod'] != 'tajny kod':
             return route.fulfill(status=400, content_type='application/json', body='{"message":"zly_kod"}')
         w, out = self.p.get(a.get('profil')), None
+        if f.startswith(('skrzynka', 'punkty', 'push')):
+            if not self.v2: return route.fulfill(status=404, content_type='application/json', body='{"code":"PGRST202"}')
+            return route.fulfill(status=200, content_type='application/json', body=json.dumps(self.czesc2(f, a)))
         if f == 'lista':
             out = [{'id': k, 'name': x['name'], 'pin': x['pin'], 'rev': x['rev']} for k, x in self.p.items()]
         elif f == 'wczytaj':
@@ -520,3 +540,72 @@ def kopia_tekstem(new):
     otworz(b); assert 'Zajęte miejsce' in b.text('#miejsce') and b.page.locator('#malo').count() == 0
     b.js("localStorage.setItem('inna.apka','x'.repeat(4200000))"); b.page.reload(); b.page.wait_for_function("document.querySelector('#toast').textContent.includes('Kończy się miejsce')")
     otworz(b); assert b.page.locator('#malo').count() == 1
+
+
+USTAW = lambda x, s: (x.go('wiecej'), x.js(f"document.querySelectorAll('.sgroup').forEach(d=>d.open=d.dataset.s==='{s}')"))
+
+
+@scenario
+def skrzynka_slowek(new):
+    """Skrót na iPhonie: klucz, instrukcja, odbiór słów na obu urządzeniach profilu; bez wdrożonej bazy tylko informacja"""
+    b = Baza(); b.v2 = False; a, _ = dwoje(new, b); P = a.page
+    USTAW(a, 'slowka'); a.click('#skr'); a.click('#sknowy'); P.wait_for_selector('#skerr:not([hidden])')
+    assert 'czeka na wdrożenie' in a.text('#skerr') and not a.js('S.skrot'); a.errors.clear()
+    b.v2 = True; a.click('#sknowy'); P.wait_for_selector('.skl'); k = b.klucze['a']
+    assert len(k) == 43 and k not in a.js('JSON.stringify(S)'), 'klucz nie idzie do wspólnych danych'
+    kop = a.js("[...document.querySelectorAll('#ark [data-kop]')].map(x=>x.dataset.kop)")
+    assert kop[0].endswith('/rest/v1/rpc/bergdeutsch_skrzynka_dodaj') and kop[1] == 'apikey' and kop[2].startswith('sb_publishable_') and kop[3:] == ['klucz', k, 'tekst'], kop
+    assert 'tajny kod' not in ''.join(kop)
+    P.screenshot(path=str(OUT / 'skrot.png')); P.keyboard.press('Escape')
+    b.skrzynka = [(1, 'a', 'Lampe'), (2, 'a', 'Xyzqwort'), (3, 'b', 'Tisch')]
+    P.wait_for_timeout(300); a.js("Date.now=(o=>()=>o()+60000)(Date.now); CHMURA.sync()"); P.wait_for_function("S.custom.some(w=>w.de==='Xyzqwort')"); P.wait_for_timeout(300)
+    assert a.js("S.custom.some(w=>w.de==='die Lampe'&&w.pl)") and a.js("S.custom.find(w=>w.de==='Xyzqwort').n") == 1
+    assert b.skrzynka == [(3, 'b', 'Tisch')] and 'Ze Skrótu: Lampe' in P.locator('#toast').text_content()
+    a.js('CHMURA.sync().then(()=>CHMURA.sync())'); assert 'Xyzqwort' in b.p['a']['data']
+
+
+@scenario
+def udostepnij_android(new):
+    """share_target: zaznaczone słowo otwiera ekran Dodaj z wypełnionym polem"""
+    app = new(); m = json.loads((ROOT / 'manifest.webmanifest').read_text()); assert m['share_target']['params']['text'] == 'text'
+    import urllib.parse
+    app.page.goto(app.url + '?' + urllib.parse.urlencode({'text': '"Regenschirm"\n https://example.org/a#:~:text=x', 'title': 'Strona'})); app.page.wait_for_selector('#dde')
+    assert app.page.input_value('#dde') == 'Regenschirm' and 'text=' not in app.js('location.href')
+
+
+@scenario
+def punkty_znajomych(new):
+    b = Baza(); b.v2 = False; a, c = dwoje(new, b); S_ = 'CHMURA.sync().then(()=>CHMURA.sync())'
+    c.js("climb(70); " + S_); a.js("climb(30); " + S_)
+    b.p['z'] = {'name': 'Zero', 'pin': '', 'rev': 1, 'data': '{}'}; b.p['p'] = {'name': 'Tajna', 'pin': 'x', 'rev': 1, 'data': json.dumps({'xpd': {a.js('today()'): 500}})}
+    a.go('wyniki'); a.page.wait_for_function("document.querySelector('#znajomi').textContent.includes('niedostępne')"); a.errors.clear()
+    b.v2 = True; a.go('start'); a.go('wyniki'); a.page.wait_for_selector('#znajomi .board')
+    assert a.js("[...document.querySelectorAll('#znajomi tr')].map(r=>[...r.cells].map(c=>c.textContent))") == [['<b>Bo</b>', '70'], ['Ty', '30']]
+    a.page.locator('#znajomi').scroll_into_view_if_needed(); a.page.screenshot(path=str(OUT / 'punkty.png'))
+
+
+@scenario
+def powiadomienie_o_serii(new):
+    """domyślnie wyłączone; włączenie zapisuje adres, godzinę i strefę; zmiana godziny i wyłączenie trafiają do bazy; sw.js pokazuje treść"""
+    b = Baza(); b.v2 = False; a, _ = dwoje(new, b); P = a.page
+    a.js("""(()=>{ let s=null; window.__reg={pushManager:{getSubscription:async()=>s,subscribe:async o=>s={options:o,toJSON:()=>({endpoint:'https://web.push.apple.com/abc',keys:{p256dh:'x',auth:'y'}}),unsubscribe:async()=>{ s=null; }}},showNotification(){}};
+      navigator.serviceWorker.getRegistration=async()=>__reg; Notification.requestPermission=async()=>'granted'; Object.defineProperty(Notification,'permission',{get:()=>window.__zgoda||'default'}); })()""")
+    USTAW(a, 'przyp'); P.wait_for_function("document.querySelector('#pushstan').textContent.includes('czeka na wdrożenie')")
+    assert P.locator('#pushon').is_disabled() and not P.locator('#pushon').is_checked(); a.errors.clear()
+    b.v2 = True; USTAW(a, 'przyp'); P.wait_for_selector('#pushon:not([disabled])'); assert not b.push and P.input_value('#remind') == '19:00'
+    a.js("__zgoda='granted'"); P.locator('#pushon').click(); P.wait_for_selector('#pushproba')
+    z = b.push['https://web.push.apple.com/abc']; assert z['godzina'] == '19:00' and z['strefa'] == a.js('Intl.DateTimeFormat().resolvedOptions().timeZone') and z['profil'] == 'a'
+    assert 'codziennie 19:00' in a.text('.sgroup[data-s=przyp]>summary'); P.screenshot(path=str(OUT / 'powiadomienie.png'))
+    a.click('#pushproba'); P.wait_for_timeout(200); assert b.proby == [{'akcja': 'proba', 'endpoint': 'https://web.push.apple.com/abc'}]
+    P.fill('#remind', '20:15'); P.press('#remind', 'Tab'); P.wait_for_timeout(300); assert b.push['https://web.push.apple.com/abc']['godzina'] == '20:15'
+    P.locator('#pushon').click(); P.wait_for_timeout(300); assert not b.push and a.js("PUSH.wlaczone") is False
+    r = a.js("""fetch('sw.js').then(r=>r.text()).then(async t=>{ const h={}, out=[]; new Function('self','caches','clients',t)({addEventListener:(n,f)=>h[n]=f,registration:{showNotification:(n,o)=>out.push([n,o.body])},location},{},{});
+      h.push({data:{json:()=>({tekst:'Seria czeka'})},waitUntil(){}}); h.push({data:null,waitUntil(){}}); return out; })""")
+    assert r[0] == ['Bergdeutsch', 'Seria czeka'] and r[1][1]
+
+
+@scenario
+def funkcja_push(new):
+    """supabase/functions/bergdeutsch-push: szyfrowanie z przykładu RFC 8291 i cała funkcja z udawaną bazą"""
+    import subprocess
+    r = subprocess.run(['node', '--experimental-strip-types', '--no-warnings', str(ROOT / 'tests' / 'push.mjs')], capture_output=True, text=True); assert r.returncode == 0, r.stderr[-800:]

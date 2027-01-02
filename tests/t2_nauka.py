@@ -213,7 +213,10 @@ def ustawienia_sekcje(new):
     app = new()
     app.go('wiecej')
     names = app.js("[...document.querySelectorAll('.sgroup>summary>span')].map(x=>x.textContent)")
-    assert names == ['Nauka', 'Dźwięk', 'Wygląd', 'Kopia i synchronizacja', 'Profil', 'O aplikacji'], names
+    assert names == ['Nauka', 'Przypomnienie', 'Dźwięk', 'Wygląd', 'Dodawanie słówek', 'Profil i kopia', 'Zaawansowane', 'O aplikacji'], names
+    # technika tylko w Zaawansowanych; rzadkie ustawienia nauki o poziom niżej; nic nie ginie przy układaniu
+    assert app.js("['#ghtk','a[href=\"#/import\"]'].every(x=>document.querySelector(x).closest('.sgroup').dataset.s==='zaaw')")
+    assert app.js("!!document.querySelector('.sgroup[data-s=nauka] .swiec #newN')&&!!document.querySelector('.sgroup[data-s=nauka] .swiec #tripd')&&!!document.querySelector('#odrazu')")
     assert app.page.locator('.sgroup[open]').count() == 0
     box = app.page.locator('.sfoot').bounding_box()
     assert box['y'] + box['height'] < 844 - 61, 'zwinięte Ustawienia na jednym ekranie'

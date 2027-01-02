@@ -262,10 +262,12 @@ Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania 
 
 - [x] N1. Synchronizacja `S` między urządzeniami (Supabase, wspólny kod zamiast e-maila, łączenie zmian zamiast „ostatni wygrywa”): `js/chmura.js`, `docs/supabase.sql`.
 - [x] 2027-01-02 N2. Pojedynek na dwóch telefonach: pokój z 4-znakowym kodem (jest w „Razem”).
-- [ ] N3. Wspólna liga z innymi osobami z Erasmusa.
+- [x] 2027-01-02 N3. Wspólna liga z innymi osobami z Erasmusa.
   Opis (do akceptacji): Wspólna tabela tygodnia ze znajomymi. Uwaga: ligi (H1, H2) zostały odrzucone 18.12. Propozycja: sama lista punktów znajomych, bez awansów. Pytanie: czy w ogóle?
-- [ ] N4. Powiadomienia push o serii (FCM; iPhone tylko z apki dodanej do ekranu głównego).
+  Zrobione w apce: lista punktów z tygodnia w Wynikach, bez lig; czeka na wdrożenie na serwerze (`docs/supabase-v2.sql`).
+- [x] 2027-01-02 N4. Powiadomienia push o serii (FCM; iPhone tylko z apki dodanej do ekranu głównego).
   Opis (do akceptacji): Przypomnienie o serii, gdy apka jest zamknięta. Dziś działa tylko przy otwartej. Wymaga wysyłki z serwera (Supabase), na iPhonie tylko z ekranu głównego. Pytanie: o której i jak często?
+  Zrobione w apce: wyłącznik i godzina w Ustawieniach (domyślnie wyłączone, 19:00); czeka na wdrożenie na serwerze (`docs/supabase-v2.sql`, funkcja `bergdeutsch-push`, harmonogram).
 
 ---
 
@@ -306,8 +308,9 @@ Słówka:
 - [x] 2026-12-24 Wspólny słownik (zastąpiony przez `js/wspolne.js`, zadanie S5): każde sprawdzone słowo z synonimami i zdaniem zostaje w bazie dla wszystkich.
 - [x] 2027-01-02 R1. Zdanie przykładowe: krótkie zdania z de.wiktionary już się dopisują, gdy są. Zostaje: sprawdzić na 30 słowach, czy są codzienne, i dodać tłumaczenie zdania.
   Opis (do akceptacji): Przy własnym słówku krótkie, codzienne zdanie z polskim tłumaczeniem pod spodem. Gdy dobrego brak, słówko zostaje bez zdania.
-- [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
+- [x] 2027-01-02 R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
   Opis (do akceptacji): Zaznaczasz słowo w innej apce, „Udostępnij”, Bergdeutsch otwiera Dodaj z tym słowem (Android). Na iPhonie potrzebny Skrót do jednorazowego dodania.
+  Zrobione w apce: Android przez `share_target` działa od razu; iPhone przez Skrót i skrzynkę słówek czeka na wdrożenie na serwerze (`docs/supabase-v2.sql`).
 - [x] 2026-12-24 R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
 - [x] 2027-01-02 R4. Podgląd wklejonego zestawu przed zapisem: tabela par, możliwość odznaczenia.
   Opis (do akceptacji): Po wklejeniu listy tabela „niemiecki, polski” z ptaszkami; można odznaczyć i poprawić, dopiero potem „Dodaj”.

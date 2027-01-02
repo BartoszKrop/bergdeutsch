@@ -61,9 +61,9 @@
   pull();
   on('render:settings',()=>{
     $('#goal')?.closest('.card')?.insertAdjacentHTML('afterend',`<section class="card"><h2>Synchronizacja z repozytorium</h2>
-      <p class="muted">Wklej token GitHuba (tylko repozytorium bergdeutsch, uprawnienie „Contents: read and write”). Zostaje w tej przeglądarce. Po zapisaniu importy (zdania, luki, dialogi, pytania) trafiają też do repozytorium. Twoje słówka zostają przy profilu; między urządzeniami przenosi je karta „Kilka urządzeń”.</p>
+      <p class="muted">Z tokenem GitHuba importy (zdania, luki, dialogi, pytania) trafiają też do repozytorium bergdeutsch. Uprawnienie „Contents: read and write”. Token zostaje w tej przeglądarce; do nauki na kilku urządzeniach nie jest potrzebny.</p>
       <label>Token<input type="password" id="ghtk" autocomplete="off" placeholder="${token()?'zapisany (wpisz nowy, żeby zmienić)':'github_pat_…'}"></label>
-      <div class="row"><button class="btn primary" id="ghsave">Zapisz token</button><button class="btn" id="ghnow">Synchronizuj teraz</button>${token()?'<button class="btn" id="ghdel">Usuń token</button>':''}</div></section>`);
+      <div class="row"><button class="btn" id="ghsave">Zapisz token</button><button class="btn" id="ghnow">Synchronizuj teraz</button>${token()?'<button class="btn" id="ghdel">Usuń token</button>':''}</div></section>`);
     $('#ghsave').onclick=()=>{ const v=$('#ghtk').value.trim(); if(!v) return toast('Wklej token.'); localStorage.setItem(TK,v); toast('Token zapisany.'); $('#ghtk').value=''; };
     $('#ghnow').onclick=()=>syncNow();
     const d=$('#ghdel'); if(d) d.onclick=()=>{ localStorage.removeItem(TK); toast('Token usunięty.'); location.reload(); };

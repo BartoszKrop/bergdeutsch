@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v158 (2.01.2027). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v160 (2.01.2027). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -21,6 +21,15 @@ Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 - Wysyłka: w trakcie nauki najwyżej raz na minutę, poza tym przy powrocie do apki, odzyskaniu sieci i wyjściu.
 - Łączenie dwóch urządzeń: z dwóch wersji karty wygrywa później ćwiczona, liczniki sumują przyrosty.
 - Na urządzeniu zostają: głos, motyw, rozmiar tekstu, tryb, folder i kilka drobiazgów.
+
+- Druga część bazy (`docs/supabase-v2.sql`: skrzynka słówek, punkty znajomych, powiadomienia) jest osobno. Dopóki nie jest wdrożona, apka działa normalnie, a te trzy miejsca piszą, że funkcja jest jeszcze niedostępna.
+
+## Słowa z innych apek (`js/skrzynka.js`)
+- iPhone: Skrót wysyła zaznaczone słowo zapytaniem POST prosto do bazy. Nie otwiera strony, bo otwarłaby się w Safari, które ma inną pamięć niż apka z ekranu początkowego.
+- Skrót używa klucza skrzynki, nie wspólnego kodu. Kluczem da się tylko dopisać słowo do tego jednego profilu. Jeden klucz na profil: nowy unieważnia poprzedni. Klucz jest na urządzeniu, na którym powstał, w bazie jest jego skrót (sha256); nie wchodzi do postępów ani do kopii.
+- Limity: 120 znaków, 200 słów czekających na profil. Ten sam tekst czeka tylko raz.
+- Apka odbiera słowa po synchronizacji z chmurą (start, powrót do apki), najwyżej co 30 s. Pewne trafienie ze słownika wchodzi od razu do „Moich” w bieżącym trybie, reszta jako słówko bez tłumaczenia, które sprawdza ekran Dodaj. Ze skrzynki znika dopiero to, co zapisało się w apce.
+- Android: `share_target` w manifeście otwiera ekran Dodaj z wypełnionym polem; zapisuje dopiero użytkownik.
 
 ## Kopia tekstem i miejsce (`js/kopia.js`)
 - „Kopiuj postępy” pakuje stan profilu (gzip + base64, przedrostek `BD1.`; starsze telefony `BD0.` bez pakowania). Nie ma w nim ustawień urządzenia (jak wyżej), kodu chmury, tokena GitHuba, e-maila ani PIN-u.
@@ -165,6 +174,9 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Punkty rosną z odpowiedziami; od 10 dobrych z rzędu jest punkt ekstra.
 - Test dnia: 12 pytań, te same dla wszystkich, jedna próba, 10 s na pytanie (20 s przy wpisywaniu). Wyjście liczy się jako błędy.
 - Ranking startuje od 800, zmienia się po teście, spada o 5 za dzień bez testu (nie niżej niż 600).
+- Punkty znajomych (Wyniki, `js/punkty.js`): punkty od poniedziałku, ja i profile z chmury, które w tym tygodniu coś zdobyły. Bez lig. Profilu z PIN-em inni nie widzą.
+- Powiadomienie o serii (`js/push.js`): domyślnie wyłączone, osobno na każdym urządzeniu. Przychodzi raz dziennie o wybranej godzinie (19:00, strefa telefonu), tylko gdy seria ma co najmniej dzień, a celu na dziś w chmurze jeszcze nie ma. Harmonogram sprawdza co 5 minut i próbuje najdłużej 2 godziny po czasie. Gdy jest włączone, otwarta apka nie pokazuje drugiego powiadomienia, tylko dymek.
+- Klucze VAPID zakłada sama funkcja Edge i trzyma w `bergdeutsch_push_konfig` (dostęp tylko `service_role`). Adresy telefonów, których usługa push już nie zna, kasują się same; najwyżej 5 urządzeń na profil.
 - Kontrakt: stawka 15, 40 lub 100 punktów rankingu na 3, 7 lub 14 dni z celem.
 
 ## Tryb Biznesowy
@@ -199,6 +211,10 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 Tłumacz na zaznaczenie (`js/translate.js`) działa w obie strony. Tekst z polskimi literami jest polski. Poza niemieckim tekstem polskie jest też słowo, które słownik zna tylko po polsku (np. „kawa”), a niemiecki rzeczownik napisany małą literą się nie liczy („dom” to nie „der Dom”); gdy zna je w obu językach (np. „list”), pokazuje niemieckie znaczenie i dopisek „Jako polskie słowo”. Polskie słowo dostaje do 3 niemieckich odpowiedników ze słownika, każdy z odsłuchem i „+”; gdy słownik nic nie ma, jest tłumaczenie maszynowe bez zapisu.
 
 Okienko tłumacza: u góry kierunek i zaznaczony tekst, niżej wyniki jako wiersze z okrągłymi przyciskami (odsłuch, „+”); długie objaśnienia są przycięte do 2 linii.
+
+## Ustawienia (`js/views/settings.js`)
+- Osiem zwiniętych grup, otwarta najwyżej jedna: Nauka, Przypomnienie, Dźwięk, Wygląd, Dodawanie słówek, Profil i kopia, Zaawansowane, O aplikacji.
+- Rzadko zmieniane ustawienia nauki (ile nowych, porcja, talia, odliczanie) są w „Więcej” na dole Nauki. Import, token GitHuba, sprawy admina i zerowanie są w Zaawansowanych.
 
 ## Razem przez internet
 - Egzamin testowy (Business): „Losuj egzamin” daje luki, pismo i temat ustny do zrobienia samemu. Jest zapisany tylko w telefonie, działa bez internetu i nikogo nie zaprasza; teksty ocenia się samemu z listy kontrolnej. „Rozwiąż z kimś” zamienia go w pokój z tymi samymi zadaniami i dotychczasowymi odpowiedziami.

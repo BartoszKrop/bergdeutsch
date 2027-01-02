@@ -125,7 +125,7 @@ const CHMURA=(()=>{
     if(!M.kod||!ME||ME.lokalny) return Promise.resolve(false);
     if(trwa) return trwa;
     clearTimeout(timer); timer=null;
-    return trwa=jeden(ME,start).then(()=>{ stan='Zapisane '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}); return !ME.lokalny; },
+    return trwa=jeden(ME,start).then(()=>{ setTimeout(()=>emit('chmura'),0); stan='Zapisane '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}); return !ME.lokalny; },
       e=>{ stan=TXT[e.k]||'Nie udało się zapisać.'; if(!e.k) console.warn(e); return false; }).finally(()=>{ trwa=null; maluj(); });
   }
   const poZapisie=()=>{ if(M.kod&&ME&&!timer) timer=setTimeout(()=>{ timer=null; sync(); },CO); };
@@ -164,7 +164,7 @@ const CHMURA=(()=>{
     const ok=await rpc('zapisz',{profil:c.id,nazwa:c.name,pin_:c.pin||'',dane:bez(migrate(structuredClone(DEFAULT))),znana:rev});
     if(!ok) throw blad('zmiana'); await lista();
   }
-  const odlacz=()=>{ PROFILES.forEach(p=>localStorage.removeItem(BK(p.id))); M={rev:{},off:1}; zapiszM(); };
+  const odlacz=()=>{ emit('odlacz'); PROFILES.forEach(p=>localStorage.removeItem(BK(p.id))); M={rev:{},off:1}; zapiszM(); };
   const tekst=e=>TXT[e?.k]||'Nie udało się. Spróbuj jeszcze raz.';
 
   /* słówka innych profili (bez tych z PIN-em), do nauki w osobnych taliach; kopia zostaje na urządzeniu */
@@ -199,5 +199,5 @@ const CHMURA=(()=>{
     addEventListener('online',()=>sync());
     if(await sync(true)) lista().catch(()=>{});
   }
-  return {LOKALNE,start,sync,slownik:(f,a)=>rpc(f,a),pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,daneObcego,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
+  return {LOKALNE,adres:URL_,jawny:KLUCZ,start,sync,slownik:(f,a)=>rpc(f,a),pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,daneObcego,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
 })();

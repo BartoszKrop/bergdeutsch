@@ -48,7 +48,8 @@ const vSet=()=>{
   <label>Motyw<select id="theme">${[['auto','jak w systemie'],['light','jasny'],['dark','ciemny']].map(([v,n])=>`<option value="${v}" ${S.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>Rozmiar tekstu<select id="tsize">${[['n','normalny'],['w','większy'],['d','duży']].map(([v,n])=>`<option value="${v}" ${(S.textSize||'n')===v?'selected':''}>${n}</option>`).join('')}</select></label>
   <button class="btn" data-say="Grüezi Bartosz, wie geht es dir heute?">Test głosu</button></section>
-  <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label>${isAdmin()?'<button class="btn" id="reset">Wyzeruj postępy</button>':''}</div><p class="muted" id="persist">${persistText()}</p></section>
+  <section class="card"><h2>Kopia zapasowa</h2><div class="row"><button class="btn primary" id="exp">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="imp" accept=".json" hidden></label></div><p class="muted" id="persist">${persistText()}</p></section>
+  ${isAdmin()?'<section class="card"><h2>Zacznij od zera</h2><p class="muted">Kasuje wszystkie postępy i własne słówka tego profilu.</p><button class="btn" id="reset">Wyzeruj postępy</button></section>':''}
   <section class="card prose"><h2>Niemiecka klawiatura</h2><p><a href="#/klawiatura">Jak dodać ją w telefonie i ukryć podpowiedź ä ö ü ß</a></p></section>
   <section class="card prose"><h2>Instalacja na telefonie</h2><p>iPhone (Safari): Udostępnij → Do ekranu początkowego. Android (Chrome): menu ⋮ → Zainstaluj aplikację. Po pierwszym otwarciu działa bez internetu.</p><p class="muted">W bazie: ${WORDS.length} słówek, ${SENT.length} zdań, ${DLG.length} dialogów, ${SLANGS.length} wyrażeń slangowych.</p></section>`;
   $('#goal').onchange=e=>{S.goal=Math.max(5,+e.target.value||30);markGoal();save();updateChrome();};
@@ -72,14 +73,16 @@ const vSet=()=>{
 // @@SETTINGS-GROUPS: groupSettings() rozkłada karty (dokładane przez różne pliki) do sekcji; wywoływane ostatnie (boot.js)
 const openSettings=new Set();
 document.addEventListener('click',e=>{ const a=e.target.closest?.('a[data-sopen]'); if(a){ openSettings.clear(); openSettings.add(a.dataset.sopen); } });
-const SGROUPS=[['nauka','Nauka'],['dzwiek','Dźwięk'],['wyglad','Wygląd'],['kopia','Kopia i synchronizacja'],['profil','Profil'],['apka','O aplikacji']];
+const SGROUPS=[['nauka','Nauka'],['przyp','Przypomnienie'],['dzwiek','Dźwięk'],['wyglad','Wygląd'],['slowka','Dodawanie słówek'],['kopia','Profil i kopia'],['zaaw','Zaawansowane'],['apka','O aplikacji']];
 const sel=(s)=>view.querySelector(s)?.selectedOptions[0]?.textContent||'';
 function settingsNow(k){
   if(k==='nauka') return `cel ${S.goal} · ${S.sesLen} min · ${S.mode==='sgh'?'biznesowy':'codzienny'}`;
   if(k==='dzwiek') return `tempo ${(+S.rate).toFixed(2).replace(/0$/,'')} · głos ${S.voice?S.voice.split(' ')[0]:'automatyczny'}${S.sound?' · dźwięki':''}${S.cicho?' · bez dźwięku':''}${S.sluch===false?' · bez słuchania':''}${S.mowa===false?' · bez mówienia':''}`;
   if(k==='wyglad') return `${sel('#theme')} · tekst ${sel('#tsize')}`;
-  if(k==='kopia') return S.lastBackup>1?'ostatnia kopia '+new Date(S.lastBackup).toLocaleDateString('pl-PL',{day:'numeric',month:'short'}):'brak kopii';
-  if(k==='profil') return (ME?.name||'')+(ME?.pin?' · z PIN-em':'');
+  if(k==='przyp') return PUSH.wlaczone?'codziennie '+remindAt():'powiadomienie wyłączone';
+  if(k==='slowka') return S.skrot?'Skrót na iPhonie gotowy':'Skrót, tłumacz, klawiatura';
+  if(k==='zaaw') return 'import, GitHub';
+  if(k==='kopia') return (ME?.name?ME.name+(ME.pin?' z PIN-em':'')+' · ':'')+(CHMURA.kod?'w chmurze':S.lastBackup>1?'kopia '+new Date(S.lastBackup).toLocaleDateString('pl-PL',{day:'numeric',month:'short'}):'brak kopii');
   return view.querySelector('#ver')?.textContent.replace('Wersja ','')||'';
 }
 const paintSettings=()=>view.querySelectorAll('.sgroup').forEach(d=>{ const s=d.querySelector('summary small'); if(s) s.textContent=settingsNow(d.dataset.s); });
@@ -89,9 +92,12 @@ function groupSettings(){
   const where=new Map(), put=(k,...els)=>els.forEach(el=>el&&!where.has(el)&&where.set(el,k));
   put('wyglad',label('#theme'),label('#tsize'));
   put('dzwiek',label('#rate'),label('#voice'),label('#auto'),$v('#ciszau'),label('#snd'),$v('[data-say^="Grüezi"]'));
-  put('nauka',label('#goal'),label('#tripd'),label('#tripn'),label('#seslen'),card('#modebtn'),card('#jakset'),card('#newN'),card('#remind'),card('a[href="#/import"]'));
-  put('kopia',$v('#chmura'),card('#imp'),card('#ghtk'));
-  put('profil',card('#out'));
+  put('nauka',label('#goal'),label('#seslen'),label('#odrazu'),card('#jakset'),card('#modebtn'));
+  const rzadkie=[card('#newN'),label('#tripd'),label('#tripn')]; put('nauka',...rzadkie);
+  put('przyp',card('#remind'));
+  put('slowka',card('#skrot'),card('a[href="#/klawiatura"]'),card('#tmail'));
+  put('kopia',card('#pinset'),$v('#chmura'),card('#imp'));
+  put('zaaw',card('a[href="#/import"]'),card('a[href="#/zgloszenia"]'),card('#rc'),$v('#osobyadm'),card('#ghtk'),card('#reset'));
   const foot=document.createElement('div'); foot.className='row center sfoot';
   ['#out'].forEach(s=>{ const b=$v(s); if(b){ b.classList.remove('primary'); foot.append(b); } });
   const rest=[...view.querySelectorAll(':scope>section,:scope>#ver')].filter(x=>x!==main&&!where.has(x));
@@ -106,6 +112,8 @@ function groupSettings(){
   where.forEach((k,el)=>{ if(el.tagName==='SECTION') el.classList.remove('card'); });
   /* w obrębie sekcji kolejność jak w tabeli powyżej */
   groups.forEach(d=>{ const body=d.lastElementChild; where.forEach((k,el)=>{ if(k===d.dataset.s) body.append(el); }); if(body.children.length) view.append(d); });
+  /* rzadko zmieniane ustawienia nauki są schowane o poziom niżej */
+  const wiec=document.createElement('details'); wiec.className='swiec'; wiec.innerHTML='<summary>Więcej: nowe słówka, powtórki, odliczanie</summary>'; wiec.append(...rzadkie.filter(Boolean)); view.querySelector('.sgroup[data-s=nauka]>div')?.append(wiec);
   main.remove(); if(foot.children.length) view.append(foot);
   view.querySelectorAll('.sgroup select').forEach(wierszWyboru);
   view.onchange=paintSettings; paintSettings();

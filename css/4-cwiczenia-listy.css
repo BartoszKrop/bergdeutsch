@@ -59,6 +59,11 @@ body.typing:has(#view .ph.exh) main :is(.exact,.fb-row,.grades){bottom:calc(var(
 .sgroup>div>section:first-child{border-top:0;padding-top:0}
 .sgroup h2{font-size:1rem;margin-bottom:6px}
 .sfoot{margin-top:18px}
+.sgroup>div>section:only-child{padding-top:0}.sgroup>div>section:only-child>h2:first-child{display:none}
+.swiec>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--acc);font-size:.95rem;list-style:none}.swiec>summary::-webkit-details-marker{display:none}.swiec>summary::after{content:"›";transition:transform .18s}.swiec[open]>summary::after{transform:rotate(90deg)}
+/* @@CSS-SKROT: instrukcja Skrótu na iPhonie (js/skrzynka.js) */
+.skl{padding-left:22px;margin:0 0 12px}.skl li{margin:0 0 12px;line-height:1.5}
+.skp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:8px}.skp span+span{text-align:right}.skp em{font-style:normal;color:var(--mut);font-size:.9rem}
 .menuh{font-size:.95rem;color:var(--mut);margin:18px 6px 2px}.dzialy>:first-child .menuh{margin-top:2px}
 
 /* @@CSS-TEXT-SIZE: rozmiar tekstu z Ustawień (normalny / większy / duży). Napisy dolnego paska rosną tylko do szerokości zakładki */
