@@ -116,8 +116,9 @@ label{margin-bottom:var(--odstep)}
 /* @@CSS-PASEK-TYTUL: na podstronie w telefonie znika przełącznik trybu, a strzałka i tytuł stoją w górnym pasku */
 @media(max-width:959px){
   body:has(#view>.ph:not(.exh)>.back) #top .msw{visibility:hidden}
-  #view>.ph:not(.exh)>.back{position:fixed;left:6px;top:calc(env(safe-area-inset-top) + 9px);z-index:6;width:44px;height:44px;margin:0;padding:0;font-size:0;display:grid;place-items:center}
-  #view>.ph:not(.exh)>.back::before{content:"←";font-size:1.35rem}
+  #view>.ph:not(.exh)>.back{position:fixed;left:6px;top:calc(env(safe-area-inset-top) + 9px);z-index:6;width:44px;height:44px;margin:0;padding:0;font-size:0;display:grid;place-items:center;align-content:center}
+  /* strzałka rysowana, nie litera: znak „←” w foncie stoi poniżej środka wiersza z tytułem */
+  #view>.ph:not(.exh)>.back::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--strz) center/contain no-repeat;mask:var(--strz) center/contain no-repeat;--strz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4M11 5l-7 7 7 7'/%3E%3C/svg%3E")}
   #view>.ph:not(.exh)>.back~h1{position:fixed;left:52px;right:118px;top:calc(env(safe-area-inset-top) + 9px);z-index:6;margin:0;font-size:1.2rem;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body #view>.ph:not(.exh):has(>.back){padding-top:6px;padding-bottom:2px;min-height:0;background:none}
   body #view>.ph:not(.exh):has(>.back)::before,body #view>.ph:not(.exh):has(>.back)::after{display:none}

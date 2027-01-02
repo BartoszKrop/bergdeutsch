@@ -20,9 +20,11 @@ const RUCH=(()=>{
   /* przejście między ekranami: w głąb z prawej, z powrotem z lewej, zakładki z dołu; zadania tylko przez przenikanie (mają przyciski fixed) */
   let bylo=null; const glebia=(n,a)=>$(`#nav a.tab[data-id="${CSS.escape(n)}"]`)?0:1+a.length;
   on('routed',(n='start',a=[])=>{ n=n||'start'; const g=glebia(n,a), p=bylo; bylo={n,g,k:n+'/'+a.join('/')}; if(!p||p.k===bylo.k) return;
-    /* przyklejony tytuł: przy przesuwaniu #view spadłby na chwilę na opis, więc samo przenikanie */
+    /* przyklejony tytuł: animacja całego #view chowała go na chwilę pod górnym paskiem (albo zrzucała niżej),
+       więc przenika sama treść pod nagłówkiem */
     const h=$('#view>.ph:not(.exh)>.back');
-    if($('#view .ph.exh, #zbar')||h&&getComputedStyle(h).position==='fixed') return void graj(view,[{opacity:0},{opacity:1}],180);
+    if(h&&getComputedStyle(h).position==='fixed') return void [...view.children].filter(c=>!c.matches('.ph')).forEach(c=>graj(c,[{opacity:0},{opacity:1}],180));
+    if($('#view .ph.exh, #zbar')) return void graj(view,[{opacity:0},{opacity:1}],180);
     const x=g>p.g?18:g<p.g?-18:0; graj(view,[{opacity:0,transform:x?`translateX(${x}px)`:'translateY(8px)'},{opacity:1,transform:'none'}],240); });
   return {kopia,odwroc,rzuc,graj};
 })();
