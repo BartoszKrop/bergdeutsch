@@ -1,0 +1,2961 @@
+# oznaczenie|hasło|część mowy|rodzaj|liczba mnoga|polski|odpowiednik w Hochdeutsch
+# CH Szwajcaria, AT Austria, AT-CH oba, DE-ugs slang niemiecki, CH-ugs slang szwajcarski, AT-ugs slang austriacki, DE-süd południe, DE-nord północ
+AT|ABGB|n|n||Republika Austrii|Republik Österreich
+AT|Aalraupe|n|f|Aalraupen|naukowy|wissenschaftlich
+AT|Aalrutte|n|f|Aalrutten|miętus|Aalquappe
+AT|Adventbeleuchtung|n|f|Adventbeleuchtungen|oświetlenie|Beleuchtung
+AT|Adventbrauch|n|m|Adventbräuche|zwyczaj|Sitte
+AT|Adventbrauchtum|n|n|Adventbrauchtümer|adwent|Advent
+AT|Adventgottesdienst|n|m|Adventgottesdienste|adwent|Advent
+AT|Adventmusik|n|f||zawartość|Inhalt
+AT|Adventschmuck|n|m||potoczny|umgangssprachlich
+AT|Adventsingen|n|n||piosenka|Lied
+AT|Adventtradition|n|f|Adventtraditionen|władza|macht
+AT|Aitel|n|||kleń|Döbel
+AT|Alzerl|n|n||mgła|Hauch
+AT|Amtssignatur|n|f|Amtssignaturen|dokument|Dokument
+AT|Anbringen|n|n|Anbringen|urząd|Behörde
+AT|Angelobung|n|f|Angelobungen|ślubowanie|Gelöbnis
+AT|Anonymverfügung|n|f|Anonymverfügungen|administracja|Verwaltungsbehörde
+AT|Ansuchen|n|n|Ansuchen|podanie|Gesuch
+AT|Approvisation|n|f|Approvisationen|armia|Militär
+AT|Artilleriegeschoß|n|n|Artilleriegeschoße|piętro|Geschoß
+AT|Aschantinuss|n|f|Aschantinüsse|orzech ziemny|Erdnuss
+AT|Assentierung|n|f|Assentierungen|rekrutacja|Rekrutierung
+AT|Asylwerber|n|m|Asylwerber|osoba ubiegająca się o azyl|Asylbewerber
+AT|Austrägler|n|m|Austrägler|dożywotnik|Auszügler
+AT|BMEIA|n|||zewnętrzny|Äußere
+AT|BMK|n|||technologia|Technologie
+AT|BMLVS|n|||sport|Sport
+AT|BMVRDJ|n|||sprawiedliwość|Justiz
+AT|Bassenatratsch|n|m||zbiegać|Zusammentreffen
+AT|Beamtenforelle|n|f|Beamtenforellen|grzyb|Knacker
+AT|Beanständung|n|f|Beanständungen|brak|Mangel
+AT|Bedienerin|n|f|Bedienerinnen|sprzątaczka|Putzfrau
+AT|Beiried|n|n||rostbef|Roastbeef
+AT|Beistrich|n|m|Beistriche|przecinek|Komma
+AT|Bergfex|n|m||alpinista|Bergsteiger
+AT|Bergfexin|n|f|Bergfexinnen|alpinistka|Bergsteigerin
+AT|Bettgänger|n|m|Bettgänger|łóżko|Bett
+AT|Beuschel|n|n|Beuschel|płuco|Lunge
+AT|Bewerb|n|m|Bewerbe|konkurs|Wettbewerb
+AT|Bezirkshauptmannschaft|n|f|Bezirkshauptmannschaften|administracja|Verwaltungsbehörde
+AT|Bierversilberer|n|m|Bierversilberer|piwo|Bier
+AT|Binkerl|n|n||plik|Bündel
+AT|Blunzengröstl|n|n||kaszanka|Blutwurst
+AT|Blunzenstricker|n|m|Blunzenstricker|błazen|Narr
+AT|Boxershort|n|f|Boxershorts|bokserki|Boxershorts
+AT|Bramburi|n||Bramburi|ziemniak|Kartoffel
+AT|Bregenzerwald|n|m||kraj związkowy|Bundesland
+AT|Bummerlsalat|n|m|Bummerlsalate|sałata lodowa|Eisbergsalat
+AT|Butzen|n|m|Butzen|ogryzek|Griebs
+AT|Bügelladen|n|m|Bügelladen|deska do prasowania|Bügelbrett
+AT|Bürgersteig|n|m|Bürgersteige|ścieżka|Fußweg
+AT|Cupbewerb|n|m|Cupbewerbe|puchar|Pokal
+AT|Dachgeschoß|n|n|Dachgeschosse|piętro|Etage
+AT|Dacke|n|f|Dacken|mata|Matte
+AT|Dacken|n|f|Dacken|dokument|Unterlage
+AT|Dackerl|n|n|Dackerln|jamnik|Dackel
+AT|Delogierung|n|f|Delogierungen|eksmisja|Zwangsräumung
+AT|Dille|n|f|Dillen|koper|Dill
+AT|Dillkraut|n|n|Dillkräuter|koper|Dill
+AT|Dolmetsch|n|m|Dolmetsche|tłumacz|Dolmetscher
+AT|Dolmetschin|n|f|Dolmetschinnen|tłumaczka|Dolmetscherin
+AT|Doppeldoktor|n|m|Doppeldoktoren|tytuł doktora|Doktortitel
+AT|Doppelstaatsbürger|n|m|Doppelstaatsbürger|oficjalny|amtlich
+AT|Duwort|n|n||ty|Du
+AT|Eibischzuckerl|n|n||prawoślaz|Eibisch
+AT|Eierpecken|n|n||walatka|Ostereiertitschen
+AT|Eierschwammerl|n|n|Eierschwammerln|kurka|Pfifferling
+AT|Eiklar|n|n|Eiklar|białko|Eiweiß
+AT|Eiskasten|n|m|Eiskästen|lodówka|Kühlschrank
+AT|Eislaufplatz|n|m|Eislaufplätze|lodowisko|Eisbahn
+AT|Erdapfel|n|m|Erdäpfel|ziemniak|Kartoffel
+AT|Erdgeschoßwohnung|n|f|Erdgeschoßwohnungen|parter|Parterre
+AT|Ethikunterricht|n|m||Luksemburg|Luxemburg
+AT|Express|n|m|Expresse|ekspres|Expresszug
+AT|Fabriksbesitzer|n|m|Fabriksbesitzer|fabrykant|Fabrikant
+AT|Fadesse|n|f||nuda|Langeweile
+AT|Fangen|n|n||południowy|südlich
+AT|Fasche|n|f|Faschen|bandaż|Bandage
+AT|Faschiertes|n|n||mięso mielone|Hackfleisch
+AT|Federpennal|n|n|Federpennale|piórnik|Federmappe
+AT|Fenstertag|n|m|Fenstertage|dzień mostka między świętami|Brückentag
+AT|Ferner|n|m|Ferner|lodowiec|Gletscher
+AT|Feuerhalle|n|f|Feuerhallen|krematorium|Krematorium
+AT|Fex|n|m||zwolennik|Anhänger
+AT|Fiaker|n|m|Fiaker|dorożka|Droschke
+AT|Fisole|n|f|Fisolen|fasola|Bohne
+AT|Fleischhauer|n|m|Fleischhauer|rzeźnik|Fleischer
+AT|Fleischhauerin|n|f|Fleischhauerinnen|rzeźniczka|Fleischerin
+AT|Fleischhauermesser|n|n|Fleischhauermesser|nóż rzeźniczy|Schlachtermesser
+AT|Fogosch|n|m|Fogosche|sandacz|Zander
+AT|Folgetonhorn|n|n|Folgetonhörner|syrena|Martinshorn
+AT|Frauerl|n|n|Frauerln|pani|Frauchen
+AT|Freiwilliges Soziales Jahr|n|n||wykonywać|ausüben
+AT|Frittatensuppe|n|f|Frittatensuppen|zupa naleśnikowa|Flädlesuppe
+AT|Fußgeher|n|m|Fußgeher|pieszy|Fußgänger
+AT|Fußgeherin|n|f|Fußgeherinnen|piesza|Fußgängerin
+AT|Fußgeherzone|n|f|Fußgeherzonen|deptak|Fußgängerzone
+AT|Fußgängerübergang|n|m|Fußgängerübergänge|Luksemburg|Luxemburg
+AT|Gabelroller|n|m|Gabelroller|rolmops|Rollmops
+AT|Gackerl|n|n|Gackerln|ekskrementy|Exkrement
+AT|Ganeff|n|m||opryszek|Ganove
+AT|Ganser|n|m|Ganser|gąsior|Gänserich
+AT|Gehsteigkante|n|f|Gehsteigkanten|krawędź krawężnika|Bordsteinkante
+AT|Gelse|n|f|Gelsen|komar|Mücke
+AT|Genussspecht|n|m|Genussspechte|smakosz|Gourmet
+AT|Geraffel|n|n||rzeczy|Kram
+AT|Gerstl|n|n||krupa|Graupe
+AT|Geschoß|n|n|Geschoße|broń|Waffe
+AT|Geschoßflächenzahl|n|f|Geschoßflächenzahlen|planowany|geplant
+AT|Geschoßwohnung|n|f|Geschoßwohnungen|piętro|Geschoß
+AT|Gesetzesbeschluss|n|m|Gesetzesbeschlüsse|parlament|Parlament
+AT|Gfrieß|n|n|Gfrießer|gęba|Fresse
+AT|Gockel|n|m|Gockel|kogut|Hahn
+AT|Godl|n|f|Godln|matka chrzestna|Patin
+AT|Grammel|n|f|Grammeln|skwarka|Griebe
+AT|Gretlfrisur|n|f|Gretlfrisuren|koszyczek|Gretchenfrisur
+AT|Grünpolitiker|n|m|Grünpolitiker|partia|Partei
+AT|Gugelhupf|n|m|Gugelhupfe|baba|Napfkuchen
+AT|Gusto|n|m|Gustos|austriacki|österreichisch
+AT|Habschi|n|m|Habschis|facet|Kerl
+AT|Hackl im Kreuz|o|||topór|Axt
+AT|Hackler|n|m|Hackler|pracownik|Arbeiter
+AT|Halbgeschoß|n|n|Halbgeschoße|antresola|Mezzanin
+AT|Hallodri|n|m||włóczęga|Herumtreiber
+AT|Hartberg|n|n||miasto|Stadt
+AT|Hausbesorger|n|m|Hausbesorger|gospodarz|Hausmeister
+AT|Hauseck|n|n|Hausecken|dom|Haus
+AT|Hausübung|n|f|Hausübungen|praca domowa|Hausaufgabe
+AT|Heferl|n|n|Heferl|filiżanka|Tasse
+AT|Hendl|n|n||młody|jung
+AT|Herrl|n|n|Herrln|pan|Herrchen
+AT|Hinkunft|n|f|Hinkünfte|przyszłość|Zukunft
+AT|Hochschaubahn|n|f|Hochschaubahnen|kolejka górska|Achterbahn
+AT|Holler|n|m|Holler|bez|Holunder
+AT|Hotter|n|m|Hotter|gmina|Gemeinde
+AT|Hutsche|n|f|Hutschen|huśtawka|Schaukel
+AT|Hutschpferd|n|n|Hutschpferde|koń na biegunach|Schaukelpferd
+AT|Häuptelsalat|n|m|Häuptelsalate|sałata|Kopfsalat
+AT|Hüferl|n|n|Hüferln|biodro|Hüfte
+AT|IG-L|n|||powietrze|Luft
+AT|IGGiÖ|n|f||w|in
+AT|Inwohner|n|m|Inwohner|lokator|Mieter
+AT|Januar|n|m|Januare|gwarowy|mundartlich
+AT|Jause|n|f|Jausen|przekąska|Imbiss
+AT|Josefigottesdienst|n|m|Josefigottesdienste|nabożeństwo|Gottesdienst
+AT|Josefikonzert|n|n|Josefikonzerte|koncert|Konzert
+AT|Josefitag|n|m|Josefitage|kościół|Kirche
+AT|Jugendgetränk|n|n|Jugendgetränke|alkoholowy|alkoholhaltig
+AT|Justizanstalt|n|f|Justizanstalten|więzienie|Gefängnis
+AT|Kaiserschmarren|n|m|Kaiserschmarren|naleśnik|Eierkuchen
+AT|Kaisersemmel|n|f|Kaisersemmeln|kajzerka|Kaiserbrötchen
+AT|Kaspressknödel|n|m|Kaspressknödel|pieczony|gebraten
+AT|Kassa|n|f|Kassen|kasa|Kasse
+AT|Kees|n|n|Keese|lodowiec|Gletscher
+AT|Keks|n|m|Kekse|pieczywo|Backware
+AT|Keusche|n|f|Keuschen|rozmiar|Größe
+AT|Kfz-Spengler|n|m|Kfz-Spengler|blacharz|Autoschlosser
+AT|Kiberer|n|m|Kiberer|policja|Polizei
+AT|Kieberer|n|m|Kieberer|żandarm|Gendarm
+AT|Kieberin|n|f|Kieberinnen|policjantka|Polizeibeamtin
+AT|Kirchenbeitrag|n|m|Kirchenbeiträge|podatek kościelny|Kirchensteuer
+AT|Klammermaschine|n|f|Klammermaschinen|zszywacz|Hefter
+AT|Klar|n|n||białko|Eiklar
+AT|Klubobfrau|n|f|Klubobfrauen|przewodnicząca|Vorsitzende
+AT|Knödel|n|m|Knödel|kluska|Kloß
+AT|Kohlsprosse|n|f|Kohlsprossen|brukselka|Brüsseler Kohl
+AT|Koloniawagen|n|m||śmieciarka|Müllfahrzeug
+AT|Kontrollor|n|m|Kontrollore|kontroler|Kontrolleur
+AT|Koriandoli|n|n|Koriandoli|konfetti|Konfetti
+AT|Kraftfahrzeugkennzeichen|n|n|Kraftfahrzeugkennzeichen|rejestracja|Autokennzeichen
+AT|Kranewit|n|m|Kranewiten|jałowiec|Wacholder
+AT|Kren|n|m||chrzan|Meerrettich
+AT|Krustenbraten|n|m|Krustenbraten|cegła|Schwarte
+AT|Kumpf|n|m||naczynie|Gefäß
+AT|Kücken|n|n|Kücken|ptak|Vogel
+AT|Lacke|n|f|Lacken|kałuża|Lache
+AT|Lade|n|f|Laden|szuflada|Schubfach
+AT|Ladnerin|n|f|Ladnerinnen|sprzedawczyni|Verkäuferin
+AT|Lamperl|n|n||baranek|Lamm
+AT|Landesberufsschule|n|f|Landesberufsschulen|kraj związkowy|Bundesland
+AT|Landeshauptfrau|n|f|Landeshauptfrauen|rząd krajowy|Landesregierung
+AT|Landesrat|n|m|Landesräte|rząd krajowy|Landesregierung
+AT|Landesregierung|n|f||kraj związkowy|Bundesland
+AT|Landesrätin|n|f|Landesrätinnen|rząd krajowy|Landesregierung
+AT|Lavendelschmäh|n|m||sztuczka|Trick
+AT|Lavoir|n|n|Lavoirs|umywalka|Waschschüssel
+AT|Lebzelten|n|m|Lebzelten|piernik|Lebkuchen
+AT|Lehrmädchen|n|n|Lehrmädchen|uczeń|Auszubildende
+AT|Lehrmädel|n|n|Lehrmädel|uczeń|Auszubildende
+AT|Leite|n|f|Leiten|zbocze|Abhang
+AT|Lulu|n|n|Lulus|siusiu|Pipi
+AT|Lungenbraten|n|m|Lungenbraten|polędwica|Filet
+AT|Lusterklemme|n|f|Lusterklemmen|kabel|Kabel
+AT|Madl|n|n|Madln|dziewczyna|Mädchen
+AT|Malaysien|n|n||Malezja|Malaysia
+AT|Marille|n|f|Marillen|morela|Marille
+AT|Maultascherl|n|n||wypełnienie|Füllung
+AT|Melanzani|n|f||bakłażan|Aubergine
+AT|Meterzentner|n|m|Meterzentner|kwintal|Doppelzentner
+AT|Missionärin|n|f|Missionärinnen|wiara|Glaube
+AT|Mitvergangenheit|n|f||czas przeszły|Präteritum
+AT|Molo|n|m|Moli|molo|Mole
+AT|Nachtmahl|n|n||kolacja|Abendbrot
+AT|Nebbochant|n|m|Nebbochanten|ignorant|Ignorant
+AT|Nikolo|n|m|Nikolos|prezent|Geschenk
+AT|Nikolotag|n|m|Nikolotage|Mikołaj|Nikolaus
+AT|Nudelwalker|n|m|Nudelwalker|wałek do ciasta|Nudelholz
+AT|Nylonsackerl|n|n||reklamówka|Plastiktüte
+AT|Oberlichte|n|f|Oberlichten|świetlik|Oberlicht
+AT|Obers|n|n||śmietana|Sahne
+AT|Obsorge|n|f||piecza|Obhut
+AT|Ondit|n|n|Ondits|plotka|Gerücht
+AT|Orangenlimonade|n|f|Orangenlimonaden|niedbały|salopp
+AT|Out|n|n||aut|Aus
+AT|Owezahrer|n|m|Owezahrer|leń|Faulpelz
+AT|OÖ|n|||Górna Austria|Oberösterreich
+AT|Packerl|n|n||worek|Beutel
+AT|Packerlsuppe|n|f|Packerlsuppen|szwajcarski|schweizerisch
+AT|Palatschinke|n|f|Palatschinken|naleśnik|Pfannkuchen
+AT|Pappalatur|n|f|Pappalaturen|usta|Mund
+AT|Pappnschlosser|n|m|Pappnschlosser|dentysta|Zahnarzt
+AT|Paradeiser|n|m|Paradeiser|pomidor|Tomate
+AT|Paradeissuppe|n|f|Paradeissuppen|pomidorowa|Tomatensuppe
+AT|Parteiobmann|n|m||szef|Parteichef
+AT|Patschen|n|m|Patschen|kapeć|Hausschuh
+AT|Pedikeurin|n|f|Pedikeurinnen|pedikiurzystka|Fußpflegerin
+AT|Petersil|n|m||naukowy|wissenschaftlich
+AT|Pfefferoni|n|m|Pfefferoni|papryczka chili|Peperoni
+AT|Pflasterhirsch|n|m||chabeta|Gaul
+AT|Pfund|n|n|Pfunde|kilogram|Kilogramm
+AT|Pickerl|n|n||nalepka|Aufkleber
+AT|Piefkeland|n|n||Republika Federalna Niemiec|Bundesrepublik Deutschland
+AT|Pinze|n|f|Pinzen|ciasto drożdżowe|Hefeteig
+AT|Pissmuschel|n|f|Pissmuscheln|pisuar|Urinal
+AT|Plache|n|f|Plachen|plandeka|Plane
+AT|Plauscherl|n|n||gawęda|Plauderei
+AT|Polster|n|||poduszka|Kissen
+AT|Polsterschlacht|n|f|Polsterschlachten|walka na poduszki|Kissenschlacht
+AT|Powidl|n|m|Powidl|powidła|Pflaumenmus
+AT|Primar|n|m|Primare|ordynator|Chefarzt
+AT|Putzfetzen|n|m|Putzfetzen|mop|Aufnehmer
+AT|Pädak|n|f|Pädaks|potoczny|umgangssprachlich
+AT|Radl|n|n|Radln|rower|Fahrrad
+AT|Rauchfangkehrerin|n|f|Rauchfangkehrerinnen|kominiarz|Schornsteinfegerin
+AT|Regional-Express|n|m|Regional-Expresse|w drodze|unterwegs
+AT|Ribiselkuchen|n|m|Ribiselkuchen|szwabski|schwäbisch
+AT|Riede|n|f|Rieden|położenie|Lage
+AT|Rindszunge|n|f|Rindszungen|bydło domowe|Rind
+AT|Ringelspiel|n|n|Ringelspiele|karuzela|Karussell
+AT|Rodel|n|m|Rodel|sanie|Schlitten
+AT|Rohscheibe|n|f|Rohscheiben|chips|Kartoffelchip
+AT|Rollbalken|n|m|Rollbalken|roleta|Rollladen
+AT|Rufzeichen|n|n|Rufzeichen|wykrzyknik|Ausrufezeichen
+AT|Sackerl|n|n||worek|Beutel
+AT|Sandler|n|m|Sandler|żebrak|Bettler
+AT|Saubohne|n|f|Saubohnen|bób|Ackerbohne
+AT|Schas|n|m||wzdęcie|Blähung
+AT|Scheibtruhe|n|f|Scheibtruhen|taczka|Schubkarre
+AT|Scherzl|n|n||piętka|Kanten
+AT|Schlagobers|n|n||uderzenie|Schlag
+AT|Schlagrahm|n|m||bita śmietana|Schlagsahne
+AT|Schlampertatsch|n|m|Schlampertatsche|niechlujny|schlampig
+AT|Schlaucherl|n|n|Schlaucherln|sprytny|schlau
+AT|Schlögel|n|m|Schlögel|maczuga|Keule
+AT|Schmankerl|n|n||delikatesy|Delikatesse
+AT|Schmetten|n|m||śmietana|Sahne
+AT|Schmonzes|n|m||gadanina|Schmontius
+AT|Schnaufpause|n|f|Schnaufpausen|zaczerpywać|schöpfen
+AT|Schneerute|n|f|Schneeruten|trzepaczka|Schneebesen
+AT|Schober|n|m|Schober|szopa|Schuppen
+AT|Schotten|n|m||ser|Käse
+AT|Schranken|n|m|Schranken|bariera|Schranke
+AT|Schuhabstreifer|n|m|Schuhabstreifer|wycieraczka|Fußabtreter
+AT|Schulabmeldung|n|f|Schulabmeldungen|lekcje|Unterricht
+AT|Schummelzettel|n|m|Schummelzettel|ściąga|Spickzettel
+AT|Schweinsstelze|n|f|Schweinsstelzen|golonka|Eisbein
+AT|Sechsertragerl|n|n|Sechsertragerl|butelka|Flasche
+AT|Selchen|n|n||wędzić|Räuchern
+AT|Semmel|n|f|Semmeln|bułka|Brötchen
+AT|Signation|n|f|Signations|dżingiel|Jingle
+AT|Soda-Zitron|n|n|Soda-Zitron|sok cytrynowy|Zitronensaft
+AT|Spatzen|n||Spatzen|zacierki|Spätzle
+AT|Speisensegnung|n|f|Speisensegnungen|ludowy|volkstümlich
+AT|St|n|||tablica rejestracyjna|Kfz-Kennzeichen
+AT|Standl|n|n|Standln|poziom|Stand
+AT|Stanleymesser|n|n|Stanleymesser|montażysta|Cutter
+AT|Statutarstadt|n|f|Statutarstädte|miasto|Stadt
+AT|Steckerl|n|n|Steckerln|pałeczki|Stäbchen
+AT|Stockerl|n|n|Stockerln|taboret|Hocker
+AT|Store|n|m|Stores|materiał|Stoff
+AT|Strauchen|n||Strauchen|katar|Schnupfen
+AT|Strauken|n||Strauken|katar|Schnupfen
+AT|Strizzi|n|m|Strizzis|chłopczyk|Bengel
+AT|Suderant|n|m|Suderanten|zrzęda|Nörgler
+AT|S’|n|||pan|Sie
+AT|Tacke|n|f|Tacken|mata|Matte
+AT|Taferlklassler|n|m|Taferlklassler|pierwszoklasista|Abc-Schütze
+AT|Tagewerk|n|n||zadanie|Aufgabe
+AT|Tagwerk|n|n||zadanie|Aufgabe
+AT|Tatzerl|n|n||naczynie|Gefäß
+AT|Taxichauffeurin|n|f|Taxichauffeurinnen|taksówkarka|Taxifahrerin
+AT|Telefonhüttl|n|n|Telefonhüttln|budka telefoniczna|Telefonzelle
+AT|Tempelhüpfen|n|n||klasy|Himmel und Hölle
+AT|Tixo|n|n|Tixos|taśma klejąca|Tesafilm
+AT|Tommerl|n|||zapiekanka|Auflauf
+AT|Topfen|n|m||twaróg|Quark
+AT|Trafik|n|f|Trafiken|kiosk|Kiosk
+AT|Tramway|n|f|Tramways|bimba|Bim
+AT|Treppelweg|n|m|Treppelwege|ścieżka holownicza|Treidelweg
+AT|Tretboot|n|n|Tretboote|Luksemburg|Luxemburg
+AT|Trinkwasserverordnung|n|f|Trinkwasserverordnungen|jakość|Qualität
+AT|Tröpferl|n|n|Tröpferln|szlachetne wino|Tröpfchen
+AT|Tschocherl|n|n|Tschocherln|knajpa|Kneipe
+AT|Tuchent|n|f|Tuchenten|pierzyna|Federbett
+AT|Türstaffel|n||Türstaffeln|sztafeta|Staffel
+AT|Untergeschoß|n|n|Untergeschoße|budynek|Gebäude
+AT|Urgenz|n|f|Urgenzen|pośpiech|Eile
+AT|Vadium|n|n|Vadien|dopłata|Zuschlag
+AT|Valluga|n|f||austriacki|österreichisch
+AT|Verhackertes|n|n||słonina|Speck
+AT|Verlassenschaft|n|f|Verlassenschaften|ulga|Nachlass
+AT|Virusstreuer|n|m|Virusstreuer|organizm|Lebewesen
+AT|Vollgeschoß|n|n|Vollgeschoße|piętro|Geschoß
+AT|WKStA|n|||korupcja|Korruption
+AT|Waffenbesitzkarte|n|f|Waffenbesitzkarten|broń palna|Schusswaffe
+AT|Waffenführerschein|n|m|Waffenführerscheine|szkolenie|Schulung
+AT|Watsche|n|f|Watschen|policzek|Ohrfeige
+AT|Weihnachtsremuneration|n|f|Weihnachtsremunerationen|dodatek świąteczny|Weihnachtsgeld
+AT|Weimberl|n|n|Weimberln|rodzynek|Rosine
+AT|Windbäckerei|n|f|Windbäckereien|beza|Baiser
+AT|Wuchtel|n|f|Wuchteln|buchta|Buchtel
+AT|Würstel|n|n|Würstel|wiedeński|Wiener
+AT|Zelten|n|m|Zelten|piernik|Lebkuchen
+AT|Zibebe|n|f|Zibeben|rodzynek|Rosine
+AT|Zigarettenpackerl|n|n|Zigarettenpackerln|paczka papierosów|Zigarettenpackung
+AT|Zippverschluss|n|m|Zippverschlüsse|zamek błyskawiczny|Reißverschluss
+AT|Zubau|n|m|Zubauten|dobudówka|Anbau
+AT|Zuckerbäckerei|n|f|Zuckerbäckereien|cukiernia|Konditorei
+AT|Zuckerl|n|n||cukierek|Bonbon
+AT|Zweier|n|m|Zweier|dobrze|gut
+AT|Zwetschkenbrand|n|m|Zwetschkenbrände|regionalny|regional
+AT|Zwickeltag|n|m|Zwickeltage|dzień mostka między świętami|Brückentag
+AT|abeisen|v|||rozmrażać|abtauen
+AT|abfieseln|v|||obgryzać|abnagen
+AT|abnützen|v|||zużywać|verbrauchen
+AT|abschauen|v|||szmuglować|schummeln
+AT|abteilen|v|||dzielenie wyrazów|Silbentrennung
+AT|abverkaufen|v|||wyprzedawać|ausverkaufen
+AT|almen|v|||Alpy|alpen
+AT|amikal|a|||przyjacielski|freundschaftlich
+AT|aneifern|v|||podsycać|anstacheln
+AT|anspendeln|v|||zarazić|anstecken
+AT|auffetten|v|||finansowy|finanziell
+AT|ausfassen|v|||otrzymywać|empfangen
+AT|ausfolgen|v|||wydawać|herausgeben
+AT|ausspeisen|v|||raczyć|bewirten
+AT|autostoppen|v|||jechać autostopem|trampen
+AT|außertourlich|a|||dodatkowy|zusätzlich
+AT|beangaben|v|||wpłacić|anzahlen
+AT|beischließen|v|||instalacja|Anlage
+AT|beziehentlich|o|||lub|beziehungsweise
+AT|blunzen|a|||obojętnie|egal
+AT|caboverdisch|a|||Republika Zielonego Przylądka|Kap Verde
+AT|dazuschauen|v|||borykać się|abmühen
+AT|delogieren|v|||wyrzucić|hinauswerfen
+AT|deppert|a|||stuknięty|bekloppt
+AT|derblecken|v|||kpić|verarschen
+AT|derweil|o|||w międzyczasie|inzwischen
+AT|detto|o|||tak samo|ebenso
+AT|doppeldeutsch|a|||środkowoeuropejski|mitteleuropäisch
+AT|d’accord|o|||zgoda|einverstanden
+AT|ehestmöglich|a|||jak najszybciej|schnellstmöglich
+AT|einbekennen|v|||przyznawać się|bekennen
+AT|einpapierln|o|||zapakowywać|einpacken
+AT|einrexen|v|||konserwować|einmachen
+AT|entrisch|a|||niesamowity|unheimlich
+AT|fallweise|o|||czasem|bisweilen
+AT|fechsen|v|||zbierać|ernten
+AT|freiwilliges soziales Jahr|n|n||wykonywać|ausüben
+AT|fremdhändig|a|||ręka|Hand
+AT|gaberln|o|||żonglować|jonglieren
+AT|gefinkelt|a|||sposób|Art und Weise
+AT|gestionieren|v|||gospodarować|verwalten
+AT|gotikeit|o|||bóg|Gott
+AT|gottigkeit|o|||bóg|Gott
+AT|grattlig|a|||podły|schäbig
+AT|gustiös|a|||apetyczny|appetitlich
+AT|handysch|a|||komórka|Handy
+AT|herausbacken|v|||smażyć w tłuszczu|frittieren
+AT|heroben|v|||na górze|oben
+AT|herunten|v|||na dole|unten
+AT|hiebei|o|||przy tym|hierbei
+AT|hieramts|o|||urząd|Amt
+AT|hinkünftig|a|||przyszły|zukünftig
+AT|hussen|v|||podburzać|aufhussen
+AT|hutschen|v|||bujać|schaukeln
+AT|händisch|a|||ręcznie|manuell
+AT|inkommodieren|v|||utrudniać|belästigen
+AT|inskribieren|v|||złożyć wniosek o przyjęcie na studia|immatrikulieren
+AT|jausnen|v|||przekąska|Zwischenmahlzeit
+AT|jemanden auf die Schaufel nehmen|o|||pozwalać|erlauben
+AT|koalitionär|a|||koalicja|Koalition
+AT|kontroversiell|a|||kontrowersyjny|kontrovers
+AT|krendeln|v|||pobić|einschlagen
+AT|kundmachen|v|||oddać|abgeben
+AT|lukrieren|v|||wygrać|gewinnen
+AT|marod|a|||chory|krank
+AT|nachbesetzen|v|||następca|Nachfolger
+AT|nachtmahlen|v|||kolacja|abendessen
+AT|nebstbei|o|||mimochodem|nebenbei
+AT|nunmehrig|a|||obecny|gegenwärtig
+AT|nützen|v|||używać|nutzen
+AT|ober|o|||powyżej|oberhalb
+AT|patschert|a|||niezręcznie|unbeholfen
+AT|plauschen|v|||opowiadać|erzählen
+AT|pomali|o|||przydawkowy|attributiv
+AT|powidl|a|||obojętnie|egal
+AT|pracken|v|||pukać|klopfen
+AT|pragmatisieren|v|||mianować urzędnikiem|verbeamten
+AT|pumperlgesund|a|||zdrowy jak ryba|kerngesund
+AT|quarzhältig|a|||kwarc|Quarz
+AT|quecksilberhältig|a|||rtęć|Quecksilber
+AT|ranggeln|v|||borykać się|ringen
+AT|raß|a|||surowy|streng
+AT|rebeln|v|||odszypułkować|abbeeren
+AT|rechen|v|||grabić|harken
+AT|rekommandieren|v|||list polecony|einschreiben
+AT|relevieren|v|||przytaczać|vorbringen
+AT|ruacheln|v|||pracować|hackeln
+AT|röhren|v|||płakać|weinen
+AT|röntgenisieren|v|||prześwietlać|röntgen
+AT|scheiben|v|||pchać|schieben
+AT|schulautonom|a|||szkoła|Schule
+AT|schulstageln|v|||wagarować|schwänzen
+AT|schulstangeln|v|||wagarować|schwänzen
+AT|seichen|v|||oddawać|urinieren
+AT|selchen|v|||wędzić|räuchern
+AT|skartieren|v|||wydalać|ausscheiden
+AT|sodala|o|||taki|so
+AT|sohin|o|||więc|also
+AT|spassig|a|||dowcipny|humorvoll
+AT|spondieren|v|||otrzymywać|erhalten
+AT|stageln|v|||wagarować|schwänzen
+AT|stangeln|v|||wagarować|schwänzen
+AT|strampfen|v|||ubijać|stampfen
+AT|strawanzen|v|||wałęsać się|herumstreunen
+AT|sudern|v|||marudzić|nörgeln
+AT|tak|a|||aha|aha
+AT|trabig|a|||pospiesznie|eilig
+AT|transchieren|v|||obcinać|abschneiden
+AT|tschari|o|||fort|fort
+AT|tschentschen|v|||marudzić|nörgeln
+AT|vergebühren|v|||płacić|bezahlen
+AT|vidieren|v|||podpisywać|unterschreiben
+AT|Ärar|n|n|Ärare|fiskus|Fiskus
+AT|Überfuhr|n|f|Überfuhren|prom|Fähre
+AT|überkühlen|v|||stygnąć|abkühlen
+AT|überreißen|v|||rozumieć|begreifen
+AT-CH|Absenz|n|f|Absenzen|nieobecność|Abwesenheit
+AT-CH|Alpe|n|f|Alpen|Alpy|Alpen
+AT-CH|Aufdecker|n|m|Aufdecker|sygnalista|Whistleblower
+AT-CH|Bub|n|m|Buben|chłopak|Bursche
+AT-CH|Christbaumdekoration|n|f|Christbaumdekorationen|ozdoby choinkowe|Weihnachtsbaumdekoration
+AT-CH|Christbaumkugel|n|f|Christbaumkugeln|bombka|Weihnachtsbaumkugel
+AT-CH|Christbaumschmuck|n|m||ozdoby choinkowe|Weihnachtsbaumdekoration
+AT-CH|Corner|n|m||rzut rożny|Eckball
+AT-CH|Daheim|n|n||dom|Heim
+AT-CH|Degustation|n|f|Degustationen|próba|Probe
+AT-CH|Eigengoal|n|n|Eigengoals|bramka samobójcza|Eigentor
+AT-CH|Geiß|n|f|Geißen|koza|Ziege
+AT-CH|Geißenmilch|n|f||mleko kozie|Ziegenmilch
+AT-CH|Geißmilch|n|f||mleko kozie|Ziegenmilch
+AT-CH|Geleise|n|n|Geleise|tor|Gleis
+AT-CH|Gewand|n|n|Gewänder|ubranie|Bekleidung
+AT-CH|Goalgetter|n|m|Goalgetter|strzelec|Torjäger
+AT-CH|Grödner|a|||pochodzić|stammen
+AT-CH|Hafner|n|m|Hafner|zdun|Ofensetzer
+AT-CH|Hochzeiter|n|m|Hochzeiter|pan młody|Bräutigam
+AT-CH|Hochzeiterin|n|f|Hochzeiterinnen|panna młoda|Braut
+AT-CH|Häfner|n|m|Häfner|zdun|Ofensetzer
+AT-CH|Jahrgänger|n|m|Jahrgänger|regionalny|regional
+AT-CH|Jahrgängerin|n|f|Jahrgängerinnen|regionalny|regional
+AT-CH|Jänner|n|m|Jänner|styczeń|Januar
+AT-CH|Kleiderkasten|n|m||szafa|Kleiderschrank
+AT-CH|Kundmachung|n|f|Kundmachungen|publikacja|Veröffentlichung
+AT-CH|Landhockey|n|n||hokej na trawie|Feldhockey
+AT-CH|Lehrbub|n|m|Lehrbuben|uczeń|Auszubildender
+AT-CH|Mahd|n|f|Mahden|szwajcarski|schweizerisch
+AT-CH|Matur|n|f|Maturen|matura|Matura
+AT-CH|Matura|n|f|Maturen|matura|Abitur
+AT-CH|Metzger|n|m|Metzger|rzeźnik|Fleischer
+AT-CH|Mietzins|n|m|Mietzinse|najem|Miete
+AT-CH|Orange|n|f|Orangen|pomarańcza|Apfelsine
+AT-CH|Pannendreieck|n|n|Pannendreiecke|trójkąt ostrzegawczy|Warndreieck
+AT-CH|Pannenstreifen|n|m|Pannenstreifen|pobocze|Seitenstreifen
+AT-CH|Penalty|n|m|Penaltys|rzut karny|Elfer
+AT-CH|Rindsbraten|n|m|Rindsbraten|pieczeń wołowa|Rinderbraten
+AT-CH|Runkel|n|f|Runkeln|burak|Rübe
+AT-CH|Saisonier|n|m|Saisoniers|zajęty|beschäftigt
+AT-CH|Salär|n|n|Saläre|dochód|Einkommen
+AT-CH|Samstag|n|m|Samstage|sobota|Sonnabend
+AT-CH|Socken|n|m|Socken|skarpeta|Socke
+AT-CH|Spital|n|n|Spitäler|szpital|Hospital
+AT-CH|Taxichauffeur|n|m|Taxichauffeure|taksówkarz|Taxifahrer
+AT-CH|Tiefkühler|n|m|Tiefkühler|zamrażarka|Gefrierschrank
+AT-CH|Trottoir|n|n||ścieżka|Fußweg
+AT-CH|Trottoirfläche|n|f|Trottoirflächen|chodnik|Bürgersteig
+AT-CH|Tütschauto|n|n|Tütschautos|autodrom|Autoskooter
+AT-CH|Umfahrungsstraße|n|f|Umfahrungsstraßen|objazd|Umfahrung
+AT-CH|Wasenmeister|n|m|Wasenmeister|hycel|Abdecker
+AT-CH|Wehrmann|n|m||wojownik|Krieger
+AT-CH|Zieger|n|m|Zieger|koza|Ziege
+AT-CH|Zyklame|n|f|Zyklamen|sposób|Art
+AT-CH|abwechslungsweise|o|||na zmianę|abwechselnd
+AT-CH|affichieren|v|||przykleić|ankleben
+AT-CH|alleinstehen|v|||krewny|Verwandte
+AT-CH|aper|a|||bezśnieżny|schneefrei
+AT-CH|beelenden|v|||współczucie|Mitleid
+AT-CH|bähen|v|||beczeć|blöken
+AT-CH|daheim|o|||w domu|zuhause
+AT-CH|fernschauen|v|||oglądać|fernsehen
+AT-CH|fischeln|v|||czuć|riechen
+AT-CH|handyfonieren|v|||telefonować|telefonieren
+AT-CH|heimzu|o|||dom|heim
+AT-CH|herzig|a|||słodki|süß
+AT-CH|heurig|a|||tegoroczny|diesjährig
+AT-CH|innert|o|||w obrębie|innerhalb
+AT-CH|kollaudieren|v|||chudnąć|abnehmen
+AT-CH|kopfvoran|o|||na głowę|kopfüber
+AT-CH|köpfeln|v|||ścinać|köpfen
+AT-CH|lupfen|v|||podnieść|heben
+AT-CH|nachschauen|v|||sprawdzić|nachgucken
+AT-CH|nachtessen|v|||kolacja|abendessen
+AT-CH|obgenannt|a|||powyższe|obig
+AT-CH|punkto|o|||dotyczący|bezüglich
+AT-CH|retour|o|||z powrotem|zurück
+AT-CH|schubladisieren|v|||odkładać coś do akt|ad acta legen
+AT-CH|trotz|o|||bez względu na|ungeachtet
+AT-CH|untertags|o|||w ciągu dnia|tagsüber
+AT-CH|wegzählen|v|||wyliczać|abrechnen
+AT-CH|weiters|o|||również|auch
+AT-CH|wie auf Nadeln sitzen|o|||ciekawy|gespannt
+AT-CH|zusammenräumen|v|||sprzątać|aufräumen
+AT-CH|zuschauen|v|||przyglądać się|zusehen
+AT-ugs|Badewaschel|n|m|Badewaschel|ratownik|Bademeister
+AT-ugs|Beidl|n|m||worek|Sack
+AT-ugs|Brandleger|n|m|Brandleger|podpalacz|Brandstifter
+AT-ugs|Brandlegerin|n|f|Brandlegerinnen|podpalaczka|Brandstifterin
+AT-ugs|Dachtel|n|f|Dachteln|policzek|Ohrfeige
+AT-ugs|Dippel|n|m|Dippel|opuchlizna|Anschwellung
+AT-ugs|Eichkatzerl|n|n|Eichkatzerl|wiewiórka|Eichhörnchen
+AT-ugs|Eichkatzl|n|n|Eichkatzl|wiewiórka|Eichhörnchen
+AT-ugs|Ergetag|n|m|Ergetage|wtorek|Dienstag
+AT-ugs|Falott|n|m|Falotten|oszust|Gauner
+AT-ugs|Falottin|n|f|Falottinnen|oszustka|Betrügerin
+AT-ugs|Fetzenlaberl|n|n|Fetzenlaberln|piłka nożna|Fußball
+AT-ugs|Flaxe|n|f|Flaxen|ścięgno|Sehne
+AT-ugs|Freunderlwirtschaft|n|f||zajęcie|Besetzung
+AT-ugs|Ganauser|n|m|Ganauser|gąsior|Gänserich
+AT-ugs|Gatsch|n|m|Gatsche|brud|Dreck
+AT-ugs|Gewurl|n|n||ciżba|Gewimmel
+AT-ugs|Gfrett|n|n||złość|Ärger
+AT-ugs|Grantscherben|n|m|Grantscherben|ponurak|Griesgram
+AT-ugs|Grantscherm|n|m|Grantscherm|ponurak|Griesgram
+AT-ugs|Groikerl|n|n|Groikerln|sen|Schlaf
+AT-ugs|Gschaftl|n|n|Gschaftln|nieważny|belanglos
+AT-ugs|Gschisti-gschasti|n|n||zamieszki|Aufruhr
+AT-ugs|Gschrapp|n|m|Gschrappen|dziecko|Kind
+AT-ugs|Gsturi|n||Gsturi|warunki|Umstände
+AT-ugs|Haxen|n|m|Haxen|noga|Bein
+AT-ugs|Haxl|n|n|Haxln|golonka|Hachse
+AT-ugs|Huscher|n|m|Huscher|kołatka|Klopfer
+AT-ugs|Jaukerl|n|n|Jaukerln|iniekcja|Injektion
+AT-ugs|Kapazunder|n|m|Kapazunder|pojemność|Kapazität
+AT-ugs|Krot|n|f|Kroten|ropucha|Kröte
+AT-ugs|Lackerl|n|n||kałuża|Lache
+AT-ugs|Liebe und Grießschmarren|o|||zadowolenie|Zufriedenheit
+AT-ugs|Marie|n|f||forsa|Knete
+AT-ugs|Maschekseite|n|f|Maschekseiten|odwrotna strona|Rückseite
+AT-ugs|Maschikseite|n|f|Maschikseiten|z tyłu|hinten
+AT-ugs|Mischkulanz|n|f|Mischkulanzen|chaos|Durcheinander
+AT-ugs|Momenterl|n|||moment|Augenblick
+AT-ugs|Nerverl|n|n||kłębek nerwów|Nervenbündel
+AT-ugs|Parkpickerl|n|n||nalepka|Aufkleber
+AT-ugs|Pecker|n|m|Pecker|mały|kleiner
+AT-ugs|Peckerl|n|n||tatuaż|Tätowierung
+AT-ugs|Puffen|n|f|Puffen|broń palna|Schusswaffe
+AT-ugs|Pusteblume|n|f|Pusteblumen|bawarski|bairisch
+AT-ugs|Quiqui|n|m|Quiquis|kostucha|Sensenmann
+AT-ugs|Rauschkugel|n|f|Rauschkugeln|pijany|Betrunkener
+AT-ugs|Sacktuch|n|n|Sacktücher|chusteczka|Taschentuch
+AT-ugs|Schani|n|m|Schanis|sługa|Diener
+AT-ugs|Schlagerl|n|n||udar mózgu|Schlaganfall
+AT-ugs|Schlapfen|n|m|Schlapfen|kapeć|Pantoffel
+AT-ugs|Schmafu|n|m||brednia|Unsinn
+AT-ugs|Schnackerl|n|n|Schnackerln|czkawka|Schluckauf
+AT-ugs|Schwabo|n|m|Schwabos|Austriak|Österreicher
+AT-ugs|Schädelweh|n|n||ból głowy|Kopfschmerz
+AT-ugs|Seicherl|n|n||tchórz|Feigling
+AT-ugs|Spompanadeln|n||Spompanadeln|figiel|Faxen
+AT-ugs|Spuckerl|n|n||silnik|Motor
+AT-ugs|Strankerl|n|n||fasola|Bohne
+AT-ugs|Taxlerin|n|f|Taxlerinnen|taksówkarka|Taxifahrerin
+AT-ugs|Transdanubien|n|n||Floridsdorf|Floridsdorf
+AT-ugs|Trauminet|n|m||tchórz|Angsthase
+AT-ugs|Vollkoffer|n|m|Vollkoffer|idiota|Blödmann
+AT-ugs|Wappler|n|m|Wappler|walizka|Koffer
+AT-ugs|Weiberl|n|n||pani|Frau
+AT-ugs|Werkel|n|n||katarynka|Drehorgel
+AT-ugs|Wunderwuzi|n|m|Wunderwuzis|zdolność|Fähigkeit
+AT-ugs|Wuzeltisch|n|m|Wuzeltische|piłkarzyki|Kicker
+AT-ugs|Zumpf|n|m|Zumpfen|członek|Glied
+AT-ugs|Zwiderwurzen|n|f|Zwiderwurzen|ponurak|Griesgram
+AT-ugs|abcashen|v|||inkasować|abkassieren
+AT-ugs|aufhussen|v|||agitować|agitieren
+AT-ugs|aufpudeln|v|||podać|angeben
+AT-ugs|ausfratscheln|v|||ciągnąć za język|ausfragen
+AT-ugs|ausschnapsen|v|||gasić|ausmachen
+AT-ugs|ausstallieren|v|||mieć pretensje|bemängeln
+AT-ugs|ballestern|v|||potoczny|umgangssprachlich
+AT-ugs|behirnen|v|||rozumieć|begreifen
+AT-ugs|bissel|o|||trochę|bisschen
+AT-ugs|bisserl|o|||trochę|bisschen
+AT-ugs|blad|a|||korpulentny|beleibt
+AT-ugs|busseln|v|||całować się|knutschen
+AT-ugs|bussen|v|||powitanie|Begrüßung
+AT-ugs|dalken|v|||marudzić|labern
+AT-ugs|damisch|a|||przygłupi|dämlich
+AT-ugs|derisch|a|||głuchy|taub
+AT-ugs|derstessen|v|||potknąć się|stolpern
+AT-ugs|drausbringen|v|||koncept|Konzept
+AT-ugs|eh|o|||i tak|ohnehin
+AT-ugs|eina|o|||au|au
+AT-ugs|einmargerieren|v|||zapomnieć|vergessen
+AT-ugs|fadisieren|v|||nudzić|langweilen
+AT-ugs|faschen|v|||bandażować|bandagieren
+AT-ugs|fesch|a|||atrakcyjny|attraktiv
+AT-ugs|fladern|v|||kraść|stehlen
+AT-ugs|flauchen|v|||kraść|stehlen
+AT-ugs|gstopft|a|||nadziany|betucht
+AT-ugs|hackeln|v|||pracować|arbeiten
+AT-ugs|hackenstad|a|||bezrobotny|arbeitslos
+AT-ugs|hacknstad|a|||bezrobotny|arbeitslos
+AT-ugs|hockenstad|a|||bezrobotny|arbeitslos
+AT-ugs|hocknstad|a|||bezrobotny|arbeitslos
+AT-ugs|hudeln|v|||partaczyć|pfuschen
+AT-ugs|häkerln|o|||drażnić|necken
+AT-ugs|karnifeln|v|||dręczyć|piesacken
+AT-ugs|klieben|v|||rozszczepiać|spalten
+AT-ugs|kudern|v|||śmiać się|lachen
+AT-ugs|leiwand|a|||super|cool
+AT-ugs|lusen|v|||podsłuchiwać|horchen
+AT-ugs|matschkern|v|||marudzić|maulen
+AT-ugs|motschkern|v|||marudzić|maulen
+AT-ugs|nackert|a|||nosić|tragen
+AT-ugs|nullkommajosef|a|||zero|null
+AT-ugs|pampfen|v|||wcinać|mampfen
+AT-ugs|rittern|v|||walczyć|kämpfen
+AT-ugs|schmafu|a|||paskudny|fies
+AT-ugs|schmähstad|a|||niemy|sprachlos
+AT-ugs|schätzomativ|a|||w przybliżeniu|ungefähr
+AT-ugs|sich einen feuchten Kehricht um etwas scheren|o|||przestrzegać|beachten
+AT-ugs|spinnert|a|||osobliwy|absonderlich
+AT-ugs|stampern|v|||przepędzić|verjagen
+AT-ugs|tschicken|v|||dymić|qualmen
+AT-ugs|unter der Tuchent|o|||tajny|geheim
+AT-ugs|vernadern|v|||kablować|verpetzen
+AT-ugs|verzahren|v|||uprowadzać|verschleppen
+AT-ugs|waschelnass|a|||mokry|nass
+AT-ugs|watschen|v|||trzasnąć|knallen
+AT-ugs|wegstampern|v|||przepędzić|verjagen
+AT-ugs|wuziklein|a|||drobny|winzig
+AT-ugs|zerkriegen|v|||narzucać|überwerfen
+AT-ugs|zusammenschimpfen|v|||zbesztać|ausschimpfen
+AT-ugs|Öffi|n|n|Öffis|komunikacja publiczna|ÖPNV
+AT-ugs|überknöcheln|v|||reprezentować|vertreten
+CH|Aarestadt|n|f|Aarestädte|Berno|Bern
+CH|Abdankungsgottesdienst|n|m|Abdankungsgottesdienste|abdykacja|Abdankung
+CH|Abdankungshalle|n|f|Abdankungshallen|dom pogrzebowy|Aussegnungshalle
+CH|Ablad|n|m||rozładowywać|Abladen
+CH|Abwasch|n|m|Abwäsche|zmywać|Abwaschen
+CH|Advokaturbüro|n|n|Advokaturbüros|adwokatura|Advokatur
+CH|Alet|n|m|Alete|kleń|Döbel
+CH|Altersasyl|n|n|Altersasyle|dom starców|Altenheim
+CH|Altjahrsabend|n|m|Altjahrsabende|sylwester|Silvester
+CH|Are|n|f|Aren|metr kwadratowy|Quadratmeter
+CH|Ausschaffung|n|f|Ausschaffungen|deportacja|Abschiebung
+CH|BFH|n|||berneńczyk|Berner
+CH|Badekleid|n|n|Badekleider|rzadko|selten
+CH|Badi|n|f||kąpiel|Bad
+CH|Badkleid|n|n|Badkleider|rzadko|selten
+CH|Badzimmer|n|n|Badzimmer|wanna|Badewanne
+CH|Berggänger|n|m|Berggänger|alpinista|Bergsteiger
+CH|Bettstatt|n|f|Bettstätten|łóżko|Bettstelle
+CH|Bierteller|n|m|Bierteller|podkładka pod piwo|Bierdeckel
+CH|Bijou|n|||klejnot|Kleinod
+CH|Bijouterie|n|f|Bijouterien|jubiler|Juwelier
+CH|Bijoutier|n|m|Bijoutiers|jubiler|Juwelier
+CH|Blache|n|f|Blachen|plandeka|Plane
+CH|Blust|n|m||roślina|Pflanze
+CH|Bostitch|n|m|Bostitche|małpka|Klammeraffe
+CH|Breme|n|f|Bremen|hamulec|Bremse
+CH|Bähnler|n|m|Bähnler|kolejarz|Eisenbahner
+CH|Bänkler|n|m|Bänkler|bankier|Banker
+CH|Bébé|n|n|Bébés|niemowlę|Baby
+CH|Béret|n|n|Bérets|beret|Barett
+CH|Bündner|a|||gryzoński|Graubündner
+CH|Cervelat|n||Cervelats|cegła|Schwarte
+CH|Cheminée|n|n|Cheminées|piec|Kamin
+CH|Chlausjagen|n|n||ciągnąć|ziehen
+CH|Cisjordanien|n|n||administracja|Verwaltung
+CH|Coiffeur|n|m|Coiffeure|fryzjer|Friseur
+CH|Cornerball|n|m|Cornerbälle|rzut rożny|Eckball
+CH|Couvert|n|n|Couverts|koperta|Briefumschlag
+CH|Doppelbürger|n|m|Doppelbürger|oficjalny|amtlich
+CH|Drucke|n|f|Drucken|pudło|Schachtel
+CH|Duvet|n|n|Duvets|pierzyna|Federbett
+CH|Dörrbohne|n|f|Dörrbohnen|fasola|Bohne
+CH|Eiger|n|m||Alpy|Alpen
+CH|Erstklasswagen|n|m|Erstklasswagen|zaoferować|bieten
+CH|Final|n||Finals|finał|Finale
+CH|Flädlisuppe|n|f|Flädlisuppen|zupa naleśnikowa|Frittatensuppe
+CH|Fötzel|n|m|Fötzel|łobuz|Halunke
+CH|Füdlibürger|n|m|Füdlibürger|drobnomieszczanin|Spießer
+CH|Führerausweis|n|m|Führerausweise|prawo jazdy|Fahrerlaubnis
+CH|Gamelle|n|f|Gamellen|naczynie|Geschirr
+CH|Gant|n|f|Ganten|przetarg|Versteigerung
+CH|Gebresten|n|n|Gebresten|kalectwo|Gebrechen
+CH|Glace|n|f|Glacen|lody|Speiseeis
+CH|Gof|n|m|Gofen|skóra|Balg
+CH|Götti|n|m||ojciec chrzestny|Pate
+CH|Hacke|n|f|Hacken|motyka|Haue
+CH|Hahnenwasser|n|n||woda wodociągowa|Leitungswasser
+CH|Handorgel|n|f|Handorgeln|akordeon|Akkordeon
+CH|Hans was Heiri|o|||nieważny|belanglos
+CH|Harass|n|m|Harasse|wachlarz|Fächer
+CH|Hektare|n|f|Hektaren|metr kwadratowy|Quadratmeter
+CH|Heli|n|m|Helis|śmigłowiec|Helikopter
+CH|Hochtracht|n|f|Hochtrachten|rybołówstwo|Fischfang
+CH|Hosenlupf|n|m|Hosenlupfe|wahanie|Schwingen
+CH|Hündeler|n|m|Hündeler|pan|Herrchen
+CH|Hündelerin|n|f|Hündelerinnen|pani|Frauchen
+CH|Identitätskarte|n|f|Identitätskarten|dowód osobisty|Personalausweis
+CH|Jahresaufenthalter|n|m|Jahresaufenthalter|zezwolenie na pobyt|Aufenthaltserlaubnis
+CH|Jahresaufenthalterin|n|f|Jahresaufenthalterinnen|zezwolenie na pobyt|Aufenthaltserlaubnis
+CH|Kantonnement|n|n||garnizon|Garnison
+CH|Kantonsarzt|n|m|Kantonsärzte|higiena|Gesundheitspflege
+CH|Kantonsärztin|n|f|Kantonsärztinnen|odpowiedzialny|zuständig
+CH|Klassenchef|n|m|Klassenchefs|gospodarz klasy|Klassensprecher
+CH|Klausjagen|n|n||ciągnąć|ziehen
+CH|Konfibrot|n|n|Konfibrote|chleb z marmoladą|Marmeladenbrot
+CH|Kreisschreiben|n|n|Kreisschreiben|cyrkulacja|Umlauf
+CH|Leermond|n|m|Leermonde|nów|Neumond
+CH|Lehrknabe|n|m|Lehrknaben|uczeń|Auszubildender
+CH|Lehrtochter|n|f|Lehrtöchter|uczeń|Auszubildende
+CH|Lichtsignalanlage|n|f|Lichtsignalanlagen|światła|Ampel
+CH|Linge|n|f||pranie|Wäsche
+CH|Löli|n|m||ofiara losu|Tölpel
+CH|Mailänderli|n|n||ciasto kruche|Mürbeteig
+CH|Mausmatte|n|f|Mausmatten|podkładka pod mysz|Mauspad
+CH|Morgenessen|n|n|Morgenessen|śniadanie|Frühstück
+CH|Münz|n|n||drobne|Kleingeld
+CH|Narrenbein|n|n|Narrenbeine|rzadko|selten
+CH|Nastuch|n|n|Nastücher|chusteczka higieniczna|Sacktuch
+CH|Natel|n|n|Natels|komórka|Handy
+CH|Naue|n|f|Nauen|prom|Fährschiff
+CH|Obligatorium|n|n|Obligatorien|obowiązek|Pflicht
+CH|Parkingmeter|n|m|Parkingmeter|parkometr|Parkuhr
+CH|Pedalo|n|n|Pedalos|rower wodny|Tretboot
+CH|Peterli|n|n||naukowy|wissenschaftlich
+CH|Putschauto|n|n|Putschautos|autodrom|Autoskooter
+CH|Putschautobahn|n|f|Putschautobahnen|Luksemburg|Luxemburg
+CH|Putschiauto|n|n|Putschiautos|autodrom|Autoskooter
+CH|Putschiautobahn|n|f|Putschiautobahnen|Luksemburg|Luxemburg
+CH|Reservation|n|f|Reservationen|rezerwacja|Reservierung
+CH|Restaurateur|n|m|Restaurateure|karczmarz|Gastwirt
+CH|Riegelhaus|n|n|Riegelhäuser|szwajcarski|schweizerisch
+CH|Robotbild|n|n|Robotbilder|portret pamięciowy|Phantombild
+CH|Rösti|n|f|Rösti|placek ziemniaczany|Kartoffelpuffer
+CH|Sackmesser|n|n|Sackmesser|scyzoryk|Taschenmesser
+CH|Samichlaustag|n|m|Samichlaustage|Mikołaj|Nikolaus
+CH|Samichläusli|n|n|Samichläusli|Święty Mikołaj|Samichlaus
+CH|Schleck|n|m|Schlecke|delikatesy|Delikatesse
+CH|Schmutzli|n|m|Schmutzli|przestraszyć|erschrecken
+CH|Schnauf|n|m|Schnaufe|oddech|Atemzug
+CH|Schnauz|n|m|Schnäuze|wąsy|Schnurrbart
+CH|Schuhbändel|n||Schuhbändel|sznurowadło|Schnürsenkel
+CH|Schulthek|n|m||tornister|Schulranzen
+CH|Schweizerbürger|n|m|Schweizerbürger|Szwajcar|Schweizer
+CH|Schwingbesen|n|m|Schwingbesen|trzepaczka|Schneebesen
+CH|Schwinget|n|m|Schwingete|wahanie|Schwingen
+CH|Schwumm|n|m||pływanie|Schwimmen
+CH|Seegfrörni|n|f|Seegfrörnen|jezioro|See
+CH|Silvesterklaus|n|m|Silvesterkläuse|kalendarz|Kalender
+CH|Spitex|n|f||domowy|häuslich
+CH|Stabelle|n|f|Stabellen|paź królowej|Schwalbenschwanz
+CH|Storen|n|m|Storen|żaluzja|Jalousie
+CH|Ständemehr|n|n||Kanton|Kanton
+CH|Sukkurs|n|m|Sukkurse|pomoc|Beistand
+CH|Tannzapfen|n|m|Tannzapfen|szyszka|Zapfen
+CH|Telefonkabine|n|f|Telefonkabinen|budka telefoniczna|Telefonzelle
+CH|Trottinett|n|n|Trottinette|hulajnoga|Tretroller
+CH|Töff|n|||motocykl|Motorrad
+CH|Töggelikasten|n|m||piłkarzyki|Kicker
+CH|Ufzgi|n|f||praca domowa|Hausaufgabe
+CH|Unterbruch|n|m|Unterbrüche|przerwa|Unterbrechung
+CH|Velo|n|n|Velos|rower|Fahrrad
+CH|Velotasche|n|f|Velotaschen|sakwa|Fahrradtasche
+CH|Verkommnis|n|n|Verkommnisse|umowa|Vertrag
+CH|Veston|n||Vestons|marynarka|Jackett
+CH|Voressen|n|n|Voressen|ragoût|Ragout
+CH|Zapfen haben|o|||korek|korken
+CH|Zimbabwe|n|n||przestarzały|veraltet
+CH|Zivilstand|n|m|Zivilstände|stan cywilny|Familienstand
+CH|Zivilstandsamt|n|n|Zivilstandsämter|urząd stanu cywilnego|Standesamt
+CH|Zmittag|n|m|Zmittags|obiad|Mittagessen
+CH|Znacht|n|||kolacja|Abendbrot
+CH|Zwischenstunde|n|f|Zwischenstunden|okienko|Freistunde
+CH|Zyklamen|n|n|Zyklamen|sposób|Art
+CH|aufdatieren|v|||aktualizować|aktualisieren
+CH|aufstrecken|v|||pokazać|aufzeigen
+CH|ausmieten|v|||wynajmować|vermieten
+CH|auswallen|v|||rozwałkować|ausrollen
+CH|behändigen|v|||łapać|ergreifen
+CH|beigen|v|||pośredniczyć|schlichten
+CH|beineln|v|||dreptać|trippeln
+CH|bevogten|v|||wójt|Vogt
+CH|bräteln|v|||kulinaria|Kochkunst
+CH|christkatholisch|a|||starokatolicki|altkatholisch
+CH|dahinfallen|v|||zepsuć|ausfallen
+CH|degustieren|v|||kosztować|kosten
+CH|durchzogen|a|||średni|mittelmäßig
+CH|dünken|v|||wydawać się|scheinen
+CH|einlässlich|a|||szczegółowy|ausführlich
+CH|einwärmen|v|||rozgrzać|aufwärmen
+CH|erdauern|v|||opona|reifen
+CH|ertrügen|v|||zdobywać|erlangen
+CH|foutieren|v|||skakać na odległość|hinwegsetzen
+CH|gesamthaft|a|||cały|gesamt
+CH|gleichentags|o|||dzień|Tag
+CH|grillieren|v|||grillować|grillen
+CH|inskünftig|o|||przyszły|künftig
+CH|jeweilen|v|||po|jeweils
+CH|judihui|o|||aha|ah
+CH|korrektionieren|v|||naprawiać|ausbessern
+CH|luften|v|||wiać|wehen
+CH|milben|v|||kurz|Staub
+CH|minim|a|||minimum|minimal
+CH|oberkant|o|||powyżej|oberhalb
+CH|parkieren|v|||parkować|parken
+CH|placieren|v|||miejsce|Stelle
+CH|ring|a|||prosty|einfach
+CH|rüüdig|a|||parszywy|räudig
+CH|salarieren|v|||płacić|zahlen
+CH|schampar|o|||szczególny|außerordentlich
+CH|snöben|v|||prowadzić|betreiben
+CH|speditiv|a|||szybko|rasch
+CH|tschutten|v|||śruba|bolzen
+CH|unterkant|o|||poniżej|unterhalb
+CH|verknurren|v|||kara|Strafe
+CH|verstäten|v|||przymocować|befestigen
+CH|verwedeln|v|||oczywisty|offensichtlich
+CH|verwirrlich|a|||chaotyczny|chaotisch
+CH|verzeigen|v|||pokazywać|anzeigen
+CH|vorgängig|a|||poprzedni|vorherig
+CH|vorweihnächtlich|a|||typowy|typisch
+CH|wägen|v|||ważyć|wiegen
+CH|zensurieren|v|||oceniać|benoten
+CH|Äufnung|n|f|Äufnungen|fundacja|Stiftung
+CH|Ölstize|n|f|Ölstizen|oliwiarka|Ölkanne
+CH|örtern|v|||miejsce|Ort
+CH|überbinden|v|||przenosić|übertragen
+CH|überborden|v|||granica|Grenze
+CH-ugs|Beutelsuppe|n|f|Beutelsuppen|szwajcarski|schweizerisch
+CH-ugs|Blöffsack|n|m|Blöffsäcke|szpaner|Angeber
+CH-ugs|Büezer|n|m|Büezer|pracownik|Arbeiter
+CH-ugs|Bünzli|n|m||drobnomieszczanin|Spießer
+CH-ugs|Cüpli|n|n|Cüpli|szampan|Champagner
+CH-ugs|Feber|n|m|Feber|luty|Februar
+CH-ugs|Fülli|n|m||pióro|Feder
+CH-ugs|Giftler|n|m|Giftler|narkoman|Drogenabhängiger
+CH-ugs|Giftlerin|n|f|Giftlerinnen|narkoman|Drogenabhängige
+CH-ugs|Polizeier|n|m|Polizeier|policjant|Polizist
+CH-ugs|Päcklisuppe|n|f|Päcklisuppen|szwajcarski|schweizerisch
+CH-ugs|Pöstler|n|m|Pöstler|poczta|Post
+CH-ugs|Pöstlerin|n|f|Pöstlerinnen|poczta|Post
+CH-ugs|Radlweg|n|m|Radlwege|pas ruchu|Fahrstreifen
+CH-ugs|Schoggi|n|f||czekolada|Schokolade
+CH-ugs|Schoggihase|n|m|Schoggihasen|skrót|Kurzform
+CH-ugs|Spezi|n|m|Spezis|kompan|Kumpan
+CH-ugs|Witfrau|n|f|Witfrauen|wdowa|Witwe
+CH-ugs|Zoff|n|m||złość|Unmut
+CH-ugs|auteln|v|||samochód|Auto
+CH-ugs|nid|o|||poniżej|unterhalb
+CH-ugs|zapfig|a|||oziębły|eiskalt
+CH-ugs|Ösi|n|m|Ösis|Austriak|Österreicher
+CH-ugs|Ösiland|n|n||oficjalny|amtlich
+DE-ugs|ABC-Schütze|n|m|ABC-Schützen|rok szkolny|Schuljahr
+DE-ugs|Aasbande|n|f|Aasbanden|złośliwy|bösartig
+DE-ugs|Abc-Schütze|n|m|Abc-Schützen|abecadlarz|Abecedarier
+DE-ugs|Abnicker|n|m|Abnicker|potakiwacz|Jasager
+DE-ugs|Abo|n|n|Abos|abonament|Abonnement
+DE-ugs|Absacker|n|m|Absacker|alkoholowy|alkoholisch
+DE-ugs|Absteige|n|f|Absteigen|nocleg|Unterkunft
+DE-ugs|Absurdistan|n|n||panować|herrschen
+DE-ugs|Abzocker|n|m|Abzocker|zdrajca|Betrüger
+DE-ugs|Abzockerin|n|f|Abzockerinnen|oszustka|Betrügerin
+DE-ugs|Achtbeiner|n|m|Achtbeiner|pająk|Spinne
+DE-ugs|Actioner|n|m|Actioner|film akcji|Actionfilm
+DE-ugs|Adventsstern|n|m|Adventssterne|gwiazda herrnhucka|Herrnhuter Stern
+DE-ugs|Affentheater|n|n|Affentheater|młyn|Getue
+DE-ugs|Alkoholfahne|n|f|Alkoholfahnen|flaga|Fahne
+DE-ugs|Allerwerteste|n|m|Allerwertesten|tyłek|Hintern
+DE-ugs|Amigo|n|m|Amigos|prezent|Geschenk
+DE-ugs|Amiland|n|n||USA|USA
+DE-ugs|Amper|n|m|Amper|wiadro|Eimer
+DE-ugs|Anekdötchen|n|n|Anekdötchen|anegdota|Anekdote
+DE-ugs|Anmache|n|f|Anmachen|zainteresowanie|Interesse
+DE-ugs|Anziehsachen|n||Anziehsachen|ubranie|Kleidung
+DE-ugs|Apfelmännchen|n|n|Apfelmännchen|zbiór Mandelbrot|Mandelbrotmenge
+DE-ugs|Army|n|f||armia|Armee
+DE-ugs|Arsch|n|m|Ärsche|tyłek|Hintern
+DE-ugs|Arschficker|n|m|Arschficker|seks analny|Analverkehr
+DE-ugs|Arschklopfer|n|m|Arschklopfer|nauczyciel|Lehrer
+DE-ugs|Arschlosigkeit|n|f||bzdura|Quatsch
+DE-ugs|Ascher|n|m|Ascher|popielniczka|Aschenbecher
+DE-ugs|Asyldebatte|n|f|Asyldebatten|pościg|Verfolgung
+DE-ugs|Atomstopp|n|m|Atomstopps|energetyka jądrowa|Kernenergie
+DE-ugs|Aussieland|n|n||Australia|Australien
+DE-ugs|Azubi|n|m|Azubis|uczeń|Lehrling
+DE-ugs|Azubiene|n|f|Azubienen|uczeń|Auszubildende
+DE-ugs|Azubine|n|f|Azubinen|uczeń|Lehrling
+DE-ugs|Babbelas|n|m||kot|Kater
+DE-ugs|Babo|n|m|Babos|przywódca|Anführer
+DE-ugs|Balkonien|n|n||rozładowanie napięcia|Entspannung
+DE-ugs|Bammel|n|m||strach|Angst
+DE-ugs|Bananenfalte|n|f|Bananenfalten|udo|Oberschenkel
+DE-ugs|Bandsalat|n|m|Bandsalate|magnetofon kasetowy|Kassettenrekorder
+DE-ugs|Bankerl|n|n||ławeczka|Bänkchen
+DE-ugs|Bauchgefühl|n|n|Bauchgefühle|ocena|Einschätzung
+DE-ugs|Bauerntrampel|n||Bauerntrampel|zaściankowy|hinterwäldlerisch
+DE-ugs|Baulöwe|n|m|Baulöwen|sposób|Art und Weise
+DE-ugs|Bazille|n|f|Bazillen|bakcyl|Bazillus
+DE-ugs|Benehmen|n|n||sposób|Art
+DE-ugs|Bengel|n|m|Bengel|łobuz|Lausbub
+DE-ugs|Benimm|n|m||zachowanie|Benehmen
+DE-ugs|Betonkrebs|n|m||kwas krzemowy|Kieselsäure
+DE-ugs|Bettgeschichte|n|f|Bettgeschichten|przygoda|Abenteuer
+DE-ugs|Bierarsch|n|m|Bierärsche|dupa|Gesäß
+DE-ugs|Bierleiche|n|f|Bierleichen|pijany|Betrunkener
+DE-ugs|Bierwampe|n|f|Bierwampen|brzuszek piwny|Bierbauch
+DE-ugs|Biosprit|n|m|Biosprite|biopaliwo|Biokraftstoff
+DE-ugs|Blabla|n|n||gadanina|Geschwätz
+DE-ugs|Blage|n|f|Blagen|bachor|Gör
+DE-ugs|Blaugerber|n|m|Blaugerber|nauczyciel|Lehrer
+DE-ugs|Blauschwanz|n|m|Blauschwänze|nauczyciel|Lehrer
+DE-ugs|Blechkarawane|n|f|Blechkarawanen|rzeka samochodów|Blechlawine
+DE-ugs|Blinddarmentzündung|n|f|Blinddarmentzündungen|zapalenie wyrostka robaczkowego|Appendizitis
+DE-ugs|Blitzlichtgewitter|n|n|Blitzlichtgewitter|flesz|Blitzlicht
+DE-ugs|Blondchen|n|n|Blondchen|blondynka|Blonde
+DE-ugs|Blowjob|n|m|Blowjobs|dmuchać|Blasen
+DE-ugs|Blumenwiese|n|f|Blumenwiesen|rosnąć|wachsen
+DE-ugs|Blutvergiftung|n|f|Blutvergiftungen|krew|Blut
+DE-ugs|Board|n||Boards|deska|Brett
+DE-ugs|Bolle|n|f|Bollen|bulwa|Knolle
+DE-ugs|Bombengeschäft|n|n|Bombengeschäfte|lukratywny|lukrativ
+DE-ugs|Bonje|n|f|Bonjen|głowa|Kopf
+DE-ugs|Brummer|n|m|Brummer|plujka|Schmeißfliege
+DE-ugs|Brummi|n|m|Brummis|bąk|Brummer
+DE-ugs|Brötchengeber|n|m|Brötchengeber|pracodawca|Arbeitgeber
+DE-ugs|Buchladen|n|m|Buchläden|księgarnia|Buchhandlung
+DE-ugs|Buckel|n|m|Buckel|krzyż|Kreuz
+DE-ugs|Buddel|n|f|Buddeln|butelka|Flasche
+DE-ugs|Buddy|n|m|Buddys|przyjaciel|Freund
+DE-ugs|Bulldog|n|m|Bulldogs|holownik|Schlepper
+DE-ugs|Bullenschwein|n|n|Bullenschweine|policjant|Polizist
+DE-ugs|Bullerei|n|f||byk|Bulle
+DE-ugs|Bullshit|n|m||bzdura|Blödsinn
+DE-ugs|Bummelzug|n|m|Bummelzüge|stacja|Station
+DE-ugs|Bungert|n|m|Bungerte|arboretum|Baumgarten
+DE-ugs|Bushalte|n|f||przystanek autobusowy|Bushaltestelle
+DE-ugs|Butterfahrt|n|f|Butterfahrten|bezcłowy|zollfrei
+DE-ugs|Buxe|n|f|Buxen|spodnie|Hose
+DE-ugs|Bärenhunger|n|m||wilczy apetyt|Heißhunger
+DE-ugs|Börsl|n|n||portfel|Brieftasche
+DE-ugs|Büx|n|f|Büxen|spodnie|Hose
+DE-ugs|Carspotter|n|m|Carspotter|hobbystycznie|hobbymäßig
+DE-ugs|Chammer|n|m||służyć|dienen
+DE-ugs|Charmante|n|f|Charmanten|kochanka|Geliebte
+DE-ugs|Charmebolzen|n|m|Charmebolzen|absztyfikant|Charmeur
+DE-ugs|Check|n|m|Checks|sprawdzenie|Überprüfung
+DE-ugs|Chemo|n|f|Chemos|chemioterapia|Chemotherapie
+DE-ugs|Chinamann|n|m|Chinamänner|Chińczyk|Chinese
+DE-ugs|Chomez|n|m||żydowski|jüdisch
+DE-ugs|Christbaumdeko|n|f|Christbaumdekos|ozdoby choinkowe|Weihnachtsbaumdekoration
+DE-ugs|Clearasil-Testgelände|n|n|Clearasil-Testgelände|plugawy|derb
+DE-ugs|Connection|n|f|Connections|związek|Beziehung
+DE-ugs|Content-Mafia|n|f||neutralny|neutral
+DE-ugs|Cop|n|m|Cops|policjant|Polizist
+DE-ugs|Corona|n|n||koronawirus|Coronavirus
+DE-ugs|Corona-Sünder|n|m|Corona-Sünder|obowiązek noszenia maseczki|Maskenpflicht
+DE-ugs|Coronasünder|n|m|Coronasünder|obowiązek noszenia maseczki|Maskenpflicht
+DE-ugs|D-Zug-Tempo|n|n||jechać|fahren
+DE-ugs|Daddy|n|m|Daddys|ojciec|Vater
+DE-ugs|Dagga|n|n||konopie siewne|Cannabis
+DE-ugs|Dampfross|n|n||parowóz|Dampflokomotive
+DE-ugs|Datensalat|n|m|Datensalate|skupisko|Ansammlung
+DE-ugs|Deal|n|m|Deals|handel|Handel
+DE-ugs|Denkpause|n|f|Denkpausen|dać|geben
+DE-ugs|Designerbaby|n|n|Designerbabys|zarodek|Embryo
+DE-ugs|Dickfelligkeit|n|f||obojętność|Gleichgültigkeit
+DE-ugs|Diebsnest|n|n|Diebsnester|pobyt|Aufenthaltsort
+DE-ugs|Digger|n|m|Digger|dawny|Alter
+DE-ugs|Direx|n|m|Direxe|dyrektor|Direktor
+DE-ugs|Doc|n|m|Docs|lekarz|Arzt
+DE-ugs|Dokesplatscher|n|m|Dokesplatscher|nauczyciel|Lehrer
+DE-ugs|Doktor|n|m||lekarz|Arzt
+DE-ugs|Dokus|n|m|Dokusse|dupa|Gesäß
+DE-ugs|Donnerbalken|n|m|Donnerbalken|kibel|Klo
+DE-ugs|Dope|n|n|Dopes|materiał|Stoff
+DE-ugs|Dorfmatratze|n|f|Dorfmatratzen|materac|Matratze
+DE-ugs|Down Under|n|n||Australia|Australien
+DE-ugs|Drahtesel|n|m|Drahtesel|rower|Fahrrad
+DE-ugs|Drecksloch|n|n|Dreckslöcher|miasto|Stadt
+DE-ugs|Dreikäsehoch|n|m||bąk|Knirps
+DE-ugs|Drogendeal|n|m|Drogendeals|handel narkotykami|Drogenhandel
+DE-ugs|Drogenfahrt|n|f|Drogenfahrten|anestetyk|Betäubungsmittel
+DE-ugs|Dummi|n|m|Dummis|drogi|lieb
+DE-ugs|Dunkeldeutschland|n|n||NRD|DDR
+DE-ugs|Däumchen drehen|o|||odczuwać|empfinden
+DE-ugs|Dödel|n|m|Dödel|kretyn|Trottel
+DE-ugs|Dötz|n|m|Dötze|dach|Dach
+DE-ugs|Dünnbrettbohrer|n|m|Dünnbrettbohrer|osoba|Person
+DE-ugs|Dünnpfiff|n|m||biegunka|Durchfall
+DE-ugs|Dünnschiss|n|m||sraczka|Dünnpfiff
+DE-ugs|Edelschuppen|n|m|Edelschuppen|klub nocny|Nachtklub
+DE-ugs|Einfaltspinsel|n|m|Einfaltspinsel|głupiec|Dummkopf
+DE-ugs|Eiß|n|m|Eiße|absces|Abszess
+DE-ugs|Elefantengedächtnis|n|n|Elefantengedächtnisse|zauważyć|merken
+DE-ugs|Elefantenrennen|n|n|Elefantenrennen|przestarzały|überholt
+DE-ugs|Elefantenrunde|n|f|Elefantenrunden|uczestniczyć|teilnehmen
+DE-ugs|Elektrosmog|n|m||potencjalny|potenziell
+DE-ugs|Elfer|n|m|Elfer|numer|Nummer
+DE-ugs|Engelsgeduld|n|f||cierpliwość|Geduld
+DE-ugs|Erdbeerwoche|n|f|Erdbeerwochen|menstruacja|Menstruation
+DE-ugs|Erkenntnis|n|f|Erkenntnisse|wychodnia|Aufschluss
+DE-ugs|Erste-Hilfe-Kasten|n|m||apteczka pierwszej pomocy|Verbandkasten
+DE-ugs|Erzeugerfraktion|n|f|Erzeugerfraktionen|rodzice|Eltern
+DE-ugs|Eumel|n|m|Eumel|typ|Typ
+DE-ugs|Ewigkeit|n|f|Ewigkeiten|czas trwania|Dauer
+DE-ugs|Fake|n|m|Fakes|fałszerstwo|Fälschung
+DE-ugs|Fantastillion|n|f|Fantastillionen|mnóstwo|Unmenge
+DE-ugs|Faustcheck|n|m|Faustchecks|żółwik|Faustgruß
+DE-ugs|Feger|n|m|Feger|ancymon|Frechdachs
+DE-ugs|Fettkloß|n|m|Fettklöße|opasły|übergewichtig
+DE-ugs|Feuerteufel|n|m|Feuerteufel|piroman|Pyromane
+DE-ugs|Feuerwehrauto|n|n|Feuerwehrautos|drabina pożarnicza|Drehleiter
+DE-ugs|Fichtenmoped|n|n|Fichtenmopeds|piła łańcuchowa|Kettensäge
+DE-ugs|Ficker|n|m|Ficker|seks|Geschlechtsverkehr
+DE-ugs|Filetgrundstück|n|n|Filetgrundstücke|ekskluzywny|exklusiv
+DE-ugs|Filmriss|n|m|Filmrisse|roztargnienie|Geistesabwesenheit
+DE-ugs|Fischbude|n|f|Fischbuden|ryba|Fisch
+DE-ugs|Fixigkeit|n|f|Fixigkeiten|bystrość|Schnelligkeit
+DE-ugs|Flaps|n|m|Flapse|cep|Flegel
+DE-ugs|Flat|n|f|Flats|abonament bez limitu|Flatrate
+DE-ugs|Flausen im Kopf haben|o|||dziecko|Kind
+DE-ugs|Flitzer|n|m|Flitzer|pocisk|Geschoss
+DE-ugs|Floriansjünger|n|m|Floriansjünger|strażak|Feuerwehrmann
+DE-ugs|Flugzeugfriedhof|n|m|Flugzeugfriedhöfe|czekać|warten
+DE-ugs|Flunken|n|m|Flunken|skrzydło|Flügel
+DE-ugs|Fluppe|n|f|Fluppen|fajka|Kippe
+DE-ugs|Flüsterstollen|n|m|Flüsterstollen|niemiecka strucla bożonarodzeniowa|Christstollen
+DE-ugs|Frauensperson|n|f|Frauenspersonen|pani|Frau
+DE-ugs|Frauenzimmer|n|n|Frauenzimmer|baba|Weib
+DE-ugs|Fressflash|n|m|Fressflashs|marihuana|Marihuana
+DE-ugs|Frust|n|m||frustracja|Frustration
+DE-ugs|Fräulein|n|n||dziewica|Maid
+DE-ugs|Früchtchen|n|n|Früchtchen|chłopczyk|Bengel
+DE-ugs|Furz|n|m|Fürze|bąk|Pups
+DE-ugs|Furzen|n|n||puścić bąka|Pupsen
+DE-ugs|Furzerei|n|f|Furzereien|pierdzieć|Furzen
+DE-ugs|Furzmolle|n|f|Furzmollen|łóżko|Bett
+DE-ugs|Furzmulde|n|f|Furzmulden|łóżko|Bett
+DE-ugs|Fusel|n|m|Fusel|trunek|Suff
+DE-ugs|Fünfer|n|m|Fünfer|numer|Nummer
+DE-ugs|Galgenvogel|n|m|Galgenvögel|nicpoń|Taugenichts
+DE-ugs|Gangbang|n|m|Gangbangs|seks grupowy|Gruppensex
+DE-ugs|Ganja|n|n||konopie siewne|Cannabis
+DE-ugs|Gardinenpredigt|n|f|Gardinenpredigten|reprymenda|Standpauke
+DE-ugs|Gassi|n|||pęcherz|Blase
+DE-ugs|Gatterich|n|m|Gatteriche|mąż|Ehegatte
+DE-ugs|Geduldfaden|n|m|Geduldfäden|niecierpliwość|Ungeduld
+DE-ugs|Geduldsfaden|n|m|Geduldsfäden|niecierpliwość|Ungeduld
+DE-ugs|Gedöns|n|n||afektacja|Affektiertheit
+DE-ugs|Gefasel|n|n||gadanina|Geschwätz
+DE-ugs|Gehirnschmalz|n|n||rozum|Verstand
+DE-ugs|Geisteskrankheit|n|f|Geisteskrankheiten|choroba psychiczna|Geistesstörung
+DE-ugs|Gelaber|n|n||nieprzemyślany|unüberlegt
+DE-ugs|Gelber|n|m||Azjata|Asiat
+DE-ugs|Geldbörsl|n|n||portfel|Brieftasche
+DE-ugs|Gepiepe|n|n||pisk|Piepen
+DE-ugs|Gernegroß|n|m|Gernegroße|szpaner|Angeber
+DE-ugs|Gesabbel|n|n||gadanina|Gefasel
+DE-ugs|Geschieße|n|n||strzelanina|Schießerei
+DE-ugs|Geschiss|n|n||znosić|Aufheben
+DE-ugs|Geschwafel|n|n||gadanina|Gefasel
+DE-ugs|Geschwurbel|n|n||reklama|Werbung
+DE-ugs|Gesellschaftslöwe|n|m|Gesellschaftslöwen|lew salonowy|Salonlöwe
+DE-ugs|Gesichtserker|n|m|Gesichtserker|nos|Nase
+DE-ugs|Getto-Faust|n|f|Getto-Fäuste|naciskać na siebie|gegeneinanderdrücken
+DE-ugs|Gettofaust|n|f|Gettofäuste|naciskać na siebie|gegeneinanderdrücken
+DE-ugs|Gewese|n|n|Gewese|powstanie|Aufstand
+DE-ugs|Gewiegtheit|n|f|Gewiegtheiten|zręcznie|geschickt
+DE-ugs|Gewäsch|n|n||gadanina|Gefasel
+DE-ugs|Ghanese|n|m|Ghanesen|Ghańczyk|Ghanaer
+DE-ugs|Ghetto-Faust|n|f|Ghetto-Fäuste|naciskać na siebie|gegeneinanderdrücken
+DE-ugs|Ghettofaust|n|f|Ghettofäuste|żółwik|Faustgruß
+DE-ugs|Gichttablette|n|f|Gichttabletten|substancja czynna|Wirkstoff
+DE-ugs|Glotze|n|f|Glotzen|telewizor|Fernsehapparat
+DE-ugs|Glumpert|n|n||rzeczy|Kram
+DE-ugs|Glückskäfer|n|m|Glückskäfer|naukowy|wissenschaftlich
+DE-ugs|Glückspilz|n|m|Glückspilze|dziecko szczęścia|Glückskind
+DE-ugs|Glühwürmchen|n|n|Glühwürmchen|świetlik|Leuchtkäfer
+DE-ugs|Gosche|n|f|Goschen|usta|Mund
+DE-ugs|Graffiti|n|n|Graffitis|graffiti|Graffito
+DE-ugs|Griff ins Klo|o|||niepowodzenie|Fehlschlag
+DE-ugs|Großkotz|n|m|Großkotze|szpaner|Angeber
+DE-ugs|Grütze im Kopf haben|o|||mieć głowę na karku|ein heller Kopf sein
+DE-ugs|Gschaftlhuber|n|m|Gschaftlhuber|snob|Wichtigtuer
+DE-ugs|Gschamsterer|n|m|Gschamsterer|przyjaciel|Freund
+DE-ugs|Gschwerl|n|n||ceniony|geschätzt
+DE-ugs|Gulaschkanone|n|f|Gulaschkanonen|kuchnia polowa|Feldküche
+DE-ugs|Gummer|n|f|Gummern|ogórek|Gurke
+DE-ugs|Gurkenspiel|n|n|Gurkenspiele|grać|spielen
+DE-ugs|Gönnjamin|n|m|Gönnjamins|luksus|Luxus
+DE-ugs|Göttergatte|n|m|Göttergatten|mąż|Ehegatte
+DE-ugs|Göttergattin|n|f|Göttergattinnen|żona|Ehefrau
+DE-ugs|Güsel|n|m|Güsel|śmieci|Müll
+DE-ugs|Hack|n|n||mięso mielone|Hackfleisch
+DE-ugs|Hafermotor|n|m||koń|Pferd
+DE-ugs|Halligalli|n|n|Halligalli|spektakl|Spektakel
+DE-ugs|Halsweh|n|n||ból gardła|Halsschmerz
+DE-ugs|Hammergruppe|n|f|Hammergruppen|grupa śmierci|Todesgruppe
+DE-ugs|Hand aufs Herz|o|||szczery|ehrlich
+DE-ugs|Handballer|n|m|Handballer|piłkarz ręczny|Handballspieler
+DE-ugs|Happenpappen|n|m|Happenpappen|przekąska|Imbiss
+DE-ugs|Hasch|n|f||żargon|Jargon
+DE-ugs|Hau|n|m|Haue|uderzenie|Schlag
+DE-ugs|Hausdrache|n|m|Hausdrachen|potoczny|umgangssprachlich
+DE-ugs|Hausdrachen|n|m|Hausdrachen|potoczny|umgangssprachlich
+DE-ugs|Hausfrauenschokolade|n|f|Hausfrauenschokoladen|wojna światowa|Weltkrieg
+DE-ugs|Heimscheißer|n|m|Heimscheißer|w domu|zuhause
+DE-ugs|Herrengedeck|n|n|Herrengedecke|ziarno|Korn
+DE-ugs|Herzanfall|n|m|Herzanfälle|atak serca|Herzinfarkt
+DE-ugs|Herzkasper|n|m|Herzkasper|atak serca|Herzinfarkt
+DE-ugs|Herzschlag|n|m|Herzschläge|atak serca|Herzinfarkt
+DE-ugs|Hete|n|f|Heten|heteroseksualista|Heterosexueller
+DE-ugs|Heulsuse|n|f|Heulsusen|beksa|Heulliese
+DE-ugs|Hippo|n|m|Hippos|hipopotam|Flusspferd
+DE-ugs|Hochwasserhose|n|f|Hochwasserhosen|krótki|kurz
+DE-ugs|Hohenastheimer|n|m|Hohenastheimer|cydr|Apfelmost
+DE-ugs|Holländer|n|m|Holländer|Holender|Niederländer
+DE-ugs|Holländerin|n|f|Holländerinnen|Holenderka|Niederländerin
+DE-ugs|Holperstart|n|m|Holperstarts|początek|Anfang
+DE-ugs|Homie|n|m|Homies|przyjaciel|Freund
+DE-ugs|Homo|n|m|Homos|homoseksualista|Homosexueller
+DE-ugs|Honk|n|m|Honks|cymbał|Dämlack
+DE-ugs|Hornochse|n|m|Hornochsen|kretyn|Depp
+DE-ugs|Horrorstreifen|n|m|Horrorstreifen|film grozy|Horrorfilm
+DE-ugs|Hosenstall|n|m|Hosenställe|potoczny|umgangssprachlich
+DE-ugs|Hunderter|n|m|Hunderter|numer|Nummer
+DE-ugs|Hupfdohle|n|f|Hupfdohlen|rewia|Revue
+DE-ugs|Hure|n|f|Huren|prostytutka|Prostituierte
+DE-ugs|Hurensohn|n|m|Hurensöhne|dziecko|Kind
+DE-ugs|Hustekuchen|n|||dmuchawiec|Pusteblume
+DE-ugs|Hübel|n|m|Hübel|wzgórze|Hügel
+DE-ugs|Hüftgold|n|n||potoczny|umgangssprachlich
+DE-ugs|Inhaber|n|m|Inhaber|posiadacz|Besitzer
+DE-ugs|Inhaberin|n|f|Inhaberinnen|posiadaczka|Besitzerin
+DE-ugs|Intelligenzgrad|n|m|Intelligenzgrade|inteligencja|Intelligenz
+DE-ugs|Irrenarzt|n|m|Irrenärzte|psychiatra|Psychiater
+DE-ugs|Irrenhaus|n|n|Irrenhäuser|szpital psychiatryczny|Nervenheilanstalt
+DE-ugs|Jacke wie Hose sein|o|||nieważny|belanglos
+DE-ugs|Japse|n|m|Japsen|Japończyk|Japaner
+DE-ugs|Jargon|n|m|Jargons|slang|Slang
+DE-ugs|Jaust|n|m||chłopczyk|Bengel
+DE-ugs|Job|n|m|Jobs|miejsce pracy|Arbeitsplatz
+DE-ugs|Jockel|n|m|Jockel|kretyn|Depp
+DE-ugs|Joke|n|m|Jokes|żart|Witz
+DE-ugs|Jokus|n|m|Jokusse|kawał|Jux
+DE-ugs|Jonny|n|m|Jonnys|penis|Penis
+DE-ugs|Juchhe|n|n|Juchhes|empora|Empore
+DE-ugs|Jugendknast|n|m||dom poprawczy|Jugendgefängnis
+DE-ugs|Jux|n|m|Juxe|psota|Streich
+DE-ugs|Kack|n|m||brud|Dreck
+DE-ugs|Kackademiker|n|m|Kackademiker|edukacja|Bildung
+DE-ugs|Kackbratze|n|f|Kackbratzen|negatywny|abwertend
+DE-ugs|Kackenhauer|n|m|Kackenhauer|blagier|Prahlhans
+DE-ugs|Kackspecht|n|m|Kackspechte|negatywny|abwertend
+DE-ugs|Kackwurst|n|f|Kackwürste|kał|Kot
+DE-ugs|Kakademiker|n|m|Kakademiker|edukacja|Bildung
+DE-ugs|Kaltschnäuzigkeit|n|f|Kaltschnäuzigkeiten|bezwzględny|rücksichtslos
+DE-ugs|Kapland|n|n||Przylądek Dobrej Nadziei|Kap der Guten Hoffnung
+DE-ugs|Karriereleiter|n|f|Karriereleitern|zawód|Laufbahn
+DE-ugs|Kartoffelnase|n|f|Kartoffelnasen|nos|Nase
+DE-ugs|Kathole|n|m|Katholen|katolik|Katholik
+DE-ugs|Katholin|n|f|Katholinnen|katolik|Katholikin
+DE-ugs|Katschi|n|m|Katschis|katapulta|Katapult
+DE-ugs|Katzengold|n|n||piryt|Pyrit
+DE-ugs|Katzenwäsche|n|f|Katzenwäschen|woda|Wasser
+DE-ugs|Kickerin|n|f|Kickerinnen|piłkarz|Fußballerin
+DE-ugs|Kiga|n|m|Kigas|przedszkole|Kindergarten
+DE-ugs|Killerphrase|n|f|Killerphrasen|argumentacja|Argumentation
+DE-ugs|Kilo|n|||kilogram|Kilogramm
+DE-ugs|Kinderkram|n|m||drobnostka|Kleinigkeit
+DE-ugs|Kirchenmaus|n|f|Kirchenmäuse|osoba|Person
+DE-ugs|Kitzler|n|m|Kitzler|łechtaczka|Klitoris
+DE-ugs|Klaps|n|m|Klapse|dłoń|Handfläche
+DE-ugs|Klatschtante|n|f|Klatschtanten|przestarzały|veraltet
+DE-ugs|Klau|n|m||kradzież|Diebstahl
+DE-ugs|Klebe|n|f|Kleben|gluten|Kleber
+DE-ugs|Kleckerbetrag|n|m|Kleckerbeträge|wartość|Betrag
+DE-ugs|Kleinvieh macht auch Mist|o|||zysk|Nutzen
+DE-ugs|Klinken putzen|o|||żebrać|betteln
+DE-ugs|Klinkenputzer|n|m|Klinkenputzer|domokrążca|Hausierer
+DE-ugs|Klugscheißer|n|m|Klugscheißer|mądrala|Besserwisser
+DE-ugs|Klunker|n|m|Klunker|klejnot|Juwel
+DE-ugs|Knacker|n|m|Knacker|grzyb|Knaster
+DE-ugs|Knacki|n|m|Knackis|więzień|Häftling
+DE-ugs|Knackpunkt|n|m|Knackpunkte|na pewno|bestimmt
+DE-ugs|Knallkopf|n|m|Knallköpfe|głupiec|Dummkopf
+DE-ugs|Knatsch|n|m||hałas|Krach
+DE-ugs|Knauserigkeit|n|f|Knauserigkeiten|chciwość|Geiz
+DE-ugs|Knausrigkeit|n|f|Knausrigkeiten|skąpy|geizig
+DE-ugs|Knickerigkeit|n|f||chciwość|Geiz
+DE-ugs|Knickrigkeit|n|f||skąpy|geizig
+DE-ugs|Knochenbrecher|n|m|Knochenbrecher|rakietka|Schläger
+DE-ugs|Knöllchen|n|n|Knöllchen|bulwa|Knolle
+DE-ugs|Kohldampf|n|m||wilczy apetyt|Heißhunger
+DE-ugs|Kohlenpott|n|m||Zagłębie Ruhry|Ruhrgebiet
+DE-ugs|Kopfweh|n|n||ból głowy|Kopfschmerz
+DE-ugs|Korinthenkackerei|n|f||małostkowość|Kleinlichkeit
+DE-ugs|Kotze|n|f||humorystyczny|humoristisch
+DE-ugs|Kotzerei|n|f|Kotzereien|rzygać|Kotzen
+DE-ugs|Kotzeritis|n|f|Kotzeritiden|wymioty|Erbrechen
+DE-ugs|Kracke|n|f|Kracken|koń|Pferd
+DE-ugs|Krankengymnast|n|m|Krankengymnasten|fizjoterapeuta|Physiotherapeut
+DE-ugs|Krankengymnastin|n|f|Krankengymnastinnen|fizjoterapeutka|Physiotherapeutin
+DE-ugs|Krankenversicherer|n|m|Krankenversicherer|ubezpieczenie zdrowotne|Krankenversicherung
+DE-ugs|Kredithai|n|m|Kredithaie|lichwiarz|Wucherer
+DE-ugs|Kreide fressen|o|||pokazać|vorspielen
+DE-ugs|Krempel|n|m||rzeczy|Kram
+DE-ugs|Krimskrams|n|m||obiekt|Objekt
+DE-ugs|Kruscht|n|m||rzeczy|Kram
+DE-ugs|Kummerspeck|n|m||stres|Stress
+DE-ugs|Kumpel|n|m||przyjaciel|Freund
+DE-ugs|Kurschatten|n|m|Kurschatten|towarzysz|Begleiter
+DE-ugs|Kurztrip|n|m|Kurztrips|podróż|Reise
+DE-ugs|Köpper|n|m|Köpper|nur|Kopfsprung
+DE-ugs|Köter|n|m|Köter|pies|Hund
+DE-ugs|Küchenbulle|n|m|Küchenbullen|kucharz|Koch
+DE-ugs|Laab|n|n||Laab im Walde|Laab im Walde
+DE-ugs|Laabla|n|n|Laabla|bułka|Brötchen
+DE-ugs|Laffe|n|m|Laffen|dandys|Dandy
+DE-ugs|Landpomeranze|n|f|Landpomeranzen|burak|Landei
+DE-ugs|Langfinger|n|m|Langfinger|złodziej sklepowy|Ladendieb
+DE-ugs|Latüchte|n|f|Latüchten|światło|Licht
+DE-ugs|Laumann|n|m|Laumänner|zdanie|Meinung
+DE-ugs|Lausebengel|n|m|Lausebengel|łobuz|Lausbub
+DE-ugs|Lausekerl|n|m|Lausekerle|łobuz|Lausbub
+DE-ugs|Lausick|n|n||potoczny|umgangssprachlich
+DE-ugs|Leeze|n|f|Leezen|rower|Drahtesel
+DE-ugs|Leibgrimmen|n|n||ból brzucha|Bauchschmerz
+DE-ugs|Leibweh|n|n||ból brzucha|Bauchschmerz
+DE-ugs|Leich|n|f|Leichen|zwłoki|Leiche
+DE-ugs|Leihstimme|n|f|Leihstimmen|polityka|Politik
+DE-ugs|Leine ziehen|o|||zwiewać|abhauen
+DE-ugs|Limo|n|f|Limos|lemoniada|Limonade
+DE-ugs|Linkser|n|m|Linkser|leworęczny|Linkshänder
+DE-ugs|Linkswichser|n|m|Linkswichser|osoba|Person
+DE-ugs|Loamsiada|n|m|Loamsiada|wolny|langsam
+DE-ugs|Lufthunger|n|m||duszność|Atemnot
+DE-ugs|Lump|n|m|Lumpen|bandyta|Bandit
+DE-ugs|Lustmolch|n|m|Lustmolche|lubieżnik|Lüstling
+DE-ugs|Ländle|n|n||Badenia-Wirtembergia|Baden-Württemberg
+DE-ugs|Lüftungsfirma|n|f|Lüftungsfirmen|przedsiębiorstwo|Unternehmen
+DE-ugs|Lümmeltüte|n|f|Lümmeltüten|guma|Gummi
+DE-ugs|Macchiato|n||Macchiatos|espresso|Espresso
+DE-ugs|Mache|n|f||pozytywny|positiv
+DE-ugs|Machthunger|n|m||potrzeba|Bedürfnis
+DE-ugs|Magengrippe|n|f|Magengrippen|medycyna|Medizin
+DE-ugs|Malle|n|n||Majorka|Mallorca
+DE-ugs|Mannsperson|n|f|Mannspersonen|mężczyzna|Mann
+DE-ugs|Manschetten haben|o|||strach|Angst
+DE-ugs|Massel|n|f||fart|Dusel
+DE-ugs|Matsch|n|m||błoto|Schlamm
+DE-ugs|Matthäi am Letzten sein|o|||ratować|retten
+DE-ugs|Meck-Pomm|n|n||Meklemburgia-Pomorze Przednie|Mecklenburg-Vorpommern
+DE-ugs|Meckifrisur|n|f|Meckifrisuren|potoczny|umgangssprachlich
+DE-ugs|Meckpomm|n|n||Meklemburgia-Pomorze Przednie|Mecklenburg-Vorpommern
+DE-ugs|Meimel|n|m||żargon|Jargon
+DE-ugs|Memme|n|f|Memmen|pierś|Brust
+DE-ugs|Mief|n|m||smród|Gestank
+DE-ugs|Mieselpriem|n|m|Mieselprieme|zrzęda|Miesepeter
+DE-ugs|Mieze|n|f|Miezen|kotek|Kätzchen
+DE-ugs|Milchmädchenrechnung|n|f|Milchmädchenrechnungen|felerny|fehlerhaft
+DE-ugs|Minna|n|f|Minnas|służąca|Dienstmädchen
+DE-ugs|Mistding|n|n|Mistdinger|bezużyteczny|unnütz
+DE-ugs|Mistkübel|n|m|Mistkübel|kosz na śmieci|Mülleimer
+DE-ugs|Mistwetter|n|n||psia pogoda|Hundewetter
+DE-ugs|Mittelfranzösisch|n|n||starofrancuski|Altfranzösisch
+DE-ugs|Mitternachtsformel|n|f||kwadratowy|quadratisch
+DE-ugs|Mobilist|n|m|Mobilisten|kierowca|Autofahrer
+DE-ugs|Molli|n|m|Mollis|koktajl Mołotowa|Molotowcocktail
+DE-ugs|Moneten|n||Moneten|pieniądze|Geld
+DE-ugs|Moonshine|n|m||trunek|Spirituose
+DE-ugs|Mordsgebrüll|n|n||rozdzierać|Brüllen
+DE-ugs|Mordshunger|n|m||wilczy apetyt|Bärenhunger
+DE-ugs|Mostert|n|m||musztarda|Senf
+DE-ugs|Muckis|n||Muckis|mięsień|Muskel
+DE-ugs|Muffel|n|m|Muffel|mufka|Muff
+DE-ugs|Muffensausen|n|n||strach|Angst
+DE-ugs|Muli|n|n|Mulis|muł|Maultier
+DE-ugs|Mummenschanz|n|m|Mummenschanze|bal maskowy|Maskenball
+DE-ugs|Mumpel|n|f|Mumpeln|NRD|DDR
+DE-ugs|Mumpitz|n|m||brednia|Unsinn
+DE-ugs|Muskote|n|m|Muskoten|grenadier|Grenadier
+DE-ugs|Mäher|n|m|Mäher|kosiarka|Mähmaschine
+DE-ugs|Märchensteuer|n|f|Märchensteuern|VAT|Mehrwertsteuer
+DE-ugs|Möchtegern|n|m||osoba|Person
+DE-ugs|Nazi|n|m||nazista|Nationalsozialist
+DE-ugs|Nervenkitzel|n|m|Nervenkitzel|wysokie napięcie|Hochspannung
+DE-ugs|Neuner|n|m|Neuner|numer|Nummer
+DE-ugs|Nille|n|f|Nillen|żołądź|Eichel
+DE-ugs|Nille kauen|o|||uklęknąć|in die Knie gehen
+DE-ugs|Nillenbläser|n|m||miech|Blasebalg
+DE-ugs|Nillenbrenner|n|m||muza|Muse
+DE-ugs|Nillenflicker|n|m|Nillenflicker|żartobliwie|scherzhaft
+DE-ugs|Nillengarage|n|f||pasmanteria|Kurzwarengeschäft
+DE-ugs|Nillengier|n|f||nimfomania|Nymphomanie
+DE-ugs|Nillenkauer|n|m||miech|Blasebalg
+DE-ugs|Nillenkäse|n|m||moguncjanin|Mainzer
+DE-ugs|Nillenlutscher|n|m||miech|Blasebalg
+DE-ugs|Nillenmasseur|n|m||rzemieślnik|Handwerker
+DE-ugs|Nillenpilze|n|m|Nillenpilze|plugawy|derb
+DE-ugs|Nillenstriegler|n|m||rzemieślnik|Handwerker
+DE-ugs|Nillenzupfer|n|m||rzemieślnik|Handwerker
+DE-ugs|No-Go|n|n|No-Gos|tabu|Tabu
+DE-ugs|Nonsens|n|m||brednia|Unsinn
+DE-ugs|Null-Null|n|n||aborcja|Abort
+DE-ugs|Nullchecker|n|m|Nullchecker|głupiec|Dummkopf
+DE-ugs|Nuttendiesel|n|m||perfumy|Parfum
+DE-ugs|Oberstübchen|n|n|Oberstübchen|mózg|Gehirn
+DE-ugs|Ohrstäbchen|n|n|Ohrstäbchen|patyczek do uszu|Wattestäbchen
+DE-ugs|Opolifi|n|f||policja|Polizei
+DE-ugs|Ossiland|n|n||Niemcy Wschodnie|Ostdeutschland
+DE-ugs|Ostalb|n|f||Aalen|Aalen
+DE-ugs|Oukie|n|m|Oukies|ludzie|Leute
+DE-ugs|Palaver|n||Palaver|truizm|Binsenweisheit
+DE-ugs|Pantoffelheld|n|m|Pantoffelhelden|delikatniś|Softie
+DE-ugs|Para|n|n||popiół|Asche
+DE-ugs|Paragraphenhengst|n|m|Paragraphenhengste|adwokat|Rechtsanwalt
+DE-ugs|Partyzettel|n|m|Partyzettel|potoczny|umgangssprachlich
+DE-ugs|Patsche|n|f|Patschen|ręka|Hand
+DE-ugs|Penunse|n|f|Penunsen|prawny|gesetzlich
+DE-ugs|Penunze|n|f|Penunzen|żwir|Kies
+DE-ugs|Perso|n|m|Persos|dowód osobisty|Personalausweis
+DE-ugs|Pfeiler|n|m|Pfeiler|atlas|Atlant
+DE-ugs|Pferdekacke|n|f||kał koński|Pferdeapfel
+DE-ugs|Pferdescheiße|n|f||kał koński|Pferdeapfel
+DE-ugs|Pfiffikus|n|m|Pfiffikusse|chytrus|Schlauberger
+DE-ugs|Pfiffkas|n|||dmuchawiec|Pusteblume
+DE-ugs|Pfinztag|n|m|Pfinztage|czwartek|Donnerstag
+DE-ugs|Pfusch|n|m||nieporządny|liederlich
+DE-ugs|Pfuscher|n|m|Pfuscher|partacz|Stümper
+DE-ugs|Phasenprüfer|n|m|Phasenprüfer|negatywny|abwertend
+DE-ugs|Phlegmatikus|n|m|Phlegmatikusse|żartobliwie|scherzhaft
+DE-ugs|Pi mal Daumen|o|||około|circa
+DE-ugs|Piepmatz|n|m|Piepmätze|ptaszek|Vögelchen
+DE-ugs|Pilsette|n|f|Pilsetten|pilzneński|Pilsener
+DE-ugs|Pinkepinke|n|f||węgiel|Kohle
+DE-ugs|Pissbecken|n|n|Pissbecken|pisuar|Urinal
+DE-ugs|Pissen|n|n||oddawać|Urinieren
+DE-ugs|Pissflitsche|n|f|Pissflitschen|osoba|Person
+DE-ugs|Pissnelke|n|f|Pissnelken|cipa|Fotze
+DE-ugs|Plastebecher|n|m|Plastebecher|kubeczek plastikowy|Plastikbecher
+DE-ugs|Plaudertasche|n|f|Plaudertaschen|gaduła|Labertasche
+DE-ugs|Po|n|m|Pos|tyłek|Hintern
+DE-ugs|Podex|n|m|Podexe|dupa|Gesäß
+DE-ugs|Polente|n|f||policja|Polizei
+DE-ugs|Pollenanalyse|n|f|Pollenanalysen|palinologia|Palynologie
+DE-ugs|Pommes|n||Pommes|frytki|Pommes frites
+DE-ugs|Porno|n|m|Pornos|pornograficzny|pornografisch
+DE-ugs|Postler|n|m|Postler|poczta|Post
+DE-ugs|Postlerin|n|f|Postlerinnen|poczta|Post
+DE-ugs|Power|n|f||energia|Energie
+DE-ugs|Prahler|n|m|Prahler|blagier|Prahlhans
+DE-ugs|Prahlhans|n|m|Prahlhänse|szpaner|Angeber
+DE-ugs|Prolet|n|m|Proleten|proletariusz|Proletarier
+DE-ugs|Prolo|n|m|Prolos|plebejusz|Proll
+DE-ugs|Propagandaschlacht|n|f|Propagandaschlachten|propaganda|Propaganda
+DE-ugs|Prügel|n|m|Prügel|motyka|Haue
+DE-ugs|Prügelknabe|n|m|Prügelknaben|kozioł ofiarny|Sündenbock
+DE-ugs|Puff|n|m|Puffs|uderzenie|Stoß
+DE-ugs|Puffmutter|n|f|Puffmütter|burdelmama|Bordellmutter
+DE-ugs|Pummel|n|m|Pummel|dziecko|Kind
+DE-ugs|Punschrally|n|f|Punschrallys|poncz|Punsch
+DE-ugs|Pustekuchen|n|||dmuchawiec|Pusteblume
+DE-ugs|Putze|n|f|Putzen|sprzątaczka|Putzfrau
+DE-ugs|Pöker|n|m|Pöker|dupa|Gesäß
+DE-ugs|Pöter|n|m|Pöter|dupa|Gesäß
+DE-ugs|Quanten|n||Quanten|wielki|groß
+DE-ugs|Quetsche|n|f|Quetschen|prasa|Presse
+DE-ugs|Rabattschlacht|n|f|Rabattschlachten|próbować|versuchen
+DE-ugs|Rabatz|n|m||hałas|Krach
+DE-ugs|Rachenputzer|n|m|Rachenputzer|wódka|Schnaps
+DE-ugs|Rambazamba|n||Rambazambas|rwetes|Rummel
+DE-ugs|Ramschpreis|n|m|Ramschpreise|śmieszny|Spottpreis
+DE-ugs|Rappel|n|m||atak|Anfall
+DE-ugs|Rasselbande|n|f|Rasselbanden|szajka|Bande
+DE-ugs|Ratte der Lüfte|n|f|Ratten der Lüfte|gołąb|Stadttaube
+DE-ugs|Rechtser|n|m|Rechtser|praworęczny|Rechtshänder
+DE-ugs|Reisefieber|n|n||podróż|Reise
+DE-ugs|Reißaus nehmen|o|||oddalać|entfernen
+DE-ugs|Reißen|n|n||ból kończyn|Gliederschmerz
+DE-ugs|Rempler|n|m|Rempler|pojazd|Fahrzeug
+DE-ugs|Rentnerporsche|n|m|Rentnerporsches|żartobliwie|scherzhaft
+DE-ugs|Riecher|n|m|Riecher|nos|Nase
+DE-ugs|Riesenacker|n|m|Riesenäcker|pole|Acker
+DE-ugs|Riesengröße|n|f||ogromny|riesengroß
+DE-ugs|Riesenhunger|n|m||wilczy apetyt|Bärenhunger
+DE-ugs|Riesenmissverständnis|n|n|Riesenmissverständnisse|nieporozumienie|Missverständnis
+DE-ugs|Riesenqualle|n|f|Riesenquallen|meduza|Qualle
+DE-ugs|Riesenstreit|n|m|Riesenstreite|spór|Streit
+DE-ugs|Riesenunterschied|n|m|Riesenunterschiede|różnica|Unterschied
+DE-ugs|Riesenzahl|n|f|Riesenzahlen|ilość|Menge
+DE-ugs|Ritzenputzer|n|m|Ritzenputzer|stringi|Stringtanga
+DE-ugs|Ritzer|n|m|Ritzer|rzecz|Gegenstand
+DE-ugs|Rosinenbomber|n|m|Rosinenbomber|most powietrzny|Luftbrücke
+DE-ugs|Roste|n|f|Roste|wycieraczka|Fußabtreter
+DE-ugs|Rot-Grün|n|n||koalicja|Koalition
+DE-ugs|Rot-Kreuz-Kasten|n|m|Rot-Kreuz-Kästen|apteczka pierwszej pomocy|Verbandkasten
+DE-ugs|Rotzfahne|n|f|Rotzfahnen|chusteczka|Taschentuch
+DE-ugs|Rucksackberliner|n|m|Rucksackberliner|Berlin|Berlin
+DE-ugs|Rudelsingen|n|n||wspólnotowy|gemeinschaftlich
+DE-ugs|Ruhrpott|n|m||terytorium|Revier
+DE-ugs|Rummel|n|m||harmider|Trubel
+DE-ugs|Rumpelkasten|n|m||pojazd|Gefährt
+DE-ugs|Russacke|n|m|Russacken|Ruski|Russki
+DE-ugs|Russengas|n|n||Rosja|Russland
+DE-ugs|Röntgenblick|n|m|Röntgenblicke|poznać|durchschauen
+DE-ugs|Rücken haben|o|||ortopedyczny|orthopädisch
+DE-ugs|Rückzieher|n|m|Rückzieher|poprawa|Berichtigung
+DE-ugs|Rüsselseuche|n|f|Rüsselseuchen|katar|Schnupfen
+DE-ugs|Sackratte|n|f|Sackratten|wesz łonowa|Filzlaus
+DE-ugs|Saftschubse|n|f|Saftschubsen|stewardesa|Flugbegleiterin
+DE-ugs|Sanka|n|m|Sankas|ambulans|Krankenwagen
+DE-ugs|Sankt-Nimmerleins-Tag|n|m||nigdy|nie
+DE-ugs|Sattelschlepper|n|m|Sattelschlepper|ciągnik siodłowy|Sattelzugmaschine
+DE-ugs|Saufnase|n|f|Saufnasen|alkoholik|Alkoholiker
+DE-ugs|Sauftourismus|n|m||napój|Getränk
+DE-ugs|Saure-Gurken-Zeit|n|f|Saure-Gurken-Zeiten|wydarzenie|Ereignis
+DE-ugs|Sauregurkenzeit|n|f|Sauregurkenzeiten|wydarzenie|Ereignis
+DE-ugs|Sauseschritt|n|m|Sauseschritte|tempo|Tempo
+DE-ugs|Schadchen|n|m|Schadchen|swat|Ehestifter
+DE-ugs|Schampus|n|m||szampan|Champagner
+DE-ugs|Scheelsucht|n|f||zazdrość|Neid
+DE-ugs|Scheißhunger|n|m||wilczy apetyt|Bärenhunger
+DE-ugs|Schererei|n|f|Scherereien|złość|Ärger
+DE-ugs|Scheuerhader|n|m|Scheuerhader|mop|Aufnehmer
+DE-ugs|Schicks|n|f|Schicksen|siksa|Schickse
+DE-ugs|Schicksl|n||Schicksln|siksa|Schickse
+DE-ugs|Schieblehre|n|f|Schieblehren|kaliber|Kaliber
+DE-ugs|Schießprügel|n|m|Schießprügel|karabin|Gewehr
+DE-ugs|Schiffe|n|f||mocz|Harn
+DE-ugs|Schiffsfriedhof|n|m|Schiffsfriedhöfe|wrak|Schiffswrack
+DE-ugs|Schlamperei|n|f|Schlampereien|chaos|Durcheinander
+DE-ugs|Schlauberger|n|m|Schlauberger|cwaniak|Schlaumeier
+DE-ugs|Schlaukopf|n|m|Schlauköpfe|lis|Fuchs
+DE-ugs|Schlaumeier|n|m|Schlaumeier|lis|Fuchs
+DE-ugs|Schleimer|n|m|Schleimer|lizus|Schmeichler
+DE-ugs|Schleimerin|n|f|Schleimerinnen|lizus|Arschkriecher
+DE-ugs|Schluckspecht|n|m|Schluckspechte|pijak|Säufer
+DE-ugs|Schluss machen|o|||dzielić|trennen
+DE-ugs|Schmackofatz|n||Schmackofatze|delikatesy|Delikatesse
+DE-ugs|Schmatz|n|m||pocałunek|Kuss
+DE-ugs|Schmodder|n|m||brud|Dreck
+DE-ugs|Schmuddel|n|m||brud|Dreck
+DE-ugs|Schnapsleiche|n|f|Schnapsleichen|pijany|Betrunkener
+DE-ugs|Schnaufer|n|m|Schnaufer|oddech|Atemzug
+DE-ugs|Schnecken|n|||dmuchawiec|Pusteblume
+DE-ugs|Schnulzensänger|n|m|Schnulzensänger|sentymentalny|sentimental
+DE-ugs|Schock|n|m|Schocke|przerażenie|Entsetzen
+DE-ugs|Schoki|n|f||czekolada|Schoko
+DE-ugs|Schokoladenseite|n|f|Schokoladenseiten|cecha|Eigenschaft
+DE-ugs|Schreibaby|n|n|Schreibabys|nadmierny|übermäßig
+DE-ugs|Schrottauto|n|n|Schrottautos|gruchot|Klapperkiste
+DE-ugs|Schubiack|n|m||oszust|Gauner
+DE-ugs|Schussel|n|m|Schussel|nieuważny|unkonzentriert
+DE-ugs|Schutzmann|n|m||policjant|Polizist
+DE-ugs|Schwedenkreuz|n|n|Schwedenkreuze|ogólny|allgemein
+DE-ugs|Schweinearbeit|n|f|Schweinearbeiten|orka|Knochenarbeit
+DE-ugs|Schweinegeld|n|n||tłum|Haufen
+DE-ugs|Schweinsgalopp|n|m||tok|Verlauf
+DE-ugs|Schwippschwager|n|m|Schwippschwäger|rodzeństwo|Geschwister
+DE-ugs|Schwippschwägerin|n|f|Schwippschwägerinnen|rodzeństwo|Geschwister
+DE-ugs|Schwips|n|m|Schwipse|fart|Dusel
+DE-ugs|Schwuchtel|n|f|Schwuchteln|homoseksualista|Homosexueller
+DE-ugs|Schwyzerdütsch|n|n||szwajcarski niemiecki|Schweizerdeutsch
+DE-ugs|Seelenklempner|n|m|Seelenklempner|psycholog|Psychologe
+DE-ugs|Seelenklempnerin|n|f|Seelenklempnerinnen|psycholog|Psychologin
+DE-ugs|Selbstbewusstsein|n|n||pewność siebie|Selbstsicherheit
+DE-ugs|Selfie-Stick|n|m|Selfie-Sticks|fotografia|Foto
+DE-ugs|Sensibelchen|n|n|Sensibelchen|pizda|Schlappschwanz
+DE-ugs|Sesselfurzer|n|m|Sesselfurzer|leniwy|faul
+DE-ugs|Sexgott|n|m|Sexgötter|charyzma|Ausstrahlung
+DE-ugs|Sexgöttin|n|f|Sexgöttinnen|charyzma|Ausstrahlung
+DE-ugs|Sexmuffel|n|m|Sexmuffel|seksualny|sexuell
+DE-ugs|Sexseite|n|f|Sexseiten|serwis internetowy|Website
+DE-ugs|Siffkopp|n|m|Siffköppe|kloszard|Penner
+DE-ugs|Sittich|n|m|Sittiche|rząd|Ordnung
+DE-ugs|Slacker|n|m|Slacker|leń|Faulenzer
+DE-ugs|Sohnemann|n|m|Sohnemänner|syn|Sohn
+DE-ugs|Song|n|m|Songs|piosenka|Lied
+DE-ugs|Sonnunter|n|m|Sonnunters|zachód słońca|Sonnenuntergang
+DE-ugs|Sorgenbrecher|n|m|Sorgenbrecher|alkohol|Alkohol
+DE-ugs|Sozi|n|m||socjalista|Sozialist
+DE-ugs|Spacken|n|m|Spacken|głupiec|Dummkopf
+DE-ugs|Spagatprofessor|n|m|Spagatprofessoren|uniwersytet|Universität
+DE-ugs|Spaghettifresserin|n|f|Spaghettifresserinnen|Włoszka|Italienerin
+DE-ugs|Spargeltarzan|n|m||szczupak|Bohnenstange
+DE-ugs|Speck|n|m|Specke|tłuszcz|Fett
+DE-ugs|Spielmuffel|n|m|Spielmuffel|obojętność|Desinteresse
+DE-ugs|Sports|n|||zabawa|Spaß
+DE-ugs|Sprech|n|m||żargon|Jargon
+DE-ugs|Sprechdurchfall|n|m||słowotok|Logorrhö
+DE-ugs|Spucke|n|f||ślina|Speichel
+DE-ugs|Spätkauf|n|m|Spätkaufs|Monachium|München
+DE-ugs|Spüli|n|n|Spülis|płyn do mycia naczyń|Geschirrspülmittel
+DE-ugs|Stasi|n|m||Ministerstwo Bezpieczeństwa Państwowego|Ministerium für Staatssicherheit
+DE-ugs|Steißbeintrommler|n|m|Steißbeintrommler|nauczyciel|Lehrer
+DE-ugs|Steißklopfer|n|m|Steißklopfer|nauczyciel|Lehrer
+DE-ugs|Steißpauker|n|m|Steißpauker|nauczyciel|Lehrer
+DE-ugs|Steißtrommler|n|m|Steißtrommler|nauczyciel|Lehrer
+DE-ugs|Sternzeichen|n|n|Sternzeichen|znak zodiaku|Tierkreiszeichen
+DE-ugs|Stinkstiefel|n|m|Stinkstiefel|frajer|Kotzbrocken
+DE-ugs|Stoffel|n|m|Stoffel|chłop|Bauer
+DE-ugs|Storchenparkplatz|n|m|Storchenparkplätze|poród|Entbindung
+DE-ugs|Streber|n|m|Streber|zawód|Beruf
+DE-ugs|Streukrebs|n|m||przerzut|Metastase
+DE-ugs|Strippenzieher|n|m|Strippenzieher|wżywać się|können
+DE-ugs|Strippenzieherin|n|f|Strippenzieherinnen|wżywać się|können
+DE-ugs|Strohwitwe|n|f|Strohwitwen|bawarski|bairisch
+DE-ugs|Strohwitwer|n|m|Strohwitwer|bawarski|bairisch
+DE-ugs|Stromer|n|m|Stromer|włóczęga|Herumtreiber
+DE-ugs|Stromfresser|n|m|Stromfresser|zużycie energii|Stromverbrauch
+DE-ugs|Suri|n|m|Suris|warkocz|Zopf
+DE-ugs|Systemsprenger|n|m|Systemsprenger|system|System
+DE-ugs|Säftel|n|m|Säftel|prosty|Simpel
+DE-ugs|Säufer|n|m|Säufer|alkoholik|Alkoholiker
+DE-ugs|Südwesterdeutsch|n|n||Namibia|Namibia
+DE-ugs|Süßkartoffelpommes|n||Süßkartoffelpommes|batat|Batate
+DE-ugs|TV|n|n|TVs|telewizor|Fernsehapparat
+DE-ugs|Tacken|n|m|Tacken|moneta|Münze
+DE-ugs|Tannenbaum|n|m|Tannenbäume|jodła|Tanne
+DE-ugs|Tischkicker|n|m|Tischkicker|piłkarzyki|Kicker
+DE-ugs|Tjorrie|n|f|Tjorries|wózek|Karre
+DE-ugs|Tokus|n|m|Tokusse|dupa|Gesäß
+DE-ugs|Tonkonserve|n|f|Tonkonserven|fonograficzny|Tonträger
+DE-ugs|Torfabrik|n|f|Torfabriken|sport|Sport
+DE-ugs|Torfnase|n|f|Torfnasen|głupiec|Dummkopf
+DE-ugs|Trauerkloß|n|m|Trauerklöße|zrzęda|Miesepeter
+DE-ugs|Tschechei|n|f||Republika Czeska|Tschechische Republik
+DE-ugs|Tschüs|n|n||adieu|Adieu
+DE-ugs|Tucke|n|f|Tucken|pedał|Schwuchtel
+DE-ugs|Tulpe tun|o|||udawać|vortäuschen
+DE-ugs|Tuntenball|n|m|Tuntenbälle|mężczyzna|Männer
+DE-ugs|Tö|n||Tös|aborcja|Abort
+DE-ugs|Tülpchen|n|n|Tülpchen|prostytutka|Prostituierte
+DE-ugs|Tütensuppe|n|f|Tütensuppen|szwajcarski|schweizerisch
+DE-ugs|Ulknudel|n|f|Ulknudeln|klown|Clown
+DE-ugs|Urlaubsbart|n|m|Urlaubsbärte|rosnąć|wachsen
+DE-ugs|Urviech|n|n|Urviecher|zwierzę|Tier
+DE-ugs|Vacke|n|f|Vacken|Chile|Chile
+DE-ugs|Veigerl|n|n||fiołek|Veilchen
+DE-ugs|Verbrechervisage|n|f|Verbrechervisagen|twarz|Gesicht
+DE-ugs|Verbrenner|n|m|Verbrenner|diesel|Diesel
+DE-ugs|Vergewohltätigung|n|f|Vergewohltätigungen|gwałt|Vergewaltigung
+DE-ugs|Verhunzung|n|f|Verhunzungen|oszpecić|Verunstalten
+DE-ugs|Verspargelung|n|f|Verspargelungen|elektrownia wiatrowa|Windkraftanlage
+DE-ugs|Viech|n|n|Viecher|zwierzę|Tier
+DE-ugs|Vierer|n|m|Vierer|numer|Nummer
+DE-ugs|Vitaminbombe|n|f|Vitaminbomben|żywność|Nahrungsmittel
+DE-ugs|Vize|n|m|Vizes|zastępca|Stellvertreter
+DE-ugs|Vizeregierungschef|n|m|Vizeregierungschefs|szef rządu|Regierungschef
+DE-ugs|Vizin|n|f|Vizinnen|zastępczyni|Stellvertreterin
+DE-ugs|Vogelgrippe|n|f||ptasia grypa|Geflügelpest
+DE-ugs|Von|n|m|Vons|arystokrata|Adliger
+DE-ugs|Vorstand|n|m|Vorstände|dyrektor|Direktor
+DE-ugs|Wahnsinnsparty|n|f|Wahnsinnspartys|impreza|Party
+DE-ugs|Walfisch|n|m|Walfische|wal|Wal
+DE-ugs|Waschbrettbauch|n|m|Waschbrettbäuche|kaloryfer|Sixpack
+DE-ugs|Wasen|n|m|Wasen|darń|Grasnarbe
+DE-ugs|Weed|n|n||trawa|Gras
+DE-ugs|Weibsstück|n|n|Weibsstücke|dziwka|Luder
+DE-ugs|Weichei|n|n|Weicheier|pizda|Schlappschwanz
+DE-ugs|Weihnachtsbaumdeko|n|f|Weihnachtsbaumdekos|ozdoby choinkowe|Weihnachtsbaumdekoration
+DE-ugs|Weihnachtsdeko|n|f|Weihnachtsdekos|dekoracje świąteczne|Weihnachtsschmuck
+DE-ugs|Weihnachtspulli|n|m|Weihnachtspullis|sweter świąteczny|Weihnachtspullover
+DE-ugs|Weihnachtsstern|n|m|Weihnachtssterne|gwiazda herrnhucka|Herrnhuter Stern
+DE-ugs|Weihnachtswahnsinn|n|m||czas świąt Bożego Narodzenia|Weihnachtszeit
+DE-ugs|Weintraube|n|f|Weintrauben|winogrono|Weinbeere
+DE-ugs|Weinzierl|n|m|Weinzierle|winogrodnik|Weinbauer
+DE-ugs|West-Berlin|n|n||Berlin Zachodni|Berlin (West)
+DE-ugs|Westberlin|n|n||Berlin|Berlin
+DE-ugs|Wimmerl|n|n||pryszcz|Pickel
+DE-ugs|Windstrom|n|m||elektrownia wiatrowa|Windkraftanlage
+DE-ugs|Wingert|n|m|Wingerte|winnica|Weinberg
+DE-ugs|Wisch|n|m|Wische|bezwartościowy|wertlos
+DE-ugs|Witmann|n|m|Witmänner|wdowiec|Witwer
+DE-ugs|Wolfshunger|n|m||wilczy apetyt|Bärenhunger
+DE-ugs|Wolkenkratzer|n|m|Wolkenkratzer|wieżowiec|Hochhaus
+DE-ugs|Wollmaus|n|f|Wollmäuse|kot|Lurch
+DE-ugs|Wossi|n|m|Wossis|zawodowy|beruflich
+DE-ugs|Wurzelsepp|n|m||puszczyk|Kauz
+DE-ugs|Wurzen|n|f|Wurzen|korzeń|Wurzel
+DE-ugs|Wälzer|n|m|Wälzer|cegła|Schwarte
+DE-ugs|Würmer baden|o|||podrywać|angeln
+DE-ugs|Zaster|n|m||węgiel|Kohle
+DE-ugs|Zaungast|n|m|Zaungäste|czajka|Kiebitz
+DE-ugs|Zebrastreifen|n|m|Zebrastreifen|Luksemburg|Luxemburg
+DE-ugs|Zebraübergang|n|m|Zebraübergänge|Luksemburg|Luxemburg
+DE-ugs|Zichte|n|f|Zichten|papieros|Zigarette
+DE-ugs|Zillion|n|f|Zillionen|mnóstwo|Unmenge
+DE-ugs|Zimtzicke|n|f|Zimtzicken|krowa|Kuh
+DE-ugs|Zinken|n|m|Zinken|hak|Haken
+DE-ugs|Zollstock|n|m|Zollstöcke|metr|Meter
+DE-ugs|Zwanni|n|m|Zwannis|banknot|Geldschein
+DE-ugs|Zwölfer|n|m|Zwölfer|dwanaście|zwölf
+DE-ugs|Zöllner|n|m|Zöllner|celnik|Zollbeamter
+DE-ugs|Zöllnerin|n|f|Zöllnerinnen|celniczka|Zollbeamtin
+DE-ugs|abasten|v|||borykać się|abmühen
+DE-ugs|abballern|v|||broń palna|Schusswaffe
+DE-ugs|abbetteln|v|||prosić|Bitten
+DE-ugs|abblitzen|v|||mieć|haben
+DE-ugs|abbrummen|v|||odbywać|abbüßen
+DE-ugs|abbummeln|v|||brać|nehmen
+DE-ugs|abdüsen|v|||środek lokomocji|Fortbewegungsmittel
+DE-ugs|abfetzen|v|||strzęp|Fetzen
+DE-ugs|abfrühstücken|v|||koniec|Ende
+DE-ugs|abfädeln|v|||ociągać|abziehen
+DE-ugs|abgaunern|v|||zdejmować|wegnehmen
+DE-ugs|abgehalftert|a|||wpływ|Einfluss
+DE-ugs|abgeranzt|a|||brudny|dreckig
+DE-ugs|abgezockt|a|||cwany|ausgekocht
+DE-ugs|abhingehen|v|||zejść|hinabgehen
+DE-ugs|abknallen|v|||zastrzelić|niederschießen
+DE-ugs|abkönnen|v|||wytrzymywać|aushalten
+DE-ugs|ablosen|v|||powieść|scheitern
+DE-ugs|abmurksen|v|||zabijać|töten
+DE-ugs|abnicken|v|||pochwalać|billigen
+DE-ugs|abnudeln|v|||grać|spielen
+DE-ugs|abregen|v|||uciszać|beruhigen
+DE-ugs|abschlecken|v|||zlizywać|ablecken
+DE-ugs|abspecken|v|||chudnąć|abnehmen
+DE-ugs|abstottern|v|||rata|Rate
+DE-ugs|abtun|o|||odkładać|ablegen
+DE-ugs|abtörnend|a|||odpychający|abstoßend
+DE-ugs|abwimmeln|v|||wybijać|ausschlagen
+DE-ugs|abwinken|v|||odmawiać|ablehnen
+DE-ugs|abzischen|v|||zwiewać|abhauen
+DE-ugs|abzwitschern|v|||ociągać|abziehen
+DE-ugs|ach du dickes Ei|o|||szaleństwo|Wahnsinn
+DE-ugs|aktiv|a|||czynnie|tatkräftig
+DE-ugs|alle|o|||z|aus
+DE-ugs|alle naslang|o|||często|häufig
+DE-ugs|alleine|a|||sam|allein
+DE-ugs|allemachen|v|||zabijać|umbringen
+DE-ugs|alles, was Beine hat|o|||wszystko|all
+DE-ugs|am Arsch|o|||zepsuty|kaputt
+DE-ugs|am Arsch der Welt|o|||miejsce|Ort
+DE-ugs|am Drücker sein|o|||dominować|dominieren
+DE-ugs|am Sankt-Nimmerleins-Tag|o|||nigdy|nie
+DE-ugs|am längeren Hebel sitzen|o|||organizacja|Organisation
+DE-ugs|anbehalten|v|||puścić w ruch|anlassen
+DE-ugs|anflennen|v|||beczeć|flennen
+DE-ugs|anflunkern|v|||przypalić|ankohlen
+DE-ugs|angeberisch|a|||pyszałkowaty|prahlerisch
+DE-ugs|anglotzen|v|||gapić się|angaffen
+DE-ugs|anhaben|v|||nosić|tragen
+DE-ugs|ankennen|v|||zauważyć|anmerken
+DE-ugs|anleiern|v|||uruchamiać|ankurbeln
+DE-ugs|anpumpen|v|||wypożyczać|ausleihen
+DE-ugs|anquasseln|v|||zaczepiać|ansprechen
+DE-ugs|anschmachten|v|||uwielbiać|anbeten
+DE-ugs|anschmeißen|v|||włączać|anmachen
+DE-ugs|antelefonieren|v|||dzwonić|anrufen
+DE-ugs|anwackeln|v|||podchodzić|herankommen
+DE-ugs|anzetteln|v|||przygotować|vorbereiten
+DE-ugs|anöden|v|||nudzić|langweilen
+DE-ugs|arschig|a|||podły|gemein
+DE-ugs|arschkalt|a|||potwornie zimno|saukalt
+DE-ugs|arschlos|a|||znaczenie|Sinn
+DE-ugs|arschteuer|a|||arcykosztowny|sauteuer
+DE-ugs|auf Nimmerwiedersehen|o|||na zawsze|für immer
+DE-ugs|auf Nummer sicher gehen|o|||ryzyko|Risiko
+DE-ugs|auf allen Hochzeiten tanzen|o|||brać udział|mitmachen
+DE-ugs|auf den Kopf hauen|o|||finansowy|finanziell
+DE-ugs|auf gut Deutsch|o|||wyraźny|deutlich
+DE-ugs|auf zwei Hochzeiten tanzen|o|||brać udział|mitmachen
+DE-ugs|aufbrummen|v|||ładować|aufladen
+DE-ugs|aufdonnern|v|||modne dodatki|Accessoire
+DE-ugs|auffuttern|v|||zjadać|aufessen
+DE-ugs|aufgekratzt|a|||nakręcony|aufgedreht
+DE-ugs|aufhalsen|v|||obciążać|belasten
+DE-ugs|aufhin|o|||w górę|aufwärts
+DE-ugs|aufhübschen|v|||upiększać|verschönern
+DE-ugs|aufleiten|v|||włączać|integrieren
+DE-ugs|aufm|o|||na|auf
+DE-ugs|aufmachen|v|||otwierać|öffnen
+DE-ugs|aufn|o|||jeden|ein
+DE-ugs|aufpassen wie ein Luchs|o|||mieć oczy szeroko otwarte|aufpassen wie ein Schießhund
+DE-ugs|aufschwindeln|v|||akceptacja|Akzeptanz
+DE-ugs|aus dem Effeff|o|||świetnie|ausgezeichnet
+DE-ugs|aus den Federn|o|||łóżko|Bett
+DE-ugs|aus der Hüfte schießen|o|||mówić|sprechen
+DE-ugs|aus meiner Sicht|o|||moim zdaniem|meiner Meinung nach
+DE-ugs|ausbaldowern|v|||zbierać|sammeln
+DE-ugs|ausbooten|v|||odrywać|absetzen
+DE-ugs|auseinanderklamüsern|v|||dowiedzieć się|herausfinden
+DE-ugs|ausgefuchst|a|||przebiegły|abgefeimt
+DE-ugs|ausgucken|v|||wyglądać|ausschauen
+DE-ugs|aushecken|v|||wymyślić|ausdenken
+DE-ugs|auskurieren|v|||rzadko|selten
+DE-ugs|ausplappern|v|||zdradzać|ausplaudern
+DE-ugs|auspowern|v|||wyzyskiwać|ausbeuten
+DE-ugs|ausscheißen|v|||jelito|Darm
+DE-ugs|austüfteln|v|||knuć|aushecken
+DE-ugs|babbelas|o|||pijany|betrunken
+DE-ugs|baff|a|||zdumiony|erstaunt
+DE-ugs|bankrottgehen|v|||splajtować|pleitegehen
+DE-ugs|barabern|v|||tyrać|malochen
+DE-ugs|baumeln|v|||huśtać|schwingen
+DE-ugs|bedeppert|a|||bezradny|ratlos
+DE-ugs|bei Wasser und Brot sitzen|o|||siedzieć|sitzen
+DE-ugs|bei jemandem sein|o|||uznawać|anerkennen
+DE-ugs|beibleiben|v|||zatrzymać|anhalten
+DE-ugs|bekifft|a|||gęsty|dicht
+DE-ugs|bekloppt|a|||stuknięty|behämmert
+DE-ugs|belabern|v|||włączać|anmachen
+DE-ugs|belustigen|v|||bawić|bespaßen
+DE-ugs|belämmert|a|||zły|schlecht
+DE-ugs|bemuttern|v|||dbać|sorgen
+DE-ugs|besaufen|v|||upijać|betrinken
+DE-ugs|beschnarchen|v|||noc|Nacht
+DE-ugs|besoffen|a|||pijany|betrunken
+DE-ugs|bespaßen|v|||negatywny|abwertend
+DE-ugs|betrunken wie eine Strandhaubitze|o|||pijany|besoffen
+DE-ugs|bettreif|a|||łóżko|Bett
+DE-ugs|billo|a|||tani|billig
+DE-ugs|biste|o|||ty|du
+DE-ugs|bla, bla, bla|o|||dźwiękonaśladowczy|lautmalerisch
+DE-ugs|blechen|v|||płacić|bezahlen
+DE-ugs|blümerant|a|||zło|übel
+DE-ugs|bombig|a|||fantastycznie|toll
+DE-ugs|breitschlagen|v|||namówić|beschwatzen
+DE-ugs|brummig|a|||nieprzystępny|mürrisch
+DE-ugs|buckelkraxen|v|||nosić|Tragen
+DE-ugs|buddeln|v|||kopać|graben
+DE-ugs|bullig|a|||postawa|Statur
+DE-ugs|busig|a|||biust|Busen
+DE-ugs|büseln|v|||sen|Schlaf
+DE-ugs|catchy|a|||przystępny|eingängig
+DE-ugs|checken|v|||sprawdzać|überprüfen
+DE-ugs|coden|v|||kodować|kodieren
+DE-ugs|cool|a|||opanowany|beherrscht
+DE-ugs|cringe|a|||wstydzić się|fremdschämen
+DE-ugs|daddeln|v|||grać|spielen
+DE-ugs|dalassen|v|||zostawić|hinterlassen
+DE-ugs|dalberig|a|||chlapać jęzorem|schwatzen
+DE-ugs|dalbern|v|||żartować|scherzen
+DE-ugs|daranmachen|v|||dotyczyć|angehen
+DE-ugs|das Maul halten|o|||cichy|still
+DE-ugs|das horizontale Gewerbe|o|||prostytucja|Prostitution
+DE-ugs|daten|v|||randka|Date
+DE-ugs|dauß|o|||na zewnątrz|draußen
+DE-ugs|davonbrausen|v|||zbiegać|davonlaufen
+DE-ugs|davonmachen|v|||zwiewać|abhauen
+DE-ugs|davonrasen|v|||zbiegać|davonlaufen
+DE-ugs|dawai|o|||dalej|los
+DE-ugs|dealen|v|||działać|handeln
+DE-ugs|den Bach runtergehen|o|||powieść|scheitern
+DE-ugs|den Bock zum Gärtner machen|o|||odpowiedzialność|Verantwortung
+DE-ugs|den Karren aus dem Dreck ziehen|o|||wyjście|Ausweg
+DE-ugs|den Kopf hängen lassen|o|||jego|sein
+DE-ugs|den Rest geben|o|||kierować|richten
+DE-ugs|den Rücken kehren|o|||zostawić|verlassen
+DE-ugs|den Schwanz einziehen|o|||kapitulować|kapitulieren
+DE-ugs|den Wurm baden|o|||próbować|versuchen
+DE-ugs|des Wahnsinns fette Beute sein|o|||zmyślać|spinnen
+DE-ugs|dialektal|a|||gwarowy|mundartlich
+DE-ugs|dichthalten|v|||milczeć|stillschweigen
+DE-ugs|dickköpfig|a|||uparty|eigensinnig
+DE-ugs|dickwanstig|a|||brzuchaty|dickbäuchig
+DE-ugs|die Faxen dick haben|o|||tolerować|tolerieren
+DE-ugs|die Faxen dicke haben|o|||mieć po dziurki w nosie|die Nase voll haben
+DE-ugs|die Fliege machen|o|||zwiewać|abhauen
+DE-ugs|die Hosen auf halbmast tragen|o|||żartobliwie|scherzhaft
+DE-ugs|die Katze im Sack kaufen|o|||nabyć|erwerben
+DE-ugs|die Kiemen nicht auseinanderkriegen|o|||milczący|schweigsam
+DE-ugs|die Kuh vom Eis ziehen|o|||rozwiązywać|lösen
+DE-ugs|die Latte höher legen|o|||trudny|schwierig
+DE-ugs|die Mücke machen|o|||zwiewać|abhauen
+DE-ugs|die Platte putzen|o|||oddalać|entfernen
+DE-ugs|die Radieschen von unten ansehen|o|||chować|begraben
+DE-ugs|die Schnauze halten|o|||zamknij się|die Klappe halten
+DE-ugs|die Würmer baden|o|||próbować|versuchen
+DE-ugs|die grauen Zellen|o|||zdolność|Fähigkeit
+DE-ugs|die kleinen grauen Zellen|o|||zdolność|Fähigkeit
+DE-ugs|dissen|v|||mówić|reden
+DE-ugs|dito|o|||miara|Maß
+DE-ugs|dox|o|||wydawać|veröffentlichen
+DE-ugs|drankriegen|v|||odpowiedzialność|Verantwortung
+DE-ugs|draufhaben|v|||opanowywać|beherrschen
+DE-ugs|draufkommen|v|||przyjść do głowy|einfallen
+DE-ugs|drauflosbauen|v|||budować|erbauen
+DE-ugs|drauflosfabulieren|v|||pisać|schreiben
+DE-ugs|drauflosfahren|v|||przystępować|antreten
+DE-ugs|drauflosfeuern|v|||strzelać|schießen
+DE-ugs|drauflosgehen|v|||podążać|verfolgen
+DE-ugs|draufloslaufen|v|||poruszać|bewegen
+DE-ugs|drauflosreiten|v|||jeździć|reiten
+DE-ugs|drauflosrennen|v|||biegać|laufen
+DE-ugs|drauflosschimpfen|v|||narzekać|schimpfen
+DE-ugs|drauflosschlagen|v|||skorzystać z okazji|zuschlagen
+DE-ugs|drauflosschwimmen|v|||pływać|schwimmen
+DE-ugs|draufloswatscheln|v|||iść|gehen
+DE-ugs|draufloswirtschaften|v|||pracować|arbeiten
+DE-ugs|draufstoßen|v|||berliński|berlinisch
+DE-ugs|dreie|o|||cztery|vier
+DE-ugs|drunter und drüber|o|||chaotyczny|chaotisch
+DE-ugs|dun|a|||pijany|betrunken
+DE-ugs|durchdürfen|v|||stać się|passieren
+DE-ugs|durchficken|v|||ruchać sie|koitieren
+DE-ugs|durchfilzen|v|||przeszukiwać|durchsuchen
+DE-ugs|durchfretten|v|||bić|durchschlagen
+DE-ugs|durchlügen|v|||kłamstwo|Lüge
+DE-ugs|durchplumpsen|v|||padać|fallen
+DE-ugs|durchputzen|v|||czyścić|reinigen
+DE-ugs|durchschnüffeln|v|||czesać|durchkämmen
+DE-ugs|durchsäbeln|v|||obcinać|abschneiden
+DE-ugs|durchwagen|v|||przejść|durchqueren
+DE-ugs|dutzendste|o|||liczba atomowa|Ordnungszahl
+DE-ugs|dönern|v|||pierdzieć|furzen
+DE-ugs|düsen|v|||zamiatać|fegen
+DE-ugs|easy|a|||obrazować|darstellen
+DE-ugs|easy peasy|a|||zachód|Mühe
+DE-ugs|eierlegende Wollmilchsau|o|||jajorodny|eierlegend
+DE-ugs|ein Brett vor dem Kopf haben|o|||głupi|töricht
+DE-ugs|ein Rohr verlegen|o|||ruchać sie|koitieren
+DE-ugs|ein Spiel mit dem Feuer|o|||niepewny|ungewiss
+DE-ugs|ein abgebrochener Gartenzwerg|o|||metr bieżący|laufender Meter
+DE-ugs|ein abgebrochener Riese|o|||metr bieżący|laufender Meter
+DE-ugs|ein armes Schwein sein|o|||człowiek|Mensch
+DE-ugs|ein falscher Fuffziger|o|||kłamca|Lügner
+DE-ugs|ein für alle Mal|o|||przyszłość|Zukunft
+DE-ugs|ein wandelndes Lexikon sein|o|||wiedzieć|wissen
+DE-ugs|eindieseln|v|||dezodorant|Deodorant
+DE-ugs|eine Doktorarbeit aus etwas machen|o|||potrzebny|nötig
+DE-ugs|eine Party schmeißen|o|||dać|geben
+DE-ugs|eine Wissenschaft für sich sein|o|||wyzwanie|Herausforderung
+DE-ugs|eine gute Figur machen|o|||działać|wirken
+DE-ugs|einem nackten Mann in die Tasche fassen|o|||pieniądze|Geld
+DE-ugs|einem nackten Mann in die Tasche greifen|o|||pieniądze|Geld
+DE-ugs|einen Abflug machen|o|||oddalać|entfernen
+DE-ugs|einen Braten in der Röhre haben|o|||w ciąży|schwanger
+DE-ugs|einen Hermann machen|o|||przesadzać|übertreiben
+DE-ugs|einen Schnitt machen|o|||sklep|Geschäft
+DE-ugs|einen Sprung in der Schüssel haben|o|||mieć nie po kolei w głowie|nicht alle Tassen im Schrank haben
+DE-ugs|einen Vogel haben|o|||mieć nie po kolei w głowie|nicht alle Tassen im Schrank haben
+DE-ugs|einen abseilen|o|||defekować|defäkieren
+DE-ugs|einen fahren lassen|o|||pierdzieć|furzen
+DE-ugs|einen guten Schnitt machen|o|||sklep|Geschäft
+DE-ugs|einen im Tee haben|o|||strzęp|Fetzen
+DE-ugs|einen in der Krone haben|o|||strzęp|Fetzen
+DE-ugs|einen runterholen|o|||masturbować się|masturbieren
+DE-ugs|einkriegen|v|||nadrabiać|einholen
+DE-ugs|einkringeln|v|||okrążać|einkreisen
+DE-ugs|einmummen|v|||zapakowywać|einpacken
+DE-ugs|einpacken können|o|||powieść|scheitern
+DE-ugs|eins auf den Pelz brennen|o|||strzelać|schießen
+DE-ugs|einsauen|v|||plamić|beschmutzen
+DE-ugs|eintippen|v|||dopasowywać|einfügen
+DE-ugs|ellenlang|a|||ciągle|dauernd
+DE-ugs|entlangbrettern|v|||równolegle|parallel
+DE-ugs|entschwurbeln|v|||wyjaśniać|erklären
+DE-ugs|entspargeln|v|||oddalać|entfernen
+DE-ugs|erpressen|v|||wymuszać|abnötigen
+DE-ugs|erramschen|v|||wzbogacić|bereichern
+DE-ugs|erriechen|v|||czuć|riechen
+DE-ugs|ersäufen|v|||upijać|ertränken
+DE-ugs|es darauf ankommen lassen|o|||zły|schlecht
+DE-ugs|es drauf ankommen lassen|o|||zły|schlecht
+DE-ugs|es zu bunt treiben|o|||hałaśliwie|übermütig
+DE-ugs|etwas an den Haaren herbeiziehen|o|||nielogiczny|unlogisch
+DE-ugs|etwas an den Mann bringen|o|||pozbywać|loswerden
+DE-ugs|etwas auf die lange Bank schieben|o|||odkładać|verschieben
+DE-ugs|etwas gebacken kriegen|o|||dostawać|kriegen
+DE-ugs|etwas im Kopf haben|o|||wiedzieć|wissen
+DE-ugs|etwas im Urin haben|o|||domyślać|ahnen
+DE-ugs|etwas im Urin spüren|o|||przeczucie|Vorahnung
+DE-ugs|etwas in den Sand setzen|o|||sknocić|verbocken
+DE-ugs|etwas mitgehen lassen|o|||kraść|entwenden
+DE-ugs|etwas zu Geld machen|o|||sprzedawać|verkaufen
+DE-ugs|etwas zu hinterlistigen Zwecken verwenden|o|||dupa|Gesäß
+DE-ugs|ever|o|||kiedykolwiek|jemals
+DE-ugs|facebooken|v|||aktywny|aktiv
+DE-ugs|faken|v|||symulować|simulieren
+DE-ugs|faltsch|a|||źle|falsch
+DE-ugs|fenstern|v|||wylewać|rausschmeißen
+DE-ugs|ferngucken|v|||oglądać|fernsehen
+DE-ugs|fertigmachen|v|||kończyć|beenden
+DE-ugs|fetzen|v|||kłócić|streiten
+DE-ugs|fix und fertig|o|||wyczerpany|erschöpft
+DE-ugs|fix und foxi|o|||wykończony|fix und fertig
+DE-ugs|flachlegen|v|||wypalać|hinhauen
+DE-ugs|flunkern|v|||kłamać|lügen
+DE-ugs|flöten gehen|v|||zaginąć|abhandenkommen
+DE-ugs|flüssiges Brot|o|||piwo|Bier
+DE-ugs|foppen|v|||wprowadzić w błąd|äffen
+DE-ugs|fortscheren|v|||odejść|weggehen
+DE-ugs|fotzen|v|||policzkować|ohrfeigen
+DE-ugs|freiweg|o|||strachliwy|Scheu
+DE-ugs|fremdgehen|v|||oszukiwać|betrügen
+DE-ugs|fremdschämen|v|||odczuwać|empfinden
+DE-ugs|fressen|v|||zwierzę|Tier
+DE-ugs|fressen wie ein Scheunendrescher|o|||starannie|ordentlich
+DE-ugs|frommer Wunsch|n|m||życzenie|Wunsch
+DE-ugs|fuffzehn|o|||szesnaście|sechzehn
+DE-ugs|funkelnagelneu|a|||nowy|neu
+DE-ugs|furzen|v|||puścić bąka|pupsen
+DE-ugs|futschikato|a|||orzecznikowy|prädikativ
+DE-ugs|fußballern|v|||śruba|bolzen
+DE-ugs|für lau|o|||za darmo|gratis
+DE-ugs|gaffen|v|||usta|Mund
+DE-ugs|gaga|a|||stuknięty|bekloppt
+DE-ugs|gammeln|v|||pleśnieć|schimmeln
+DE-ugs|gatzen|v|||jąkać się|stammeln
+DE-ugs|geil|a|||atrakcyjny|attraktiv
+DE-ugs|gelernter Ossi|n|m||punkt widzenia|Sichtweise
+DE-ugs|gelle|o|||prawda?|gell
+DE-ugs|gerädert|a|||wyczerpany|erschöpft
+DE-ugs|gewiegt|a|||bystry|aufgeweckt
+DE-ugs|gnatzen|v|||buczeć|brummen
+DE-ugs|goonen|v|||walić konia|wichsen
+DE-ugs|gottverdammmich|o|||niespodzianka|Überraschung
+DE-ugs|grapschen|v|||łapać|ergreifen
+DE-ugs|große Augen machen|o|||zadziwiać|staunen
+DE-ugs|große Töne spucken|o|||rozcinać|aufschneiden
+DE-ugs|großkotzig|a|||przesadzać|übertreiben
+DE-ugs|grüne Witwe|n|f||w drodze|unterwegs
+DE-ugs|grüner wirds nicht|o|||zielony|Grün
+DE-ugs|gut beieinander sein|o|||mocno|kräftig
+DE-ugs|göbeln|v|||wymiotować|erbrechen
+DE-ugs|haarscharf|a|||prawie|beinahe
+DE-ugs|habs|o|||to|es
+DE-ugs|hackedicht|a|||pijany jak bela|sturzbetrunken
+DE-ugs|hallöchen|v|||powitanie|Begrüßung
+DE-ugs|hammerhart|a|||trudny|schwierig
+DE-ugs|happy|a|||zadowolenie|Zufriedenheit
+DE-ugs|harter Hund|n|m||chłopak|Bursche
+DE-ugs|hauß|o|||z|heraus
+DE-ugs|haußen|v|||poza|außerhalb
+DE-ugs|heil machen|v|||naprawiać|reparieren
+DE-ugs|herankarren|v|||uczyć|beibringen
+DE-ugs|heranmachen|v|||dotyczyć|angehen
+DE-ugs|hereinlassen|v|||wpuszczać|einlassen
+DE-ugs|hereinlegen|v|||oszukiwać|übervorteilen
+DE-ugs|hereinstecken|v|||wsadzać|hineinstecken
+DE-ugs|herhaben|v|||dostać|bekommen
+DE-ugs|herhören|v|||podsłuchiwać|lauschen
+DE-ugs|hersollen|v|||pochodzić|herkommen
+DE-ugs|herumdrucksen|v|||jąkać się|stammeln
+DE-ugs|herumgammeln|v|||zależeć|abhängen
+DE-ugs|herumkrakeelen|v|||krzyczeć|schreien
+DE-ugs|herumkramen|v|||grzebać|wühlen
+DE-ugs|herumkurven|v|||objeżdżać|herumfahren
+DE-ugs|herumlungern|v|||zależeć|abhängen
+DE-ugs|herumschleppen|v|||nosić coś ze sobą|herumtragen
+DE-ugs|herumschnuppern|v|||węszyć|schnüffeln
+DE-ugs|herumstreiten|v|||dyskusja|Auseinandersetzung
+DE-ugs|herumstänkern|v|||beczeć|meckern
+DE-ugs|herumtelefonieren|v|||telefon|Telefon
+DE-ugs|herumzappen|v|||zainteresowanie|Interesse
+DE-ugs|herumärgern|v|||złość|Ärger
+DE-ugs|heulen|v|||opłakiwać|beklagen
+DE-ugs|heulen wie ein Schlosshund|o|||płakać jak bóbr|weinen wie ein Schlosshund
+DE-ugs|hibbelig|a|||nerwowy|nervös
+DE-ugs|hineingucken|v|||zajrzeć|hineinsehen
+DE-ugs|hinkriegen|v|||dawać radę|schaffen
+DE-ugs|hint|o|||położony|gelegen
+DE-ugs|hinterfotzig|a|||podstępny|hinterlistig
+DE-ugs|hinterhaken|v|||poddać|unterziehen
+DE-ugs|hinterherdackeln|v|||towarzyszyć|begleiten
+DE-ugs|hinters|o|||to|das
+DE-ugs|hoho|o|||odrzucenie|Ablehnung
+DE-ugs|huckepack|o|||bawarski|bairisch
+DE-ugs|hundemüde|a|||emocjonalny|emotional
+DE-ugs|hundsmüde|a|||wyczerpany|erschöpft
+DE-ugs|hutzelig|a|||postawa|Statur
+DE-ugs|hypen|v|||wyolbrzymiać|aufbauschen
+DE-ugs|hä|o|||kto|wer
+DE-ugs|hätte, hätte, Fahrradkette|o|||możliwy|möglich
+DE-ugs|im Clinch liegen|o|||prowadzić|führen
+DE-ugs|im Dreck wühlen|o|||nieprzyjemność|Unannehmlichkeit
+DE-ugs|im Nebel herumstochern|o|||strategia|Strategie
+DE-ugs|im Nebel stochern|o|||łowić ryby w mętnej wodzie|im Trüben fischen
+DE-ugs|im Schnitt|o|||przeciętny|durchschnittlich
+DE-ugs|in Schach halten|o|||niebezpieczny|gefährlich
+DE-ugs|in den Clinch gehen|o|||zaczynać|anfangen
+DE-ugs|in den Clinch nehmen|o|||opresja|Bedrängnis
+DE-ugs|in den Federn|o|||łóżko|Bett
+DE-ugs|in die Eisen gehen|o|||kopać|treten
+DE-ugs|in die Federn|o|||łóżko|Bett
+DE-ugs|in die Luft fliegen|o|||eksplodować|explodieren
+DE-ugs|in ein Wespennest stechen|o|||podniecenie|Aufregung
+DE-ugs|in meinen Augen|o|||moim zdaniem|meiner Meinung nach
+DE-ugs|in trockenen Tüchern|o|||gotowy|fertig
+DE-ugs|inlinen|v|||jeździć na rolkach|bladen
+DE-ugs|inlinern|v|||jeździć na rolkach|bladen
+DE-ugs|inner|o|||który|der
+DE-ugs|ins Ohr gehen|o|||melodia|Melodie
+DE-ugs|instand besetzen|v|||zamieszkać|einziehen
+DE-ugs|isses|o|||to|es
+DE-ugs|jammerschade|a|||Namibia|Namibia
+DE-ugs|jawoll|o|||naśladować|nachahmen
+DE-ugs|je oller, je doller|o|||seksualny|sexuell
+DE-ugs|jemandem Honig um den Bart schmieren|o|||schlebiać|schmeicheln
+DE-ugs|jemandem Honig um den Mund schmieren|o|||schlebiać|schmeicheln
+DE-ugs|jemandem Honig ums Maul schmieren|o|||schlebiać|schmeicheln
+DE-ugs|jemandem an die Wäsche gehen|o|||popełnić|verüben
+DE-ugs|jemandem auf den Keks gehen|o|||grać na nerwach|auf die Nerven gehen
+DE-ugs|jemandem auf den Zahn fühlen|o|||wypytać|aushorchen
+DE-ugs|jemandem auf die Hühneraugen treten|o|||obrażać|beleidigen
+DE-ugs|jemandem das Gas abdrehen|o|||obrócić się|umdrehen
+DE-ugs|jemandem den Hals abdrehen|o|||obrócić się|umdrehen
+DE-ugs|jemandem den Kopf verdrehen|o|||robić|machen
+DE-ugs|jemandem den Leviten lesen|o|||wskazywać|hinweisen
+DE-ugs|jemandem die Hörner aufsetzen|o|||zdradzać|fremdgehen
+DE-ugs|jemandem eine kleben|o|||policzkować|ohrfeigen
+DE-ugs|jemandem eine scheuern|o|||policzkować|ohrfeigen
+DE-ugs|jemandem eins auswischen|o|||zemsta|Rache
+DE-ugs|jemandem fällt die Decke auf den Kopf|o|||z|heraus
+DE-ugs|jemandem gegen den Strich gehen|o|||zainteresowanie|Interesse
+DE-ugs|jemandem in den Suppentopf fallen|o|||jedzenie|Essen
+DE-ugs|jemandem in die Suppe fallen|o|||jedzenie|Essen
+DE-ugs|jemanden am Schlafittchen haben|o|||łapać|ergreifen
+DE-ugs|jemanden auf die Hörner nehmen|o|||atakować|angreifen
+DE-ugs|jemanden bringen keine zehn Pferde irgendwohin|o|||w żadnym razie|keinesfalls
+DE-ugs|jemanden einen Kopf kürzer machen|o|||ścinać|enthaupten
+DE-ugs|jemanden hinter die Fichte führen|o|||mylić|täuschen
+DE-ugs|jemanden in Zuckerwatte packen|o|||traktować|behandeln
+DE-ugs|jemanden in die Wüste schicken|o|||wypowiadać (umowę)|kündigen
+DE-ugs|jemanden in die Zange nehmen|o|||ciśnienie|Druck
+DE-ugs|jemanden nicht mit dem Arsch angucken|o|||ignorować|ignorieren
+DE-ugs|jemanden nicht mit dem Arsch ansehen|o|||ignorować|ignorieren
+DE-ugs|jemanden ungespitzt in den Boden hauen|o|||pobić|verprügeln
+DE-ugs|jemanden ungespitzt in den Boden rammen|o|||sprać kogoś po mordzie|jemandem die Fresse polieren
+DE-ugs|jemanden ungespitzt in den Boden schlagen|o|||pobić|verprügeln
+DE-ugs|jemanden unter Druck setzen|o|||pchać|antreiben
+DE-ugs|jemanden unter seine Fittiche nehmen|o|||otrzymać|zuteilwerden
+DE-ugs|jemanden vom Hocker hauen|o|||zadziwiać|Erstaunen
+DE-ugs|joa|o|||zgoda|Einverständnis
+DE-ugs|jobben|v|||działalność|Tätigkeit
+DE-ugs|junges Gemüse|o|||doświadczenie|Erfahrung
+DE-ugs|jungsch|a|||dawny|Alter
+DE-ugs|kacken|v|||krzesło|Stuhl
+DE-ugs|kackendreist|a|||bezczelny|frech
+DE-ugs|kalte Dusche|o|||rozczarowanie|Enttäuschung
+DE-ugs|kaltmachen|v|||zabijać|töten
+DE-ugs|kandidel|a|||jowialny|heiter
+DE-ugs|kapieren|v|||rozumieć|begreifen
+DE-ugs|kaputt treten|v|||rozdeptać|zertreten
+DE-ugs|kaputtarbeiten|v|||dodawać|zufügen
+DE-ugs|kaputtlachen|v|||emocjonalny|emotional
+DE-ugs|kaputtmachen|v|||niszczyć|zerstören
+DE-ugs|kaputttrampeln|v|||tratować|zertrampeln
+DE-ugs|kaputttreten|v|||niszczyć|zerstören
+DE-ugs|karren|v|||wózek|Karren
+DE-ugs|kein Aas|o|||nikt|keiner
+DE-ugs|kein Auge zutun|o|||czujny|wach
+DE-ugs|kein Zuckerschlecken sein|o|||nieprzyjemny|unangenehm
+DE-ugs|keine Sau|o|||jedyny|einzig
+DE-ugs|keine Verwandten kennen|o|||sukces|Erfolg
+DE-ugs|kieken|v|||ujrzeć|sehen
+DE-ugs|kiesätig|a|||historyczny|historisch
+DE-ugs|kiffen|v|||ćpać|haschen
+DE-ugs|killen|v|||zniszczyć|auslöschen
+DE-ugs|klammheimlich|a|||skryty|heimlich
+DE-ugs|klapperdürr|a|||wychudzony|abgemagert
+DE-ugs|klar wie Kloßbrühe|o|||jasne jak słońce|sonnenklar
+DE-ugs|klasse|a|||wspaniały|großartig
+DE-ugs|klatschhaft|a|||gadatliwy|geschwätzig
+DE-ugs|klatschnass|a|||mokry|nass
+DE-ugs|kleinere Brötchen backen|o|||wycofywać|zurücknehmen
+DE-ugs|klitzeklein|a|||mały|klein
+DE-ugs|klugscheißen|v|||północnoniemiecki|norddeutsch
+DE-ugs|knauserig|a|||skąpy|geizig
+DE-ugs|knickerig|a|||skąpy|geizig
+DE-ugs|knickrig|a|||skąpy|geizig
+DE-ugs|knorke|a|||świetnie|ausgezeichnet
+DE-ugs|knutschen|v|||całować|küssen
+DE-ugs|koksen|v|||kokaina|Kokain
+DE-ugs|kotzen|v|||potoczny|umgangssprachlich
+DE-ugs|krakeln|v|||bazgrać|kritzeln
+DE-ugs|kramen|v|||grzebać|wühlen
+DE-ugs|kranklachen|v|||emocjonalny|emotional
+DE-ugs|kriegen|v|||otrzymywać|erhalten
+DE-ugs|krummlachen|v|||niedbały|salopp
+DE-ugs|kruzitürken|v|||cholera|Mist
+DE-ugs|kuhhandeln|v|||polityka|Politik
+DE-ugs|kuren|v|||leczenie|Kur
+DE-ugs|kurz und bündig|o|||ścisły|prägnant
+DE-ugs|labern|v|||bełkotać|lallen
+DE-ugs|lahmarschig|a|||ślamazarny|lahm
+DE-ugs|lala|o|||w miarę|einigermaßen
+DE-ugs|latzen|v|||wydawać|ausgeben
+DE-ugs|lebender Briefkasten|n|m||rzadko|selten
+DE-ugs|lebendes Fossil|n|n||biologia|Biologie
+DE-ugs|leinwand|a|||super|cool
+DE-ugs|letschert|a|||miękki|weich
+DE-ugs|lingen|v|||powieść się|glücken
+DE-ugs|locker vom Hocker|o|||lekki|leicht
+DE-ugs|losmachen|v|||uwalniać|befreien
+DE-ugs|loswerden|v|||potoczny|umgangssprachlich
+DE-ugs|loszittern|v|||ruszać|losgehen
+DE-ugs|luschern|v|||patrzeć|gucken
+DE-ugs|lästiges Wimmerl|o|||upierdliwiec|Nervensäge
+DE-ugs|macht nichts|o|||nic nie szkodzi|das macht nichts
+DE-ugs|machtlos vis-à-vis stehen|o|||przyglądać się|zusehen
+DE-ugs|machulle|a|||spłukany|pleite
+DE-ugs|mal|o|||raz|einmal
+DE-ugs|mantschen|v|||grzebać|wühlen
+DE-ugs|massenweise|o|||masowy|massenhaft
+DE-ugs|matschen|v|||rozgniatać|zermatschen
+DE-ugs|maulfaul|a|||małomówny|wortkarg
+DE-ugs|meckern|v|||jazgotać|keifen
+DE-ugs|megaalt|a|||stary jak świat|steinalt
+DE-ugs|meine Wenigkeit|o|||ja|ich
+DE-ugs|meiner Ansicht nach|o|||moim zdaniem|meiner Meinung nach
+DE-ugs|menetekeln|v|||przeczuwać|vorausahnen
+DE-ugs|menno|o|||przecież|doch
+DE-ugs|menschengemacht|a|||antropogeniczny|anthropogen
+DE-ugs|meschugge|a|||szalony|verrückt
+DE-ugs|mies|a|||zło|übel
+DE-ugs|mit Schmackes|o|||energiczny|energisch
+DE-ugs|mit allem Drum und Dran|o|||całkowicie|vollständig
+DE-ugs|mit jemandem ist nicht gut Kirschen essen|o|||zadzierać|anlegen
+DE-ugs|mithaben|v|||mieć coś przy sobie|dabeihaben
+DE-ugs|mordssauer|a|||wściekły|bitterböse
+DE-ugs|mucksch|a|||północnoniemiecki|norddeutsch
+DE-ugs|mundartl.|o|||gwarowy|mundartlich
+DE-ugs|mundfaul|a|||małomówny|wortkarg
+DE-ugs|muskelbepackt|a|||umięśniony|muskulös
+DE-ugs|männermordend|a|||niebezpieczny|gefährlich
+DE-ugs|nach dem Mond gehen|o|||zegarek|Uhr
+DE-ugs|nachgerade|o|||w końcu|endlich
+DE-ugs|nackicht|a|||nosić|tragen
+DE-ugs|nackig|a|||zachmurzony|bedeckt
+DE-ugs|nassauern|v|||pasożytować|schmarotzen
+DE-ugs|nee|o|||nie|nein
+DE-ugs|neger|a|||niewypłacalny|bankrott
+DE-ugs|net|o|||nie|nicht
+DE-ugs|nice|a|||dobrze|gut
+DE-ugs|nich|o|||nie|nicht
+DE-ugs|nicht alle Latten am Zaun haben|o|||mieć nie po kolei w głowie|nicht alle Tassen im Schrank haben
+DE-ugs|nicht alle Pfeile im Köcher haben|o|||mieć nie po kolei w głowie|nicht alle Tassen im Schrank haben
+DE-ugs|nicht alle Tassen im Schrank haben|o|||zmyślać|spinnen
+DE-ugs|nicht aus dem Quark kommen|o|||marudzić|trödeln
+DE-ugs|nicht aus der Welt sein|o|||jego|sein
+DE-ugs|nicht von gestern sein|o|||zacofany|rückschrittlich
+DE-ugs|nicht von schlechten Eltern|o|||nieźle|nicht schlecht
+DE-ugs|nichtsdestotrotz|o|||jednak|dennoch
+DE-ugs|nickkoppen|v|||kiwać|nicken
+DE-ugs|nickköppen|v|||podnieść|heben
+DE-ugs|niftern|v|||umierać|sterben
+DE-ugs|nillenkrank|a|||weneryczny|venerisch
+DE-ugs|nor|o|||nie|nicht wahr
+DE-ugs|nor ni|o|||to|es
+DE-ugs|notwendigerweise|o|||koniecznie|unbedingt
+DE-ugs|nu|o|||teraz|jetzt
+DE-ugs|nu wor|o|||to|es
+DE-ugs|nur über meine Leiche|o|||nigdy|niemals
+DE-ugs|orangen|a|||czerwony|rot
+DE-ugs|oxidieren|v|||rdzewieć|rosten
+DE-ugs|oxydieren|v|||wpływać|eingehen
+DE-ugs|pampern|v|||prezent|Geschenk
+DE-ugs|pappen|v|||przykleić|kleben
+DE-ugs|passé|a|||ubiegły|vergangen
+DE-ugs|pennen|v|||rozwiązywać|knacken
+DE-ugs|perdu|a|||przegrany|verloren
+DE-ugs|picobello|a|||czyściutki|blitzblank
+DE-ugs|piefig|a|||staroświecki|altmodisch
+DE-ugs|piekfein|a|||ekskluzywny|exklusiv
+DE-ugs|piesacken|v|||gnębić|quälen
+DE-ugs|piksen|v|||kłuć|stechen
+DE-ugs|pinkeln|v|||oddawać|urinieren
+DE-ugs|pissen|v|||odlewać|pinkeln
+DE-ugs|pladdern|v|||północnoniemiecki|norddeutsch
+DE-ugs|plattert|a|||łysina|Glatze
+DE-ugs|plemplem|a|||szalony|verrückt
+DE-ugs|pofen|v|||rozwiązywać|knacken
+DE-ugs|popeln|v|||nos|Nase
+DE-ugs|pornös|a|||super|geil
+DE-ugs|prollig|a|||plebejusz|Proll
+DE-ugs|promovieren|v|||tytuł doktora|Doktortitel
+DE-ugs|protzig|a|||bufoński|angeberisch
+DE-ugs|pudelnackt|a|||golusieńki|splitternackt
+DE-ugs|pudelnass|a|||mokry|nass
+DE-ugs|pummelig|a|||okrągły|rundlich
+DE-ugs|pummlig|a|||okrągły|rundlich
+DE-ugs|puschen|v|||sikać|Pipi machen
+DE-ugs|pöhlen|v|||śruba|bolzen
+DE-ugs|quabbelig|a|||niewyraźny|schwammig
+DE-ugs|quagetzen|v|||rechotać|quaken
+DE-ugs|quarzen|v|||przeprowadzić do końca|durchziehen
+DE-ugs|querbeet|o|||rząd|Ordnung
+DE-ugs|quietschgelb|a|||jaskrawożółty|grellgelb
+DE-ugs|quietschrot|a|||czerwony jak burak|knallrot
+DE-ugs|quizzen|v|||quiz|Quiz
+DE-ugs|radeln|v|||jechać na rower|Rad fahren
+DE-ugs|rallen|v|||rozumieć|verstehen
+DE-ugs|rallig|a|||podniecony|erregt
+DE-ugs|rangeln|v|||szarpać|balgen
+DE-ugs|rappelvoll|a|||potoczny|umgangssprachlich
+DE-ugs|rasen|v|||spieszyć|hasten
+DE-ugs|rassig|a|||egzotyczny|exotisch
+DE-ugs|rattenscharf|a|||fantastyczny|fantastisch
+DE-ugs|ratzen|v|||rozwiązywać|knacken
+DE-ugs|raushören|v|||poznać|erkennen
+DE-ugs|rauslassen|v|||opuścić|herauslassen
+DE-ugs|rausrutschen|v|||objawiać|offenbaren
+DE-ugs|rausschmeißen|v|||wyrzucić|hinauswerfen
+DE-ugs|rauszögern|v|||otwierać|aufschieben
+DE-ugs|redefaul|a|||małomówny|wortkarg
+DE-ugs|reihenweise|o|||masowy|massenhaft
+DE-ugs|reihern|v|||potoczny|umgangssprachlich
+DE-ugs|reinbuttern|v|||wsadzać|hineinstecken
+DE-ugs|reingrätschen|v|||piłka|Ball
+DE-ugs|reinpfeifen|v|||konsumować|konsumieren
+DE-ugs|rotsehen|v|||eksplodować|explodieren
+DE-ugs|rotwelsch|a|||slang|Slang
+DE-ugs|ruckzuck|o|||z miejsca|auf der Stelle
+DE-ugs|rumerzählen|v|||poinformować|mitteilen
+DE-ugs|rumgammeln|v|||bezczynność|Müßiggang
+DE-ugs|runterwirtschaften|v|||upadek|Niedergang
+DE-ugs|räsonieren|v|||marudzić|nörgeln
+DE-ugs|sackerment|o|||klątwa|Fluchen
+DE-ugs|saubillig|a|||tani jak barszcz|spottbillig
+DE-ugs|saukalt|a|||arktyczny|arktisch
+DE-ugs|scheckiglachen|v|||emocjonalny|emotional
+DE-ugs|scheffeln|v|||sprzątać|abräumen
+DE-ugs|scheiß die Wand an|o|||obojętność|Desinteresse
+DE-ugs|scheißen|v|||defekować|defäkieren
+DE-ugs|scheißkalt|a|||oziębły|eiskalt
+DE-ugs|schepp|a|||skośny|schräg
+DE-ugs|schiech|a|||wstrętny|abscheulich
+DE-ugs|schiefgehen|v|||nie udawać się|misslingen
+DE-ugs|schiefliegen|v|||być w błędzie|auf dem Holzweg sein
+DE-ugs|schlankweg|o|||wręcz|geradeheraus
+DE-ugs|schlappschwänzig|a|||pizda|Schlappschwanz
+DE-ugs|schlauchen|v|||porzucać|aussetzen
+DE-ugs|schlossern|v|||wykonywać|ausführen
+DE-ugs|schludern|v|||partaczyć|pfuschen
+DE-ugs|schmeißen|v|||rzucać|werfen
+DE-ugs|schnoddrig|a|||zuchwale|dreist
+DE-ugs|schnurzegal|a|||wszystko jedno|scheißegal
+DE-ugs|schnurzpiepegal|a|||wszystko jedno|scheißegal
+DE-ugs|schocken|v|||przestraszyć|erschrecken
+DE-ugs|schräger Vogel|n|m||maniak|Freak
+DE-ugs|schuften|v|||tyrać|malochen
+DE-ugs|schwallen|v|||chlapać jęzorem|schwadronieren
+DE-ugs|schwanzgesteuert|a|||lubieżny|lüstern
+DE-ugs|schwedische Gardinen|n|f||więzienie|Gefängnis
+DE-ugs|schwertun|o|||bawarski|bairisch
+DE-ugs|schwulenfeindlich|a|||homofobiczny|homophob
+DE-ugs|seinen Schnitt machen|o|||sklep|Geschäft
+DE-ugs|selber|o|||sam|allein
+DE-ugs|sich aufs Ohr legen|o|||położyć|hinlegen
+DE-ugs|sich aus dem Staub machen|o|||odrywać|absetzen
+DE-ugs|sich bei jemandem sehen lassen|o|||odwiedzać|besuchen
+DE-ugs|sich die Eier schaukeln|o|||odpoczywać|chillen
+DE-ugs|sich einen feuchten Kehricht um etwas kümmern|o|||przestrzegać|beachten
+DE-ugs|sich etwas unter den Nagel reißen|o|||wziąć ze sobą|einstecken
+DE-ugs|sich etwas zwischen die Kiemen schieben|o|||jeść|essen
+DE-ugs|sich in geistige Unkosten stürzen|o|||łamać sobię głowę|sich den Kopf zerbrechen
+DE-ugs|sich nicht die Butter vom Brot nehmen lassen|o|||oszukiwać|übervorteilen
+DE-ugs|sich vom Acker machen|o|||zwiewać|abhauen
+DE-ugs|siebziger|a|||liczba|Zahl
+DE-ugs|skippen|v|||pominąć|überspringen
+DE-ugs|snacken|v|||przekąska|Zwischenmahlzeit
+DE-ugs|so tun, als ob|o|||tryb łączący|Konjunktiv
+DE-ugs|socken|v|||iść|gehen
+DE-ugs|sorry|o|||przepraszam|Entschuldigung
+DE-ugs|sowas|o|||taki|so
+DE-ugs|speiben|v|||wymiotować|erbrechen
+DE-ugs|sperrangelweit|a|||otwarty|offen
+DE-ugs|spitzenmäßig|a|||świetnie|ausgezeichnet
+DE-ugs|splitterfasernackt|a|||golusieńki|splitternackt
+DE-ugs|sprechfaul|a|||małomówny|wortkarg
+DE-ugs|stante pede|o|||z miejsca|auf der Stelle
+DE-ugs|sternhagelvoll|a|||zalany w sztok|stockbesoffen
+DE-ugs|stiefeln|v|||iść|gehen
+DE-ugs|stierln|o|||przeszukiwać|durchsuchen
+DE-ugs|stiften gehen|o|||potoczny|umgangssprachlich
+DE-ugs|stinknormal|a|||norma|Norm
+DE-ugs|stinksauer|a|||wściekły|bitterböse
+DE-ugs|stinkwütend|a|||wściekły|bitterböse
+DE-ugs|stockbesoffen|a|||pijany jak bela|sturzbetrunken
+DE-ugs|stockkatholisch|a|||arcykatolicki|erzkatholisch
+DE-ugs|stocksauer|a|||wściekły|bitterböse
+DE-ugs|stremmen|v|||szczypać|zwicken
+DE-ugs|stupsen|v|||rozpoczynać|anstoßen
+DE-ugs|sturzbesoffen|a|||zalany w sztok|stockbesoffen
+DE-ugs|stylisch|a|||super|cool
+DE-ugs|stylish|a|||super|cool
+DE-ugs|suchten|v|||konsumować|konsumieren
+DE-ugs|super|a|||świetnie|ausgezeichnet
+DE-ugs|superkurz|a|||zwykle|üblicherweise
+DE-ugs|supi|a|||wspaniały|großartig
+DE-ugs|sülzen|v|||marudzić|schwafeln
+DE-ugs|tackern|v|||przypinać|anheften
+DE-ugs|taffer|o|||pracować|arbeiten
+DE-ugs|toter Briefkasten|n|m||rzadko|selten
+DE-ugs|totgehen|v|||umierać|sterben
+DE-ugs|touren|v|||koncert|Konzert
+DE-ugs|tricksen|v|||szmuglować|schummeln
+DE-ugs|trübe Tulpe|o|||zarozumiały|überheblich
+DE-ugs|tschüs|o|||addio|addio
+DE-ugs|umherkurven|v|||objeżdżać|herumfahren
+DE-ugs|umherschleppen|v|||nosić coś ze sobą|herumtragen
+DE-ugs|umnieten|v|||zastrzelić|niederschießen
+DE-ugs|umrubeln|v|||wymieniać|umtauschen
+DE-ugs|ungefrühstückt|a|||mieć|haben
+DE-ugs|ungelogen|v|||faktycznie|tatsächlich
+DE-ugs|unken|v|||telepajęczarstwo|schwarzsehen
+DE-ugs|unters|o|||to|das
+DE-ugs|untig|o|||poniżej|unterhalb
+DE-ugs|urlauben|v|||urlop|Urlaub
+DE-ugs|veraasen|v|||marnować|vergeuden
+DE-ugs|verarschen|v|||nabierać|foppen
+DE-ugs|verbocken|v|||przydatność|Eignung
+DE-ugs|verbraten|v|||marnować|verschwenden
+DE-ugs|verdreschen|v|||pobić|verprügeln
+DE-ugs|verdünnisieren|v|||ulotnić się|verduften
+DE-ugs|vergammeln|v|||psuć|verderben
+DE-ugs|vergammelt|a|||jadalny|genießbar
+DE-ugs|vergeben|a|||podzielić|verteilen
+DE-ugs|verhochdeutschen|v|||przenosić|übertragen
+DE-ugs|verhohnepiepeln|v|||kpina|Spott
+DE-ugs|verhuren|v|||kurwa|Hure
+DE-ugs|verjubeln|v|||marnować|vergeuden
+DE-ugs|verjuxen|v|||marnować|vergeuden
+DE-ugs|verkamisolen|v|||tłuc|verdreschen
+DE-ugs|verknusen|v|||uporać|bewältigen
+DE-ugs|verkonsumieren|v|||pić|trinken
+DE-ugs|verkrümeln|v|||odejść|weggehen
+DE-ugs|vermurksen|v|||źle|falsch
+DE-ugs|vernagelt sein|o|||tępy|begriffsstutzig
+DE-ugs|verplappern|v|||zdradzać|ausplaudern
+DE-ugs|verplempern|v|||marnować|vergeuden
+DE-ugs|verquatschen|v|||odkrywać|enthüllen
+DE-ugs|verramschen|v|||odpychać|abstoßen
+DE-ugs|verröcheln|v|||działać|funktionieren
+DE-ugs|verscheißern|v|||poważny|ernst
+DE-ugs|verschrumpeln|v|||osiadać|legen
+DE-ugs|verschwurbeln|v|||ukrywać|verschleiern
+DE-ugs|verschüren|v|||spalić|verheizen
+DE-ugs|versemmeln|v|||zawalić|vermasseln
+DE-ugs|verspargeln|v|||modyfikować|verändern
+DE-ugs|verstänkern|v|||smród|Gestank
+DE-ugs|verticken|v|||sprzedawać|veräußern
+DE-ugs|vertickern|v|||sprzedawać|veräußern
+DE-ugs|vertrimmen|v|||młócić|dreschen
+DE-ugs|vertrödeln|v|||mylić|vertun
+DE-ugs|verzocken|v|||tracić|verlieren
+DE-ugs|veräppeln|v|||pozwalać|erlauben
+DE-ugs|voller|o|||pełny|voll
+DE-ugs|von etwas Wind bekommen|o|||wiedza|Kenntnis
+DE-ugs|vong|o|||wypowiedź|Aussage
+DE-ugs|vor Faulheit stinken|o|||leniwy|faul
+DE-ugs|vorne und hinten nicht|o|||w ogóle|überhaupt
+DE-ugs|vors|o|||to|das
+DE-ugs|vorzeigbar|a|||znaczny|ansehnlich
+DE-ugs|wa|o|||nie|nicht wahr
+DE-ugs|warmmachen|v|||ocieplać|erwärmen
+DE-ugs|weghelfen|v|||pokonać|überwinden
+DE-ugs|wegknabbern|v|||obgryzać|abnagen
+DE-ugs|wegleugnen|v|||usuwać|beseitigen
+DE-ugs|wegnicken|v|||zdrzemnąć się|einnicken
+DE-ugs|wegsacken|v|||zniknąć|verschwinden
+DE-ugs|weismachen|v|||raczyć|auftischen
+DE-ugs|wenn Ostern und Pfingsten auf einen Tag fallen|o|||na Święty Nigdy|am Sankt-Nimmerleins-Tag
+DE-ugs|wenn man vom Teufel spricht|o|||frazes|Phrase
+DE-ugs|wenns|o|||gdy|wenn
+DE-ugs|wichteln|v|||obdarzać|beschenken
+DE-ugs|wichtigtuerisch|a|||władza|macht
+DE-ugs|wie Titte mit Ei schmecken|o|||smakować|schmecken
+DE-ugs|wie aus Eimern gießen|o|||lać jak z cebra|wie aus Eimern schütten
+DE-ugs|wie aus Eimern schütten|o|||lać jak z cebra|in Strömen regnen
+DE-ugs|wie bei Hempels unterm Sofa|o|||chaotyczny|chaotisch
+DE-ugs|wie die Feuerwehr|o|||szybko|schnell
+DE-ugs|wie die Nase des Mannes, so sein Johannes|o|||penis|Penis
+DE-ugs|wie die Pest|o|||cecha|Eigenschaft
+DE-ugs|wie ein Auto gucken|o|||zaskoczony|verblüfft
+DE-ugs|wie ein Storch im Salat|o|||kaleki|ungelenk
+DE-ugs|wie ein begossener Pudel|o|||zawstydzony|beschämt
+DE-ugs|wie mit Eimern gießen|o|||lać jak z cebra|in Strömen regnen
+DE-ugs|wie vernagelt sein|o|||tępy|begriffsstutzig
+DE-ugs|wo man hinspuckt|o|||wszędzie|allerorts
+DE-ugs|wrachtach|o|||faktycznie|tatsächlich
+DE-ugs|wumpe|a|||obojętnie|egal
+DE-ugs|wuppen|v|||uporać|bewältigen
+DE-ugs|wuseln|v|||poruszać|bewegen
+DE-ugs|x-beliebig|a|||dowolny|beliebig
+DE-ugs|zappenduster|a|||ciemny|dunkel
+DE-ugs|zappzarapp|o|||raz-dwa|zack
+DE-ugs|zermatschen|v|||rozgnieść|zerquetschen
+DE-ugs|zerschnippeln|v|||rozciąć|zerschneiden
+DE-ugs|zersäbeln|v|||rozdzielać|zerteilen
+DE-ugs|zipfeln|v|||rąbek|Saum
+DE-ugs|zoffen|v|||spór|Streit
+DE-ugs|zuallererst|o|||najpierw|zuerst
+DE-ugs|zueinanderlassen|v|||organizm|Lebewesen
+DE-ugs|zufeuern|v|||bić|schlagen
+DE-ugs|zum Nulltarif|o|||za darmo|gratis
+DE-ugs|zum Saufüttern|o|||w bród|in Hülle und Fülle
+DE-ugs|zumachen|v|||zamykać|schließen
+DE-ugs|zusammenlügen|v|||wynaleźć|erfinden
+DE-ugs|zusammenmanschen|v|||zbijać|zusammendrücken
+DE-ugs|zusammenmantschen|v|||zbijać|zusammendrücken
+DE-ugs|zusammenrumpeln|v|||zderzać|zusammenprallen
+DE-ugs|zusammentelefonieren|v|||rokować|besprechen
+DE-ugs|zwote|a|||drugi|zweite
+DE-ugs|äbsch|a|||heski|hessisch
+DE-ugs|überbleiben|v|||odpadać|abfallen
+DE-ugs|überfressen|v|||negatywny|abwertend
+DE-ugs|übers|o|||to|das
+DE-ugs|’n|o|||jeden|ein
+DE-ugs|’n Abend|o|||dobry wieczór|guten Abend
+DE-ugs|’naus|o|||z|heraus
+DE-ugs|’ner|o|||jeden|einer
+DE-ugs|’s|o|||to|es
+DE-ugs|’s Maul halten|o|||wykrzyknik|Interjektion
+AT-CH|festen|v|||świętować|feiern
+DE-ugs|rum|o|||naokoło,dookoła,wokół|herum
+AT|AL|o|m||kurs uzupełniający|AUL
+AT|MS|o|f||szkoła średnia|
+DE-ugs|FCK|o|m||kopenhaski klub piłkarski|
+DE-ugs|paschen|v|||rzucać kostką,rzucić kostką|
+DE-ugs|Pascher|n|m|=|przemytnik|Schmuggler
+DE-ugs|Abfuhr|n|f|Abfuhren|wywózka|Abtransport
+DE-ugs|zuschütten|v|||zasypywać,zasypać|
+AT|Sprossenkohl|n|m||brokuł|Winterblumenkohl
+CH|Zucchetti|n|m||cukinia|Zucchini
+DE-ugs|Radaubruder|n|m||awanturnik|
+AT-ugs|pedant|a|||pedantyczny|pedantisch
+AT-ugs|stad|a|||spokojny|
+DE-ugs|immerzu|o|||ciągle,stale,ustawicznie|
+DE-ugs|abknabbern|v|||obgryzać,obgryźć|
+DE-ugs|abliefern|v|||przekazywać,przekazać,dostarczać|
+DE-ugs|abschrubben|v|||szorować,wyszorować szczotką|
+DE-ugs|Abtreibungsgesetz|n|n||ustawa aborcyjna|
+AT|Obergeschoß|n|n|Obergeschoße|piętro|
+DE-ugs|Schneid|n|m||odwaga|
+DE-ugs|heil|a|||cały|
+DE-ugs|busy|a|||zajęty|
+DE-ugs|Denglisch|n|n||określenie żargonu języka niemieckiego|
+DE-ugs|Zweizylinder|n|m|=|silnik dwucylindrowy|
+DE-ugs|zutun|v|||dodawać,dodać,dokładać|
+DE-ugs|Geschäftsabschluss|n|m||zawarcie transakcji handlowej,ubicie interesu|
+DE-ugs|Schmierfink|n|m|Schmierfinken|brudas|
+DE-ugs|mäuschenstill|a|||cichutki jak mysz|
+DE-ugs|zusammentun|v|||połączyć,złożyć razem|
+DE-ugs|Scheusal|n|n|Scheusale|potwór|
+DE-ugs|zurechtrücken|v|||przesuwać,przesunąć,poprawiać|
+DE-ugs|zuhauen|v|||przywalić,walnąć|
+DE-ugs|zugeknöpft|a|||nieprzystępny,małomówny|
+DE-ugs|Zottelhaar|n|n||kudły|
+AT|präzis|a|||precyzyjny|präzise
+DE-ugs|wursteln|v|||partolić|
+AT|Paradeisapfel|n|m||pomidor|Tomate
+AT|Bankomatkarte|n|f|Bankomatkarten|karta płatnicza,karta bankomatowa|EC-Karte
+DE-ugs|verschissen haben|o|||mieć przesrane,mieć przerąbane|
+DE-ugs|Schnorrer|n|m|=|naciągacz|Schmarotzer
+DE-ugs|eine Fahne haben|o|||śmierdzieć alkoholem,czuć alkoholem|
+DE-ugs|Grufti|n|m|Gruftis|staruszek,dziadek|
+DE-ugs|eintrichtern|v|||wlewać,wlać,wsączać|
+CH|Thon|n|m|Thons|tuńczyk|Thunfisch
+CH|Nati|n|f||drużyna narodowa|Nationalmannschaft
+CH|Occasion|n|f||okazja|Gelegenheit
+DE-ugs|Ökoladen|n|m||sklep ze zdrową żywnością|Bioladen
+CH|Offside|n|n||spalony|Abseits
+AT|Retourspiel|n|m||mecz rewanżowy|Rückspiel
+DE-ugs|Pink|n|n||mocno różowy kolor|
+CH|Dorfschaft|n|f||wieś|Dorf
+CH|Lavabo|n|n|Lavabos|umywalka|Waschbecken
+DE-ugs|Schwulität|n|f|Schwulitäten|niezręczna,żenująca sytuacja,trudności|
+DE-ugs|was weiß ich|o|||nie wiem,czy ja wiem,nie pytaj|Himmel
+DE-ugs|crazy|a|||zwariowany|
+DE-ugs|tricky|a|||skomplikowany|
+DE-ugs|in keinster Weise|o|||w żaden sposób,absolutnie nie,wykluczone|
+DE-ugs|einen Mordshunger haben|o|||być strasznie głodnym|
+DE-ugs|Bärennatur|n|f||niedźwiedzia natura,cechy niedźwiedzia|
+DE-ugs|Itaka|n|m|=|włoski żołnierz|Itaker
+DE-ugs|umkrempeln|v|||podwijać,podwinąć,zawijać|
+DE-ugs|GAU|o|m||najcięższa możliwa katastrofa,katastrofa jądrowa,katastrofa atomowa|
+AT-ugs|Gote|n|m|Goten|Got|Pate
+DE-ugs|DA|o|||pokój dwuosobowy dla jednej osoby,dwójka dla jednej osoby|
+DE-ugs|Lachnummer|n|f|Lachnummern|pośmiewisko|
+DE-ugs|vertrackt|a|||zawiły,trudny,skomplikowany|
+DE-ugs|unten durch sein|o|||być przegranym,mieć przegrane|
+DE-ugs|funky|a|||wystrzałowy,fajny|
+DE-ugs|der Kuckuck ist los|o|||wszystko się wali|
+DE-ugs|Singvogel|n|m|Singvögel|ptak śpiewający|
+DE-ugs|Uni|n|f|Unis|uniwerek|Universität
+DE-ugs|Zeitgenosse|n|m|Zeitgenossen|żyjący w tym samym czasie,współczesny|
+DE-ugs|Dad|n|m||papa,tata|
+DE-ugs|Mum|n|f||mama|
+DE-ugs|scheiße|a|||gówniany,do dupy|
+DE-ugs|schröpfen|v|||stawiać bańki,powodować wynaczynienie krwi|
+AT-CH|werken|v|||pracować|
+DE-ugs|Gläser|n|p||szkła,okulary|
+DE-ugs|Dickkopf|n|m|Dickköpfe|upór|
+DE-ugs|abdrehen|v|||odkręcać,odkręcić|
+DE-ugs|krepieren|v|||zdychać,zdechnąć|
+DE-ugs|ähm|o|||no|
+DE-ugs|Bescherung|n|f|Bescherungen|gwiazdka,gwiazdor,prezenty gwiazdkowe|
+DE-ugs|Doppelzimmer|n|n|=|pokój dwuosobowy,dwójka|
+AT|Häfen|n|m||port|
+DE-ugs|abschalten|v|||odłączać,odłączyć,wyłączać|
+DE-ugs|Hinterwäldler|n|m|=|prostak,burak|
+DE-ugs|lauter|a|||czysty,niezmącony|
+DE-ugs|Entzug|n|m|Entzüge|pozbawienie,odebranie|
+AT-CH|Ochs|n|m||wół|Ochse
+DE-ugs|Wildleder|n|n|=|skóra z dzikiego zwierzęcia|
+DE-ugs|Zahnweh|n|n||ból zęba|Zahnschmerz
+DE-ugs|Banause|n|m|Banausen|prostak,nieuk|
+DE-ugs|aufschreiben|v|||zapisywać,zapisać,notować|
+DE-ugs|gediegen|a|||czysty,bez domieszki|
+DE-ugs|krachen|v|||trzaskać,trzasnąć|
+DE-ugs|langen|v|||wystarczać,wystarczyć|
+DE-ugs|picheln|v|||popijać|
+AT|picken|v|||dziobnąć,dziobać|
+DE-ugs|wälzen|v|||toczyć,potoczyć,kulać|
+DE-ugs|Blutkonserve|n|f|Blutkonserven|konserwa krwi|Erythrozyten-Konzentrat
+DE-ugs|Mistkerl|n|m|Mistkerle|gnojek|
+DE-ugs|abmachen|v|||uzgadniać,uzgodnić|
+AT|nurmehr|o|||tylko|
+DE-ugs|entwischen|v|||uciekać,uciec,wymykać się|
+DE-ugs|Knofel|n|m||czosnek|
+DE-ugs|krallen|v|||wczepiać się,wczepić się,wbijać się|
+DE-ugs|gewieft|a|||przebiegły,chytry|
+DE-ugs|Schnäuzer|n|m||wąsy|Schnurrbart
+DE-ugs|Arschbacke|n|f|Arschbacken|półdupek|Gesäßbacke
+DE-ugs|Randale|n|f|=|rozróba,awantura,zamieszki|
+CH|Pneu|n|m|Pneus|opona|Luftreifen
+DE-ugs|Pulli|n|m|Pullis|sweter|
+DE-ugs|herumlaufen|v|||biegać w kółko,biec w kółko,biegać bez celu|
+DE-ugs|mittel|a|||średni|
+DE-ugs|Bredouille|n|f|Bredouillen|tarapaty,kłopoty|
+DE-ugs|Drückeberger|n|m|=|migacz,nygus|
+DE-ugs|Eismeer|n|n|Eismeere|Morze Lodowate|
+DE-ugs|managen|v|||pełnić funkcję menadżera|
+DE-ugs|Fick|n|m|Ficks|dymanie|
+DE-ugs|Gebell|n|n||szczekanie|
+DE-ugs|Geplapper|n|n||gadanina|
+DE-ugs|Schnüffler|n|m|=|tajniak,detektyw,szpicel|
+DE-ugs|Ritze|n|f|Ritzen|szpara|
+DE-ugs|Korona|n|f|Koronen|korona słoneczna|
+DE-ugs|Scheiß|n|m||gówno,bzdura,pierdoła|
+DE-ugs|Spanner|n|m|=|prawidło|
+DE-ugs|Wichser|n|m|=|ciul|
+DE-ugs|Tretmühle|n|f|Tretmühlen|koło deptakowe|
+DE-ugs|Guss|n|m|Güsse|lanie,chluśnięcie|
+DE-ugs|poppen|v|||ściemniać,dać czadu,dawać czadu|
+AT|abendessen|v|||jeść kolację,zjeść kolację|
+DE-nord|kucken|v|||spoglądać,spojrzeć|gucken
+DE-ugs|paffen|v|||pyknąć,pykać,palić|
+DE-ugs|pimpern|v|||pieprzyć,pierdolić|
+DE-ugs|ergattern|v|||chwytać,chwycić,łapać|
+DE-ugs|quengeln|v|||kwilić,zakwilić|
+DE-ugs|sabbern|v|||ślinić się|
+DE-ugs|schachmatt|a|||wykończony|
+DE-ugs|striegeln|v|||czyścić zgrzebłem|
+DE-ugs|taxieren|v|||taksować|
+DE-ugs|Basilienkraut|n|n||bazylia|Basilikum
+AT|Billet|n|n||bilecik,liścik|
+DE-ugs|Happen|n|m|=|kęs|
+AT-CH|Buffet|n|n|Buffets|bufet|Büffet
+AT-ugs|Busserl|n|n||buziak|Bussi
+DE-ugs|Dings|n|||ten jak mu tam|Dingsda
+DE-ugs|Glimmstängel|n|m|=|pet,kipa,papieros|
+DE-ugs|Heia|n|f||łóżeczko|
+CH|Personenwagen|n|m||samochód osobowy|Personenkraftwagen
+DE-ugs|Rage|n|f||furia,wściekłość|
+DE-ugs|Strippe|n|f|Strippen|sznur kabel|
+DE-ugs|pflastern|v|||brukować,wybrukować|
+AT|Erdgeschoß|n|n|Erdgeschoße|parter|
+DE-ugs|Holzwurm|n|m|Holzwürmer|kołatek|
+DE-ugs|Kanake|n|m|Kanaken|żółtek,żółta małpa,bambus|
+DE-ugs|Katzenklo|n|n|Katzenklos|toaleta dla kotów,kuweta|
+DE-ugs|hinterherlaufen|v|||biegać za,biec za,pobiec za|hinterherrennen
+DE-ugs|nullachtfünfzehn|a|||przeciętny,schematyczny|
+DE-ugs|Bassgeige|n|f|Bassgeigen|kontrabas|Kontrabass
+DE-ugs|Bückling|n|m|Bücklinge|ukłon|
+CH|eidgenössisch|a|||federalny|
+DE-ugs|Platten|n|m|=|guma,przebita dętka|
+DE-ugs|Lohnabrechnung|n|f|Lohnabrechnungen|rozliczenie wynagrodzenia|Lohnstreifen
+DE-ugs|Gehaltsabrechnung|n|f|Gehaltsabrechnungen|rozliczenie wynagrodzenia|
+DE-ugs|Kiffer|n|m|=|palacz|
+DE-ugs|Kittchen|n|n|=|kić,więzienie|
+AT|Seher|n|m|=|wróżbita|
+DE-ugs|Sozius|n|m||tylne siedzenie w dwuosobowym motocyklu|
+DE-ugs|Fatzke|n|m||bufon|
+AT|allfällig|a|||wszelki,jakikolwiek|
+DE-ugs|Linsen|v|n||podglądanie|
+AT|Schularbeit|n|f|Schularbeiten|zadanie domowe|Hausaufgabe
+DE-ugs|Techtelmechtel|n|n|=|flirt,romans|
+DE-ugs|verschlimmbessern|v|||pogorszyć wskutek prób ulepszenia|
+DE-ugs|kaputtreparieren|v|||całkiem zepsuć wskutek prób naprawy|verschlimmbessern
+DE-ugs|Unke|n|f|Unken|ropucha|
+DE-ugs|verzwickt|a|||zawikłany,skomplikowany|
+DE-ugs|Kaffeeklatsch|n|m|Kaffeeklatsche|pogawędka przy kawie,kawka|
+DE-ugs|Pauker|n|m|=|belfer|
+DE-ugs|abkupfern|v|||kopiować,skopiować,przepisywać|
+DE-ugs|abseilen|v|||opuszczać na linie,opuścić na linie|
+DE-ugs|Glatzkopf|n|m|Glatzköpfe|łysa głowa|
+CH|bestanden|a|||zdany|
+DE-ugs|versalzen|v|||przesalać,przesolić|
+DE-ugs|dusselig|a|||durny,głupi|
+DE-ugs|schmusen|v|||pieścić się,przymilać się,przytulać|
+DE-ugs|bucklig|a|||garbaty|buckelig
+DE-ugs|durchwachsen|a|||przerośnięty|
+AT|Schwammerl|n|||grzyb|
+DE-ugs|scheel|a|||zazdrosny,zawistny|
+DE-ugs|krakeeln|v|||wrzeszczeć,wywrzaskiwać|krakeelen
+DE-ugs|dösen|v|||drzemać|
+DE-ugs|auflassen|v|||zostawiać otwarte,zostawić otwarte,nie zamykać|
+DE-ugs|steinreich|a|||pełen kamieni|
+CH|eindunkeln|v|||ściemniać,ściemnić|
+DE-ugs|Erlkönig|n|m|Erlkönige|Król Elfów,Król Olch,Król Olszyn|
+AT|spasshaft|a|||zabawny,żartobliwy|
+DE-ugs|brabbeln|v|||mamrotać,niewyraźnie mówić|
+DE-ugs|schmökern|v|||rozczytywać się,rozczytać się,czytać|
+DE-ugs|Knarre|n|f|Knarren|spluwa|
+DE-ugs|tipptopp|a|||tip-top|ausgezeichnet
+DE-ugs|fummeln|v|||macać,pomacać,dotykać|
+CH|anläuten|v|||zadzwonić|
+DE-ugs|Fachsimpelei|n|f|Fachsimpeleien|fachowa paplanina|
+DE-ugs|vertrotteln|v|||zdurnieć|verdummen
+AT|Pimpf|n|m|Pimpfe|chłopiec|
+DE-ugs|Ausrutscher|n|m|=|gafa|
+DE-ugs|klamm|a|||wilgotny i zimny|
+DE-ugs|Dreh|n|m||trik,sposób|
+DE-ugs|angesagt|a|||na topie,popularny,modny|in
+DE-ugs|Ratsche|n|f|Ratschen|kołatka|Rätsche
+DE-ugs|bimmeln|v|||dryndnąć,dryndać,dzwonić|
+AT|tummeln|v|||harcować,brykać|
+DE-ugs|Kartoffelferien|n|p||ferie karoflane|
+DE-ugs|Raubkopie|n|f|Raubkopien|kopia piracka|Schwarzkopie
+DE-ugs|kuschelig|a|||przytulny|
+DE-ugs|Wangenknochen|n|m|=|kość policzkowa,powierzchnia policzkowa kości jarzmowej|Jochbein
+DE-ugs|ausrücken|v|||wyruszać,wyruszyć,ruszać|
+DE-ugs|Spritzmittel|n|n||środek do oprysku|
+DE-ugs|regelrecht|a|||prawidłowy,zgodny z regułą|
+DE-ugs|durchbrennen|v|||przepalać,przepalić|
+DE-ugs|einfädeln|v|||nawlekać,nawlec|
+DE-ugs|muffig|a|||stęchły|
+DE-ugs|mörderisch|a|||morderczy|
+DE-ugs|tschirpen|v|||o owadach ćwierkać,cykać|zirpen
+DE-ugs|pingelig|a|||strasznie pedantyczny,przesadnie pedantyczny,pedantyczny do bólu|tüpfelig
+CH|grüss Gott|o|||szczęść Boże|
+DE-ugs|umwerfen|v|||przewracać,przewrócić|
+DE-ugs|deftig|a|||mocno|
+DE-ugs|Leerlauf|n|m|Leerläufe|bieg jałowy,luz|
+DE-ugs|Gekicher|n|n||chichot|
+DE-ugs|Schwimmweste|n|f|Schwimmwesten|kamizelka do pływania|
+DE-ugs|Spritpreis|n|m|Spritpreise|cena paliwa|Benzinpreis
+DE-ugs|Macke|n|f|Macken|usterka,błąd,skaza|
+DE-ugs|Wichse|n|f|Wichsen|lanie,manto,baty|
+DE-ugs|EC-Karte|n|f||karta debetowa,karta płatnicza,karta|
+DE-ugs|verputzen|v|||tynkować,otynkować,zatynkować|
+CH|Ausläufer|n|m|=|klin|
+DE-ugs|Armleuchter|n|m|=|świecznik wieloramienny,kandelabr|
+DE-ugs|laborieren|v|||zmagać się|
+DE-ugs|Homo-Ehe|n|f|Homo-Ehen|małżeństwo homoseksualne|
+CH-ugs|anbändeln|v|||flirtować|
+DE-ugs|Drucklufthammer|n|m||młot pneumatyczny|Presslufthammer
+AT|Spezialbier|n|n||piwo pełne|
+DE-ugs|Kuddelmuddel|n|||bajzel,bałagan|
+AT|Rauchfang|n|m|Rauchfänge|okap|
+DE-ugs|abgedreht|a|||zwariowany,zakręcony|
+CH|Mercerie|n|f||pasmanteria|Kurzwaren
+DE-ugs|Knüller|n|m|=|sensacja,bomba|
+DE-ugs|pupen|v|||puszczać bąka|pupsen
+DE-ugs|drängeln|v|||pchać,przepychać,przepchnąć|
+CH|Eidgenossenschaft|n|f|Eidgenossenschaften|konfederacja|
+DE-ugs|kaputtgehen|v|||psuć się,popsuć się|
+DE-ugs|topfit|a|||w super formie,w bardzo dobrej kondycji|
+DE-ugs|herausarbeiten|v|||wypracowywać|
+AT|Gebinde|n|n|=|wiązka|
+DE-ugs|herausreißen|v|||wyrywać,wyrwać|
+DE-ugs|herunterspielen|v|||grać byle jak,zagrać byle jak,odbębniać|
+DE-ugs|knackig|a|||chrupki,chrupiący|
+DE-ugs|rammeln|v|||parować się|
+DE-ugs|rüffeln|v|||rugać,zrugać,dać burę|
+DE-ugs|hallihallo|o|||witam,hejka,hej|hallo
+DE-ugs|ungenießbar|a|||nieznośny|
+DE-ugs|vorführen|v|||doprowadzać,doprowadzić,dostarczać|
+DE-ugs|Brimborium|n|n||wrzawa,zamieszanie,cyrk|
+AT|Augenglas|n|n|Augengläser|okular|
+DE-ugs|anheuern|v|||okrętować,zaokrętować|
+DE-ugs|bechern|v|||popijać sobie,popić sobie|saufen
+CH|Anleihen|v|n||pożyczka,zapożyczenie|Anleihe
+DE-ugs|Brüller|n|m|=|krzykacz|
+DE-ugs|Chose|n|f|Chosen|rzecz,sprawa,historia|Sache
+DE-ugs|Computern|v|n||zajmowanie się komputerem,pracowanie z komputerem|
+CH|behäbig|a|||ociężały|
+AT|beiläufig|a|||nawiasem mówiąc,wtrącony na marginesie|
+AT|alsdann|o|||następnie|
+DE-ugs|Farbfernseher|n|m|=|telewizor kolorowy|Farbfernsehgerät
+DE-ugs|Keile|n|f||cięgi,baty|
+DE-ugs|Assel|n|f|Asseln|równonóg|
+AT|Fußabstreifer|n|m|=|wycieraczka|Fußmatte
+CH|Kaminfeger|n|m||kominiarz|Schornsteinfeger
+DE-ugs|Geisterfahrer|n|m|=|kierowca jadący pod prąd|Falschfahrer
+DE-ugs|zusammenfalten|v|||składać,poskładać,ubranie|
+AT|Schafkäse|n|m|=|ser owczy|Schafskäse
+AT-CH|Sprachwissenschafterin|n|f||językoznawca|Linguistin
+AT-CH|Sprachwissenschafter|n|m||językoznawca|Sprachwissenschaftler
+AT-CH|Wissenschafter|n|m|=|naukowiec|Wissenschaftler
+AT-CH|Wirtschaftswissenschafter|n|m||ekonomista|Wirtschaftswissenschaftler
+DE-ugs|Abreibung|n|f|Abreibungen|ścieranie,tarcie|
+AT-CH|Holzhacker|n|m|=|drwal|
+AT-CH|Holzer|n|m||drwal|
+AT|Schaffer|n|m||solidny pracownik|
+DE-ugs|DZ|o|n||pokój dwuosobowy,dwójka|Doppelzimmer
+DE-ugs|Wettermann|n|m|Wettermänner|dozorca powietrzny|
+DE-ugs|Mutterkreuz|n|n||Krzyż Matki|
+DE-ugs|Dreier|n|m|=|trójka|
+AT-ugs|Einser|n|m|=|jeden,jedynka|Eins
+DE-nord|fünsch|a|||wkurzony,rozgniewany|zornig
+DE-ugs|Kaschemme|n|f|Kaschemmen|knajpa,spelunka,speluna|
+CH|Motorfahrzeug|n|n||pojazd silnikowy,pojazd mechaniczny|Kraftfahrzeug
+DE-ugs|reinziehen|v|||wciągnąć|
+AT|Heuriger|n|m||tegoroczne wino,młode wino|Jungwein
+AT|Buschenschenke|n|f|Buschenschenken|regionalna,sezonowa winiarnia|Buschenschank
+CH|Rebgarten|n|m||winnica|Weingarten
+CH|Rebberg|n|m|Rebberge|winnica|Weingarten
+DE-ugs|auseinandergehen|v|||rozchodzić się,rozejść się|
+DE-ugs|Maulheld|n|m|Maulhelden|blagier,mocny w gębie|
+AT|Gassenladen|n|m||sklep przy ulicy|
+DE-ugs|Großmarkt|n|m|Großmärkte|giełda towarowa|
+DE-ugs|Kaufhalle|n|f||sklep,dom towarowy|
+AT|Fragnerei|n|f|Fragnereien|kram|
+AT|Selcherladen|n|m||sklep z wędlinami i mięsem|
+AT|Südfrüchtenhandlung|n|f||sklep z owocami tropikalnymi|
+DE-ugs|runtergehen|v|||schodzić,zejść|
+AT|NMS|o|f||nowa szkoła średnia|
+AT|Luller|n|m||smoczek|Schnuller
+DE-ugs|lattinschen|v|||mówić niezrozumiale|
+DE-ugs|hochkommen|v|||iść do góry,pójść do góry|
+DE-ugs|stauchen|v|||spęczać,spęczyć|
+AT-CH|eruieren|v|||wykrywać,wykryć,badać|
+DE-ugs|pampig|a|||papkowaty|breiig
+DE-ugs|lausig|a|||paskudny|
+DE-ugs|verschiffen|v|||przewozić statkiem,przewieźć statkiem,przefrachtować|
+DE-ugs|Brummbär|n|m|Brummbären|zrzęda|
+DE-ugs|Trebegänger|n|m||włóczykij,uciekinier|Treber
+DE-ugs|vergeigen|v|||chrzanić,schrzanić|
+DE-ugs|massig|a|||masywny|
+DE-ugs|löchern|v|||świdrować|
+DE-ugs|unterkommen|v|||znajdować miejsce|
+DE-ugs|rumpeln|v|||turkotać,hurgotać|rummeln
+CH|Probezeit|n|f|Probezeiten|okres próbny|
+DE-ugs|Mucke|n|f|Mucken|muchy w nosie|
+DE-ugs|Gerberin|n|f|Gerberinnen|garbarz|
+CH|Adjunkt|n|m|Adjunkten|pomocnik urzędnika|
+DE-ugs|tüfteln|v|||kombinować,majsterkować,główkować|
+DE-ugs|austricksen|v|||wykiwać|
+DE-ugs|Koller|n|m|=|napad szału,atak złości|Wutanfall
+DE-ugs|der Groschen fällt|o|||jarzyć,załapać|kapieren
+DE-nord|Puschen|n|m|=|bambosz|
+DE-ugs|auftreiben|v|||unosić do góry,unieść do góry|
+DE-ugs|einspannen|v|||wtykać,wetknąć|
+CH|Bauschreiner|n|m||cieśla|Zimmermann
+CH|Gout|n|m|Gouts|gust,smak|
+AT|BKA|o|n||Federalny Policja Kryminalna|
+DE-ugs|usselig|a|||pod psem|oselig
+DE-ugs|Späti|n|m|Spätis|sklep nocny|Spätverkaufsstelle
+CH|Halbhartkäse|n|m||ser półtwardy|Schnittkäse
+DE-ugs|Schnittkäse|n|m|=|ser półtwardy|
+DE-süd|fei|o|||ale,naprawdę|
+AT|Räßkäse|n|m||typ pikantnego sera|
+DE-ugs|Stinkkäse|n|m|=|śmierdzący ser|Stinkekäse
+DE-ugs|Meteorologin|n|f|Meteorologinnen|meteorolog,meteorolożka|
+DE-ugs|Nassauer|n|m|=|mieszkaniec Nassau|
+DE-ugs|Muckefuck|n|m||namiastka kawy|
+DE-ugs|Briefkastenfirma|n|f|Briefkastenfirmen|firma-skrzynka pocztowa,firma krzak|
+CH|EDI|o|n||Federalny Departament Spraw Wewnętrznych|
+CH|EJPD|o|n||Federalny Departament Sprawiedliwości i Policji|
+CH|VBS|o|n||Federalny Departament Obrony,Ochrony Ludności i Sportu|
+CH|EFD|o|n||Federalny Departament Finansów|
+CH|WBF|o|n||Federalny Departament Spraw Gospodarczych,Edukacji i Badań Naukowych|
+CH|UVEK|o|n||Federalny Departament Środowiska,Transportu,Energii i Komunikacji|
+DE-ugs|in dieselbe Kerbe schlagen|o|||być tego samego zdania|
+DE-ugs|vorlaufen|v|||pobiec przodem,biec przodem,wyprzedzać|
+DE-ugs|Bulligkeit|n|f||ruja,okres godowy|Rindern
+DE-nord|Klippschule|n|f|Klippschulen|szkoła pokątna|Winkelschule
+AT|BMBWF|o|n||Ministerstwo Edukacji,Nauki i Badań Naukowych,Ministerstwo Oświaty i Nauki|
+CH|Kantonschule|n|f||szkoła kantonalna|
+AT|BMS|n|f||średnia szkoła zawodowa|
+AT|Hauptgegenstand|n|m|Hauptgegenstände|główny przedmiot,główny temat|
+DE-ugs|Knochenjob|n|m|Knochenjobs|katorżnicza praca|
+CH|Maturand|n|m|Maturanden|maturzysta|Abiturient
+DE-ugs|Berufsjugendlicher|n|m|Berufsjugendlichen|przerośnięty nastolatek,zawodowy nastolatek|
+DE-ugs|verschießen|v|||wystrzelać|
+AT|Feitel|n|m||nożyk,kozik|Veitel
+DE-ugs|Gekläffe|n|n||ujadanie,szczekanie|Gekläff
+DE-ugs|Bimbo|n|m|Bimbos|czarnuch|Neger
+DE-ugs|ausbaden|v|||ponosić konsekwencje,ponieść konsekwencje,odpokutować|
+DE-ugs|Karosse|n|f|Karossen|limuzyna|
+DE-ugs|Coolness|n|f||bycie cool,odlotowość,luz|Coolheit
+DE-süd|grantig|a|||zrzędliwy|
+DE-ugs|Jammerlappen|n|m|=|mazgaj,oferma,sierota|Jämmerling
+DE-ugs|durchblicken|v|||spoglądać przez,spojrzeć przez,popatrzeć przez|
+DE-ugs|durchhängen|v|||zwisnąć,zwisać|
+DE-ugs|auftun|v|||otwierać,otworzyć|
+DE-ugs|beschlafen|v|||przesypiać,przespać|
+DE-ugs|bescheißen|v|||kantować,okantować|betrügen
+DE-ugs|Firlefanz|n|m|Firlefanze|bzdura|Tand
+DE-ugs|Schmerbauch|n|m|Schmerbäuche|brzuszysko|Fettbauch
+AT|Schaff|n|n|Schaffe|otwarte naczynie|
+AT|Weißkraut|n|n||biała kapusta|Weißkohl
+DE-ugs|Stadtchef|n|m||prezydent miasta|Stadtpräsident
+DE-süd|Abnützungskrieg|n|m||wojna na wyczerpanie|Abnutzungskrieg
+DE-nord|Küper|n|m||inspektor towarowy w porcie|
+DE-ugs|Angstmeier|n|m||bojący dudek,tchórz|
+DE-nord|Bangbüx|n|f|Bangbüxen|bojący dudek,tchórz|
+DE-ugs|Dünnmann|n|m||cienias|
+DE-ugs|Hosenkacker|n|m||trzęsidupa|
+DE-ugs|Hosenscheißer|n|m|=|trzęsidupa|
+DE-ugs|Jämmerling|n|m||nędznik,sierota|
+DE-ugs|Nervenkoller|n|m||wybuch nerwów|
+DE-ugs|einstreichen|v|||posmarować|
+DE-ugs|zusammenstreichen|v|||skracać,skrócić,redukować|
+DE-ugs|Hirnlosigkeit|n|f|Hirnlosigkeiten|bezmózgowie|
+DE-ugs|Überzieher|n|m|=|płaszcz letni|
+DE-ugs|Unglücksrabe|n|m|Unglücksraben|pechowiec|Unglücksmensch
+DE-ugs|abbauchen|v|||redukować,zredukować|
+AT|abbeuteln|v|||strząsać,strząsnąć|
+DE-ugs|abbügeln|v|||odwalać,odwalić,odprawiać|
+AT-ugs|abbusseln|v|||obcałowywać,obcałować|
+DE-nord|abfeudeln|v|||wycierać szmatą,wytrzeć szmatą|
+DE-ugs|abfucken|v|||wpierdalać,wpierdolić,wnerwiać|
+DE-ugs|Lebensmittelmotte|n|f||mól spożywczy|Speisemotte
+DE-ugs|Aufwasch|n|m||zmywanie naczyń,mycie naczyń|
+CH-ugs|Aufwisch|n|m||zmywanie naczyń,mycie naczyń|Abwasch
+DE-ugs|einheimsen|v|||zgarniać,zgarnąć,zagarniać|
+CH|Wähe|n|f|Wähen|placek,tarta|Wääje
+AT-ugs|Trumm|n|n|Trümmer|kawał|
+DE-ugs|Schlafsand|n|m||ropki w oczach,śpioszki w oczach|Augenbutter
+DE-ugs|den Kürzeren ziehen|o|||przegrywać,przegrać|verlieren
+DE-nord|Dickmilch|n|f||zsiadłe mleko|Sauermilch
+CH|Bruttoinlandprodukt|n|n|Bruttoinlandprodukte|produkt krajowy brutto|Bruttoinlandsprodukt
+DE-nord|grummeln|v|||pogrzmiewać,grzmieć|
+DE-ugs|Halsabschneider|n|m|=|wyzyskiwacz|
+DE-ugs|Arschgeige|n|f|Arschgeigen|dupek,sukinsyn|
+CH|Heftli|n|n||zeszyt,pojedynczy egzemplarz czasopisma|
+DE-ugs|Pornozeitschrift|n|f||czasopismo pornograficzne|Pornoheft
+DE-ugs|Klatschblatt|n|n||czasopismo plotkarskie,pismo plotkarskie|
+DE-ugs|Schundblatt|n|n||szmatławiec|
+AT|Libresso|n|n||bistro w księgarni|
+DE-ugs|mdal.|o|||gwarowy|
+CH|Gotte|n|f|Gotten|chrzestna,matka chrzestna|Patin
+CH|Einbund|n|m||prezent od chrzestnych|
+CH|FMH|o|f||Federacja Lekarzy Szwajcarskich|
+DE-ugs|breitmachen|v|||szerzyć,rozprzestrzeniać,rozprzestrzenić|
+CH|Großkind|n|n||wnuk,wnuczka|Enkelkind
+AT|Wahlkind|n|n||dziecko adoptowane|Adoptivkind
+DE-ugs|Nasenklammer|n|f||klamra na nos|
+DE-ugs|Schnäppchenjäger|n|m|=|łowca okazji,szukający tanich ofert|
+DE-ugs|Fußhupe|n|f|Fußhupen|mały pies|
+DE-ugs|fuchsteufelswild|a|||zły jak osa,diabelnie wściekły|
+DE-ugs|Scherzkeks|n||Scherzkekse|dowcipniś|
+DE-ugs|Flachwichser|n|f|=|ciul|
+DE-ugs|Flachzange|n|f||szczypce płaskie,płaskoszczypy|
+DE-ugs|auf Krawall gebürstet|o|||zaczepny,szukający zwady,prowokujący bijatykę|
+AT|Einbrennsuppe|n|f|Einbrennsuppen|zupa na zasmażce|
+DE-ugs|armer Schlucker|n|m||biedaczyna|
+DE-ugs|Lachflash|n|m||atak śmiechu,napad śmiechu|Lachanfall
+DE-ugs|auf die Nase fallen|o|||ponieść sromotną porażkę,wziąć w łeb,spalić na panewce|scheitern
+AT|Leiberl|n|n||koszulka,podkoszulek|
+AT|Ofenbauer|n|m||zdun|Ofensetzer
+CH|Pfandleihanstalt|n|f|Pfandleihanstalten|lombard|Leihamt
+CH|Strahler|n|m||emiter|
+CH|Fallschirmler|n|m||skoczek spadochronowy,spadochroniarz|Fallschirmspringer
+DE-ugs|wegschmeißen|v|||wyrzucać,wyrzucić,wywalać|
+DE-ugs|unter aller Kanone|o|||poniżej wszelkiej krytyki,poniżej wszelkiego standardu,beznadziejny|
+DE-ugs|verpfuschen|v|||fuszerować,sfuszerować,partaczyć|
+AT|Seitenblickegesellschaft|n|f||społeczność prominentów|Schickeria
+DE-ugs|Ehrenbürger|n|m|=|honorowy obywatel|
+DE-ugs|ernst gemeint|o|||poważny,serio,szczery|ernstgemeint
+AT|Paradeissoße|n|f||sos pomidorowy|Tomatensoße
+DE-ugs|pöbeln|v|||zaczepiać,chamsko prowokować,wszczynać awanturę|
+DE-ugs|anpöbeln|v|||zaczepiać,chamsko prowokować|
+DE-ugs|Rabauke|n|m|Rabauken|łobuz|Flegel
+CH-ugs|Glöggliböög|n|m||głupek|
+DE-nord|Kötter|n|m|=|chałupnik|
+DE-ugs|Kaffeesäure|n|f||kwas kawowy|4-Dihydroxyzimtsäure
+DE-ugs|nuscheln|v|||mówić niewyraźnie,mamrotać|
+DE-nord|gniedeln|v|||rzępolić|
+DE-ugs|anhimmeln|v|||adorować,ubóstwiać,podziwiać|
+CH|anhin|o|||dotąd,dotychczas|bisher
+DE-ugs|Sneakpeek|n|||podgląd,zajawka|
+DE-nord|klönen|v|||pogawędzić,poplotkować,pogadać sobie|
+DE-ugs|Phrasendrescherei|n|f||czcze gadanie,gadanina|
+DE-ugs|Kokolores|n|m||trele-morele,zawracanie głowy,brednie|
+CH|Gugus|n|m||bzdury|
+CH|Weizeneiweiss|n|n||białko pszenicy|Weizeneiweiß
+DE-ugs|gasen|v|||wydzielać gaz|
+DE-ugs|ersaufen|v|||utopić,potopić|
+DE-ugs|Filmer|n|m||filmowiec|Filmemacher
+DE-ugs|verknallen|v|||zabujać,zadurzyć|
+DE-ugs|Extra|n|n|Extras|dodatek,ekstra|
+AT|Schutzweg|n|m||przejście dla pieszych|Fußgängerübergang
+CH|Fussgängerstreifen|n|m||pasy|Zebrastreifen
+DE-ugs|Wischer|n|m|=|otarcie,draśnięcie,zadraśnięcie|
+DE-ugs|Umkehrverbot|n|n||zakaz zawracania|
+DE-ugs|Bimmelbahn|n|f||ciuchcia,gwiżdżąca kolejka turystyczna|Bimmelzug
+DE-ugs|Einfahrtsverbot|n|n||zakaz wjazdu|Einfahrverbot
+DE-ugs|Einfahrverbot|n|n||zakaz wjazdu|Einfahrtsverbot
+DE-ugs|schwurbeln|v|||opowiadać niestworzone rzeczy,wygadywać niestworzone rzeczy,pleść bzdury|
+AT|Ribiselwein|n|m||wino porzeczkowe|Johannisbeerwein
+DE-ugs|piken|v|||kłuć,ukłuć,dźgnąć|
+DE-ugs|schweinekalt|a|||przeraźliwie zimny,cholernie zimny|
+DE-ugs|rundmailen|v|||wysłać obiegowego mejla,wysłać okólnik mejlowy|
+CH|Vetterliwirtschaft|n|f||kumoterstwo|
+AT|Bahamerin|n|f||Bahamka,obywatelka Bahamów|Bahamaerin
+AT|Bahamer|n|m||Bahamczyk,obywatel Bahamów|Bahamaer
+AT|Beisel|n|n||knajpa|
+DE-süd|Docke|n|f|Docken|snop|
+DE-ugs|Prio|n|f||priorytet|
+DE-ugs|blaumachen|v|||bumelować|
+DE-ugs|verzapfen|v|||nalewać z beczki,nalać z beczki|
+AT|Zwischengeschoß|n|n|Zwischengeschoße|śródpiętrze,półpiętro|
+DE-ugs|vornedran|o|||z przodu,na przedzie|
+DE-ugs|Bombenerfolg|n|m||spektakularny sukces,petarda|

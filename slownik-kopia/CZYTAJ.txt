@@ -1,0 +1,15 @@
+Kopia słownika. Oryginał w repozytorium nie był ruszany.
+
+Względem oryginału (39898 haseł) kopia ma 62522 haseł.
+
+Skąd nowe słowa:
+- FreeDict deu-pol i pol-deu (2026-12-07) oraz tłumaczenia niemieckiego Wikisłownika: około 8119 haseł Hochdeutsch.
+- Polski Wikisłownik, hasła „język niemiecki” (kaikki, grudzień 2026): 12710 haseł, których wcześniej nie było. Znaczenia są polskie, bez zlepiania przypadkowych linków.
+- Osobno oznaczone warianty: Szwajcaria, Austria, oba, slang niemiecki, slang austriacki, slang szwajcarski, południe i północ Niemiec. Lista: data/slownik/warianty.txt. Znacznik stoi w polskim znaczeniu, np. rower (Szwajcaria).
+
+Czego nie ruszano:
+- starych znaczeń (dopisek regionu tylko tam, gdzie słowo było już w kopii i Wikisłownik je tak oznaczał),
+- plików oryginału,
+- kursów regio-ch / regio-a / swiss.js.
+
+Nie uruchamiaj nanies.py na tej kopii bez filtra: nadpisuje znaczenia z reczne.txt i części czasowników dopisuje „sich”.
