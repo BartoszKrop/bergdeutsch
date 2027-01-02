@@ -68,3 +68,24 @@ body.wieczor main{margin:0;padding:0;max-width:none}
   .dolne .wwiersz .tile>div{flex:1;display:flex;align-items:baseline;gap:12px}
   .dolne .wwiersz h3{font-size:1rem;margin:0;white-space:nowrap}.dolne .wwiersz p{margin:0 0 0 auto;font-size:.95rem;text-align:right}
 }
+/* @@CSS-FOLDER: ekran folderu: duży „Fiszki”, równa siatka 2×2, mały rząd dodawania, linijka o niepełnych */
+.fakcje{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+#view .fakcje .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:56px;margin:0;padding:8px}
+#view .fakcje .btn.primary{grid-column:1/-1;min-height:64px;font-size:1.2rem}
+.fakcje svg{width:22px;height:22px;flex:0 0 auto}
+.fdodaj{display:flex;gap:8px;align-items:stretch;margin:0}
+#view .fdodaj>.btn{display:flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;min-height:44px;margin:0;padding:4px 6px;font-size:.92rem;line-height:1.2}
+.fdodaj.sam{justify-content:flex-end}.fdodaj .menu-more>summary{height:100%;min-width:48px;padding:0}
+#view .fdodaj+.btn.wide{margin:8px 0 0;min-height:44px;font-size:.92rem}
+#view .kh{margin:18px 0 8px}
+.niepelne{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin:6px 0 0;font-size:.9rem;color:var(--mut)}
+#view .niepelne .linklike{min-height:44px;margin:0;padding:0 2px}
+/* @@CSS-PODGLAD: tabela wklejonego zestawu */
+.pzes table{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;background:none}
+.pzes th,.pzes td{padding:2px 4px 2px 0;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;background:none}
+.pzes th{font-size:.8rem;font-weight:600;color:var(--mut)}.pzes th:first-child{width:38px}
+.pzes td label,.pzes th label{display:grid;place-items:center;min-height:44px;margin:0}.pzes [type=checkbox]{width:20px;height:20px;margin:0}
+#view .pzes td>textarea,#ark .pzes td>textarea{display:block;width:100%;min-width:0;min-height:44px;margin:0;padding:10px 2px;resize:none;overflow:hidden;line-height:1.4;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-size:1rem}
+.pzes td{vertical-align:top}.pzes small{display:block;color:var(--mut)}.pzes tr.nie td>textarea{opacity:.45}
+.qkroki{padding-left:20px}.qkroki li{margin:0 0 6px}
+.ktekst{width:100%;font-size:.8rem;overflow-wrap:anywhere}.kile td{vertical-align:top}

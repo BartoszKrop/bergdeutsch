@@ -15,7 +15,7 @@ function ulozListe(){
 }
 on('routed',(name,a=[])=>{
   if(name!=='slowka'||!a[0]||a[0]==='tematy') return; const ul=$('#talia'); if(!ul||!ul.querySelector('b')) return;
-  const bar=()=>`<div class="lbar"><div class="seg" role="group" aria-label="Zasłoń">${[['','Wszystko'],['pl','Zasłoń polski'],['de','Zasłoń niemiecki']].map(([v,n])=>`<button type="button" data-zas="${v}" class="${zaslon===v?'on':''}" aria-pressed="${zaslon===v}">${n}</button>`).join('')}</div><button type="button" class="mini" id="slabe" aria-pressed="${!!S.slabeNajpierw}">Od najsłabszych</button></div>`;
+  const bar=()=>`<div class="lbar"><div class="seg" role="group" aria-label="Zasłoń">${[['','Wszystko'],['pl','Zasłoń PL'],['de','Zasłoń DE']].map(([v,n])=>`<button type="button" data-zas="${v}" class="${zaslon===v?'on':''}" aria-pressed="${zaslon===v}">${n}</button>`).join('')}</div><button type="button" class="mini" id="slabe" aria-pressed="${!!S.slabeNajpierw}" aria-label="Od najsłabszych" title="Od najsłabszych">${svgIc('swapv')}Najsłabsze</button></div>`;
   ul.insertAdjacentHTML('beforebegin',bar()); ul.dataset.zas=zaslon;
   $$('[data-zas]').forEach(b=>b.onclick=()=>{ zaslon=b.dataset.zas; ul.dataset.zas=zaslon; $$('.odk',ul).forEach(x=>x.classList.remove('odk')); $$('[data-zas]').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); }); });
   $('#slabe').onclick=()=>{ S.slabeNajpierw=!S.slabeNajpierw; save(); const y=scrollY; route(); scrollTo(0,y); };

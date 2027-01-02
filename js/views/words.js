@@ -48,11 +48,15 @@ const vSlowka=(id)=>{
 const vDeck=id=>{
   const d=DECKS().find(x=>x.id===id); if(!d) return go('slowka');
   const ws=deckWords(id), f=id.startsWith('f:')?id.slice(2):'', moja=id==='my'||!!f;
+  /* @@FOLDER-AKCJE: duży „Fiszki”, równa siatka ćwiczeń, mały rząd dodawania; rzadkie rzeczy pod „…” */
+  const niepelne=moja?ws.filter(w=>!w.de||!w.pl):[], pusty=moja&&!ws.length;
+  const menu=`<details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div>${moja&&ws.length?'<button class="btn" id="zazn">Zaznacz</button><button class="btn" id="udost">Udostępnij fiszki</button>':''}${f&&ws.length?'<button class="btn" id="zmoich">Wybierz z moich</button>':''}<button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="edf">Zmień nazwę i kolor</button><button class="btn" id="delf">Usuń folder</button>':''}</div></details>`;
   view.innerHTML=head(d.name, ileCzego(ws.length,['słówko','słówka','słówek']),moja?'slowka':'slowka/tematy')+
-  `<div class="row"><a class="btn primary" href="#/fiszki/${id}">Fiszki</a><a class="btn" href="#/cwicz/luki/${id}">Luki w zdaniach</a><a class="btn" href="#/cwicz/pary/${id}">Pary</a><a class="btn" href="#/cwicz/pisz/${id}">Pisanie</a><a class="btn" href="#/sprawdz/${id}">Sprawdź w grze</a><details class="menu-more"><summary class="btn" aria-label="Więcej">…</summary><div><button class="btn" id="qz">Kopiuj do Quizleta</button>${f?'<button class="btn" id="edf">Zmień nazwę i kolor</button><button class="btn" id="delf">Usuń folder</button>':''}</div></details></div>`+
-  (moja?`<a class="btn primary block" href="#/dodaj" id="szybko">${f?'+ Nowe słówka':'+ Dodaj słówka'}</a>${f?'<button class="btn" id="zmoich">Wybierz z moich</button>':''}${ws.length?'<button class="btn" id="udost">Udostępnij fiszki</button>':''}
-   ${S.custom.some(w=>!w.de||!w.pl)?'<button class="btn" id="ask">Skopiuj niepełne słówka, żeby Claude je uzupełnił</button>':''}`:'')+
-  (moja&&ws.length?'<button class="mini zazn" id="zazn">Zaznacz</button>':'')+`<ul class="words" id="talia"></ul>`;
+  (ws.length?`<div class="fakcje"><a class="btn primary" href="#/fiszki/${id}">${svgIc('cards')}Fiszki</a>${[['cwicz/luki','gap','Luki'],['cwicz/pary','pairs','Pary'],['cwicz/pisz','pen','Pisanie'],['sprawdz','bolt','Gra']].map(([h,i,n])=>`<a class="btn" href="#/${h}/${id}">${svgIc(i)}${n}</a>`).join('')}</div>`:'')+
+  (moja?`<div class="fdodaj"><a class="btn${pusty?' primary':''}" href="#/dodaj" id="szybko">+ Dodaj słówka</a><button type="button" class="btn" id="quizlet">Wklej z Quizleta</button>${menu}</div>${f&&pusty?'<button type="button" class="btn wide" id="zmoich">Wybierz z moich</button>':''}`:`<div class="fdodaj sam">${menu}</div>`)+
+  (niepelne.length?`<p class="niepelne">${niepelne.every(w=>w.de)?niepelne.length+' bez tłumaczenia':ileCzego(niepelne.length,['niepełne słówko','niepełne słówka','niepełnych słówek'])} · <button type="button" class="linklike" id="uzup">uzupełnij</button> · <button type="button" class="linklike" id="ask">skopiuj dla Claude</button></p>`:'')+
+  `<ul class="words" id="talia"></ul>`;
+  const wiecej=$('.menu-more',view); wiecej.addEventListener('click',e=>{ if(e.target.closest('button')) wiecej.open=false; });
   listaSlowek($('#talia'),ws,f?'Ten folder jest jeszcze pusty.':'Pusto. Kliknij dowolne niemieckie słowo w apce, żeby je tu dodać.'); if(moja&&ws.length) zaznaczanie(ws);
   $('#qz').onclick=()=>{ const t=ws.filter(w=>w.de&&w.pl).map(w=>w.de+'\t'+w.pl).join('\n');
     if(!t) return toast('Ta talia jest pusta.');
@@ -62,7 +66,14 @@ const vDeck=id=>{
   if($('#edf')) $('#edf').onclick=()=>nowyFolder(()=>route(),S.folders.find(x=>x.id===f));
   if($('#delf')) $('#delf').onclick=()=>{ if(confirm(`Usunąć folder „${d.name}”? Słówka zostaną w Moich słówkach.`)){ removeFolder(f); go('slowka'); } };
   if($('#szybko')) $('#szybko').onclick=()=>{ S.folder=f; save(); };
-  {
-    const a=$('#ask'); if(a) a.onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+S.custom.filter(w=>!w.de||!w.pl).map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));
-  }
+  if($('#quizlet')) $('#quizlet').onclick=()=>{ S.folder=f; save(); wklejZestaw(); };
+  if(!niepelne.length) return;
+  $('#ask').onclick=()=>copy('Uzupełnij te słówka (rodzajnik, tłumaczenie, przykład). Odpowiedz liniami "niemiecki = polski":\n'+niepelne.map(w=>(w.de||'?')+' = '+(w.pl||'?')).join('\n'));
+  /* po kolei: zapis otwiera następne niepełne */
+  const uzupelnij=()=>{ const w=ws.map(x=>S.custom.find(y=>y.id===x.id)||x).find(x=>S.custom.includes(x)&&(!x.de||!x.pl)); if(!w) return;
+    const a=arkusz('Uzupełnij słówko',EDYCJA.html(w)), form=$('form',a.el); (w.de?form.pl:form.de).focus(); $('[data-anuluj]',form).onclick=()=>a.zamknij();
+    form.onsubmit=e=>{ e.preventDefault(); if(!form.isConnected) return; const n=EDYCJA.zapisz(form); a.zamknij(true); const y=scrollY; route(); scrollTo(0,y); window.syncPush&&syncPush(); if(n?.de&&n.pl) toast('Uzupełnione.'); }; };
+  $('#uzup').onclick=uzupelnij;
 };
+/* menu „…” zamyka się też dotknięciem obok */
+document.addEventListener('click',e=>$$('details.menu-more:not(.exmenu)[open]').forEach(d=>{ if(!d.contains(e.target)) d.open=false; }));

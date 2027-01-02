@@ -78,6 +78,8 @@ class Baza:
 
 @scenario
 def chmura_dwa_urzadzenia(new):
+    # sync() w trakcie innej synchronizacji oddaje tamtą, bez najświeższych zmian: test czeka więc na tamtą i robi jeszcze jedną
+    SYNC_JS = 'CHMURA.sync().then(()=>CHMURA.sync())'
     b = Baza()
     a = new(save={'custom': [{'id': 'my:Xtisch', 'deck': 'my', 'de': 'Xtisch', 'pl': 'stół', 'ex': '', 'expl': '', 'plural': ''}]}); b.podlacz(a)
     a.page.evaluate("addCustom('Xlampe','lampa'); track(5)")
@@ -85,8 +87,9 @@ def chmura_dwa_urzadzenia(new):
     a.go('wiecej'); a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)")
     a.page.fill('#chkod', 'zly'); a.click('#chmura form button'); a.page.wait_for_selector('#cherr:not([hidden])')
     assert 'nie pasuje' in a.text('#cherr'); a.errors.clear()
-    a.page.fill('#chkod', 'tajny kod'); a.click('#chmura form button')
-    a.page.wait_for_function("window.route&&CHMURA.kod==='tajny kod'"); a.page.wait_for_timeout(500)
+    a.js("window.__przed=1"); a.page.fill('#chkod', 'tajny kod'); a.click('#chmura form button')
+    # po połączeniu strona się przeładowuje: sam kod jest ustawiony jeszcze przed przeładowaniem
+    a.page.wait_for_function("!window.__przed&&window.route&&CHMURA.kod==='tajny kod'"); a.page.wait_for_timeout(300); a.js(SYNC_JS)
     assert b.p['t']['rev'] >= 1 and 'Xlampe' in b.p['t']['data']
     # drugie urządzenie: kod, kliknięcie profilu, te same postępy
     c = new(login=False, profiles=[], mode=None); b.podlacz(c)
@@ -94,33 +97,33 @@ def chmura_dwa_urzadzenia(new):
     c.page.wait_for_selector('#login [data-u="t"]'); c.click('#login [data-u="t"]')
     c.page.wait_for_function("window.route&&ME&&ME.id==='t'&&S.custom.some(w=>w.de==='Xlampe')")
     assert c.js('S.days[today()]') == 5
-    c.page.wait_for_timeout(300); c.js("S.mode='ogolny'; save(); CHMURA.sync()")
+    c.page.wait_for_timeout(300); c.js("S.mode='ogolny'; save(); " + SYNC_JS)
     # równoległa nauka: liczniki się dodają, słówka z obu, usunięte znika
-    a.js("track(3); rate('my:Xlampe',2,true); addCustom('Xstuhl','krzesło'); CHMURA.sync()")
-    c.js("track(4); removeCustom(S.custom.find(w=>w.de==='Xtisch')); addCustom('Xbett','łóżko'); CHMURA.sync()")
-    a.js("CHMURA.sync()")
+    a.js("track(3); rate('my:Xlampe',2,true); addCustom('Xstuhl','krzesło'); " + SYNC_JS)
+    c.js("track(4); removeCustom(S.custom.find(w=>w.de==='Xtisch')); addCustom('Xbett','łóżko'); " + SYNC_JS)
+    a.js("" + SYNC_JS)
     for x in (a, c):
         assert x.js("S.custom.map(w=>w.de).filter(x=>x[0]==='X').sort().join()") == 'Xbett,Xlampe,Xstuhl', x.js("S.custom.map(w=>w.de).join()")
         assert x.js('S.days[today()]') == 12, x.js('S.days[today()]')
         assert x.js("S.srs['my:Xlampe'].reps") == 1 and x.js("!!BY_ID['my:Xbett']&&!BY_ID['my:Xtisch']")
-    r = b.p['t']['rev']; a.js('CHMURA.sync()'); c.js('CHMURA.sync()')
+    r = b.p['t']['rev']; a.js(SYNC_JS); c.js(SYNC_JS)
     assert b.p['t']['rev'] == r, 'bez zmian nic się nie wysyła'
     # nowsze dane czekają przy starcie
-    a.js('CHMURA.sync()'); c.js("addCustom('Xtuer','drzwi'); CHMURA.sync()"); a.page.reload()  # sync: bez wysyłki w trakcie przeładowania
+    a.js(SYNC_JS); c.js("addCustom('Xtuer','drzwi'); " + SYNC_JS); a.page.reload()  # sync: bez wysyłki w trakcie przeładowania
     a.page.wait_for_function("window.route&&S.custom.some(w=>w.de==='Xtuer')"); a.page.wait_for_timeout(300)
     # bez połączenia nauka trwa, potem dołącza
-    a.ctx.set_offline(True); a.js("track(1); CHMURA.sync()"); assert a.js('S.days[today()]') == 13
-    a.ctx.set_offline(False); a.errors.clear(); a.js('CHMURA.sync()'); c.js('CHMURA.sync()'); assert c.js('S.days[today()]') == 13
+    a.ctx.set_offline(True); a.js("track(1); " + SYNC_JS); assert a.js('S.days[today()]') == 13
+    a.ctx.set_offline(False); a.errors.clear(); a.js(SYNC_JS); c.js(SYNC_JS); assert c.js('S.days[today()]') == 13
     # PIN ustawiony na jednym, zapomniany i usunięty na drugim
-    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js('CHMURA.sync()'); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
+    a.js("ME.pin=pinHash('1234'); saveProfiles(); CHMURA.pin(ME)"); c.js(SYNC_JS); c.js('logout()'); c.page.wait_for_selector('#login [data-u="t"]'); c.page.wait_for_timeout(300)
     c.click('#login [data-u="t"]'); c.click('#forgot'); c.page.wait_for_selector('#login', state='detached')
     assert b.p['t']['pin'] == ''
     # usunięcie profilu w panelu bazy nie kasuje go na drugim urządzeniu
-    c.page.wait_for_timeout(300); b.p.pop('t'); a.js('CHMURA.sync()')
+    c.page.wait_for_timeout(300); b.p.pop('t'); a.js(SYNC_JS)
     assert a.js('ME.lokalny') is True and a.js("S.custom.filter(w=>w.de[0]==='X').length") == 4
     a.go('wiecej'); assert 'usunięto z chmury' in a.page.locator('#chstan').text_content()
     a.page.evaluate("document.querySelectorAll('.sgroup').forEach(d=>d.open=true)"); a.click('#chnow'); a.page.wait_for_timeout(300); assert 't' in b.p
-    for x in (a, c): x.js('CHMURA.sync()')
+    for x in (a, c): x.js(SYNC_JS)
 
 
 @scenario
@@ -245,7 +248,7 @@ def wlasne_i_foldery(new):
     # folder: nowy folder, słówka dodane przy nim trafiają do niego, osobna talia
     app.go('dodaj'); app.click('#dfold [data-nowy]'); app.page.fill('.nowyf input', 'HP'); app.page.keyboard.press('Enter')
     app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
-    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.click('#dgo')
+    app.page.locator('#dbulk').fill('der Besen\tmiotła'); app.click('#dgo'); app.click('.pdodaj')
     f = app.js("S.folders[0].id")
     assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['der Besen']
     app.go('slowka/f:' + f); assert 'HP' in app.text('#view h1') and app.page.locator('#delf').count() == 1
@@ -496,3 +499,24 @@ def egzamin_testowy(new):
     a.go('razem/nowy/zestaw'); a.click('[data-k=luki]'); a.click('#rsam'); P.wait_for_selector('.rstan'); assert P.locator('.rstan').count() == 1
     a.go('razem/SAM/0'); P.fill('#draft', 'Meiner Meinung nach ist das wichtig.'); a.click('#roddaj'); P.wait_for_selector('[data-s]'); [c.check() for c in P.locator('[data-s]').all()]
     a.go('razem/SAM'); assert '100%' in a.text('.board'); a.click('#rrew'); P.wait_for_timeout(200); assert 'jeszcze nie' in a.text('.rstan')
+
+@scenario
+def kopia_tekstem(new):
+    """postępy przenoszone tekstem: bez kodu chmury i tokenów, potwierdzenie z liczbą słówek; ostrzeżenie o miejscu od 80%"""
+    a = new(save={'goal': 55, 'theme': 'dark', 'custom': [{'id': 'my:Xtisch', 'deck': 'my', 'de': 'Xtisch', 'pl': 'stół', 'ex': ''}], 'srs': {'my:Xtisch': {'ivl': 3, 'ease': 2.5, 'reps': 1, 'lapses': 0, 'due': 1}}})
+    a.js("localStorage.setItem('bergdeutsch.ghtoken','github_pat_TAJNY'); localStorage.setItem('bergdeutsch.mail','x@y.pl')")
+    otworz = lambda x: (x.go('wiecej'), x.js("document.querySelector('.sgroup[data-s=kopia]').open=true"))
+    otworz(a); a.click('#ktekst'); a.page.wait_for_selector('#ark textarea'); t = a.page.input_value('#ark textarea'); assert t.startswith('BD1.')
+    import base64, gzip
+    d = gzip.decompress(base64.b64decode(t[4:])).decode(); assert 'Xtisch' in d and 'TAJNY' not in d and 'x@y.pl' not in d and '"theme"' not in d
+    b = new(save={'custom': [{'id': 'my:Xalt', 'deck': 'my', 'de': 'Xalt', 'pl': 'stary', 'ex': ''}, {'id': 'my:Xalt2', 'deck': 'my', 'de': 'Xalt2', 'pl': 'stary 2', 'ex': ''}]})
+    otworz(b); b.click('#kwklej'); b.page.fill('#ark textarea', 'BD1.zepsute'); b.click('#ark .btn.primary'); b.page.wait_for_function("document.querySelector('#toast').textContent.includes('cały tekst')")
+    b.page.fill('#ark textarea', t[:50] + '\n ' + t[50:]); b.click('#ark .btn.primary'); b.page.wait_for_selector('#kzastap')
+    assert '1 własne słówko' in b.text('.kile tr:nth-child(1)') and '2 własne słówka' in b.text('.kile tr:nth-child(2)') and b.js('S.custom.length') == 2
+    b.click('#knie'); b.page.wait_for_timeout(300); assert b.js('S.custom.length') == 2
+    b.click('#kwklej'); b.page.fill('#ark textarea', t); b.click('#ark .btn.primary'); b.click('#kzastap')
+    b.page.wait_for_function("window.route&&S.custom.length===1&&S.custom[0].de==='Xtisch'"); assert b.js("[S.goal, !!S.srs['my:Xtisch'], S.theme==='dark']") == [55, True, False]
+    # miejsce: bez ostrzeżenia, potem z ostrzeżeniem przy starcie i w Ustawieniach
+    otworz(b); assert 'Zajęte miejsce' in b.text('#miejsce') and b.page.locator('#malo').count() == 0
+    b.js("localStorage.setItem('inna.apka','x'.repeat(4200000))"); b.page.reload(); b.page.wait_for_function("document.querySelector('#toast').textContent.includes('Kończy się miejsce')")
+    otworz(b); assert b.page.locator('#malo').count() == 1

@@ -3,7 +3,8 @@
    Apka działa jak dotąd z localStorage; chmura tylko łączy stany. Adres i klucz „publishable” są jawne z założenia,
    wejście pilnuje wspólny kod wpisywany raz na urządzeniu. Bez kodu nic nie jest wysyłane. */
 const CHMURA=(()=>{
-  const URL_='https://njlchhakwujlnazihoxh.supabase.co', KLUCZ='sb_publishable_hpgqwudCuHB-EBddtS453g_2zuFAJIP';
+  /* TEST_SUPABASE ustawiają tylko testy, żeby przeglądarka testowa nie znała prawdziwego adresu */
+  const URL_=window.TEST_SUPABASE||'https://njlchhakwujlnazihoxh.supabase.co', KLUCZ='sb_publishable_hpgqwudCuHB-EBddtS453g_2zuFAJIP';
   const MK='bergdeutsch.chmura', BK=id=>'bergdeutsch.baza.'+id;
   /* ustawienia zależne od urządzenia: zostają na nim */
   const LOKALNE=['voice','theme','textSize','mode','folder','lastBackup','reminded','tour','cicho'];
@@ -198,5 +199,5 @@ const CHMURA=(()=>{
     addEventListener('online',()=>sync());
     if(await sync(true)) lista().catch(()=>{});
   }
-  return {start,sync,slownik:(f,a)=>rpc(f,a),pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,daneObcego,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
+  return {LOKALNE,start,sync,slownik:(f,a)=>rpc(f,a),pobierzCudze,get auto(){ return auto(); },polaczAuto:()=>dolacz(AUTO),lista,dolacz,wejdz,pin,daneObcego,wyzerujObcy,polacz,tekst,get kod(){ return M.kod; },get znane(){ return M.lista||[]; },wezKod(){ const k=kodZLinku; kodZLinku=''; return k; }};
 })();

@@ -67,7 +67,8 @@ class App:
                                        service_workers='block',
                                        # po 21 start pokazuje „Ostatnią szansę”; późnym wieczorem testy biorą strefę z wcześniejszą godziną
                                        timezone_id='America/New_York' if datetime.datetime.now().hour >= 20 else None)
-        init = f"""if(!sessionStorage.getItem('seeded')){{ sessionStorage.setItem('seeded','1');
+        init = f"""window.TEST_SUPABASE={json.dumps(url+'supabase')};
+        if(!sessionStorage.getItem('seeded')){{ sessionStorage.setItem('seeded','1');
           localStorage.setItem('bergdeutsch.profiles',{json.dumps(json.dumps(profiles))});
           {f"sessionStorage.setItem('bergdeutsch.user','{profiles[0]['id']}');" if login else ''}
           {f"localStorage.setItem('{KEY}',{json.dumps(json.dumps(save))});" if save is not None else ''} }}"""
@@ -75,6 +76,9 @@ class App:
         # testy nie łączą się z niczym prawdziwym: adres, którego scenariusz sam nie podstawił (route), jest błędem
         self.siec = []; self.zamkniete = False
         self.ctx.route(lambda u: not u.startswith((url, 'blob:', 'data:', 'about:')), lambda r: (self.siec.append(r.request.url), r.abort()))
+        # Supabase ma w testach adres na tym komputerze: Chromium potrafił sam otworzyć połączenie z prawdziwym (bez zapytania, obok ctx.route).
+        # Bez podstawionej bazy zapytanie jest błędem, jak każde inne na zewnątrz
+        self.ctx.route(url + 'supabase/**', lambda r: (self.siec.append(r.request.url), r.abort()))
         self.ctx.route('https://itunes.apple.com/**', lambda r: r.fulfill(status=200, body=RADIO, content_type='text/javascript'))
         self.page = self.ctx.new_page()
         self.page.on('pageerror', lambda e: 'sandboxed' not in str(e) and self.errors.append(str(e)))  # skrypt startowy testów nie działa w ramce radia

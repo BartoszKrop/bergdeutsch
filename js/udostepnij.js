@@ -30,7 +30,7 @@ window.udostepnijFiszki=async(nazwa,slowka)=>{
 /* na iPhonie link otwiera się w Safari, nie w apce z ekranu głównego: tu można go po prostu wkleić */
 window.wklejLinkFiszek=()=>{
   const a=arkusz('Fiszki z linku','<form><p>Wklej link, który ktoś Ci wysłał.</p><textarea name="l" rows="3" aria-label="Link" autocapitalize="off" spellcheck="false"></textarea><button class="btn primary wide">Pokaż fiszki</button></form>');
-  $('form',a.el).onsubmit=e=>{ e.preventDefault(); const m=e.target.l.value.match(/#\/fiszki-od\/([A-Za-z0-9_-]+)/); if(!m) return toast('To nie jest link do fiszek.'); a.zamknij(true); go('fiszki-od/'+m[1]); };
+  $('form',a.el).onsubmit=e=>{ e.preventDefault(); if(/quizlet\.com/i.test(e.target.l.value)) return quizletPomoc(); const m=e.target.l.value.match(/#\/fiszki-od\/([A-Za-z0-9_-]+)/); if(!m) return toast('To nie jest link do fiszek.'); a.zamknij(true); go('fiszki-od/'+m[1]); };
 };
 
 /* dodaje do folderu o tej nazwie; słówek, które już są, nie zmienia */

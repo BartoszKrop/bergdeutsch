@@ -22,6 +22,11 @@ Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 - Łączenie dwóch urządzeń: z dwóch wersji karty wygrywa później ćwiczona, liczniki sumują przyrosty.
 - Na urządzeniu zostają: głos, motyw, rozmiar tekstu, tryb, folder i kilka drobiazgów.
 
+## Kopia tekstem i miejsce (`js/kopia.js`)
+- „Kopiuj postępy” pakuje stan profilu (gzip + base64, przedrostek `BD1.`; starsze telefony `BD0.` bez pakowania). Nie ma w nim ustawień urządzenia (jak wyżej), kodu chmury, tokena GitHuba, e-maila ani PIN-u.
+- „Wklej postępy” pokazuje liczbę własnych słówek i kart powtórek w tekście i na urządzeniu; dopiero „Zastąp” nadpisuje (przy włączonej chmurze zmiana trafia też tam). Rozpakowany tekst ma limit 30 MB, kopia z nowszej wersji apki jest odrzucana.
+- Ustawienia pokazują, ile z ok. 5 mln znaków `localStorage` jest zajęte (liczą się wszystkie klucze pod tym adresem). Od 80% ostrzeżenie w Ustawieniach i dymek raz po otwarciu apki.
+
 ## Słówka: talie i stosy
 - Talie to teksty `de|pl|przykład|tłumaczenie` w `data/vocab*.js`. To samo słowo w dwóch taliach ma jedną kartę.
 - Grupa „Podstawy według kategorii” (ubrania, części ciała, potrawy, zawody itd.) celowo powtarza część słówek z innych talii, żeby dało się przerobić całą kategorię.
@@ -185,6 +190,9 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Bez internetu słowo zapisuje się i sprawdza później.
 - Zdanie do własnego słówka bierze się tylko z treści apki (`js/zdania.js`: zdania do rozmów, dialogi, przykłady talii, zdania z gramatyki), od 3 do 11 słów i 70 znaków, z polskim tłumaczeniem; biznesowe na końcu. Bez dobrego zdania słówko zostaje bez (zdania z Wikisłownika nie mają tłumaczenia, więc się nie dopisują). Skasowane zdanie nie wraca.
 - Uzupełnienia i braki słownika są wspólne przez Supabase (`js/wspolne.js`).
+- Wklejony zestaw (pole zestawu albo kilka linii wklejonych w zwykłe pole) najpierw pokazuje się jako tabela: można poprawić i odznaczyć, dodaje dopiero „Dodaj zaznaczone” (`js/dodaj-zestaw.js`).
+- Z Quizleta apka niczego nie pobiera. „Wklej z Quizleta” w folderze otwiera pole zestawu z instrukcją eksportu (Quizlet pozwala eksportować tylko własny zestaw, na stronie); ten sam opis dostaje link quizlet.com wklejony w „Fiszki z linku”.
+- Ekran folderu: „Fiszki”, pod nim Luki, Pary, Pisanie, Gra; potem dodawanie i menu „…” (zaznaczanie, udostępnianie, wybór z moich, kopia do Quizleta, nazwa i usuwanie). Niepełne słówka to jedna linijka: „uzupełnij” (po jednym) albo „skopiuj dla Claude”.
 - Dotknięcie niemieckiego słowa w tekście: znaczenie; dwa dotknięcia: dodanie. O tym, czy były dwa, decyduje chwila samego dotknięcia i licznik kliknięć przeglądarki, więc chwilowo zajęty telefon ich nie rozdziela.
 - Folder fiszek można wysłać linkiem; cały zestaw siedzi w adresie.
 

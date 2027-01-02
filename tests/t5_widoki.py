@@ -87,7 +87,7 @@ def materialy_wygenerowane(new):
     assert app.page.locator('#qz').count() == 1
     app.click('#szybko'); app.page.locator('#dbulk').evaluate("(e)=>e.closest('details').open=true")
     app.page.locator('#dbulk').fill('der Tisch\tstół\ndie Lampe\tlampa')
-    app.click('#dgo')
+    app.click('#dgo'); app.click('.pdodaj')
     assert app.js("S.custom.filter(w=>w.de==='der Tisch'&&w.pl==='stół').length") == 1
 
 
@@ -506,3 +506,23 @@ def rozmowy(new):
         app.click(f'#odp [data-i="{i}"]'); P.wait_for_function(f"document.querySelectorAll('.msg').length==={n}")
     assert 'Działa od razu' in app.text('#odp') and 'Masz 1 z 5' in app.text('#odp') and app.js("S.rozm.heizung") == ['K1']
     app.go('sytuacje/mieszkanie'); assert 'zakończenia: 1 z 5' in app.text('#view')
+
+@scenario
+def uklad_folderu(new):
+    """folder: duży „Fiszki”, równe kafelki 2×2 z odstępami, rzadkie akcje pod „…”, niepełne słówko w jednej linijce"""
+    app = new(); P = app.page
+    app.js("S.folders=[{id:'a',n:'Kolos'},{id:'b',n:'Pusty'}]; for(const [d,p] of [['der Besen','miotła'],['die Wohnung','']]){ addCustom(d,p); S.custom.at(-1).f='a'; } save()")
+    app.go('slowka/f:a')
+    r = app.js("[...document.querySelectorAll('.fakcje .btn')].map(b=>{const x=b.getBoundingClientRect(); return [x.left,x.top,x.width,x.height]})")
+    assert len(r) == 5 and r[0][2] > 2 * r[1][2] and r[0][3] >= 60, r
+    assert len({(round(x[2]), round(x[3])) for x in r[1:]}) == 1 and r[2][0] - r[1][0] - r[1][2] >= 8 and r[3][1] - r[1][1] - r[1][3] >= 8, r
+    assert app.js("[...document.querySelectorAll('.fdodaj>.btn')].every(b=>b.getBoundingClientRect().height<document.querySelector('.fakcje a:nth-child(2)').getBoundingClientRect().height)")
+    assert not P.locator('#udost').is_visible() and not P.locator('#zazn').is_visible() and '1 bez tłumaczenia' in app.text('.niepelne')
+    app.click('.menu-more>summary'); assert P.locator('#udost').is_visible() and P.locator('#zazn').is_visible() and P.locator('#zmoich').is_visible()
+    app.click('.ph h1'); assert not P.locator('#udost').is_visible()
+    app.click('#uzup'); P.fill('#ark [name=pl]', 'mieszkanie'); app.click('#ark .dedit .primary'); P.wait_for_timeout(100)
+    assert app.js("S.custom.find(w=>w.de==='die Wohnung').pl") == 'mieszkanie' and P.locator('.niepelne').count() == 0
+    app.go('slowka/f:b'); assert P.locator('.fakcje').count() == 0 and P.locator('#zmoich').is_visible()
+    app.click('#quizlet'); P.wait_for_selector('#dbulk'); assert app.js("[document.querySelector('#dzestaw').open, S.folder, document.activeElement.id]") == [True, 'b', 'dbulk'] and 'Eksportuj' in app.text('#dzestaw')
+    assert P.locator('#view .back[href="#/slowka/f:b"]').count() == 1
+    app.go('slowka/ski'); assert P.locator('.fakcje .btn').count() == 5 and P.locator('#quizlet,#szybko,#zazn').count() == 0

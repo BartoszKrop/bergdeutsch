@@ -97,7 +97,8 @@ label{margin-bottom:var(--odstep)}
 .szybko .dform{display:block;position:relative}.szybko .dform input{display:block;width:100%;padding-right:56px}
 .szybko .dform .mikon{position:absolute;right:3px;top:3px;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center}
 .szybko .dform>.btn.primary{display:block;width:100%;margin-top:var(--odstep)!important}.szybko .dform:has(#dde:placeholder-shown)>.btn.primary{display:none}
-.szybko .arkl{height:auto;max-height:240px}.szybko .arkb:not(:has(#dpod:not([hidden]))) .arkl:has(#dbrak:empty):has(#dlist>li.muted){display:none}
+.szybko .arkl{height:auto;max-height:240px}.szybko .arkb:not(:has(#dpod:not([hidden]))) .arkl:has(#dpodgl:empty):has(#dbrak:empty):has(#dlist>li.muted){display:none}
+.szybko .arkl:has(.pzes){max-height:min(60vh,560px)}
 .szybko .arkb:has(#dpod:not([hidden])) .arkl{min-height:240px}
 #ark.opcje .arkt>div{display:flex;flex-direction:column;position:static;box-shadow:none;border:0;background:none;padding:0;width:auto;min-width:0}
 #ark.opcje .switch{justify-content:space-between;flex-direction:row-reverse;gap:14px;min-height:60px;margin:0;border-bottom:1px solid var(--line)}
@@ -211,7 +212,7 @@ body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
 .msg.slychac>p,.msg.slychac>details{visibility:hidden}.msg>p{transition:opacity .2s}
 
 /* @@CSS-LISTA */
-.lbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lbar .seg{flex:1 1 220px}.lbar .mini{min-height:44px}.lbar .mini[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.lbar{display:flex;gap:8px;align-items:stretch;margin:12px 0 0}.lbar .seg{flex:1 1 0;min-width:0;margin:0}.lbar .mini{display:flex;flex:0 0 auto;align-items:center;gap:4px;padding:0 8px;font-size:.82rem;border-radius:10px}.lbar .mini svg{width:16px;height:16px}.lbar .mini{min-height:44px}.lbar .mini[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 #talia.gesta li:not(.poz,.edyt,:has(.zw)){align-items:center;cursor:pointer;min-height:48px;padding-top:4px;padding-bottom:4px}
 #talia.gesta li:not(.otw,.poz,.edyt) :is(.icon,small,em,.acts){display:none}#talia.gesta li:not(.otw,.poz,.edyt,:has(.zw)) br{display:none}
 #talia.gesta li:not(.otw,.poz,.edyt,:has(.zw)) div,#talia.gesta li:not(.otw,.poz,.edyt,:has(.zw)) div>span{display:block;width:100%}
@@ -224,7 +225,7 @@ body.nschowany .artplayer{bottom:calc(8px + env(safe-area-inset-bottom))}
 .zwroty{list-style:none;padding:0;display:grid;gap:6px;text-align:left}.zwroty button{width:100%;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:4px 12px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit}
 .zwroty small{color:var(--mut)}.zwroty button[aria-pressed=true]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.zwroty button[aria-pressed=true] span::before{content:"✓ "}
 .podsum{list-style:none;padding:0;text-align:left}
-.lbar .seg{flex-basis:100%;flex-wrap:nowrap}.lbar .seg button{font-size:.82rem;white-space:nowrap;padding-left:6px;padding-right:6px}
+.lbar .seg{flex-wrap:nowrap}.lbar .seg button{font-size:.82rem;white-space:nowrap;padding-left:6px;padding-right:6px}
 .luki input{height:44px;min-height:44px;padding:0 8px;vertical-align:middle;font-size:1.15rem}
 .zwroty{grid-template-columns:minmax(0,1fr)}.zwroty button{flex-wrap:wrap;min-width:0;white-space:normal}
 /* @@CSS-SPRAWDZANE */

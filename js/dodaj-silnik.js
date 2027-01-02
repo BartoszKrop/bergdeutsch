@@ -102,11 +102,13 @@
     const cz=t.split(/\s*,\s*/).filter(Boolean); if(cz.length>1&&cz.every(x=>/^((der|die|das|sich) )?\S+$/i.test(x))) return cz.map(x=>enqueue(x)).some(Boolean);
     return enqueue(t);
   }
-  /* cały zestaw: kierunek ustala większość linii, nie każda osobno */
-  function zestaw(txt,kier=''){
+  /* cały zestaw: kierunek ustala większość linii, nie każda osobno; rozloz() tylko czyta (podgląd w js/dodaj-zestaw.js), dodajPary() dodaje */
+  function rozloz(txt,kier=''){
     const l=txt.split('\n').map(x=>x.trim()).filter(Boolean), pary=l.map(para), glos=pary.reduce((s,p)=>s+(p?stronaPl(p[0],p[1]):0),0), odPl=kier?kier==='pl':glos>0;
-    let n=0; l.forEach((x,i)=>{ const p=pary[i]; if(p?enqueue(p[odPl?1:0],p[odPl?0:1]):wpisz(x)) n++; }); return [n,l.length];
+    return l.flatMap((x,i)=>{ const p=pary[i]; if(p) return [{de:p[odPl?1:0],pl:p[odPl?0:1]}];
+      const cz=x.split(/\s*,\s*/).filter(Boolean), w=cz.length>1&&cz.every(y=>/^((der|die|das|sich) )?\S+$/i.test(y))?cz:[x]; return w.map(y=>PL_ZNAKI.test(y)?{de:'',pl:y}:{de:y,pl:''}); });
   }
+  function dodajPary(l){ let n=0; l.forEach(({de,pl})=>{ de=de.trim(); pl=pl.trim(); if(de&&pl?enqueue(de,pl):(de||pl)&&wpisz(de||pl)) n++; }); return n; }
   function enqueue(de,pl=''){
     de=de.trim().replace(/\s+/g,' '); pl=pl.trim(); if(!de) return false;
     const f=folder(), jest=wlasne(de); if(jest){ if(pl) jest.pl=pl; if(f) jest.f=f; info.set(jest.id,{note:f?'już było, teraz w folderze '+folderName(f):'już było'}); naGore(jest); save(); D.draw(); return true; }
@@ -151,5 +153,5 @@
     <section class="card"><h2>Słownik</h2><p class="muted">Słownik w apce powstał z FreeDict, german-nouns i OpenThesaurus. <a href="data/slownik/LICENCJA.md" target="_blank" rel="noopener">Źródła i licencja</a></p></section>`);
     const m=$('#tmail'); if(m) m.onchange=()=>{ const v=m.value.trim(); if(v&&!m.checkValidity()) return toast('Sprawdź adres'); if(v) localStorage.setItem('bergdeutsch.mail',v); else localStorage.removeItem('bergdeutsch.mail'); localStorage.removeItem(LK); toast('Zapisane'); }; });
   window.tlumMasz=remote; window.paraSlow=para;
-  Object.assign(D,{info,queue,brak,tkniete,poId,wlasne,wstaw,zApki,dopisz,dodajWynik,naPotem,podpowiedzMT,zListy,pump,para,zestaw,wpisz,enqueue,naGore,folder,edycjaHTML,zapiszEdycje});
+  Object.assign(D,{info,queue,brak,tkniete,poId,wlasne,wstaw,zApki,dopisz,dodajWynik,naPotem,podpowiedzMT,zListy,pump,para,rozloz,dodajPary,wpisz,enqueue,naGore,folder,edycjaHTML,zapiszEdycje});
 })();

@@ -196,13 +196,13 @@ def moje_edycja_i_zaznaczanie(new):
     app.rozwin(); app.click('[data-edit="my:Wort3"]'); P.fill('.edyt [name=de]', 'der Wortdrei'); P.keyboard.press('Enter'); assert app.js("!!BY_ID['my:der Wortdrei']&&!BY_ID['my:Wort3']") and 'der Wortdrei' in app.text('#talia')
     app.rozwin(); app.click('[data-edit="my:Wort4"]'); app.click('.edyt [data-anuluj]'); assert P.locator('.edyt').count() == 0
     # zaznaczone do nowego folderu, cofnięcie
-    app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('#zazn'); app.click('.zw b >> nth=0'); app.click('.zw b >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile') and P.locator('#pop').is_hidden(), 'zaznaczanie nie otwiera tłumaczenia'
+    app.go('slowka/my'); app.js("S.srs['my:Wort0']={ivl:9,due:1,reps:2}; save()"); app.click('.menu-more>summary'); app.click('#zazn'); app.click('.zw b >> nth=0'); app.click('.zw b >> nth=1'); assert 'Zaznaczone: 2' in app.text('#zile') and P.locator('#pop').is_hidden(), 'zaznaczanie nie otwiera tłumaczenia'
     P.select_option('#zfold', '+'); P.fill('.nowyf input', 'HP'); P.keyboard.press('Enter'); P.wait_for_timeout(80)
     assert app.js("deckWords('f:'+S.folders[0].id).map(w=>w.de)") == ['Wort0', 'Wort1']; app.click('#snack button'); assert app.js("S.custom.some(w=>w.f)") is False
     # usunięcie i „Cofnij” oddaje słówka z postępem
-    app.click('#zazn'); app.click('.zw >> nth=0'); app.click('.zw >> nth=1'); app.click('#zusun'); assert app.js("[S.custom.length,!!S.srs['my:Wort0'],S.gone['wort0']]") == [69, False, 1]
+    app.click('.menu-more>summary'); app.click('#zazn'); app.click('.zw >> nth=0'); app.click('.zw >> nth=1'); app.click('#zusun'); assert app.js("[S.custom.length,!!S.srs['my:Wort0'],S.gone['wort0']]") == [69, False, 1]
     app.click('#snack button'); assert app.js("[S.custom.length,S.srs['my:Wort0'].ivl,!!S.gone['wort0'],!!BY_ID['my:Wort1']]") == [71, 9, False, True]
-    app.click('#zazn'); app.click('#zwsz'); assert 'Zaznaczone: 71' in app.text('#zile'); app.click('#zkon'); assert P.locator('#zbar').count() == 0
+    app.click('.menu-more>summary'); app.click('#zazn'); app.click('#zwsz'); assert 'Zaznaczone: 71' in app.text('#zile'); app.click('#zkon'); assert P.locator('#zbar').count() == 0
     app.go('slowka'); app.click('#newf'); P.fill('.nowyf input', 'Praca'); P.keyboard.press('Enter'); P.wait_for_timeout(100); assert 'Praca' in app.text('#view h1')
 
 
@@ -277,7 +277,7 @@ def dodawanie_po_polsku(new):
     app.js("S.custom=[]; route()"); wpisz('Hunde, gehen'); app.page.wait_for_function("['der Hund','gehen'].every(d=>S.custom.some(w=>w.de===d))")
     # zestaw polski → niemiecki, linia bez znaków szczególnych idzie za większością
     app.js("S.custom=[]; route(); document.querySelector('#dbulk').closest('details').open=true")
-    app.page.fill('#dbulk', 'kość;der Knochen\ntaniec;Tanz\nżaba;der Frosch'); app.click('#dgo'); app.page.wait_for_timeout(700)
+    app.page.fill('#dbulk', 'kość;der Knochen\ntaniec;Tanz\nżaba;der Frosch'); app.click('#dgo'); app.click('.pdodaj'); app.page.wait_for_timeout(700)
     assert 'taniec' in app.js("S.custom.map(w=>w.pl)") and not app.js("S.custom.some(w=>/taniec|kość|żaba/.test(w.de))"), app.js(maja)
     # limit: jedno pytanie, potem spokój do jutra; karta mówi o limicie i czeka na własne tłumaczenie
     ile = []; app.page.unroute('https://api.mymemory.translated.net/**')
@@ -403,3 +403,23 @@ def synonim_w_zdaniu(new):
         assert o(v, m)[0] is False, (v, m, o(v, m))
     app.js("vTlumacz([{id:'x',pl:'Sprzątamy kuchnię.',de:['Wir putzen die Küche.'],hint:''}])"); app.page.wait_for_selector('#ans')
     app.page.fill('#ans', 'Wir reinigen die Küche.'); app.click('#check'); app.page.wait_for_selector('#synzd'); assert 'znaczy to samo' in app.text('#synzd')
+
+@scenario
+def podglad_zestawu(new):
+    """wklejona lista najpierw jako tabela: odznaczanie i poprawki, dodaje się tylko zaznaczone; link do Quizleta daje instrukcję"""
+    app = new(); slowniki(app); P = app.page
+    app.go('dodaj'); app.js("document.querySelector('#dzestaw').open=true")
+    P.fill('#dbulk', 'der Xapfel\tjabłko\nder Xbaum\tdrzewo\nxgehen = iść'); app.click('#dgo')
+    assert P.locator('.pzes tbody tr').count() == 3 and app.js('S.custom.length') == 0 and '(3)' in app.text('.pdodaj')
+    app.click('.pzes tbody tr:nth-child(2) [type=checkbox]'); P.fill('.pzes tbody tr:nth-child(1) [name=pl]', 'jabłuszko'); assert '(2)' in app.text('.pdodaj')
+    app.click('.pdodaj'); assert app.js("S.custom.map(w=>w.de+'='+w.pl).sort()") == ['der Xapfel=jabłuszko', 'xgehen=iść'] and P.locator('.pzes').count() == 0 and P.input_value('#dbulk') == ''
+    # zaznacz i odznacz wszystkie; „Anuluj” nic nie dodaje
+    P.fill('#dbulk', 'a1\tb1\na2\tb2'); app.click('#dgo'); app.click('.pwsz'); assert P.locator('.pdodaj').is_disabled(); app.click('.panuluj'); assert app.js('S.custom.length') == 2
+    # kilka linii wklejonych w zwykłe pole też idzie przez podgląd, również w arkuszu „+”
+    wklej = "(()=>{const d=new DataTransfer(); d.setData('text','xeins\\tjeden\\nxzwei\\tdwa'); document.querySelector('#dde').dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))})()"
+    app.go('start'); app.click('#nav a[data-id=dodaj]'); app.js(wklej); assert P.locator('#ark .pzes tbody tr').count() == 2 and app.js('S.custom.length') == 2
+    app.click('#ark .pdodaj'); assert app.js('S.custom.length') == 4; app.click('.arkx'); P.wait_for_timeout(300)
+    # link do Quizleta: instrukcja zamiast pobierania (zapora pilnuje, że nic nie wychodzi)
+    app.go('slowka'); app.click('#zlinku'); P.fill('#ark textarea', 'https://quizlet.com/pl/1093484843/slowka-kol1-flash-cards/?i=4egow2&x=1jqY'); app.click('#ark .btn.primary')
+    assert 'Eksportuj' in app.text('#ark') and 'nie pobiera' in app.text('#ark')
+    app.click('#ark .arkt .btn'); P.wait_for_selector('#dbulk'); assert app.js("document.querySelector('#dzestaw').open")

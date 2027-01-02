@@ -249,10 +249,11 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 ### M. Kopie i dane
 
 - [ ] ~~M1.~~ (rezygnacja 2027-01-02: postępy łączy chmura) Cotygodniowa kopia.
-- [ ] M2. Kopia przez link: postępy skompresowane do tekstu (gzip + base64) do skopiowania i wklejenia na drugim urządzeniu.
+- [x] 2027-01-02 M2. Kopia przez link: postępy skompresowane do tekstu (gzip + base64) do skopiowania i wklejenia na drugim urządzeniu.
+  Zrobione w `js/kopia.js`.
   Opis (do akceptacji): Przycisk „Kopiuj postępy” daje długi tekst, na drugim telefonie pole „Wklej”. Przed nadpisaniem pytanie i liczba słówek po obu stronach. Przy chmurze mało potrzebne; propozycja: zrezygnować.
 - [x] 2026-12-19 M3. Eksport moich słówek do CSV (do Anki lub Quizletu).
-- [ ] M4. Statystyka miejsca w `localStorage` i ostrzeżenie przed zapełnieniem.
+- [x] 2027-01-02 M4. Statystyka miejsca w `localStorage` i ostrzeżenie przed zapełnieniem.
   Opis (do akceptacji): W Ustawieniach przy kopii: ile miejsca zajęte; ostrzeżenie od ok. 80%. Dziś apka ostrzega dopiero, gdy zapis się nie uda.
 
 ### N. Chmura (tylko jeśli użytkownik założy projekt)
@@ -308,7 +309,7 @@ Słówka:
 - [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
   Opis (do akceptacji): Zaznaczasz słowo w innej apce, „Udostępnij”, Bergdeutsch otwiera Dodaj z tym słowem (Android). Na iPhonie potrzebny Skrót do jednorazowego dodania.
 - [x] 2026-12-24 R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
-- [ ] R4. Podgląd wklejonego zestawu przed zapisem: tabela par, możliwość odznaczenia.
+- [x] 2027-01-02 R4. Podgląd wklejonego zestawu przed zapisem: tabela par, możliwość odznaczenia.
   Opis (do akceptacji): Po wklejeniu listy tabela „niemiecki, polski” z ptaszkami; można odznaczyć i poprawić, dopiero potem „Dodaj”.
 - [x] 2026-12-24 R5. „edytuj” w „Moich” używa okienek `prompt`; ma być ta sama edycja w miejscu co na ekranie Dodaj.
 - [x] 2026-12-24 R6. Zaznaczanie wielu słówek: przenieś do folderu, usuń.
@@ -365,9 +366,9 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 - [x] 2027-01-02 T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
   Opis (do akceptacji): W „Zbuduj zdanie” sprawdzać szyk czasownika i końcówki, nie tylko obecność słów. Reguły złapią część błędów; apka powinna mówić „wygląda dobrze”, a nie „poprawne”.
 - [x] T4. Rozmówki: ikony tematów jak na innych listach. (2026-12-25: Rozmówki są częścią Sytuacji)
-- [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).
+- [x] 2027-01-02 T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).
   Opis (do akceptacji): Naprawa testu; w apce nic się nie zmienia.
-- [ ] T6. Test `razem_pojedynek` czasem (ok. 1 na 4) próbuje przy zamykaniu karty połączyć się z prawdziwym Supabase; zapora to blokuje, ale scenariusz wtedy nie przechodzi.
+- [x] 2027-01-02 T6. Test `razem_pojedynek` czasem (ok. 1 na 4) próbuje przy zamykaniu karty połączyć się z prawdziwym Supabase; zapora to blokuje, ale scenariusz wtedy nie przechodzi.
   Opis (do akceptacji): Naprawa testu; w apce nic się nie zmienia.
 
 ## U. Słówka od nowa (2026-12-29, z uwagami właściciela)
