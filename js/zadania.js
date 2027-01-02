@@ -16,7 +16,7 @@ const EX={
     const items=[...pool.filter(s=>sub.test(s.de[0])).slice(0,5),...pool.filter(s=>!sub.test(s.de[0])&&tokens(s.de[0]).length>3).slice(0,3)];
     quizRun({title:'Szyk zdania',back:'cwicz',items:shuffle(items),render:(box,s,end)=>{
       let bank=shuffle(tokens(s.de[0]).map((t,i)=>({t:i?t:klocek(t),i}))), line=[];
-      if(S.hard){ typed(box,`<p class="prompt">${esc(s.pl)}</p><p class="muted">Przetłumacz na niemiecki.</p>`,zSzykiem(s.de),end,()=>`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`); dsw(box,()=>EX.szyk.run()); return; }
+      if(S.hard){ typed(box,`<p class="prompt">${esc(s.pl)}</p><p class="muted">Przetłumacz na niemiecki.</p>`,zSzykiem(s.de),end,oc=>oc===true?`<p class="model">${tap(s.de[0])} ${say(s.de[0])}</p>`:''); dsw(box,()=>EX.szyk.run()); return; }
       const draw=()=>{
         box.innerHTML=`<p class="prompt">${esc(s.pl)}</p><div class="chips line">${line.map((x,k)=>`<button data-l="${k}">${esc(k?x.t:wielka(x.t))}</button>`).join('')}</div><div class="chips">${bank.map((x,k)=>`<button data-b="${k}" class="${line.includes(x)?'duch':''}" ${line.includes(x)?'disabled':''}>${esc(x.t)}</button>`).join('')}</div>`;
         ciagnij($('.chips.line',box),(a,b)=>{ line.splice(b,0,...line.splice(a,1)); draw(); });

@@ -71,7 +71,7 @@ const vTlumacz=(set,dir)=>{
         ?'<button class="btn primary" data-ok="0">Muszę powtórzyć</button><button class="btn" data-ok="1">Miałem dobrze</button>'
         :'<button class="btn" data-ok="0">Muszę powtórzyć</button><button class="btn primary" data-ok="1">Miałem dobrze</button>'});
     $$('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=+b.dataset.ok; pts+=ok; if(!ok&&!missed.includes(s)) missed.push(s); emit('answer',!!ok); gev('tr');
-      if(!s.back){ rate(s.id,ok?poprawione?1:2:0,true,{forma:'zdanie'}); if(ok) punktyZdania(best.m); } S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val,d:today()}].slice(-60);} if(!ok) S.mistakes.push(s.id); track(1); i++; draw(); });
+      if(!s.back){ rate(s.id,ok?poprawione||drobny(val,mod)?1:2:0,true,{forma:'zdanie'}); if(ok) punktyZdania(best.m); } S.mistakes=S.mistakes.filter(x=>x!==s.id); if(!ok&&!s.back){S.log=[...(S.log||[]),{pl:s.pl,de:best.m,you:val,d:today()}].slice(-60);} if(!ok) S.mistakes.push(s.id); track(1); i++; draw(); });
     $('#fb .btn.primary').focus();
   };
   const checkFree=(s,val)=>{

@@ -362,3 +362,4 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 - [x] 2026-12-29 U5. `[sonnet medium]` Zamiast zmiany przesuwania (właściciel: nie): cofanie w stałym miejscu nagłówka.
 - [x] 2026-12-29 U6. `[sonnet medium]` „Jeszcze 5” i skojarzenia po 3. pomyłce z rzędu; bez liczby powtórek na jutro.
 - [x] 2026-12-29 U7. Tłumaczenia odchudzone (życzenie właściciela): jeden rząd przycisków pod polem, wynik bez powtórzeń, rzadkie opcje w menu „…”.
+- [ ] 2027-01-02 U8. `[sonnet high]` Tryby w „Przetrwaniu” (życzenie właściciela): obok der/die/das także tłumaczenie zdań z wyborem 1 z 4 (i ewentualnie inne). Zawsze 3 życia i limit czasu na odpowiedź; kończą pomyłki, nie zegar całej gry.

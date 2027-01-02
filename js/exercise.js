@@ -33,21 +33,28 @@ function judge(val, models){
 }
 
 /* całe zdanie: gdy jedyny błąd to umlaut, zaliczone na żółto, także gdy zmienia znaczenie (wusste/wüsste); w pojedynczym słówku i luce zostaje błędem */
-const judgeZdanie=(val,models)=>judge(val,models)||(models.some(m=>bare_(val)===bare_(m))?'almost':false);
+const judgeZdanie=(val,models)=>judge(val,models)||(models.some(m=>bare_(val)===bare_(m))||drobny(val,models)?'almost':false);
+/* @@DROBNY: jedyny błąd to rodzajnik zrośnięty z przyimkiem dodany albo zgubiony (im Polen / in Polen): zaliczone, ale słabiej */
+const ZROSTY=new Set('in|im an|am zu|zum zu|zur bei|beim von|vom'.split(' ').flatMap(p=>[p,p.split('|').reverse().join('|')]));
+const drobny=(val,models)=>models.some(m=>{ const a=tokens(val).map(norm), b=tokens(m).map(norm); if(a.length!==b.length||a.length<3) return false;
+  const r=a.map((_,i)=>i).filter(i=>a[i]!==b[i]); return r.length===1&&ZROSTY.has(a[r[0]]+'|'+b[r[0]]); });
 
 /* @@SZYKI: inna poprawna kolejność prostego zdania oznajmującego z zaimkiem jako podmiotem:
    „Heute Abend koche ich für dich.” = „Ich koche heute Abend für dich.” = „Ich koche für dich heute Abend.”
    Zdania z przecinkiem, spójnikiem, pytania i rozkazy zostają bez zmian. */
 const CZAS_RX=/^(heute|morgen|gestern|übermorgen|vorgestern|jetzt|später|bald|nachher|am (\S+tag|abend|morgen|nachmittag|vormittag|wochenende)|um (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\d+)( Uhr)?|jeden (tag|morgen|abend|\S+tag)|(nächste|letzte)[ns]? (woche|monat|jahr|\S+tag|sommer|winter))( (früh|morgen|vormittag|mittag|nachmittag|abend|nacht))?$/i;
+const MIEJSCE_RX=/^in (Polen|Deutschland|Österreich|Liechtenstein|Vaduz|Warschau|der Schweiz)$/i;
+const OKOL=x=>CZAS_RX.test(x)||MIEJSCE_RX.test(x);
 function szyki(m){
   const t=m.trim(); if(/[,;:?!–]/.test(t)||/ (und|oder|aber|denn|sondern) /i.test(t)) return [];
   const w=t.replace(/\.$/,'').split(/\s+/), kon=/\.$/.test(t)?'.':''; if(w.length<4||w.length>13) return [];
-  const P=/^(ich|du|er|es|wir|ihr|man)$/i, i=P.test(w[0])?0:w.findIndex((x,k)=>k>=2&&P.test(x)); if(i<0||i>4) return [];
+  /* „das” jest tu zaimkiem tylko przed takim słowem, przy którym nie może być rodzajnikiem */
+  const P=/^(ich|du|er|es|wir|ihr|man)$/i, zaim=(x,k)=>P.test(x)||/^das$/i.test(x)&&/^(ein|anders|so|nicht|schon|auch|ganz|aus)$/.test(w[k+1]||''), i=P.test(w[0])?0:w.findIndex((x,k)=>(k>=2||k===0)&&zaim(x,k)); if(i<0||i>4) return [];
   let S=w[i].toLowerCase(), V=i?w[i-1]:w[1], F=i?w.slice(0,i-1):[], R=w.slice(i?i+1:2); if(!/^[a-zäöüß]+$/.test(V)) return [];
   if(/^(wer|was|wann|wo|wie|warum|wohin|woher|welche[rsnm]?)$/i.test(F[0]||'')) return [];
-  if(!F.length) for(let n=Math.min(3,R.length);n&&!F.length;n--) for(let k=0;k+n<=R.length;k++) if(!/^(auf|für|bis|seit|ab|von|als)$/.test(R[k-1]||'')&&CZAS_RX.test(R.slice(k,k+n).join(' '))){ F=R.splice(k,n); break; }
-  if(!F.length||!R.length||R.some((x,k)=>[1,2,3].some(n=>CZAS_RX.test(R.slice(k,k+n).join(' '))))) return []; /* dwa określenia czasu: nie zgadujemy */
-  const czas=CZAS_RX.test(F.join(' ')), rzecz=F.length===1&&!czas&&nounClass(F[0]), f=[rzecz?F[0]:F[0][0].toLowerCase()+F[0].slice(1),...F.slice(1)];
+  if(!F.length) for(let n=Math.min(3,R.length);n&&!F.length;n--) for(let k=0;k+n<=R.length;k++) if(!/^(auf|für|bis|seit|ab|von|als)$/.test(R[k-1]||'')&&OKOL(R.slice(k,k+n).join(' '))){ F=R.splice(k,n); break; }
+  if(!F.length||!R.length||R.some((x,k)=>[1,2,3].some(n=>OKOL(R.slice(k,k+n).join(' '))))) return []; /* dwa określenia czasu: nie zgadujemy */
+  const czas=OKOL(F.join(' ')), rzecz=F.length===1&&!czas&&nounClass(F[0]), f=[rzecz?F[0]:F[0][0].toLowerCase()+F[0].slice(1),...F.slice(1)];
   let z=0; while(/^(mich|dich|sich|mir|dir|ihm|ihn|ihnen|uns|euch|es|[Ss]ie)$/.test(R[z]||'')) z++;
   const D=x=>x[0].toUpperCase()+x.slice(1), o=[[S,V,...R.slice(0,z),...f,...R.slice(z)]];
   if(czas){ o.push([...f,V,S,...R]); if(/^(für|mit|bei)$/.test(R[z]||'')&&!/(en|t|ab|an|auf|aus|ein|mit|vor|zu|zurück|weg|los)$/.test(R.at(-1))) o.push([S,V,...R,...f]); }
@@ -65,10 +72,11 @@ const zSzykiem=l=>[...l,...l.flatMap(szyki)];
 
 // @@FEEDBACK-PANEL: panelFb() = panel Dobrze / Nie tym razem; opcja into:"#sel" wstawia go do karty zamiast na dół
 /* ---------- panel po odpowiedzi: zawsze w tym samym miejscu ---------- */
-const VERDICTS={true:['ok','✓ Dobrze'], almost:['almost','≈ Prawie, zaliczone'], syn:['almost','≈ Chodziło o inne słówko'], false:['bad','✗ Nie tym razem']};
+const VERDICTS={drobny:['almost fb-drobny','≈ Drobny błąd: rodzajnik, zaliczone'], szyk:['bad fb-szyk','↔ Prawie: zły szyk'], true:['ok','✓ Dobrze'], almost:['almost','≈ Prawie, zaliczone'], syn:['almost','≈ Chodziło o inne słówko'], false:['bad','✗ Nie tym razem']};
 function panelFb({state, html='', buttons, onNext, into}){
   $('#fb')?.remove();
-  const [cls,title]=VERDICTS[state]||['info',''], host=into&&$(into);
+  /* same dobre słowa w złej kolejności: nadal błąd, ale inny tytuł i kolor */
+  const [cls,title]=VERDICTS[state===false&&html.includes('data-szyk')?'szyk':state==='almost'&&html.includes('data-drobny')?'drobny':state]||['info',''], host=into&&$(into);
   if(host) host.innerHTML='';   /* into: wynik zastępuje pole wpisywania w tej samej karcie */
   $$('#view .exact').forEach(x=>x.remove());
   (host||view).insertAdjacentHTML('beforeend',`<div id="fb" class="fb fb-${cls}${host?' fb-inline':''}">${title?`<p class="verdict">${title}</p>`:''}<div class="fb-body">${html}</div><div class="fb-row">${buttons||'<button class="btn primary" id="next">Dalej</button>'}</div></div>`);
@@ -80,8 +88,11 @@ function panelFb({state, html='', buttons, onNext, into}){
 
 /* ---------- wzorzec po błędzie: poprawne zdanie z zaznaczoną poprawką, pod nim odpowiedź z zaznaczonym błędem i rodzaj błędu. Każda rzecz raz, bez powtarzania ---------- */
 const rodzajeBledow=notes=>notes.split('<br>').map(x=>x.split(':')[0].replace('Brakuje','brakuje słowa').toLowerCase()).join(', ');
-const modelHTML=(r,val,m)=>(r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${(r.morf||r.good).replace(/<s>.*?<\/s> /g,'')} ${say(m)}</p>`)+
-  (val.trim()?`<p class="you"><small>Twoja odpowiedź${!r.far&&r.notes?' · '+rodzajeBledow(r.notes):''}</small>${r.you}</p>`:'');
+/* te same słowa co we wzorcu, tylko inaczej ustawione */
+const tylkoSzyk=(val,m)=>{ const a=tokens(val).map(norm), b=tokens(m).map(norm); return a.join(' ')!==b.join(' ') && a.sort().join(' ')===b.sort().join(' '); };
+const modelHTML=(r,val,m)=>{ const szyk=tylkoSzyk(val,m), rodzaj=szyk?'zły szyk':!r.far&&r.notes?rodzajeBledow(r.notes):'';
+  return (r.far?`<p class="model">Poprawnie: ${tap(m)} ${say(m)}</p>`:`<p class="model">${(r.morf||r.good).replace(/<s>.*?<\/s> /g,'')} ${say(m)}</p>`)+
+  (val.trim()?`<p class="you"${szyk?' data-szyk':''}${drobny(val,[m])?' data-drobny':''}><small>Twoja odpowiedź${rodzaj?' · '+rodzaj:''}</small>${r.you}</p>`:''); };
 
 /* @@WIELKA-LITERA: zaliczamy, ale mówimy, które rzeczowniki napisano małą (Haus, nie haus) */
 function maloLiterowe(val,models){

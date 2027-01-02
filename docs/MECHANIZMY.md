@@ -114,7 +114,10 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Błąd w rodzajniku, zaimku, końcówce albo umlaut zmieniający znaczenie (wurde/würde) to źle.
 - Wyjątek: w tłumaczeniu całego zdania sam umlaut nigdy nie jest błędem. Zdanie jest zaliczone, a miejsce zaznaczone na żółto.
 - W prostych zdaniach uznawany jest też inny poprawny szyk.
-- Synonim zamiast szukanego słowa nie jest błędem: żółty panel z właściwym słówkiem, pasek bez zmian, powtórka jutro. Synonimy rozpoznaje po wspólnym polskim znaczeniu w taliach i w słowniku apki.
+- Jedyny błąd to im/in, am/an, zum albo zur/zu, beim/bei, vom/von (przy całym zdaniu w tłumaczeniu): „Drobny błąd: rodzajnik”, turkusowy panel, zaliczone, ale w pamięci liczy się jak „Trudne”. Zły rodzaj (der/die) dalej jest błędem.
+- Inne szyki obejmują też zdania z „das” jako zaimkiem i z określeniem miejsca („in Polen”) na początku. Nie każdy poprawny szyk da się wyliczyć.
+- Same dobre słowa w złej kolejności to nadal źle (liczy się jak błąd), ale panel ma tytuł „Prawie: zły szyk” i fioletowy kolor. Przy całym zdaniu wpisywanym w ćwiczeniach widać też, co przestawić.
+- Synonim zamiast szukanego słowa nie jest błędem: żółty panel z właściwym słówkiem, pasek bez zmian, powtórka jutro. Synonimy rozpoznaje po liście `data/synonimy.js`, po wspólnym polskim znaczeniu w taliach i po słowniku apki.
 - Na odwróconej fiszce (także w trybie wieczornym i po odpowiedzi w innych formach) pod słówkiem stoi „inaczej” i do 3 synonimów. Biorą się z ręcznie sprawdzonej listy `data/synonimy.js` (grupy po `;`) i z synonimów zapisanych przy własnym słówku. Automatycznie po polskim tłumaczeniu ich nie dobieramy, bo to dawało błędy (np. „die Alm” i „die Halle”).
 - Koniec rundy: kreski (ile kart od razu dobrze) i lista słówek do powtórki.
 
