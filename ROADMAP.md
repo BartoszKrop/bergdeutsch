@@ -236,6 +236,7 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 - [x] 2026-12-18 K10. Kolokacje: 150 par „czasownik + rzeczownik” (eine Entscheidung treffen) jako osobna talia i ćwiczenie łączenia.
 - [x] 2026-12-18 K11. Wypełniacze rozmowy (also, halt, eben, genau, na ja) z przykładami użycia i ćwiczeniem „wstaw naturalnie”.
 - [ ] K12. Przegląd całej treści przez osobny przebieg z prośbą o poprawki (partiami po 200 słówek), zmiany oznaczone w commitach.
+  Opis (do akceptacji): Przejrzenie wszystkich słówek i zdań partiami po 200 i poprawienie błędów; każda partia osobno, żeby dało się cofnąć.
 
 ### L. Życie na miejscu (przydatne od lutego)
 
@@ -248,18 +249,23 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 ### M. Kopie i dane
 
 - [ ] M1. Automatyczna kopia: przypomnienie co tydzień z jednym przyciskiem „pobierz” (jest), plus import przez przeciągnięcie pliku.
+  Opis (do akceptacji): Co tydzień na starcie jedna linia „Zapisz kopię” z przyciskiem. Kopię można też przeciągnąć na okno (komputer). Pytanie: czy przy działającej chmurze przypomnienie jest w ogóle potrzebne?
 - [ ] M2. Kopia przez link: postępy skompresowane do tekstu (gzip + base64) do skopiowania i wklejenia na drugim urządzeniu.
+  Opis (do akceptacji): Przycisk „Kopiuj postępy” daje długi tekst, na drugim telefonie pole „Wklej”. Przed nadpisaniem pytanie i liczba słówek po obu stronach. Przy chmurze mało potrzebne; propozycja: zrezygnować.
 - [x] 2026-12-19 M3. Eksport moich słówek do CSV (do Anki lub Quizletu).
 - [ ] M4. Statystyka miejsca w `localStorage` i ostrzeżenie przed zapełnieniem.
+  Opis (do akceptacji): W Ustawieniach przy kopii: ile miejsca zajęte; ostrzeżenie od ok. 80%. Dziś apka ostrzega dopiero, gdy zapis się nie uda.
 
 ### N. Chmura (tylko jeśli użytkownik założy projekt)
 
 Wymaga darmowego projektu w Firebase (Auth + Firestore) albo Supabase i podania konfiguracji przez użytkownika. Bez tego wszystko ma działać lokalnie.
 
 - [x] N1. Synchronizacja `S` między urządzeniami (Supabase, wspólny kod zamiast e-maila, łączenie zmian zamiast „ostatni wygrywa”): `js/chmura.js`, `docs/supabase.sql`.
-- [ ] N2. Pojedynek na dwóch telefonach: pokój z 4-cyfrowym kodem.
+- [x] 2027-01-02 N2. Pojedynek na dwóch telefonach: pokój z 4-znakowym kodem (jest w „Razem”).
 - [ ] N3. Wspólna liga z innymi osobami z Erasmusa.
+  Opis (do akceptacji): Wspólna tabela tygodnia ze znajomymi. Uwaga: ligi (H1, H2) zostały odrzucone 18.12. Propozycja: sama lista punktów znajomych, bez awansów. Pytanie: czy w ogóle?
 - [ ] N4. Powiadomienia push o serii (FCM; iPhone tylko z apki dodanej do ekranu głównego).
+  Opis (do akceptacji): Przypomnienie o serii, gdy apka jest zamknięta. Dziś działa tylko przy otwartej. Wymaga wysyłki z serwera (Supabase), na iPhonie tylko z ekranu głównego. Pytanie: o której i jak często?
 
 ---
 
@@ -299,9 +305,12 @@ Zrobione od razu: polski w polu dodawania, pary i zestawy bez wybierania separat
 Słówka:
 - [x] 2026-12-24 Wspólny słownik (zastąpiony przez `js/wspolne.js`, zadanie S5): każde sprawdzone słowo z synonimami i zdaniem zostaje w bazie dla wszystkich.
 - [ ] R1. Zdanie przykładowe: krótkie zdania z de.wiktionary już się dopisują, gdy są. Zostaje: sprawdzić na 30 słowach, czy są codzienne, i dodać tłumaczenie zdania.
+  Opis (do akceptacji): Przy własnym słówku krótkie, codzienne zdanie z polskim tłumaczeniem pod spodem. Gdy dobrego brak, słówko zostaje bez zdania.
 - [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
+  Opis (do akceptacji): Zaznaczasz słowo w innej apce, „Udostępnij”, Bergdeutsch otwiera Dodaj z tym słowem (Android). Na iPhonie potrzebny Skrót do jednorazowego dodania.
 - [x] 2026-12-24 R3. Dyktowanie słówek w polu dodawania (mikrofon, niemiecki), z wyłącznikiem.
 - [ ] R4. Podgląd wklejonego zestawu przed zapisem: tabela par, możliwość odznaczenia.
+  Opis (do akceptacji): Po wklejeniu listy tabela „niemiecki, polski” z ptaszkami; można odznaczyć i poprawić, dopiero potem „Dodaj”.
 - [x] 2026-12-24 R5. „edytuj” w „Moich” używa okienek `prompt`; ma być ta sama edycja w miejscu co na ekranie Dodaj.
 - [x] 2026-12-24 R6. Zaznaczanie wielu słówek: przenieś do folderu, usuń.
 
@@ -317,6 +326,7 @@ Nauka:
 - [x] 2026-12-24 R13. Wyłącznik zadań ze słuchu i mówienia (życzenie właściciela), także w treningu dnia.
 - [x] 2026-12-24 R14. Zaległość: 174 powtórki na starcie zniechęcają; pokazywać porcję („20 z 174”).
 - [ ] R15. Rozmowa na dwa telefony z różnymi informacjami (życzenie właściciela).
+  Opis (do akceptacji): Dwie osoby, dwa telefony, każda widzi inne informacje (np. godziny i ceny) i muszą się dogadać po niemiecku. Na start kilka scen: umawianie, dworzec, mieszkanie. Pytanie: rozmowa na głos czy pisana?
 - [x] 2026-12-24 R16. Osiem powtórzonych słówek między taliami (`node tests/content.js`).
 
 ## S. Słownik w apce (projekt i pomiary: docs/SLOWNIK.md, plan wdrożenia: docs/PLAN-SLOWNIK.md)
@@ -328,6 +338,7 @@ Nauka:
 - [x] 2026-12-24 S5. `[opus]` Supabase: wspólne uzupełnienia i lista braków zamiast pamięci zapytań (tabele są gotowe).
 - [x] 2026-12-24 S6. `[sonnet high]` Zdania: najpierw z treści apki, z tłumaczeniem i nagraniem.
 - [ ] S7. `[opus]` Uzupełnienie: zrzut pl.wiktionary i lista z `slownik_braki`; partia 3000 najczęstszych słów ze zdaniem i opisem znaczenia, przejrzana.
+  Opis (do akceptacji): Lepsze tłumaczenia i zdania dla najczęstszych słów oraz uzupełnienie tych, których szukaliście i nie było.
   Zrobione z tego: przejrzane 3800 częstych haseł, ok. 600 brakujących niemieckich słów (`tools/slownik/braki.txt`), ok. 200 polskich, nazwy własne nie wygrywają ze słowami pospolitymi. Zostało: zrzut pl.wiktionary, `slownik_braki`, zdania. Zestawy testowe były oglądane przy poprawkach, więc ich 97–99% jest zawyżone; losowe 120 słów z 24.12.2026 dało ok. 90% dobrych pierwszych odpowiedzi.
 
 ## O. Niemiecki biznesowy i egzaminy SGH
@@ -338,8 +349,11 @@ Nauka:
 - [x] 2026-12-18 O4. Powtórka do magisterki: słówka, zdania z lukami, czasowniki, tabele, pisma, wczytywanie tekstów z pliku.
 - Zasada właściciela: część Biznesowa jest czysto gospodarcza, w stylu SGH, bez gór, Liechtensteinu i wyjazdu. Nowych tekstów biznesowych nie generować, dopóki nie przyśle wzorów. Teksty ogólne idą do Artykułów (`data/artykuly.js`).
 - [ ] O7. Więcej luk w tekście: dopiero gdy właściciel doda słówka biznesowe (tryb Biznesowy → Dodaj słówka). Luki budować na tych słówkach (`b` w `data/shared/materialy.json`).
+  Opis (do akceptacji): Czeka na Twoje słówka biznesowe; z nich powstaną luki.
 - [ ] O5. Poprawki po szczegółach egzaminu od właściciela.
+  Opis (do akceptacji): Czeka na szczegóły egzaminu od Ciebie.
 - [ ] O6. Dłuższe teksty, jak na egzaminie (luki ok. 300–400 słów, artykuły ok. 500).
+  Opis (do akceptacji): Dłuższe teksty jak na egzaminie. Czeka na wzory (nowych tekstów biznesowych nie generuję bez nich).
 
 Teksty prasowe z pliku powtórki nie są w repo (jest publiczne); wczytuje się je lokalnie w aplikacji.
 Nowe materiały: kolejne obiekty w `data/exam.js`.
@@ -347,11 +361,15 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 ## T. Po przeglądzie 24.12.2026 (wieczór)
 
 - [ ] T1. Szyk zdania: przyjmować inne poprawne kolejności (okolicznik na początku, przestawione okoliczniki), dziś zalicza tylko zapisane warianty.
+  Opis (do akceptacji): Od v156: zdania z „das” i z „in + kraj” na początku. Zostaje: inne okoliczniki na początku (np. „Am Bahnhof…”), dwa okoliczniki, zdania złożone. Propozycja: dopisywać warianty ręcznie do częstych zdań zamiast zgadywać regułą.
 - [x] 2026-12-31 T2. Symulacje: rozwidlenia, czyli odpowiedź zmienia dalszą rozmowę; więcej wymian.
 - [ ] T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
+  Opis (do akceptacji): W „Zbuduj zdanie” sprawdzać szyk czasownika i końcówki, nie tylko obecność słów. Reguły złapią część błędów; apka powinna mówić „wygląda dobrze”, a nie „poprawne”.
 - [x] T4. Rozmówki: ikony tematów jak na innych listach. (2026-12-25: Rozmówki są częścią Sytuacji)
 - [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).
+  Opis (do akceptacji): Naprawa testu; w apce nic się nie zmienia.
 - [ ] T6. Test `razem_pojedynek` czasem (ok. 1 na 4) próbuje przy zamykaniu karty połączyć się z prawdziwym Supabase; zapora to blokuje, ale scenariusz wtedy nie przechodzi.
+  Opis (do akceptacji): Naprawa testu; w apce nic się nie zmienia.
 
 ## U. Słówka od nowa (2026-12-29, z uwagami właściciela)
 
@@ -363,3 +381,4 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 - [x] 2026-12-29 U6. `[sonnet medium]` „Jeszcze 5” i skojarzenia po 3. pomyłce z rzędu; bez liczby powtórek na jutro.
 - [x] 2026-12-29 U7. Tłumaczenia odchudzone (życzenie właściciela): jeden rząd przycisków pod polem, wynik bez powtórzeń, rzadkie opcje w menu „…”.
 - [ ] 2027-01-02 U8. `[sonnet high]` Tryby w „Przetrwaniu” (życzenie właściciela): obok der/die/das także tłumaczenie zdań z wyborem 1 z 4 (i ewentualnie inne). Zawsze 3 życia i limit czasu na odpowiedź; kończą pomyłki, nie zegar całej gry.
+  Opis (do akceptacji): Na starcie „Przetrwania” wybór trybu: der/die/das, zdania (1 z 4), słówka (1 z 4). 3 życia, czas na odpowiedź maleje, osobny rekord dla każdego trybu. Pytanie: ile sekund na zdanie (propozycja: od 12 do 5)?
