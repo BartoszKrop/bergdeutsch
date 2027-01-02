@@ -27,20 +27,16 @@ function remindTick(){
   S.reminded=today(); save();
   const text=streak()?`Twoja seria (${ileCzego(streak(),['dzień','dni','dni'])}) czeka. Zrób dzisiejszy cel przed północą!`:'Zrób dziś cel i zacznij serię.';
   toast(text);
-  if(window.Notification?.permission==='granted') notify(text);
+  if(!PUSH.wlaczone&&window.Notification?.permission==='granted') notify(text);
 }
 setInterval(remindTick,30000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) remindTick(); });
 
 on('render:settings',()=>{
-  const perm=window.Notification?.permission;
-  $('#goal').closest('.card').insertAdjacentHTML('afterend',`<section class="card"><h2>Przypomnienia o serii</h2>
-    <p class="muted">Seria rośnie, gdy zrobisz cel dzienny. Dzień bez celu ją zeruje.</p>
+  $('#goal').closest('.card').insertAdjacentHTML('afterend',`<section class="card"><h2>Przypomnienie o serii</h2>
+    <div id="pushbox"></div>
     <label>O której<input type="time" id="remind" value="${remindAt()}"></label>
-    <div class="row"><button class="btn primary" id="ics">Dodaj do kalendarza (iPhone i inne)</button><a class="btn" id="gcal" target="_blank" rel="noopener" href="${gcalUrl()}">Kalendarz Google</a></div>
-    <p class="muted">Kalendarz przypomni codziennie, także przy zamkniętej apce. Nie wie jednak, czy już ćwiczyłeś.</p>
-    ${perm==='granted'?'<p class="muted">Powiadomienia z apki są włączone (działają, gdy apka jest otwarta lub w tle).</p>':perm?'<button class="btn" id="perm">Włącz też powiadomienia z apki</button>':''}</section>`);
-  $('#remind').onchange=e=>{ S.remind=e.target.value||'19:00'; delete S.reminded; save(); $('#gcal').href=gcalUrl(); };
+    <details class="swiec"><summary>Zamiast tego: wpis w kalendarzu</summary><p class="muted">Przypomni codziennie, ale nie wie, czy już ćwiczyłeś.</p><div class="row"><button class="btn" id="ics">Dodaj do kalendarza</button><a class="btn" id="gcal" target="_blank" rel="noopener" href="${gcalUrl()}">Kalendarz Google</a></div></details></section>`);
+  $('#remind').onchange=e=>{ S.remind=e.target.value||'19:00'; delete S.reminded; save(); $('#gcal').href=gcalUrl(); PUSH.odswiez(); };
   $('#ics').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([icsText()],{type:'text/calendar'})); a.download='bergdeutsch-przypomnienie.ics'; a.click(); };
-  const p=$('#perm'); if(p) p.onclick=()=>Notification.requestPermission().then(r=>{ toast(r==='granted'?'Włączone':'Przeglądarka nie pozwoliła'); route(); });
 });

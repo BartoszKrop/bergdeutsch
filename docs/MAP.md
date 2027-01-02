@@ -90,6 +90,9 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Pisma: informacje, zwroty w grupach, słówka, przykłady, zdania do tłumaczenia (Anfrage, Mängelrüge, odpowiedź) | `data/exam-pisma.js` `@@PISMA` |
 | Losowanie przykładów w trybie Biznesowym | `js/biznes.js` `@@BIZ-RANDOM` (adres `biznes/lic/losuj`, `biznes/lic/luki/losuj`) |
 | Tryb Biznesowy bez celu, serii i punktów | `js/core.js` `@@FREE-MODE` |
+| Słowa z innych apek: skrzynka i Skrót na iPhonie, udostępnianie na Androidzie | `js/skrzynka.js` `@@SKRZYNKA`, `@@SHARE-TARGET`, `css/4-cwiczenia-listy.css` `@@CSS-SKROT`, baza `docs/supabase-v2.sql` |
+| Punkty znajomych w Wynikach | `js/punkty.js` `@@PUNKTY-ZNAJOMYCH`, baza `docs/supabase-v2.sql` |
+| Powiadomienie o serii (Web Push) | `js/push.js` `@@PUSH`, `sw.js`, `supabase/functions/bergdeutsch-push/index.ts`, `docs/supabase-v2.sql`, test `tests/push.mjs` |
 | Kod ustawiany sam każdemu na opublikowanej stronie (tymczasowo) | `js/chmura.js` `@@AUTO-KOD` |
 | Zerowanie profili tylko przez admina; usuwania nie ma | `js/profile.js` `@@ADMIN`, lista osób w `js/zgloszenia.js` |
 | Foldery fiszek i słówka innych profili (talie `f:` i `p:`) | `js/foldery.js` `@@FOLDERS`; chipsy w `js/dodaj.js`, listy w `js/views/words.js` |

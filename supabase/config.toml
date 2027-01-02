@@ -1,0 +1,3 @@
+# tylko dla Supabase CLI: funkcja sama sprawdza wywołania (hasło x-tik, zapisany adres), a nowe klucze sb_publishable_ nie są tokenem JWT
+[functions.bergdeutsch-push]
+verify_jwt = false
