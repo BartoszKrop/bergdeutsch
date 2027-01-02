@@ -22,7 +22,7 @@ Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 - Łączenie dwóch urządzeń: z dwóch wersji karty wygrywa później ćwiczona, liczniki sumują przyrosty.
 - Na urządzeniu zostają: głos, motyw, rozmiar tekstu, tryb, folder i kilka drobiazgów.
 
-- Druga część bazy (`docs/supabase-v2.sql`: skrzynka słówek, punkty znajomych, powiadomienia) jest osobno. Dopóki nie jest wdrożona, apka działa normalnie, a te trzy miejsca piszą, że funkcja jest jeszcze niedostępna.
+- Druga część bazy (`docs/supabase-v2.sql`: skrzynka słówek, punkty znajomych, powiadomienia) jest osobno, wdrożona 2027-01-02. Bez niej apka działa normalnie, a te trzy miejsca piszą, że funkcja jest jeszcze niedostępna.
 
 ## Słowa z innych apek (`js/skrzynka.js`)
 - iPhone: Skrót wysyła zaznaczone słowo zapytaniem POST prosto do bazy. Nie otwiera strony, bo otwarłaby się w Safari, które ma inną pamięć niż apka z ekranu początkowego.
@@ -220,8 +220,11 @@ Okienko tłumacza: u góry kierunek i zaznaczony tekst, niżej wyniki jako wiers
 - Egzamin testowy (Business): „Losuj egzamin” daje luki, pismo i temat ustny do zrobienia samemu. Jest zapisany tylko w telefonie, działa bez internetu i nikogo nie zaprasza; teksty ocenia się samemu z listy kontrolnej. „Rozwiąż z kimś” zamienia go w pokój z tymi samymi zadaniami i dotychczasowymi odpowiedziami.
 - Pokój z czteroliterowym kodem, do 8 osób, stan w Supabase (`docs/supabase.sql`).
 - Apka pyta o zmiany co 1 s (bomba i „kto pierwszy” co 0,6 s, zestaw i kategorie co 2,5 s), w tle wcale.
-- Gry: pojedynek i jego warianty, bomba, tabu, kategorie. Zestaw zadań: cudzą odpowiedź widać po oddaniu swojej, potem wzajemna ocena.
+- Gry: pojedynek i jego warianty, bomba, tabu, kategorie, rozmowa na dwa telefony. Zestaw zadań: cudzą odpowiedź widać po oddaniu swojej, potem wzajemna ocena.
 - Słuchanka z kimś (`js/razem-sluch.js`): z audycji w radiu, zakładka „Z kimś”. To pokój „zestaw” z jednym zadaniem i tą samą audycją; zaczęte odpowiedzi przechodzą do pokoju. Po oddaniu widać cudze odpowiedzi, przy każdym pytaniu zaznacza się „Zgadza się” i dopisuje uwagę. Pokoje są na górze listy audycji, nie w „Egzaminie testowym”.
+- Rozmowa na dwa telefony (`js/razem-rozmowa.js`, sceny `js/razem-rozmowa-sceny.js`): dwie osoby mówią na głos po niemiecku, każda widzi inną kartę i ma 4–5 pytań, na które odpowiedź jest na karcie drugiej. Sceny: kawiarnia, dworzec, mieszkanie; godziny, ceny i terminy losują się przy każdym zakładaniu. Apka nie używa mikrofonu i niczego nie nagrywa, liczą się zaznaczone odpowiedzi.
+  - Po „Gotowe” karta zostaje na ekranie, bo druga osoba może jeszcze pytać. Wynik (wspólny) jest, gdy skończą oboje; potem „Jeszcze raz, zamiana ról”.
+  - Rozmawia osoba, która założyła pokój, i pierwsza, która dołączyła; kolejne tylko czekają na wynik. W bazie to pokój typu „tabu” z `dane.roz`, więc baza jest bez zmian.
 - Stare pokoje baza usuwa po 60 dniach bez zmian.
 
 ## Aktualizacje i offline
@@ -238,9 +241,14 @@ Okienko tłumacza: u góry kierunek i zaznaczony tekst, niżej wyniki jako wiers
 - Zadania, które nie mieszczą się w pokoju (30 000 znaków), są obcinane od końca. Wyzwanie widać w „Razem” i na starcie u wybranej osoby; znika po 60 dniach bez zmian.
 - „Rzuć wyzwanie” najpierw pyta, komu (profile z chmury poza własnym). Wyzwanie (`dane.wyz.dla`) widzi u siebie na starcie i w „Razem” tylko ta osoba, dopóki pokój istnieje; pozostali go nie dostają. Link z kodem nadal działa u każdego, kto go dostanie.
 
-## Zakres słówek w grach (`js/games.js`)
-- Sprint, Przetrwanie, Łączenie par, Pojedynek, Bomba, Pary 1 na 1, Słowo na czole i Wisielec mają wybór „Całość / Codzienne / Biznesowe” (`S.graZakres`, jeden dla wszystkich tych gier).
-- Zanim ktoś wybierze, obowiązuje stos z trybu. Rekordy są wspólne dla wszystkich zakresów. Gry przez internet i gry bez słówek z talii (np. Tabu, Wyścig zdań) nie mają wyboru.
+## Słówka w grach i ekran startowy gry (`js/material.js`)
+- Sprint, Przetrwanie, Łączenie par, Pojedynek, Bomba, Pary 1 na 1, Słowo na czole i Wisielec, a przez internet Pojedynek na słówka, Rodzajniki, Łączenie par, Wisielec i Bomba biorą słówka z jednego wybranego miejsca: folderu, „Moich słówek”, kategorii (talii, także biznesowej) albo słówek innej osoby.
+- Wybór jest wspólny dla wszystkich tych gier i zapamiętany (`S.graMat`). Zanim ktoś wybierze, i gdy wybrany folder zniknie, obowiązują „Wszystkie słówka” z trybu, w którym jest apka.
+- Gra potrzebuje co najmniej 6 słówek (pojedynek przez internet 8). Gry z rodzajnikami i Wisielec liczą same rzeczowniki, Wisielec tylko jednowyrazowe po 4–14 liter. Słówka z takim samym tłumaczeniem liczą się raz. Gdy jest za mało, kafel mówi, ilu brakuje do gry, Start jest wyłączony, a na liście miejsce jest wyszarzone.
+- Przy 6–11 słówkach w Parach 1 na 1 obie osoby dostają te same sześć par; Łączenie par przez internet ma wtedy mniej rund (jedna na każde 6 słówek, najwyżej 3).
+- Rekordy są wspólne dla wszystkich miejsc. Gry bez słówek z talii (Tabu, Wyścig zdań, Liczby, Kategorie, Gdzie to padło?) nie mają wyboru.
+- Ekran startowy każdej gry ma ten sam układ: słówka, gracze (1 kafel na osobę, puste imię = „Gracz 2”) albo rekord, Start.
+- Rewanż przez internet: jeśli słówka są z cudzego folderu, druga osoba gra na tych samych pytaniach w nowej kolejności.
 - W trybie biznesowym „Gry” leżą w „Ucz się” (nie są zakładką); ekran `#/gry` jest ten sam co w codziennym, z „Razem przez internet” na początku.
 
 ## Nagłówek i klawiatura na telefonie

@@ -2,17 +2,17 @@
 /* @@RAZEM-RODZAJE: gry online na silniku pojedynku (js/razem-gra.js): rodzajniki, liczby ze słuchu, gdzie to padło, zdania, pary, wisielec.
    Pytania układa zakładający; de/pl każdego pytania idą też na listę do powtórki po grze. */
 (()=>{
-const R=RAZEM, pula=()=>allWords().filter(w=>inPile(w,S.mode==='sgh'?'biz':'og')&&!w.u&&!NIE_SAME.has(w.deck)&&w.de&&w.pl&&w.de.length<24&&w.pl.length<30);
-const rzeczowniki=()=>pula().filter(w=>/^(der|die|das) /.test(w.de));
+const R=RAZEM, SL={min:6,max:30}, RZ={min:6,max:30,rzecz:1}, LIT={...RZ,filtr:w=>/^[A-Za-zÄÖÜäöüß]{4,14}$/.test(w.de.slice(4))};
+/* z = u.z z pokoju (js/razem-gra.js @@RAZEM-ZBIORY); mat przy rodzaju gry = czego potrzebuje ze słówek, bez mat gra ich nie używa */
+const los=(wym,z,n)=>shuffle(MAT.pula(wym,z?.startsWith('t:')?z.slice(2):'all')).slice(0,n);
 const ART=['der','die','das'];
-function bezPowtorek(l,n){ const out=[]; for(const w of shuffle(l)){ if(!out.some(x=>x.de===w.de||x.pl===w.pl)) out.push(w); if(out.length===n) break; } return out; }
 const RODZAJE={
-  rodzaj:{tytul:'Rodzajniki',opis:'der, die czy das na czas',mc:1,pytania:()=>bezPowtorek(rzeczowniki(),15).map(w=>({id:w.id,de:w.de,pl:w.pl,h:'___ '+w.de.slice(4),s:w.pl,o:ART,a:ART.indexOf(w.de.slice(0,3)),lim:6000}))},
+  rodzaj:{tytul:'Rodzajniki',opis:'der, die czy das na czas',mc:1,mat:RZ,pytania:z=>los(RZ,z,15).map(w=>({id:w.id,de:w.de,pl:w.pl,h:'___ '+w.de.slice(4),s:w.pl,o:ART,a:ART.indexOf(w.de.slice(0,3)),lim:6000}))},
   liczby:{tytul:'Liczby ze słuchu',opis:'Ceny i godziny, kto trafi szybciej',mc:1,pytania:()=>Array.from({length:10},()=>{ const x=liczbaPytanie(), o=shuffle([x.right,...new Set(x.wrong.filter(y=>y!==x.right))]); return {de:x.text,pl:x.right,h:'Posłuchaj',say:x.text,o,a:o.indexOf(x.right)}; })},
   skad:{tytul:'Gdzie to padło?',opis:'Zdanie z dialogu, zgadnijcie sytuację',mc:1,pytania:()=>{ const tyt=[...new Set(DLG.map(d=>d.title))]; return shuffle(DLG.map(d=>{ const l=shuffle(d.lines.filter(l=>tokens(l.de).length>=4))[0]; return l&&{d,l}; }).filter(Boolean)).slice(0,8).map(({d,l})=>{ const o=shuffle([d.title,...shuffle(tyt.filter(t=>t!==d.title)).slice(0,3)]); return {de:l.de,pl:l.pl,s:'W której sytuacji?',o,a:o.indexOf(d.title),lim:20000}; }); }},
   zdania:{tytul:'Wyścig zdań',opis:'Ułóżcie zdanie z klocków',pytania:()=>shuffle(SENT.filter(s=>{ const n=s.de[0].split(' ').length; return n>=4&&n<=8; })).slice(0,6).map(s=>({t:'zd',de:s.de[0],pl:s.pl,m:shuffle(s.de[0].split(' ')),lim:40000}))},
-  pary:{tytul:'Łączenie par',opis:'3 rundy po 6 par',pytania:()=>{ const w=bezPowtorek(pula(),18); return [0,6,12].map(i=>{ const p=w.slice(i,i+6).map(x=>[x.de,x.pl]); return {t:'pa',de:p.map(x=>x[0]).join(' · '),pl:p.map(x=>x[1]).join(' · '),p,l:shuffle([0,1,2,3,4,5]),r:shuffle([0,1,2,3,4,5]),lim:60000}; }); }},
-  wisielec:{tytul:'Wisielec',opis:'To samo słowo dla wszystkich',pytania:()=>bezPowtorek(rzeczowniki().filter(w=>/^[A-Za-zÄÖÜäöüß]{4,14}$/.test(w.de.slice(4))),5).map(w=>({t:'wi',id:w.id,de:w.de,pl:w.pl,lim:45000}))}};
+  pary:{tytul:'Łączenie par',opis:'Do 3 rund po 6 par',mat:SL,pytania:z=>{ const w=los(SL,z,18); return [0,6,12].filter(i=>i+6<=w.length).map(i=>{ const p=w.slice(i,i+6).map(x=>[x.de,x.pl]); return {t:'pa',de:p.map(x=>x[0]).join(' · '),pl:p.map(x=>x[1]).join(' · '),p,l:shuffle([0,1,2,3,4,5]),r:shuffle([0,1,2,3,4,5]),lim:60000}; }); }},
+  wisielec:{tytul:'Wisielec',opis:'To samo słowo dla wszystkich',mat:LIT,pytania:z=>los(LIT,z,5).map(w=>({t:'wi',id:w.id,de:w.de,pl:w.pl,lim:45000}))}};
 /* pytania bez wyboru z listy: rysuj(q,pole,koniec(dobrze,kara)) */
 R.TYPY={
   zd:(q,el,koniec)=>{ const slowa=q.de.split(' '); let n=0, bl=0;
@@ -36,8 +36,9 @@ R.TYPY={
       $('#mask').textContent=maska(); if(!maska().includes('_')) koniec(true,zle); else if(zle>=6) koniec(false); }); }};
 Object.entries(RODZAJE).forEach(([k,g])=>{
   R.EKRAN['nowy-'+k]=()=>{ let t=0;
-    const zaloz=async b=>{ const id=await R.nowy('pojedynek',R.uklad({g:k,t}),b); if(id) R.wejdzDo(id); };
-    const rys=()=>{ view.innerHTML=head(g.tytul,g.opis,'razem')+(g.mc?`<section class="card"><h2>Tryb</h2><div class="seg">${R.TRYBY.map(([v,n])=>`<button type="button" data-v="${v}" class="${t===v?'on':''}" aria-pressed="${t===v}">${n}</button>`).join('')}</div></section>`:'')+'<button class="btn primary wide" id="rnowy">Załóż pokój</button>';
+    const zaloz=async b=>{ const id=await R.nowy('pojedynek',R.uklad({g:k,t,...(g.mat?{z:R.zMat()}:{})}),b); if(id) R.wejdzDo(id); };
+    const rys=()=>{ view.innerHTML=head(g.tytul,g.opis,'razem')+`<div class="gstart">${g.mat?MAT.kafel():''}${g.mc?`<h2 class="gh">Tryb</h2><div class="seg">${R.TRYBY.map(([v,n])=>`<button type="button" data-v="${v}" class="${t===v?'on':''}" aria-pressed="${t===v}">${n}</button>`).join('')}</div>`:''}<button class="btn primary wide" id="rnowy">Załóż pokój</button></div>`;
+      if(g.mat) MAT.podepnij(g.mat,$('#rnowy'));
       $$('.seg [data-v]').forEach(b=>b.onclick=()=>{ t=+b.dataset.v; rys(); }); $('#rnowy').onclick=e=>zaloz(e.target); };
     rys(); }; });
 R.RODZAJE=RODZAJE;

@@ -3,34 +3,35 @@
    Pytania układa zakładający i wszyscy dostają te same; każdy odpowiada u siebie, punkty rywala widać na żywo. */
 (()=>{
 const R=RAZEM, LIMIT=12000;
-/* @@RAZEM-ZBIORY: tylko codzienne, tylko biznesowe, wspólne (w obu) albo własne słówka zakładającego */
+/* @@RAZEM-ZBIORY: u.z = „t:<folder albo talia>” z js/material.js albo cały stos z trybu („og”, „biz”); „ws” i „moje” mają tylko starsze pokoje (rewanż) */
 const zbiory={
   og:['Codzienne',()=>zApki('og')], biz:['Biznesowe',()=>zApki('biz')],
   ws:['Wspólne',()=>{ const og=new Set(WORDS.filter(w=>!isBiz(w)).map(w=>w.id)); return [...WORDS.filter(w=>isBiz(w)&&og.has(w.id)),...S.custom.filter(w=>w.b===2)]; }],
   moje:['Moje',()=>S.custom.filter(w=>w.deck==='my'&&!w.u)]};
-/* „t:<talia>” = folder albo talia zakładającego (js/sprawdz.js i lista folderów niżej) */
 const zbior=k=>k.startsWith('t:')?[DECKS().find(d=>d.id===k.slice(2))?.name||'Folder',()=>deckWords(k.slice(2))]:zbiory[k];
 const zApki=p=>allWords().filter(w=>inPile(w,p)&&!w.u&&!NIE_SAME.has(w.deck));
 const dobre=k=>{ const de=new Set(); return zbior(k)[1]().filter(w=>w.de&&w.pl&&w.de.length<34&&w.pl.length<44&&w.deck!=='mgr-gr'&&!de.has(w.de.toLowerCase())&&de.add(w.de.toLowerCase())); };
 const rodzaj=w=>/^(der|die|das) /.test(w.de)?'n':/en$/.test(w.de)?'v':'x';
 function pytania(k,n,kier){
-  const pula=dobre(k), zapas=pula.length<40?[...pula,...dobre(k==='biz'?'biz':'og')]:pula, znane=wazone(pula.filter(w=>S.srs[w.id])), nowe=shuffle(pula.filter(w=>!S.srs[w.id]));
+  const pula=dobre(k), zapas=pula.length<40?[...pula,...dobre(k==='biz'||BIZ_DECKS.has(k.slice(2))?'biz':'og')]:pula, znane=wazone(pula.filter(w=>S.srs[w.id])), nowe=shuffle(pula.filter(w=>!S.srs[w.id]));
   /* połowa z tego, co zakładający już ćwiczył, żeby gra była też powtórką */
   const ws=shuffle([...znane.slice(0,Math.ceil(n/2)),...nowe,...znane.slice(Math.ceil(n/2))].slice(0,n));
   return ws.map((w,i)=>{ const naDe=kier==='de'||kier==='mix'&&i%2===1, z=new Set(znaczenia(w.pl)), pole=naDe?'de':'pl', o=[w];
     for(const x of [...shuffle(zapas.filter(x=>rodzaj(x)===rodzaj(w))),...shuffle(zapas)]){ if(o.length>3) break; if(o.some(y=>y.de===x.de||y.pl===x.pl)||znaczenia(x.pl).some(p=>z.has(p))) continue; o.push(x); }
     const op=shuffle(o); return {id:w.id,de:w.de,pl:w.pl,k:naDe?1:0,o:op.map(x=>x[pole]),a:op.indexOf(w)}; });
 }
-const uklad=u=>{ const g=R.RODZAJE?.[u.g], d=g?{tytul:g.tytul,u,p:g.pytania()}:{tytul:`Pojedynek: ${(u.z.startsWith('t:')?zbior(u.z)[0]:zbior(u.z)[0].toLowerCase())}`,u,p:pytania(u.z,u.n,u.k)}; return u.t?{...d,tytul:d.tytul+', kto pierwszy',tryb:'kto'}:d; };
+const uklad=u=>{ const g=R.RODZAJE?.[u.g], d=g?{tytul:g.tytul,u,p:g.pytania(u.z)}:{tytul:`Pojedynek: ${(u.z.startsWith('t:')?zbior(u.z)[0]:zbior(u.z)[0].toLowerCase())}`,u,p:pytania(u.z,u.n,u.k)}; return u.t?{...d,tytul:d.tytul+', kto pierwszy',tryb:'kto'}:d; };
 const limit=q=>q.lim||LIMIT;
+/* wybór z js/material.js jako zbiór; talie apki ma każdy, a foldery i własne słówka tylko zakładający */
+const zMat=()=>MAT.id()==='all'?pile():'t:'+MAT.id(), prywatny=z=>/^t:(f:|p:|my$|story$)/.test(z||'')||z==='moje';
 R.EKRAN['nowy-pojedynek']=()=>{
-  const u={z:S.mode==='sgh'?'biz':'og',n:10,k:'mix',t:0,...(S.razemU||{})}; if(S.razemU?.m!==S.mode) u.z=S.mode==='sgh'?'biz':'og'; if(!(u.z.startsWith('t:')?S.folders.some(f=>'t:f:'+f.id===u.z):zbiory[u.z])) u.z='og';
+  const u={n:10,k:'mix',t:0,...S.razemU}, mat={min:8,max:34};
   const seg=(pole,l)=>`<div class="seg" data-p="${pole}">${l.map(([v,t])=>`<button type="button" data-v="${v}" class="${String(u[pole])===String(v)?'on':''}" aria-pressed="${String(u[pole])===String(v)}">${t}</button>`).join('')}</div>`;
-  const rys=()=>{ const ile=dobre(u.z).length;
-    view.innerHTML=head('Nowy pojedynek','','razem')+`<section class="card"><h2>Słówka</h2>${seg('z',Object.entries(zbiory).map(([k,x])=>[k,x[0]]))}${S.folders.length?`<p class="muted">Albo z folderu</p>${seg('z',S.folders.map(f=>['t:f:'+f.id,esc(f.n)]))}`:''}<p class="muted">${ile<8?'Za mało słówek na grę: potrzeba co najmniej 8.':ileCzego(ile,['słówko','słówka','słówek'])+(u.z==='ws'?', które są w obu trybach':u.z==='moje'?', które masz dodane; druga osoba pozna je w grze':'')}</p>
-      <h2>Pytań</h2>${seg('n',[[10,'10'],[15,'15'],[20,'20']])}<h2>Kierunek</h2>${seg('k',[['mix','Mieszany'],['pl','Na polski'],['de','Na niemiecki']])}<h2>Tryb</h2>${seg('t',TRYBY)}</section><button class="btn primary wide" id="rnowy" ${ile<8?'disabled':''}>Załóż pokój</button>`;
+  const rys=()=>{
+    view.innerHTML=head('Nowy pojedynek','Te same pytania dla wszystkich.','razem')+`<div class="gstart">${MAT.kafel()}<h2 class="gh">Ile pytań</h2>${seg('n',[[10,'10'],[15,'15'],[20,'20']])}<h2 class="gh">Kierunek</h2>${seg('k',[['mix','Mieszany'],['pl','Na polski'],['de','Na niemiecki']])}<h2 class="gh">Tryb</h2>${seg('t',TRYBY)}<button class="btn primary wide" id="rnowy">Załóż pokój</button></div>`;
+    MAT.podepnij(mat,$('#rnowy'));
     $$('.seg [data-v]').forEach(b=>b.onclick=()=>{ const p=b.parentNode.dataset.p; u[p]=p==='n'||p==='t'?+b.dataset.v:b.dataset.v; rys(); });
-    $('#rnowy').onclick=async e=>{ S.razemU={...u,m:S.mode}; save(); const id=await R.nowy('pojedynek',uklad({z:u.z,n:u.n,k:u.k,t:u.t}),e.target); if(id) R.wejdzDo(id); }; };
+    $('#rnowy').onclick=async e=>{ S.razemU={n:u.n,k:u.k,t:u.t}; save(); const id=await R.nowy('pojedynek',uklad({z:zMat(),n:u.n,k:u.k,t:u.t}),e.target); if(id) R.wejdzDo(id); }; };
   rys(); };
 
 const TRYBY=[[0,'Każdy swoim tempem'],[1,'Kto pierwszy']];
@@ -94,10 +95,10 @@ R.EKRAN.pojedynek=()=>{
       cz('Tego uczysz się od innych',ucze.map(i=>slowo(i,'umie: '+esc(odKogo(i).join(', ')))))+cz('To możesz wytłumaczyć',tlumacze.map(i=>slowo(i,'nie wie: '+esc(kon.filter(([,g])=>!wie(g,i)).map(([,g])=>g.n).join(', ')))))+
       cz(kon.length?'Do wspólnej powtórki':'Do powtórki',razem.map(i=>slowo(i)))+R.pasekSieci;
     const r=$('#rrew'); if(r) r.onclick=async()=>{ if(rew) return R.wejdzDo(rew); /* rewanż z cudzego folderu: nie mam tych słówek, więc te same pytania w nowej kolejności */
-      const u=P.dane.u, obcy=u.z?.startsWith('t:')&&P.autor!==R.ja, id=await R.nowy('pojedynek',obcy?{...P.dane,p:shuffle(P.dane.p)}:uklad(u),r); if(id){ await R.stan({rewanz:id}); R.wejdzDo(id); } };
+      const u=P.dane.u, obcy=prywatny(u.z)&&P.autor!==R.ja, id=await R.nowy('pojedynek',obcy?{...P.dane,p:shuffle(P.dane.p)}:uklad(u),r); if(id){ await R.stan({rewanz:id}); R.wejdzDo(id); } };
     const d=$('#rpowt'); if(d) d.onclick=()=>{ doDod.forEach(i=>doPowtorek(q[i])); save(); R.stan({dod:1}); d.disabled=true; d.textContent='Pomyłki są w powtórkach'; toast('Dodane do powtórek.'); }; }
   rys(); return rys; };
 /* słówko z apki idzie prosto do powtórek, cudze własne najpierw do „Moich” */
 function doPowtorek(q){ let w=BY_ID[q.id]; if(!w||w.de!==q.de||/^p:/.test(q.id)){ if(!addCustom(q.de,q.pl)) return; w=S.custom.find(x=>x.de.toLowerCase()===q.de.toLowerCase()); } if(w) rate(w.id,0,true); }
-R.doPowtorek=doPowtorek; R.pytania=pytania; R.zbiory=zbiory; R.uklad=uklad; R.mc=mc; R.pasek=pasek; R.TRYBY=TRYBY; R.LIMIT=LIMIT;
+R.doPowtorek=doPowtorek; R.pytania=pytania; R.zbiory=zbiory; R.uklad=uklad; R.zMat=zMat; R.mc=mc; R.pasek=pasek; R.TRYBY=TRYBY; R.LIMIT=LIMIT;
 })();

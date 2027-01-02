@@ -277,9 +277,9 @@ def nowe_gry(new):
     app.go('gry')
     for r in ('wyscig', 'liczby1v1', 'pary1v1', 'tabu', 'czolo', 'kategorie'):
         app.go(r)
-        app.click('#pl button')
+        app.click('#pl .btn.primary')
         assert app.page.locator('#duel, #go, #stop').count(), r
-    app.go('wisielec')
+    app.go('wisielec'); app.click('#go')
     for c in 'abcdefghijklmnopqrstuvwxyzäöüß':
         b = app.page.locator(f'[data-c="{c}"]')
         if b.count() and b.is_enabled():
@@ -288,7 +288,7 @@ def nowe_gry(new):
     app.go('skad')
     assert app.page.locator('[data-o]').count() == 4
     app.go('pary1v1')
-    app.click('#pl button')
+    app.click('#go')
     ids = app.js("[...document.querySelectorAll('.s0 .pair[data-k=de]')].map(b=>b.dataset.id)")
     for i in ids:
         for k in ('de', 'pl'):

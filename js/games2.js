@@ -4,7 +4,7 @@
 function liczbaPytanie(){
   const rnd=n=>Math.floor(Math.random()*n);
   if(rnd(2)){ const fr=2+rnd(88), rp=rnd(19)*5+5; const f=(a,b)=>`CHF ${a}.${String(b).padStart(2,'0')}`;
-    return {text:`Das macht ${fr} Franken ${rp}.`, right:f(fr,rp), wrong:[f(fr+10,rp),f(fr,100-rp),f((fr%10)*10+Math.floor(fr/10)||fr+1,rp)]}; }
+    return {text:`Das macht ${fr} Franken ${rp}.`, right:f(fr,rp), wrong:[...new Set([f(fr+10,rp),f(fr,100-rp),f((fr%10)*10+Math.floor(fr/10)||fr+1,rp),f(fr+1,rp),f(fr+2,rp)])].filter(x=>x!==f(fr,rp)).slice(0,3)}; }
   const h=1+rnd(11), kind=rnd(3), f=(a,m)=>`${a}:${m}`;
   if(kind===0) return {text:`Es ist halb ${h+1}.`, right:f(h,30), wrong:[f(h+1,30),f(h+1,15),f(h,15)]};
   if(kind===1) return {text:`Es ist Viertel nach ${h}.`, right:f(h,15), wrong:[f(h,45),f(h-1,45),f(h+1,15)]};
@@ -72,7 +72,7 @@ ROUTES.liczby1v1=()=>{
 ROUTES.pary1v1=()=>{
   stopGames();
   setup('Pary 1 na 1','Każde z was ma swoje 6 par. Pomyłka blokuje na sekundę. Kto skończy pierwszy, wygrywa.',2,2,players=>{
-    const box=screen(), all=distinct(12), sets=[all.slice(0,6),all.slice(6)], left=[6,6]; let over=false;
+    const box=screen(), all=distinct(12), sets=all.length<12?[all.slice(0,6),all.slice(0,6)]:[all.slice(0,6),all.slice(6)], left=[6,6]; let over=false;
     const sides=halves(box,p=>{ const col=k=>shuffle(sets[p]).map(w=>`<button class="btn pair" data-k="${k}" data-id="${esc(w.id)}">${esc(w[k])}</button>`).join('');
       return `<small>${esc(players[p])}</small><div class="pairs2"><div>${col('de')}</div><div>${col('pl')}</div></div>`; });
     sides.forEach((side,p)=>{ let sel=null, locked=false;
@@ -84,7 +84,7 @@ ROUTES.pary1v1=()=>{
           if(!--left[p]){ over=true; const score=[6-left[0],6-left[1]]; later(()=>finish('pary1v1',players,score,ROUTES.pary1v1),600); } }
         else { locked=true; [a,b].forEach(x=>x.classList.add('wrong')); later(()=>{ locked=false; [a,b].forEach(x=>x.classList.remove('wrong')); },1000); }
       }); });
-  },true);
+  },GRA_SL);
 };
 
 /* ---------- tabu ---------- */
@@ -92,7 +92,7 @@ const timerBar=(sec,done_)=>{ const end=Date.now()+sec*1000;
   const t=every(()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/sec/10)+'%'; if(left<=0){ clearInterval(t); done_(); } },100); };
 ROUTES.tabu=()=>{
   stopGames();
-  setup('Tabu','Opisujesz słowo po niemiecku bez trzech zakazanych. Drużyna zgaduje, 60 sekund na turę. Wpiszcie nazwy drużyn.',2,4,teams=>{
+  setup('Tabu','Opisujesz słowo po niemiecku bez trzech zakazanych. Drużyna zgaduje, 60 sekund na turę.',2,4,teams=>{
     const deck=shuffle(lines(TABU)), score=teams.map(()=>0); let i=0, turn=0, rounds=teams.length*3;
     const ready=()=>{ view.innerHTML=gHead('Tabu',`Zostało tur: ${rounds}`)+`<div class="card center"><p class="rating">${esc(teams[turn])}</p><p class="muted">Opisujący bierze telefon. Reszta nie patrzy.</p><button class="btn primary" id="go">Start, 60 s</button></div>`; $('#go').onclick=play; };
     const play=()=>{
@@ -103,7 +103,7 @@ ROUTES.tabu=()=>{
       card(); timerBar(60,()=>{ navigator.vibrate?.(300); stopGames(); turn=(turn+1)%teams.length; if(--rounds) ready(); else finish('tabu',teams,score,ROUTES.tabu); });
     };
     ready();
-  });
+  },null,['Drużyny','Drużyna','Dodaj drużynę']);
 };
 
 /* ---------- słowo na czole ---------- */
@@ -135,7 +135,7 @@ ROUTES.czolo=()=>{
         if(turn<players.length) ready(); else finish('czolo',players,score,ROUTES.czolo); });
     };
     ready();
-  },true);
+  },GRA_RZ);
 };
 
 /* ---------- kategorie ---------- */
@@ -164,13 +164,11 @@ ROUTES.kategorie=()=>{
 /* ---------- wisielec ---------- */
 ROUTES.wisielec=()=>{
   stopGames();
-  const nouns=NOUNS().filter(w=>/^[A-Za-zÄÖÜäöüß]{4,14}$/.test(bare(w)));
-  let streakH=0;
+  const LIT={...GRA_RZ,filtr:w=>/^[A-Za-zÄÖÜäöüß]{4,14}$/.test(bare(w))}; let nouns=[], i=0, streakH=0;
   const round=()=>{
-    const w=nouns[Math.floor(Math.random()*nouns.length)], word=bare(w), got=new Set(); let lives=6;
+    const w=nouns[i++%nouns.length], word=bare(w), got=new Set(); let lives=6;
     const masked=()=>[...word].map(c=>got.has(c.toLowerCase())?c:'_').join(' ');
-    view.innerHTML=gHead('Wisielec',`Seria: ${streakH}`)+`<div class="card center"><p class="muted">${esc(w.pl)}</p><p class="prompt" id="mask">${masked()}</p><p class="muted" id="lives">Pomyłki: 0 z 6</p><div id="abc" class="abc">${[...'abcdefghijklmnopqrstuvwxyzäöüß'].map(c=>`<button class="btn" data-c="${c}">${c}</button>`).join('')}</div></div>`+zakresHTML();
-    zakresKlik(ROUTES.wisielec);
+    view.innerHTML=gHead('Wisielec',`Seria: ${streakH}`)+`<div class="card center"><p class="muted">${esc(w.pl)}</p><p class="prompt" id="mask">${masked()}</p><p class="muted" id="lives">Pomyłki: 0 z 6</p><div id="abc" class="abc">${[...'abcdefghijklmnopqrstuvwxyzäöüß'].map(c=>`<button class="btn" data-c="${c}">${c}</button>`).join('')}</div></div>`;
     const after=(ok,msg)=>{ const box=$('#view .card');
       box.insertAdjacentHTML('beforeend',`<p class="${ok?'ok':'bad'}">${msg}</p><p><b class="${gender(w.de)}">${esc(w.de)}</b>${w.plural?` · Plural: die ${esc(w.plural)}`:''} ${say(w.de)}</p><button class="btn primary" id="next">Następne</button>`);
       $('#next').onclick=round; };
@@ -185,7 +183,7 @@ ROUTES.wisielec=()=>{
       else if(!lives){ streakH=0; emit('answer',false); $('#abc').remove(); after(false,'Koniec prób.'); }
     });
   };
-  round();
+  ekranGry({tytul:'Wisielec',opis:'Zgadnij słowo litera po literze, potem rodzajnik. Sześć pomyłek i koniec.',mat:LIT,graj:()=>{ nouns=shuffle(MAT.pula(LIT)); round(); }});
 };
 
 /* ---------- kto to powiedział ---------- */

@@ -36,7 +36,7 @@ def rozwiaz(x, i):
 def razem_warianty(new):
     """zdania, pary, wisielec, rodzajniki, liczby i sytuacje: te same zadania na dwóch telefonach, wynik na końcu"""
     baza = Baza(); a, b = dwoje(new, baza)
-    a.go('razem'); assert a.page.locator('a[href^="#/razem/nowy/"]').count() == 11
+    a.go('razem'); assert a.page.locator('a[href^="#/razem/nowy/"]').count() == 12
     for gra in ('zdania', 'pary', 'wisielec', 'rodzaj', 'liczby', 'skad'):
         kod = pokoj(a, b, gra); start(a, b); n = a.js('RAZEM.P.dane.p.length'); assert n >= 3, gra
         for i in range(n):
@@ -138,6 +138,49 @@ def razem_tabu(new):
     a.click('#tskip'); a.page.wait_for_function('RAZEM.turaTabu(RAZEM.P,RAZEM.sklad(),0).c===2')
     for x in (a, b):
         x.go('gry')
+    a.page.wait_for_timeout(1200)
+
+
+@scenario
+def razem_material(new):
+    """gry online biorą słówka z wybranego folderu; rewanż zakłada też ktoś, kto folderu nie ma"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    a.js("""S.folders=[{id:'f1',n:'Narty'}];['der Lift|wyciąg','die Piste|trasa','das Seil|lina','der Helm|kask','die Hütte|schronisko','das Ticket|bilet'].forEach(x=>addCustom(...x.split('|')));S.custom.forEach(w=>w.f='f1');S.graMat='f:f1';save();0""")
+    a.go('razem/nowy/pojedynek'); assert a.page.locator('#rnowy').is_disabled() and 'potrzeba co najmniej 8' in a.text('#mat')
+    for g, n in (('rodzaj', 6), ('pary', 1), ('bomba', 0)):
+        kod = pokoj(a, b, g); d = baza.pokoje[kod]['dane']
+        if n: assert len(d['p']) == n and 'Seil' in json.dumps(d['p'], ensure_ascii=False), g
+        else: assert len(d['s']) == 6
+    kod = pokoj(a, b, 'pary'); start(a, b)
+    for x in (a, b): rozwiaz(x, 0)
+    for x in (a, b): x.page.wait_for_selector('#rrew', timeout=12000)
+    b.click('#rrew'); b.page.wait_for_selector('.kodp'); assert 'Seil' in json.dumps(baza.pokoje[b.text('.kodp')]['dane']['p'])
+    for x in (a, b): x.go('gry')
+    a.page.wait_for_timeout(1200)
+
+
+@scenario
+def razem_rozmowa(new):
+    """rozmowa na dwa telefony: każda osoba widzi tylko swoją kartę, wynik po obu, potem zamiana ról"""
+    baza = Baza(); a, b = dwoje(new, baza)
+    zle = a.js("""(()=>{ const zle=[]; for(const k in ROZMOWA_SCENY) for(let n=0;n<300;n++) ROZMOWA_SCENY[k][3]().r.forEach(r=>r.p.forEach(q=>{ if(new Set(q.o).size!==4||q.a<0||/undefined|NaN/.test(JSON.stringify(r))) zle.push(k); })); return zle; })()"""); assert not zle, zle[:3]
+    for nr, sc in enumerate(('kawiarnia', 'dworzec', 'mieszkanie')):
+        a.go('razem/nowy/rozmowa'); a.click(f'[data-sc={sc}]'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp'); assert baza.pokoje[kod]['typ'] == 'tabu'
+        b.go(f'razem/{kod}'); b.page.wait_for_selector('.rosoby'); start(a, b)
+        for x in (a, b): x.page.wait_for_selector('.rkarta')
+        r = baza.pokoje[kod]['dane']['s']['r']; assert r[0]['cel'] in a.text('#view') and r[1]['cel'] in b.text('#view') and r[1]['cel'] not in a.text('#view')
+        assert a.page.locator('.rkarta').count() == 1 and a.page.locator('#rgot').is_disabled()
+        for i, q in enumerate(r[0]['p']): a.click(f'[data-q="{i}"][data-o="{q["a"]}"]')
+        a.click('#rgot'); a.page.wait_for_function("document.querySelector('#rst').textContent.includes('Odpowiadaj dalej')"); assert a.page.locator('.rkarta').count() == 1
+        b.page.wait_for_function("document.querySelector('#rst').textContent.includes('Ala: gotowe')")
+        for i, q in enumerate(r[1]['p']): b.click(f'[data-q="{i}"][data-o="{q["a"] if i else (q["a"] + 1) % 4}"]')
+        b.click('#rgot'); n = len(r[0]['p']) + len(r[1]['p'])
+        for x in (a, b): x.page.wait_for_selector('#rrew'); assert f'{n-1} z {n}' in x.text('#view') and x.page.locator('.rpor .zle').count() == 1
+    a.click('#rrew'); a.page.wait_for_selector('.kodp'); assert baza.pokoje[a.text('.kodp')]['dane']['zam'] == 1
+    b.page.wait_for_function("document.querySelector('#rrew').textContent.includes('Dołącz')"); b.click('#rrew'); b.page.wait_for_selector('.rosoby'); start(b, a)
+    b.page.wait_for_selector('.rkarta'); assert 'Szukasz pokoju' in b.text('#view')
+    b.go('razem'); b.page.wait_for_selector('#rlista .tile'); assert 'Rozmowa: mieszkanie' in b.text('#rlista')
+    for x in (a, b): x.go('gry')
     a.page.wait_for_timeout(1200)
 
 

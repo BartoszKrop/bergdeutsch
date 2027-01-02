@@ -8,20 +8,22 @@ R.sklad=()=>Object.entries(R.P.gracze).sort(([a],[b])=>a<b?-1:1).map(([,g])=>g.s
 R.imie=id=>id===R.ja?'Ty':esc(R.P.gracze[id]?.n||'?');
 R.czas=()=>R.P.start?R.teraz()-Date.parse(R.P.start):-Infinity;
 R.tu=id=>R.P?.id===id&&location.hash.startsWith('#/razem/'+id);
-R.poczekalnia=(opis,rys)=>{
+R.poczekalnia=(opis,rys,sklad=l=>l)=>{
   const P=R.P, sam=!R.inni().length;
   view.innerHTML=head(esc(P.dane.tytul),opis,'razem')+R.zapros()+`<section class="card"><h2>W pokoju</h2><ul class="rosoby">${R.gracze().map(([id,g])=>`<li>${esc(g.n)}${id===R.ja?' (Ty)':''}</li>`).join('')}</ul></section>
     <button class="btn primary wide" id="rstart" ${sam?'disabled':''}>${sam?'Czekamy na drugą osobę':'Start'}</button>${P.autor===R.ja?'<button class="btn wide" id="rusun">Usuń pokój</button>':''}`+R.pasekSieci;
-  $('#rstart').onclick=async e=>{ e.target.disabled=true; try{ await R.stan({sklad:R.gracze().map(([id])=>id)}); R.przyjmij(await R.rpc('pokoj_start',{pokoj:P.id})); rys(); }catch(x){ toast(CHMURA.tekst(x)); e.target.disabled=false; } };
+  $('#rstart').onclick=async e=>{ e.target.disabled=true; try{ await R.stan({sklad:sklad(R.gracze().map(([id])=>id))}); R.przyjmij(await R.rpc('pokoj_start',{pokoj:P.id})); rys(); }catch(x){ toast(CHMURA.tekst(x)); e.target.disabled=false; } };
   const u=$('#rusun'); if(u) u.onclick=async()=>{ try{ await R.rpc('pokoj_usun',{pokoj:P.id,profil:R.ja}); go('razem'); }catch(x){ toast(CHMURA.tekst(x)); } };
 };
-/* ekran zakładania gry na żywo: sam przycisk */
-R.nowaNaZywo=(typ,tytul,opis,dane)=>{ R.EKRAN['nowy-'+typ]=()=>{ view.innerHTML=head(tytul,opis,'razem')+'<button class="btn primary wide" id="rnowy">Załóż pokój</button>';
+/* ekran zakładania gry na żywo: słówka (gdy gra ich używa: mat) i przycisk */
+R.nowaNaZywo=(typ,tytul,opis,dane,mat)=>{ R.EKRAN['nowy-'+typ]=()=>{ view.innerHTML=head(tytul,opis,'razem')+`<div class="gstart">${mat?MAT.kafel():''}<button class="btn primary wide" id="rnowy">Załóż pokój</button></div>`;
+  if(mat) MAT.podepnij(mat,$('#rnowy'));
   $('#rnowy').onclick=async e=>{ const id=await R.nowy(typ,{tytul,...dane()},e.target); if(id) R.wejdzDo(id); }; }; };
 
+const RZ={min:6,max:30,rzecz:1};
 R.nowaNaZywo('bomba','Bomba','2–8 osób, każda na swoim telefonie.',()=>({
-  s:shuffle(allWords().filter(w=>inPile(w,S.mode==='sgh'?'biz':'og')&&!w.u&&!NIE_SAME.has(w.deck)&&/^(der|die|das) /.test(w.de)&&w.de.length<24&&w.pl&&w.pl.length<30)).slice(0,90).map(w=>[w.de,w.pl]),
-  l:Array.from({length:20},()=>15000+Math.floor(Math.random()*20000))}));
+  s:shuffle(MAT.pula(RZ)).slice(0,90).map(w=>[w.de,w.pl]),
+  l:Array.from({length:20},()=>15000+Math.floor(Math.random()*20000))}),RZ);
 
 /* stan gry w chwili t (ms od startu): kto trzyma bombę, ile żyć, które słowo */
 function przebieg(P,sklad,t){

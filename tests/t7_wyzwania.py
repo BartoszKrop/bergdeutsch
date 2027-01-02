@@ -124,5 +124,5 @@ def pojedynek_z_folderu(new):
     baza = Baza(); a, b = dwoje(new, baza)
     folder(a); a.go('sprawdz/f:fx'); a.click('#zywo'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
     d = baza.pokoje[kod]['dane']; assert len(d['p']) == 10 and all(' X' in q['de'] for q in d['p']) and 'Kolos' in d['tytul']
-    a.go('razem/nowy/pojedynek'); assert a.page.locator('[data-v="t:f:fx"]').count() == 1
+    a.go('razem/nowy/pojedynek'); a.click('#mat'); a.click('#ark [data-mat="f:fx"]'); assert 'Kolos' in a.text('#mat') and a.page.locator('#rnowy').is_enabled()
     b.go(f'razem/{kod}'); b.page.wait_for_selector('.rosoby')

@@ -299,8 +299,9 @@ def cwiczenia(new):
 def gra_laczenie(new):
     app = new()
     app.go('laczenie')
-    app.page.fill('textarea[name=p]', 'Test')
-    app.click('#pl button')
+    while app.page.locator('[data-usun]').count(): app.click('[data-usun]')
+    app.page.fill('#grl input', 'Test')
+    app.click('#go')
     for wid in app.js("[...document.querySelectorAll('.pair[data-k=de]')].map(b=>b.dataset.id)"):
         app.click(f'.pair[data-k=de][data-id="{wid}"]')
         app.click(f'.pair[data-k=pl][data-id="{wid}"]')
@@ -312,7 +313,7 @@ def gra_laczenie(new):
 def gra_pojedynek(new):
     app = new()
     app.go('pojedynek')
-    app.click('#pl button')
+    app.click('#go')
     app.page.wait_for_selector('#duel .side')
     word = app.text('#duel .s0 .prompt')
     right = app.js(f"gWords().find(w=>w.de==={json.dumps(word)}).pl")
@@ -323,24 +324,27 @@ def gra_pojedynek(new):
 
 
 @scenario
-def gry_zakres_slowek(new):
-    """Całość / Codzienne / Biznesowe: domyślnie stos z trybu, wybór zapamiętany i działa na pulę słówek"""
-    app = new()
-    app.go('sprint')
-    assert app.page.locator('[data-zakres]').all_text_contents() == ['Całość', 'Codzienne', 'Biznesowe']
-    assert app.page.locator('[data-zakres].on').text_content() == 'Codzienne'
-    ile = "[gWords().filter(w=>BIZ_DECKS.has(w.deck)).length, gWords().filter(w=>!BIZ_DECKS.has(w.deck)).length]"
-    for k, sprawdz in (('biz', lambda b, o: b > 50 and o == 0), ('og', lambda b, o: b == 0 and o > 50), ('all', lambda b, o: b > 50 and o > 50)):
-        app.click(f'[data-zakres="{k}"]')
-        assert sprawdz(*app.js(ile)) and app.js('S.graZakres') == k, (k, app.js(ile))
-    assert app.js("(S.graZakres='biz', NOUNS().length)") > 30
-    app.click('#go')
-    app.page.wait_for_selector('[data-o]')
-    for name in ('laczenie', 'pojedynek', 'bomba', 'przetrwanie', 'pary1v1', 'czolo', 'wisielec'):
-        app.go(name)
-        assert app.page.locator('[data-zakres].on').text_content() == 'Biznesowe', name
-    app.go('tabu')
-    assert app.page.locator('[data-zakres]').count() == 0
+def gry_material(new):
+    """słówka do gier: folder albo kategoria, jeden zapamiętany wybór we wszystkich grach; za mało słówek wyłącza Start"""
+    app = new(); P = app.page
+    app.js("""S.folders=[{id:'f1',n:'Narty <b>'},{id:'f2',n:'Dwa'}];[['der Lift','wyciąg'],['die Piste','trasa'],['das Seil','lina'],['der Helm','kask'],['die Hütte','schronisko'],['das Ticket','bilet'],['laufen gehen','iść biegać']].forEach(([a,b])=>addCustom(a,b));
+      S.custom.forEach(w=>w.f='f1');addCustom('die Maus','mysz');S.custom.at(-1).f='f2';save();0""")
+    app.go('sprint'); assert 'Wszystkie słówka' in app.text('#mat') and app.js("gWords().length>1000&&!gWords().some(w=>BIZ_DECKS.has(w.deck))")
+    app.click('#mat'); assert P.locator('#ark [data-mat="f:f2"]').is_disabled() and not P.locator('#ark [data-mat="ski"]').is_visible()
+    P.fill('#ark input', 'narty'); assert P.locator('#ark [data-mat]:visible').count() >= 2; app.click('#ark [data-mat="f:f1"]')
+    assert app.js('S.graMat') == 'f:f1' and 'Narty <b>' in app.text('#mat') and '7 słówek' in app.text('#mat')
+    app.click('#go'); P.wait_for_selector('[data-o]'); assert app.js("S.custom.some(w=>w.f==='f1'&&w.de===document.querySelector('.prompt').textContent)")
+    for g in ('laczenie', 'pojedynek', 'bomba', 'przetrwanie', 'pary1v1', 'czolo', 'wisielec'):
+        app.go(g); rz = g in ('bomba', 'przetrwanie', 'czolo', 'wisielec')
+        assert 'Narty' in app.text('#mat') and ('6 rzeczowników' if rz else '7 słówek') in app.text('#mat'), g
+        assert P.locator('#go').is_enabled(), g
+    app.go('pary1v1'); app.click('#go'); assert P.locator('#duel .pair').count() == 24  # za mało na dwa zestawy: obie osoby mają ten sam
+    app.js("(S.graMat='f:f2',save())"); app.go('laczenie')
+    assert P.locator('#go').is_disabled() and 'potrzeba co najmniej 6' in app.text('#mat')
+    app.js("(S.graMat='biz-firma',save())"); app.go('bomba'); assert P.locator('#go').is_enabled() and app.js("NOUNS().every(w=>w.deck==='biz-firma')")
+    app.js("(S.graMat='f:usuniety',save())"); app.go('bomba'); assert 'Wszystkie słówka' in app.text('#mat')
+    for g in ('tabu', 'wyscig', 'kategorie'): app.go(g); assert P.locator('#mat').count() == 0, g
+    app.go('tabu'); app.click('#grn'); app.click('#go'); assert app.js('S.players.at(-1)') == 'Drużyna 3'
 
 
 @scenario
@@ -362,14 +366,14 @@ def gry_w_biznesowym(new):
     bez_scisku()
     assert app.js(lista) == codzienny and app.page.locator('#nav a.tab.on').get_attribute('data-id') == 'ucz'
     app.go('sprint')
-    assert app.page.locator('[data-zakres].on').text_content() == 'Biznesowe'
+    assert app.js("gWords().every(w=>inPile(w,'biz'))") and 'Wszystkie słówka' in app.text('#mat')
 
 
 @scenario
 def gry_na_czas(new):
     app = new()
     app.go('bomba')
-    app.click('#pl button')
+    app.click('#go')
     app.click('[data-a="der"]')
     app.go('przetrwanie')
     app.click('#go')
