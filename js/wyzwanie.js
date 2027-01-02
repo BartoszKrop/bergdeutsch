@@ -8,8 +8,17 @@ const WYZWANIE=(()=>{
     let i=d.i; while(i.length>1&&JSON.stringify(i).length>MAKS-200) i=i.slice(0,Math.floor(i.length*.9));
     const wyz={...d,i}; return {tytul:`Wyzwanie: ${wyz.nazwa.slice(0,50)}, ${PROBY.TRYBY[wyz.w].toLowerCase()}`,wyz};
   }
+  /* najpierw wybór osoby: wyzwanie widzi u siebie tylko ona (dane.wyz.dla), nie wszyscy */
   async function rzuc(d,wynik,b){
     if(!CHMURA.kod) return toast('Najpierw połącz to urządzenie: Ustawienia → Kilka urządzeń.');
+    b.disabled=true; let osoby;
+    try{ osoby=(await CHMURA.lista()).filter(c=>c.id!==R.ja); }catch(e){ toast(CHMURA.tekst(e)); b.disabled=false; return; }
+    b.disabled=false;
+    if(!osoby.length) return toast('Nie ma jeszcze nikogo, komu można rzucić wyzwanie. Druga osoba musi mieć profil w apce.');
+    const a=arkusz('Komu rzucasz wyzwanie?',`<div class="list wosoby">${osoby.map((c,i)=>`<button type="button" class="tile" data-komu="${i}"><span class="wav" aria-hidden="true">${esc(c.name.slice(0,1).toUpperCase())}</span><b>${esc(c.name)}</b></button>`).join('')}</div>`);
+    $$('[data-komu]',a.el).forEach(x=>x.onclick=()=>{ const c=osoby[+x.dataset.komu]; a.zamknij(); wyslij({...d,dla:c.id,dlaN:c.name.slice(0,24)},wynik,b); });
+  }
+  async function wyslij(d,wynik,b){
     const id=await R.nowy('pojedynek',dane(d),b); if(!id) return;
     try{ await R.rpc('pokoj_stan',{pokoj:id,profil:R.ja,nazwa:String(ME?.name||'?').slice(0,24),stan:{...wynik,koniec:1,proby:1}}); }
     catch(e){ toast(CHMURA.tekst(e)); if(b) b.disabled=false; return; }
@@ -38,7 +47,7 @@ const WYZWANIE=(()=>{
     }
     function zaproszenie(P,d,ja,autor){
       const moje=P.autor===R.ja;
-      view.innerHTML=head(esc(P.dane.tytul),'','razem')+`<section class="card center"><p>${moje?'Twoje wyzwanie.':`${esc(autor.n||'Ktoś')} rzuca Ci wyzwanie. Te same zadania, kiedy masz chwilę.`}</p>${autor.koniec&&!moje?`<p class="muted">Do pobicia</p><p class="rating">${autor.pkt}</p><p class="muted">${esc(PROBY.opisWyniku(d,autor))}</p>`:''}<button class="btn primary wide" id="wstart">${ja.proby?'Próbuję jeszcze raz':'Podejmuję wyzwanie'}</button></section>`+R.pasekSieci;
+      view.innerHTML=head(esc(P.dane.tytul),'','razem')+`<section class="card center"><p>${moje?'Twoje wyzwanie'+(d.dlaN?' dla: '+esc(d.dlaN):'')+'.':`${esc(autor.n||'Ktoś')} rzuca ${d.dla&&d.dla!==R.ja?'wyzwanie':'Ci wyzwanie'}. Te same zadania, kiedy masz chwilę.`}</p>${autor.koniec&&!moje?`<p class="muted">Do pobicia</p><p class="rating">${autor.pkt}</p><p class="muted">${esc(PROBY.opisWyniku(d,autor))}</p>`:''}<button class="btn primary wide" id="wstart">${ja.proby?'Próbuję jeszcze raz':'Podejmuję wyzwanie'}</button></section>`+R.pasekSieci;
       $('#wstart').onclick=()=>start(d,true);
     }
     function wyniki(P,d,ja){

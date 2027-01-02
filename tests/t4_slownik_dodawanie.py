@@ -381,3 +381,25 @@ def tlumacz_z_polskiego(new):
     assert 'Jako polskie słowo' in zaznacz('Dom')
     assert 'opłata' in zaznacz('die Gebühr', 'de') and P.locator('#trsay').is_visible()
     app.errors.clear()
+
+
+@scenario
+def dwa_dotkniecia_zajety_telefon(new):
+    """dwa szybkie dotknięcia dodają słowo, nawet gdy po pierwszym strona przez chwilę nie odpowiada"""
+    app = new(); slowniki(app, 'kwaksik'); app.js("PACZKA_GOTOWA()"); P = app.page
+    app.js("document.querySelector('#view').innerHTML='<p>'+tap('Das Quaxwort ist hier.')+'</p>'; document.addEventListener('click',()=>{ const k=performance.now(); while(performance.now()-k<700); },{once:true})")
+    P.locator('.w', has_text='Quaxwort').dblclick(); P.wait_for_selector('#pform')
+    app.errors.clear()
+
+
+@scenario
+def synonim_w_zdaniu(new):
+    """słowo o tym samym znaczeniu w tłumaczeniu zdania nie jest błędem; inne słowo nadal jest"""
+    app = new(); app.go('ucz'); app.js("PACZKA_PELNA()")
+    o = lambda v, m: app.js(f"(()=>{{ const r=SYNZD.ocen({v!r},[{m!r}]); return [judgeZdanie(r.val,[{m!r}]), r.pary]; }})()")
+    for v, m in (('Das Kind ist unhöflich.', 'Das Kind ist unartig.'), ('Er ist ein unhöflicher Mann.', 'Er ist ein unartiger Mann.'), ('Der Abfall ist hier.', 'Der Müll ist hier.'), ('Wir reinigen die Küche.', 'Wir putzen die Küche.')):
+        ok, pary = o(v, m); assert ok is True and len(pary) == 1, (v, ok, pary)
+    for v, m in (('Das Kind ist artig.', 'Das Kind ist unartig.'), ('Das Kind ist groß.', 'Das Kind ist klein.'), ('Die Abfall ist hier.', 'Der Müll ist hier.')):
+        assert o(v, m)[0] is False, (v, m, o(v, m))
+    app.js("vTlumacz([{id:'x',pl:'Sprzątamy kuchnię.',de:['Wir putzen die Küche.'],hint:''}])"); app.page.wait_for_selector('#ans')
+    app.page.fill('#ans', 'Wir reinigen die Küche.'); app.click('#check'); app.page.wait_for_selector('#synzd'); assert 'znaczy to samo' in app.text('#synzd')

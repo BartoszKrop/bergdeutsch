@@ -61,7 +61,7 @@ class Baza:
     def pokoj(self, f, a):
         teraz = datetime.datetime.now(datetime.timezone.utc); iso = lambda t: t.isoformat()
         if f == 'pokoje_lista':
-            return [{'id': k, 'typ': x['typ'], 'autor': x['autor'], 'tytul': x['dane'].get('tytul'), 'start': x['start'], 'gracze': {g: {p: v.get(p) for p in ('n', 'pkt', 'koniec')} for g, v in x['gracze'].items()}} for k, x in reversed(self.pokoje.items())]
+            return [{'id': k, 'typ': x['typ'], 'autor': x['autor'], 'tytul': x['dane'].get('tytul'), 'dla': x['dane'].get('wyz', {}).get('dla'), 'start': x['start'], 'gracze': {g: {p: v.get(p) for p in ('n', 'pkt', 'koniec')} for g, v in x['gracze'].items()}} for k, x in reversed(self.pokoje.items()) if a['profil'] in x['gracze'] or x['dane'].get('wyz', {}).get('dla') in (None, a['profil'])]
         if f == 'pokoj_nowy':
             k = 'TES' + chr(65 + len(self.pokoje)); self.pokoje[k] = {'id': k, 'typ': a['typ_'], 'autor': a['profil'], 'dane': a['dane_'], 'gracze': {a['profil']: {'n': a['nazwa']}}, 'start': None, 'rev': 1}
             assert len(json.dumps(a['dane_'])) <= 30000; return k

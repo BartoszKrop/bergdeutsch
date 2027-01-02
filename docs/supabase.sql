@@ -207,16 +207,16 @@ begin
   return to_jsonb(w) || jsonb_build_object('teraz', clock_timestamp());
 end $$;
 
--- moje pokoje i świeże zaproszenia innych (z ostatniej doby), bez treści odpowiedzi
+-- moje pokoje, wyzwania rzucone mnie i świeże zaproszenia innych (z ostatniej doby, bez cudzych wyzwań), bez treści odpowiedzi
 create or replace function public.bergdeutsch_pokoje_lista(kod text, profil text) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
   perform public.bergdeutsch_sprawdz(kod);
   return (select coalesce(jsonb_agg(x.j order by x.u desc), '[]'::jsonb) from (
-    select p.updated_at u, jsonb_build_object('id', p.id, 'typ', p.typ, 'autor', p.autor, 'tytul', p.dane ->> 'tytul', 'start', p.start, 'czas', p.updated_at,
+    select p.updated_at u, jsonb_build_object('id', p.id, 'typ', p.typ, 'autor', p.autor, 'tytul', p.dane ->> 'tytul', 'start', p.start, 'czas', p.updated_at, 'dla', p.dane #>> '{wyz,dla}',
       'gracze', (select jsonb_object_agg(g.key, jsonb_build_object('n', g.value -> 'n', 'pkt', g.value -> 'pkt', 'koniec', g.value -> 'koniec')) from jsonb_each(p.gracze) g)) j
     from public.bergdeutsch_pokoje p
-    where p.gracze ? profil or p.created_at > now() - interval '1 day'
+    where p.gracze ? profil or p.dane #>> '{wyz,dla}' = profil or (p.created_at > now() - interval '1 day' and p.dane #>> '{wyz,dla}' is null)
     order by p.updated_at desc limit 60) x);
 end $$;
 

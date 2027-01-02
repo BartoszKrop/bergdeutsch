@@ -28,6 +28,7 @@ const vTlumacz=(set,dir)=>{
   const draw=()=>{ zapisz();
     if(i>=q.length) return done('Gotowe',`Zaliczone: ${pts} z ${q.length}.`,'tlumacz',{missed:missed.map(s=>s.back?{de:s.pl,pl:s.de[0]}:{de:s.de[0],pl:s.pl}),retry:()=>vTlumacz([...missed])});
     const s=q[i]; let druga=false;
+    if(!s.back&&!s.free) SYNZD.wczytaj();
     view.innerHTML=exHead('Tłumaczenie','tlumacz',i,q.length,(s.back||s.free?'':`<button type="button" class="mini" id="glosno">${S.glosno?'Wolę pisać':'Powiem na głos, bez pisania'}</button>`)+(i&&!Array.isArray(set)?odNowa:''))+`
     <div class="card slide"><p class="prompt">${s.back?tap(s.pl)+' '+say(s.pl):esc(s.pl)}</p>${s.moje?'<p class="mojz">Z Twoich słówek</p>':''}
     <div id="inp"><div class="odp"><textarea id="ans" rows="1" placeholder="${s.back?'Po polsku…':'Po niemiecku…'}" autocapitalize="sentences" spellcheck="false" lang="${s.back?'pl':'de'}"></textarea>
@@ -41,8 +42,8 @@ const vTlumacz=(set,dir)=>{
     const m=$('#mic'); if(m) m.onclick=()=>listen(t=>{ a.value=t; rosnie(); },{pelne:t=>judge(t,zSzykiem(s.de))===true});
     a.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#check').click();} };
     $('#check').onclick=()=>{
-      if(!s.back&&!s.free&&!druga){ const mod=zSzykiem(s.de), b=closest(a.value,mod), zle=(b.you.match(/class="bad"/g)||[]).length, brak=Math.max(0,tokens(b.m).length-tokens(a.value).length);
-        if(judgeZdanie(a.value,mod)===false&&!b.far&&zle+brak>0&&!/\([^)]+\)/.test(a.value)){ druga=true; const n=zle+brak;
+      if(!s.back&&!s.free&&!druga){ const mod=zSzykiem(s.de), syn=SYNZD.ocen(a.value,mod).val, b=closest(syn,mod), zle=(b.you.match(/class="bad"/g)||[]).length, brak=Math.max(0,tokens(b.m).length-tokens(syn).length);
+        if(judgeZdanie(syn,mod)===false&&!b.far&&zle+brak>0&&!/\([^)]+\)/.test(a.value)){ druga=true; const n=zle+brak;
           $('#res').innerHTML=`<div class="note" id="szansa"><b>${n===1?'Jedno miejsce':n<5?n+' miejsca':n+' miejsc'} do poprawy.</b>${zle?`<p>${b.you}</p>`:''}${brak?`<p>Brakuje słów: ${brak}.</p>`:''}<p class="muted">Popraw i sprawdź jeszcze raz.</p></div>`; a.focus(); return; } }
       check(s,a.value,druga); };
     const g=$('#glosno'); if(g) g.onclick=()=>{ S.glosno=!S.glosno; save(); draw(); };
@@ -54,13 +55,14 @@ const vTlumacz=(set,dir)=>{
     $('#check').disabled=true; $('#glosno')?.remove(); $('#view .dwa')?.remove();
     const gaps=[...val.matchAll(/\(([^)]+)\)/g)].map(m=>m[1].trim());
     if(s.free) return checkFree(s,val);
-    const mod=s.back?s.de:zSzykiem(s.de), best=closest(val,mod), grade=s.back?null:judgeZdanie(val,mod), exact=grade===true;
+    const mod=s.back?s.de:zSzykiem(s.de), syn=s.back?{val,pary:[]}:SYNZD.ocen(val,mod), best=closest(syn.val,mod), grade=s.back?null:judgeZdanie(syn.val,mod), exact=grade===true;
     const sugg=gaps.map(g=>({g, w:allWords().find(w=>fold(w.pl).split(/[^a-ząćęłńóśźż]+/).includes(fold(g)))}));
     sugg.forEach(x=>{ if(x.w) addCustom(x.w.de,x.w.pl,x.w.ex.replace(/[\[\]]/g,'')); else addCustom('',x.g); });
     panelFb({into:'#inp', state: s.back?null:grade, html:`
-      ${s.back?`<p><small>Twoje</small><br>${esc(val)}</p>`:''}${s.back||exact?'':modelHTML(best,val,best.m)}
+      ${s.back?`<p><small>Twoje</small><br>${esc(val)}</p>`:''}${s.back||exact?'':modelHTML(best,syn.val,best.m)}
+      ${SYNZD.nota(syn)}
       ${s.back||exact?`<p class="model">${s.back?'<small>Wzorzec</small><br>':''}${tap(best.m)} ${say(best.m)}</p>`:''}
-      ${exact?malaNota(val,mod):''}
+      ${exact?malaNota(syn.val,mod):''}
       ${s.hint?`<p class="why">Wskazówka: ${esc(s.hint)}</p>`:''}
       ${s.de.length>1?`<details class="inne"><summary>Inne poprawne wersje</summary>${s.de.filter(m=>m!==best.m).map(m=>`<p>${tap(m)}</p>`).join('')}</details>`:''}
       ${sugg.length?`<p class="note">Zapisane braki: ${sugg.map(x=>esc(x.g)+(x.w?' → '+esc(x.w.de):' (do uzupełnienia)')).join('; ')}</p>`:''}`,
