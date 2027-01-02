@@ -27,7 +27,9 @@ function judgeWord(val,w){
 const znaczenia=pl=>String(pl||'').toLowerCase().replace(/\([^)]*\)/g,'').split(/[,;\/]/).map(x=>x.trim()).filter(x=>x.length>1);
 function synonim(val,w){
   if(!val.trim()) return null; const z=new Set(znaczenia(w.pl));
-  const zeSlownika=(w.syn||[]).find(x=>norm(x)!==norm(w.de.replace(/^(der|die|das|sich) /,''))&&judge(val.trim().replace(/^(der|die|das)\s+/i,''),[x])); if(zeSlownika) return {de:zeSlownika};
+  /* także grupa z ręcznie sprawdzonej listy (data/synonimy.js) */
+  const grupa=(window.SYNONIMY||'').split('\n').map(l=>l.split(';')).find(g=>g.includes(w.de))||[];
+  const zeSlownika=[...(w.syn||[]),...grupa].find(x=>norm(x)!==norm(w.de.replace(/^(der|die|das|sich) /,''))&&judge(val.trim().replace(/^(der|die|das)\s+/i,''),[x])); if(zeSlownika) return {de:zeSlownika};
   return allWords().find(x=>x.de&&norm(x.de)!==norm(w.de)&&znaczenia(x.pl).some(p=>z.has(p))&&judgeWord(val,x).state)||synZPaczki(val,w,z);
 }
 /* słowa spoza talii (jetzt): słownik w apce, jeśli jest już wczytany (ekrany z polem wczytują go same) */

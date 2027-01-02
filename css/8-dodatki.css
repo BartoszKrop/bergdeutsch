@@ -251,3 +251,10 @@ body:has(#view .ph.fi) main>.card:is(#wybbox,#writebox,#piatka){border-radius:20
 /* Business: „Ucz się słówek” na górze startu, pod małym tytułem */
 .nauka{margin:4px 0 22px}.nauka .btn{display:flex;align-items:center;justify-content:center;min-height:56px}.nauka p{margin:8px 0 0}
 body[data-mode=sgh] .ph:has(+.nauka) h1{font-size:1.1rem}
+/* zły szyk: osobny kolor, inny niż błąd (czerwony) i „prawie, zaliczone” (żółty) */
+#view #fb.fb-szyk{border-top-color:#7b5cc4;background:color-mix(in srgb,#7b5cc4 13%,var(--card))}
+#view #fb.fb-szyk.fb-inline{background:none}
+#view #fb.fb-szyk .verdict{color:color-mix(in srgb,#7b5cc4 80%,var(--ink))}
+#view #fb.fb-drobny{border-top-color:#2f8f9d;background:color-mix(in srgb,#2f8f9d 13%,var(--card))}
+#view #fb.fb-drobny.fb-inline{background:none}
+#view #fb.fb-drobny .verdict{color:color-mix(in srgb,#2f8f9d 80%,var(--ink))}

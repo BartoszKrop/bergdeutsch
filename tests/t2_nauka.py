@@ -402,6 +402,29 @@ def szukaj(new):
 
 
 @scenario
+def zly_szyk_osobno(new):
+    app = new()
+    # zadanie z pisaniem całego zdania: sam szyk ma osobny tytuł i kolor, inny błąd zwykły czerwony
+    for odp, szyk in (('Schade, dass du hier nicht bist', True), ('Schade, dass du nicht dort bist', False)):
+        app.js("window.W=null; view.innerHTML='<div id=\\'b\\'></div>'; typed(document.querySelector('#b'),'',['Schade, dass du nicht hier bist.'],(ok,h)=>{window.W=ok; panelFb({state:ok,html:h,onNext:()=>{}});})")
+        app.page.fill('#ti', odp); app.click('#go')
+        assert app.js('window.W') is False
+        assert app.page.locator('#fb.fb-szyk').count() == int(szyk)
+        assert ('Prawie: zły szyk' in app.text('#fb')) == szyk and 'Twoja odpowiedź' in app.text('#fb')
+
+
+@scenario
+def drobny_blad_i_szyki(new):
+    app = new()
+    wz = 'In Polen sieht das ein bisschen anders aus.'
+    assert app.js("zSzykiem([%r])" % wz)[1:] == ['Das sieht in Polen ein bisschen anders aus.']
+    assert app.js("[judgeZdanie('Im Polen sieht das ein bisschen anders aus',[%r]), judge('in',['im']), judgeZdanie('Die Buch ist sehr gut',['Das Buch ist sehr gut.'])]" % wz) == ['almost', False, False]
+    app.js("view.innerHTML=''; panelFb({state:'almost',html:modelHTML(diff(%r,%r),%r,%r),onNext:()=>{}})" % (('Im Polen sieht das ein bisschen anders aus', wz) * 2))
+    assert 'Drobny błąd' in app.text('#fb')
+    assert app.js("synonim('gar nicht',allWords().find(w=>w.de==='überhaupt nicht'))?.de") == 'gar nicht'
+
+
+@scenario
 def standard_cwiczen(new):
     app = new()
     assert app.js("[judge('die Tür',['die Tür']), judge('die Tur',['die Tür']), judge('die Tuer',['die Tür']), judge('der Schlusel',['der Schlüssel'])]") == [True, 'almost', True, 'almost']

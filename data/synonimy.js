@@ -1,5 +1,6 @@
 /* @@SYNONIMY-LISTA: ręcznie sprawdzone grupy słów o tym samym znaczeniu; na odwróconej fiszce pod słówkiem widać resztę grupy. Jedna grupa na linię, po „;”. */
 window.SYNONIMY = `
+überhaupt nicht;gar nicht;ganz und gar nicht
 der Nachname;der Familienname
 gerade;eben
 die Bedeutung;der Sinn

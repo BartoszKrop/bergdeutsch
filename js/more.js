@@ -146,7 +146,10 @@ const typed=(box,html,right,end,info,pl,slowko)=>{
   const run=()=>{ if($('#go').disabled) return;
     const syn=slowko&&!judge(t.value,right)&&synonim(t.value,slowko);
     $('#go').disabled=true; t.disabled=true; wypelnij(box,right[0]);
-    const oc=syn?'syn':judge(t.value,right); end(oc, (syn?synonimHTML(syn,slowko):'')+`<p>Poprawnie: <b>${esc(right[0])}</b></p>`+(oc===true?malaNota(t.value,right):'')+(info?info():'')); };
+    const oc=syn?'syn':html.includes('Przetłumacz na niemiecki')?judgeZdanie(t.value,right):judge(t.value,right);
+    /* przy całym zdaniu po błędzie pokazujemy, co było źle (jak w innych zadaniach ze zdaniami) */
+    const r=!syn&&oc!==true&&tokens(right[0]).length>2&&closest(t.value,right);
+    end(oc, (syn?synonimHTML(syn,slowko):'')+(r?modelHTML(r,t.value,r.m):`<p>Poprawnie: <b>${esc(right[0])}</b></p>`)+(oc===true?malaNota(t.value,right):'')+(info?info(oc):'')); };
   $('#go').onclick=run; t.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();e.stopPropagation();run();} }; nieWiem(t,$('#go'));
   if(box.hasAttribute('data-cale')) dsw(box,znow,'afterbegin',true);
 };

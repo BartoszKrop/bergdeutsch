@@ -192,7 +192,7 @@ const vFiszki=(src='due',ile)=>{ /* ile: „Jeszcze 5” po nowych */
       const mod=zSzykiem([z.de]), ok=judgeZdanie(val,mod), r=closest(val,mod), m=ok?z.de:r.m;
       /* szukane słówko jest w odpowiedzi: słówko zna, za resztę zdania nie karzemy */
       const slowa=s=>' '+norm(tokens(s).join(' '))+' ', jest=!ok&&slowa(val).includes(slowa(z.slowo));
-      return {state:jest?'almost':ok, g:ok?2:jest?1:0, forma:'zdanie', html:(jest?'<p class="note">Słówko dobrze, reszta zdania do poprawy.</p>':'')+
+      return {state:jest?'almost':ok, g:ok&&!drobny(val,mod)?2:ok||jest?1:0, forma:'zdanie', html:(jest?'<p class="note">Słówko dobrze, reszta zdania do poprawy.</p>':'')+
         (ok===true?`<p class="model" lang="de">${esc(m)} ${say(m)}</p>${malaNota(val,mod)}`:modelHTML(r,val,m))+slowkoHTML(w)};
     });
   };
