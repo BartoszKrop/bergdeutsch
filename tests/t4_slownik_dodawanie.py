@@ -364,3 +364,20 @@ def pole_nie_skacze(new):
     assert app.js("(()=>{const r=x=>document.querySelector(x).getBoundingClientRect(), c=r('#check'), a=r('#ans'); return c.top>a.top&&c.bottom<a.bottom})()"), 'strzałka w polu'
     P.locator('#ans').fill('Ich'); assert app.js("(()=>{ const e=new MouseEvent('mousedown',{bubbles:true,cancelable:true}); document.querySelector('#check').dispatchEvent(e); return e.defaultPrevented; })()")
     app.click('#check'); assert P.locator('#fb').is_visible() and app.js("getComputedStyle(document.documentElement).getPropertyValue('--kb')") == '0px'
+
+
+@scenario
+def tlumacz_z_polskiego(new):
+    """zaznaczone polskie słowo: tłumacz podaje niemieckie i pozwala je dodać; niemieckie działa jak dawniej"""
+    app = new(); P = app.page; app.go('ucz')
+    def zaznacz(t, lang=None):
+        app.js(f"""(()=>{{ getSelection().removeAllRanges(); $('#tr .x')?.click(); let p=$('#proba'); if(!p){{ p=document.createElement('p'); p.id='proba'; $('#view').prepend(p); }}
+          p.textContent={t!r}; p.lang={lang or ''!r}; const r=document.createRange(); r.selectNodeContents(p); getSelection().addRange(r); }})()""")
+        P.wait_for_selector('#trchip'); app.click('#trchip'); P.wait_for_function("$('#tr .pl')&&!$('#tr .pl').classList.contains('muted')")
+        return app.text('#tr .pl')
+    for pl, de in (('opłata', 'die Gebühr'), ('opłatę.', 'die Gebühr'), ('kawa', 'der Kaffee'), ('dom', 'das Haus')):
+        assert de in zaznacz(pl), (pl, app.text('#tr .pl'))
+    assert 'Haus' in app.text('#tr .pl'); app.click('#tr [data-tradd]'); assert app.js("S.custom.map(w=>[w.de,w.pl])") == [['das Haus', 'dom']]
+    assert 'Jako polskie słowo' in zaznacz('Dom')
+    assert 'opłata' in zaznacz('die Gebühr', 'de') and P.locator('#trsay').is_visible()
+    app.errors.clear()

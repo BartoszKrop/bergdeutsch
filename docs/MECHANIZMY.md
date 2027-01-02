@@ -173,6 +173,8 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Dotknięcie niemieckiego słowa w tekście: znaczenie; dwa dotknięcia: dodanie.
 - Folder fiszek można wysłać linkiem; cały zestaw siedzi w adresie.
 
+Tłumacz na zaznaczenie (`js/translate.js`) działa w obie strony. Tekst z polskimi literami jest polski. Poza niemieckim tekstem polskie jest też słowo, które słownik zna tylko po polsku (np. „kawa”), a niemiecki rzeczownik napisany małą literą się nie liczy („dom” to nie „der Dom”); gdy zna je w obu językach (np. „list”), pokazuje niemieckie znaczenie i dopisek „Jako polskie słowo”. Polskie słowo dostaje do 3 niemieckich odpowiedników ze słownika, każdy z odsłuchem i „+”; gdy słownik nic nie ma, jest tłumaczenie maszynowe bez zapisu.
+
 ## Razem przez internet
 - Egzamin testowy (Business): „Losuj egzamin” daje luki, pismo i temat ustny do zrobienia samemu. Jest zapisany tylko w telefonie, działa bez internetu i nikogo nie zaprasza; teksty ocenia się samemu z listy kontrolnej. „Rozwiąż z kimś” zamienia go w pokój z tymi samymi zadaniami i dotychczasowymi odpowiedziami.
 - Pokój z czteroliterowym kodem, do 8 osób, stan w Supabase (`docs/supabase.sql`).
