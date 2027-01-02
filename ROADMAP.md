@@ -248,8 +248,7 @@ Rozgałęziona historia dla dorosłych, bez maskotek. Wybory zmieniają przebieg
 
 ### M. Kopie i dane
 
-- [ ] M1. Automatyczna kopia: przypomnienie co tydzień z jednym przyciskiem „pobierz” (jest), plus import przez przeciągnięcie pliku.
-  Opis (do akceptacji): Co tydzień na starcie jedna linia „Zapisz kopię” z przyciskiem. Kopię można też przeciągnąć na okno (komputer). Pytanie: czy przy działającej chmurze przypomnienie jest w ogóle potrzebne?
+- [ ] ~~M1.~~ (rezygnacja 2027-01-02: postępy łączy chmura) Cotygodniowa kopia.
 - [ ] M2. Kopia przez link: postępy skompresowane do tekstu (gzip + base64) do skopiowania i wklejenia na drugim urządzeniu.
   Opis (do akceptacji): Przycisk „Kopiuj postępy” daje długi tekst, na drugim telefonie pole „Wklej”. Przed nadpisaniem pytanie i liczba słówek po obu stronach. Przy chmurze mało potrzebne; propozycja: zrezygnować.
 - [x] 2026-12-19 M3. Eksport moich słówek do CSV (do Anki lub Quizletu).
@@ -380,5 +379,5 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 - [x] 2026-12-29 U5. `[sonnet medium]` Zamiast zmiany przesuwania (właściciel: nie): cofanie w stałym miejscu nagłówka.
 - [x] 2026-12-29 U6. `[sonnet medium]` „Jeszcze 5” i skojarzenia po 3. pomyłce z rzędu; bez liczby powtórek na jutro.
 - [x] 2026-12-29 U7. Tłumaczenia odchudzone (życzenie właściciela): jeden rząd przycisków pod polem, wynik bez powtórzeń, rzadkie opcje w menu „…”.
-- [ ] 2027-01-02 U8. `[sonnet high]` Tryby w „Przetrwaniu” (życzenie właściciela): obok der/die/das także tłumaczenie zdań z wyborem 1 z 4 (i ewentualnie inne). Zawsze 3 życia i limit czasu na odpowiedź; kończą pomyłki, nie zegar całej gry.
-  Opis (do akceptacji): Na starcie „Przetrwania” wybór trybu: der/die/das, zdania (1 z 4), słówka (1 z 4). 3 życia, czas na odpowiedź maleje, osobny rekord dla każdego trybu. Pytanie: ile sekund na zdanie (propozycja: od 12 do 5)?
+- [ ] ~~U8.~~ (rezygnacja 2027-01-02) Tryby w „Przetrwaniu”.
+- [ ] 2027-01-02 U9. `[opus]` Wybór materiału w grach (właściciel): zamiast „codzienne / biznesowe / wszystko” wybór folderu fiszek albo kategorii słów, tak samo i spójnie we wszystkich grach; przemyśleć układ ekranu startowego gry.
