@@ -165,7 +165,13 @@ document.addEventListener('keydown',e=>{
   document.addEventListener('mousedown',e=>{ if(field&&e.target.closest('.exact button, .fb-row button, .wpolu button')) e.preventDefault(); });
   /* klawiatura właśnie się wysunęła i zasłania główny przycisk: raz podjeżdżamy, potem nic się już nie rusza */
   let bylaKl=false; window.visualViewport?.addEventListener('resize',()=>{ const v=window.visualViewport, jest=pisze()&&innerHeight-v.height>120; if(jest&&!bylaKl) setTimeout(()=>{
-    const b=field&&innerWidth<960&&$('#view .ph.exh')&&$('#view .exact .primary'); if(!b) return; const d=b.getBoundingClientRect().bottom-(v.offsetTop+v.height-8); if(d>0) scrollBy(0,d); },80); bylaKl=jest; });
+    doZadania(); },80); bylaKl=jest; });
+  /* góra zadania tuż pod paskiem stanu, o ile pole zostaje nad klawiaturą: wtedy widać i zdanie, i to, co się pisze */
+  const doZadania=()=>{ const v=window.visualViewport, karta=field?.closest('.card'), glowa=$('#view .ph.exh'); if(!karta||!glowa||innerWidth>=960) return;
+    const gora=v.offsetTop+Math.max(0,parseFloat(getComputedStyle(glowa).paddingTop)-4), dol=v.offsetTop+v.height-8;
+    const d=Math.max(field.getBoundingClientRect().bottom-dol, karta.getBoundingClientRect().top-gora); if(Math.abs(d)>1) scrollBy(0,d); };
+  /* iPhone potrafi przewinąć jeszcze raz przy pierwszej literze */
+  let pierwsza=null; document.addEventListener('input',e=>{ if(e.target===field&&pierwsza!==field&&window.visualViewport&&innerHeight-visualViewport.height>120){ pierwsza=field; setTimeout(doZadania,60); } });
   window.visualViewport?.addEventListener('resize',place); window.visualViewport?.addEventListener('scroll',place);
   on('route',chowaj);
 })();
