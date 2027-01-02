@@ -82,7 +82,7 @@ Jeden arkusz: spod „…” na fiszce, ze Słówek i z Ustawień.
 - Oceny, cel dnia, seria i punkty jak na zwykłych fiszkach. Pomylone wraca po 4–6 kartach, a ta powtórka nie zmienia pierwszej oceny.
 - Kolejność: zaległe, nowe (jeśli dziś ich nie było), najbliższe powtórki, potem od nowa.
 - Wychodzi się tylko krzyżykiem. Ekran nie gaśnie; po 5 minutach bez dotknięcia może, a sesja czeka.
-- Wejścia: Słówka zawsze, start od 20:00 do 5:00.
+- Wejścia: Słówka zawsze, start od 20:00 do 5:00. Na komputerze kafel na starcie jest czwartym wierszem „Na szybko”, obok zostaje „Ostatnio dodane”, a start się nie przewija.
 
 ### Skojarzenia (`js/skojarzenia.js`)
 - Po 3. pomyłce z rzędu na słówku apka raz proponuje dopisać własne skojarzenie (`S.skoj`). Widać je pod odpowiedzią, można poprawić albo usunąć. W trybie wieczornym nic nie wyskakuje, jest tylko przycisk.

@@ -59,3 +59,12 @@ body.wieczor main{margin:0;padding:0;max-width:none}
 #runda .rlista span{color:var(--mut)}
 #runda .dwa{display:flex;justify-content:center;gap:28px;margin-top:6px}
 #runda .dwa .linklike{min-height:44px}
+/* komputer wieczorem: kafel trybu wieczornego to czwarty wiersz „Na szybko”, a „Ostatnio dodane” zostaje obok (start bez przewijania) */
+@media(min-width:960px){
+  .dolne{grid-template-rows:auto 1fr;align-content:start}.dolne>.ostatnie{grid-column:2;grid-row:1/span 2}
+  .dolne>.wwiersz{grid-column:1;display:block;margin:0}
+  .dolne .wwiersz>.tile{display:flex;align-items:center;gap:14px;min-height:48px;padding:4px 0}
+  .dolne .wwiersz .ti{flex:0 0 24px;width:24px;height:24px;margin:0;background:none}
+  .dolne .wwiersz .tile>div{flex:1;display:flex;align-items:baseline;gap:12px}
+  .dolne .wwiersz h3{font-size:1rem;margin:0;white-space:nowrap}.dolne .wwiersz p{margin:0 0 0 auto;font-size:.95rem;text-align:right}
+}

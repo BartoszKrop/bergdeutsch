@@ -367,6 +367,10 @@ def nowy_wyglad(new):
     for w, h in ((1280, 720), (1440, 900), (1920, 1080)):
         k = new(width=w, height=h); k.js("addCustom('gemütlich','przytulny')"); k.go('ucz'); k.go('start')
         assert k.js("document.documentElement.scrollHeight<=innerHeight+1"), (w, h, k.js("document.documentElement.scrollHeight")); assert 'gemütlich' in k.text('.ostatnie')
+        # wieczorem i w nocy dochodzi kafel trybu wieczornego; też bez przewijania, o każdej porze testów
+        k.js("if(!document.querySelector('.wwiersz')) document.querySelector('.tiles3').insertAdjacentHTML('afterend',wieczorWiersz())"); k.js("addCustom('die Bahn','kolej'); addCustom('der Zug','pociąg')")
+        k.js("if(!document.querySelector('.ostatnie a:nth-of-type(3)')) { const a=document.querySelector('.ostatnie a'); a.after(a.cloneNode(true), a.cloneNode(true)) }")
+        assert k.js("document.documentElement.scrollHeight<=innerHeight+1"), ('wieczór', w, h, k.js("document.documentElement.scrollHeight"))
         k.go('sytuacje'); assert k.js("document.querySelector('.ph').offsetHeight") <= 130 and k.js("(()=>{const n=document.querySelector('#nav');return n.scrollHeight<=n.clientHeight+1})()"), (w, h)
         k.go('gramatyka/szyk'); s, a = k.page.locator('.jump').bounding_box(), k.page.locator('article.komp').bounding_box(); assert a['x'] + a['width'] <= s['x'], (s, a)
 
@@ -507,7 +511,7 @@ def pasek_slowka(new):
     app.js("window.P0=pasekZ(S.srs[K]); punkt(K,false); 0"); assert app.js("pasekZ(S.srs[K])<P0") and app.js("S.srs[K].due<=Date.now()+DAY+4e7")
     app.js("punkt(WORDS[9].id,true); 0"); assert app.js('!S.srs[WORDS[9].id]')
     # stara karta (sprzed modelu) zachowuje swój pasek i termin; po odpowiedzi dostaje zapis pamięci i historię
-    app.js("S.srs[K]={ivl:9.9,ease:2.4,reps:4,lapses:1,p:48,pi:9.9,due:Date.now()}; 0"); assert p() == 48 and .85 < app.js("pamietaZ(S.srs[K])") < .95
+    app.js("S.srs[K]={ivl:10,ease:2.4,reps:4,lapses:1,p:48,pi:10,due:Date.now()}; 0"); assert p() == 48 and .85 < app.js("pamietaZ(S.srs[K])") < .95
     app.js("rate(K,2,true,{forma:'pisanie',pomoc:true}); 0"); k = app.js("S.srs[K]"); assert k['h'] == 'P210' and k['s'] > 9.9 and 'p' not in k, k
     # dobrze znane wpadają do ćwiczeń dużo rzadziej niż świeże; jedno słówko w nauce nie wraca za każdym razem
     ile = app.js("""(()=>{S.srs={}; const l=WORDS.filter(w=>inPile(w)&&w.de&&w.pl).slice(0,40); l.forEach((w,i)=>S.srs[w.id]={ivl:i<20?1:90,ease:2.4,reps:3,lapses:2,due:9e12});
