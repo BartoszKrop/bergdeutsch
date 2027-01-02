@@ -68,13 +68,14 @@
     if(add) doAdd();
   }
   /* podmiana okna po dotknięciu słowa z plan.js: jedno dotknięcie = znaczenie, drugie w ciągu 0,4 s = dodanie */
-  const tapWord=(form,sentence)=>{ if(performance.now()-lp<900) return; const now=performance.now(), twice=last.f===form.toLowerCase()&&now-last.t<400; last={f:form.toLowerCase(),t:now}; open(form,sentence,twice); };
+  /* liczy się chwila dotknięcia (e.timeStamp) i licznik kliknięć przeglądarki (e.detail), nie chwila obsługi: zajęty telefon nie rozdziela dwóch szybkich dotknięć */
+  const tapWord=(form,sentence,e)=>{ if(performance.now()-lp<900) return; const now=e?.timeStamp??performance.now(), twice=last.f===form.toLowerCase()&&(now-last.t<400||e?.detail===2); last={f:form.toLowerCase(),t:now}; open(form,sentence,twice); };
   /* zamknięcie: dotknięcie obok (nie w tekst, z którego słowo pochodzi) i Esc */
   document.addEventListener('pointerdown',e=>{ const p=$('#pop'); if(!p.hidden&&!e.target.closest('#pop,.w,[lang=de]')) p.hidden=true; },true);
   document.addEventListener('keydown',e=>{ const p=$('#pop'); if(e.key==='Escape'&&!p.hidden){ e.preventDefault(); e.stopImmediatePropagation(); p.hidden=true; } },true);
-  window.popup=el=>tapWord(el.dataset.w,el.closest('p,small,li')?.textContent.trim().slice(0,200)||'');
+  window.popup=(el,e)=>tapWord(el.dataset.w,el.closest('p,small,li')?.textContent.trim().slice(0,200)||'',e);
   document.addEventListener('click',e=>{ if(e.target.closest('.w,button,a,label,input,textarea,select,[data-say],#pop,#tr,#trchip')) return; if(getSelection()&&String(getSelection()).trim()) return;
-    const h=wordAt(e.clientX,e.clientY); if(h) tapWord(h.form,h.sentence); });
+    const h=wordAt(e.clientX,e.clientY); if(h) tapWord(h.form,h.sentence,e); });
   /* przytrzymanie (telefon): dodaje od razu */
   document.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'||e.button) return; clearTimeout(timer);
     const el=e.target.closest('.w'); const h=el?{form:el.dataset.w,sentence:el.closest('p,small,li')?.textContent.trim().slice(0,200)||''}:wordAt(e.clientX,e.clientY);

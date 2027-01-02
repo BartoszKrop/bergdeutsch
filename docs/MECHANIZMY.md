@@ -133,6 +133,10 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 ### Rozmowy z rozwidleniami (`js/rozmowa.js`, `data/rozmowy.js`)
 - W Sytuacjach. Dwie z trzech odpowiedzi są poprawne i prowadzą rozmowę w różne strony, trzecia ma błąd językowy: apka go wyjaśnia i można wybrać inną. Znalezione zakończenia zapisują się w `S.rozm`; ukończenie daje 5 odpowiedzi do celu.
 
+### Synonimy w tłumaczeniu zdań (`js/synonimy-zdanie.js`)
+- Słowo inne niż we wzorcu, ale o tym samym znaczeniu, nie jest błędem: liczy się jak wzorcowe, a pod oceną stoi, które słowo zaliczono. Znaczenie to: lista `data/synonimy.js`, synonimy ze słownika w apce albo wspólne polskie tłumaczenie.
+- Końcówka musi się zgadzać (przymiotniki, czas teraźniejszy czasownika, bezokolicznik). Przy rzeczowniku musi się też zgadzać słowo przed nim, więc synonim o innym rodzaju (inny rodzajnik) zostaje błędem. Wyrażeń wielowyrazowych i czasowników nieregularnych w odmianie nie rozpoznaje.
+
 ## Trening dnia
 - Etapy zależą od długości sesji: powtórki (gdy są), nowe słówka, ćwiczenie dnia; od 15 min tłumaczenia, od 20 dialog, od 40 symulacja i mówienie.
 - Nowe słówka zrobione dziś poza treningiem (kafelek na starcie, tryb wieczorny) nie wracają jako etap.
@@ -170,10 +174,12 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Samo zapisuje się tylko to, co jest w słowniku. Literówka, zwrot, złożenie i tłumaczenie maszynowe czekają na zatwierdzenie.
 - Bez internetu słowo zapisuje się i sprawdza później.
 - Uzupełnienia i braki słownika są wspólne przez Supabase (`js/wspolne.js`).
-- Dotknięcie niemieckiego słowa w tekście: znaczenie; dwa dotknięcia: dodanie.
+- Dotknięcie niemieckiego słowa w tekście: znaczenie; dwa dotknięcia: dodanie. O tym, czy były dwa, decyduje chwila samego dotknięcia i licznik kliknięć przeglądarki, więc chwilowo zajęty telefon ich nie rozdziela.
 - Folder fiszek można wysłać linkiem; cały zestaw siedzi w adresie.
 
 Tłumacz na zaznaczenie (`js/translate.js`) działa w obie strony. Tekst z polskimi literami jest polski. Poza niemieckim tekstem polskie jest też słowo, które słownik zna tylko po polsku (np. „kawa”), a niemiecki rzeczownik napisany małą literą się nie liczy („dom” to nie „der Dom”); gdy zna je w obu językach (np. „list”), pokazuje niemieckie znaczenie i dopisek „Jako polskie słowo”. Polskie słowo dostaje do 3 niemieckich odpowiedników ze słownika, każdy z odsłuchem i „+”; gdy słownik nic nie ma, jest tłumaczenie maszynowe bez zapisu.
+
+Okienko tłumacza: u góry kierunek i zaznaczony tekst, niżej wyniki jako wiersze z okrągłymi przyciskami (odsłuch, „+”); długie objaśnienia są przycięte do 2 linii.
 
 ## Razem przez internet
 - Egzamin testowy (Business): „Losuj egzamin” daje luki, pismo i temat ustny do zrobienia samemu. Jest zapisany tylko w telefonie, działa bez internetu i nikogo nie zaprasza; teksty ocenia się samemu z listy kontrolnej. „Rozwiąż z kimś” zamienia go w pokój z tymi samymi zadaniami i dotychczasowymi odpowiedziami.
@@ -194,7 +200,8 @@ Tłumacz na zaznaczenie (`js/translate.js`) działa w obie strony. Tekst z polsk
 - Wyzwanie to pokój „pojedynek” z `dane.wyz` (zadania w pokoju, więc druga osoba nie potrzebuje folderu; słówka z niego zobaczy). Nie trzeba grać naraz.
 - Wygrywa więcej dobrych odpowiedzi, przy remisie krótszy czas (liczony tylko czas odpowiadania). Przerwaną grę można zacząć od nowa; wynik ma wtedy dopisek „2. podejście”. Ukończonej nie da się poprawić.
 - W przetrwaniu limit maleje z każdą dobrą odpowiedzią: rodzajniki 5 → 1,5 s, tłumaczenia 8 → 3 s; trzy życia.
-- Zadania, które nie mieszczą się w pokoju (30 000 znaków), są obcinane od końca. Wyzwanie widać w „Razem”, przez dobę także jako zaproszenie na starcie u innych; znika po 60 dniach bez zmian.
+- Zadania, które nie mieszczą się w pokoju (30 000 znaków), są obcinane od końca. Wyzwanie widać w „Razem” i na starcie u wybranej osoby; znika po 60 dniach bez zmian.
+- „Rzuć wyzwanie” najpierw pyta, komu (profile z chmury poza własnym). Wyzwanie (`dane.wyz.dla`) widzi u siebie na starcie i w „Razem” tylko ta osoba, dopóki pokój istnieje; pozostali go nie dostają. Link z kodem nadal działa u każdego, kto go dostanie.
 
 ## Zakres słówek w grach (`js/games.js`)
 - Sprint, Przetrwanie, Łączenie par, Pojedynek, Bomba, Pary 1 na 1, Słowo na czole i Wisielec mają wybór „Całość / Codzienne / Biznesowe” (`S.graZakres`, jeden dla wszystkich tych gier).

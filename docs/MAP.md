@@ -172,3 +172,4 @@ Skrypty dzielą globalne nazwy (bez modułów), więc liczy się kolejność w `
 
 - Testy są w `tests/t1_…` do `t7_…`, wspólne narzędzia (`App`, `zapora`) w `tests/apka.py`. W trakcie pracy uruchamiaj tylko potrzebne: `python3 tests/run.py nazwa_scenariusza` albo `run.py t3`; całość raz, na końcu.
 - Teksty gramatyki są w `data/kompendium.js` (znaczniki w pierwszej linii pliku); dział zaczyna się od `=== id|...`, podrozdział od `## `.
+| Synonim w tłumaczeniu zdania (nie liczy się jako błąd) | `js/synonimy-zdanie.js` `@@SYNONIMY-ZDANIE` |

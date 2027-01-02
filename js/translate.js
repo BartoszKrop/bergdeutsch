@@ -28,9 +28,9 @@
     if(!zyje()) return;
     const de=lista.length?lista.map(x=>x.de):mt?[mt]:[];
     if(!de.length){ p.textContent='Brak tłumaczenia (sprawdź internet).'; return; }
-    p.classList.remove('muted');
-    p.innerHTML=de.map((x,i)=>`<span class="trw"><b lang="de" class="${gender(x)}">${esc(x)}</b> <small class="muted">${lista.length?esc(lista[i].opis||''):'tłumaczenie maszynowe'}</small> ${say(x)}${lista.length?` <button type="button" class="mini" data-tradd="${i}" aria-label="Dodaj do słówek: ${esc(x)}">${svgIc('plus')}</button>`:''}</span>`).join('');
-    $$('[data-tradd]',p).forEach(b=>b.onclick=()=>{ const r=quickAdd(lista[+b.dataset.tradd].de,t.toLowerCase(),'','',true,''); toast(r.dup?'Już masz to słówko':'Dodane'); b.disabled=true; });
+    p.classList.remove('muted'); $('.trk',panel).textContent='Po niemiecku';
+    p.innerHTML=de.map((x,i)=>{ const op=lista.length?lista[i].opis||'':'tłumaczenie maszynowe'; return `<span class="trw"><span class="trt"><b lang="de" class="${gender(x)}">${esc(x)}</b>${op?`<small>${esc(op)}</small>`:''}</span>${say(x)}${lista.length?`<button type="button" class="icon" data-tradd="${i}" aria-label="Dodaj do słówek: ${esc(x)}" title="Dodaj do słówek">${svgIc('plus')}</button>`:''}</span>`; }).join('');
+    $$('[data-tradd]',p).forEach(b=>b.onclick=()=>{ const r=quickAdd(lista[+b.dataset.tradd].de,t.toLowerCase(),'','',true,''); toast(r.dup?'Już masz to słówko':'Dodane'); b.disabled=true; b.textContent='✓'; });
   }
   function hide(){ chip?.remove(); chip=null; }
   function closePanel(){ panel?.remove(); panel=null; }
@@ -40,7 +40,7 @@
   async function show(){
     hide(); closePanel(); const t=obetnij(sel)||sel;
     panel=document.createElement('div'); panel.id='tr'; panel.setAttribute('role','dialog'); panel.setAttribute('aria-label','Tłumaczenie');
-    panel.innerHTML=`<button class="x" aria-label="Zamknij">×</button><p class="de"></p><p class="pl muted">Tłumaczę…</p><div class="row"><button class="btn" id="trsay">▶ Posłuchaj</button><button class="btn primary" id="tradd" hidden>Dodaj do słówek</button></div>`;
+    panel.innerHTML=`<button class="x" aria-label="Zamknij">×</button><small class="trk">Zaznaczone</small><p class="de"></p><p class="pl muted">Tłumaczę…</p><div class="row"><button class="btn" id="trsay">▶ Posłuchaj</button><button class="btn primary" id="tradd" hidden>Dodaj do słówek</button></div>`;
     $('.de',panel).textContent=t; document.body.appendChild(panel);
     $('.x',panel).onclick=closePanel; $('#trsay',panel).onclick=()=>speak(t);
     const k=await kierunek(t);
@@ -52,7 +52,7 @@
     if(!panel||$('.de',panel).textContent!==t) return;
     const p=$('.pl',panel);
     if(!tr){ p.textContent='Brak tłumaczenia (sprawdź internet).'; return; }
-    p.classList.remove('muted'); p.innerHTML=''; const b=document.createElement('b'); b.textContent=tr; p.appendChild(b);
+    p.classList.remove('muted'); p.innerHTML=''; if(!/\s/.test(t)||t.split(/\s+/).length<=4) $('.trk',panel).textContent='Z niemieckiego na polski'; const b=document.createElement('b'); b.textContent=tr; p.appendChild(b);
     const s=document.createElement('small'); s.className='muted'; s.textContent=' · '+src; p.appendChild(s);
     let word=t;
     if(!/\s/.test(t) && typeof dictCheck==='function'){ d||=await dictCheck(t); if(!panel||$('.de',panel).textContent!==t) return;

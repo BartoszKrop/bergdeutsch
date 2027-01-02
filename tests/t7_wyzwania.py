@@ -53,8 +53,10 @@ def sprawdz_w_grze(new):
 def wyzwanie_ze_slowek(new):
     baza = Baza(); a, b = dwoje(new, baza)
     folder(a); a.go('sprawdz/f:fx'); a.click('[data-proba="test"]'); zagraj(a)
-    a.click('[data-wyzwij]'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
+    a.click('[data-wyzwij]'); a.click('#ark [data-komu]'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
     p = baza.pokoje[kod]
+    assert p['dane']['wyz']['dla'] == b.js('ME.id') and 'zobaczy to wyzwanie' in a.text()
+    b.go('start'); b.page.wait_for_selector('#zaproszenie'); assert 'rzuca Ci wyzwanie' in b.text('#zaproszenie')
     assert p['typ'] == 'pojedynek' and p['dane']['wyz']['w'] == 'test' and len(p['dane']['wyz']['i']) == 10
     assert 'Wyzwanie gotowe' in a.text() and p['gracze'][a.js('ME.id')]['pkt'] == 10
     b.go(f'razem/{kod}'); b.page.wait_for_selector('#wstart')
@@ -84,7 +86,7 @@ def wyzwanie_z_gramatyki_i_przetrwania(new):
     for _ in range(12):
         if a.page.locator('[data-wyzwij]').count(): break
         a.click('#box .opts button'); a.page.wait_for_selector('#fb'); a.click('#fb .btn'); a.page.wait_for_timeout(150)
-    a.click('[data-wyzwij]'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
+    a.click('[data-wyzwij]'); a.click('#ark [data-komu]'); a.page.wait_for_selector('.kodp'); kod = a.text('.kodp')
     d = baza.pokoje[kod]['dane']['wyz']; assert d['w'] == 'gram' and len(d['i']) >= 5
     b.go(f'razem/{kod}'); b.page.wait_for_selector('#wstart'); b.click('#wstart')
     for _ in d['i']:
@@ -96,7 +98,7 @@ def wyzwanie_z_gramatyki_i_przetrwania(new):
     for _ in range(5):
         if a.page.locator('[data-wyzwij]').count(): break
         a.click('#view [data-o]'); a.page.wait_for_selector('#fb'); a.click('#fb .btn'); a.page.wait_for_timeout(150)
-    a.click('[data-wyzwij]'); a.page.wait_for_selector('.kodp'); k2 = a.text('.kodp')
+    a.click('[data-wyzwij]'); a.click('#ark [data-komu]'); a.page.wait_for_selector('.kodp'); k2 = a.text('.kodp')
     assert baza.pokoje[k2]['dane']['wyz']['nazwa'] == 'zestaw z gramatyki'
     b.go(f'razem/{k2}'); b.page.wait_for_selector('#wstart'); b.click('#wstart'); b.page.wait_for_selector('#box [data-k]')
     # przetrwanie z ekranu gier
@@ -107,7 +109,7 @@ def wyzwanie_z_gramatyki_i_przetrwania(new):
     for _ in range(8):
         if a.page.locator('[data-wyzwij]').count(): break
         a.page.wait_for_selector('[data-a]:not([disabled])'); a.click('[data-a="der"]'); a.page.wait_for_timeout(1600)
-    a.click('[data-wyzwij]'); a.page.wait_for_selector('.kodp'); k3 = a.text('.kodp')
+    a.click('[data-wyzwij]'); a.click('#ark [data-komu]'); a.page.wait_for_selector('.kodp'); k3 = a.text('.kodp')
     assert baza.pokoje[k3]['dane']['wyz']['w'] == 'czas'
     b.go(f'razem/{k3}'); b.page.wait_for_selector('#wstart'); b.click('#wstart'); b.page.wait_for_selector('#tl', state='attached')
     for _ in range(40):
