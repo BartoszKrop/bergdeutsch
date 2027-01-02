@@ -106,6 +106,7 @@ Nie czytaj tego pliku w całości: `python3 tools/where.py słowo` wypisze pasuj
 | Razem przez internet: pokoje, zaproszenia, pojedynek na słówka, zestaw zadań z wzajemną oceną | `js/razem.js` `@@RAZEM`, `js/razem-gra.js` `@@RAZEM-POJEDYNEK`, `js/razem-zestaw.js` `@@RAZEM-ZESTAW`, `css/9-razem.css`, baza `docs/supabase.sql` `@@POKOJE` |
 | Egzamin testowy: samemu (`#/razem/SAM`) i zamiana na wspólny pokój | `js/razem.js` `@@SOLO`, ekrany `js/razem-zestaw.js` |
 | Gry online: warianty pojedynku, kto pierwszy, bomba, kategorie, tabu | `js/razem-rodzaje.js` `@@RAZEM-RODZAJE`, `js/razem-kto.js` `@@RAZEM-KTO`, `js/razem-bomba.js` `@@RAZEM-BOMBA` `@@RAZEM-SKLAD`, `js/razem-kategorie.js` `@@RAZEM-KATEGORIE`, `js/razem-tabu.js` `@@RAZEM-TABU` |
+| „Sprawdź w grze” przy folderze i talii, „Rzuć wyzwanie” | `js/sprawdz.js` `@@SPRAWDZ`, `js/wyzwanie.js` `@@WYZWANIE`, gry `js/wyzwanie-gry.js` `@@PROBY` |
 | Nawyki, seria, przypomnienia | `js/habit.js`, `js/streak.js` |
 | Dodawanie / import własnych słówek | ekran `js/dodaj.js`, silnik (kolejka, słownik, zapis) `js/dodaj-silnik.js` (wspólny obiekt `DODAJ`), `js/import.js`, `js/sync.js` (zapis do GitHub) |
 | Projekt słownika w apce, pomiary, czego nie robić | `docs/SLOWNIK.md`, plan `docs/PLAN-SLOWNIK.md`, zadania S1–S7 w `ROADMAP.md` |

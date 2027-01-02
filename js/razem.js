@@ -68,7 +68,7 @@ const RAZEM=(()=>{
   const adres=id=>location.href.split('#')[0]+'#/razem/'+id;
   /* zaproszenie: kod i link; każdy, kto ma profil w apce, widzi je też na swoim starcie */
   const zapros=()=>`<section class="card center zapros"><p class="muted">Kod pokoju</p><p class="kodp" aria-label="Kod ${P.id.split('').join(' ')}">${esc(P.id)}</p><button class="btn wide" id="rlink">Wyślij zaproszenie</button><p class="muted">Znajomi z apki zobaczą je też u siebie na starcie.</p></section>`;
-  document.addEventListener('click',async e=>{ if(!e.target.closest?.('#rlink')||!P) return; const u=adres(P.id), t=RAZEM.SLUCH.jest(P.dane)?`Posłuchajmy tego samego po niemiecku i sprawdźmy się. ${P.dane.tytul}`:P.typ==='zestaw'?'Zróbmy razem zestaw zadań z niemieckiego':`Zagrajmy po niemiecku. ${P.dane.tytul}`;
+  document.addEventListener('click',async e=>{ if(!e.target.closest?.('#rlink')||!P) return; const u=adres(P.id), t=P.dane.wyz?`Rzucam Ci wyzwanie po niemiecku. ${P.dane.wyz.nazwa}`:RAZEM.SLUCH.jest(P.dane)?`Posłuchajmy tego samego po niemiecku i sprawdźmy się. ${P.dane.tytul}`:P.typ==='zestaw'?'Zróbmy razem zestaw zadań z niemieckiego':`Zagrajmy po niemiecku. ${P.dane.tytul}`;
     try{ if(navigator.share) await navigator.share({title:'Bergdeutsch',text:`${t}. Kod: ${P.id}`,url:u}); else { await navigator.clipboard.writeText(u); toast('Link skopiowany.'); } }catch(x){ if(x.name!=='AbortError') prompt('Link do pokoju:',u); } });
   const pasekSieci='<p class="note" id="rsiec" role="status" hidden>Brak połączenia. Odpowiedzi są zapisane i wyślą się same.</p>';
 

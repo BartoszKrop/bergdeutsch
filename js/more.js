@@ -6,22 +6,26 @@
    Niedokończona runda (SERIE, do zamknięcia apki) czeka: po powrocie na ten sam adres to samo zadanie i wynik.
    @@OD-RAZU: po dobrym wyborze samo idzie dalej (S.odrazu, Ustawienia); dotknięcie ekranu zatrzymuje. po(zadanie, dobrze) po pierwszej odpowiedzi */
 const SERIE={}, odNowa='<button class="mini" id="odnowa">zacznij od nowa</button>';
-function quizRun({title,back,items,render,miss,po,powt}){
+function quizRun({title,back,items,render,miss,po,powt,wyz}){
   const adr=S.mode+location.hash+'|'+title, stara=!powt&&SERIE[adr]?.day===today()?SERIE[adr]:null, od=powt?0:odKtorego(items.length);
   const swieze=items; items=stara?stara.items:items.slice(od); const n=items.length; let i=stara?.i||0, pts=stara?.pts||0; const missed=stara?.missed||[], again=stara?.again||[];
-  const zapamietaj=k=>{ if(powt) return; if(k>0&&k<n) SERIE[adr]={day:today(),items,i:k,pts,missed:[...missed],again:[...again]}; else delete SERIE[adr]; };
+  /* wyz(zadania) = zadania do wyzwania; log = [zadanie, dobrze, ms] dla każdego zrobionego (bez pominiętych) */
+  const log=stara?.log||[];
+  const zapamietaj=k=>{ if(powt) return; if(k>0&&k<n) SERIE[adr]={day:today(),items,i:k,pts,missed:[...missed],again:[...again],log:[...log]}; else delete SERIE[adr]; };
   const draw=()=>{
     zapamietaj(i);
-    if(i>=n) return pominZadanie=null,done('Gotowe',`Wynik: ${pts} z ${n}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss,po,powt:true}):null});
+    if(i>=n) { pominZadanie=null; done('Gotowe',`Wynik: ${pts} z ${n}.`,back,{missed,retry:again.length?()=>quizRun({title,back,items:again,render,miss,po,powt:true}):null});
+      if(wyz&&!powt&&log.length) WYZWANIE.przycisk(view.querySelector('.arkusz')||view,()=>[wyz(log.map(l=>l[0])),{pkt:log.filter(l=>l[1]).length,z:log.length,ms:log.reduce((s,l)=>s+l[2],0),odp:log.map(l=>l[1]).join('')}]); return; }
     const x=items[i];
     view.innerHTML=exHead(title,back,i,n,i&&!powt?odNowa:'')+'<div class="card slide" id="box"></div>';
-    const on_=$('#odnowa'); if(on_) on_.onclick=()=>{ delete SERIE[adr]; if(wEtapie()){ SES.k=0; keepSession(); } if(stara) return quizRun({title,back,items:swieze,render,miss,po}); items=shuffle(items); i=pts=0; missed.length=again.length=0; draw(); };
+    const on_=$('#odnowa'); if(on_) on_.onclick=()=>{ delete SERIE[adr]; if(wEtapie()){ SES.k=0; keepSession(); } if(stara) return quizRun({title,back,items:swieze,render,miss,po,wyz}); items=shuffle(items); i=pts=0; missed.length=again.length=log.length=0; draw(); };
     let answeredOnce=false;
     pominZadanie=()=>{ if(answeredOnce) return; answeredOnce=true; pts++; emit('pomin'); if(BY_ID[x?.id]) znamJuz(x.id); i++; draw(); };
+    const t0=performance.now();
     render($('#box'), x, (state,info='')=>{
       if(answeredOnce) return; answeredOnce=true;
       const ok=!!state, dalej=()=>{i++;draw();}, wybor=!!$('#box .opts button')&&!$('#ti');
-      if(ok) pts++; emit('answer',ok); po?.(x,ok); track(1);
+      if(ok) pts++; emit('answer',ok); po?.(x,ok); track(1); log.push([x,ok?1:0,Math.round(performance.now()-t0)]);
       const fb=panelFb({state, html:info, onNext:dalej});
       if(state===true&&wybor&&S.odrazu!==false) odRazu(fb,info?1700:900,dalej);
       if(!ok){ again.push(x); const m=miss?miss(x):missOf(x,$('#box')); if(m) missed.push(m); }

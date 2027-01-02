@@ -130,21 +130,22 @@ ROUTES.przetrwanie=()=>{
   view.innerHTML=gHead('Przetrwanie','der, die czy das. Trzy życia, czas na odpowiedź maleje z 5 do 1,5 sekundy.')+`<div class="card center"><p>Rekord: <b>${S.bestSurvive||0}</b></p>${zakresHTML()}<button class="btn primary" id="go">Start</button></div>`;
   zakresKlik();
   $('#go').onclick=()=>{
-    const deck=shuffle(NOUNS()); let i=0, score=0, lives=3;
+    const deck=shuffle(NOUNS()); let i=0, score=0, lives=3, ms=0; const odp=[];
     const next=()=>{
-      const w=deck[i++%deck.length], limit=Math.max(1500,5000-score*120), end=Date.now()+limit;
+      const w=deck[i++%deck.length], limit=Math.max(1500,5000-score*120), end=Date.now()+limit, t0=Date.now();
       view.innerHTML=gHead('Przetrwanie')+`<div class="bar timer"><i id="tl"></i></div><div class="card center"><p class="muted">${score} · życia: ${lives} · rekord ${S.bestSurvive||0}</p><p class="prompt">___ ${esc(bare(w))}</p><p class="muted">${esc(w.pl)}</p><div class="trio">${['der','die','das'].map(a=>`<button class="btn" data-a="${a}">${a}</button>`).join('')}</div></div>`;
       const btns=$$('[data-a]');
       const answer=b=>{ if(btns[0].disabled) return; clearInterval(tick); btns.forEach(x=>{x.disabled=true; if(x.dataset.a===artOf(w)) x.classList.add('right');});
-        const ok=!!b&&b.dataset.a===artOf(w); emit('answer',ok);
+        const ok=!!b&&b.dataset.a===artOf(w); emit('answer',ok); odp.push(ok?1:0); ms+=Date.now()-t0;
         if(ok){ score++; track(1); } else { lives--; b?.classList.add('wrong'); }
         later(lives?next:over,ok?250:1400); };
       btns.forEach(b=>b.onclick=()=>answer(b)); keys(e=>{ const b=btns[+e.key-1]; if(b) answer(b); });
       const tick=every(()=>{ const left=end-Date.now(), bar=$('#tl'); if(bar) bar.style.width=Math.max(0,left/limit*100)+'%'; if(left<=0) answer(null); },50);
     };
     const over=()=>{ keys(null); const old=S.bestSurvive||0; if(score>old){ S.bestSurvive=score; save(); }
-      view.innerHTML=gHead('Przetrwanie')+`<div class="card center"><p class="rating">${score}</p><p>${score>old?'Nowy rekord.':`Do rekordu: ${old-score+1}.`}</p><button class="btn primary" id="again">Jeszcze raz</button></div>`;
-      $('#again').onclick=()=>{ ROUTES.przetrwanie(); $('#go').click(); }; emit('solo','przetrwanie',score); };
+      view.innerHTML=gHead('Przetrwanie')+`<div class="card center"><p class="rating">${score}</p><p>${score>old?'Nowy rekord.':`Do rekordu: ${old-score+1}.`}</p><div id="akcje"><button class="btn primary wide" id="again">Jeszcze raz</button></div></div>`;
+      $('#again').onclick=()=>{ ROUTES.przetrwanie(); $('#go').click(); };
+      WYZWANIE.przycisk($('#akcje'),()=>[{w:'czas',nazwa:'rodzajniki',i:Array.from({length:Math.min(100,deck.length)},(_,k)=>{ const x=deck[k]; return {w:[x.de,x.pl],h:'___ '+bare(x),s:x.pl,o:['der','die','das'],a:['der','die','das'].indexOf(artOf(x))}; })},{pkt:score,z:odp.length,ms,odp:odp.join('')}]); emit('solo','przetrwanie',score); };
     next();
   };
 };
