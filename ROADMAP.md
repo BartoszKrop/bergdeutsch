@@ -303,7 +303,7 @@ Zrobione od razu: polski w polu dodawania, pary i zestawy bez wybierania separat
 
 Słówka:
 - [x] 2026-12-24 Wspólny słownik (zastąpiony przez `js/wspolne.js`, zadanie S5): każde sprawdzone słowo z synonimami i zdaniem zostaje w bazie dla wszystkich.
-- [ ] R1. Zdanie przykładowe: krótkie zdania z de.wiktionary już się dopisują, gdy są. Zostaje: sprawdzić na 30 słowach, czy są codzienne, i dodać tłumaczenie zdania.
+- [x] 2027-01-02 R1. Zdanie przykładowe: krótkie zdania z de.wiktionary już się dopisują, gdy są. Zostaje: sprawdzić na 30 słowach, czy są codzienne, i dodać tłumaczenie zdania.
   Opis (do akceptacji): Przy własnym słówku krótkie, codzienne zdanie z polskim tłumaczeniem pod spodem. Gdy dobrego brak, słówko zostaje bez zdania.
 - [ ] R2. Udostępnianie do apki: `share_target` w manifeście (Android), zaznaczone słowo z innej apki trafia do `#/dodaj/słowo`. Na iPhonie skrót otwierający ten sam adres.
   Opis (do akceptacji): Zaznaczasz słowo w innej apce, „Udostępnij”, Bergdeutsch otwiera Dodaj z tym słowem (Android). Na iPhonie potrzebny Skrót do jednorazowego dodania.
@@ -359,10 +359,10 @@ Nowe materiały: kolejne obiekty w `data/exam.js`.
 
 ## T. Po przeglądzie 24.12.2026 (wieczór)
 
-- [ ] T1. Szyk zdania: przyjmować inne poprawne kolejności (okolicznik na początku, przestawione okoliczniki), dziś zalicza tylko zapisane warianty.
+- [x] 2027-01-02 T1. Szyk zdania: przyjmować inne poprawne kolejności (okolicznik na początku, przestawione okoliczniki), dziś zalicza tylko zapisane warianty.
   Opis (do akceptacji): Od v156: zdania z „das” i z „in + kraj” na początku. Zostaje: inne okoliczniki na początku (np. „Am Bahnhof…”), dwa okoliczniki, zdania złożone. Propozycja: dopisywać warianty ręcznie do częstych zdań zamiast zgadywać regułą.
 - [x] 2026-12-31 T2. Symulacje: rozwidlenia, czyli odpowiedź zmienia dalszą rozmowę; więcej wymian.
-- [ ] T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
+- [x] 2027-01-02 T3. Zbuduj zdanie: ocena gramatyki, dziś apka sprawdza tylko obecność słów.
   Opis (do akceptacji): W „Zbuduj zdanie” sprawdzać szyk czasownika i końcówki, nie tylko obecność słów. Reguły złapią część błędów; apka powinna mówić „wygląda dobrze”, a nie „poprawne”.
 - [x] T4. Rozmówki: ikony tematów jak na innych listach. (2026-12-25: Rozmówki są częścią Sytuacji)
 - [ ] T5. Test `chmura_dwa_urzadzenia` czasem nie przechodzi przy pełnym przebiegu (wyścig w teście).

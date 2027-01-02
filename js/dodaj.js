@@ -80,8 +80,8 @@
   document.addEventListener('click',e=>{ const l=e.target.closest?.('#nav a[data-id=dodaj]'); if(!l||e.ctrlKey||e.metaKey||e.shiftKey||/^#\/dodaj/.test(location.hash)) return; e.preventDefault(); szybko(); });
   function zepnij(start){
     PACZKA_PELNA().then(ok=>{ WSPOLNE.pobierz(true);
-      /* starsze słówka bez zdania: jedno szukanie w treści apki (z:1) */
-      if(ok){ const l=S.custom.filter(w=>w.de&&!w.ex&&!w.z); if(l.length){ l.forEach(w=>{ zApki(w); w.z=1; }); save(); } } }); const inp=$('#dde'); inp.focus();
+      /* starsze słówka bez zdania: jedno szukanie w treści apki (z:2 = już szukane w obecnych źródłach) */
+      if(ok){ const l=S.custom.filter(w=>w.de&&!w.ex&&!(w.z>1)); if(l.length){ l.forEach(w=>{ zApki(w); w.z=2; }); save(); } } }); const inp=$('#dde'); inp.focus();
     const zamknij=podpowiedzi(inp,()=>{ draw(); window.syncPush&&syncPush(); }); $('#dform .btn.primary').onpointerdown=e=>e.preventDefault();
     /* powiedziane słówko trafia do pola z podpowiedziami; dodaje je dopiero dotknięcie */
     const mik=$('#dmic'); if(mik) mik.onclick=()=>listen(t=>{ inp.value=t.replace(/[.!?]+$/,''); inp.oninput(); inp.focus({preventScroll:true}); });

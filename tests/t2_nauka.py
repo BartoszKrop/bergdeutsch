@@ -800,3 +800,35 @@ def slowka_do_rozmowy(new):
     # każdy dział gramatyki ma co najmniej 30 zdań z trzema złymi odpowiedziami
     zle = app.js("CHAPTERS.filter(c=>chapterDrill.TYPES.wybor.from(c.id).length<30).map(c=>c.id)"); assert zle == [], zle
     app.go('slowka/zapchaj'); app.page.screenshot(path=str(OUT / 'zapchaj.png'))
+
+
+@scenario
+def ocena_zdania(new):
+    """„Zbuduj zdanie”: miejsce czasownika i końcówki; w zdaniach z apki zero fałszywych błędów, dobre zdanie tylko „wygląda dobrze”"""
+    app = new(); app.js('PACZKA_PELNA()')
+    zle = ['Ich bist müde.', 'Morgen ich gehe ins Kino.', 'Ich jeden Tag Kaffee trinke.', 'Ich bleibe zu Hause, weil ich bin krank.', 'Ich bleibe zu Hause weil ich bin krank',
+           'Ich will lernen die Sprache.', 'Ich fahre mit das Auto.', 'Das ist ein Frau.', 'Ich habe einen Auto.', 'Das ist für der Mann.', 'Ein gute Freund hilft.', 'Wenn das Wetter ist schön, gehen wir.']
+    dobre = ['Meine Schwester und ich kommen morgen.', 'Kann er kommen?', 'Die Frau, die Wasser trinkt, ist nett.', 'Ist das Liebe?', 'Ich lade am Freitag Freunde ein.',
+             'Weil er kommt freue ich mich', 'Er sagt, er habe keine Zeit.', 'Um der Frau zu helfen, komme ich.', 'Ich wohne seit einem Monat in der Schweiz.']
+    assert app.js(f'{json.dumps(zle)}.filter(s=>!bledyZdania(s).length)') == []
+    assert app.js(f'{json.dumps(dobre)}.map(s=>[s,bledyZdania(s)]).filter(x=>x[1].length)') == []
+    korpus = """[...SENT.flatMap(s=>s.de),...WORDS.map(w=>w.ex.replace(/[\\[\\]]/g,'')),...DLG.flatMap(d=>d.lines.map(l=>l.de)),
+      ...[window.GRAMSENT,window.GRAMSENT2,window.GRAMSENT3,window.GRAMSENT4].flatMap(g=>(g||'').split('\\n').map(l=>l.split('|')[1]||'').filter(x=>x.includes('**')).map(x=>x.replace(/\\*\\*/g,'')))]"""
+    assert app.js(korpus + '.map(s=>[s,bledyZdania(s)]).filter(x=>x[1].length)') == []
+    app.js("const t=Date.now(); WORDS.filter(w=>/^der /.test(w.de)).slice(0,3).forEach((w,i)=>{ S.srs[w.id]={ivl:1,reps:1,due:1,t:t+i}; }); save()")
+    app.go('cwicz/zbuduj')
+    slowa = app.text('.prompt').split(' · ')
+    app.page.fill('#ti', 'Ich sehe ' + ', '.join(slowa) + '.'); app.click('#go'); app.page.wait_for_selector('#fb')
+    assert 'poprawne' not in app.text('#fb').lower()
+    app.go('start'); app.go('cwicz/zbuduj'); app.click('#inne')
+    app.page.fill('#ti', 'Ich bist hier mit ' + ' '.join(app.text('.prompt').split(' · '))); app.click('#go'); app.page.wait_for_selector('#fb'); assert app.page.locator('#fb.fb-bad').count(), app.text()
+    assert 'nie pasuje' in app.text('#fb')
+
+
+@scenario
+def wiecej_szykow(new):
+    app = new()
+    for wz, ma in (('Ich warte am Bahnhof auf dich.', ['Am Bahnhof warte ich auf dich.']), ('Ich treffe dich um halb acht.', ['Um halb acht treffe ich dich.']),
+                   ('Ich komme nicht heute.', []), ('Ich bitte dich um acht Euro.', []), ('Ich habe ein Zimmer im Zentrum gefunden.', [])):
+        assert app.js('zSzykiem([%r]).slice(1)' % wz) == ma, wz
+    assert app.js("judgeZdanie('Aus Polen bin ich mit dem Auto gekommen',SENT.flatMap(s=>s.de[0].includes('aus Polen gekommen')?s.de:[]))") is True

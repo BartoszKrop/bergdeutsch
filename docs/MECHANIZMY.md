@@ -1,7 +1,7 @@
 # Jak działa Bergdeutsch
 
 Opis zasad działania apki: co się z czym liczy i dlaczego. Gdzie leży kod, mówi `docs/MAP.md`.
-Stan na v136 (29.12.2026). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
+Stan na v158 (2.01.2027). Zmieniasz zasadę, liczbę albo zachowanie opisane tutaj: popraw ten plik w tym samym PR.
 Szukaj po nagłówkach: `grep -n "^##" docs/MECHANIZMY.md`.
 
 ## Całość
@@ -116,6 +116,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - W prostych zdaniach uznawany jest też inny poprawny szyk.
 - Jedyny błąd to im/in, am/an, zum albo zur/zu, beim/bei, vom/von (przy całym zdaniu w tłumaczeniu): „Drobny błąd: rodzajnik”, turkusowy panel, zaliczone, ale w pamięci liczy się jak „Trudne”. Zły rodzaj (der/die) dalej jest błędem.
 - Inne szyki obejmują też zdania z „das” jako zaimkiem i z określeniem miejsca („in Polen”) na początku. Nie każdy poprawny szyk da się wyliczyć.
+- Reguła szyku przestawia jeden okolicznik (czas albo miejsce, też „zu Hause”, „am Bahnhof”, „nach der Arbeit”, „um halb acht”, „manchmal”, „leider”). Nie rusza go po „nicht, noch, auch, erst” itp., miejsca po rzeczowniku („ein Zimmer im Zentrum”) ani „um acht” przed rzeczownikiem. Inne kolejności są dopisane ręcznie po `##` w `data/sentences*.js`.
 - Same dobre słowa w złej kolejności to nadal źle (liczy się jak błąd), ale panel ma tytuł „Prawie: zły szyk” i fioletowy kolor. Przy całym zdaniu wpisywanym w ćwiczeniach widać też, co przestawić.
 - Synonim zamiast szukanego słowa nie jest błędem: żółty panel z właściwym słówkiem, pasek bez zmian, powtórka jutro. Synonimy rozpoznaje po liście `data/synonimy.js`, po wspólnym polskim znaczeniu w taliach i po słowniku apki.
 - Na odwróconej fiszce (także w trybie wieczornym i po odpowiedzi w innych formach) pod słówkiem stoi „inaczej” i do 3 synonimów. Biorą się z ręcznie sprawdzonej listy `data/synonimy.js` (grupy po `;`) i z synonimów zapisanych przy własnym słówku. Automatycznie po polskim tłumaczeniu ich nie dobieramy, bo to dawało błędy (np. „die Alm” i „die Halle”).
@@ -139,6 +140,12 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 ### Synonimy w tłumaczeniu zdań (`js/synonimy-zdanie.js`)
 - Słowo inne niż we wzorcu, ale o tym samym znaczeniu, nie jest błędem: liczy się jak wzorcowe, a pod oceną stoi, które słowo zaliczono. Znaczenie to: lista `data/synonimy.js`, synonimy ze słownika w apce albo wspólne polskie tłumaczenie.
 - Końcówka musi się zgadzać (przymiotniki, czas teraźniejszy czasownika, bezokolicznik). Przy rzeczowniku musi się też zgadzać słowo przed nim, więc synonim o innym rodzaju (inny rodzajnik) zostaje błędem. Wyrażeń wielowyrazowych i czasowników nieregularnych w odmianie nie rozpoznaje.
+
+### Zbuduj zdanie (`js/ocena-zdania.js`)
+- Poza obecnością trzech słów sprawdza tylko to, co pewne: formę czasownika przy ich/du/er/wir (czasowniki z `data/verbs.js`), czasownik na końcu po weil, dass, wenn itp. (także bez przecinka), czasownik na drugim miejscu po okoliczniku albo przy modalnym, rodzajnik i przypadek przed znanym rzeczownikiem (po przyimku też), końcówkę przymiotnika.
+- Gdy coś może być poprawne (zaimek względny po przecinku, samo „das”, rzeczownik o dwóch rodzajach, nieznane słowo), milczy. Dlatego wynik bez błędów to „Wygląda dobrze”, nie „poprawne”.
+- Rodzaje rzeczowników bierze z talii i paczki słownika; bez paczki sprawdza tylko rzeczowniki z talii.
+- Test `ocena_zdania` pilnuje, że na zdaniach z apki nie ma ani jednego zgłoszenia.
 
 ## Trening dnia
 - Etapy zależą od długości sesji: powtórki (gdy są), nowe słówka, ćwiczenie dnia; od 15 min tłumaczenia, od 20 dialog, od 40 symulacja i mówienie.
@@ -176,6 +183,7 @@ Drabina, od rozpoznania do samodzielnego pisania. Poziom to pole `f` karty.
 - Podpowiedzi w trakcie pisania: pojedyncze słowa przed zwrotami („zamek” przed „zamiast tego”).
 - Samo zapisuje się tylko to, co jest w słowniku. Literówka, zwrot, złożenie i tłumaczenie maszynowe czekają na zatwierdzenie.
 - Bez internetu słowo zapisuje się i sprawdza później.
+- Zdanie do własnego słówka bierze się tylko z treści apki (`js/zdania.js`: zdania do rozmów, dialogi, przykłady talii, zdania z gramatyki), od 3 do 11 słów i 70 znaków, z polskim tłumaczeniem; biznesowe na końcu. Bez dobrego zdania słówko zostaje bez (zdania z Wikisłownika nie mają tłumaczenia, więc się nie dopisują). Skasowane zdanie nie wraca.
 - Uzupełnienia i braki słownika są wspólne przez Supabase (`js/wspolne.js`).
 - Dotknięcie niemieckiego słowa w tekście: znaczenie; dwa dotknięcia: dodanie. O tym, czy były dwa, decyduje chwila samego dotknięcia i licznik kliknięć przeglądarki, więc chwilowo zajęty telefon ich nie rozdziela.
 - Folder fiszek można wysłać linkiem; cały zestaw siedzi w adresie.

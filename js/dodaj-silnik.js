@@ -31,18 +31,15 @@
   /* słowo z talii apki: nie tworzymy drugiego, tylko trafia do „Moich” */
   function zTalii(k){ const w=S.custom.find(x=>low(x.de)===low(k.de))||(wstaw(k.de,k.pl,(k.ex||'').replace(/[\[\]]/g,''))); if(w){ if(k.plural) w.plural=k.plural; if(k.ex&&w.ex.replace(/[\[\]]/g,'')===k.ex.replace(/[\[\]]/g,'')) w.ex=k.ex; w.expl||=k.expl; } save(); return w; }
   const zLuka=(ex,de)=>{ const g=goly(de).replace(/^sich /,''), k=ex.toLowerCase().indexOf(g.toLowerCase()); return k<0?ex:ex.slice(0,k)+'['+ex.slice(k,k+g.length)+']'+ex.slice(k+g.length); };
-  const dopisz=(n,r)=>{ if(r.syn?.length) n.syn=r.syn.filter(x=>typeof x==='string').slice(0,5); if(!n.ex&&typeof r.ex==='string'&&r.ex) n.ex=zLuka(r.ex,n.de); };
-  /* zdanie: najpierw z apki, z polskim tłumaczeniem (js/zdania.js), potem w tle z Wikisłownika; własnego nie ruszamy */
+  const dopisz=(n,r)=>{ if(r.syn?.length) n.syn=r.syn.filter(x=>typeof x==='string').slice(0,5); };
+  /* zdanie tylko z treści apki (js/zdania.js), bo ma polskie tłumaczenie; gdy dobrego brak, słówko zostaje bez zdania */
   const zApki=w=>{ if(w.ex||!w.de) return false; const z=zdanieDo(w.de,w.pl); if(z){ w.ex=z.ex; w.expl=z.expl; } return !!z; };
-  let bezZdania=[], tz=null;
-  const zSieci=w=>{ if(w.ex||/\s/.test(goly(w.de).replace(/^sich /,''))) return; bezZdania.push(w.id); clearTimeout(tz); tz=setTimeout(async()=>{ const l=bezZdania.splice(0,20).map(poId).filter(w=>w&&!w.ex), t=w=>goly(w.de).replace(/^sich /,''); if(!l.length||navigator.onLine===false) return;
-    const m=await zdaniaWiki(l.map(t)); let n=0; l.forEach(w=>{ const ex=m.get(t(w)); if(ex&&!w.ex&&poId(w.id)===w){ w.ex=zLuka(ex,w.de); n++; } }); if(n) save(); if(bezZdania.length) zSieci({id:bezZdania.pop(),de:'x'}); },1500); };
   /* wynik słownika (kształt ze slowo() i szukajP()) → słówko użytkownika; alts = inne możliwości pod słówkiem */
   function dodajWynik(x,{wpisane='',f='',alts=x.alts||[]}={}){
     const inne=alts.filter(a=>a?.de&&low(a.de)!==low(x.de)).slice(0,3), jest=S.custom.find(w=>low(w.de)===low(x.de));
     if(jest){ if(f) jest.f=f; if(!jest.pl&&x.pl) jest.pl=x.pl; info.set(jest.id,{note:f?'już było, teraz w folderze '+folderName(f):'już było',alts:inne,byl:true}); naGore(jest); save(); return jest; }
     const k=wApce(x.de), talia=k&&low(k.de)===low(x.de), w=talia?zTalii(k):wstaw(x.de,x.pl); if(!w) return null;
-    if(!talia&&x.plural) w.plural=x.plural; zApki(w); dopisz(w,talia?{syn:synDla(x.zn,w.pl)}:x); if(x.src==='słownik') zSieci(w); w.s=1; w.z=1; if(f) w.f=f;
+    if(!talia&&x.plural) w.plural=x.plural; zApki(w); dopisz(w,talia?{syn:synDla(x.zn,w.pl)}:x); w.s=1; w.z=1; if(f) w.f=f;
     const z=wpisane&&low(goly(wpisane))!==low(goly(w.de)).replace(/^sich /,'')&&low(wpisane)!==low(w.de)&&!low(w.pl).split(/[,;/]/).some(p=>p.trim()===low(wpisane))?`z „${wpisane}”`:'';
     info.set(w.id,{note:[z,x.note==='poprawiony rodzajnik'||/^możliwe/.test(x.note||'')?x.note:''].filter(Boolean).join(', '),alts:inne,zn:x.zn}); indexWord(w); naGore(w); save(); return w;
   }
@@ -132,7 +129,7 @@
     const w=poId(f.dataset.id), de=f.de.value.trim(), pl=f.pl.value.trim(); if(!w||!(de||pl)) return w; const bylo=w.pl, przed={de:w.de,pl:w.pl,ex:w.ex||'',expl:w.expl||'',f:w.f}; info.delete(w.id);
     const zn=znacz(w), n=de&&de!==w.de?renameCustom(w,de):w, wyb=f._znacz; n.pl=pl;
     if(pl!==bylo){ const syn=wyb&&wyb.pl===pl?wyb.syn:zn.length?synDla(zn.map(z=>({...z,pl:z.pl.split(', ')})),pl):n.syn; if(syn?.length) n.syn=syn; else delete n.syn; }
-    delete n.u; delete n.n; const ex=f.ex.value.trim(); if(ex!==(n.ex||'').replace(/[\[\]]/g,'')) n.expl=''; n.ex=zLuka(ex,n.de); indexWord(n);
+    delete n.u; delete n.n; const ex=f.ex.value.trim(); if(ex!==(n.ex||'').replace(/[\[\]]/g,'')){ n.expl=''; n.z=2; } /* skasowane zdanie nie wraca */ n.ex=zLuka(ex,n.de); indexWord(n);
     if(f.fold){ if(f.fold.value) n.f=f.fold.value; else delete n.f; } save(); if(pl&&pl!==bylo) WSPOLNE.dodaj(n,'reczne');
     if(n.de!==przed.de||n.pl!==przed.pl||(n.ex||'')!==przed.ex||n.f!==przed.f) setTimeout(()=>snack('Zapisane','Cofnij',()=>{ const x=n.de!==przed.de?renameCustom(n,przed.de):n; x.pl=przed.pl; x.ex=przed.ex; x.expl=przed.expl; if(przed.f) x.f=przed.f; else delete x.f; indexWord(x); save(); if(location.hash.startsWith('#/dodaj')||ARKUSZ) D.draw?.(); else { const y=scrollY; route(); scrollTo(0,y); } window.syncPush&&syncPush(); }),0);
     return n;

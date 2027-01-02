@@ -299,7 +299,7 @@ def wspolny_slownik(new):
     ma = lambda app, de, pl: app.page.wait_for_function(f"S.custom.some(w=>w.de==={json.dumps(de)}&&w.pl==={json.dumps(pl)})")
     WIKI['Quabbel'] = rzeczownik('Quabbel', 'm', 'Quabbel', 'kwabel') + "\n\n{{Synonyme}}\n:[1] [[Sack]], [[Tasche|Tasche]]\n:[2] [[Falsch]]\n\n{{Sinnverwandte Wörter}}\n:[1] [[Tüte]]\n\n{{Beispiele}}\n:[1] „Er nahm den ''Quabbel''.“<ref>Buch</ref>\n:[1] Er trägt einen ''Quabbel'' nach Hause.\n\n"
     a = osoba(); wpisz(a, 'Quabbel'); ma(a, 'der Quabbel', 'kwabel')
-    w = a.js("S.custom.find(w=>w.de==='der Quabbel')"); assert w['syn'] == ['Sack', 'Tasche', 'Tüte'] and w['ex'] == 'Er trägt einen [Quabbel] nach Hause.', w
+    w = a.js("S.custom.find(w=>w.de==='der Quabbel')"); assert w['syn'] == ['Sack', 'Tasche', 'Tüte'] and w['ex'] == '', w   # zdanie bez tłumaczenia się nie dopisuje
     wpisz(a, 'Hunde'); ma(a, 'der Hund', 'pies')
     # ręczne tłumaczenie nieznanego słowa i zatwierdzone bez zmian tłumaczenie maszynowe
     wpisz(a, 'Blubberding'); a.page.wait_for_selector('[data-mimo]'); a.click('[data-mimo]'); a.page.wait_for_timeout(200); a.page.fill('.dnowe [name=pl]', 'ustrojstwo'); a.page.keyboard.press('Enter')
@@ -310,7 +310,7 @@ def wspolny_slownik(new):
     b = osoba(); siec = []; b.page.wait_for_function("PACZKA.szukaj('Blubberding')[0]?.pl==='ustrojstwo'")
     for u in ('https://*.wiktionary.org/**', 'https://api.mymemory.translated.net/**'):
         b.page.unroute(u); b.page.route(u, lambda r: (siec.append(r.request.url), r.abort()))
-    wpisz(b, 'quabbel'); b.page.wait_for_function("S.custom.some(w=>w.de==='der Quabbel'&&w.pl==='kwabel'&&w.syn&&w.ex)")
+    wpisz(b, 'quabbel'); b.page.wait_for_function("S.custom.some(w=>w.de==='der Quabbel'&&w.pl==='kwabel'&&w.syn)")
     wpisz(b, 'ustrojstwo'); ma(b, 'Blubberding', 'ustrojstwo'); assert not siec, siec
     assert 'podobne: Sack' in b.text('#dlist'), b.text('#dlist')
     assert b.js("synonim('die Tüte',S.custom.find(w=>w.de==='der Quabbel'))?.de") == 'Tüte'
